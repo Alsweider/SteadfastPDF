@@ -114,6 +114,33 @@ static uint32_t ActMarkupShortcut() {
 
 static gp::App* gApp = nullptr;
 
+// Periodic session saving (shared by all windows).
+static double gLastSessionSaveTime = 0;
+
+static void MaybeSaveSessionPeriodically() {
+    int interval = gSettings->saveSessionInterval;
+    if (interval <= 0) {
+        return;
+    }
+
+    double now = gp::TimeNow();
+
+    // Start counting only after the regular event loop has begun.
+    if (gLastSessionSaveTime == 0) {
+        gLastSessionSaveTime = now;
+        return;
+    }
+
+    double intervalSeconds = interval * 60.0;
+    if (now - gLastSessionSaveTime < intervalSeconds) {
+        return;
+    }
+
+    // Update before saving to prevent duplicate saves from other windows.
+    gLastSessionSaveTime = now;
+    SaveSettingsNow();
+}
+
 struct ShellView {
     MainWindow* win = nullptr;
     // the caption's system menu button, as laid out on the last frame
@@ -3580,6 +3607,7 @@ void ShellView::OnTick(ShellView* self, gp::Ctx* cx, const gp::TickEvent* ev) {
     if (!IsMainWindowValidAndNotClosing(win)) {
         return;
     }
+    MaybeSaveSessionPeriodically();
     MaybeRevealStartupWindow(win);
     ApplyRenderScale(win);
     // ng: gpui reports the interval asked for, not the time that passed; a
