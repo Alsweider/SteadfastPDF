@@ -6,7 +6,7 @@ SteadfastPDF is an independently maintained fork of SumatraPDF, a multi-format (
 
 ### Key Features
 
-- **Configurable periodic session saving:** Automatically saves the current session, including open documents and reading positions, at user-defined intervals.
+- **Configurable periodic session saving:** Automatically saves the current session, including open documents and reading positions, at user-defined intervals. Enabled by default (every 5 minutes); set `SaveSessionInterval` in the advanced settings to change the interval or to `0` to disable it.
 - **Crash resilience:** Helps preserve reading progress after an unexpected application termination by allowing the last saved session to be restored.
 
 ### More Information
