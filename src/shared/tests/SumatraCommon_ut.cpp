@@ -105,7 +105,7 @@ void CrashReportSettingsTest() {
     utassert(!str::Contains(report, StrL("test-password")));
     utassert(str::Contains(report, StrL("session.pdf")));
     utassert(!settings->disableCrashReports);
-    utassert(settings->checkForUpdates);
+    utassert(!settings->checkForUpdates);
     auto* disabled = NewSettings(StrL("DisableCrashReports = true\nCheckForUpdates = true\n"));
     utassert(disabled->disableCrashReports && disabled->checkForUpdates);
     DeleteSettings(disabled);
