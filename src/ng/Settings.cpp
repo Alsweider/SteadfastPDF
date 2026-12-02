@@ -1124,7 +1124,7 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, rememberOpenedFiles), SettingType::Bool, true},
     {offsetof(Settings, rememberStatePerDocument), SettingType::Bool, true},
     {offsetof(Settings, restoreSession), SettingType::Bool, true},
-    {offsetof(Settings, saveSessionInterval), SettingType::Int, 0},
+    {offsetof(Settings, saveSessionInterval), SettingType::Int, 5},
     {offsetof(Settings, keepMissingSessionTabs), SettingType::Bool, true},
     {offsetof(Settings, reuseInstance), SettingType::Bool, true, OS_WASM != 0},
     {offsetof(Settings, openOnOtherDesktop), SettingType::String, (intptr_t)"switch", OS_WASM != 0, false,

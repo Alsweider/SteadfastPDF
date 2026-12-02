@@ -1651,7 +1651,7 @@ const globalPrefs: Field[] = [
   field(
     "SaveSessionInterval",
     Int,
-    0,
+    5,
     "number of minutes between automatic saves of the reading progress and open documents; 0 disables automatic saves",
   ),
   field(
