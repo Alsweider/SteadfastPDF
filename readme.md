@@ -1,11 +1,17 @@
-[![Build](https://github.com/sumatrapdfreader/sumatrapdf/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/sumatrapdfreader/sumatrapdf/actions/workflows/build.yml)
-## SumatraPDF Reader
+[![Build](https://github.com/Alsweider/SteadfastPDF/actions/workflows/build.yml/badge.svg?branch=steadfastpdf)](https://github.com/Alsweider/SteadfastPDF/actions/workflows/build.yml)
 
-SumatraPDF is a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM, XPS, DjVu) reader
-for Windows under (A)GPLv3 license, with some code under BSD license (see
-AUTHORS).
+## SteadfastPDF Reader
 
-More Information:
-* [Website](https://www.sumatrapdfreader.org/free-pdf-reader)
-* [Manual](https://www.sumatrapdfreader.org/manual)
-* [Developer Information](https://www.sumatrapdfreader.org/docs/Contribute-to-SumatraPDF)
+SteadfastPDF is an independently maintained fork of SumatraPDF, a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM, XPS, DjVu) reader for Windows under (A)GPLv3 license, with some code under BSD license (see AUTHORS).
+
+### Key Features
+
+- **Configurable periodic session saving:** Automatically saves the current session, including open documents and reading positions, at user-defined intervals.
+- **Crash resilience:** Helps preserve reading progress after an unexpected application termination by allowing the last saved session to be restored.
+
+### More Information
+
+- [Original Website](https://www.sumatrapdfreader.org/free-pdf-reader)
+- [Original Manual](https://www.sumatrapdfreader.org/manual)
+- [Original Developer Documentation](https://www.sumatrapdfreader.org/docs/Contribute-to-SumatraPDF)
+- [Upstream Repository](https://github.com/sumatrapdfreader/sumatrapdf)
