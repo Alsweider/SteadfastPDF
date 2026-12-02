@@ -12005,7 +12005,7 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             break;
 
         case CmdCheckUpdate:
-            StartAsyncUpdateCheck(win, UpdateCheck::UserInitiated);
+            SumatraLaunchBrowser(Str(kReleasesURL));
             break;
 
         case CmdInstallPrereleaseUpdate:

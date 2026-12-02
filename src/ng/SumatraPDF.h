@@ -232,6 +232,7 @@ SettingsApplyState GetSettingsApplyState();
 void ApplyChangedSettingsAndRelayout(const SettingsApplyState& before);
 // opens a page of the online documentation ("LaTeX-integration", ...)
 constexpr const char* kManualURL = "https://www.sumatrapdfreader.org/manual";
+constexpr const char* kReleasesURL = "https://github.com/Alsweider/SteadfastPDF/releases";
 void LaunchDocumentation(Str page);
 
 TempStr GetSumatraDataDirTemp();
