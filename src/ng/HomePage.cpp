@@ -120,7 +120,7 @@ constexpr Color kCol5 = MkRgb(112, 115, 207);
 
 // Version, OS, memory and similar facts for a bug report.
 static void AppendBugReportInfo(str::Builder& s) {
-    s.Append(fmt("SumatraPDF %s\n", GetAppVersionTemp()));
+    s.Append(fmt("SteadfastPDF %s\n", GetAppVersionTemp()));
     s.Append(fmt("Built on: %s %s\n", StrL(__DATE__), StrL(__TIME__)));
     if (gitCommitId) {
         s.Append(fmt("Git: %s\n", gitCommitId));
@@ -1688,7 +1688,7 @@ gp::El* HomePageBuild(MainWindow* win, gp::Ctx* cx) {
     // tooltip delay, it stays up while the cursor is over the brand or the
     // box, so its links stay clickable
 #if OS_WIN
-    Str logoName = StrL("SumatraPDF NG");
+    Str logoName = StrL("SteadfastPDF NG");
 #else
     Str logoName = StrL(kAppName);
 #endif

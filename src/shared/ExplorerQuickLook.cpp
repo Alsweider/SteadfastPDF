@@ -77,9 +77,9 @@ bool ExplorerQuickLookOnKeyDown(MainWindow* win, int key, bool hasModifiers) {
 #include "EngineBase.h"
 #include "EngineAll.h"
 
-constexpr const WCHAR* kQuickLookAgentClass = L"SUMATRA_PDF_QUICKLOOK_AGENT";
-constexpr const WCHAR* kQuickLookAgentMutexName = L"SumatraPDF-QuickLookAgent";
-#define kQuickLookRunValue StrL("SumatraPDF-QuickLook")
+constexpr const WCHAR* kQuickLookAgentClass = L"STEADFAST_PDF_QUICKLOOK_AGENT";
+constexpr const WCHAR* kQuickLookAgentMutexName = L"SteadfastPDF-QuickLookAgent";
+#define kQuickLookRunValue StrL("SteadfastPDF-QuickLook")
 #define kQuickLookRunKey StrL("Software\\Microsoft\\Windows\\CurrentVersion\\Run")
 constexpr UINT kMsgQuickLookSpace = WM_APP + 40;
 

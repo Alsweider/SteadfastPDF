@@ -40,6 +40,6 @@
 #define CURR_VERSION_STR TEXT(CURR_VERSION_STRA)
 
 #define kCopyrightStr "Copyright 2006-2026 all authors (GPLv3)"
-#define kPublisherStr "Krzysztof Kowalczyk"
+#define kPublisherStr "Alsweider"
 
-#define kAppName "SumatraPDF"
+#define kAppName "SteadfastPDF"

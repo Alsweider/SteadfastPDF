@@ -173,9 +173,9 @@ using Gdiplus::Graphics;
 using Gdiplus::Pen;
 using Gdiplus::SolidBrush;
 
-constexpr const WCHAR* kCanvasClassName = L"SUMATRA_PDF_CANVAS";
+constexpr const WCHAR* kCanvasClassName = L"STEADFAST_PDF_CANVAS";
 
-constexpr const WCHAR* kSumatraWindowTitleW = L"SumatraPDF";
+constexpr const WCHAR* kSumatraWindowTitleW = L"SteadfastPDF";
 
 // used to show it in debug, but is not very useful,
 // so always disable
@@ -9687,7 +9687,7 @@ TempStr GetSumatraDataDirTemp() {
     if (len(dir) == 0) {
         return {};
     }
-    return path::JoinTemp(dir, StrL("SumatraPDF-data"));
+    return path::JoinTemp(dir, StrL("SteadfastPDF-data"));
 }
 
 // a portable copy keeps the converter and what it produces next to the exe
@@ -15316,7 +15316,7 @@ static HWND FindExistingSumatraProcessHwnd(HANDLE* hMutex, bool* openInNewWindow
     TempStr combinedPath = str::JoinTemp(GetSelfExePathTemp(), StrL("|"), GetAppDataDirTemp());
     str::ToLowerInPlace(combinedPath);
     u32 hash = MurmurHash2(combinedPath);
-    TempStr mapId = fmt("SumatraPDF-%08x", hash);
+    TempStr mapId = fmt("SteadfastPDF-%08x", hash);
 
     int retriesLeft = 3;
     HANDLE hMap = nullptr;
@@ -16198,9 +16198,9 @@ For more information see <a href="%s">Failed to load libsumatrapdf.dll</a>.)",
 This is often caused by antivirus software blocking or quarantining libsumatrapdf.dll when SumatraPDF extracts it.
 
 Try:
-• Add an exclusion for the SumatraPDF folder and %%LocalAppData%%\SumatraPDF-data
-• Temporarily disable real-time antivirus protection, then start SumatraPDF again
-• Re-download SumatraPDF from the official website
+• Add an exclusion for the SteadfastPDF folder and %%LocalAppData%%\SteadfastPDF-data
+• Temporarily disable real-time antivirus protection, then start SteadfastPDF again
+• Re-download SteadfastPDF from the official website
 
 For more information see <a href="%s">Failed to load libsumatrapdf.dll</a>.)",
             (int)err, kFailedToLoadURL());

@@ -79,7 +79,7 @@ extern StrVec gDdeOpenOnStartup;
 #if OS_WIN
 // ng: orig's DDE half of this file, Windows only. The commands, their grammar
 // and the WM_COPYDATA fast paths are orig's.
-constexpr const WCHAR* kSumatraDdeServer = L"SUMATRA";
+constexpr const WCHAR* kSumatraDdeServer = L"STEADFAST";
 constexpr const WCHAR* kSumatraDdeTopic = L"control";
 
 // WM_COPYDATA magic numbers (in COPYDATASTRUCT::dwData):

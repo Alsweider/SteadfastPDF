@@ -2238,7 +2238,7 @@ static gp::El* BuildCanvas(ShellView* self, gp::Ctx* cx, bool overlayUp) {
             canvas->Child(gp::TextEl(cx->a, GpuiDup(cx->a, msg))->Font(16)->Fg(th.foreground));
             return canvas;
         }
-        canvas->Child(gp::TextEl(cx->a, GStrL("SumatraPDF is a PDF reader"))->Font(16)->Fg(th.mutedFg));
+        canvas->Child(gp::TextEl(cx->a, GStrL("SteadfastPDF is a PDF reader"))->Font(16)->Fg(th.mutedFg));
         return canvas;
     }
     TempStr s = fmt("%s", tab->GetTabTitle());
@@ -4103,7 +4103,7 @@ MainWindow* AppShellCreateWindow(gp::App* app, int dipW, int dipH, bool hiddenUn
     opts.show = !hiddenUntilReady;
     ui->hiddenUntilReady = hiddenUntilReady;
     ui->hiddenSince = gp::TimeNow();
-    gp::Window* gw = gp::WindowOpenView(app, GStrL("SumatraPDF"), dipW, dipH, ui->view.id, opts);
+    gp::Window* gw = gp::WindowOpenView(app, GStrL("SteadfastPDF"), dipW, dipH, ui->view.id, opts);
     // wasm has one window: a browser tab has one canvas
     if (!gw) {
         logf("AppShellCreateWindow: gpui didn't open a window\n");

@@ -85,7 +85,7 @@ function setClipboard(value: string): void {
   }
 }
 
-const kCanvasClass = "SUMATRA_PDF_CANVAS";
+const kCanvasClass = "STEADFAST_PDF_CANVAS";
 const kAboutHoverClass = "SUMATRA_ABOUT_HOVER";
 const kHoverAttempts = 5;
 const kHoverAttemptMs = 2000;

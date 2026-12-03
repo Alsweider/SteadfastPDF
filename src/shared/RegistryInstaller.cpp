@@ -283,7 +283,7 @@ static void RegisterForOpenWith(InstallRegWriter& reg, Str installedExePath) {
         TempStr iconPath = fmt("%s,-%d", exePathQuoted, type.iconId);
 
         key = str::JoinTemp(progIDKey, StrL("\\Application"));
-        reg.String(key, StrL("ApplicationCompany"), StrL("Krzysztof Kowalczyk"));
+        reg.String(key, StrL("ApplicationCompany"), StrL(kPublisherStr));
         reg.String(key, StrL("ApplicationName"), StrL(kAppName));
 
         key = str::JoinTemp(progIDKey, StrL("\\DefaultIcon"));

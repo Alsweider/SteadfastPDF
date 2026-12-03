@@ -22,7 +22,7 @@ import { enumWindows, getClassName, postMessage, WM_KEYDOWN, WM_LBUTTONDOWN, WM_
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const VK_ESCAPE = 0x1b;
 const MENU_CLASS = "#32768";
-const FRAME_CLASS = "SUMATRA_PDF_FRAME";
+const FRAME_CLASS = "STEADFAST_PDF_FRAME";
 const TOOLBAR_CLASS = "SUMATRA_VIRT_TOOLBAR";
 
 const SETTINGS = `UiLanguage = en

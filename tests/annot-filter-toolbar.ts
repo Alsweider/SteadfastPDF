@@ -46,7 +46,7 @@ import {
 
 const TOOLBAR_CLASS = "SUMATRA_VIRT_TOOLBAR";
 const FLOAT_CLASS = "SUMATRA_ANNOT_FILTER_WND";
-const CANVAS_CLASS = "SUMATRA_PDF_CANVAS";
+const CANVAS_CLASS = "STEADFAST_PDF_CANVAS";
 
 type FilterState = {
   floatVisible: boolean;

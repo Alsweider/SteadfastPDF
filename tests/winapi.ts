@@ -2985,9 +2985,9 @@ const ddeml = IS_WIN
     })
   : null;
 
-// Sends one XTYP_REQUEST for `item` to the SUMATRA / control DDE server and
+// Sends one XTYP_REQUEST for `item` to the STEADFAST / control DDE server and
 // returns the answer, or null if there is no server or it doesn't answer.
-export function ddeRequest(item: string, service = "SUMATRA", topic = "control"): string | null {
+export function ddeRequest(item: string, service = "STEADFAST", topic = "control"): string | null {
   if (!ddeml) {
     return null;
   }

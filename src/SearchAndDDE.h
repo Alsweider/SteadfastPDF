@@ -1,7 +1,7 @@
 /* Copyright 2022 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-constexpr const WCHAR* kSumatraDdeServer = L"SUMATRA";
+constexpr const WCHAR* kSumatraDdeServer = L"STEADFAST";
 constexpr const WCHAR* kSumatraDdeTopic = L"control";
 
 struct Gfx;

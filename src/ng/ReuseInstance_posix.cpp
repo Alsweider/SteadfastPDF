@@ -75,7 +75,7 @@ static TempStr InstanceSocketPathTemp() {
         return {};
     }
     TempStr id = str::JoinTemp(GetSelfExePathTemp(), StrL("|"), GetAppDataDirTemp());
-    return fmt("%s/SumatraPDF-%08x.sock", dir, MurmurHash2(id));
+    return fmt("%s/SteadfastPDF-%08x.sock", dir, MurmurHash2(id));
 }
 
 static bool SocketAddr(Str path, sockaddr_un* addr) {

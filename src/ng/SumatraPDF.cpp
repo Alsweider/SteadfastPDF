@@ -3662,7 +3662,7 @@ static void SaveCurrentFileAs(MainWindow* win) {
 // --- rename / delete / shortcut / cached files (orig SumatraPDF.cpp) -------
 
 // orig keeps its caches (the local cbx copies, the open-cache, the EUTL trust
-// list) in <local appdata>/SumatraPDF-data. ng: the app data directory is
+// list) in <local appdata>/SteadfastPDF-data. ng: the app data directory is
 // already that - or the exe's directory in portable mode - so they go in a
 // "data" subdirectory of it
 TempStr GetSumatraDataDirTemp() {
@@ -7811,7 +7811,7 @@ static HWND FindExistingSumatraProcessHwnd(HANDLE* hMutex, bool* openInNewWindow
     TempStr combinedPath = str::JoinTemp(GetSelfExePathTemp(), StrL("|"), GetAppDataDirTemp());
     str::ToLowerInPlace(combinedPath);
     u32 hash = MurmurHash2(combinedPath);
-    TempStr mapId = fmt("SumatraPDF-%08x", hash);
+    TempStr mapId = fmt("SteadfastPDF-%08x", hash);
 
     int retriesLeft = 3;
 Retry:

@@ -132,7 +132,7 @@ Str BuildIdOfAppExe() {
 }
 
 TempStr GetWebViewDataDirTemp() {
-    TempStr dir = path::JoinTemp(GetAppDataDirTemp(), StrL("SumatraPDF-data"));
+    TempStr dir = path::JoinTemp(GetAppDataDirTemp(), StrL("SteadfastPDF-data"));
     char id[7] = "000000";
     Str buildId = BuildIdOfAppExe();
     if (buildId) {

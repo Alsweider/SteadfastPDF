@@ -30,7 +30,7 @@ static bool IsOtherSumatraProcessRunning() {
     if (cached >= 0) {
         return cached != 0;
     }
-    HANDLE h = CreateMutexW(nullptr, TRUE, L"SumatraPDF-ng-GlobalHotkeys");
+    HANDLE h = CreateMutexW(nullptr, TRUE, L"SteadfastPDF-ng-GlobalHotkeys");
     cached = (h && GetLastError() == ERROR_ALREADY_EXISTS) ? 1 : 0;
     return cached != 0;
 }

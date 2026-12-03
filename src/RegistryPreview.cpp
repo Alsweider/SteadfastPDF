@@ -246,7 +246,7 @@ void SetPdfPreviewLoggingEnabled(bool enable) {
 }
 
 // Per-build data dir of the SumatraPDF.exe next to this module, the same one
-// GetSumatraBuildSpecificDirTemp picks (...\SumatraPDF-data\<build id prefix>),
+// GetSumatraBuildSpecificDirTemp picks (...\SteadfastPDF-data\<build id prefix>),
 // so logs land next to its crashinfo/logs.
 TempStr GetPdfPreviewLogDirTemp() {
     TempStr exeDir = GetSelfExeDirTemp();
@@ -264,7 +264,7 @@ TempStr GetPdfPreviewLogDirTemp() {
     if (len(local) == 0) {
         return {};
     }
-    TempStr dir = path::JoinTemp(local, StrL("SumatraPDF-data"));
+    TempStr dir = path::JoinTemp(local, StrL("SteadfastPDF-data"));
     return path::JoinTemp(dir, Str(id));
 }
 

@@ -488,8 +488,8 @@ export async function killAndWait(proc: Bun.Subprocess): Promise<void> {
 
 // ng's frame is gpui's window. Tests import this binding, so the assignment
 // is visible to them.
-export let FRAME_CLASS = USE_NG ? "GpuiSystemMonitor" : "SUMATRA_PDF_FRAME";
-export const CANVAS_CLASS = "SUMATRA_PDF_CANVAS";
+export let FRAME_CLASS = USE_NG ? "GpuiSystemMonitor" : "STEADFAST_PDF_FRAME";
+export const CANVAS_CLASS = "STEADFAST_PDF_CANVAS";
 
 // -window-pos for the right half of the screen (see testWindowPos)
 export function windowPosArgs(): string[] {
@@ -659,7 +659,7 @@ export async function waitForDocument(pid: number, timeoutMs = 12000): Promise<n
   return frame;
 }
 
-// the main SUMATRA_PDF_FRAME window of a process (0 on timeout)
+// the main STEADFAST_PDF_FRAME window of a process (0 on timeout)
 export function waitForFrame(pid: number, timeoutMs = 12000): Promise<number> {
   return waitForTopWindow(pid, FRAME_CLASS, timeoutMs);
 }
