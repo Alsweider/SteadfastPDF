@@ -2,6 +2,7 @@
    License: Simplified BSD (see COPYING.BSD) */
 
 #include "base/Base.h"
+#include "Version.h"
 #include "base/Dict.h"
 #include "base/LzmaSimpleArchive.h"
 #include "EmbeddedResources.h"
@@ -446,6 +447,37 @@ bool Translations_UnitTestLookup() {
 }
 #endif
 
+// Str Tr(Str s) {
+//    return trans::GetTranslation(s);
+// }
+
+// SteadfastPDF: texts that name the program show our name. English keys and
+// translations stay as in the original, so new upstream strings need no
+// change here. The few distinct strings are kept for good because callers
+// hold on to the returned Str.
+static Str gBrandSrc[160];
+static Str gBrandDst[160];
+static int gBrandCount = 0;
+
+static Str BrandTr(Str s) {
+    Str orig = StrL("SumatraPDF");
+    if (!str::Contains(s, orig)) {
+        return s;
+    }
+    for (int i = 0; i < gBrandCount; i++) {
+        if (str::Eq(gBrandSrc[i], s)) {
+            return gBrandDst[i];
+        }
+    }
+    if (gBrandCount >= dimofi(gBrandSrc)) {
+        return s;
+    }
+    TempStr replaced = str::ReplaceTemp(s, orig, StrL(kAppName));
+    str::ReplaceWithCopy(&gBrandSrc[gBrandCount], s);
+    str::ReplaceWithCopy(&gBrandDst[gBrandCount], replaced);
+    return gBrandDst[gBrandCount++];
+}
+
 Str Tr(Str s) {
-    return trans::GetTranslation(s);
+    return BrandTr(trans::GetTranslation(s));
 }
