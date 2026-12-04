@@ -1693,6 +1693,12 @@ const globalPrefs: Field[] = [
     "number of minutes between automatic saves of the reading progress and open documents; 0 disables automatic saves",
   ).ver("3.7"),
   field(
+    "CreateSettingsBackup",
+    Bool,
+    true,
+    "if true, create an atomic .bak backup of the settings file before saving changes",
+  ),
+  field(
     "KeepMissingSessionTabs",
     Bool,
     true,
@@ -2709,6 +2715,7 @@ const globalPrefsLayout = [
   "RememberStatePerDocument",
   "RestoreSession",
   "SaveSessionInterval",
+  "CreateSettingsBackup",
   "KeepMissingSessionTabs",
   "ReuseInstance",
   "OpenOnOtherDesktop",

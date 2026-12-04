@@ -614,6 +614,14 @@ static bool SaveSettings(bool force) {
     }
 
     WatchedFileSetIgnore(gWatchedSettingsFile, true);
+
+    if (gSettings->createSettingsBackup && !missing && prevPrefs.len > 0) {
+        TempStr backupPath = str::JoinTemp(path, StrL(".bak"));
+        if (!file::WriteFileAtomic(backupPath, prevPrefs)) {
+            logf("Failed to create settings backup\n");
+        }
+    }
+
     bool ok = file::WriteFileAtomic(path, prefs);
     if (ok) {
         RememberLastSavedPrefs(prefs);
