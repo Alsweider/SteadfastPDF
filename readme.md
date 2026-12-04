@@ -4,7 +4,7 @@
 
 SteadfastPDF is an independently maintained fork of SumatraPDF, a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM, XPS, DjVu) reader for Windows under (A)GPLv3 license, with some code under BSD license (see AUTHORS).
 
-Download: [Latest pre-release](https://github.com/Alsweider/SteadfastPDF/releases/latest)
+Download: **[Latest pre-release](https://github.com/Alsweider/SteadfastPDF/releases/latest)**
 
 ### Key Features
 
