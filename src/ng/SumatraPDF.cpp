@@ -144,6 +144,7 @@
 #include "AIChatPanel.h"
 #include "SimpleBrowserWindow.h"
 #include "PdfTools.h"
+#include "shared/PdfToolsCommon.h"
 #include "Print.h"
 #include "PrintWin11.h"
 #include "TextViewWnd.h"
@@ -2033,6 +2034,8 @@ static MainWindow* LoadDocumentFinish(MainWindow* win, Str fullPath, DocControll
     // controller is swapped
     WindowTab* reuseTab = win->CurrentTab();
     bool replaceDoc = reuse == LoadReuse::CurrentTab && reuseTab && !reuseTab->IsNonDocumentTab();
+    bool reloading = gSettings->showAnnotationWindowOnOpen && replaceDoc && reuseTab->IsDocLoaded() &&
+                     path::IsSame(reuseTab->filePath, fullPath);
     if (replaceDoc || HomeTabToReuse(win)) {
         HideFindBar(win);
         HideSelectionToolbar(win);
@@ -2052,6 +2055,9 @@ static MainWindow* LoadDocumentFinish(MainWindow* win, Str fullPath, DocControll
         win->currentTabTemp = nullptr;
         DeleteControllerAsync(prev);
         reuseTab->SetFilePath(fullPath);
+        delete reuseTab->ocrBatchReport;
+        reuseTab->ocrBatchReport = nullptr;
+        VecReset(reuseTab->autoOcrAttempted);
         reuseTab->ctrl = ctrl;
         // a Discard answered for the previous document doesn't cover this one
         reuseTab->askedToSaveAnnotations = false;
@@ -2311,6 +2317,9 @@ static MainWindow* LoadDocumentFinish(MainWindow* win, Str fullPath, DocControll
     }
     StartPendingSearch(win);
     AppShellInvalidate(win);
+    if (!reloading) {
+        StartAutoOpenAnnotList(tab);
+    }
     return win;
 }
 
@@ -4802,7 +4811,7 @@ static bool PanelContentAvailable(MainWindow* win, SidebarContent content) {
     if (content == SidebarContent::Thumbnails) {
         return win->AsFixed() != nullptr;
     }
-    return win->ctrl && win->ctrl->HasToc();
+    return HasTocForTab(win->CurrentTab());
 }
 
 void SetSidebarVisibility(MainWindow* win, bool tocVisible, bool showFavorites, SidebarResizeFrame resizeFrame) {
@@ -6100,7 +6109,7 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             if (!tab) {
                 break;
             }
-            if (TtsIsSpeaking()) {
+            if (ReadAloudIsPlaying()) {
                 ReadAloudStopRememberPos();
                 ToolbarUpdateStateForWindow(win, true);
             } else if (CanContinueReadAloud(tab)) {
@@ -6118,7 +6127,7 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
         }
 
         case CmdContinueReadAloud: {
-            if (!TtsIsSpeaking()) {
+            if (!ReadAloudIsPlaying()) {
                 ReadAloudContinueInTab(tab);
             }
             break;
@@ -6758,6 +6767,21 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
 
         case CmdTrimPagesToSelection:
             TrimPagesToSelection(win);
+            break;
+        case CmdBatchCropPages:
+            CropPagesToSelection(win, CropSelectionScope::Batch);
+            break;
+        case CmdAddPdfBookmark:
+            RunPdfBookmarkCommand(win, nullptr, cmdId);
+            break;
+        case CmdCropCurrentPage:
+            CropPagesToSelection(win, CropSelectionScope::CurrentPage);
+            break;
+        case CmdLockSelectionRatio:
+            win->lockSelectionRatio = !win->lockSelectionRatio;
+            break;
+        case CmdToggleCropPreview:
+            ToggleCropPreview(win);
             break;
 
         case CmdShowWholePages:
@@ -7420,6 +7444,42 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             CopySelectionAsImage(win);
             break;
 
+        case CmdCopyTextFromScannedRegion:
+            CopyScannedRegionText(win, GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdRecognizeTextOnPage:
+            RecognizeTextOnPage(win, GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdRedoPageOcr:
+            RedoPageOcr(win, GetCommandStringArg(cmd, kCmdArgOcrPages, {}),
+                        GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdRecognizeTextRange:
+            RecognizeTextRange(win, GetCommandStringArg(cmd, kCmdArgOcrPages, {}),
+                               GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdToggleAutoOcr:
+            ToggleAutoOcr(win);
+            break;
+        case CmdSearchScannedPages:
+            SearchScannedPages(win);
+            break;
+        case CmdChooseOcrLanguage:
+            ShowOcrLanguageDialog(win);
+            break;
+        case CmdChooseOcrEngine:
+            ShowOcrEngineDialog(win);
+            break;
+        case CmdOcrLanguageSetup:
+            ShowOcrLanguageSetup(win, GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdCancelPageOcr:
+            CancelPageOcr(win);
+            break;
+        case CmdShowOcrResults:
+            ShowOcrResultsDialog(win);
+            break;
+
         case CmdTranslateSelection:
             ShowSelectionTranslateDialog(tab, TranslateEngine::Default);
             break;
@@ -7558,6 +7618,14 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
 
         case CmdPdfCompress:
             ShowPdfCompressDialog(win);
+            break;
+
+        case CmdAdjustPdfPages:
+            ShowPdfAdjustDialog(win);
+            break;
+
+        case CmdSaveSearchablePdf:
+            ShowSearchablePdfDialog(win);
             break;
 
         case CmdPdfWatermark:
@@ -8487,6 +8555,9 @@ int GpuiMain(int argc, char** argv) {
     // LoadSettings() already built the accelerator table (orig's WinMain does
     // not build it either); building it twice trips ReportIf(gAccels)
     DetectExternalViewers();
+    if (!gPluginMode && !gFlags->quickLook) {
+        StartOcrDiscovery();
+    }
     FileWatcherInit();
     RunAsync(MkFunc0Void(DeleteStaleDviCache), StrL("DeleteStaleDviCache"));
     RunAsync(MkFunc0Void(DeleteStaleCajCache), StrL("DeleteStaleCajCache"));
@@ -8571,6 +8642,7 @@ int GpuiMain(int argc, char** argv) {
     StopInstanceServer();
 #endif
     StopUiHangDetector();
+    StopOcrDiscovery();
     SavePerfLog();
     UnregisterSettingsForFileChanges();
     ShutdownWin11Printing();

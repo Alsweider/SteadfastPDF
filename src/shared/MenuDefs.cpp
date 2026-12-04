@@ -264,6 +264,10 @@ MenuDef menuDefShow[] = {
         CmdToggleHighlightFormFields,
     },
     {
+        TrN("Citation Hover"),
+        CmdToggleHoverPreview,
+    },
+    {
         TrN("Transparency Gri&d"),
         CmdToggleTransparencyGrid,
     },
@@ -376,6 +380,10 @@ MenuDef menuDefTrim[] = {
         TrN("Trim Pages to Selection"),
         CmdTrimPagesToSelection,
     },
+    {TrN("Crop Pages To Selection..."), CmdBatchCropPages},
+    {TrN("Crop This Page To Selection"), CmdCropCurrentPage},
+    {TrN("Lock Selection Aspect Ratio"), CmdLockSelectionRatio},
+    {TrN("Preview Crops"), CmdToggleCropPreview},
     {
         TrN("Show Whole Pages"),
         CmdShowWholePages,
@@ -515,11 +523,41 @@ MenuDef menuDefGoTo[] = {
         CmdFindFirst,
     },
     {
+        TrN("Auto OCR"),
+        CmdToggleAutoOcr,
+    },
+    {
+        TrN("Search Scanned Pages"),
+        CmdSearchScannedPages,
+    },
+    {
+        TrN("Choose OCR Language..."),
+        CmdChooseOcrLanguage,
+    },
+    {
         {},
         0,
     },
 };
 //] ACCESSKEY_GROUP GoTo Menu
+
+MenuDef menuDefOcr[] = {
+    {TrN("Auto OCR"), CmdToggleAutoOcr},
+    {TrN("Search Scanned Pages"), CmdSearchScannedPages},
+    {StrL(kMenuSeparator), 0},
+    {TrN("Copy Text from Scanned Region"), CmdCopyTextFromScannedRegion},
+    {TrN("Recognize Text on This Page"), CmdRecognizeTextOnPage},
+    {TrN("Recognize Text on Pages..."), CmdRecognizeTextRange},
+    {TrN("Redo OCR on This Page"), CmdRedoPageOcr},
+    {TrN("Cancel Page OCR"), CmdCancelPageOcr},
+    {TrN("View OCR Results..."), CmdShowOcrResults},
+    {TrN("Save as Searchable PDF..."), CmdSaveSearchablePdf},
+    {StrL(kMenuSeparator), 0},
+    {TrN("Choose OCR Language..."), CmdChooseOcrLanguage},
+    {TrN("Choose OCR Engine..."), CmdChooseOcrEngine},
+    {TrN("OCR Language Setup..."), CmdOcrLanguageSetup},
+    {{}, 0},
+};
 
 //[ ACCESSKEY_GROUP Zoom Menu
 MenuDef menuDefZoom[] = {
@@ -655,6 +693,14 @@ MenuDef menuDefSettings[] = {
     {
         TrN("Change Language..."),
         CmdChangeLanguage,
+    },
+    {
+        TrN("Choose OCR Engine..."),
+        CmdChooseOcrEngine,
+    },
+    {
+        TrN("OCR Language Setup..."),
+        CmdOcrLanguageSetup,
     },
     {
         TrN("&Theme"),
@@ -892,6 +938,10 @@ MenuDef menuDefSelection[] = {
         CmdCopySelectionAsImage,
     },
     {
+        TrN("Copy Text from Scanned Region"),
+        CmdCopyTextFromScannedRegion,
+    },
+    {
         TrN("&Save as Image..."),
         CmdSaveSelectionAsImage,
     },
@@ -911,6 +961,9 @@ MenuDef menuDefSelection[] = {
         TrN("&Trim Pages to Selection"),
         CmdTrimPagesToSelection,
     },
+    {TrN("Crop Pages To Selection..."), CmdBatchCropPages},
+    {TrN("Crop This Page To Selection"), CmdCropCurrentPage},
+    {TrN("Lock Selection Aspect Ratio"), CmdLockSelectionRatio},
     {
         TrN("Count &Words"),
         CmdCountWords,
@@ -951,6 +1004,10 @@ MenuDef menuDefMainSelection[] = {
     {
         TrN("&Copy to Clipboard"),
         CmdCopySelection,
+    },
+    {
+        TrN("Show Selected Te&xt"),
+        CmdShowSelectedText,
     },
     {
         TrN("&Translate With"),
@@ -1304,6 +1361,10 @@ MenuDef menuDefDocumentOperations[] = {
         CmdPdfAddPageNumbers,
     },
     {
+        TrN("Adjust PDF Pages..."),
+        CmdAdjustPdfPages,
+    },
+    {
         TrN("Insert Image..."),
         CmdInsertImage,
     },
@@ -1580,6 +1641,14 @@ MenuDef menuDefContextToc[] = {
         StrL("Remove from favorites"),
         CmdFavoriteDel,
     },
+    {StrL(kMenuSeparator), 0},
+    {TrN("Add PDF Bookmark..."), CmdAddPdfBookmark},
+    {TrN("Add Child Bookmark..."), CmdAddPdfBookmarkChild},
+    {TrN("Rename Bookmark..."), CmdRenamePdfBookmark},
+    {TrN("Set Bookmark To Current Page"), CmdSetPdfBookmarkPage},
+    {TrN("Move Bookmark Up"), CmdMovePdfBookmarkUp},
+    {TrN("Move Bookmark Down"), CmdMovePdfBookmarkDown},
+    {TrN("Delete Bookmark"), CmdDeletePdfBookmark},
     {
         {},
         0,

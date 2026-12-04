@@ -1929,6 +1929,12 @@ const globalPrefs: Field[] = [
     'if true, show a tip when hovering an annotation (e.g. "Highlight annotation. Ctrl+click to edit.")',
   ).ver("3.7"),
   field(
+    "ShowAnnotationWindowOnOpen",
+    Bool,
+    false,
+    "if true, open the Find Annotation window when opening a PDF that has annotations to list",
+  ).ver("3.7"),
+  field(
     "ShowFileNavigateHint",
     Bool,
     true,
@@ -2041,6 +2047,26 @@ const globalPrefs: Field[] = [
       "default) disables the popup; set a positive value like 300 to enable it",
   ).ver("3.7"),
   field(
+    "OfficeUseExternalConverter",
+    Bool,
+    false,
+    "on Windows, allow Office automation to open DOC, WPS, PPT and DPS files and to preserve slide layout when opening PPTX files. Uses installed Microsoft Office or WPS Office. PPTX still opens with MuPDF if conversion is unavailable.",
+  ).ver("3.7"),
+  field(
+    "OcrEngine",
+    Str,
+    "auto",
+    "OCR engine for pages, rectangular selections and searchable PDF copies. Auto uses the system engine when it supports the requested language, and Tesseract otherwise. Windows and mac require their respective platforms. RapidOCR and PaddleOCR use an installed Python environment.",
+  )
+    .enum(["auto", "tesseract", "windows", "mac", "rapidocr", "paddleocr"])
+    .ver("3.7"),
+  field(
+    "OcrLanguage",
+    Str,
+    "eng",
+    "default language for OCR on pages, rectangular selections, Find and searchable PDF copies. Choose an installed language from the OCR language picker or enter a code. Join codes with + for engines that support multiple languages.",
+  ).ver("3.7"),
+  field(
     "ReadAloudVoiceId",
     Str,
     null,
@@ -2050,7 +2076,13 @@ const globalPrefs: Field[] = [
     "ReadAloudSpeed",
     Float,
     1,
-    "playback speed multiplier for Read Aloud text-to-speech (0.5 .. 3.0), 1 is normal speed; can also be changed from the Read Aloud playback bar",
+    "playback speed multiplier for Read Aloud (0.5 to 3.5), 1 is normal speed; can also be changed from the Read Aloud playback bar",
+  ).ver("3.7"),
+  field(
+    "ReadAloudUseEpubNarration",
+    Bool,
+    true,
+    "on Windows, use an EPUB book's recorded narration when available. Set to false to use text-to-speech for the whole book. Reading a selection always uses text-to-speech.",
   ).ver("3.7"),
   field(
     "ReadAloudSentenceColor",
@@ -2456,6 +2488,18 @@ const globalPrefs: Field[] = [
     false,
     "if true, the Annotations window shows the selected annotation's note under the list",
   ).ver("3.7"),
+  field(
+    "AnnotationsWindowExpanded",
+    Bool,
+    false,
+    "if true, the Annotations window shows every annotation expanded: author, date and the full comment",
+  ).ver("3.7"),
+  field(
+    "AnnotationsWindowNoteLines",
+    Int,
+    6,
+    "height of the note preview under the Annotations window's list, in text lines; drag its top edge to change it",
+  ).ver("3.7"),
   compactStruct("HelpWindowPos", windowPos, "position/size of the in-app Help: Manual window")
     .structName("Rect")
     .ver("3.7")
@@ -2650,6 +2694,7 @@ const globalPrefsLayout = [
   "ScrollEdgeTurnsPage",
   "ShowDocumentFocusIndicator",
   "ShowAnnotationNotification",
+  "ShowAnnotationWindowOnOpen",
   "ShowFileNavigateHint",
   "ShowAnnotationAuthorInTooltip",
   "ShowTocPageNumbers",

@@ -60,6 +60,11 @@ SeqStrings AnnotEditorLineEndingStyles();
 // the command palette show for one annotation
 TempStr AnnotationListRowTextTemp(Annotation*);
 
+// Expanded annotation list rows (AnnotationsWindowExpanded), pre-DpiScale
+constexpr int kExpandedRowPadX = 6;
+constexpr int kExpandedRowPadY = 4;
+constexpr int kExpandedTextGap = 2;
+
 #if OS_WIN
 void RepositionAnnotEditToolbar(MainWindow*);
 void RepositionFreeTextInPlaceEdit(MainWindow*);
@@ -68,6 +73,9 @@ void FreeTextInPlaceEditCanvasPainted(MainWindow* win);
 TempStr FreeTextInPlaceEditStateTemp(MainWindow*);
 void DrawAnnotationListRow(Gfx*, PlatformFont*, Rect, Annotation*, const StrVec& filterWords, Vec<u8>& hlScratch,
                            Color colBg, Color colText, bool selected);
+int MeasureAnnotListRowExpanded(PlatformFont*, int dx, Annotation*);
+void DrawAnnotListRowExpanded(Gfx*, PlatformFont*, Rect, Annotation*, const StrVec& filterWords, Vec<u8>& hlScratch,
+                              Color colBg, Color colText, bool selected);
 void UpdateAnnotationHoverOverlay(MainWindow*);
 void RepositionAnnotationHoverOverlay(MainWindow*);
 #endif

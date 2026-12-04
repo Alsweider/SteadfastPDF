@@ -958,6 +958,26 @@ struct Settings {
     // from numbered headings in its text (Generate Table Of Contents
     // command does it on demand)
     bool autoGenerateTOC;
+    // on Windows, allow Office automation to open DOC, WPS, PPT and DPS
+    // files and to preserve slide layout when opening PPTX files. Uses
+    // installed Microsoft Office or WPS Office. PPTX still opens with
+    // MuPDF if conversion is unavailable.
+    bool officeUseExternalConverter;
+    // OCR engine for pages, rectangular selections and searchable PDF
+    // copies. Auto uses the system engine when it supports the requested
+    // language, and Tesseract otherwise. Windows and mac require their
+    // respective platforms. RapidOCR and PaddleOCR use an installed Python
+    // environment.
+    Str ocrEngine;
+    // default language for OCR on pages, rectangular selections, Find and
+    // searchable PDF copies. Choose an installed language from the OCR
+    // language picker or enter a code. Join codes with + for engines that
+    // support multiple languages.
+    Str ocrLanguage;
+    // on Windows, use an EPUB book's recorded narration when available.
+    // Set to false to use text-to-speech for the whole book. Reading a
+    // selection always uses text-to-speech.
+    bool readAloudUseEpubNarration;
     // if false, lines in documents are drawn one pixel wide, whatever
     // their width, like Acrobat's Line Weights turned off. Only on screen.
     // Toggle with CmdToggleLineWeights
@@ -972,6 +992,12 @@ struct Settings {
     // if true, the Annotations window shows the selected annotation's note
     // under the list
     bool annotationsWindowShowNote;
+    // if true, the Annotations window shows every annotation expanded:
+    // author, date and the full comment
+    bool annotationsWindowExpanded;
+    // height of the note preview under the Annotations window's list, in
+    // text lines; drag its top edge to change it
+    int annotationsWindowNoteLines;
     // zoom levels which zooming steps through in addition to Fit Page and
     // Fit Width. The largest value is also the highest zoom that can be
     // set at all, so listing levels above 6400 (up to 1000000) is how you
@@ -1165,9 +1191,8 @@ struct Settings {
     // (citation entry, figure, footnote) appears. -1 (the default)
     // disables the popup; set a positive value like 300 to enable it
     int citationHoverDelay;
-    // playback speed multiplier for Read Aloud text-to-speech (0.5 ..
-    // 3.0), 1 is normal speed; can also be changed from the Read Aloud
-    // playback bar
+    // playback speed multiplier for Read Aloud (0.5 to 3.5), 1 is normal
+    // speed; can also be changed from the Read Aloud playback bar
     float readAloudSpeed;
     // color of the line Read Aloud draws under the sentence being read
     // (beside it in vertical text)
@@ -1425,6 +1450,9 @@ struct Settings {
     // if true, show a tip when hovering an annotation (e.g. "Highlight
     // annotation. Ctrl+click to edit.")
     bool showAnnotationNotification;
+    // if true, open the Find Annotation window when opening a PDF that has
+    // annotations to list
+    bool showAnnotationWindowOnOpen;
     // if true, going on at the end of a document (next page, Page Down,
     // Space) offers the next file in the folder, and going on again opens
     // it. Closing the hint sets it to false

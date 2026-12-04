@@ -414,6 +414,10 @@ function sumatrapdf_files()
     "NavFilesInFolderCommon.*",
     "Notifications.*",
     "NotificationsCommon.*",
+    "Ocr.h",
+    "OcrCache.*",
+    "OcrExternal.cpp",
+    "Ocr_win.cpp",
     "PdfSync.*",
     "PdfTools.*",
     "PdfToolsCommon.*",
@@ -646,6 +650,7 @@ function engines_files()
     "EngineBase.*",
     "CachedObjects.*",
     "EngineCreate.*",
+    "OfficeConvert_win.cpp",
     "EngineDjvuDec.*",
     "EngineEbook.*",
     "EngineImages.*",
@@ -1189,6 +1194,7 @@ function tesseract_files()
 end
 
 function leptonica_files()
+  files { "src/mupdf/ocr-orientation.c" }
   files { "ext/leptonica/src/*.h" }
   files { "ext/mupdf/source/fitz/leptonica-wrap.c" }
   files_in_dir("ext/leptonica/src", {
@@ -1248,6 +1254,7 @@ function leptonica_files()
     "fhmtauto.c",
     "fhmtgenlow.1.c",
     "fmorphauto.c",
+    "flipdetect.c",
     "fmorphgen.1.c",
     "fmorphgenlow.1.c",
     "fpix1.c",

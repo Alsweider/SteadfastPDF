@@ -24,12 +24,199 @@
 #include "Accelerators.h"
 #include "Theme.h"
 #include "FilterUtil.h"
+#include "PagePosition.h"
 #include "TableOfContents.h"
 #include "TableOfContentsCommon.h"
+#include "SumatraDialogs.h"
+#include "Toolbar.h"
+#include "Notifications.h"
 
 // When true, multi-highlight every TOC item that matches the current page
 // (issue #4642). Easy to flip for comparison with single-selection behavior.
 bool gShowAllMatchingTOC = true;
+
+static Kind kindTocFavorite = "TocFavorite";
+constexpr int kTocFavoritesGroupId = INT32_MIN;
+
+static bool IsTocFavorite(TocItem* item) {
+    return item && (item->id == kTocFavoritesGroupId || (item->dest && item->dest->GetKind() == kindTocFavorite));
+}
+
+static PdfBookmarkEdit BookmarkEditForCommand(int cmd) {
+    switch (cmd) {
+        case CmdAddPdfBookmarkChild:
+            return PdfBookmarkEdit::AddChild;
+        case CmdRenamePdfBookmark:
+            return PdfBookmarkEdit::Rename;
+        case CmdDeletePdfBookmark:
+            return PdfBookmarkEdit::Delete;
+        case CmdSetPdfBookmarkPage:
+            return PdfBookmarkEdit::SetPage;
+        case CmdMovePdfBookmarkUp:
+            return PdfBookmarkEdit::MoveUp;
+        case CmdMovePdfBookmarkDown:
+            return PdfBookmarkEdit::MoveDown;
+        default:
+            return PdfBookmarkEdit::Add;
+    }
+}
+
+bool IsPdfBookmarkCommand(int cmd) {
+    return cmd >= CmdAddPdfBookmark && cmd <= CmdMovePdfBookmarkDown;
+}
+
+bool CanEditPdfBookmark(MainWindow* win, TocItem* item, int cmd) {
+    WindowTab* tab = win ? win->CurrentTab() : nullptr;
+    int id = item && !IsTocFavorite(item) ? item->id : 0;
+    return tab && CanAccessDisk() && EngineCanEditBookmark(tab->GetEngine(), id, BookmarkEditForCommand(cmd));
+}
+
+struct PdfBookmarkInput {
+    WindowTab* tab;
+    EngineBase* engine;
+    PdfBookmarkEdit edit;
+    int id;
+    int page;
+    int revision;
+    ~PdfBookmarkInput() { SafeEngineRelease(&engine); }
+};
+
+static void ApplyPdfBookmarkInput(PdfBookmarkInput* data, Str title) {
+    AutoDelete cleanup(data);
+    WindowTab* tab = data->tab;
+    if (!IsWindowTabValid(tab) || !tab->win || tab != tab->win->CurrentTab() || tab->GetEngine() != data->engine ||
+        EnginePdfBookmarkRevision(data->engine) != data->revision) {
+        return;
+    }
+    PdfBookmarkEdit edit = data->edit;
+    if ((edit == PdfBookmarkEdit::Add || edit == PdfBookmarkEdit::AddChild || edit == PdfBookmarkEdit::Rename) &&
+        str::IsEmptyOrWhiteSpace(title)) {
+        return;
+    }
+    MainWindow* win = tab->win;
+    if (!EngineEditPdfBookmark(data->engine, data->id, edit, title, data->page)) {
+        ShowTemporaryNotification(win, Tr("Could not edit bookmark"), kNotif5SecsTimeOut);
+        return;
+    }
+    DisplayModel* dm = tab->AsFixed();
+    auto notify = [](DisplayModel* controller) { controller->cb->TocChanged(controller); };
+    EngineRefreshPdfBookmarks(data->engine, MkFunc0<DisplayModel>(notify, dm));
+    if (edit == PdfBookmarkEdit::Add) {
+        SetTocVisibility(win, true);
+    }
+    ToolbarUpdateStateForWindow(win, true);
+}
+
+void RunPdfBookmarkCommand(MainWindow* win, TocItem* item, int cmd) {
+    if (!CanEditPdfBookmark(win, item, cmd)) {
+        return;
+    }
+    WindowTab* tab = win->CurrentTab();
+    EngineBase* engine = tab->GetEngine();
+    auto edit = BookmarkEditForCommand(cmd);
+    int page = win->ctrl->CurrentPageNo();
+    int id = item && !IsTocFavorite(item) ? item->id : 0;
+    auto* data = new PdfBookmarkInput{tab, engine, edit, id, page, EnginePdfBookmarkRevision(engine)};
+    engine->AddRef();
+    if (edit == PdfBookmarkEdit::Add || edit == PdfBookmarkEdit::AddChild || edit == PdfBookmarkEdit::Rename) {
+        Str title = edit == PdfBookmarkEdit::Rename ? Tr("Rename bookmark") : Tr("Add PDF bookmark");
+        Str initial =
+            edit == PdfBookmarkEdit::Rename ? item->title : fmt(Tr("Page %s").s, win->ctrl->GetPageLabelTemp(page));
+        ShowDocumentTextDialog(win, title, Tr("Name"), initial, MkFunc1(ApplyPdfBookmarkInput, data));
+    } else {
+        ApplyPdfBookmarkInput(data, {});
+    }
+}
+
+struct TocFavoriteDest : IPageDestination {
+    Str storedPage;
+    PointF scrollPos;
+
+    TocFavoriteDest(Str storedPage, PointF scrollPos, int page)
+        : storedPage(str::Dup(storedPage)), scrollPos(scrollPos) {
+        kind = kindTocFavorite;
+        pageNo = page;
+    }
+
+    ~TocFavoriteDest() override { str::Free(storedPage); }
+};
+
+static FileState* TocFavoriteState(WindowTab* tab) {
+    return tab && tab->ctrl ? GetFavByFilePath(tab->ctrl->GetFilePath()) : nullptr;
+}
+
+bool HasTocForTab(WindowTab* tab) {
+    if (!tab || !tab->ctrl) {
+        return false;
+    }
+    if (tab->ctrl->HasToc()) {
+        return true;
+    }
+    FileState* fs = TocFavoriteState(tab);
+    return fs && len(*fs->favorites) > 0;
+}
+
+static TocItem* CopyTocItem(TocItem* item) {
+    auto* copy = AllocTocItem(nullptr, item->title, item->pageNo);
+    copy->loc = item->loc;
+    copy->id = item->id;
+    copy->fontFlags = item->fontFlags;
+    copy->color = item->color;
+    copy->dest = item->dest;
+    copy->destNotOwned = true;
+    copy->isOpenDefault = item->isOpenDefault;
+    copy->isOpenToggled = item->isOpenToggled;
+    return copy;
+}
+
+static void CopyTocChildren(TocItem* parent, TocItem* item, TocItem** next) {
+    for (; item; item = item->next) {
+        TocItem* copy = CopyTocItem(item);
+        copy->parent = parent;
+        *next = copy;
+        next = &copy->next;
+        CopyTocChildren(copy, item->child, &copy->child);
+    }
+}
+
+TocTree* LoadTocWithFavorites(WindowTab* tab) {
+    delete tab->tocWithFavorites;
+    tab->tocWithFavorites = nullptr;
+    TocTree* original = tab->ctrl ? tab->ctrl->GetToc() : nullptr;
+    FileState* fs = TocFavoriteState(tab);
+    if (!fs || len(*fs->favorites) == 0) {
+        return original;
+    }
+
+    TocItem* root = AllocTocItem(nullptr, {}, -1);
+    TocItem* group = AllocTocItem(nullptr, Tr("Favorites"), -1);
+    group->id = kTocFavoritesGroupId;
+    group->isOpenDefault = true;
+    root->child = group;
+    TocItem** next = &group->child;
+    for (Favorite* fav : *fs->favorites) {
+        int page = ParseStoredPagePos(fav->pageNo).pageNo;
+        TocItem* item = AllocTocItem(nullptr, FavReadableNameTemp(fav), page);
+        item->parent = group;
+        item->dest = new TocFavoriteDest(fav->pageNo, fav->scrollPos, page);
+        *next = item;
+        next = &item->next;
+    }
+    if (original && original->root) {
+        CopyTocChildren(nullptr, original->root->child, &group->next);
+    }
+    tab->tocWithFavorites = new TocTree(root);
+    return tab->tocWithFavorites;
+}
+
+bool FollowTocFavorite(MainWindow* win, IPageDestination* dest) {
+    if (!dest || dest->GetKind() != kindTocFavorite) {
+        return false;
+    }
+    auto* fav = (TocFavoriteDest*)dest;
+    ApplyFavoriteView(win, fav->storedPage, fav->scrollPos, true);
+    return true;
+}
 
 // Own a stable copy of the destination at post time. Engine-private kinds
 // that hold fz_outline/fz_link (mupdf) are converted to scrollTo with
@@ -39,6 +226,10 @@ IPageDestination* SnapshotDestForDeferredNav(IPageDestination* dest, int tocPage
         return nullptr;
     }
     Kind k = dest->GetKind();
+    if (k == kindTocFavorite) {
+        auto* fav = (TocFavoriteDest*)dest;
+        return new TocFavoriteDest(fav->storedPage, fav->scrollPos, tocPageNo);
+    }
     if (k == kindDestinationLaunchURL) {
         Str url = ((PageDestinationURL*)dest)->url;
         if (len(url) == 0) {
@@ -197,7 +388,7 @@ static bool IsScrollToLink(IPageDestination* link) {
         return false;
     }
     const auto* kind = link->GetKind();
-    return kind == kindDestinationScrollTo;
+    return kind == kindDestinationScrollTo || kind == kindTocFavorite;
 }
 
 // the bookmarks that point at pageNo, in tree order
@@ -376,12 +567,7 @@ TocItem* FilterTocItemRec(TocItem* item, const StrVec& words) {
         bool titleMatches = si->title && FilterMatches(si->title, words);
         if (titleMatches) {
             // keep this node; only fully-matching children stay nested under it
-            auto* copy = AllocTocItem(nullptr, si->title, si->pageNo);
-            copy->id = si->id;
-            copy->fontFlags = si->fontFlags;
-            copy->color = si->color;
-            copy->dest = si->dest;
-            copy->destNotOwned = true;
+            auto* copy = CopyTocItem(si);
             copy->isOpenDefault = true;
             copy->isOpenToggled = false;
             copy->child = filteredChildren;
@@ -506,7 +692,7 @@ TocItem* TreeItemForPageNo(TreeModel* tm, int pageNo) {
     int nItems = 0;
     for (TreeItem ti : TreeModelItems(tm)) {
         auto* tocItem = (TocItem*)ti;
-        if (!tocItem) {
+        if (!tocItem || IsTocFavorite(tocItem)) {
             continue;
         }
         if (!bestMatch) {

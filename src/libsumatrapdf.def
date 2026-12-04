@@ -193,6 +193,7 @@ EXPORTS
 	fz_outline_iterator_up
 	fz_outline_iterator_prev
 	fz_outline_iterator_insert
+	fz_outline_iterator_delete
 	fz_is_external_link
 
 	fz_load_page
@@ -219,6 +220,27 @@ EXPORTS
 	pdf_dict_put_array
 	pdf_dict_put_rect
 	pdf_array_get_real
+	pdf_array_push_real
+	pdf_to_rect
+	pdf_to_matrix
+	pdf_array_put_drop
+	pdf_to_real
+	fz_append_printf
+	fz_rectto
+	fz_clip_path
+	fz_pop_clip
+	fz_device_gray
+	fz_new_pixmap_from_page_contents
+	fz_set_pixmap_resolution
+	fz_new_pdfocr_band_writer
+	fz_new_pdfocr_band_writer_with_recognizer
+	sumatra_ocr_rotation
+	fz_pdfocr_band_writer_set_progress
+	fz_write_header
+	fz_write_band
+	fz_close_band_writer
+	fz_drop_band_writer
+	fz_new_buffer_from_page
 	pdf_annot_push_local_xref
 	pdf_annot_pop_local_xref
 	pdf_signature_byte_range
@@ -376,6 +398,7 @@ EXPORTS
 	fz_buffer_storage
 
 	fz_new_buffer
+	fz_append_data
 
 	fz_new_buffer_from_data
 
@@ -666,6 +689,7 @@ EXPORTS
 
 
 	fz_transform_point
+	fz_transform_quad
 
 
 
@@ -796,6 +820,7 @@ EXPORTS
 
 
 	fz_read_all
+	fz_read
 
 
 
@@ -831,6 +856,9 @@ EXPORTS
 
 
 	fz_open_archive_with_stream
+	fz_try_open_archive_entry
+	fz_epub_narration_archive
+	fz_epub_fragment_rects
 
 
 
@@ -843,6 +871,14 @@ EXPORTS
 
 
 	fz_parse_xml
+	fz_xml_root
+	fz_xml_find
+	fz_xml_find_down
+	fz_xml_find_next
+	fz_xml_find_down_match
+	fz_xml_find_dfs_top
+	fz_xml_find_next_dfs_top
+	fz_xml_att_eq
 
 
 	fz_xml_next
@@ -1255,6 +1291,8 @@ EXPORTS
 
 
 	pdf_new_xobject
+	pdf_new_sanitize_filter
+	pdf_filter_page_contents
 
 
 

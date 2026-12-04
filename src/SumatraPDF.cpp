@@ -55,6 +55,7 @@
 #include "Annotation.h"
 #include "FormFields.h"
 #include "PdfTools.h"
+#include "shared/PdfToolsCommon.h"
 #include "MergePdf.h"
 #include "ChmModel.h"
 #include "MarkdownModel.h"
@@ -828,8 +829,10 @@ static void UpdateSidebarDisplayState(WindowTab* tab, FileState* fs) {
     fs->showToc = tab->showToc;
     str::ReplaceWithCopy(&fs->sidebarView, SidebarViewToStr(tab->sidebarView));
     if (win->tocLoaded && IsCurrentTab(win, tab)) {
-        TocTree* tocTree = tab->ctrl->GetToc();
-        UpdateTocExpansionState(tab->tocState, win->tocTreeView, tocTree);
+        TocTree* tocTree = tab->currToc;
+        if (tocTree) {
+            UpdateTocExpansionState(tab->tocState, win->tocTreeView, tocTree);
+        }
     }
     *fs->tocState = tab->tocState;
 }
@@ -1120,6 +1123,7 @@ void ControllerCallbackHandler::RequestRendering(DisplayModel* dm, int pageNo) {
     if (dm->ShouldCacheRendering(pageNo)) {
         gRenderCache->RequestRendering(dm, pageNo);
     }
+    ScheduleAutoOcr(win, dm);
 }
 
 void ControllerCallbackHandler::RequestPredictiveRendering(DisplayModel* dm, int originPageNo, const int* pages,
@@ -2067,6 +2071,9 @@ static void ReplaceDocumentInCurrentTab(LoadArgs* args, DocController* ctrl, Fil
     AbortFinding(args->win, true);
 
     DocController* prevCtrl = win->ctrl;
+    delete tab->ocrBatchReport;
+    tab->ocrBatchReport = nullptr;
+    VecReset(tab->autoOcrAttempted);
     tab->ctrl = ctrl;
     win->ctrl = tab->ctrl;
     // a Discard answered for the previous document doesn't cover this one
@@ -3701,6 +3708,9 @@ MainWindow* LoadDocumentFinish(LoadArgs* args) {
         file::DeleteZoneIdentifier(fullPath);
     }
 
+    if (!lazyLoad) {
+        StartAutoOpenAnnotList(currTab);
+    }
     return win;
 }
 
@@ -4904,6 +4914,7 @@ void LoadModelIntoTab(WindowTab* tab) {
     }
     if (IsMainWindowValidAndNotClosing(win)) {
         ReadingAutoScrollSyncToTab(tab);
+        MaybeAutoOpenAnnotList(tab);
     }
 }
 
@@ -11402,6 +11413,21 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
         case CmdTrimPagesToSelection:
             TrimPagesToSelection(win);
             break;
+        case CmdBatchCropPages:
+            CropPagesToSelection(win, CropSelectionScope::Batch);
+            break;
+        case CmdAddPdfBookmark:
+            RunPdfBookmarkCommand(win, nullptr, cmdId);
+            break;
+        case CmdCropCurrentPage:
+            CropPagesToSelection(win, CropSelectionScope::CurrentPage);
+            break;
+        case CmdLockSelectionRatio:
+            win->lockSelectionRatio = !win->lockSelectionRatio;
+            break;
+        case CmdToggleCropPreview:
+            ToggleCropPreview(win);
+            break;
 
         case CmdShowWholePages:
             ShowWholePages(win);
@@ -11511,7 +11537,7 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
                 break;
             }
 
-            if (TtsIsSpeaking()) {
+            if (ReadAloudIsPlaying()) {
                 ReadAloudStopRememberPos();
                 ToolbarUpdateStateForWindow(win, true);
             } else if (CanContinueReadAloud(tab)) {
@@ -11529,7 +11555,7 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
         }
 
         case CmdContinueReadAloud: {
-            if (!TtsIsSpeaking()) {
+            if (!ReadAloudIsPlaying()) {
                 ReadAloudContinueInTab(tab);
             }
             break;
@@ -12135,6 +12161,14 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             ShowPdfCompressDialog(win);
             break;
 
+        case CmdAdjustPdfPages:
+            ShowPdfAdjustDialog(win);
+            break;
+
+        case CmdSaveSearchablePdf:
+            ShowSearchablePdfDialog(win);
+            break;
+
         case CmdPdfWatermark:
             ShowPdfWatermarkDialog(win);
             break;
@@ -12243,6 +12277,42 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
 
         case CmdSaveSelectionAsImage:
             ShowSaveSelectionAsImageDialog(win);
+            break;
+
+        case CmdCopyTextFromScannedRegion:
+            CopyScannedRegionText(win, GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdRecognizeTextOnPage:
+            RecognizeTextOnPage(win, GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdRedoPageOcr:
+            RedoPageOcr(win, GetCommandStringArg(cmd, kCmdArgOcrPages, {}),
+                        GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdRecognizeTextRange:
+            RecognizeTextRange(win, GetCommandStringArg(cmd, kCmdArgOcrPages, {}),
+                               GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdToggleAutoOcr:
+            ToggleAutoOcr(win);
+            break;
+        case CmdSearchScannedPages:
+            SearchScannedPages(win);
+            break;
+        case CmdChooseOcrLanguage:
+            ShowOcrLanguageDialog(win);
+            break;
+        case CmdChooseOcrEngine:
+            ShowOcrEngineDialog(win);
+            break;
+        case CmdOcrLanguageSetup:
+            ShowOcrLanguageSetup(win, GetCommandStringArg(cmd, kCmdArgOcrLanguage, {}));
+            break;
+        case CmdCancelPageOcr:
+            CancelPageOcr(win);
+            break;
+        case CmdShowOcrResults:
+            ShowOcrResultsDialog(win);
             break;
 
         case CmdNavigateThumbnail:
@@ -17723,6 +17793,9 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
     }
 
 ContinueOpenWindow:
+    if (!gPluginMode && !flags.quickLook) {
+        StartOcrDiscovery();
+    }
     // keep this data alive until the end of program and ensure it's not
     // over-written by re-loading settings file while we're using it
     // and also to keep TabState forever for lazy loading of tabs
@@ -18064,6 +18137,7 @@ ContinueOpenWindow:
     CleanUpThumbnailCache();
 
 Exit:
+    StopOcrDiscovery();
     SavePerfLog();
     // logf("Exiting with exit code: %d\n", exitCode);
     UnregisterSettingsForFileChanges();

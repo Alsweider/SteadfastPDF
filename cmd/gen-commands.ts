@@ -415,6 +415,30 @@ const commandsRaw = [
     "CmdImagesToPdf", "Make PDF From Images...",
     "CmdExportAnnotations", "Export Annotations...",
     "CmdLocateFile", "Locate File...",
+    "CmdBatchCropPages", "Crop Pages To Selection...",
+    "CmdCropCurrentPage", "Crop This Page To Selection",
+    "CmdLockSelectionRatio", "Lock Selection Aspect Ratio",
+    "CmdAddPdfBookmark", "Add PDF Bookmark...",
+    "CmdAddPdfBookmarkChild", "Add Child Bookmark...",
+    "CmdRenamePdfBookmark", "Rename Bookmark...",
+    "CmdDeletePdfBookmark", "Delete Bookmark",
+    "CmdSetPdfBookmarkPage", "Set Bookmark To Current Page",
+    "CmdMovePdfBookmarkUp", "Move Bookmark Up",
+    "CmdMovePdfBookmarkDown", "Move Bookmark Down",
+    "CmdToggleCropPreview", "Preview Crops",
+    "CmdAdjustPdfPages", "Adjust PDF Pages...",
+    "CmdSaveSearchablePdf", "Save as Searchable PDF...",
+    "CmdCopyTextFromScannedRegion", "Copy Text from Scanned Region",
+    "CmdRecognizeTextOnPage", "Recognize Text on This Page",
+    "CmdRecognizeTextRange", "Recognize Text on Pages...",
+    "CmdSearchScannedPages", "Search Scanned Pages",
+    "CmdCancelPageOcr", "Cancel Page OCR",
+    "CmdChooseOcrLanguage", "Choose OCR Language...",
+    "CmdRedoPageOcr", "Redo OCR on This Page",
+    "CmdShowOcrResults", "View OCR Results...",
+    "CmdOcrLanguageSetup", "OCR Language Setup...",
+    "CmdChooseOcrEngine", "Choose OCR Engine...",
+    "CmdToggleAutoOcr", "Auto OCR",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them
@@ -426,6 +450,7 @@ export const commands: string[] = commandsRaw.filter((_, i) => commandsRaw[i - (
 export const commandAltDescs: [string, string][] = [
     ["CmdNavigateFilesInFolder", "Browse Files In Folder..."],
     ["CmdAdvancedSettings", "Advanced Options..."],
+    ["CmdRecognizeTextOnPage", "OCR This Page"],
 ];
 
 // Commands that switch something on and off. They take an optional bool

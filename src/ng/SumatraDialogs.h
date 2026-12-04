@@ -116,6 +116,9 @@ bool TakeTestOpenFileNames(StrVec& out);
 gpui::El* SavePathDialogBuild(MainWindow* win, gpui::Ctx* cx);
 
 void ShowGoToPageDialog(MainWindow* win);
+void ShowDocumentTextDialog(MainWindow* win, Str title, Str label, Str initial, Func1<Str> onDone);
+void SetTestDocumentText(Str);
+bool TakeTestDocumentText(Str&);
 void CloseGoToPageDialog();
 bool IsGoToPageDialogVisible();
 gpui::El* GoToPageDialogBuild(MainWindow* win, gpui::Ctx* cx);
@@ -175,6 +178,9 @@ bool IsChangeScrollbarDialogVisible();
 gpui::El* ChangeScrollbarDialogBuild(MainWindow* win, gpui::Ctx* cx);
 
 void ShowChangeLanguageDialog(MainWindow* win);
+void ShowOcrLanguageDialog(MainWindow* win);
+void ShowOcrEngineDialog(MainWindow* win);
+void ShowOcrLanguageSetup(MainWindow* win, Str language);
 bool ChangeLanguageMoveSelection(int dir);
 void ChangeLanguageOk();
 void CloseChangeLanguageDialog();

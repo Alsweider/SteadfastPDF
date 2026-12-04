@@ -44,6 +44,10 @@
 #include "HomePageCommon.h"
 #include "Translations.h"
 #include "Toolbar.h"
+#include "ProgressUpdateUI.h"
+#include "TextSelection.h"
+#include "TextSearch.h"
+#include "SearchAndDDE.h"
 #include "PagePosition.h"
 #include "resource.h"
 #include "DarkMode.h"
@@ -168,6 +172,10 @@ static MenuDef menuDefContext[] = {
     {
         TrN("Document"),
         menuDefDocumentOperations,
+    },
+    {
+        TrN("Recognize Text (OCR)"),
+        menuDefOcr,
     },
     {
         TrN("Read Aloud"),
@@ -466,8 +474,8 @@ HMENU BuildMenuFromDef(MenuDef* menuDef, HMENU menu, BuildMenuCtx* ctx) {
 
         // custom selection handlers go before the built-in translate / search submenus
         if (md.submenu == menuDefTranslateWith) {
-            // handlers run on selected text; comics and images have none
-            bool canSelectText = !ctx || !ctx->isImageCollection;
+            // handlers run on selected text
+            bool canSelectText = !ctx || !ctx->isImageCollection || ctx->hasRecognizedImageText;
             if (canSelectText && menuDef == menuDefMainSelection) {
                 AppendSelectionHandlersToMenu(menu, true);
             } else if (canSelectText && menuDef == menuDefSelection) {
@@ -548,6 +556,9 @@ HMENU BuildMenuFromDef(MenuDef* menuDef, HMENU menu, BuildMenuCtx* ctx) {
             }
             title = AppendAccelKeyToMenuStringTemp(title, accelCmdId);
             UINT flags = MF_STRING | (disableMenu ? MF_DISABLED : MF_ENABLED);
+            if (menuDef == menuDefOcr && ctx && IsOcrMenuChecked(ctx->tab, cmdId)) {
+                flags |= MF_CHECKED;
+            }
             WCHAR* ws = CWStrTemp(title);
             AppendMenuW(menu, flags, cmdId, ws);
         }
@@ -768,8 +779,10 @@ static void MenuUpdateDisplayMode(MainWindow* win) {
         MenuSetChecked(win->menu, CmdToggleTrimEmptyMargins, dm->GetTrimEmptyMargins());
         MenuSetEnabled(win->menu, CmdToggleTrimEmptyMargins, true);
         MenuSetChecked(win->menu, CmdToggleMirror, dm->GetMirror());
-        MenuSetEnabled(win->menu, CmdShowWholePages, !dm->GetUserCrop().IsEmpty());
-        MenuSetEnabled(win->menu, CmdSaveTrimmedPagesAs, !dm->GetUserCrop().IsEmpty() || dm->GetTrimEmptyMargins());
+        MenuSetEnabled(win->menu, CmdShowWholePages, dm->HasUserCrop());
+        MenuSetChecked(win->menu, CmdToggleCropPreview, dm->HasUserCrop() && dm->GetCropPreview());
+        MenuSetChecked(win->menu, CmdLockSelectionRatio, win->lockSelectionRatio);
+        MenuSetEnabled(win->menu, CmdSaveTrimmedPagesAs, dm->HasUserCrop() || dm->GetTrimEmptyMargins());
         MenuSetChecked(win->menu, CmdToggleReadColumns, dm->GetReadColumns());
         MenuSetEnabled(win->menu, CmdToggleColumnsWholePage, dm->GetReadColumns());
         MenuSetChecked(win->menu, CmdToggleColumnsWholePage, dm->ShowsColumnsWholePage());
@@ -801,7 +814,7 @@ static void MenuUpdateStateForWindow(MainWindow* win) {
 
     MenuUpdatePrintItem(win, win->menu);
 
-    bool enabled = win->IsDocLoaded() && tab && tab->ctrl->HasToc();
+    bool enabled = win->IsDocLoaded() && HasTocForTab(tab);
     MenuSetEnabled(win->menu, CmdToggleBookmarks, enabled);
 
     bool documentSpecific = win->IsDocLoaded();
@@ -846,8 +859,10 @@ static void MenuUpdateStateForWindow(MainWindow* win) {
 
     DisplayModel* dm = tab ? tab->AsFixed() : nullptr;
     EngineBase* engine = dm ? dm->GetEngine() : nullptr;
+    MenuSetChecked(win->menu, CmdSearchScannedPages, tab && tab->searchScannedPages);
+    MenuSetChecked(win->menu, CmdToggleAutoOcr, tab && tab->autoOcr);
     if (engine) {
-        MenuSetEnabled(win->menu, CmdFindFirst, !engine->isImageCollection);
+        MenuSetEnabled(win->menu, CmdFindFirst, NeedsFindUI(win));
     }
 
     if (win->IsDocLoaded() && !fileExists) {
@@ -1186,7 +1201,9 @@ void OnWindowContextMenu(MainWindow* win, int x, int y) {
 
     auto* ctx = NewBuildMenuCtx(tab, cursorPos);
     AutoDelete delCtx(ctx);
+    ctx->isPageContextMenu = true;
     HMENU popup = BuildMenuFromDef(menuDefContext, CreatePopupMenu(), ctx);
+    ctx->isPageContextMenu = false;
 
     // in fullscreen, add "Menu" as first item containing the full menu bar
     bool isFullScreen = win->IsFullScreenOrPresentation();
@@ -1219,12 +1236,10 @@ void OnWindowContextMenu(MainWindow* win, int x, int y) {
     }
 
     win->contextMenuPt = cursorPos;
-    bool isImageDoc = engine && (engine->isImageCollection || engine->kind == kindEngineImage ||
-                                 engine->kind == kindEngineImageDir || engine->kind == kindEngineComicBooks);
-    win->contextMenuPtValid = !isImageDoc && ReadAloudCanReadFromCursor(dm, cursorPos);
+    bool canRead = engine && engine->CanSelectPageText();
+    win->contextMenuPtValid = canRead && ReadAloudCanReadFromCursor(dm, cursorPos);
     HMENU readAloudCtxMenu = GetReadAloudContextSubmenu();
-    // no text to speak on comics / image folders / single images
-    if (readAloudCtxMenu && !isImageDoc) {
+    if (readAloudCtxMenu && canRead) {
         RebuildReadAloudMenu(win, readAloudCtxMenu, true, win->contextMenuPtValid);
     }
 
@@ -1292,7 +1307,7 @@ void OnWindowContextMenu(MainWindow* win, int x, int y) {
     SetMenuStateForSelection(tab, popup);
 
     MenuUpdatePrintItem(win, popup, true);
-    MenuSetEnabled(popup, CmdToggleBookmarks, win->ctrl->HasToc());
+    MenuSetEnabled(popup, CmdToggleBookmarks, HasTocForTab(win->CurrentTab()));
     MenuSetChecked(popup, CmdToggleBookmarks, IsSidebarViewShown(win, SidebarView::Bookmarks));
     MenuSetEnabled(popup, CmdToggleThumbnails, CanShowThumbnails(tab));
     MenuSetChecked(popup, CmdToggleThumbnails, IsSidebarViewShown(win, SidebarView::Thumbnails));

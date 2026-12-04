@@ -35,6 +35,7 @@
 #include "WindowTab.h"
 #include "Commands.h"
 #include "Favorites.h"
+#include "TableOfContents.h"
 #include "Translations.h"
 #include "ShortcutParse.h"
 #include "Accelerators.h"
@@ -113,6 +114,10 @@ static MenuDef menuDefContext[] = {
     {
         TrN("Document"),
         menuDefDocumentOperations,
+    },
+    {
+        TrN("Recognize Text (OCR)"),
+        menuDefOcr,
     },
     {
         TrN("Read Aloud"),
@@ -463,8 +468,8 @@ MenuModel* BuildMenuFromDef(MenuDef* menuDef, BuildMenuCtx* ctx) {
         }
         // custom selection handlers go before the built-in translate / search submenus
         if (md.submenu == menuDefTranslateWith) {
-            // handlers run on selected text; comics and images have none
-            bool canSelectText = !ctx || !ctx->isImageCollection;
+            // handlers run on selected text
+            bool canSelectText = !ctx || !ctx->isImageCollection || ctx->hasRecognizedImageText;
             if (canSelectText && menuDef == menuDefMainSelection) {
                 AppendSelectionHandlersToMenu(menu, true);
             } else if (canSelectText && menuDef == menuDefSelection) {
@@ -549,6 +554,7 @@ MenuModel* BuildMenuFromDef(MenuDef* menuDef, BuildMenuCtx* ctx) {
             item->title = title;
             item->cmdId = cmdId;
             item->disabled = disableMenu;
+            item->checked = menuDef == menuDefOcr && ctx && IsOcrMenuChecked(ctx->tab, cmdId);
             // Ctrl+C / Ctrl+V are bound to CmdCopySelection and
             // CmdPasteClipboardImage, which hand off to these.
             int accelCmd = cmdId;
@@ -566,7 +572,7 @@ MenuModel* BuildMenuFromDef(MenuDef* menuDef, BuildMenuCtx* ctx) {
 
 // true if `it` is one of the page-layout toggles orig's MenuUpdateDisplayMode updates
 static bool SetFixedLayoutState(MenuItemModel& it, DisplayModel* dm) {
-    bool hasCrop = !dm->GetUserCrop().IsEmpty();
+    bool hasCrop = dm->HasUserCrop();
     switch (it.cmdId) {
         case CmdToggleMangaMode:
             it.checked = dm->GetDisplayR2L();
@@ -579,6 +585,9 @@ static bool SetFixedLayoutState(MenuItemModel& it, DisplayModel* dm) {
             return true;
         case CmdShowWholePages:
             it.disabled = !hasCrop;
+            return true;
+        case CmdToggleCropPreview:
+            it.checked = hasCrop && dm->GetCropPreview();
             return true;
         case CmdSaveTrimmedPagesAs:
             it.disabled = !hasCrop && !dm->GetTrimEmptyMargins();
@@ -644,6 +653,16 @@ static void SetMenuChecks(MenuModel* menu, MainWindow* win) {
         }
         if (it.cmdId == CmdToggleFilePicker) {
             it.checked = gSettings && str::EqI(gSettings->filePicker, StrL("sumatrapdf"));
+            continue;
+        }
+        if (it.cmdId == CmdSearchScannedPages) {
+            auto* tab = win->CurrentTab();
+            it.checked = tab && tab->searchScannedPages;
+            continue;
+        }
+        if (it.cmdId == CmdToggleAutoOcr) {
+            auto* tab = win->CurrentTab();
+            it.checked = tab && tab->autoOcr;
             continue;
         }
         if (it.cmdId == gCurrSetThemeCmdId) {
@@ -1009,13 +1028,13 @@ MenuModel* BuildWindowContextMenu(MainWindow* win, Point cursorPos) {
     // built; here BuildMenuFromDef fills it, so the point it reads has to be
     // on the window first
     EngineBase* engine = dm->GetEngine();
-    bool isImageDoc = engine && (engine->isImageCollection || engine->kind == kindEngineImage ||
-                                 engine->kind == kindEngineImageDir || engine->kind == kindEngineComicBooks);
     win->contextMenuPt = cursorPos;
-    win->contextMenuPtValid = !isImageDoc && ReadAloudCanReadFromCursor(dm, cursorPos);
+    win->contextMenuPtValid = engine && engine->CanSelectPageText() && ReadAloudCanReadFromCursor(dm, cursorPos);
 
     BuildMenuCtx* ctx = NewBuildMenuCtx(tab, cursorPos);
+    ctx->isPageContextMenu = true;
     MenuModel* popup = BuildMenuFromDef(menuDefContext, ctx);
+    ctx->isPageContextMenu = false;
     // before the fullscreen menu bar goes in front: MenuSetChecked sets the first match
     SetShowMenuChecks(popup, win);
 
@@ -1087,7 +1106,7 @@ MenuModel* BuildWindowContextMenu(MainWindow* win, Point cursorPos) {
         MenuRemove(popup, CmdToggleFullscreen);
     }
 
-    MenuSetEnabled(popup, CmdToggleBookmarks, win->ctrl->HasToc());
+    MenuSetEnabled(popup, CmdToggleBookmarks, HasTocForTab(win->CurrentTab()));
     MenuSetChecked(popup, CmdToggleBookmarks, SidebarContentVisible(win, SidebarContent::Bookmarks));
     MenuSetChecked(popup, CmdToggleThumbnails, SidebarContentVisible(win, SidebarContent::Thumbnails));
 

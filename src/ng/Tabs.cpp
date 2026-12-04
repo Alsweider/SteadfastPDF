@@ -48,6 +48,7 @@
 #include "gui/DocCanvas.h"
 #include "AnnotPlacement.h"
 #include "AnnotEditToolbar.h"
+#include "AnnotFilterToolbar.h"
 #include "MeasurementToolbar.h"
 #include "LinkFollow.h"
 #include "SelectTextKeyboard.h"
@@ -142,7 +143,7 @@ void SaveCurrentWindowTab(MainWindow* win) {
         return;
     }
     if (win->tocLoaded && tab->ctrl) {
-        TocTree* tocTree = tab->ctrl->GetToc();
+        TocTree* tocTree = tab->currToc;
         UpdateTocExpansionState(tab->tocState, win, tocTree);
     }
     VerifyWindowTab(win, tab);
@@ -225,6 +226,7 @@ void LoadModelIntoTab(WindowTab* tab) {
         tab->autoReload.Arm(kAutoReloadDelayInMs);
     }
     StartPendingSearch(win);
+    MaybeAutoOpenAnnotList(tab);
 }
 
 // Refresh the tab's title
@@ -259,6 +261,7 @@ WindowTab* AddTabToWindow(MainWindow* win, WindowTab* tab, bool deferUpdate) {
     if (!deferUpdate) {
         win->currentTabTemp = tab;
         win->ctrl = tab->ctrl;
+        win->showSelection = tab->selectionOnPage != nullptr;
     }
     return tab;
 }

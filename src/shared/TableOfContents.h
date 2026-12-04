@@ -9,6 +9,8 @@ void ToggleTocBox(MainWindow*);
 void LoadTocTree(MainWindow*);
 // rebuild the tree view after the controller replaced its TocTree
 void ReloadTocTree(WindowTab*);
+void RefreshTocFavorites(MainWindow*);
+bool HasTocForTab(WindowTab*);
 void UpdateTocSelection(MainWindow*, int currPageNo);
 void ExpandTocToCurrentPage(MainWindow*);
 void UpdateTocExpansionState(Vec<int>& tocState, MainWindow*, TocTree*);
@@ -31,6 +33,9 @@ void TocTreeItemSelectedByKey(MainWindow*, TocItem*);
 // the bookmarks pane's context menu, built and executed from the pane
 MenuModel* BuildTocContextMenu(MainWindow*, TocItem*);
 void TocContextMenuCommand(MainWindow*, TocItem*, int cmdId);
+bool IsPdfBookmarkCommand(int cmdId);
+bool CanEditPdfBookmark(MainWindow*, TocItem*, int cmdId);
+void RunPdfBookmarkCommand(MainWindow*, TocItem*, int cmdId);
 void TocExpandAll(MainWindow*);
 void TocCollapseAll(MainWindow*);
 void TocExpandToLevel(MainWindow*, int level);

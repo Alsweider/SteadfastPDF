@@ -143,6 +143,7 @@ import { testit as issue3755 } from "./issue-3755.ts";
 import { testit as precisionTouchpadScroll } from "./precision-touchpad-scroll.ts";
 import { testit as issue3862 } from "./issue-3862.ts";
 import { testit as issue6248 } from "./issue-6248.ts";
+import { testit as officeViewing } from "./office-viewing.ts";
 import { testit as issue6256 } from "./issue-6256.ts";
 import { testit as annotNudge } from "./annot-nudge.ts";
 import { testit as textSnippets } from "./text-snippets.ts";
@@ -229,6 +230,10 @@ import { testit as issue6578 } from "./issue-6578.ts";
 import { testit as issue6579 } from "./issue-6579.ts";
 import { testit as issue6630 } from "./issue-6630.ts";
 import { testit as issue6631 } from "./issue-6631.ts";
+import { testit as issue6639 } from "./issue-6639.ts";
+import { testit as issue6640 } from "./issue-6640.ts";
+import { testit as issue6644 } from "./issue-6644.ts";
+import { testit as issue6645 } from "./issue-6645.ts";
 import { testit as issue6632 } from "./issue-6632.ts";
 import { testit as issue6633 } from "./issue-6633.ts";
 import { testit as issue6635 } from "./issue-6635.ts";
@@ -257,6 +262,7 @@ import { testit as savePromptFails } from "./save-prompt-fails.ts";
 import { testit as backgroundTabReload } from "./background-tab-reload.ts";
 import { testit as refhoverLineno } from "./refhover-lineno.ts";
 import { testit as refhoverFootnote } from "./refhover-footnote.ts";
+import { testit as refhoverColumn } from "./refhover-column.ts";
 import { testit as autoReloadBackground } from "./auto-reload-background.ts";
 import { testit as sessionRestoreBrokenFile } from "./session-restore-broken-file.ts";
 import { testit as tabSwitchPresentation } from "./tab-switch-presentation.ts";
@@ -272,6 +278,9 @@ import { testit as issue6509 } from "./issue-6509.ts";
 import { testit as issue6517 } from "./issue-6517.ts";
 import { testit as issue3940 } from "./issue-3940.ts";
 import { testit as issue6520 } from "./issue-6520.ts";
+import { testit as pdfPageAndBookmarkEditing } from "./pdf-page-and-bookmark-editing.ts";
+import { testit as pdfPageAdjustment } from "./pdf-page-adjustment.ts";
+import { testit as pdfSearchable } from "./pdf-searchable.ts";
 import { testit as issue6522 } from "./issue-6522.ts";
 import { testit as issue6537 } from "./issue-6537.ts";
 import { testit as issue6539 } from "./issue-6539.ts";
@@ -320,6 +329,7 @@ import { testit as readAloudCloseDuringSpeak } from "./read-aloud-close-during-s
 import { testit as readAloudRestyleStalePage } from "./read-aloud-restyle-stale-page.ts";
 import { testit as readAloudLazyChapters } from "./read-aloud-lazy-chapters.ts";
 import { testit as readAloudLazyVoices } from "./read-aloud-lazy-voices.ts";
+import { testit as readAloudEpubNarration } from "./read-aloud-epub-narration.ts";
 import { testit as lazyTabStateAfterSave } from "./lazy-tab-state-after-save.ts";
 import { testit as sessionRestoreEmptyWindow } from "./session-restore-empty-window.ts";
 import { testit as lazyTabSelectPaint } from "./lazy-tab-select-paint.ts";
@@ -408,6 +418,8 @@ import { testit as issue6136 } from "./issue-6136.ts";
 import { testit as issueTrimMargins } from "./issue-trim-margins.ts";
 import { testit as trimEmptyMarginsRestore } from "./trim-empty-margins-restore.ts";
 import { testit as annotFilterSyntax } from "./annot-filter-syntax.ts";
+import { testit as annotListExpanded } from "./annot-list-expanded.ts";
+import { testit as annotNoteSplitter } from "./annot-note-splitter.ts";
 import { testit as annotCutPaste } from "./annot-cut-paste.ts";
 import { testit as ctxMenuReload } from "./ctx-menu-reload.ts";
 import { testit as tabCtxMenuClose } from "./tab-ctx-menu-close.ts";
@@ -590,6 +602,7 @@ import { testit as commandPaletteExternalReload } from "./command-palette-extern
 import { testit as tocShowOnOpen } from "./toc-show-on-open.ts";
 import { testit as tocSelectionVisible } from "./toc-selection-visible.ts";
 import { testit as tocTreeSentClick } from "./toc-tree-sent-click.ts";
+import { testit as tocFavorites } from "./toc-favorites.ts";
 import { testit as issue6132 } from "./issue-6132.ts";
 import { testit as issue6133 } from "./issue-6133.ts";
 import { testit as issue6135 } from "./issue-6135.ts";
@@ -614,6 +627,7 @@ import { testit as issue6312 } from "./issue-6312.ts";
 import { testit as insertImageReload } from "./insert-image-reload.ts";
 import { testit as appdataInvalidDir } from "./appdata-invalid-dir.ts";
 import { testit as mergeClosePaint } from "./merge-close-paint.ts";
+import { testit as mergeHistory } from "./merge-history.ts";
 import { testit as mergeStructParents } from "./merge-struct-parents.ts";
 import { testit as reuseInstanceFullscreen } from "./reuse-instance-fullscreen.ts";
 import { testit as attachmentOpenExternal } from "./attachment-open-external.ts";
@@ -673,15 +687,26 @@ export const tests: NamedTest[] = orderForReuse([
   // first: it drives the home page, whose thumbnail selection follows the
   // mouse, so it is the one test that cares what the machine was doing before
   ["issue-5978", issue5978],
+  ["issue-6645", issue6645],
+  ["issue-6644", issue6644],
+  ["toc-expand-chapter", tocExpandChapter],
+  ["issue-6431", issue6431],
+  ["issue-6581", issue6581],
+  ["annot-list-expanded", annotListExpanded],
+  ["issue-6133", issue6133],
+  parallelTest("build-cli"),
+  ["issue-6640", issue6640],
   ["issue-6636", issue6636],
   ["issue-6144", issue6144],
   ["issue-6635", issue6635],
   ["issue-6633", issue6633],
   ["issue-6632", issue6632],
   ["issue-6631", issue6631],
+  ["issue-6639", issue6639],
   ["issue-6630", issue6630],
   ["refhover-lineno", refhoverLineno],
   ["refhover-footnote", refhoverFootnote],
+  ["refhover-column", refhoverColumn],
   ["issue-6624", issue6624],
   parallelTest("issue-6625"),
   ["issue-6623", issue6623],
@@ -775,7 +800,6 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-5819", issue5819],
   ["issue-6252", issue6252],
   ["ng-embedded", ngEmbedded],
-  ["issue-6431", issue6431],
   ["issue-5924", issue5924],
   ["issue-6388", issue6388],
   ["pdf-script", pdfScript],
@@ -787,6 +811,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["epub-restyle-fit-content", epubRestyleFitContent],
   ["annot-text-popup-reload", annotTextPopupReload],
   ["read-aloud-lazy-chapters", readAloudLazyChapters],
+  ["read-aloud-epub-narration", readAloudEpubNarration],
   ["selection-toolbar-move", selectionToolbarMove],
   ["issue-6070", issue6070],
   ["issue-6372", issue6372],
@@ -874,11 +899,11 @@ export const tests: NamedTest[] = orderForReuse([
   parallelTest("issue-5803"),
   ["issue-3862", issue3862],
   ["issue-6248", issue6248],
+  ["office-viewing", officeViewing],
   ["issue-6256", issue6256],
   ["annot-nudge", annotNudge],
   ["sign-with-image", signWithImage],
   ["always-show-sidebar", alwaysShowSidebar],
-  ["issue-6133", issue6133],
   ["issue-6184", issue6184],
   ["image-only-palette-items", imageOnlyPaletteItems],
   ["issue-6151", issue6151],
@@ -912,6 +937,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["restore-session-close-reentry", restoreSessionCloseReentry],
   ["issue-4705", issue4705],
   ["toc-tree-sent-click", tocTreeSentClick],
+  ["toc-favorites", tocFavorites],
   ["issue-5956", issue5956],
   ["issue-6137", issue6137],
   ["issue-6387", issue6387],
@@ -939,7 +965,6 @@ export const tests: NamedTest[] = orderForReuse([
   parallelTest("lint-command-ids"),
   parallelTest("lint-control-ids"),
   parallelTest("font-map-current"),
-  parallelTest("build-cli"),
   parallelTest("combining-mark-first"),
   ["issue-5844", issue5844],
   parallelTest("issue-3434"),
@@ -1052,7 +1077,6 @@ export const tests: NamedTest[] = orderForReuse([
   // --- isolated session: -appdata, saveSettings, or own window placement -
   ["favorites-menu", favoritesMenu],
   ["edit-favorites", editFavorites],
-  ["toc-expand-chapter", tocExpandChapter],
   ["file-menu-send-by-email", fileMenuSendByEmail],
   ["favorites-tab-after-document-close", favoritesTabAfterDocumentClose],
   ["issue-3744", issue3744],
@@ -1095,6 +1119,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6120", issue6120],
   ["issue-6123", issue6123],
   ["annot-filter-syntax", annotFilterSyntax],
+  ["annot-note-splitter", annotNoteSplitter],
   ["annot-filter-close-tab", annotFilterCloseTab],
   ["annot-filter-close-window", annotFilterCloseWindow],
   ["issue-6136", issue6136],
@@ -1222,7 +1247,6 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6025", issue6025],
   ["issue-5946", issue5946],
   ["issue-6012", issue6012],
-  ["issue-6581", issue6581],
   ["issue-6080", issue6080],
   ["issue-6203", issue6203],
   ["issue-6205", issue6205],
@@ -1250,6 +1274,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["insert-image-reload", insertImageReload],
   ["appdata-invalid-dir", appdataInvalidDir],
   ["merge-close-paint", mergeClosePaint],
+  ["merge-history", mergeHistory],
   ["merge-struct-parents", mergeStructParents],
   ["reuse-instance-fullscreen", reuseInstanceFullscreen],
   ["attachment-open-external", attachmentOpenExternal],
@@ -1331,6 +1356,9 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6517", issue6517],
   ["issue-3940", issue3940],
   ["issue-6520", issue6520],
+  ["pdf-page-and-bookmark-editing", pdfPageAndBookmarkEditing],
+  ["pdf-page-adjustment", pdfPageAdjustment],
+  ["pdf-searchable", pdfSearchable],
   ["issue-6522", issue6522],
   ["issue-6537", issue6537],
   ["issue-6539", issue6539],

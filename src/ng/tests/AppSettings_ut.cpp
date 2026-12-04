@@ -26,8 +26,19 @@ void AppSettingsTest() {
 
     // ng has no Windows scrollbars, so that orig default becomes smart
     TempStr expectLoaded = str::ReplaceTemp(golden, StrL("Scrollbars = windows"), StrL("Scrollbars = smart"));
+
+    // SteadfastPDF uses its own settings documentation URL
+    expectLoaded = str::ReplaceTemp(expectLoaded, StrL("settings3-7.html"), StrL("settings0-1.html"));
+
+    // SteadfastPDF adds periodic session saving, enabled by default
+    expectLoaded = str::ReplaceTemp(expectLoaded, StrL("RestoreSession = true"),
+                                    StrL("RestoreSession = true\r\nSaveSessionInterval = 5"));
+
     // ng also sizes tabs to their names by default
     TempStr expect = str::ReplaceTemp(expectLoaded, StrL("TabsEqualWidth = true"), StrL("TabsEqualWidth = false"));
+
+    // automatic update checks are disabled by default in SteadfastPDF
+    expect = str::ReplaceTemp(expect, StrL("CheckForUpdates = true"), StrL("CheckForUpdates = false"));
 
     // the defaults serialize to the golden file, with those substitutions
     Settings* def = NewSettings({});

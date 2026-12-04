@@ -54,6 +54,7 @@
 #include "AnnotPlacement.h"
 #include "AIChatTypes.h"
 #include "WindowTab.h"
+#include "PdfToolsCommon.h"
 #include "UpdateCheck.h"
 #include "Commands.h"
 #include "Flags.h"
@@ -955,12 +956,14 @@ bool AppendFileFilterForDoc(DocController* ctrl, str::Builder& fileFilter) {
     auto ext = ctrl->GetDefaultFileExt();
     if (str::EqI(ext, StrL(".xps"))) {
         fileFilter.Append(Tr("XPS documents"));
-    } else if (str::EqI(ext, StrL(".docx"))) {
+    } else if (str::EqI(ext, StrL(".docx")) || str::EqI(ext, StrL(".doc")) || str::EqI(ext, StrL(".wps"))) {
         fileFilter.Append(Tr("Word documents"));
     } else if (str::EqI(ext, StrL(".xlsx"))) {
         fileFilter.Append(Tr("Excel workbooks"));
-    } else if (str::EqI(ext, StrL(".pptx"))) {
+    } else if (str::EqI(ext, StrL(".pptx")) || str::EqI(ext, StrL(".ppt")) || str::EqI(ext, StrL(".dps"))) {
         fileFilter.Append(Tr("PowerPoint presentations"));
+    } else if (str::EqI(ext, StrL(".hwpx"))) {
+        fileFilter.Append(Tr("Hancom Word documents"));
     } else if (str::EqI(ext, StrL(".epub"))) { // NOLINT(bugprone-branch-clone): see kindEngineEpub below
         // .epub can be handled by kindEngineMupdf
         fileFilter.Append(Tr("EPUB ebooks"));
@@ -1791,8 +1794,11 @@ bool ToggleCmdState(MainWindow* win, CustomCommand* cmd, int cmdId, bool& on) {
             on = IsKeyboardHelpVisible();
             return true;
         case CmdToggleReadAloud:
-            on = TtsIsSpeaking();
+            on = ReadAloudIsPlaying();
             return true;
+        case CmdToggleAutoOcr:
+            on = tab && tab->autoOcr;
+            return dm != nullptr;
         case CmdFindToggleMatchCase:
             on = win->findMatchCase;
             return true;
@@ -1848,6 +1854,12 @@ bool ToggleCmdState(MainWindow* win, CustomCommand* cmd, int cmdId, bool& on) {
             return true;
         case CmdToggleTrimEmptyMargins:
             on = dm->GetTrimEmptyMargins();
+            return true;
+        case CmdLockSelectionRatio:
+            on = win->lockSelectionRatio;
+            return true;
+        case CmdToggleCropPreview:
+            on = dm->HasUserCrop() && dm->GetCropPreview();
             return true;
         case CmdToggleFreePan:
             on = dm->GetFreePan();
@@ -2274,6 +2286,63 @@ void TrimPagesToSelection(MainWindow* win) {
     dm->GoToPage(pageNo, false);
 }
 
+struct BatchCropInput {
+    WindowTab* tab = nullptr;
+    EngineBase* engine = nullptr;
+    RectF crop;
+    int previewPage = 0;
+    ~BatchCropInput() { SafeEngineRelease(&engine); }
+};
+
+static void ApplyBatchCrop(BatchCropInput* data, Str range) {
+    AutoDelete cleanup(data);
+    WindowTab* tab = data->tab;
+    if (len(range) == 0 || !IsWindowTabValid(tab) || !tab->win || tab != tab->win->CurrentTab() ||
+        tab->GetEngine() != data->engine) {
+        return;
+    }
+    Vec<int> pages;
+    if (!ParseDeletePages(range, data->engine->PageCount(), pages)) {
+        ShowTemporaryNotification(tab->win, Tr("Invalid page range"), kNotif5SecsTimeOut);
+        return;
+    }
+    DisplayModel* dm = tab->AsFixed();
+    if (!dm->SetBatchCrop(pages, data->crop)) {
+        ShowTemporaryNotification(tab->win, Tr("The selection does not fit every page in the range"),
+                                  kNotif5SecsTimeOut);
+        return;
+    }
+    DeleteOldSelectionInfo(tab->win, true);
+    dm->GoToPage(VecContains(pages, data->previewPage) ? data->previewPage : pages[0], false);
+}
+
+void CropPagesToSelection(MainWindow* win, CropSelectionScope scope) {
+    DisplayModel* dm = win->AsFixed();
+    WindowTab* tab = win->CurrentTab();
+    if (!dm || !tab || !EngineMupdfIsPdf(dm->GetEngine()) || !IsDrawnRectSelection(win) || !tab->selectionOnPage ||
+        len(*tab->selectionOnPage) == 0) {
+        return;
+    }
+    const auto& selection = (*tab->selectionOnPage)[0];
+    int page = selection.pageNo;
+    RectF box = dm->GetEngine()->PageMediabox(page);
+    RectF rect = selection.rect.Intersect(box);
+    if (rect.IsEmpty() || box.IsEmpty()) {
+        return;
+    }
+    RectF crop(rect.x - box.x, rect.y - box.y, rect.dx, rect.dy);
+    if (scope == CropSelectionScope::CurrentPage) {
+        DeleteOldSelectionInfo(win, true);
+        dm->SetPageCrop(page, {crop.x / box.dx, crop.y / box.dy, crop.dx / box.dx, crop.dy / box.dy});
+        dm->GoToPage(page, false);
+        return;
+    }
+    auto* data = new BatchCropInput{tab, dm->GetEngine(), crop, page};
+    data->engine->AddRef();
+    ShowDocumentTextDialog(win, Tr("Crop pages to selection"), Tr("Pages"), fmt("1-%d", dm->PageCount()),
+                           MkFunc1(ApplyBatchCrop, data));
+}
+
 // Read Columns reads one page at a time or pages shown continuously; two pages
 // side by side switch to continuous
 void ToggleReadColumns(MainWindow* win) {
@@ -2302,7 +2371,7 @@ bool CanSaveTrimmedPages(MainWindow* win) {
     if (!dm || !EngineMupdfIsPdf(dm->GetEngine())) {
         return false;
     }
-    return !dm->GetUserCrop().IsEmpty() || dm->GetTrimEmptyMargins();
+    return dm->HasUserCrop() || dm->GetTrimEmptyMargins();
 }
 
 // "foo.pdf" => "foo trimmed.pdf", next to it
@@ -2319,13 +2388,15 @@ bool SaveTrimmedPages(MainWindow* win, Str dstPath) {
     }
     DisplayModel* dm = win->AsFixed();
     EngineBase* engine = dm->GetEngine();
-    RectF userCrop = dm->GetUserCrop();
     Vec<RectF> boxes;
     for (int pageNo = 1; pageNo <= engine->PageCount(); pageNo++) {
         RectF mb = engine->PageMediabox(pageNo);
+        RectF userCrop = dm->GetPageCrop(pageNo);
         RectF box;
         if (userCrop.IsEmpty()) {
-            box = engine->PageContentBox(pageNo).Intersect(mb);
+            if (dm->GetTrimEmptyMargins()) {
+                box = engine->PageContentBox(pageNo).Intersect(mb);
+            }
         } else {
             box = {mb.x + userCrop.x * mb.dx, mb.y + userCrop.y * mb.dy, userCrop.dx * mb.dx, userCrop.dy * mb.dy};
         }
@@ -2346,6 +2417,32 @@ void ShowWholePages(MainWindow* win) {
     ScrollState state = dm->GetScrollState();
     dm->SetUserCrop({});
     dm->SetScrollState(state);
+}
+
+void ToggleCropPreview(MainWindow* win) {
+    DisplayModel* dm = win->AsFixed();
+    if (!dm || !dm->HasUserCrop()) {
+        return;
+    }
+    ScrollState state = dm->GetScrollState();
+    dm->SetCropPreview(!dm->GetCropPreview());
+    dm->SetScrollState(state);
+}
+
+static Str gTestDocumentText;
+
+void SetTestDocumentText(Str text) {
+    str::ReplaceWithCopy(&gTestDocumentText, text);
+}
+
+bool TakeTestDocumentText(Str& text) {
+    if (len(gTestDocumentText) == 0) {
+        return false;
+    }
+    text = str::DupTemp(gTestDocumentText);
+    str::Free(gTestDocumentText);
+    gTestDocumentText = {};
+    return true;
 }
 
 // what CmdToggleCursorPosition would switch to. The tip cycles pt -> mm -> in
@@ -3187,6 +3284,10 @@ void UndoRedoInTab(WindowTab* tab, bool redo) {
     }
     // the wrapper deletes above mark the document modified; the journal knows better
     EngineMupdfRefreshModifiedState(engine);
+    if (ok) {
+        auto notify = [](DisplayModel* controller) { controller->cb->TocChanged(controller); };
+        EngineRefreshPdfBookmarks(engine, MkFunc0<DisplayModel>(notify, dm));
+    }
     DeleteOldSelectionInfo(win, true);
     RefreshAnnotationLists(tab);
     NotifyAnnotationsChanged(tab);

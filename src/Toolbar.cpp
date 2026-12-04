@@ -34,6 +34,7 @@
 #include "AppTools.h"
 #include "CommandAvailability.h"
 #include "Menu.h"
+#include "MenuDefs.h"
 #include "SearchAndDDE.h"
 #include "AnnotEditToolbar.h"
 #include "AnnotFilterToolbar.h"
@@ -312,8 +313,12 @@ void ToolbarUpdateStateForWindow(MainWindow* win, bool setButtonsVisibility) {
         bool isEnabled = IsCmdEnabled(win, cmdId, ctx);
         SetToolbarButtonEnabledByIdx(win, i, isEnabled);
 
+        if (cmdId == CmdToggleAutoOcr) {
+            auto* tab = win->CurrentTab();
+            SetToolbarButtonCheckedByIdx(win, i, tab && tab->autoOcr);
+        }
         if (cmdId == CmdToggleReadAloud || cmdId == CmdPauseReadAloud) {
-            bool speaking = TtsIsSpeaking();
+            bool speaking = ReadAloudIsPlaying();
             SetToolbarButtonImageByIdx(win, i, speaking ? gIconPauseSpeaking : gIconSpeak);
             // tooltip reflects what clicking the button will do
             Str tip = Tr("Read Aloud");
@@ -1022,6 +1027,25 @@ void ToolbarNoteDropdownClosed() {
 }
 
 static bool ShowToolbarButtonDropdown(MainWindow*, int cmdId);
+
+static void ShowOcrToolbarMenu(MainWindow* win, Rect bounds) {
+    if (bounds.IsEmpty()) {
+        return;
+    }
+    HMENU menu = CreatePopupMenu();
+    if (!menu) {
+        return;
+    }
+    auto* ctx = NewBuildMenuCtx(win->CurrentTab(), {});
+    BuildMenuFromDef(menuDefOcr, menu, ctx);
+    DeleteBuildMenuCtx(ctx);
+    int selected = TrackPopupMenu(menu, TPM_RETURNCMD, bounds.x, bounds.Bottom(), 0, win->hwndFrame, nullptr);
+    ToolbarNoteDropdownClosed();
+    DestroyMenu(menu);
+    if (selected && IsMainWindowValidAndNotClosing(win)) {
+        ToolbarPostCommand(win, selected);
+    }
+}
 static bool IsAnnotColorCmd(int cmdId);
 
 static void OnToolbarButtonClicked(MainWindow* win, VirtMouseEvent* ev) {
@@ -1033,7 +1057,7 @@ static void OnToolbarButtonClicked(MainWindow* win, VirtMouseEvent* ev) {
     if (cmdId == PageInfoId || cmdId == 0) {
         return;
     }
-    if (ToolbarDropdownJustClosed() && (cmdId == CmdToggleReadAloud || cmdId == CmdPauseReadAloud)) {
+    if (ToolbarDropdownJustClosed() && (ToolbarHasSplitMenu(cmdId) || cmdId == CmdPauseReadAloud)) {
         ev->didHandle = true;
         return;
     }
@@ -1059,7 +1083,7 @@ static void OnToolbarButtonClicked(MainWindow* win, VirtMouseEvent* ev) {
         if (ib->hasDropdown) {
             int dropDx = ib->DropdownDx();
             if (dropDx > 0 && ev->pt.x >= w->bounds.dx - dropDx) {
-                ShowTtsVoiceMenu(win, GetToolbarButtonScreenRect(win, cmdId));
+                ShowToolbarButtonDropdown(win, cmdId);
                 ev->didHandle = true;
                 return;
             }
@@ -1593,7 +1617,12 @@ static bool ShowToolbarButtonDropdown(MainWindow* win, int cmdId) {
 
     if (auto* ib = AsVirtIconButton(ToolbarItemForCmd(win, cmdId))) {
         if (ib->hasDropdown) {
-            ShowTtsVoiceMenu(win, GetToolbarButtonScreenRect(win, cmdId));
+            Rect bounds = GetToolbarButtonScreenRect(win, cmdId);
+            if (cmdId == CmdToggleAutoOcr) {
+                ShowOcrToolbarMenu(win, bounds);
+            } else {
+                ShowTtsVoiceMenu(win, bounds);
+            }
             return true;
         }
     }
@@ -2660,7 +2689,7 @@ static void BuildToolbarLayout(MainWindow* win) {
         } else {
             auto* ib = new VirtIconButton();
             ib->padding = {cyPad, iconPad, cyPad, iconPad};
-            ib->hasDropdown = (bi.cmdId == CmdToggleReadAloud);
+            ib->hasDropdown = ToolbarHasSplitMenu(bi.cmdId);
             Str svg = bi.svgIcon ? bi.svgIcon : Str(bi.icon);
             ib->pixmap = GetCachedPixmapForSvg(svg, tb->iconSize, tb->iconSize, fg, TbBgColor());
             ib->pixmapDisabled = GetCachedPixmapForSvg(svg, tb->iconSize, tb->iconSize, dis, TbBgColor());

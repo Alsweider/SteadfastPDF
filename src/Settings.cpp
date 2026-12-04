@@ -1085,6 +1085,7 @@ static const char* gEnumSettingsPageInfoLocation[] = {"notification", "legacy", 
 static const char* gEnumSettingsSidebarBottomView[] = {"", "favorites", "bookmarks", "thumbnails", nullptr};
 static const char* gEnumSettingsSidebarWindowSize[] = {"", "keep", "grow", nullptr};
 static const char* gEnumSettingsScrollbars[] = {"windows", "smart", "overlay", "hidden", nullptr};
+static const char* gEnumSettingsOcrEngine[] = {"auto", "tesseract", "windows", "mac", "rapidocr", "paddleocr", nullptr};
 static const char* gEnumSettingsHelpTheme[] = {"app", "light", "dark", nullptr};
 static const char* gEnumSettingsDocumentColorsFollowTheme[] = {"off", "smart", "legacy", nullptr};
 static const char* gEnumSettingsEngineeringDrawingEnhance[] = {"off", "auto", "on", nullptr};
@@ -1092,7 +1093,7 @@ static const char* gEnumSettingsTranslateEngine[] = {
     "", "Google", "DeepL", "Grok Build", "Claude Code", "OpenAI Codex", "Antigravity", nullptr};
 static const FieldInfo gSettingsFields[] = {
     {(size_t)-1, SettingType::Comment,
-     (intptr_t)"For documentation, see https://www.sumatrapdfreader.org/settings/settings3-7.html"},
+     (intptr_t)"For documentation, see https://www.sumatrapdfreader.org/settings/settings0-1.html"},
     {(size_t)-1, SettingType::Comment, 0},
     {offsetof(Settings, defaultDisplayMode), SettingType::String, (intptr_t)"automatic", false, false,
      gEnumSettingsDefaultDisplayMode, nullptr},
@@ -1171,6 +1172,7 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, scrollEdgeTurnsPage), SettingType::Bool, true},
     {offsetof(Settings, showDocumentFocusIndicator), SettingType::Bool, false},
     {offsetof(Settings, showAnnotationNotification), SettingType::Bool, true},
+    {offsetof(Settings, showAnnotationWindowOnOpen), SettingType::Bool, false},
     {offsetof(Settings, showFileNavigateHint), SettingType::Bool, true},
     {offsetof(Settings, showAnnotationAuthorInTooltip), SettingType::Bool, false},
     {offsetof(Settings, showTocPageNumbers), SettingType::Bool, true},
@@ -1191,8 +1193,13 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, highlightLinkDestination), SettingType::Bool, false},
     {offsetof(Settings, flashFindMatch), SettingType::Int, 1},
     {offsetof(Settings, citationHoverDelay), SettingType::Int, -1},
+    {offsetof(Settings, officeUseExternalConverter), SettingType::Bool, false},
+    {offsetof(Settings, ocrEngine), SettingType::String, (intptr_t)"auto", false, false, gEnumSettingsOcrEngine,
+     nullptr},
+    {offsetof(Settings, ocrLanguage), SettingType::String, (intptr_t)"eng"},
     {offsetof(Settings, readAloudVoiceId), SettingType::String, 0},
     {offsetof(Settings, readAloudSpeed), SettingType::Float, (intptr_t)"1"},
+    {offsetof(Settings, readAloudUseEpubNarration), SettingType::Bool, true},
     {offsetof(Settings, readAloudSentenceColor), SettingType::Color, (intptr_t)"#3b82f6"},
     {offsetof(Settings, readAloudWordColor), SettingType::Color, (intptr_t)"#f59e0b"},
     {offsetof(Settings, readingAutoScrollSpeed), SettingType::Float, (intptr_t)"40"},
@@ -1296,6 +1303,8 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, windowPos), SettingType::Compact, (intptr_t)&gRectInfo, true},
     {offsetof(Settings, searchUIWindowPos), SettingType::Compact, (intptr_t)&gRect_1_Info, true},
     {offsetof(Settings, annotationsWindowShowNote), SettingType::Bool, false, true},
+    {offsetof(Settings, annotationsWindowExpanded), SettingType::Bool, false, true},
+    {offsetof(Settings, annotationsWindowNoteLines), SettingType::Int, 6, true},
     {offsetof(Settings, helpWindowPos), SettingType::Compact, (intptr_t)&gRect_2_Info, true},
     {offsetof(Settings, fileStates), SettingType::Array, (intptr_t)&gFileStateInfo, true},
     {offsetof(Settings, sessionData), SettingType::Array, (intptr_t)&gSessionDataInfo, true},
@@ -1324,22 +1333,23 @@ const StructInfo gSettingsInfo = {
     "sByName\0FavoritesManualOrder\0ShowToc\0AlwaysShowSidebar\0ShowThumbnailsIfNoToc\0SidebarOnRight\0SidebarAutoHide"
     "\0SidebarWindowSize\0ShowLinks\0ShowDocumentErrors\0HighlightFormFields\0ClickEdgeToTurnPage\0DisableLinks\0Disabl"
     "eLeftDragPan\0ExplorerQuickLook\0RememberViewOffsetOnPageTurn\0MouseWheelTurnsPage\0InvertMouseWheel\0ScrollEdgeTu"
-    "rnsPage\0ShowDocumentFocusIndicator\0ShowAnnotationNotification\0ShowFileNavigateHint\0ShowAnnotationAuthorInToolt"
-    "ip\0ShowTocPageNumbers\0TocWrapText\0AutoGenerateTOC\0ShowStartPage\0DisableCrashReports\0SidebarDx\0Scrollbars\0S"
-    "crollbarInSinglePage\0SmoothScroll\0ScrollLineAmount\0SaveMemory\0PaddingAfterLastPage\0ContinuousScrollFollowsRot"
-    "ation\0IgnoreDestinationZoom\0HighlightLinkDestination\0FlashFindMatch\0CitationHoverDelay\0ReadAloudVoiceId\0Read"
-    "AloudSpeed\0ReadAloudSentenceColor\0ReadAloudWordColor\0ReadingAutoScrollSpeed\0ReadingAutoScrollMinutes\0ReadingB"
-    "ar\0FastScrollOverScrollbar\0PreventSleepInFullscreen\0TabWidth\0TabsEqualWidth\0Theme\0HelpTheme\0LastLightTheme"
-    "\0LastDarkTheme\0DocumentColorsFollowTheme\0TocDy\0SidebarMiddleDy\0ToolbarCustomLayout\0ToolbarShowReadAloud\0Too"
-    "lbarSize\0TreeFontName\0TreeFontSize\0UIFontSize\0DisableAntiAlias\0EngineeringDrawingEnhance\0ShowLineWeights\0Di"
-    "sableAutoLinks\0UseSysColors\0UseTabs\0ShowCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimp"
-    "le\0ZoomLevels\0ZoomIncrement\0FitWidthPercent\0\0FixedPageUI\0\0EBookUI\0\0ComicBookUI\0\0ImageUI\0\0ChmUI\0\0Mar"
-    "kdownUI\0\0HtmlUI\0\0ClaudeCode\0\0GrokBuild\0\0CodexBuild\0\0AntiGravity\0\0CustomAI\0\0AIChat\0\0AIChatSidebarDx"
-    "\0\0TranslateToLang\0TranslateFromLang\0TranslateEngine\0\0Annotations\0\0ExternalViewers\0\0ForwardSearch\0\0Prin"
-    "terDefaults\0\0Fullscreen\0\0SelectionHandlers\0\0TextSnippets\0\0Shortcuts\0\0Themes\0\0TabGroups\0\0CustomScreen"
-    "DPI\0\0\0DefaultPasswords\0UiLanguage\0VersionToSkip\0WindowState\0WindowPos\0SearchUIWindowPos\0AnnotationsWindow"
-    "ShowNote\0HelpWindowPos\0FileStates\0SessionData\0ReopenOnce\0TimeOfLastUpdateCheck\0OpenCountWeek\0PropWinPos\0Ch"
-    "eckForUpdates\0OnlineApiKey\0OnlineServer\0\0",
+    "rnsPage\0ShowDocumentFocusIndicator\0ShowAnnotationNotification\0ShowAnnotationWindowOnOpen\0ShowFileNavigateHint"
+    "\0ShowAnnotationAuthorInTooltip\0ShowTocPageNumbers\0TocWrapText\0AutoGenerateTOC\0ShowStartPage\0DisableCrashRepo"
+    "rts\0SidebarDx\0Scrollbars\0ScrollbarInSinglePage\0SmoothScroll\0ScrollLineAmount\0SaveMemory\0PaddingAfterLastPag"
+    "e\0ContinuousScrollFollowsRotation\0IgnoreDestinationZoom\0HighlightLinkDestination\0FlashFindMatch\0CitationHover"
+    "Delay\0OfficeUseExternalConverter\0OcrEngine\0OcrLanguage\0ReadAloudVoiceId\0ReadAloudSpeed\0ReadAloudUseEpubNarra"
+    "tion\0ReadAloudSentenceColor\0ReadAloudWordColor\0ReadingAutoScrollSpeed\0ReadingAutoScrollMinutes\0ReadingBar\0Fa"
+    "stScrollOverScrollbar\0PreventSleepInFullscreen\0TabWidth\0TabsEqualWidth\0Theme\0HelpTheme\0LastLightTheme\0LastD"
+    "arkTheme\0DocumentColorsFollowTheme\0TocDy\0SidebarMiddleDy\0ToolbarCustomLayout\0ToolbarShowReadAloud\0ToolbarSiz"
+    "e\0TreeFontName\0TreeFontSize\0UIFontSize\0DisableAntiAlias\0EngineeringDrawingEnhance\0ShowLineWeights\0DisableAu"
+    "toLinks\0UseSysColors\0UseTabs\0ShowCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimple\0Zoo"
+    "mLevels\0ZoomIncrement\0FitWidthPercent\0\0FixedPageUI\0\0EBookUI\0\0ComicBookUI\0\0ImageUI\0\0ChmUI\0\0MarkdownUI"
+    "\0\0HtmlUI\0\0ClaudeCode\0\0GrokBuild\0\0CodexBuild\0\0AntiGravity\0\0CustomAI\0\0AIChat\0\0AIChatSidebarDx\0\0Tra"
+    "nslateToLang\0TranslateFromLang\0TranslateEngine\0\0Annotations\0\0ExternalViewers\0\0ForwardSearch\0\0PrinterDefa"
+    "ults\0\0Fullscreen\0\0SelectionHandlers\0\0TextSnippets\0\0Shortcuts\0\0Themes\0\0TabGroups\0\0CustomScreenDPI\0\0"
+    "\0DefaultPasswords\0UiLanguage\0VersionToSkip\0WindowState\0WindowPos\0SearchUIWindowPos\0AnnotationsWindowShowNot"
+    "e\0AnnotationsWindowExpanded\0AnnotationsWindowNoteLines\0HelpWindowPos\0FileStates\0SessionData\0ReopenOnce\0Time"
+    "OfLastUpdateCheck\0OpenCountWeek\0PropWinPos\0CheckForUpdates\0OnlineApiKey\0OnlineServer\0\0",
     "\0\0default layout of pages. page aspect (3.7+): first open of a PDF, XPS, DjVu or PostScript file uses page 1 — "
     "taller than wide is continuous + fit width, wider than tall is single page + fit page; a remembered FileState "
     "still wins\0default zoom. valid values: fit page, fit width, fit height, fit content, fit visible or percent like "
@@ -1432,14 +1442,15 @@ const StructInfo gSettingsInfo = {
     "stops at the edge and the page is changed only by the keyboard, toolbar or scrollbar. A page that fits the window "
     "has nothing to scroll, so a wheel notch turns it either way\0if true, draw a focus ring around the document when "
     "it has keyboard focus (Tab to the page area)\0if true, show a tip when hovering an annotation (e.g. \"Highlight "
-    "annotation. Ctrl+click to edit.\")\0if true, going on at the end of a document (next page, Page Down, Space) "
-    "offers the next file in the folder, and going on again opens it. Closing the hint sets it to false\0if true, show "
-    "the author at the bottom of an annotation tooltip as \"Author: <author>\"\0if true, show page numbers (labels) "
-    "right-aligned on bookmark / table-of-contents entries\0if true, long bookmark / table-of-contents entries wrap to "
-    "the sidebar's width instead of being cut off\0if true, a PDF without an outline gets a table of contents built "
-    "from numbered headings in its text (Generate Table Of Contents command does it on demand)\0if true, show a list "
-    "of frequently read documents when no document is loaded\0keep crash reports local and disable automatic "
-    "diagnostic uploads\0width of the favorites / bookmarks sidebar in screen pixels, as last resized (0 means the "
+    "annotation. Ctrl+click to edit.\")\0if true, open the Find Annotation window when opening a PDF that has "
+    "annotations to list\0if true, going on at the end of a document (next page, Page Down, Space) offers the next "
+    "file in the folder, and going on again opens it. Closing the hint sets it to false\0if true, show the author at "
+    "the bottom of an annotation tooltip as \"Author: <author>\"\0if true, show page numbers (labels) right-aligned on "
+    "bookmark / table-of-contents entries\0if true, long bookmark / table-of-contents entries wrap to the sidebar's "
+    "width instead of being cut off\0if true, a PDF without an outline gets a table of contents built from numbered "
+    "headings in its text (Generate Table Of Contents command does it on demand)\0if true, show a list of frequently "
+    "read documents when no document is loaded\0keep crash reports local and disable automatic diagnostic "
+    "uploads\0width of the favorites / bookmarks sidebar in screen pixels, as last resized (0 means the "
     "default)\0scrollbar mode: windows (standard Windows scrollbar), smart (overlay scrollbar with auto-hide), overlay "
     "(always visible overlay scrollbar), hidden (no scrollbars)\0if true, show a scrollbar in single page mode as "
     "well\0if true, smooth mouse-wheel and arrow-key scrolling (exponential chase of the target; continuous input "
@@ -1457,62 +1468,71 @@ const StructInfo gSettingsInfo = {
     "position\0how many times Find Next / Find Previous blinks a ring around the found text, so it's easy to spot on a "
     "busy page; 0 turns it off. The color matches ForwardSearch\0how long an internal-document link has to be hovered, "
     "in milliseconds, before a popup rendering the destination region (citation entry, figure, footnote) appears. -1 "
-    "(the default) disables the popup; set a positive value like 300 to enable it\0voice id for Read Aloud "
-    "text-to-speech; empty or unset means system default. Voice ids match those used internally by the Read Aloud "
-    "Voice menu (WinRT voice id or SAPI token id)\0playback speed multiplier for Read Aloud text-to-speech (0.5 .. "
-    "3.0), 1 is normal speed; can also be changed from the Read Aloud playback bar\0color of the line Read Aloud draws "
-    "under the sentence being read (beside it in vertical text)\0color of the line Read Aloud draws under the word "
-    "being read (beside it in vertical text)\0pixels per second for Automatically Scroll (View menu / Ctrl+Shift+H). 1 "
-    "to 320; also changed from the auto-scroll bar and the arrow keys while scrolling\0Automatically Scroll pauses "
-    "after scrolling this many minutes; 0 scrolls until the end of the document\0reading bar (View menu): a horizontal "
-    "band on the page to keep your place. Highlight fills the band; Invert dims everything else\0if true, mouse wheel "
-    "scrolling is faster when mouse is over a scrollbar\0if true, prevents the screen from turning off when in "
-    "fullscreen or presentation mode\0maximum width of a single tab, in pixels at 100% display scaling (at least "
-    "60)\0if true, all tabs are equally wide. If false, a tab is as wide as its file name needs, up to TabWidth\0valid "
-    "themes: Light, Dark, Light Warm, Dark from 3.5, Charcoal, Solarized Light, Solarized Dark, Dracula, Nebula, "
-    "Greeny, Choco, Purpy, One Dark, Monokai, Nord, GitHub Dark, Catppuccin Mocha, Tokyo Night, Gruvbox, Night Owl, "
-    "Ayu, Palenight, System\0color theme of the in-app manual (F1): app (follow the app's theme), light or dark. The "
-    "switch in the manual's top-right corner changes it\0the light theme the light/dark toggle and the System theme "
-    "switch to\0the dark theme the light/dark toggle and the System theme switch to\0how MuPDF-rendered documents "
-    "(PDF, XPS, DjVu, EPUB, MOBI, FB2, CBZ, images, etc.) use UI / FixedPageUI colors for the page. Values: off "
-    "(document's own colors; default); smart (recolor text and page background, keep photos/images as-is — best for "
-    "dark reading); legacy (also recolor images; pre-3.7 invert-style). Does not change menus/toolbars — use Theme for "
-    "UI chrome. Settings / Theme and the CmdSetDocumentColorsFollowTheme command set all three values. Shift+I (Invert "
-    "Colors) is separate: it swaps the page colors for the session whatever this is set to\0if both the favorites and "
-    "the bookmarks part of the sidebar are visible, this is the height of the bookmarks (table of contents) part, in "
-    "screen pixels\0if the sidebar's middle panel is visible, this is its height, in screen pixels\0the toolbar's "
-    "built-in buttons, in the order you want them, e.g. CmdOpenFile CmdPrint PageInfo | CmdFindFirst. Leave a button "
-    "out to hide it. | is a separator and PageInfo is the page number box. Empty (the default) means the standard "
-    "layout. Buttons you added yourself (see Shortcuts) still come last\0if true, the toolbar has a Read Aloud button "
-    "(with a drop-down for voice, speed and what to read). Read Aloud is still reachable from the Read Aloud menu when "
-    "this is false\0size of the toolbar icons in pixels at 100% display scaling (8-64); the toolbar itself is a few "
-    "pixels taller\0font name for bookmarks and favorites tree views. automatic means Windows default\0font size for "
-    "bookmarks and favorites tree views, in pixels; 0 means the Windows default. Not scaled by the display "
-    "scaling\0overrides the font size used for menus, toolbar and dialogs, in pixels; 0 means the Windows default. Not "
-    "scaled by the display scaling\0if true, render MuPDF-based documents (PDF, XPS, DjVu, EPUB etc.) without "
-    "anti-aliasing, giving sharper but jagged edges\0CAD/engineering PDF line rendering: off, auto (enhance if a CAD "
-    "drawing is detected) or on\0if false, lines in documents are drawn one pixel wide, whatever their width, like "
-    "Acrobat's Line Weights turned off. Only on screen. Toggle with CmdToggleLineWeights\0if true, disables "
-    "auto-linking of URLs and email addresses found in PDF text\0if true, use the Windows system colors for the "
-    "document background and text. Overrides other color settings\0if true, documents are opened in tabs instead of "
-    "new windows\0show the caption; when hidden, hover at the top to reveal it. Toggle with Shift+F8\0if true, a small "
-    "floating toolbar with selection actions (copy, read aloud, highlight etc.) pops up after selecting text. Set to "
-    "false to disable it\0which built-in buttons the selection toolbar has and in what order, e.g. CmdCopySelection | "
-    "CmdCreateAnnotHighlight. | or Separator inserts a separator. Leave a button out to hide it. Empty (the default) "
-    "is the standard set. SelectionHandlers with SelectToolbarNameOrSvg still come last\0if true, Ctrl+Tab and "
-    "Ctrl+Shift+Tab show the tab switcher in most recently used order instead of tab-strip order\0if true, Ctrl+Tab "
-    "and Ctrl+Shift+Tab immediately switch to the next / previous tab in tab-strip order (the behavior before version "
-    "3.6) instead of showing the tab switcher\0sequence of zoom levels when zooming in/out; values must lie between "
-    "8.33 and 1000000 (the largest one becomes the maximum zoom, which is 6400 by default)\0how much a single zoom in "
-    "/ zoom out step changes the zoom, as a percentage of the current zoom level. If 0 or negative, zooming steps "
-    "through ZoomLevels instead\0Fit Width (and Fit Visible) fit the pages to this percentage of the window's width, "
-    "centered: e.g. 40 to read in the middle of a wide screen. 20 to 100\0\0customization options for PDF, XPS, DjVu "
-    "and PostScript UI\0\0customization options for the ebook UI (EPUB, MOBI, FB2, PDB and plain text). text and page "
-    "colors are FixedPageUI.TextColor and BackgroundColor\0\0customization options for Comic Book UI\0\0customization "
-    "options for image files UI\0\0customization options for CHM UI. UseFixedPageUI switches to the PDF-style view; "
-    "FontName applies to that view\0\0customization options for Markdown UI. If UseFixedPageUI is true, MuPDF is used; "
-    "otherwise WebView2 browser view is used when available\0\0customization options for HTML UI. If UseFixedPageUI is "
-    "true, MuPDF is used; otherwise WebView2 browser view is used when available\0\0settings for the Claude Code chat "
+    "(the default) disables the popup; set a positive value like 300 to enable it\0on Windows, allow Office automation "
+    "to open DOC, WPS, PPT and DPS files and to preserve slide layout when opening PPTX files. Uses installed "
+    "Microsoft Office or WPS Office. PPTX still opens with MuPDF if conversion is unavailable.\0OCR engine for pages, "
+    "rectangular selections and searchable PDF copies. Auto uses the system engine when it supports the requested "
+    "language, and Tesseract otherwise. Windows and mac require their respective platforms. RapidOCR and PaddleOCR use "
+    "an installed Python environment.\0default language for OCR on pages, rectangular selections, Find and searchable "
+    "PDF copies. Choose an installed language from the OCR language picker or enter a code. Join codes with + for "
+    "engines that support multiple languages.\0voice id for Read Aloud text-to-speech; empty or unset means system "
+    "default. Voice ids match those used internally by the Read Aloud Voice menu (WinRT voice id or SAPI token "
+    "id)\0playback speed multiplier for Read Aloud (0.5 to 3.5), 1 is normal speed; can also be changed from the Read "
+    "Aloud playback bar\0on Windows, use an EPUB book's recorded narration when available. Set to false to use "
+    "text-to-speech for the whole book. Reading a selection always uses text-to-speech.\0color of the line Read Aloud "
+    "draws under the sentence being read (beside it in vertical text)\0color of the line Read Aloud draws under the "
+    "word being read (beside it in vertical text)\0pixels per second for Automatically Scroll (View menu / "
+    "Ctrl+Shift+H). 1 to 320; also changed from the auto-scroll bar and the arrow keys while scrolling\0Automatically "
+    "Scroll pauses after scrolling this many minutes; 0 scrolls until the end of the document\0reading bar (View "
+    "menu): a horizontal band on the page to keep your place. Highlight fills the band; Invert dims everything "
+    "else\0if true, mouse wheel scrolling is faster when mouse is over a scrollbar\0if true, prevents the screen from "
+    "turning off when in fullscreen or presentation mode\0maximum width of a single tab, in pixels at 100% display "
+    "scaling (at least 60)\0if true, all tabs are equally wide. If false, a tab is as wide as its file name needs, up "
+    "to TabWidth\0valid themes: Light, Dark, Light Warm, Dark from 3.5, Charcoal, Solarized Light, Solarized Dark, "
+    "Dracula, Nebula, Greeny, Choco, Purpy, One Dark, Monokai, Nord, GitHub Dark, Catppuccin Mocha, Tokyo Night, "
+    "Gruvbox, Night Owl, Ayu, Palenight, System\0color theme of the in-app manual (F1): app (follow the app's theme), "
+    "light or dark. The switch in the manual's top-right corner changes it\0the light theme the light/dark toggle and "
+    "the System theme switch to\0the dark theme the light/dark toggle and the System theme switch to\0how "
+    "MuPDF-rendered documents (PDF, XPS, DjVu, EPUB, MOBI, FB2, CBZ, images, etc.) use UI / FixedPageUI colors for the "
+    "page. Values: off (document's own colors; default); smart (recolor text and page background, keep photos/images "
+    "as-is — best for dark reading); legacy (also recolor images; pre-3.7 invert-style). Does not change "
+    "menus/toolbars — use Theme for UI chrome. Settings / Theme and the CmdSetDocumentColorsFollowTheme command set "
+    "all three values. Shift+I (Invert Colors) is separate: it swaps the page colors for the session whatever this is "
+    "set to\0if both the favorites and the bookmarks part of the sidebar are visible, this is the height of the "
+    "bookmarks (table of contents) part, in screen pixels\0if the sidebar's middle panel is visible, this is its "
+    "height, in screen pixels\0the toolbar's built-in buttons, in the order you want them, e.g. CmdOpenFile CmdPrint "
+    "PageInfo | CmdFindFirst. Leave a button out to hide it. | is a separator and PageInfo is the page number box. "
+    "Empty (the default) means the standard layout. Buttons you added yourself (see Shortcuts) still come last\0if "
+    "true, the toolbar has a Read Aloud button (with a drop-down for voice, speed and what to read). Read Aloud is "
+    "still reachable from the Read Aloud menu when this is false\0size of the toolbar icons in pixels at 100% display "
+    "scaling (8-64); the toolbar itself is a few pixels taller\0font name for bookmarks and favorites tree views. "
+    "automatic means Windows default\0font size for bookmarks and favorites tree views, in pixels; 0 means the Windows "
+    "default. Not scaled by the display scaling\0overrides the font size used for menus, toolbar and dialogs, in "
+    "pixels; 0 means the Windows default. Not scaled by the display scaling\0if true, render MuPDF-based documents "
+    "(PDF, XPS, DjVu, EPUB etc.) without anti-aliasing, giving sharper but jagged edges\0CAD/engineering PDF line "
+    "rendering: off, auto (enhance if a CAD drawing is detected) or on\0if false, lines in documents are drawn one "
+    "pixel wide, whatever their width, like Acrobat's Line Weights turned off. Only on screen. Toggle with "
+    "CmdToggleLineWeights\0if true, disables auto-linking of URLs and email addresses found in PDF text\0if true, use "
+    "the Windows system colors for the document background and text. Overrides other color settings\0if true, "
+    "documents are opened in tabs instead of new windows\0show the caption; when hidden, hover at the top to reveal "
+    "it. Toggle with Shift+F8\0if true, a small floating toolbar with selection actions (copy, read aloud, highlight "
+    "etc.) pops up after selecting text. Set to false to disable it\0which built-in buttons the selection toolbar has "
+    "and in what order, e.g. CmdCopySelection | CmdCreateAnnotHighlight. | or Separator inserts a separator. Leave a "
+    "button out to hide it. Empty (the default) is the standard set. SelectionHandlers with SelectToolbarNameOrSvg "
+    "still come last\0if true, Ctrl+Tab and Ctrl+Shift+Tab show the tab switcher in most recently used order instead "
+    "of tab-strip order\0if true, Ctrl+Tab and Ctrl+Shift+Tab immediately switch to the next / previous tab in "
+    "tab-strip order (the behavior before version 3.6) instead of showing the tab switcher\0sequence of zoom levels "
+    "when zooming in/out; values must lie between 8.33 and 1000000 (the largest one becomes the maximum zoom, which is "
+    "6400 by default)\0how much a single zoom in / zoom out step changes the zoom, as a percentage of the current zoom "
+    "level. If 0 or negative, zooming steps through ZoomLevels instead\0Fit Width (and Fit Visible) fit the pages to "
+    "this percentage of the window's width, centered: e.g. 40 to read in the middle of a wide screen. 20 to "
+    "100\0\0customization options for PDF, XPS, DjVu and PostScript UI\0\0customization options for the ebook UI "
+    "(EPUB, MOBI, FB2, PDB and plain text). text and page colors are FixedPageUI.TextColor and "
+    "BackgroundColor\0\0customization options for Comic Book UI\0\0customization options for image files "
+    "UI\0\0customization options for CHM UI. UseFixedPageUI switches to the PDF-style view; FontName applies to that "
+    "view\0\0customization options for Markdown UI. If UseFixedPageUI is true, MuPDF is used; otherwise WebView2 "
+    "browser view is used when available\0\0customization options for HTML UI. If UseFixedPageUI is true, MuPDF is "
+    "used; otherwise WebView2 browser view is used when available\0\0settings for the Claude Code chat "
     "sidebar\0\0settings for the Grok Build chat sidebar\0\0settings for the OpenAI Codex chat sidebar\0\0settings for "
     "the Antigravity chat sidebar\0\0settings for an OpenAI-compatible Chat Completions provider\0\0appearance of the "
     "AI chat sidebar, shared by all backends\0\0width of the AI chat sidebar (0 = use default); shared by Claude Code, "
@@ -1533,16 +1553,18 @@ const StructInfo gSettingsInfo = {
     "language\0SumatraPDF won't offer to update to this version again\0default state of the window. 1 is normal, 2 is "
     "maximized, 3 is fullscreen, 4 is minimized\0default position (x, y) and size (width, height) of the "
     "window\0position/size of the floating find window (see SearchUIFloating)\0if true, the Annotations window shows "
-    "the selected annotation's note under the list\0position/size of the in-app Help: Manual window\0history of opened "
-    "files, most recently used first. A closed file stays here until it drops off the list or the history is "
-    "cleared\0windows and tabs still open when SumatraPDF was last closed; reopened at startup if RestoreSession is "
-    "true\0data required for reloading documents after an auto-update\0data required to determine when SumatraPDF last "
-    "checked for updates\0value required to determine recency for the OpenCount value in FileStates\0position of the "
-    "document properties window\0if true, check once a day whether an update is available\0API key for SumatraPDF Web. "
-    "Set from File / Link SumatraPDF Web. Do not share the settings file.\0an empty value means the public SumatraPDF "
-    "Web site. The dialog does not edit it.\0\0Settings below are not recognized by the current version",
+    "the selected annotation's note under the list\0if true, the Annotations window shows every annotation expanded: "
+    "author, date and the full comment\0height of the note preview under the Annotations window's list, in text lines; "
+    "drag its top edge to change it\0position/size of the in-app Help: Manual window\0history of opened files, most "
+    "recently used first. A closed file stays here until it drops off the list or the history is cleared\0windows and "
+    "tabs still open when SumatraPDF was last closed; reopened at startup if RestoreSession is true\0data required for "
+    "reloading documents after an auto-update\0data required to determine when SumatraPDF last checked for "
+    "updates\0value required to determine recency for the OpenCount value in FileStates\0position of the document "
+    "properties window\0if true, check once a day whether an update is available\0API key for SumatraPDF Web. Set from "
+    "File / Link SumatraPDF Web. Do not share the settings file.\0an empty value means the public SumatraPDF Web site. "
+    "The dialog does not edit it.\0\0Settings below are not recognized by the current version",
     false};
-static_assert(dimof(gSettingsFields) == 202);
+static_assert(dimof(gSettingsFields) == 209);
 static const FieldInfo gTheme_1_Fields[] = {
     {offsetof(Theme, name), SettingType::String, (intptr_t)""},
     {offsetof(Theme, textColor), SettingType::Color, (intptr_t)""},

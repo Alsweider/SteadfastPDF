@@ -194,6 +194,7 @@ void AddFavoriteSilent(MainWindow* win, int pageNo) {
         fn->scrollPos = PointF((float)ss.x, (float)ss.y);
     }
     VecAppend(*fs->favorites, fn);
+    UpdateFavoritesTreeForAllWindows();
 }
 
 // Drive favorites on the already-open document for tests/issue-3744.ts.
@@ -1501,8 +1502,10 @@ static void ExecuteControlRequest(ControlRequest* req) {
         }
 
         case ControlCmd::TestSelectWordEdges: {
+            int pageNo = 1;
+            IntArg(req, 1, pageNo);
             int exitCode = 0;
-            Str res = SelectWordEdgesResultTemp(StringArg(req, 0), &exitCode);
+            Str res = SelectWordEdgesResultTemp(StringArg(req, 0), pageNo, &exitCode);
             AppendTestResult(req, exitCode, res);
             break;
         }
@@ -1810,6 +1813,13 @@ static void ExecuteControlRequest(ControlRequest* req) {
             break;
         }
 
+        case ControlCmd::TestPdfAdjustment:
+            TestPdfAdjustment(req);
+            break;
+        case ControlCmd::TestDocumentText:
+            SetTestDocumentText(StringArg(req, 0));
+            AppendTestResult(req, 0, StrL("OK"));
+            break;
         case ControlCmd::TestSaveFileName: {
             SetTestSaveFileName(StringArg(req, 0));
             AppendTestResult(req, 0, StrL("OK"));
@@ -1964,6 +1974,12 @@ static void ExecuteControlRequest(ControlRequest* req) {
                 PaintAnnotFilterWindow(win);
             } else if (str::EqI(action, StrL("note"))) {
                 ToggleAnnotFilterNote(win);
+            } else if (str::EqI(action, StrL("expand"))) {
+                ToggleAnnotFilterExpanded(win);
+            } else if (str::EqI(action, StrL("editfield"))) {
+                i32 field = 0;
+                IntArg(req, 1, field);
+                AnnotFilterStartFieldEdit(win, field);
             }
             AppendTestResult(req, 0, AnnotFilterToolbarStateTemp(win));
             break;

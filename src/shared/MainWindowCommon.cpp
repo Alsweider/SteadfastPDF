@@ -39,6 +39,7 @@
 #include "TableOfContents.h"
 #include "StressTesting.h"
 #include "ExternalViewers.h"
+#include "PdfTools.h"
 #include "CommandAvailability.h"
 #include "HomePage.h"
 #include "MainWindow.h"
@@ -480,6 +481,9 @@ AppCommandCtx NewAppCommandCtx(MainWindow* win, Point cursorPos) {
         EngineBase* engine = ctx.tab->GetEngine();
         ctx.isCbx = engine && engine->kind == kindEngineComicBooks;
         ctx.isImageCollection = engine && engine->isImageCollection;
+        ctx.hasRecognizedImageText = ctx.isImageCollection && engine->CanSelectPageText();
+        ctx.canRecognizePages = CanRecognizePages(ctx.tab);
+        ctx.ocrSearchEnabled = ctx.canRecognizePages && ctx.tab->searchScannedPages;
         ctx.isEpub = IsEpubDoc(ctx.tab);
         ctx.isReflowable = engine && engine->isReflowable;
         ctx.engineKind = ctx.tab->GetEngineType();
@@ -496,7 +500,9 @@ AppCommandCtx NewAppCommandCtx(MainWindow* win, Point cursorPos) {
         ctx.selectedAnnotation = ctx.tab->selectedAnnotation;
     }
 
-    ctx.isSpeaking = TtsIsSpeaking();
+    ctx.isSpeaking = ReadAloudIsPlaying();
+    ctx.pageOcrRunning = IsPageOcrRunning(win);
+    ctx.hasOcrReport = GetOcrBatchReport(ctx.tab) != nullptr;
     ctx.aiChatAvailable = IsAIChatAvailable();
     ctx.aiChatSupported = IsAIChatSupportedForTab(ctx.tab);
     ctx.grokInstalled = IsBackendInstalled(AIChatBackend::Grok);
@@ -510,6 +516,7 @@ AppCommandCtx NewAppCommandCtx(MainWindow* win, Point cursorPos) {
         ctx.isSinglePage = IsSingle(win->ctrl->GetDisplayMode());
         ctx.pageCount = win->ctrl->PageCount();
         ctx.hasToc = win->ctrl->HasToc();
+        ctx.hasSidebarToc = ctx.hasToc || HasTocForTab(ctx.tab);
     }
 
     DisplayModel* dm = win->AsFixed();
@@ -520,7 +527,8 @@ AppCommandCtx NewAppCommandCtx(MainWindow* win, Point cursorPos) {
         ctx.hasDrawnRectSelection = ctx.hasSelection && IsDrawnRectSelection(win);
         ctx.supportsAnnots = EngineSupportsAnnotations(engine);
         ctx.hasUnsavedAnnotations = EngineHasUnsavedAnnotations(engine);
-        ctx.hasTrimmedPages = !dm->GetUserCrop().IsEmpty() || dm->GetTrimEmptyMargins();
+        ctx.hasManualCrop = dm->HasUserCrop();
+        ctx.hasTrimmedPages = ctx.hasManualCrop || dm->GetTrimEmptyMargins();
         ctx.hasRedactMarks = EngineHasRedactMarksNoWait(engine);
         ctx.hasUserRedactMarks = EngineHasUserRedactMarks(engine);
         ctx.canUndo = EngineCanUndoRedo(engine, UndoDir::Undo, EngineWait::NoWait);
