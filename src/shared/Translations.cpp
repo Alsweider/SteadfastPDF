@@ -472,7 +472,11 @@ static Str BrandTr(Str s) {
     if (gBrandCount >= dimofi(gBrandSrc)) {
         return s;
     }
-    TempStr replaced = str::ReplaceTemp(s, orig, StrL(kAppName));
+    // TempStr replaced = str::ReplaceTemp(s, orig, StrL(kAppName));
+	// "SumatraPDF Web" is the original project's service, keep its name
+    TempStr t1 = str::ReplaceTemp(s, StrL("SumatraPDF Web"), StrL("@@WEBSVC@@"));
+    TempStr t2 = str::ReplaceTemp(t1, orig, StrL(kAppName));
+    TempStr replaced = str::ReplaceTemp(t2, StrL("@@WEBSVC@@"), StrL("SumatraPDF Web"));
     str::ReplaceWithCopy(&gBrandSrc[gBrandCount], s);
     str::ReplaceWithCopy(&gBrandDst[gBrandCount], replaced);
     return gBrandDst[gBrandCount++];

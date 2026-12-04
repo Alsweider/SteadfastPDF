@@ -73,9 +73,9 @@ struct AboutRow {
 
 static AboutRow gAboutRows[] = {
     {StrL("manual"), StrL("SumatraPDF manual"), StrL("https://www.sumatrapdfreader.org/docs/SumatraPDF-documentation")},
-    {StrL("version history"), StrL("What's new"), StrL("https://www.sumatrapdfreader.org/docs/Version-history")},
-    {StrL("website"), StrL("SumatraPDF website"), Str(kWebsiteURL)},
-    {StrL("forums"), StrL("SumatraPDF forums"), StrL("https://github.com/sumatrapdfreader/sumatrapdf/discussions")},
+    {StrL("version history"), StrL("What's new"), Str(kReleasesURL)},
+    {StrL("website"), StrL("SteadfastPDF on GitHub"), StrL("https://github.com/Alsweider/SteadfastPDF")},
+    {StrL("forums"), StrL("Bug reports and ideas"), StrL("https://github.com/Alsweider/SteadfastPDF/issues")},
     {StrL("licenses"), StrL("Various Open Source"),
      StrL("https://github.com/sumatrapdfreader/sumatrapdf/blob/master/AUTHORS")},
     // filled in by AboutSourceRow()

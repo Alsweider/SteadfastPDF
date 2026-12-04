@@ -526,7 +526,7 @@ static void AIChatReadUntilExitTest() {
 
 static void QuickLookRunValueTest(HKEY root) {
     Str key = StrL("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
-    Str value = StrL("SumatraPDF-QuickLook");
+    Str value = StrL("SteadfastPDF-QuickLook");
     Str command = StrL("SumatraPDF.exe -quicklook-agent");
     utassert(CreateRegKey(root, key));
 

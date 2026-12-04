@@ -397,7 +397,7 @@ bool ConvertImageCollectionToPdf(EngineBase* engine, Str destPath) {
         return false;
     }
 
-    TempStr producer = fmt("SumatraPDF %s", currentVersion);
+    TempStr producer = fmt("SteadfastPDF %s", currentVersion);
     PdfCreator::SetProducerName(producer);
     return PdfCreator::SaveImageCollectionAsPdf(destPath, engine);
 }
@@ -425,7 +425,7 @@ TempStr ImagesToPdfDestTemp(Str firstImage) {
 // Writes a PDF with a page per image to dest. Empty when it worked, else what
 // to tell the user.
 TempStr MakePdfFromImagesTemp(const StrVec& paths, Str dest) {
-    TempStr producer = fmt("SumatraPDF %s", currentVersion);
+    TempStr producer = fmt("SteadfastPDF %s", currentVersion);
     PdfCreator::SetProducerName(producer);
     int bad = 0;
     ImagesPdfResult res = PdfCreator::SaveImagesAsPdf(paths, dest, &bad);

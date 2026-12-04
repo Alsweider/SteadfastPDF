@@ -1015,7 +1015,7 @@ static int CmdImagesToPdf(CliCtx& cx) {
     if (len(dest) == 0) {
         return code;
     }
-    TempStr producer = fmt("SumatraPDF %s", currentVersion);
+    TempStr producer = fmt("SteadfastPDF %s", currentVersion);
     PdfCreator::SetProducerName(producer);
     int bad = 0;
     ImagesPdfResult res = PdfCreator::SaveImagesAsPdf(cx.positional, dest, &bad);

@@ -21,7 +21,7 @@ constexpr const char* kReleasesURL = "https://github.com/Alsweider/SteadfastPDF/
 constexpr const char* kContributeTranslationsURL = "https://www.sumatrapdfreader.org/docs/Contribute-translation";
 
 #ifndef kCrashReportUrl
-#define kCrashReportUrl "https://www.sumatrapdfreader.org/docs/Contribute-to-SumatraPDF"
+#define kCrashReportUrl "https://github.com/Alsweider/SteadfastPDF/issues"
 #endif
 
 // scrolls half a page down/up (needed for Shift+Up/Down)

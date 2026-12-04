@@ -56,7 +56,7 @@ static bool SaveBitmapAsPdf(Bitmap* bmp, Str destPath) {
         TempStr now = FormatPdfDateNowTemp();
         c->SetProperty(DocProp::CreationDate, now);
         c->SetProperty(DocProp::ModificationDate, now);
-        c->SetProperty(DocProp::CreatorApp, StrL("SumatraPDF"));
+        c->SetProperty(DocProp::CreatorApp, StrL("SteadfastPDF"));
         ok = c->SaveToFile(destPath);
     }
     delete c;

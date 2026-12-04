@@ -17058,7 +17058,7 @@ static void ShowCrashHandlerMessage() {
         log(StrL("ShowCrashHandlerMessage: res != IDCANCEL\n"));
         return;
     }
-    const auto* url = "https://www.sumatrapdfreader.org/docs/Submit-crash-report.html";
+    const auto* url = "https://github.com/Alsweider/SteadfastPDF/issues";
     LaunchFileShell(Str(url), {}, StrL("open"));
 }
 

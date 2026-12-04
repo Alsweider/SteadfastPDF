@@ -113,7 +113,7 @@ static void GetProgramInfo(str::Builder& b) {
     }
 }
 
-#define kSubmitCrashReportUrl "https://www.sumatrapdfreader.org/docs/Submit-crash-report.html"
+#define kSubmitCrashReportUrl "https://github.com/Alsweider/SteadfastPDF/issues"
 
 #if OS_DARWIN
 bool MacCrashAlert(Str title, Str msg, Str otherButton, int timeoutSecs);
@@ -136,18 +136,18 @@ static void ShowCrashHandlerMessage() {
         return;
     }
 #if OS_WIN
-    Str msg = StrL("SumatraPDF crashed.\n\nPress 'Cancel' to see how to report the crash.");
+    Str msg = StrL("SteadfastPDF crashed.\n\nPress 'Cancel' to see how to report the crash.");
     uint flags = MB_ICONERROR | MB_OKCANCEL | MB_SETFOREGROUND | MB_TOPMOST;
-    int res = MessageBoxW(nullptr, CWStrTemp(msg), L"SumatraPDF crashed", flags);
+    int res = MessageBoxW(nullptr, CWStrTemp(msg), L"SteadfastPDF crashed", flags);
     if (IDCANCEL != res) {
         return;
     }
     LaunchFileShell(StrL(kSubmitCrashReportUrl), {}, StrL("open"));
 #elif OS_DARWIN
     Str msg = gWillUploadCrash && !CrashReportsDisabled()
-                  ? StrL("A crash report will be sent the next time you start SumatraPDF.")
+                  ? StrL("A crash report will be sent the next time you start SteadfastPDF.")
                   : StrL("See how to report the crash.");
-    if (MacCrashAlert(StrL("SumatraPDF crashed"), msg, StrL("How to Report"), kCrashAlertTimeoutSecs)) {
+    if (MacCrashAlert(StrL("SteadfastPDF crashed"), msg, StrL("How to Report"), kCrashAlertTimeoutSecs)) {
         LaunchFileShell(StrL(kSubmitCrashReportUrl), {}, StrL("open"));
     }
 #endif

@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { detectVisualStudio2026, runLogged } from "./util";
+import { detectVisualStudio2022, runLogged } from "./util";
 
 const asanDllName = "clang_rt.asan_dynamic-x86_64.dll";
 
@@ -124,7 +124,7 @@ async function runAndCapture(exe: string, cwd: string, logPath: string): Promise
 async function main() {
   const kind = parseArgs();
   const { platform, target, exeName, outDir, logName } = configFor(kind);
-  const { msbuildPath, vsRoot } = detectVisualStudio2026();
+  const { msbuildPath, vsRoot } = detectVisualStudio2022();
 
   const { genDocsForBuild } = await import("./gen-docs");
   await genDocsForBuild();
