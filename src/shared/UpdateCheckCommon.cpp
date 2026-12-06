@@ -35,21 +35,21 @@ bool HasPendingPreReleaseUpdate() {
 void UpdateSelfTo(Str dstPath, int sleepMs) {
     ReportIf(len(dstPath) == 0);
     if (!file::Exists(dstPath)) {
-        logf("UpdateSelfTo: failed because destination doesn't exist\\n");
+        logf("UpdateSelfTo: failed because destination doesn't exist\n");
         return;
     }
 
-    logf("UpdateSelfTo: '%s', sleep for %d ms\\n", dstPath, sleepMs);
+    logf("UpdateSelfTo: '%s', sleep for %d ms\n", dstPath, sleepMs);
     // The launcher must exit before we overwrite it.
     SleepInMs(sleepMs);
 
     TempStr srcPath = GetSelfExePathTemp();
     bool ok = file::OverwriteAtomicRetry(dstPath, srcPath, 20, 250);
     if (!ok) {
-        logf("UpdateSelfTo: failed to overwrite '%s' with '%s'\\n", dstPath, srcPath);
+        logf("UpdateSelfTo: failed to overwrite '%s' with '%s'\n", dstPath, srcPath);
         return;
     }
-    logf("UpdateSelfTo: copied self to '%s'\\n", dstPath);
+    logf("UpdateSelfTo: copied self to '%s'\n", dstPath);
 
     TempStr args = fmt(R"(-sleep-ms 500 -delete-file "%s")", srcPath);
     CreateProcessHelper(dstPath, args);
@@ -145,7 +145,9 @@ static bool IsJsonKey(StrNode* segment, Str key) {
 }
 
 static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease& best) {
-    if (candidate.draft || !candidate.tagName || !candidate.htmlUrl || !candidate.assetUrl || !candidate.digest) {
+    if (candidate.draft || !candidate.tagName || !candidate.htmlUrl || !candidate.assetUrl || !candidate.digest ||
+        !str::StartsWith(candidate.htmlUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/tag/")) ||
+        !IsTrustedUpdateDlUrl(candidate.assetUrl)) {
         return;
     }
 
