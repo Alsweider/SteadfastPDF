@@ -32,29 +32,12 @@
 
 static Kind kNotifUpdateCheckInProgress = StrL("notifUpdateCheckInProgress").s;
 
-// certificate on www.sumatrapdfreader.org is not supported by win7 and win8.1
-// (doesn't have the ciphers they understand) so we have a backup on backblaze
-
-// clang-format off
-// tried in order; later entries are backups if earlier HTTP gets fail
-#if defined(PRE_RELEASE_VER) || defined(DEBUG)
+// GitHub's release API includes prereleases and stable releases.
 static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/updatecheck-pre-release.txt"),
-    StrL("https://kjk-files.s3.us-west-001.backblazeb2.com/software/sumatrapdf/sumpdf-prerelease-update.txt"),
+    StrL("https://api.github.com/repos/Alsweider/SteadfastPDF/releases?per_page=100"),
 };
-#else
-static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/update-check-rel.txt"),
-};
-#endif
+#define kWebisteDownloadPageURL "https://github.com/Alsweider/SteadfastPDF/releases/latest"
 
-#ifndef kWebisteDownloadPageURL
-#ifdef PRE_RELEASE_VER
-#define kWebisteDownloadPageURL "https://www.sumatrapdfreader.org/prerelease"
-#else
-#define kWebisteDownloadPageURL "https://www.sumatrapdfreader.org/download-free-pdf-viewer"
-#endif
-#endif
 // clang-format on
 
 // prevent multiple update tasks from happening simultaneously
@@ -91,20 +74,18 @@ PortableZip32: https://www.sumatrapdfreader.org/dl/prerel/14276/SumatraPDF-prere
 */
 
 // true when the installer started; only then may we exit for it to replace us
-bool StartInstallerAutoUpgrade(Str installerPath) {
-    TempStr expectedSigner = GetExecutableSignerTemp(GetSelfExePathTemp());
-    TempStr installerSigner = GetExecutableSignerTemp(installerPath);
-    if (len(expectedSigner) == 0 || len(installerSigner) == 0 || !str::Eq(expectedSigner, installerSigner) ||
-        !IsPEFileSigned(installerPath)) {
-        logf("StartInstallerAutoUpgrade: refusing an update with an untrusted signature\n");
+bool StartInstallerAutoUpgrade(Str updatePath) {
+    // The first release only ships a portable executable. Updating an installed
+    // copy may require elevation, which this self-replacement path cannot provide.
+    if (IsOurExeInstalled()) {
+        logf("StartInstallerAutoUpgrade: automatic replacement is limited to portable builds\\n");
         return false;
     }
-    // installed: setup UI. Portable: wait, then overwrite this exe.
-    TempStr cmd = InstallerUpgradeArgsTemp(IsOurExeInstalled(), gIsPreReleaseBuild, GetSelfExePathTemp());
-    logf("StartInstallerAutoUpgrade: installer cmd: '%s'\n", cmd);
-    bool ok = CreateProcessHelper(installerPath, cmd);
+    TempStr cmd = fmt(R"(-update-self-to "%s" -sleep-ms 1000 -exit-when-done)", GetSelfExePathTemp());
+    logf("StartInstallerAutoUpgrade: updater cmd: '%s'\\n", cmd);
+    bool ok = CreateProcessHelper(updatePath, cmd);
     if (!ok) {
-        logf("StartInstallerAutoUpgrade: starting the installer failed\n");
+        logf("StartInstallerAutoUpgrade: starting the downloaded updater failed\\n");
     }
     return ok;
 }
@@ -264,35 +245,50 @@ static void UpdateProgressCb(UpdateProgressData* data, HttpProgress* progress) {
     uitask::Post(fn, nullptr);
 }
 
+static bool VerifyUpdateFileSha256(Str path, Str expectedDigest) {
+    if (!str::StartsWith(expectedDigest, StrL("sha256:")) ||
+        len(expectedDigest) != (int)len(StrL("sha256:")) + 64) {
+        return false;
+    }
+    Str expected = Str(expectedDigest.s + len(StrL("sha256:")), 64);
+    for (int i = 0; i < len(expected); i++) {
+        if (str::HexDigitVal(expected.s[i]) < 0) {
+            return false;
+        }
+    }
+
+    Str data = file::ReadFile(path);
+    if (!data) {
+        return false;
+    }
+    u8 digest[32]{};
+    CalcSHA2Digest(data, digest);
+    TempStr actual = str::MemToHexTemp(Str((char*)digest, sizeof(digest)));
+    return str::EqI(actual, expected);
+}
+
 static void DownloadUpdateAsync(DownloadUpdateAsyncData* data) {
     auto* hwndForNotif = data->hwndForNotif;
     auto* updateInfo = data->updateInfo;
 
-    // sum<hex>.tmp.exe stays after install; the .tmp stub is unused. Sweep leftovers first.
-    constexpr int kStaleUpdateExeSec = 24 * 60 * 60;
-    DeleteStaleUpdateTemps(GetTempDirTemp(), {}, kStaleUpdateExeSec);
-
-    TempStr stub = GetTempFilePathTemp(StrL("sumatra-installer"));
-    // the installer must be named .exe or it won't be able to self-elevate with "runas"
-    TempStr installerPath;
+    constexpr i64 kMaxUpdateDownloadSize = 256LL * 1024 * 1024;
+    TempStr stub = GetTempFilePathTemp(StrL("steadfast-update"));
+    TempStr updatePath;
     if (len(stub) > 0) {
         file::Delete(stub);
-        installerPath = str::JoinTemp(stub, StrL(".exe"));
+        updatePath = str::JoinTemp(stub, StrL(".exe"));
     }
     UpdateProgressData pd;
     pd.hwndForNotif = hwndForNotif;
     auto cb = MkFunc1<UpdateProgressData, HttpProgress*>(UpdateProgressCb, &pd);
-    constexpr i64 kMaxUpdateDownloadSize = 256LL * 1024 * 1024;
-    bool ok = len(installerPath) > 0 && HttpGetToFile(updateInfo->dlURL, installerPath, cb, kMaxUpdateDownloadSize);
-    logf("ShowAutoUpdateDialog: HttpGetToFile(): ok=%d, downloaded to '%s'\n", (int)ok, installerPath);
-    TempStr expectedSigner = GetExecutableSignerTemp(GetSelfExePathTemp());
-    TempStr installerSigner = ok ? GetExecutableSignerTemp(installerPath) : TempStr{};
-    ok = ok && expectedSigner && installerSigner && str::Eq(expectedSigner, installerSigner) &&
-         IsPEFileSigned(installerPath);
+    bool ok = len(updatePath) > 0 && HttpGetToFile(updateInfo->dlURL, updatePath, cb, kMaxUpdateDownloadSize);
+    logf("DownloadUpdateAsync: HttpGetToFile(): ok=%d, downloaded to '%s'\\n", (int)ok, updatePath);
+    ok = ok && VerifyUpdateFileSha256(updatePath, updateInfo->dlSha256);
     if (ok) {
-        updateInfo->installerPath = str::Dup(installerPath);
+        updateInfo->installerPath = str::Dup(updatePath);
     } else {
-        file::Delete(installerPath);
+        logf("DownloadUpdateAsync: SHA-256 verification failed\\n");
+        file::Delete(updatePath);
     }
 
     // process the rest on ui thread to avoid threading issues
@@ -373,14 +369,10 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
 }
 
 static bool ShouldDownloadUpdate(UpdateInfo* updateInfo) {
-    Str myVer = StrL(UPDATE_CHECK_VERA);
-    if (gIsDebugBuild) {
-        // in debug build we compare against pre-rel version, like "17616"
-        // but our version is like "3.6" so it triggers update
-        myVer = StrL("50000");
+    if (gIsDebugBuild || gIsStoreBuild || !updateInfo->versionKey) {
+        return false;
     }
-    // a store build lets the store install updates
-    return ShouldOfferProgramUpdate(updateInfo->latestVer, myVer, gIsStoreBuild);
+    return CompareProgramVersion(updateInfo->versionKey, StrL(STEADFAST_UPDATE_VERSION_KEY)) > 0;
 }
 
 static HRESULT CALLBACK TaskDialogHyperlinkCallback(HWND /*hwnd*/, UINT msg, WPARAM /*wParam*/, LPARAM lParam,
@@ -390,7 +382,7 @@ static HRESULT CALLBACK TaskDialogHyperlinkCallback(HWND /*hwnd*/, UINT msg, WPA
     }
     // our dialogs only link to our website
     TempStr url = ToUtf8Temp((WCHAR*)lParam);
-    if (IsTrustedUpdateDlUrl(url)) {
+    if (str::StartsWith(url, StrL("https://github.com/Alsweider/SteadfastPDF/releases/"))) {
         SumatraLaunchBrowser(url);
     }
     return S_OK;
@@ -648,22 +640,12 @@ static void UpdateCheckFinish(UpdateCheckAsyncData* data) {
 static void UpdateCheckAsync(UpdateCheckAsyncData* data) {
     auto updateCheckType = data->updateCheckType;
     HttpRsp* rsp = nullptr;
-    for (auto updateInfoURL : updateInfoURLs) {
-        if (rsp) {
-            delete rsp;
-        }
-        str::Builder url;
-        BuildUpdateURL(url, updateInfoURL, updateCheckType);
-        Str uri = ToStr(url);
-        rsp = new HttpRsp;
-        str::ReplaceWithCopy(&rsp->url, uri);
-        bool ok = HttpGet(uri, rsp);
-        logf("UpdateCheckAsync: response from '%s': error=%d, status=%d, %d bytes\n%s\n", rsp->url, (int)rsp->error,
-             (int)rsp->httpStatusCode, len(rsp->data), ToStr(rsp->data));
-        if (ok) {
-            break;
-        }
-    }
+    Str uri = updateInfoURLs[0];
+    rsp = new HttpRsp;
+    str::ReplaceWithCopy(&rsp->url, uri);
+    HttpGet(uri, rsp);
+    logf("UpdateCheckAsync: response from '%s': error=%d, status=%d, %d bytes\\n", rsp->url, (int)rsp->error,
+         (int)rsp->httpStatusCode, len(rsp->data));
     data->rsp = rsp;
     auto fn = MkFunc0<UpdateCheckAsyncData>(UpdateCheckFinish, data);
     uitask::Post(fn, "TaskUpdateCheckFinish");
