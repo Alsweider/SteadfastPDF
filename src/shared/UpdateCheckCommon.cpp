@@ -59,8 +59,8 @@ void UpdateSelfTo(Str, int) {}
 #endif
 
 bool IsTrustedUpdateDlUrl(Str dlURL) {
-    static const Str trustedPrefix = StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/");
-    return str::StartsWith(dlURL, trustedPrefix);
+    static const Str steadfastPrefix = StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/");
+    return str::StartsWith(dlURL, steadfastPrefix) || str::StartsWith(dlURL, kExpectedDlHost);
 }
 
 void BuildUpdateURL(str::Builder& url, Str baseURL, UpdateCheck updateCheckType) {
@@ -147,7 +147,7 @@ static bool IsJsonKey(StrNode* segment, Str key) {
 static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease& best) {
     if (candidate.draft || !candidate.tagName || !candidate.htmlUrl || !candidate.assetUrl || !candidate.digest ||
         !str::StartsWith(candidate.htmlUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/tag/")) ||
-        !IsTrustedUpdateDlUrl(candidate.assetUrl)) {
+        !str::StartsWith(candidate.assetUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/"))) {
         return;
     }
 
