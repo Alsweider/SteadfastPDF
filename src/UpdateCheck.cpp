@@ -56,7 +56,7 @@ static Kind kNotifUpdateAvailable = StrL("notifUpdateAvailable").s;
 bool StartInstallerAutoUpgrade(Str updatePath) {
     // The first release only ships a portable executable. Updating an installed
     // copy may require elevation, which this self-replacement path cannot provide.
-    if (IsOurExeInstalled()) {
+    if (!IsRunningInPortableMode()) {
         logf("StartInstallerAutoUpgrade: automatic replacement is limited to portable builds\n");
         return false;
     }
@@ -79,6 +79,14 @@ static void ExitAfterStartingUpdater() {
     ::ExitProcess(0);
 }
 
+static void OpenUpdateReleasePage(UpdateInfo* updateInfo) {
+    Str url = updateInfo ? updateInfo->downloadPage : Str{};
+    if (!str::StartsWith(url, StrL("https://github.com/Alsweider/SteadfastPDF/releases/tag/"))) {
+        url = StrL(kWebisteDownloadPageURL);
+    }
+    SumatraLaunchBrowser(url);
+}
+
 static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     auto installerPathAuto = updateInfo->installerPath;
     // auto-install path: the user already opted in via the "Download and update"
@@ -93,7 +101,7 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
             if (StartInstallerAutoUpgrade(installerPathAuto)) {
                 ExitAfterStartingUpdater();
             } else {
-                SumatraLaunchBrowser(StrL(kWebisteDownloadPageURL));
+                OpenUpdateReleasePage(updateInfo);
             }
         } else {
             logf("NotifyUserOfUpdate: auto-install requested but installer not downloaded\n");
@@ -161,14 +169,14 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
 
     // if installer not downloaded tell user to download from website
     if (!didDownloadInstaller) {
-        SumatraLaunchBrowser(StrL(kWebisteDownloadPageURL));
+        OpenUpdateReleasePage(updateInfo);
         return;
     }
 
     if (StartInstallerAutoUpgrade(installerPath)) {
         ExitAfterStartingUpdater();
     } else {
-        SumatraLaunchBrowser(StrL(kWebisteDownloadPageURL));
+        OpenUpdateReleasePage(updateInfo);
     }
 }
 
