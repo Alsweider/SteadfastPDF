@@ -53,28 +53,6 @@ static bool gUpdateAutoInstall = false;
 // the bottom-left "update available" notification (with the download link)
 static Kind kNotifUpdateAvailable = StrL("notifUpdateAvailable").s;
 
-/*
-The format of update information downloaded from the server:
-
-[SumatraPDF]
-Latest: 14276
-BuiltOn: 2026-08-21
-Installer64: https://www.sumatrapdfreader.org/dl/prerel/14276/SumatraPDF-prerel-64-install.exe
-Installer32: https://www.sumatrapdfreader.org/dl/prerel/14276/SumatraPDF-prerel-install.exe
-PortableExe64: https://www.sumatrapdfreader.org/dl/prerel/14276/SumatraPDF-prerel-64.exe
-PortableExe32: https://www.sumatrapdfreader.org/dl/prerel/14276/SumatraPDF-prerel.exe
-PortableZip64: https://www.sumatrapdfreader.org/dl/prerel/14276/SumatraPDF-prerel-64.zip
-PortableZip32: https://www.sumatrapdfreader.org/dl/prerel/14276/SumatraPDF-prerel.zip
-
-[Promo]
-[
-    Name = MarkLexis
-    URL = https://marklexis.arslexis.io
-    Info = Bookmarking web application
-]
-*/
-
-// true when the installer started; only then may we exit for it to replace us
 bool StartInstallerAutoUpgrade(Str updatePath) {
     // The first release only ships a portable executable. Updating an installed
     // copy may require elevation, which this self-replacement path cannot provide.
@@ -511,7 +489,7 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
 
     UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data));
     if (!updateInfo) {
-        logf("ShowAutoUpdateDialog: ParseUpdateInfo() failed. URL: '%s'\nAuto update data:\n%s\n", url, ToStr(*data));
+        logf("ShowAutoUpdateDialog: ParseGitHubReleaseInfo() failed. URL: '%s'\nAuto update data:\n%s\n", url, ToStr(*data));
         return ERROR_WINHTTP_INVALID_SERVER_RESPONSE;
     }
     updateInfo->hwndParent = hwndParent;
@@ -524,8 +502,8 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
     }
     HWND hwndForNotif = win->hwndCanvas;
     if (!ShouldDownloadUpdate(updateInfo)) {
-        Str myVer = StrL(UPDATE_CHECK_VERA);
-        logf("ShowAutoUpdateDialog: myVer >= latestVer ('%s' >= '%s')\n", myVer, updateInfo->latestVer);
+        Str myVer = StrL(STEADFAST_UPDATE_VERSION_KEY);
+        logf("ShowAutoUpdateDialog: myVer >= latestVer ('%s' >= '%s')\n", myVer, updateInfo->versionKey);
         /* if automated => don't notify that there is no new version */
         if (updateCheckType == UpdateCheck::UserInitiated) {
             auto* wnd = GetNotificationForGroup(hwndForNotif, kNotifUpdateCheckInProgress);
