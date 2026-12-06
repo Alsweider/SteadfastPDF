@@ -1,4 +1,4 @@
-/* Copyright 2022 the SumatraPDF project authors (see AUTHORS file).
+/* Copyright 2026 the SteadfastPDF project authors.
    License: GPLv3 */
 
 #include "base/Base.h"
@@ -6,26 +6,24 @@
 #if OS_WIN
 #include "base/Win.h"
 #endif
-#include "base/SquareTreeParser.h"
 #include "base/Http.h"
 #include "base/File.h"
 #include "base/Crypto.h"
+#include "base/JsonParser.h"
 #include "gui/UIModels.h"
 #include "Settings.h"
 #include "AppTools.h"
 #include "AppSettings.h"
 #include "Version.h"
 #include "SumatraConfig.h"
-#include "Translations.h"
 #include "SumatraPDF.h"
 #include "Notifications.h"
 #include "MainWindow.h"
-#include "HomePage.h"
 #include "UpdateCheck.h"
 #include "UpdateCheckCommon.h"
 
-// an available update surfaced by the pre-release startup notification; the
-// "Download and update" link downloads & installs it (owned here until then)
+// An update surfaced by the pre-release startup notification; owned here
+// until the user chooses to download and install it.
 UpdateInfo* gPendingUpdate = nullptr;
 
 bool HasPendingPreReleaseUpdate() {
@@ -37,21 +35,21 @@ bool HasPendingPreReleaseUpdate() {
 void UpdateSelfTo(Str dstPath, int sleepMs) {
     ReportIf(len(dstPath) == 0);
     if (!file::Exists(dstPath)) {
-        logf("UpdateSelfTo: failed because destination doesn't exist\n");
+        logf("UpdateSelfTo: failed because destination doesn't exist\\n");
         return;
     }
 
-    logf("UpdateSelfTo: '%s', sleep for %d ms\n", dstPath, sleepMs);
-    // the launcher must exit before we overwrite it
+    logf("UpdateSelfTo: '%s', sleep for %d ms\\n", dstPath, sleepMs);
+    // The launcher must exit before we overwrite it.
     SleepInMs(sleepMs);
 
     TempStr srcPath = GetSelfExePathTemp();
     bool ok = file::OverwriteAtomicRetry(dstPath, srcPath, 20, 250);
     if (!ok) {
-        logf("UpdateSelfTo: failed to overwrite '%s' with '%s'\n", dstPath, srcPath);
+        logf("UpdateSelfTo: failed to overwrite '%s' with '%s'\\n", dstPath, srcPath);
         return;
     }
-    logf("UpdateSelfTo: copied self to '%s'\n", dstPath);
+    logf("UpdateSelfTo: copied self to '%s'\\n", dstPath);
 
     TempStr args = fmt(R"(-sleep-ms 500 -delete-file "%s")", srcPath);
     CreateProcessHelper(dstPath, args);
@@ -61,7 +59,8 @@ void UpdateSelfTo(Str, int) {}
 #endif
 
 bool IsTrustedUpdateDlUrl(Str dlURL) {
-    return str::StartsWith(dlURL, kExpectedDlHost);
+    static const Str trustedPrefix = StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/");
+    return str::StartsWith(dlURL, trustedPrefix);
 }
 
 void BuildUpdateURL(str::Builder& url, Str baseURL, UpdateCheck updateCheckType) {
@@ -73,110 +72,188 @@ void BuildUpdateURL(str::Builder& url, Str baseURL, UpdateCheck updateCheckType)
     }
 }
 
-// each [Name, URL, Info] node of the Promo list as a home page promo line:
-// "Try [Edna](https://edna.arslexis.io): Note taking web app"
-static TempStr PromoMarkupTemp(SquareTreeNode* promo) {
-    if (!promo) {
+static bool ParseUnsignedPart(Str s, int& off, unsigned int& value) {
+    if (off >= len(s) || !str::IsDigit(s.s[off])) {
+        return false;
+    }
+    unsigned int n = 0;
+    while (off < len(s) && str::IsDigit(s.s[off])) {
+        unsigned int digit = (unsigned int)(s.s[off] - '0');
+        if (n > (UINT_MAX - digit) / 10) {
+            return false;
+        }
+        n = n * 10 + digit;
+        off++;
+    }
+    value = n;
+    return true;
+}
+
+// Convert supported GitHub tags to the numeric version syntax used by
+// CompareProgramVersion(). Stable releases sort after prereleases of the
+// same major.minor.patch version.
+static TempStr ParseReleaseTagVersionKey(Str tag) {
+    if (len(tag) < 2 || tag.s[0] != 'v') {
         return {};
     }
-    str::Builder s;
-    for (SquareTreeNode::DataItem* item : promo->data) {
-        SquareTreeNode* n = item->child;
-        Str name = n ? n->GetValue(StrL("Name")) : Str{};
-        Str url = n ? n->GetValue(StrL("URL")) : Str{};
-        if (len(name) == 0 || len(url) == 0) {
+
+    int off = 1;
+    unsigned int major = 0, minor = 0, patch = 0, alpha = 0;
+    if (!ParseUnsignedPart(tag, off, major) || off >= len(tag) || tag.s[off++] != '.' ||
+        !ParseUnsignedPart(tag, off, minor) || off >= len(tag) || tag.s[off++] != '.' ||
+        !ParseUnsignedPart(tag, off, patch)) {
+        return {};
+    }
+
+    if (off == len(tag)) {
+        return fmt("%u.%u.%u.999999999", major, minor, patch);
+    }
+
+    Str suffix(tag.s + off, len(tag) - off);
+    if (!str::StartsWith(suffix, StrL("-alpha."))) {
+        return {};
+    }
+    off += (int)len(StrL("-alpha."));
+    if (!ParseUnsignedPart(tag, off, alpha) || alpha == 0 || off != len(tag)) {
+        return {};
+    }
+    return fmt("%u.%u.%u.%u", major, minor, patch, alpha);
+}
+
+struct GitHubRelease {
+    int releaseIndex = -1;
+    int assetIndex = -1;
+    bool draft = false;
+    Str tagName;
+    Str htmlUrl;
+    Str assetUrl;
+    Str digest;
+    Str versionKey;
+};
+
+static void ClearGitHubRelease(GitHubRelease& release) {
+    str::Free(release.tagName);
+    str::Free(release.htmlUrl);
+    str::Free(release.assetUrl);
+    str::Free(release.digest);
+    str::Free(release.versionKey);
+    release = {};
+}
+
+static bool IsJsonKey(StrNode* segment, Str key) {
+    return str::Eq(json::PathSegKey(segment), key);
+}
+
+static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease& best) {
+    if (candidate.draft || !candidate.tagName || !candidate.htmlUrl || !candidate.assetUrl || !candidate.digest) {
+        return;
+    }
+
+    TempStr key = ParseReleaseTagVersionKey(candidate.tagName);
+    if (!key || !str::StartsWith(candidate.digest, StrL("sha256:")) ||
+        len(candidate.digest) != (int)len(StrL("sha256:")) + 64) {
+        return;
+    }
+    if (best.versionKey && CompareProgramVersion(key, best.versionKey) <= 0) {
+        return;
+    }
+
+    ClearGitHubRelease(best);
+    best.tagName = str::Dup(candidate.tagName);
+    best.htmlUrl = str::Dup(candidate.htmlUrl);
+    best.assetUrl = str::Dup(candidate.assetUrl);
+    best.digest = str::Dup(candidate.digest);
+    best.versionKey = str::Dup(key);
+}
+
+UpdateInfo* ParseUpdateInfo(Str data) {
+    if (len(data) == 0) {
+        return nullptr;
+    }
+
+    json::Reader reader(data);
+    GitHubRelease current;
+    GitHubRelease best;
+
+    for (json::Value& value : reader) {
+        StrNode* releaseSegment = json::PathNth(value.path, 0);
+        int releaseIndex = json::PathSegIndex(releaseSegment);
+        if (releaseIndex < 0) {
             continue;
         }
-        s.Append(fmt("Try [%s](%s)", name, url));
-        Str info = n->GetValue(StrL("Info"));
-        if (len(info) > 0) {
-            s.Append(fmt(": %s", info));
+
+        if (current.releaseIndex != releaseIndex) {
+            ConsiderGitHubRelease(current, best);
+            ClearGitHubRelease(current);
+            current.releaseIndex = releaseIndex;
         }
-        s.AppendChar('\n');
+
+        StrNode* field = json::PathNth(value.path, 1);
+        if (IsJsonKey(field, StrL("tag_name")) && value.type == json::Type::String) {
+            str::Free(current.tagName);
+            current.tagName = str::Dup(value.value);
+        } else if (IsJsonKey(field, StrL("html_url")) && value.type == json::Type::String) {
+            str::Free(current.htmlUrl);
+            current.htmlUrl = str::Dup(value.value);
+        } else if (IsJsonKey(field, StrL("draft")) && value.type == json::Type::Bool) {
+            current.draft = str::Eq(value.value, StrL("true"));
+        } else if (IsJsonKey(field, StrL("assets"))) {
+            // The asset fields are handled below.
+        }
+
+        if (IsJsonKey(field, StrL("assets"))) {
+            continue;
+        }
+
+        StrNode* assetArray = json::PathNth(value.path, 2);
+        StrNode* assetField = json::PathNth(value.path, 3);
+        if (!IsJsonKey(field, StrL("assets")) || json::PathSegIndex(assetArray) < 0) {
+            continue;
+        }
+
+        int assetIndex = json::PathSegIndex(assetArray);
+        if (IsJsonKey(assetField, StrL("name")) && value.type == json::Type::String) {
+            if (str::Eq(value.value, StrL("SteadfastPDF-64.exe"))) {
+                current.assetIndex = assetIndex;
+            }
+        } else if (current.assetIndex == assetIndex && IsJsonKey(assetField, StrL("browser_download_url")) &&
+                   value.type == json::Type::String) {
+            str::Free(current.assetUrl);
+            current.assetUrl = str::Dup(value.value);
+        } else if (current.assetIndex == assetIndex && IsJsonKey(assetField, StrL("digest")) &&
+                   value.type == json::Type::String) {
+            str::Free(current.digest);
+            current.digest = str::Dup(value.value);
+        }
     }
-    return ToStrTemp(s);
+
+    if (!reader.Ok()) {
+        ClearGitHubRelease(current);
+        ClearGitHubRelease(best);
+        return nullptr;
+    }
+    ConsiderGitHubRelease(current, best);
+    ClearGitHubRelease(current);
+
+    if (!best.versionKey) {
+        ClearGitHubRelease(best);
+        return nullptr;
+    }
+
+    auto* result = new UpdateInfo();
+    result->latestVer = str::Dup(best.tagName);
+    result->versionKey = str::Dup(best.versionKey);
+    result->dlURL = str::Dup(best.assetUrl);
+    result->dlSha256 = str::Dup(best.digest);
+    result->downloadPage = str::Dup(best.htmlUrl);
+    ClearGitHubRelease(best);
+    return result;
 }
 
-UpdateInfo* ParseUpdateInfo(Str d) {
-    // if a user configures os-wide proxy that is not a regular ie proxy
-    // (which we pick up) we might get garbage http response
-    // check if response looks valid
-    if (len(d) == 0) {
-        return nullptr;
-    }
-    Str prefix = (d.s[0] == '[') ? StrL("[SumatraPDF]") : StrL("SumatraPDF");
-    if (!str::StartsWith(d, prefix)) {
-        return nullptr;
-    }
-
-    SquareTreeNode* root = ParseSquareTree(d);
-    if (!root) {
-        return nullptr;
-    }
-    AutoDelete delRoot(root);
-
-    SetPromoString(PromoMarkupTemp(root->GetChild(StrL("Promo"))));
-
-    SquareTreeNode* node = root->GetChild(StrL("SumatraPDF"));
-    if (!node) {
-        return nullptr;
-    }
-
-    Str latestVer = node->GetValue(StrL("Latest"));
-    if (!IsValidProgramVersion(latestVer)) {
-        return nullptr;
-    }
-    auto* res = new UpdateInfo();
-    res->latestVer = str::Dup(latestVer);
-    Str onDate = node->GetValue(StrL("BuiltOn"));
-    if (onDate) {
-        res->builtOn = str::Dup(onDate);
-    }
-
-    // those are optional. if missing, we'll just tell the user to go to website to download
-    res->installer64 = str::Dup(node->GetValue(StrL("Installer64")));
-    res->installerArm64 = str::Dup(node->GetValue(StrL("InstallerArm64")));
-    res->installer32 = str::Dup(node->GetValue(StrL("Installer32")));
-
-    res->portable64 = str::Dup(node->GetValue(StrL("PortableExe64")));
-    res->portableArm64 = str::Dup(node->GetValue(StrL("PortableExeArm64")));
-    res->portable32 = str::Dup(node->GetValue(StrL("PortableExe32")));
-    res->downloadPage = str::Dup(node->GetValue(StrL("DownloadPage")));
-
-#if OS_DARWIN
-    // ng: a mac build replaces itself with the .zip of its architecture:
-    // ZipArm64 / ZipX64, ZipArm64Sha256 / ZipX64Sha256; DmgArm64 / DmgX64 is
-    // what the browser gets when we can't
-    Str arch = IsArmBuild() ? StrL("Arm64") : StrL("X64");
-    res->dlURL = str::Dup(node->GetValue(fmt("Zip%s", arch)));
-    res->dlSha256 = str::Dup(node->GetValue(fmt("Zip%sSha256", arch)));
-    Str dmg = node->GetValue(fmt("Dmg%s", arch));
-    if (len(dmg) > 0) {
-        str::ReplaceWithCopy(&res->downloadPage, dmg);
-    }
-#else
-
-    // figure out which executable to download
-    Str dlURL;
-    bool isDll = IsDllBuild();
-    if (IsArmBuild()) {
-        dlURL = isDll ? res->installerArm64 : res->portableArm64;
-    } else if (IsProcess64()) {
-        dlURL = isDll ? res->installer64 : res->portable64;
-    } else {
-        dlURL = isDll ? res->installer32 : res->portable32;
-    }
-    res->dlURL = str::Dup(dlURL);
-#endif
-    return res;
-}
-
-// gathers the facts DecideUpdateCheck needs from settings and permissions
+// Gathers the facts DecideUpdateCheck needs from settings and permissions.
 bool ShouldCheckForUpdate(UpdateCheck updateCheckType, bool inProgress) {
     UpdateCheckFacts f;
     f.inProgress = inProgress;
-    // when forcing, we download pre-release, which shows a greater version
-    // than our build, so only a user-initiated check may download it
 #ifdef FORCE_AUTO_UPDATE
     f.forcePreReleaseOnly = true;
 #endif
