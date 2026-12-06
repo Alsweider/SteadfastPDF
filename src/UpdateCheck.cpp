@@ -113,7 +113,13 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     auto mainInstr = Tr("New version available");
     auto ver = updateInfo->latestVer;
     auto fmtStr = Tr("You have version '%s' and version '%s' is available.\nDo you want to install the new version?");
-    TempStr content = fmt(fmtStr.s, StrL(CURR_VERSION_STRA), ver);
+#ifdef PRE_RELEASE_VER
+    TempStr currentVer =
+        fmt("v%s.0-alpha.%s", StrL(CURR_VERSION_MAJOR_STRA), StrL(QM(PRE_RELEASE_VER)));
+#else
+    TempStr currentVer = fmt("v%s.0", StrL(CURR_VERSION_MAJOR_STRA));
+#endif
+    TempStr content = fmt(fmtStr.s, currentVer, ver);
 
     auto installerPath = updateInfo->installerPath;
     bool didDownloadInstaller = file::Exists(installerPath);
