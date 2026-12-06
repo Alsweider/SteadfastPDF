@@ -222,8 +222,6 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data) {
             current.htmlUrl = str::Dup(value.value);
         } else if (IsJsonKey(field, StrL("draft")) && value.type == json::Type::Bool) {
             current.draft = str::Eq(value.value, StrL("true"));
-        } else if (IsJsonKey(field, StrL("assets"))) {
-            // The asset fields are handled below.
         }
 
         StrNode* assetArray = json::PathNth(value.path, 2);
