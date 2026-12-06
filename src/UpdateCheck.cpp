@@ -249,7 +249,7 @@ static bool VerifyUpdateFileSha256(Str path, Str expectedDigest) {
     }
 
     Str data = file::ReadFile(path);
-    if (!data) {
+    if (!static_cast<bool>(data)) {
         return false;
     }
     u8 digest[32]{};
@@ -368,7 +368,7 @@ static TempStr CurrentUpdateVersionKeyTemp() {
 }
 
 static bool ShouldDownloadUpdate(UpdateInfo* updateInfo) {
-    if (gIsDebugBuild || gIsStoreBuild || !updateInfo->versionKey) {
+    if (gIsDebugBuild || gIsStoreBuild || !static_cast<bool>(updateInfo->versionKey)) {
         return false;
     }
     TempStr myVersionKey = CurrentUpdateVersionKeyTemp();
