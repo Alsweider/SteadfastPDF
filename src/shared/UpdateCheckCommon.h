@@ -100,3 +100,4 @@ struct UpdateInfo {
 };
 
 UpdateInfo* ParseUpdateInfo(Str d);
+UpdateInfo* ParseGitHubReleaseInfo(Str d);
