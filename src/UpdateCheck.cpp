@@ -104,7 +104,8 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
                 OpenUpdateReleasePage(updateInfo);
             }
         } else {
-            logf("NotifyUserOfUpdate: auto-install requested but installer not downloaded\n");
+            logf("NotifyUserOfUpdate: auto-install requested but updater was not downloaded\n");
+            OpenUpdateReleasePage(updateInfo);
         }
         return;
     }
@@ -119,7 +120,7 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
 
     constexpr int kBtnIdDontInstall = 100;
     constexpr int kBtnIdInstall = 101;
-    auto title = Tr("SumatraPDF Update");
+    auto title = Tr("SteadfastPDF Update");
     TASKDIALOGCONFIG dialogConfig{};
     TASKDIALOG_BUTTON buttons[2];
 
@@ -391,7 +392,7 @@ static void NotifySuspiciousUpdate(HWND hwndParent, Str dlURL) {
     logf("  url hex[0..%d]=%s\n", kUrlHexHead, HexHeadTemp(dlURL, kUrlHexHead));
     logf("  host hex[0..%d]=%s\n", kUrlHexHead, HexHeadTemp(kSteadfastReleaseBase, kUrlHexHead));
     ReportIf(true);
-    auto title = Tr("SumatraPDF Update");
+    auto title = Tr("SteadfastPDF Update");
     auto content = fmt(R"(Suspicious update.
 
 Download link should come from <a href="%s">%s</a> but is %s.
@@ -434,7 +435,7 @@ Visit <a href="%s">%s</a> to download the latest version.)",
 // update manually (e.g. if TLS validation or the network failed).
 static void NotifyUpdateCheckFailed(HWND hwndParent, DWORD err) {
     logf("NotifyUpdateCheckFailed: err=%#x\n", (unsigned)err);
-    auto title = Tr("SumatraPDF Update");
+    auto title = Tr("SteadfastPDF Update");
     auto mainInstr = Tr("Couldn't check for updates");
     TempStr msg = fmt(Tr("Couldn't download update information (error %#x).").s, err);
     TempStr content = fmt(R"(%s
