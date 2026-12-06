@@ -63,6 +63,7 @@ struct UpdateInfo {
     HWND hwndParent = nullptr;
     MainWindow* win = nullptr;
     Str latestVer;
+    Str versionKey; // numeric ordering key for release comparison
 
     Str installer64;
     Str portable64;
@@ -74,7 +75,7 @@ struct UpdateInfo {
     Str portableArm64;
 
     Str dlURL;
-    Str dlSha256; // optional, of what dlURL downloads (ng mac)
+    Str dlSha256; // expected SHA-256 digest of dlURL, when supplied
     Str installerPath;
     Str builtOn; // optional "yyyy-mm-dd" from the update-check file
     // optional, where the browser gets this build when we can't install it (ng)
@@ -83,6 +84,7 @@ struct UpdateInfo {
     UpdateInfo() = default;
     ~UpdateInfo() {
         str::Free(latestVer);
+        str::Free(versionKey);
         str::Free(installer64);
         str::Free(portable64);
         str::Free(installer32);
@@ -98,3 +100,4 @@ struct UpdateInfo {
 };
 
 UpdateInfo* ParseUpdateInfo(Str d);
+UpdateInfo* ParseGitHubReleaseInfo(Str d);
