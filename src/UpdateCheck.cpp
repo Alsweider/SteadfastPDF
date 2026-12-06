@@ -4,7 +4,6 @@
 #include "base/Base.h"
 #include <winhttp.h>
 #include "base/UITask.h"
-#include "base/SquareTreeParser.h"
 #include "base/Http.h"
 #include "base/Win.h"
 #include "base/File.h"
@@ -26,7 +25,6 @@
 #include "Notifications.h"
 #include "MainWindow.h"
 #include "HomePage.h"
-#include "Installer.h"
 #include "UpdateCheck.h"
 #include "UpdateCheckCommon.h"
 
