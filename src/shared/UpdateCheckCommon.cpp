@@ -201,10 +201,6 @@ UpdateInfo* ParseUpdateInfo(Str data) {
             // The asset fields are handled below.
         }
 
-        if (IsJsonKey(field, StrL("assets"))) {
-            continue;
-        }
-
         StrNode* assetArray = json::PathNth(value.path, 2);
         StrNode* assetField = json::PathNth(value.path, 3);
         if (!IsJsonKey(field, StrL("assets")) || json::PathSegIndex(assetArray) < 0) {
