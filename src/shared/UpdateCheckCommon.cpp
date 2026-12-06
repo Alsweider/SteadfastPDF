@@ -10,6 +10,7 @@
 #include "base/File.h"
 #include "base/Crypto.h"
 #include "base/JsonParser.h"
+#include "base/SquareTreeParser.h"
 #include "gui/UIModels.h"
 #include "Settings.h"
 #include "AppTools.h"
@@ -19,6 +20,8 @@
 #include "SumatraPDF.h"
 #include "Notifications.h"
 #include "MainWindow.h"
+#include "HomePage.h"
+#include "Translations.h"
 #include "UpdateCheck.h"
 #include "UpdateCheckCommon.h"
 
@@ -168,7 +171,7 @@ static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease&
     best.versionKey = str::Dup(key);
 }
 
-UpdateInfo* ParseUpdateInfo(Str data) {
+UpdateInfo* ParseGitHubReleaseInfo(Str data) {
     if (len(data) == 0) {
         return nullptr;
     }
@@ -245,6 +248,92 @@ UpdateInfo* ParseUpdateInfo(Str data) {
     result->dlSha256 = str::Dup(best.digest);
     result->downloadPage = str::Dup(best.htmlUrl);
     ClearGitHubRelease(best);
+    return result;
+}
+
+// each [Name, URL, Info] node of the Promo list as a home page promo line.
+static TempStr PromoMarkupTemp(SquareTreeNode* promo) {
+    if (!promo) {
+        return {};
+    }
+    str::Builder s;
+    for (SquareTreeNode::DataItem* item : promo->data) {
+        SquareTreeNode* n = item->child;
+        Str name = n ? n->GetValue(StrL("Name")) : Str{};
+        Str url = n ? n->GetValue(StrL("URL")) : Str{};
+        if (len(name) == 0 || len(url) == 0) {
+            continue;
+        }
+        s.Append(fmt("Try [%s](%s)", name, url));
+        Str info = n->GetValue(StrL("Info"));
+        if (len(info) > 0) {
+            s.Append(fmt(": %s", info));
+        }
+        s.AppendChar('\\n');
+    }
+    return ToStrTemp(s);
+}
+
+// Legacy Sumatra update-information format, still used by the NG updater.
+UpdateInfo* ParseUpdateInfo(Str data) {
+    if (len(data) == 0) {
+        return nullptr;
+    }
+    Str prefix = (data.s[0] == '[') ? StrL("[SumatraPDF]") : StrL("SumatraPDF");
+    if (!str::StartsWith(data, prefix)) {
+        return nullptr;
+    }
+
+    SquareTreeNode* root = ParseSquareTree(data);
+    if (!root) {
+        return nullptr;
+    }
+    AutoDelete delRoot(root);
+    SetPromoString(PromoMarkupTemp(root->GetChild(StrL("Promo"))));
+
+    SquareTreeNode* node = root->GetChild(StrL("SumatraPDF"));
+    if (!node) {
+        return nullptr;
+    }
+    Str latestVer = node->GetValue(StrL("Latest"));
+    if (!IsValidProgramVersion(latestVer)) {
+        return nullptr;
+    }
+
+    auto* result = new UpdateInfo();
+    result->latestVer = str::Dup(latestVer);
+    Str onDate = node->GetValue(StrL("BuiltOn"));
+    if (onDate) {
+        result->builtOn = str::Dup(onDate);
+    }
+    result->installer64 = str::Dup(node->GetValue(StrL("Installer64")));
+    result->installerArm64 = str::Dup(node->GetValue(StrL("InstallerArm64")));
+    result->installer32 = str::Dup(node->GetValue(StrL("Installer32")));
+    result->portable64 = str::Dup(node->GetValue(StrL("PortableExe64")));
+    result->portableArm64 = str::Dup(node->GetValue(StrL("PortableExeArm64")));
+    result->portable32 = str::Dup(node->GetValue(StrL("PortableExe32")));
+    result->downloadPage = str::Dup(node->GetValue(StrL("DownloadPage")));
+
+#if OS_DARWIN
+    Str arch = IsArmBuild() ? StrL("Arm64") : StrL("X64");
+    result->dlURL = str::Dup(node->GetValue(fmt("Zip%s", arch)));
+    result->dlSha256 = str::Dup(node->GetValue(fmt("Zip%sSha256", arch)));
+    Str dmg = node->GetValue(fmt("Dmg%s", arch));
+    if (len(dmg) > 0) {
+        str::ReplaceWithCopy(&result->downloadPage, dmg);
+    }
+#else
+    Str dlURL;
+    bool isDll = IsDllBuild();
+    if (IsArmBuild()) {
+        dlURL = isDll ? result->installerArm64 : result->portableArm64;
+    } else if (IsProcess64()) {
+        dlURL = isDll ? result->installer64 : result->portable64;
+    } else {
+        dlURL = isDll ? result->installer32 : result->portable32;
+    }
+    result->dlURL = str::Dup(dlURL);
+#endif
     return result;
 }
 
