@@ -78,14 +78,14 @@ bool StartInstallerAutoUpgrade(Str updatePath) {
     // The first release only ships a portable executable. Updating an installed
     // copy may require elevation, which this self-replacement path cannot provide.
     if (IsOurExeInstalled()) {
-        logf("StartInstallerAutoUpgrade: automatic replacement is limited to portable builds\\n");
+        logf("StartInstallerAutoUpgrade: automatic replacement is limited to portable builds\n");
         return false;
     }
     TempStr cmd = fmt(R"(-update-self-to "%s" -sleep-ms 1000 -exit-when-done)", GetSelfExePathTemp());
-    logf("StartInstallerAutoUpgrade: updater cmd: '%s'\\n", cmd);
+    logf("StartInstallerAutoUpgrade: updater cmd: '%s'\n", cmd);
     bool ok = CreateProcessHelper(updatePath, cmd);
     if (!ok) {
-        logf("StartInstallerAutoUpgrade: starting the downloaded updater failed\\n");
+        logf("StartInstallerAutoUpgrade: starting the downloaded updater failed\n");
     }
     return ok;
 }
@@ -282,12 +282,12 @@ static void DownloadUpdateAsync(DownloadUpdateAsyncData* data) {
     pd.hwndForNotif = hwndForNotif;
     auto cb = MkFunc1<UpdateProgressData, HttpProgress*>(UpdateProgressCb, &pd);
     bool ok = len(updatePath) > 0 && HttpGetToFile(updateInfo->dlURL, updatePath, cb, kMaxUpdateDownloadSize);
-    logf("DownloadUpdateAsync: HttpGetToFile(): ok=%d, downloaded to '%s'\\n", (int)ok, updatePath);
+    logf("DownloadUpdateAsync: HttpGetToFile(): ok=%d, downloaded to '%s'\n", (int)ok, updatePath);
     ok = ok && VerifyUpdateFileSha256(updatePath, updateInfo->dlSha256);
     if (ok) {
         updateInfo->installerPath = str::Dup(updatePath);
     } else {
-        logf("DownloadUpdateAsync: SHA-256 verification failed\\n");
+        logf("DownloadUpdateAsync: SHA-256 verification failed\n");
         file::Delete(updatePath);
     }
 
@@ -638,13 +638,13 @@ static void UpdateCheckFinish(UpdateCheckAsyncData* data) {
 }
 
 static void UpdateCheckAsync(UpdateCheckAsyncData* data) {
-    auto updateCheckType = data->updateCheckType;
+    (void)data->updateCheckType;
     HttpRsp* rsp = nullptr;
     Str uri = updateInfoURLs[0];
     rsp = new HttpRsp;
     str::ReplaceWithCopy(&rsp->url, uri);
     HttpGet(uri, rsp);
-    logf("UpdateCheckAsync: response from '%s': error=%d, status=%d, %d bytes\\n", rsp->url, (int)rsp->error,
+    logf("UpdateCheckAsync: response from '%s': error=%d, status=%d, %d bytes\n", rsp->url, (int)rsp->error,
          (int)rsp->httpStatusCode, len(rsp->data));
     data->rsp = rsp;
     auto fn = MkFunc0<UpdateCheckAsyncData>(UpdateCheckFinish, data);
