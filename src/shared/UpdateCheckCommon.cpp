@@ -109,7 +109,7 @@ static TempStr ParseReleaseTagVersionKey(Str tag) {
     }
 
     if (off == len(tag)) {
-        return fmt("%u.%u.%u.999999999", major, minor, patch);
+        return fmt("%u.%u.%u.1.0", major, minor, patch);
     }
 
     Str suffix(tag.s + off, len(tag) - off);
@@ -120,7 +120,7 @@ static TempStr ParseReleaseTagVersionKey(Str tag) {
     if (!ParseUnsignedPart(tag, off, alpha) || alpha == 0 || off != len(tag)) {
         return {};
     }
-    return fmt("%u.%u.%u.%u", major, minor, patch, alpha);
+    return fmt("%u.%u.%u.0.%u", major, minor, patch, alpha);
 }
 
 struct GitHubRelease {
