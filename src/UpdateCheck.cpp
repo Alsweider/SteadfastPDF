@@ -632,7 +632,6 @@ static void UpdateCheckFinish(UpdateCheckAsyncData* data) {
 }
 
 static void UpdateCheckAsync(UpdateCheckAsyncData* data) {
-    (void)data->updateCheckType;
     HttpRsp* rsp = nullptr;
     Str uri = updateInfoURLs[0];
     rsp = new HttpRsp;
@@ -650,6 +649,13 @@ static void UpdateCheckAsync(UpdateCheckAsyncData* data) {
 // if autoCheck is true, this is a check *not* triggered by explicit action
 // of the user and therefore will show less UI
 void StartAsyncUpdateCheck(MainWindow* win, UpdateCheck updateCheckType) {
+    // The published self-updating executable is currently Windows x64 only.
+    if (!IsProcess64() || IsArmBuild()) {
+        if (updateCheckType == UpdateCheck::UserInitiated) {
+            SumatraLaunchBrowser(StrL(kWebisteDownloadPageURL));
+        }
+        return;
+    }
     if (!ShouldCheckForUpdate(updateCheckType, gUpdateCheckInProgress)) {
         return;
     }
