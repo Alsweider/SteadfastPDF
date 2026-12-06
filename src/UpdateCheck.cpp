@@ -31,6 +31,7 @@
 #include "UpdateCheckCommon.h"
 
 static Kind kNotifUpdateCheckInProgress = StrL("notifUpdateCheckInProgress").s;
+static const Str kSteadfastReleaseBase = StrL("https://github.com/Alsweider/SteadfastPDF/releases/");
 
 // GitHub's release API includes prereleases and stable releases.
 static const Str updateInfoURLs[] = {
@@ -400,9 +401,9 @@ static TempStr HexHeadTemp(Str s, int nMax) {
 
 static void NotifySuspiciousUpdate(HWND hwndParent, Str dlURL) {
     logf("NotifySuspiciousUpdate: suspicious download url '%s'\n", dlURL);
-    logf("  urlLen=%d hostLen=%d host='%s'\n", len(dlURL), len(kExpectedDlHost), kExpectedDlHost);
+    logf("  urlLen=%d hostLen=%d host='%s'\n", len(dlURL), len(kSteadfastReleaseBase), kSteadfastReleaseBase);
     logf("  url hex[0..%d]=%s\n", kUrlHexHead, HexHeadTemp(dlURL, kUrlHexHead));
-    logf("  host hex[0..%d]=%s\n", kUrlHexHead, HexHeadTemp(kExpectedDlHost, kUrlHexHead));
+    logf("  host hex[0..%d]=%s\n", kUrlHexHead, HexHeadTemp(kSteadfastReleaseBase, kUrlHexHead));
     ReportIf(true);
     auto title = Tr("SumatraPDF Update");
     auto content = fmt(R"(Suspicious update.
@@ -410,7 +411,7 @@ static void NotifySuspiciousUpdate(HWND hwndParent, Str dlURL) {
 Download link should come from <a href="%s">%s</a> but is %s.
 
 Visit <a href="%s">%s</a> to download the latest version.)",
-                       kExpectedDlHost, kExpectedDlHost, NoLinkMarkupTemp(dlURL), kExpectedDlHost, kExpectedDlHost);
+                       kSteadfastReleaseBase, kSteadfastReleaseBase, NoLinkMarkupTemp(dlURL), kSteadfastReleaseBase, kSteadfastReleaseBase);
 
     TASKDIALOGCONFIG dialogConfig{};
     DWORD flags =
@@ -438,7 +439,7 @@ Visit <a href="%s">%s</a> to download the latest version.)",
     int buttonPressedId = 0;
     TaskDialogIndirect(&dialogConfig, &buttonPressedId, nullptr, nullptr);
     if (buttonPressedId == kBtnIdVisitWebsite) {
-        SumatraLaunchBrowser(kExpectedDlHost);
+        SumatraLaunchBrowser(kSteadfastReleaseBase);
     }
 }
 
