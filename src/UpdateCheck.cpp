@@ -509,7 +509,7 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
         return ERROR_WINHTTP_CONNECTION_ERROR;
     }
 
-    UpdateInfo* updateInfo = ParseUpdateInfo(ToStr(*data));
+    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data));
     if (!updateInfo) {
         logf("ShowAutoUpdateDialog: ParseUpdateInfo() failed. URL: '%s'\nAuto update data:\n%s\n", url, ToStr(*data));
         return ERROR_WINHTTP_INVALID_SERVER_RESPONSE;
