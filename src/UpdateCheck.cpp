@@ -35,9 +35,9 @@ static const Str kSteadfastReleaseBase = StrL("https://github.com/Alsweider/Stea
 
 // GitHub's release API includes prereleases and stable releases.
 static const Str updateInfoURLs[] = {
-    StrL("https://api.github.com/repos/Alsweider/SteadfastPDF/releases?per_page=100"),
+    StrL("https://api.github.com/repos/Alsweider/SteadfastPDF/releases?per_page=30"),
 };
-#define kWebisteDownloadPageURL "https://github.com/Alsweider/SteadfastPDF/releases/latest"
+#define kWebisteDownloadPageURL "https://github.com/Alsweider/SteadfastPDF/releases/"
 
 // clang-format on
 
