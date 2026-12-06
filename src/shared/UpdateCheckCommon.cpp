@@ -269,7 +269,7 @@ static TempStr PromoMarkupTemp(SquareTreeNode* promo) {
         if (len(info) > 0) {
             s.Append(fmt(": %s", info));
         }
-        s.AppendChar('\\n');
+        s.AppendChar('\n');
     }
     return ToStrTemp(s);
 }
