@@ -132,6 +132,9 @@ struct GitHubRelease {
     Str assetUrl;
     Str digest;
     Str versionKey;
+    Str assetName;
+    Str assetUrlCurrent;
+    Str assetDigestCurrent;
 };
 
 static void ClearGitHubRelease(GitHubRelease& release) {
@@ -140,7 +143,23 @@ static void ClearGitHubRelease(GitHubRelease& release) {
     str::Free(release.assetUrl);
     str::Free(release.digest);
     str::Free(release.versionKey);
+    str::Free(release.assetName);
+    str::Free(release.assetUrlCurrent);
+    str::Free(release.assetDigestCurrent);
     release = {};
+}
+
+static void FinalizeGitHubAsset(GitHubRelease& release) {
+    if (str::Eq(release.assetName, StrL("SteadfastPDF-64.exe"))) {
+        str::Free(release.assetUrl);
+        str::Free(release.digest);
+        release.assetUrl = str::Dup(release.assetUrlCurrent);
+        release.digest = str::Dup(release.assetDigestCurrent);
+    }
+    str::Free(release.assetName);
+    str::Free(release.assetUrlCurrent);
+    str::Free(release.assetDigestCurrent);
+    release.assetIndex = -1;
 }
 
 static bool IsJsonKey(StrNode* segment, Str key) {
@@ -188,6 +207,7 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data) {
         }
 
         if (current.releaseIndex != releaseIndex) {
+            FinalizeGitHubAsset(current);
             ConsiderGitHubRelease(current, best);
             ClearGitHubRelease(current);
             current.releaseIndex = releaseIndex;
@@ -213,18 +233,19 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data) {
         }
 
         int assetIndex = json::PathSegIndex(assetArray);
+        if (current.assetIndex != assetIndex) {
+            FinalizeGitHubAsset(current);
+            current.assetIndex = assetIndex;
+        }
         if (IsJsonKey(assetField, StrL("name")) && value.type == json::Type::String) {
-            if (str::Eq(value.value, StrL("SteadfastPDF-64.exe"))) {
-                current.assetIndex = assetIndex;
-            }
-        } else if (current.assetIndex == assetIndex && IsJsonKey(assetField, StrL("browser_download_url")) &&
-                   value.type == json::Type::String) {
-            str::Free(current.assetUrl);
-            current.assetUrl = str::Dup(value.value);
-        } else if (current.assetIndex == assetIndex && IsJsonKey(assetField, StrL("digest")) &&
-                   value.type == json::Type::String) {
-            str::Free(current.digest);
-            current.digest = str::Dup(value.value);
+            str::Free(current.assetName);
+            current.assetName = str::Dup(value.value);
+        } else if (IsJsonKey(assetField, StrL("browser_download_url")) && value.type == json::Type::String) {
+            str::Free(current.assetUrlCurrent);
+            current.assetUrlCurrent = str::Dup(value.value);
+        } else if (IsJsonKey(assetField, StrL("digest")) && value.type == json::Type::String) {
+            str::Free(current.assetDigestCurrent);
+            current.assetDigestCurrent = str::Dup(value.value);
         }
     }
 
@@ -233,6 +254,7 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data) {
         ClearGitHubRelease(best);
         return nullptr;
     }
+    FinalizeGitHubAsset(current);
     ConsiderGitHubRelease(current, best);
     ClearGitHubRelease(current);
 
