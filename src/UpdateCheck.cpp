@@ -114,10 +114,9 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     auto ver = updateInfo->latestVer;
     auto fmtStr = Tr("You have version '%s' and version '%s' is available.\nDo you want to install the new version?");
 #ifdef PRE_RELEASE_VER
-    TempStr currentVer =
-        fmt("v%s.0-alpha.%s", StrL(CURR_VERSION_MAJOR_STRA), StrL(QM(PRE_RELEASE_VER)));
+    TempStr currentVer = fmt("v%u.%u.%u-alpha.%u", CURR_VERSION_COMMA, PRE_RELEASE_VER);
 #else
-    TempStr currentVer = fmt("v%s.0", StrL(CURR_VERSION_MAJOR_STRA));
+    TempStr currentVer = fmt("v%u.%u.%u", CURR_VERSION_COMMA);
 #endif
     TempStr content = fmt(fmtStr.s, currentVer, ver);
 
@@ -362,11 +361,20 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
     RunAsync(fn, StrL("DownloadUpdateAsync"));
 }
 
+static TempStr CurrentUpdateVersionKeyTemp() {
+#ifdef PRE_RELEASE_VER
+    return fmt("%u.%u.%u.0.%u", CURR_VERSION_COMMA, PRE_RELEASE_VER);
+#else
+    return fmt("%u.%u.%u.1.0", CURR_VERSION_COMMA);
+#endif
+}
+
 static bool ShouldDownloadUpdate(UpdateInfo* updateInfo) {
     if (gIsDebugBuild || gIsStoreBuild || !updateInfo->versionKey) {
         return false;
     }
-    return CompareProgramVersion(updateInfo->versionKey, StrL(STEADFAST_UPDATE_VERSION_KEY)) > 0;
+    TempStr myVersionKey = CurrentUpdateVersionKeyTemp();
+    return CompareProgramVersion(updateInfo->versionKey, myVersionKey) > 0;
 }
 
 static HRESULT CALLBACK TaskDialogHyperlinkCallback(HWND /*hwnd*/, UINT msg, WPARAM /*wParam*/, LPARAM lParam,
@@ -517,7 +525,7 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
     }
     HWND hwndForNotif = win->hwndCanvas;
     if (!ShouldDownloadUpdate(updateInfo)) {
-        Str myVer = StrL(STEADFAST_UPDATE_VERSION_KEY);
+        TempStr myVer = CurrentUpdateVersionKeyTemp();
         logf("ShowAutoUpdateDialog: myVer >= latestVer ('%s' >= '%s')\n", myVer, updateInfo->versionKey);
         /* if automated => don't notify that there is no new version */
         if (updateCheckType == UpdateCheck::UserInitiated) {
