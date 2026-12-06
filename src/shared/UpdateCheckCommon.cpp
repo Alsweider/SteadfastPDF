@@ -157,8 +157,11 @@ static void FinalizeGitHubAsset(GitHubRelease& release) {
         release.digest = str::Dup(release.assetDigestCurrent);
     }
     str::Free(release.assetName);
+    release.assetName = {};
     str::Free(release.assetUrlCurrent);
+    release.assetUrlCurrent = {};
     str::Free(release.assetDigestCurrent);
+    release.assetDigestCurrent = {};
     release.assetIndex = -1;
 }
 
