@@ -9,6 +9,7 @@
 #include "Accelerators.h"
 #include "AppSettings.h"
 #include "Commands.h"
+#include "Translations.h"
 
 void MaybeDelayedWarningNotification(Str msg);
 
@@ -438,6 +439,25 @@ const CommandInfo gCommands[] = {
     {CmdOcrLanguageSetup, "CmdOcrLanguageSetup\0", StrL("OCR Language Setup...")},
     {CmdChooseOcrEngine, "CmdChooseOcrEngine\0", StrL("Choose OCR Engine...")},
     {CmdToggleAutoOcr, "CmdToggleAutoOcr\0", StrL("Auto OCR")},
+    {CmdToggleSidebar, "CmdToggleSidebar\0", StrL("Toggle Sidebar")},
+    {CmdReportBug, "CmdReportBug\0", StrL("Report Bug")},
+    {CmdRequestFeature, "CmdRequestFeature\0", StrL("Request Feature")},
+    {CmdInstallPortable, "CmdInstallPortable\0", StrL("Install...")},
+    {CmdFileAssociations, "CmdFileAssociations\0", StrL("File Associations...")},
+    {CmdShowScannedRegionText, "CmdShowScannedRegionText\0", StrL("View Recognized Region Text")},
+    {CmdInkEraser, "CmdInkEraser\0", StrL("Ink Eraser")},
+    {CmdInsertBlankPage, "CmdInsertBlankPage\0", StrL("Insert Blank Page")},
+    {CmdRotatePdfPageLeft, "CmdRotatePdfPageLeft\0", StrL("Rotate Page Left in PDF")},
+    {CmdRotatePdfPageRight, "CmdRotatePdfPageRight\0", StrL("Rotate Page Right in PDF")},
+    {CmdInsertPdfPages, "CmdInsertPdfPages\0", StrL("Insert Pages From PDF...")},
+    {CmdIndentPdfBookmark, "CmdIndentPdfBookmark\0", StrL("Indent Bookmark")},
+    {CmdOutdentPdfBookmark, "CmdOutdentPdfBookmark\0", StrL("Outdent Bookmark")},
+    {CmdCustomizeToolbar, "CmdCustomizeToolbar\0", StrL("Customize Toolbar...")},
+    {CmdInsertTextStamp, "CmdInsertTextStamp\0", StrL("Insert Text Stamp")},
+    {CmdManageStamps, "CmdManageStamps\0", StrL("Manage Stamps...")},
+    {CmdAddComment, "CmdAddComment\0", StrL("Add Comment...")},
+    {CmdToggleAIChat, "CmdToggleAIChat\0", StrL("Toggle AI Chat")},
+    {CmdTranslateSelectionTooltip, "CmdTranslateSelectionTooltip\0", StrL("Translate Selection in Tooltip")},
 };
 const int gCommandsCount = dimofi(gCommands);
 
@@ -557,6 +577,8 @@ static const ArgSpec argSpecs[] = {
     {CmdToggleTextSelecting, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdToggleCropPreview, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdToggleAutoOcr, kCmdArgState, CommandArg::Type::Bool}, // default
+    {CmdToggleSidebar, kCmdArgState, CommandArg::Type::Bool}, // default
+    {CmdToggleAIChat, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdFavoriteToggle, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdFindToggleMatchCase, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdFindToggleMatchWholeWord, kCmdArgState, CommandArg::Type::Bool}, // default
@@ -578,6 +600,10 @@ static const ArgSpec argSpecs[] = {
     // a favorite in the Favorites menu, e.g. [CmdFavorite C:\dir\file.pdf page=3]
     {CmdFavorite, kCmdArgFilePath, CommandArg::Type::String}, // default
     {CmdFavorite, kCmdArgPage, CommandArg::Type::String},
+
+    // the PDF whose pages go after the current page; without it, asks for one,
+    // e.g. [CmdInsertPdfPages C:\dir\cover.pdf]
+    {CmdInsertPdfPages, kCmdArgFilePath, CommandArg::Type::String}, // default
 
     // 1-based position of the group in the tab strip, e.g. [CmdStripGroupAddTab 2]
     {CmdStripGroupAddTab, kCmdArgN, CommandArg::Type::Int}, // default
@@ -633,6 +659,24 @@ static int FindCommandIndex(int commandId) {
 Str GetCommandName(int commandId) {
     int idx = FindCommandIndex(commandId);
     return idx < 0 ? Str{} : Str(gCommands[idx].name);
+}
+
+// the tooltip of a link in a notification or a tip: a command link
+// ("CmdInstallPreReleaseUpdate", "CmdFixDefaultApp .pdf") says what the command
+// does, as the command palette does, not its name; a url shows the url.
+// Empty when a command has no description.
+TempStr LinkTooltipTemp(Str target) {
+    if (!str::StartsWith(target, StrL("Cmd"))) {
+        return str::DupTemp(target);
+    }
+    int n = str::IndexOfChar(target, ' ');
+    Str name = n < 0 ? target : Str(target.s, n);
+    int cmdId = GetCommandIdByName(name);
+    Str desc = cmdId > 0 ? GetCommandDescription(cmdId) : Str{};
+    if (len(desc) == 0) {
+        return {};
+    }
+    return str::DupTemp(trans::GetTranslation(desc));
 }
 
 Str GetCommandDescription(int commandId) {
@@ -1046,6 +1090,9 @@ CustomCommand* CreateCommandFromDefinition(Str definition) {
     // Annotation and navigation commands share argument specifications.
     int argCmdId = cmdId;
     if (cmdId >= CmdCreateAnnotFirst && cmdId <= CmdCreateAnnotLast) {
+        argCmdId = CmdCreateAnnotText;
+    } else if (cmdId == CmdAddComment) {
+        // its highlight takes the CmdCreateAnnot* arguments: [CmdAddComment #00ff00]
         argCmdId = CmdCreateAnnotText;
     } else if (cmdId == CmdScrollUp || cmdId == CmdScrollDown || cmdId == CmdScrollLeft || cmdId == CmdScrollRight ||
                cmdId == CmdGoToNextPage || cmdId == CmdGoToPrevPage) {

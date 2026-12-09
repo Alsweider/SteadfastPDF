@@ -44,6 +44,7 @@
 #include "SumatraDialogs.h"
 #include "Annotation.h"
 #include "AnnotTextPopup.h"
+#include "AnnotEditToolbar.h"
 #include "ImageSaveCropResize.h"
 #include "ReadAloud.h"
 #include "GoogleLens.h"
@@ -81,6 +82,10 @@ static MenuDef menuDefContext[] = {
     {
         TrN("Sho&w Comment"),
         CmdShowAnnotationText,
+    },
+    {
+        TrN("Add Comme&nt..."),
+        CmdAddComment,
     },
     {
         TrN("Save Attachment..."),
@@ -391,6 +396,21 @@ static void AppendSelectionHandlersToMenu(MenuModel* menu, bool isEnabled) {
     AppendCommandsToMenu(menu, cmds, isEnabled);
 }
 
+// custom text stamps and Manage Stamps..., in a Stamps submenu
+static void AppendStampsToMenu(MenuModel* menu) {
+    Vec<CustomCommand*> cmds;
+    GetCommandsWithOrigId(cmds, CmdInsertTextStamp);
+    MenuModel* sub = MenuAppendSubmenu(menu, Tr("Sta&mps"));
+    AppendCommandsToMenu(sub, cmds, true);
+    if (len(cmds) > 0) {
+        MenuAppendSeparator(sub);
+    }
+    MenuItemModel* item = MenuAppend(sub);
+    item->title = Tr("&Manage Stamps...");
+    item->cmdId = CmdManageStamps;
+    item->accel = str::Dup(ShortcutsForCmdTemp(CmdManageStamps, 1));
+}
+
 // one snippet is a row of its own; several share an Insert Text submenu
 static void AppendTextSnippetsToMenu(MenuModel* menu) {
     Vec<CustomCommand*> cmds;
@@ -479,6 +499,7 @@ MenuModel* BuildMenuFromDef(MenuDef* menuDef, BuildMenuCtx* ctx) {
         if (menuDef == menuDefCreateAnnotUnderCursor && cmdId == CmdAnnotationHighlightBrush && ctx &&
             ctx->supportsAnnots) {
             AppendTextSnippetsToMenu(menu);
+            AppendStampsToMenu(menu);
         }
 
         if (menuDef == menuDefFile && cmdId == CmdExit) {
@@ -701,6 +722,12 @@ static void SetMenuChecks(MenuModel* menu, MainWindow* win) {
         }
         if (it.cmdId == CmdToggleSidebarAutoHide) {
             it.checked = gSettings->sidebarAutoHide;
+            continue;
+        }
+        if (it.cmdId == CmdToggleSidebar) {
+            bool on = false;
+            ToggleCmdState(win, nullptr, it.cmdId, on);
+            it.checked = on;
             continue;
         }
         if (it.cmdId == CmdToggleBookmarks || it.cmdId == CmdToggleTableOfContents) {
@@ -1067,6 +1094,11 @@ MenuModel* BuildWindowContextMenu(MainWindow* win, Point cursorPos) {
         MenuSetText(popup, CmdSearchGoogleLensPage, pageItem);
     }
 
+    // on an annotation that has a comment, the item edits it
+    if (!ctx->hasSelection && ctx->annotationUnderCursor && AnnotationHasText(ctx->annotationUnderCursor)) {
+        MenuSetText(popup, CmdAddComment, Tr("Edit Comme&nt..."));
+    }
+
     // show "Save Attachment" only for file attachment annotations
     {
         bool isFileAttachment = false;
@@ -1147,6 +1179,7 @@ MenuModel* BuildWindowContextMenu(MainWindow* win, Point cursorPos) {
 
     MenuRemoveEmptySubmenus(popup);
     RemoveBadMenuSeparators(popup);
+    Annotation* annotUnderEl = ctx->annotationUnderCursor;
     DeleteBuildMenuCtx(ctx);
 
     logf("BuildWindowContextMenu: at %d,%d: %s\n", cursorPos.x, cursorPos.y, MenuRowsTemp(popup));
@@ -1155,6 +1188,10 @@ MenuModel* BuildWindowContextMenu(MainWindow* win, Point cursorPos) {
     if (pageEl && pageNoUnderEl > 0) {
         win->contextMenuHighlightRect = pageEl->GetRect();
         win->contextMenuHighlightPageNo = pageNoUnderEl;
+        win->contextMenuHighlightAnnot = nullptr;
+        if (pageEl->Is(kindPageElementComment)) {
+            win->contextMenuHighlightAnnot = ContextMenuMarkAnnot(annotUnderEl, pageEl->GetRect(), pageNoUnderEl);
+        }
     }
     return popup;
 }
@@ -1227,6 +1264,7 @@ void WindowContextMenuCommand(MainWindow* win, int cmdId) {
         return;
     }
     win->contextMenuHighlightPageNo = 0;
+    win->contextMenuHighlightAnnot = nullptr;
     DisplayModel* dm = win->AsFixed();
     // the popup isn't modal: move the point to where its page is now. If the
     // page scrolled out of view, nothing is under the point the menu was for.
@@ -1301,6 +1339,15 @@ void WindowContextMenuCommand(MainWindow* win, int cmdId) {
             }
             return;
         }
+        case CmdAddComment:
+            // the text selection becomes a highlight; else the annotation the
+            // menu was opened on gets its comment edited
+            if (ctx->hasSelection) {
+                ExecuteCmd(win, CmdAddComment);
+            } else {
+                AddCommentToAnnotation(win, ctx->annotationUnderCursor);
+            }
+            return;
         case CmdShowAnnotationText: {
             Annotation* annot = ctx->annotationUnderCursor;
             if (annot) {

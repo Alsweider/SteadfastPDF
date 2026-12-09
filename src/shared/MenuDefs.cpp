@@ -228,6 +228,10 @@ MenuDef menuDefFile[] = {
 //[ ACCESSKEY_GROUP Show Menu
 MenuDef menuDefShow[] = {
     {
+        TrN("&Sidebar"),
+        CmdToggleSidebar,
+    },
+    {
         TrN("&Bookmarks"),
         CmdToggleBookmarks,
     },
@@ -258,6 +262,10 @@ MenuDef menuDefShow[] = {
     {
         StrL(kMenuSeparator),
         0,
+    },
+    {
+        TrN("Find Annotation"),
+        CmdFindAnnotation,
     },
     {
         TrN("&Highlight Form Fields"),
@@ -695,16 +703,24 @@ MenuDef menuDefSettings[] = {
         CmdChangeLanguage,
     },
     {
-        TrN("Choose OCR Engine..."),
-        CmdChooseOcrEngine,
+        TrN("&Customize Toolbar..."),
+        CmdCustomizeToolbar,
     },
     {
-        TrN("OCR Language Setup..."),
-        CmdOcrLanguageSetup,
+        TrN("Manage Sta&mps..."),
+        CmdManageStamps,
     },
     {
         TrN("&Theme"),
         menuDefThemes,
+    },
+    {
+        TrN("&Install..."),
+        CmdInstallPortable,
+    },
+    {
+        TrN("&File Associations..."),
+        CmdFileAssociations,
     },
     {
         {},
@@ -787,6 +803,10 @@ MenuDef menuDefHelp[] = {
         TrN("Check for &Updates"),
         CmdCheckUpdate,
     },
+#if !OS_WASM
+    {TrN("Report Bug"), CmdReportBug},
+    {TrN("Request Feature"), CmdRequestFeature},
+#endif
     {
         TrN("Toggle Render Queue Info"),
         CmdDebugToggleRenderInfo,
@@ -1150,6 +1170,10 @@ MenuDef menuDefCreateAnnotFromSelection[] = {
 // menu itself stays short
 MenuDef menuDefContextAnnotations[] = {
     {
+        TrN("Find"),
+        CmdFindAnnotation,
+    },
+    {
         TrN("Create from Selection"),
         menuDefCreateAnnotFromSelection,
     },
@@ -1363,6 +1387,22 @@ MenuDef menuDefDocumentOperations[] = {
     {
         TrN("Adjust PDF Pages..."),
         CmdAdjustPdfPages,
+    },
+    {
+        TrN("Insert Blank Page"),
+        CmdInsertBlankPage,
+    },
+    {
+        TrN("Insert Pages From PDF..."),
+        CmdInsertPdfPages,
+    },
+    {
+        TrN("Rotate Page Left in PDF"),
+        CmdRotatePdfPageLeft,
+    },
+    {
+        TrN("Rotate Page Right in PDF"),
+        CmdRotatePdfPageRight,
     },
     {
         TrN("Insert Image..."),
@@ -1648,6 +1688,8 @@ MenuDef menuDefContextToc[] = {
     {TrN("Set Bookmark To Current Page"), CmdSetPdfBookmarkPage},
     {TrN("Move Bookmark Up"), CmdMovePdfBookmarkUp},
     {TrN("Move Bookmark Down"), CmdMovePdfBookmarkDown},
+    {TrN("Indent Bookmark"), CmdIndentPdfBookmark},
+    {TrN("Outdent Bookmark"), CmdOutdentPdfBookmark},
     {TrN("Delete Bookmark"), CmdDeletePdfBookmark},
     {
         {},

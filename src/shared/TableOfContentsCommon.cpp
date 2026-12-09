@@ -35,6 +35,34 @@
 // (issue #4642). Easy to flip for comparison with single-selection behavior.
 bool gShowAllMatchingTOC = true;
 
+static void ApplySidebarVisibility(MainWindow* win) {
+    WindowTab* tab = win->CurrentTab();
+    bool top = tab && (win->InPresentation() ? tab->showTocPresentation : tab->showToc);
+    SetTocVisibility(win, top, SidebarResizeFrame::Adjust);
+}
+
+bool RestoreHiddenSidebar(MainWindow* win) {
+    if (!win->sidebarHidden) {
+        return false;
+    }
+    win->sidebarHidden = false;
+    ApplySidebarVisibility(win);
+    return true;
+}
+
+void ToggleSidebar(MainWindow* win) {
+    if (!win->IsDocLoaded()) {
+        return;
+    }
+    if (IsSidebarVisible(win)) {
+        win->sidebarHidden = true;
+        ApplySidebarVisibility(win);
+        return;
+    }
+    RestoreHiddenSidebar(win);
+    ShowSidebarForToggle(win);
+}
+
 static Kind kindTocFavorite = "TocFavorite";
 constexpr int kTocFavoritesGroupId = INT32_MIN;
 
@@ -56,13 +84,28 @@ static PdfBookmarkEdit BookmarkEditForCommand(int cmd) {
             return PdfBookmarkEdit::MoveUp;
         case CmdMovePdfBookmarkDown:
             return PdfBookmarkEdit::MoveDown;
+        case CmdIndentPdfBookmark:
+            return PdfBookmarkEdit::Indent;
+        case CmdOutdentPdfBookmark:
+            return PdfBookmarkEdit::Outdent;
         default:
             return PdfBookmarkEdit::Add;
     }
 }
 
+const int gPdfBookmarkCmds[] = {
+    CmdAddPdfBookmark,    CmdAddPdfBookmarkChild, CmdRenamePdfBookmark, CmdDeletePdfBookmark,  CmdSetPdfBookmarkPage,
+    CmdMovePdfBookmarkUp, CmdMovePdfBookmarkDown, CmdIndentPdfBookmark, CmdOutdentPdfBookmark,
+};
+const int gPdfBookmarkCmdsCount = dimofi(gPdfBookmarkCmds);
+
 bool IsPdfBookmarkCommand(int cmd) {
-    return cmd >= CmdAddPdfBookmark && cmd <= CmdMovePdfBookmarkDown;
+    for (int c : gPdfBookmarkCmds) {
+        if (c == cmd) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool CanEditPdfBookmark(MainWindow* win, TocItem* item, int cmd) {
@@ -77,6 +120,8 @@ struct PdfBookmarkInput {
     PdfBookmarkEdit edit;
     int id;
     int page;
+    // where on the page the view is (page coordinates; negative: unset)
+    PointF pos;
     int revision;
     ~PdfBookmarkInput() { SafeEngineRelease(&engine); }
 };
@@ -94,7 +139,7 @@ static void ApplyPdfBookmarkInput(PdfBookmarkInput* data, Str title) {
         return;
     }
     MainWindow* win = tab->win;
-    if (!EngineEditPdfBookmark(data->engine, data->id, edit, title, data->page)) {
+    if (!EngineEditPdfBookmark(data->engine, data->id, edit, title, data->page, data->pos)) {
         ShowTemporaryNotification(win, Tr("Could not edit bookmark"), kNotif5SecsTimeOut);
         return;
     }
@@ -107,6 +152,20 @@ static void ApplyPdfBookmarkInput(PdfBookmarkInput* data, Str title) {
     ToolbarUpdateStateForWindow(win, true);
 }
 
+// The top-left of the view on `page`, so a bookmark goes back to where the
+// reader was, not just to the page (#6678). y is 0 while the page top is in
+// view; x is unset (-1) unless the page is scrolled horizontally.
+static PointF PdfBookmarkViewPos(WindowTab* tab, int page) {
+    DisplayModel* dm = tab ? tab->AsFixed() : nullptr;
+    if (!dm || !dm->GetPageInfo(page)) {
+        return PointF(-1, -1);
+    }
+    PointF pt = dm->CvtFromScreen(Point(0, 0), page);
+    float x = pt.x > 0 ? pt.x : -1;
+    float y = std::max(pt.y, 0.f);
+    return PointF(x, y);
+}
+
 void RunPdfBookmarkCommand(MainWindow* win, TocItem* item, int cmd) {
     if (!CanEditPdfBookmark(win, item, cmd)) {
         return;
@@ -116,7 +175,8 @@ void RunPdfBookmarkCommand(MainWindow* win, TocItem* item, int cmd) {
     auto edit = BookmarkEditForCommand(cmd);
     int page = win->ctrl->CurrentPageNo();
     int id = item && !IsTocFavorite(item) ? item->id : 0;
-    auto* data = new PdfBookmarkInput{tab, engine, edit, id, page, EnginePdfBookmarkRevision(engine)};
+    PointF pos = PdfBookmarkViewPos(tab, page);
+    auto* data = new PdfBookmarkInput{tab, engine, edit, id, page, pos, EnginePdfBookmarkRevision(engine)};
     engine->AddRef();
     if (edit == PdfBookmarkEdit::Add || edit == PdfBookmarkEdit::AddChild || edit == PdfBookmarkEdit::Rename) {
         Str title = edit == PdfBookmarkEdit::Rename ? Tr("Rename bookmark") : Tr("Add PDF bookmark");
@@ -140,6 +200,14 @@ struct TocFavoriteDest : IPageDestination {
 
     ~TocFavoriteDest() override { str::Free(storedPage); }
 };
+
+IPageDestination* NewTocFavoriteDest(Str storedPage, PointF scrollPos, int page) {
+    return new TocFavoriteDest(storedPage, scrollPos, page);
+}
+
+bool IsTocFavoriteDest(IPageDestination* dest) {
+    return dest && dest->GetKind() == kindTocFavorite;
+}
 
 static FileState* TocFavoriteState(WindowTab* tab) {
     return tab && tab->ctrl ? GetFavByFilePath(tab->ctrl->GetFilePath()) : nullptr;
@@ -198,7 +266,7 @@ TocTree* LoadTocWithFavorites(WindowTab* tab) {
         int page = ParseStoredPagePos(fav->pageNo).pageNo;
         TocItem* item = AllocTocItem(nullptr, FavReadableNameTemp(fav), page);
         item->parent = group;
-        item->dest = new TocFavoriteDest(fav->pageNo, fav->scrollPos, page);
+        item->dest = NewTocFavoriteDest(fav->pageNo, fav->scrollPos, page);
         *next = item;
         next = &item->next;
     }

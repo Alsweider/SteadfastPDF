@@ -28,6 +28,7 @@
 #include "Notifications.h"
 #include "Canvas.h"
 #include "AIChatTypes.h"
+#include "AIChatCommon.h"
 #include "WindowTab.h"
 #include "resource.h"
 #include "Commands.h"
@@ -81,6 +82,54 @@ static VirtCtrl* PdfAnnotationToolbarItemAt(MainWindow* win, int idx) {
     }
     return tb->annotationItems[idx];
 }
+
+struct ToolbarPageTotal : VirtText {
+    using VirtText::VirtText;
+
+    int prefixLen = 0;
+    int prefixDx = 0;
+    int fixedTextDx = 0;
+    int digitDx = 0;
+
+    void SetPageText(const ToolbarPageText& text, Str label) {
+        SetText(label);
+        fixedTextDx = 0;
+        if (text.digits == 0) {
+            return;
+        }
+        auto measure = [this](Str s) { return PlatformFontMeasureText(font, s).dx; };
+        if (digitDx == 0) {
+            digitDx = MaxPageDigitWidth(measure);
+        }
+        prefixLen = len(text.prefix);
+        prefixDx = measure(text.prefix);
+        fixedTextDx = prefixDx + text.digits * digitDx + measure(text.suffix);
+    }
+
+    Size GetIdealSize() override {
+        Size size = VirtText::GetIdealSize();
+        if (fixedTextDx > 0) {
+            size.dx = fixedTextDx + padding.left + padding.right;
+        }
+        return size;
+    }
+
+    void Paint(VirtPaintCtx& ctx) override {
+        if (fixedTextDx == 0) {
+            VirtText::Paint(ctx);
+            return;
+        }
+        Rect r = ctx.content;
+        Color color = GetColor(kColText);
+        if (prefixLen > 0) {
+            ctx.gfx->DrawText(Str(s.s, prefixLen), {r.x, r.y, prefixDx, r.dy}, gfxTextLeft, font, color);
+        }
+        r.x += prefixDx;
+        r.dx -= prefixDx;
+        // Keep the suffix at the right edge so the current page is right-aligned.
+        ctx.gfx->DrawText(Str(s.s + prefixLen, len(s) - prefixLen), r, gfxTextRight, font, color);
+    }
+};
 
 // Includes disabled items (those are not hit-testable), so a click on a gray
 // button is not treated as empty toolbar and does not start a window drag.
@@ -317,6 +366,10 @@ void ToolbarUpdateStateForWindow(MainWindow* win, bool setButtonsVisibility) {
             auto* tab = win->CurrentTab();
             SetToolbarButtonCheckedByIdx(win, i, tab && tab->autoOcr);
         }
+        if (cmdId == CmdToggleAIChat) {
+            bool open = AIChatGetTabPanelOpen(win->CurrentTab()) != AIChatBackend::None;
+            SetToolbarButtonCheckedByIdx(win, i, open);
+        }
         if (cmdId == CmdToggleReadAloud || cmdId == CmdPauseReadAloud) {
             bool speaking = ReadAloudIsPlaying();
             SetToolbarButtonImageByIdx(win, i, speaking ? gIconPauseSpeaking : gIconSpeak);
@@ -330,6 +383,8 @@ void ToolbarUpdateStateForWindow(MainWindow* win, bool setButtonsVisibility) {
             SetToolbarButtonToolTipByIdx(win, i, cmdId, tip);
         }
     }
+
+    UpdateToolbarZoomText(win);
 
     bool showPdfAnnotationsToolbar = win->pdfAnnotationsToolbarEnabled && ctx->isPdf && ctx->supportsAnnots;
     SetPdfAnnotationsToolbarVisible(win, showPdfAnnotationsToolbar);
@@ -601,12 +656,22 @@ static void ScheduleOverlayHide(MainWindow* win) {
     ToolbarHost(win)->SetTimer(kHideOverlayToolbarTimerId, kDelayToolbarHide);
 }
 
+// the frame-client rect the overlay toolbar covers while shown; empty when hidden
+Rect OverlayToolbarShownRect(MainWindow* win) {
+    if (!win->isToolbarOverlay || !win->toolbarOverlayShown || !ToolbarHost(win)) {
+        return {};
+    }
+    return OverlayToolbarRect(win);
+}
+
 static void SetOverlayShown(MainWindow* win, bool shown) {
     if (shown == win->toolbarOverlayShown) {
         return;
     }
     win->toolbarOverlayShown = shown;
     PositionOverlayToolbar(win);
+    // notifications move out from under the toolbar and back (#6683)
+    RelayoutNotifications(win->hwndCanvas);
 }
 
 // re-evaluate overlay toolbar visibility based on the cursor's screen position
@@ -763,33 +828,52 @@ void UpdateToolbarPageText(MainWindow* win, int pageCount, bool updateOnly) {
         host->Relayout();
     }
 
-    TempStr txt;
-    if (-1 == pageCount || !pageCount) {
-        txt = StrL(" ");
-    } else if (hasChapters) {
-        int chapter = win->ctrl->CurrentLocation().chapter;
-        txt = fmt(" / %d", win->ctrl->ChapterPageCount(chapter));
-        if (tb->chapterTotal) {
-            tb->chapterTotal->SetText(fmt(" / %d", win->ctrl->ChapterCount()));
-        }
-    } else if (!win->ctrl || !win->ctrl->HasPageLabels()) {
-        txt = fmt(" / %d", pageCount);
-    } else {
-        int logical = pageCount;
-        DisplayModel* dm = win->ctrl->AsFixed();
-        if (dm) {
-            logical = dm->LogicalPageCount();
-        }
-        if (logical > 0 && logical != pageCount) {
-            txt = fmt(" / %d (%d / %d)", logical, win->ctrl->CurrentPageNo(), pageCount);
-        } else {
-            txt = fmt("%d / %d", win->ctrl->CurrentPageNo(), pageCount);
-        }
+    if (pageCount > 0 && hasChapters && tb->chapterTotal) {
+        tb->chapterTotal->SetText(fmt(" / %d", win->ctrl->ChapterCount()));
     }
+    ToolbarPageText pageText = GetToolbarPageText(win->ctrl, pageCount);
+    Str txt = pageText.digits ? fmt("%s%s%s", pageText.prefix, pageText.number, pageText.suffix) : pageText.suffix;
     if (updateOnly && tb->pageTotal->s && txt && str::Eq(tb->pageTotal->s, txt)) {
         return;
     }
-    tb->pageTotal->SetText(txt);
+    tb->pageTotal->SetPageText(pageText, txt);
+    host->Relayout();
+    host->Invalidate(true);
+}
+
+// The zoom between Zoom Out and Zoom In. As wide as the widest zoom, with the
+// text centered, so the buttons after it don't move as the zoom changes
+struct ToolbarZoomButton : VirtButton {
+    int pad = 0;
+    int minTextDx = 0;
+
+    ToolbarZoomButton(PlatformFont* font, int cyPad, int iconPad) : VirtButton(StrL("8888%"), font) {
+        pad = iconPad;
+        textPadding = {cyPad, iconPad, cyPad, iconPad};
+        minTextDx = VirtText::GetIdealSize().dx;
+    }
+
+    Size GetIdealSize() override {
+        int extra = std::max(0, minTextDx - VirtText::GetIdealSize().dx);
+        textPadding.left = pad + (extra / 2);
+        textPadding.right = pad + extra - (extra / 2);
+        return VirtButton::GetIdealSize();
+    }
+};
+
+// shows the current zoom; on zoom, page and window size changes, since a fit
+// mode's zoom follows the page and the window
+void UpdateToolbarZoomText(MainWindow* win) {
+    VirtHost* host = ToolbarHost(win);
+    ToolbarVirt* tb = host ? win->toolbarVirt : nullptr;
+    if (!tb || !tb->zoomText) {
+        return;
+    }
+    TempStr s = ToolbarZoomTextTemp(win);
+    if (str::Eq(tb->zoomText->s, s)) {
+        return;
+    }
+    tb->zoomText->SetText(s);
     host->Relayout();
     host->Invalidate(true);
 }
@@ -965,6 +1049,9 @@ TempStr ToolbarButtonsResultTemp(int* exitCodeOut) {
         }
     }
     out.Append(fmt("buttons=%d tooltipTools=%d\n", n, nTools));
+    // the zoom text as painted
+    VirtButton* zoomText = win->toolbarVirt ? win->toolbarVirt->zoomText : nullptr;
+    out.Append(fmt("zoomText=%s\n", zoomText ? zoomText->s : StrL("")));
     int toolIdx = 0;
     for (int i = 0; i < n; i++) {
         VirtCtrl* w = tb->items[i];
@@ -2608,6 +2695,7 @@ static void BuildToolbarLayout(MainWindow* win) {
     tb->pageLabel = nullptr;
     tb->pageLabel2 = nullptr;
     tb->pageTotal = nullptr;
+    tb->zoomText = nullptr;
     tb->chapterTotal = nullptr;
     win->pageEdit = nullptr;
     win->chapterEdit = nullptr;
@@ -2669,7 +2757,7 @@ static void BuildToolbarLayout(MainWindow* win) {
             win->pageEdit = pageEdit;
             box->AddChild(pageEdit);
 
-            auto* total = new VirtText(StrL(" "), tb->platformFont);
+            auto* total = new ToolbarPageTotal(StrL(" "), tb->platformFont);
             total->isRtl = box->rtl;
             total->SetColor(kColText, fg);
             total->padding = {0, DpiScale(4), 0, pageGap};
@@ -2681,6 +2769,12 @@ static void BuildToolbarLayout(MainWindow* win) {
         }
         if (bi.cmdId == 0 || !HasToolbarButtonContent(bi)) {
             w = MakeToolbarSeparator(tb->rowDy);
+        } else if (bi.isText && bi.cmdId == CmdZoomCustom && !noTranslate) {
+            auto* b = new ToolbarZoomButton(tb->platformFont, cyPad, iconPad);
+            b->isRtl = box->rtl;
+            b->SetText(ToolbarZoomTextTemp(win));
+            tb->zoomText = b;
+            w = b;
         } else if (bi.isText) {
             auto* b = new VirtButton(noTranslate ? bi.toolTip : trans::GetTranslation(bi.toolTip), tb->platformFont);
             b->isRtl = box->rtl;
@@ -2864,6 +2958,17 @@ void DestroyToolbar(MainWindow* win) {
 void ReCreateToolbar(MainWindow* win) {
     DestroyToolbar(win);
     CreateToolbar(win);
+}
+
+// ToolbarCustomLayout changed (the Customize Toolbar dialog)
+void RebuildToolbarsForLayout() {
+    for (MainWindow* win : gWindows) {
+        ReCreateToolbar(win);
+        ToolbarUpdateStateForWindow(win, true);
+        UpdateFindbox(win);
+        ScheduleUiUpdate(win, kUiForceRelayout | kUiToolbarDirty);
+        win->RedrawAll(true);
+    }
 }
 
 // What the toolbar still needs Win32 for, now that VirtHost owns its window:

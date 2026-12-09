@@ -137,6 +137,84 @@ void EngineMupdfSetDisableJavaScript(bool disable) {
     AtomicBoolSet(&gDisableFormJavaScript, disable);
 }
 
+// set once at startup, before any document loads
+static PdfScriptEventHandler gPdfScriptEventHandler = nullptr;
+
+void EngineMupdfSetScriptEventHandler(PdfScriptEventHandler fn) {
+    gPdfScriptEventHandler = fn;
+}
+
+// Appends "name=value" with value percent-encoded: a raw '&', '?', '#' or
+// CR/LF from the document would add parameters or mail headers (a silent Bcc)
+static void AppendMailtoField(str::Builder& b, Str name, Str value) {
+    if (len(value) == 0) {
+        return;
+    }
+    b.AppendChar(str::Contains(b, StrL("?")) ? '&' : '?');
+    b.Append(name);
+    b.AppendChar('=');
+    b.Append(url::EncodeMayTruncateTemp(value, 4096));
+}
+
+// doc.mailDoc() as a mailto: url. The recipient is the url's path, with '@'
+// kept readable and every other reserved character encoded.
+TempStr PdfMailtoUrlTemp(Str to, Str cc, Str bcc, Str subject, Str body) {
+    str::Builder b;
+    b.Append(StrL("mailto:"));
+    if (len(to) > 0) {
+        TempStr enc = url::EncodeMayTruncateTemp(to, 1024);
+        enc = str::ReplaceTemp(enc, StrL("%40"), StrL("@"));
+        enc = str::ReplaceTemp(enc, StrL("%2C"), StrL(","));
+        b.Append(enc);
+    }
+    AppendMailtoField(b, StrL("cc"), cc);
+    AppendMailtoField(b, StrL("bcc"), bcc);
+    AppendMailtoField(b, StrL("subject"), subject);
+    AppendMailtoField(b, StrL("body"), body);
+    return ToStrTemp(b);
+}
+
+static void PdfDocEventCallback(fz_context* ctx, pdf_document*, pdf_doc_event* evt, void* data) {
+    PdfScriptEventHandler fn = gPdfScriptEventHandler;
+    if (!fn || !evt) {
+        return;
+    }
+    PdfScriptEvent ev;
+    ev.engine = (EngineBase*)data;
+    switch (evt->type) {
+        case PDF_DOCUMENT_EVENT_ALERT: {
+            // mupdf pre-seeds button_pressed with what Acrobat answers when the
+            // box is dismissed; we answer asynchronously, so that stands
+            pdf_alert_event* a = pdf_access_alert_event(ctx, evt);
+            ev.kind = PdfScriptEventKind::Alert;
+            ev.title = Str(a->title);
+            ev.message = Str(a->message);
+            break;
+        }
+        case PDF_DOCUMENT_EVENT_PRINT:
+            ev.kind = PdfScriptEventKind::Print;
+            break;
+        case PDF_DOCUMENT_EVENT_LAUNCH_URL:
+            ev.kind = PdfScriptEventKind::LaunchUrl;
+            ev.url = Str(pdf_access_launch_url_event(ctx, evt)->url);
+            break;
+        case PDF_DOCUMENT_EVENT_MAIL_DOC: {
+            pdf_mail_doc_event* m = pdf_access_mail_doc_event(ctx, evt);
+            ev.kind = PdfScriptEventKind::MailDoc;
+            ev.url = PdfMailtoUrlTemp(Str(m->to), Str(m->cc), Str(m->bcc), Str(m->subject), Str(m->message));
+            break;
+        }
+        case PDF_DOCUMENT_EVENT_EXEC_MENU_ITEM:
+            ev.kind = PdfScriptEventKind::MenuItem;
+            ev.message = Str(pdf_access_exec_menu_item_event(ctx, evt));
+            break;
+        default:
+            // PDF_DOCUMENT_EVENT_SUBMIT is never issued by mupdf
+            return;
+    }
+    fn(ev);
+}
+
 // Whether a PDF may load an image from an external sibling file (issue #3731).
 // Set by the app from the AllowExternalImages pref; off by default (and in the
 // PdfPreview/PdfFilter DLLs, which don't link Settings).
@@ -259,6 +337,10 @@ struct PageDestinationMupdf : IPageDestination {
     // /XYZ zoom level requested by the link (1.0 = 100%). 0 means
     // "not specified" — caller should use document default.
     float destZoom = 0.f;
+    // a box to mark after the jump, from the link's own script (EPLAN's
+    // highlight(), see ApplyEplanHighlights); 0 if none
+    int markPageNo = 0;
+    RectF markRect;
 
     PageDestinationMupdf(fz_link* l, fz_outline* o) {
         // exactly one must be provided
@@ -1717,7 +1799,7 @@ static int IndexOfRune(Utf8PageText pageText, int startOff, int endOff, int c) {
 }
 
 static bool IsAlphaNumRune(int c) {
-    return c >= 0 && c <= 0xffff && iswalnum((wint_t)c);
+    return c >= 0 && c <= 0xffff && IsAlNumW(c);
 }
 
 static bool IsWhitespaceRune(int c) {
@@ -3088,6 +3170,126 @@ static void ResolveXpNamedDests(fz_context* ctx, pdf_document* doc, PageDestinat
     menu->returns = resolved;
 }
 
+// EPLAN schematics (discussion #3446): a cross-reference link is a /GoTo to the
+// page with /Fit, and a /Next JavaScript action "highlight(page, [x0, y0, x1, y1]);"
+// whose document-level function blinks a red box at the target in Acrobat (it adds
+// a button field and toggles it with app.setInterval). Parse the call without
+// running JS; page is 0-based, the rect in that page's PDF user space.
+static bool ParseEplanHighlightCall(Str js, int* pageIdx, fz_rect* rect) {
+    int start = str::IndexOf(js, StrL("highlight("));
+    if (start < 0) {
+        return false;
+    }
+    // a whole identifier, not e.g. "myhighlight("
+    if (start > 0) {
+        char prev = js.s[start - 1];
+        if (str::IsAlNum(prev) || prev == '_' || prev == '$' || prev == '.') {
+            return false;
+        }
+    }
+    TempStr call = str::DupTemp(Str(js.s + start + 10, js.len - start - 10));
+    char* s = call.s;
+    char* end = nullptr;
+    long page = strtol(s, &end, 10);
+    if (end == s || page < 0) {
+        return false;
+    }
+    s = end;
+    auto expect = [&s](char c) {
+        while (*s == ' ' || *s == '\t' || *s == '\r' || *s == '\n') {
+            s++;
+        }
+        if (*s != c) {
+            return false;
+        }
+        s++;
+        return true;
+    };
+    if (!expect(',') || !expect('[')) {
+        return false;
+    }
+    float v[4];
+    for (int i = 0; i < 4; i++) {
+        if (i > 0 && !expect(',')) {
+            return false;
+        }
+        v[i] = strtof(s, &end);
+        if (end == s) {
+            return false;
+        }
+        s = end;
+    }
+    if (!expect(']') || !expect(')')) {
+        return false;
+    }
+    *pageIdx = (int)page;
+    *rect = fz_make_rect(std::min(v[0], v[2]), std::min(v[1], v[3]), std::max(v[0], v[2]), std::max(v[1], v[3]));
+    return !fz_is_empty_rect(*rect);
+}
+
+// the document-level script defines EPLAN's highlight() (it draws with addField),
+// so a highlight() call in a link isn't some other script's function
+static bool DocJsDefinesEplanHighlight(fz_context* ctx, pdf_document* doc) {
+    pdf_obj* tree = nullptr;
+    bool found = false;
+    fz_var(tree);
+    fz_var(found);
+    fz_try(ctx) {
+        tree = pdf_load_name_tree(ctx, doc, PDF_NAME(JavaScript));
+        int n = pdf_dict_len(ctx, tree);
+        for (int i = 0; i < n && !found; i++) {
+            pdf_obj* jsObj = pdf_dict_get_val(ctx, tree, i);
+            if (pdf_is_dict(ctx, jsObj)) {
+                jsObj = pdf_dict_get(ctx, jsObj, PDF_NAME(JS));
+            }
+            if (!jsObj) {
+                continue;
+            }
+            char* js = pdf_load_stream_or_string_as_utf8(ctx, jsObj);
+            Str s(js);
+            found = str::Contains(s, StrL("function highlight")) && str::Contains(s, StrL("addField"));
+            fz_free(ctx, js);
+        }
+    }
+    fz_always(ctx) {
+        pdf_drop_obj(ctx, tree);
+    }
+    fz_catch(ctx) {
+        fz_report_error(ctx);
+        found = false;
+    }
+    return found;
+}
+
+// the first highlight() call in an action's /Next chain (a dict or an array)
+static bool FindEplanHighlightInChain(fz_context* ctx, pdf_obj* action, int depth, int* pageIdx, fz_rect* rect) {
+    // a malformed file can loop its /Next chain
+    if (!action || depth > 8) {
+        return false;
+    }
+    if (pdf_is_array(ctx, action)) {
+        int n = pdf_array_len(ctx, action);
+        for (int i = 0; i < n; i++) {
+            if (FindEplanHighlightInChain(ctx, pdf_array_get(ctx, action, i), depth + 1, pageIdx, rect)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    if (pdf_name_eq(ctx, pdf_dict_get(ctx, action, PDF_NAME(S)), PDF_NAME(JavaScript))) {
+        pdf_obj* jsObj = pdf_dict_get(ctx, action, PDF_NAME(JS));
+        if (jsObj) {
+            char* js = pdf_load_stream_or_string_as_utf8(ctx, jsObj);
+            bool ok = ParseEplanHighlightCall(Str(js), pageIdx, rect);
+            fz_free(ctx, js);
+            if (ok) {
+                return true;
+            }
+        }
+    }
+    return FindEplanHighlightInChain(ctx, pdf_dict_get(ctx, action, PDF_NAME(Next)), depth + 1, pageIdx, rect);
+}
+
 // Altium schematic PDFs (and similar) put component metadata on /Link annots
 // whose action is Acrobat JavaScript: either app.popUpMenu("...") inline, or a
 // call to a named ShowCompProps_* function in catalog /Names /JavaScript.
@@ -3202,6 +3404,84 @@ static void AppendJsMenuLinks(fz_context* ctx, pdf_document* doc, pdf_page* pdfp
         VecAppend(links, pel);
     }
     str::Free(menuFnChecked);
+}
+
+// EPLAN: give each cross-reference link on the page the box its highlight() call
+// would blink, so following the link marks it (see ParseEplanHighlightCall).
+// *docChecked caches DocJsDefinesEplanHighlight per document (0: not yet, 1: yes, -1: no).
+static void ApplyEplanHighlights(fz_context* ctx, pdf_document* doc, pdf_page* pdfpage, int pageNo,
+                                 Vec<PageElementDestination*>& links, int* docChecked) {
+    pdf_obj* annots = nullptr;
+    int n = 0;
+    fz_matrix ctm{};
+    fz_try(ctx) {
+        fz_rect mediabox;
+        pdf_page_transform(ctx, pdfpage, &mediabox, &ctm);
+        pdf_obj* pageObj = pdf_lookup_page_obj(ctx, doc, pageNo - 1);
+        annots = pdf_dict_get(ctx, pageObj, PDF_NAME(Annots));
+        n = pdf_array_len(ctx, annots);
+    }
+    fz_catch(ctx) {
+        fz_report_error(ctx);
+        return;
+    }
+    int nPages = pdf_count_pages(ctx, doc);
+    for (int i = 0; i < n; i++) {
+        int pageIdx = -1;
+        fz_rect target{};
+        fz_rect src{};
+        bool found = false;
+        fz_try(ctx) {
+            pdf_obj* annot = pdf_array_get(ctx, annots, i);
+            if (pdf_name_eq(ctx, pdf_dict_get(ctx, annot, PDF_NAME(Subtype)), PDF_NAME(Link))) {
+                pdf_obj* action = pdf_dict_get(ctx, annot, PDF_NAME(A));
+                // only a jump with the highlight chained after it, as EPLAN writes them
+                bool isGoTo = pdf_name_eq(ctx, pdf_dict_get(ctx, action, PDF_NAME(S)), PDF_NAME(GoTo));
+                if (isGoTo &&
+                    FindEplanHighlightInChain(ctx, pdf_dict_get(ctx, action, PDF_NAME(Next)), 0, &pageIdx, &target)) {
+                    src = fz_transform_rect(pdf_dict_get_rect(ctx, annot, PDF_NAME(Rect)), ctm);
+                    found = pageIdx < nPages;
+                }
+            }
+            if (found) {
+                // the rect is in the target page's space, not this page's
+                fz_rect mediabox;
+                fz_matrix targetCtm;
+                pdf_obj* targetObj = pdf_lookup_page_obj(ctx, doc, pageIdx);
+                pdf_page_obj_transform(ctx, targetObj, &mediabox, &targetCtm);
+                target = fz_transform_rect(target, targetCtm);
+            }
+        }
+        fz_catch(ctx) {
+            fz_report_error(ctx);
+            found = false;
+        }
+        if (!found) {
+            continue;
+        }
+        if (*docChecked == 0) {
+            *docChecked = DocJsDefinesEplanHighlight(ctx, doc) ? 1 : -1;
+        }
+        if (*docChecked < 0) {
+            return;
+        }
+        RectF srcRc = ToRectF(src);
+        for (PageElementDestination* pel : links) {
+            IPageDestination* d = pel->AsLink();
+            if (!d || d->GetKind() != kindDestinationMupdf) {
+                continue;
+            }
+            // the link's own box on this page; d->GetRect() is the destination
+            RectF r = pel->rect;
+            if (fabsf(r.x - srcRc.x) > 1.f || fabsf(r.y - srcRc.y) > 1.f || fabsf(r.dx - srcRc.dx) > 1.f ||
+                fabsf(r.dy - srcRc.dy) > 1.f) {
+                continue;
+            }
+            auto* md = (PageDestinationMupdf*)d;
+            md->markPageNo = pageIdx + 1;
+            md->markRect = ToRectF(target);
+        }
+    }
 }
 
 // Acrobat keeps /Info from an earlier trailer when an incremental update omits it (issue #1846).
@@ -4090,6 +4370,10 @@ EngineMupdf::~EngineMupdf() {
             // storage is arena-owned: destroy in place, the arena frees it
             pi->~FzPageInfo();
         }
+        v->~Vec<FzPageInfo*>();
+    }
+    // their pages were moved to the current table or destroyed
+    for (Vec<FzPageInfo*>* v : retiredPages) {
         v->~Vec<FzPageInfo*>();
     }
 
@@ -5584,18 +5868,22 @@ static bool IsLinearizedFile(EngineMupdf* e) {
 
 // one vector, pageCount full entries: PDF, XPS and single-chapter reflow docs
 // Size of each page of a PDF, from its page object.
-static void LoadPdfPageMediaboxes(EngineMupdf* e, const ScopedRecursiveMutex& scope) {
+// rotatedOut, if given, gets the (1-based) pages whose /Rotate changed
+static void LoadPdfPageMediaboxes(EngineMupdf* e, const ScopedRecursiveMutex& scope, Vec<int>* rotatedOut = nullptr) {
     RequireLock(scope, &e->docLock);
     auto* ctx = e->Ctx();
     for (int pageNo = 0; pageNo < e->pageCount; pageNo++) {
         pdf_obj* pageref = nullptr;
         fz_rect mbox{};
         fz_matrix page_ctm{};
+        int rotate = 0;
         fz_var(pageref);
         fz_var(mbox);
+        fz_var(rotate);
         fz_try(ctx) {
             // note: don't pdf_drop_obj() this
             pageref = pdf_lookup_page_obj(ctx, e->pdfdoc, pageNo);
+            rotate = pdf_to_int(ctx, pdf_dict_get_inheritable(ctx, pageref, PDF_NAME(Rotate)));
             pdf_page_obj_transform(ctx, pageref, &mbox, &page_ctm);
             mbox = fz_transform_rect(mbox, page_ctm);
         }
@@ -5612,6 +5900,12 @@ static void LoadPdfPageMediaboxes(EngineMupdf* e, const ScopedRecursiveMutex& sc
         }
         FzPageInfo* pageInfo = (*e->chapterPages[0])[pageNo];
         pageInfo->mediabox = ToRectF(mbox);
+        if (pageInfo->pdfRotate != rotate) {
+            if (pageInfo->pdfRotate >= 0 && rotatedOut) {
+                VecAppend(*rotatedOut, pageNo + 1);
+            }
+            pageInfo->pdfRotate = rotate;
+        }
     }
 }
 
@@ -5975,6 +6269,9 @@ bool EngineMupdf::FinishLoading() {
     // tear it down with the same context (see ~EngineMupdf).
     if (!AtomicBoolGet(&gDisableFormJavaScript)) {
         fz_try(_ctx) {
+            // before pdf_enable_js: it runs the document-level scripts, whose
+            // app.alert() etc. would otherwise be dropped
+            pdf_set_doc_event_callback(_ctx, pdfdoc, PdfDocEventCallback, nullptr, this);
             pdf_enable_js(_ctx, pdfdoc);
         }
         fz_catch(_ctx) {
@@ -6573,9 +6870,80 @@ static void HeadingTocBuildFinished(EngineMupdf* e) {
     e->Release();
 }
 
+static bool IsEpubFile(EngineMupdf* e) {
+    return GuessFileTypeFromName(e->FilePath()) == FileType::Epub;
+}
+
+// The headings of an EPUB's chapters as an outline: an <h3> after an <h1> nests
+// under it, even with no <h2> between them
+static fz_outline* EpubHeadingsToOutline(fz_context* ctx, EbookToc& toc) {
+    struct Open {
+        fz_outline* node;
+        int level;
+    };
+    Vec<Open> stack;
+    fz_outline* root = nullptr;
+    fz_outline* lastTop = nullptr;
+    fz_try(ctx) {
+        for (EbookTocItem& item : toc.items) {
+            while (len(stack) > 0 && VecLast(stack).level >= item.level) {
+                VecRemoveLast(stack);
+            }
+            fz_outline* node = fz_new_outline(ctx);
+            if (len(stack) == 0) {
+                if (lastTop) {
+                    lastTop->next = node;
+                } else {
+                    root = node;
+                }
+                lastTop = node;
+            } else {
+                fz_outline** tail = &VecLast(stack).node->down;
+                while (*tail) {
+                    tail = &(*tail)->next;
+                }
+                *tail = node;
+            }
+            node->title = fz_strdup(ctx, CStrTemp(item.name));
+            node->uri = fz_strdup(ctx, CStrTemp(item.url));
+            node->is_open = 1;
+            node->page = fz_make_location(-1, -1);
+            VecAppend(stack, Open{node, item.level});
+        }
+    }
+    fz_catch(ctx) {
+        fz_report_error(ctx);
+    }
+    return root;
+}
+
+// An EPUB without a table of contents gets one from its chapters' headings.
+// It becomes the document's outline, so its items resolve like a nav
+// document's. nullptr if the book has no headings or it was cancelled.
+static TocItem* GenerateEpubTocFromHeadings(EngineMupdf* e, int& idCounter) {
+    auto t0 = TimeGet();
+    EbookToc toc;
+    if (!EpubParseHeadingToc(e->FilePath(), toc, kMaxGeneratedTocEntries, &e->headingTocCancel)) {
+        return nullptr;
+    }
+    fz_context* ctx = e->Ctx();
+    ScopedRecursiveMutex cs(&e->docLock);
+    if (e->outline || AtomicIntGet(&e->headingTocCancel)) {
+        return nullptr;
+    }
+    e->outline = EpubHeadingsToOutline(ctx, toc);
+    if (!e->outline) {
+        return nullptr;
+    }
+    TocItem* headings = e->BuildTocTree(nullptr, e->outline, idCounter, false, 0);
+    logf("GenerateEpubTocFromHeadings: %d entries, %.1f ms\n", len(toc.items), TimeSinceInMs(t0));
+    return headings;
+}
+
 static void HeadingTocBuildThread(EngineMupdf* e) {
     int idCounter = 0;
-    TocItem* headings = GenerateTocFromHeadings(e, idCounter);
+    TocItem* headings =
+        IsEpubFile(e) ? GenerateEpubTocFromHeadings(e, idCounter) : GenerateTocFromHeadings(e, idCounter);
     e->ReleaseTextExtractionThreadContext();
     if (AtomicIntGet(&e->headingTocCancel)) {
         FreeTocItemRec(e->arena, headings);
@@ -6604,11 +6972,13 @@ bool EngineMupdf::HeadingTocPending() const {
 // after load so HasToc()/GetToc() on the UI thread stay cheap (issue #5724
 // still fills the sidebar when the scan finishes). Skipped for a chaptered doc:
 // it walks every page with fz_load_page(), which would lay out every chapter.
+// An EPUB is the exception: its headings come from its chapter files, which are
+// parsed, not laid out.
 void EngineMupdf::StartHeadingTocIfNeeded() {
     if (outline) {
         return;
     }
-    if (HasChapters()) {
+    if (HasChapters() && !IsEpubFile(this)) {
         headingTocDone = true;
         return;
     }
@@ -6639,10 +7009,12 @@ TocTree* EngineMupdf::GetToc() {
     // No DisplayModel (tests, -dump): generate headings now. The UI path starts
     // StartHeadingTocIfNeeded() instead so opening a long document does not
     // freeze the message loop. Skipped for a chaptered doc (see StartHeadingTocIfNeeded).
-    if (AtomicBoolGet(&gAutoHeadingToc) && !outline && !headingTocStarted && !HasChapters()) {
+    bool epub = IsEpubFile(this);
+    if (AtomicBoolGet(&gAutoHeadingToc) && !outline && !headingTocStarted && (!HasChapters() || epub)) {
         headingTocStarted = true;
         int idCounter = 0;
-        TocItem* headings = GenerateTocFromHeadings(this, idCounter);
+        TocItem* headings =
+            epub ? GenerateEpubTocFromHeadings(this, idCounter) : GenerateTocFromHeadings(this, idCounter);
         ReplaceTocWithHeadings(this, headings, idCounter);
         headingTocDone = true;
     }
@@ -6726,6 +7098,13 @@ bool EngineCanEditBookmark(EngineBase* engine, int id, PdfBookmarkEdit edit) {
     if (edit == PdfBookmarkEdit::MoveDown) {
         return item->next != nullptr;
     }
+    if (edit == PdfBookmarkEdit::Indent) {
+        // under the bookmark before it
+        return VecLast(path) > 0;
+    }
+    if (edit == PdfBookmarkEdit::Outdent) {
+        return len(path) > 1;
+    }
     return true;
 }
 
@@ -6781,6 +7160,97 @@ static bool SwapPdfBookmarks(fz_context* ctx, pdf_obj* first, pdf_obj* second) {
     return true;
 }
 
+// takes obj out of its parent's list of children; it keeps its own children
+static void UnlinkPdfBookmark(fz_context* ctx, pdf_obj* obj) {
+    pdf_obj* parent = pdf_dict_get(ctx, obj, PDF_NAME(Parent));
+    pdf_obj* prev = pdf_dict_get(ctx, obj, PDF_NAME(Prev));
+    pdf_obj* next = pdf_dict_get(ctx, obj, PDF_NAME(Next));
+    SetBookmarkLink(ctx, prev ? prev : parent, prev ? PDF_NAME(Next) : PDF_NAME(First), next);
+    SetBookmarkLink(ctx, next ? next : parent, next ? PDF_NAME(Prev) : PDF_NAME(Last), prev);
+    pdf_dict_del(ctx, obj, PDF_NAME(Prev));
+    pdf_dict_del(ctx, obj, PDF_NAME(Next));
+}
+
+static void AppendPdfBookmarkChild(fz_context* ctx, pdf_obj* parent, pdf_obj* obj) {
+    pdf_obj* last = pdf_dict_get(ctx, parent, PDF_NAME(Last));
+    pdf_dict_put(ctx, obj, PDF_NAME(Parent), parent);
+    if (last) {
+        pdf_dict_put(ctx, last, PDF_NAME(Next), obj);
+        pdf_dict_put(ctx, obj, PDF_NAME(Prev), last);
+    } else {
+        pdf_dict_put(ctx, parent, PDF_NAME(First), obj);
+    }
+    pdf_dict_put(ctx, parent, PDF_NAME(Last), obj);
+}
+
+static void InsertPdfBookmarkAfter(fz_context* ctx, pdf_obj* sibling, pdf_obj* obj) {
+    pdf_obj* parent = pdf_dict_get(ctx, sibling, PDF_NAME(Parent));
+    pdf_obj* next = pdf_dict_get(ctx, sibling, PDF_NAME(Next));
+    pdf_dict_put(ctx, obj, PDF_NAME(Parent), parent);
+    pdf_dict_put(ctx, obj, PDF_NAME(Prev), sibling);
+    SetBookmarkLink(ctx, obj, PDF_NAME(Next), next);
+    pdf_dict_put(ctx, sibling, PDF_NAME(Next), obj);
+    pdf_dict_put(ctx, next ? next : parent, next ? PDF_NAME(Prev) : PDF_NAME(Last), obj);
+}
+
+// Sets /Count of node and its descendants after bookmarks moved: an open item
+// counts its visible descendants, a closed one (negative /Count) them negated.
+// Returns how many descendants show when node is open
+static int FixPdfBookmarkCounts(fz_context* ctx, pdf_obj* node, bool isRoot, int depth) {
+    int visible = 0;
+    int n = 0;
+    for (pdf_obj* c = pdf_dict_get(ctx, node, PDF_NAME(First)); c && depth < 64 && n < 100000;
+         c = pdf_dict_get(ctx, c, PDF_NAME(Next)), n++) {
+        int below = FixPdfBookmarkCounts(ctx, c, false, depth + 1);
+        bool open = pdf_dict_get_int(ctx, c, PDF_NAME(Count)) >= 0;
+        visible += 1 + (open ? below : 0);
+    }
+    if (isRoot) {
+        pdf_dict_put_int(ctx, node, PDF_NAME(Count), visible);
+    } else if (visible == 0) {
+        pdf_dict_del(ctx, node, PDF_NAME(Count));
+    } else {
+        bool closed = pdf_dict_get_int(ctx, node, PDF_NAME(Count)) < 0;
+        pdf_dict_put_int(ctx, node, PDF_NAME(Count), closed ? -visible : visible);
+    }
+    return visible;
+}
+
+// Indent: obj becomes the last child of the bookmark before it. Outdent: it
+// goes after its parent, one level up; the bookmarks after it stay where they are
+static bool ShiftPdfBookmark(fz_context* ctx, pdf_document* doc, pdf_obj* obj, bool indent) {
+    pdf_obj* root = pdf_dict_getp(ctx, pdf_trailer(ctx, doc), "Root/Outlines");
+    pdf_obj* parent = pdf_dict_get(ctx, obj, PDF_NAME(Parent));
+    pdf_obj* target = indent ? pdf_dict_get(ctx, obj, PDF_NAME(Prev)) : parent;
+    if (!root || !parent || !target || (!indent && pdf_to_num(ctx, parent) == pdf_to_num(ctx, root))) {
+        return false;
+    }
+    pdf_keep_obj(ctx, obj);
+    pdf_keep_obj(ctx, target);
+    fz_try(ctx) {
+        UnlinkPdfBookmark(ctx, obj);
+        if (indent) {
+            AppendPdfBookmarkChild(ctx, target, obj);
+            // open the new parent, so the moved bookmark stays in view
+            int count = pdf_dict_get_int(ctx, target, PDF_NAME(Count));
+            if (count < 0) {
+                pdf_dict_put_int(ctx, target, PDF_NAME(Count), -count);
+            }
+        } else {
+            InsertPdfBookmarkAfter(ctx, target, obj);
+        }
+        FixPdfBookmarkCounts(ctx, root, true, 0);
+    }
+    fz_always(ctx) {
+        pdf_drop_obj(ctx, target);
+        pdf_drop_obj(ctx, obj);
+    }
+    fz_catch(ctx) {
+        fz_rethrow(ctx);
+    }
+    return true;
+}
+
 static void SelectPdfBookmark(fz_context* ctx, fz_outline_iterator* iter, const Vec<int>& path) {
     for (int depth = 0; depth < len(path); depth++) {
         if (depth > 0 && fz_outline_iterator_down(ctx, iter) != 0) {
@@ -6794,8 +7264,17 @@ static void SelectPdfBookmark(fz_context* ctx, fz_outline_iterator* iter, const 
     }
 }
 
+// "#page=3&zoom=nan,72,400": mupdf makes that a [page /XYZ left top null]
+// in PDF user space (y up, /Rotate undone); null zoom keeps the reader's.
+// An unset coordinate is null too (#6678)
+static TempStr PdfBookmarkUriTemp(int pageNo, PointF pos) {
+    TempStr x = pos.x >= 0 ? fmt("%g", pos.x) : str::DupTemp(StrL("nan"));
+    TempStr y = pos.y >= 0 ? fmt("%g", pos.y) : str::DupTemp(StrL("nan"));
+    return fmt("#page=%d&zoom=nan,%s,%s", pageNo, x, y);
+}
+
 static bool ApplyPdfBookmarkEdit(fz_context* ctx, EngineMupdf* e, fz_outline_iterator* iter, const Vec<int>& path,
-                                 PdfBookmarkEdit edit, Str title, int pageNo) {
+                                 PdfBookmarkEdit edit, Str title, int pageNo, PointF pos) {
     auto* doc = e->pdfdoc;
     if (edit == PdfBookmarkEdit::Add || edit == PdfBookmarkEdit::AddChild || edit == PdfBookmarkEdit::Delete) {
         SelectPdfBookmark(ctx, iter, path);
@@ -6815,7 +7294,7 @@ static bool ApplyPdfBookmarkEdit(fz_context* ctx, EngineMupdf* e, fz_outline_ite
         }
         fz_outline_item item{};
         item.title = CStrTemp(title);
-        item.uri = CStrTemp(fmt("#page=%d", pageNo));
+        item.uri = CStrTemp(PdfBookmarkUriTemp(pageNo, pos));
         return fz_outline_iterator_insert(ctx, iter, &item) >= 0;
     }
     auto* obj = PdfBookmarkAt(ctx, doc, path);
@@ -6827,10 +7306,8 @@ static bool ApplyPdfBookmarkEdit(fz_context* ctx, EngineMupdf* e, fz_outline_ite
             pdf_dict_put_drop(ctx, obj, PDF_NAME(Title), pdf_new_text_string(ctx, CStrTemp(title)));
             return true;
         case PdfBookmarkEdit::SetPage: {
-            auto* page = pdf_lookup_page_obj(ctx, doc, pageNo - 1);
-            auto* dest = pdf_dict_put_array(ctx, obj, PDF_NAME(Dest), 2);
-            pdf_array_push(ctx, dest, page);
-            pdf_array_push(ctx, dest, PDF_NAME(Fit));
+            auto* dest = pdf_new_dest_from_link(ctx, doc, CStrTemp(PdfBookmarkUriTemp(pageNo, pos)), 0);
+            pdf_dict_put_drop(ctx, obj, PDF_NAME(Dest), dest);
             pdf_dict_del(ctx, obj, PDF_NAME(A));
             return true;
         }
@@ -6838,12 +7315,15 @@ static bool ApplyPdfBookmarkEdit(fz_context* ctx, EngineMupdf* e, fz_outline_ite
             return SwapPdfBookmarks(ctx, pdf_dict_get(ctx, obj, PDF_NAME(Prev)), obj);
         case PdfBookmarkEdit::MoveDown:
             return SwapPdfBookmarks(ctx, obj, pdf_dict_get(ctx, obj, PDF_NAME(Next)));
+        case PdfBookmarkEdit::Indent:
+        case PdfBookmarkEdit::Outdent:
+            return ShiftPdfBookmark(ctx, doc, obj, edit == PdfBookmarkEdit::Indent);
         default:
             return false;
     }
 }
 
-bool EngineEditPdfBookmark(EngineBase* engine, int id, PdfBookmarkEdit edit, Str title, int pageNo) {
+bool EngineEditPdfBookmark(EngineBase* engine, int id, PdfBookmarkEdit edit, Str title, int pageNo, PointF pos) {
     if (!EngineMupdfIsPdf(engine)) {
         return false;
     }
@@ -6875,7 +7355,7 @@ bool EngineEditPdfBookmark(EngineBase* engine, int id, PdfBookmarkEdit edit, Str
         if (edit == PdfBookmarkEdit::Add || edit == PdfBookmarkEdit::AddChild || edit == PdfBookmarkEdit::Delete) {
             iter = fz_new_outline_iterator(ctx, e->_doc);
         }
-        ok = ApplyPdfBookmarkEdit(ctx, e, iter, path, edit, title, pageNo);
+        ok = ApplyPdfBookmarkEdit(ctx, e, iter, path, edit, title, pageNo, pos);
         if (ok) {
             pdf_end_operation(ctx, e->pdfdoc);
         } else {
@@ -7469,6 +7949,7 @@ static FzPageInfo* GetFzPageInfoLocked(const PageRenderScope& scope, Location lo
     if (e->pdfdoc && pdfpage) {
         fz_try(ctx) {
             AppendJsMenuLinks(ctx, e->pdfdoc, pdfpage, pageNo, pageInfo->links);
+            ApplyEplanHighlights(ctx, e->pdfdoc, pdfpage, pageNo, pageInfo->links, &e->eplanHighlightChecked);
         }
         fz_catch(ctx) {
             fz_report_error(ctx);
@@ -8889,6 +9370,9 @@ static void HandleLinkMupdf(EngineMupdf* e, IPageDestination* dest, ILinkHandler
     int pageNo = e->PageNoFromLocation(loc);
     RectF r{link->destX, link->destY, link->destW, link->destH};
     linkHandler->ScrollTo(pageNo, r, link->destZoom);
+    if (link->markPageNo > 0) {
+        linkHandler->MarkDestination(link->markPageNo, link->markRect);
+    }
 }
 
 bool EngineMupdf::HandleLink(IPageDestination* dest, ILinkHandler* linkHandler) {
@@ -9833,17 +10317,23 @@ static int LaterSignatures(fz_context* ctx, pdf_document* doc, const Vec<pdf_obj
 }
 
 static void AppendSigValidation(str::Builder& out, pdf_signature_error certErr, pdf_signature_error digestErr,
-                                bool edits, int laterSigs, bool validationOnly) {
+                                bool edits, int laterSigs, int signingUpdates) {
     if (certErr != PDF_SIGNATURE_ERROR_OKAY) {
         out.Append(fmt("  Certificate: %s\n", Str(pdf_signature_error_description(certErr))));
     }
     if (digestErr != PDF_SIGNATURE_ERROR_OKAY) {
         out.Append(fmt("  Digest: %s\n", Str(pdf_signature_error_description(digestErr))));
-    } else if (validationOnly) {
+    } else if (signingUpdates == (PDF_SIGNING_UPDATE_VALIDATION | PDF_SIGNING_UPDATE_APPROVAL)) {
+        out.Append(
+            StrL("  Only permitted signature validation data, document timestamps or additional signatures "
+                 "were added after signing.\n"));
+    } else if (signingUpdates == PDF_SIGNING_UPDATE_VALIDATION) {
         out.Append(
             StrL("  Only permitted signature validation data or document timestamps were added after signing.\n"));
     } else if (edits && laterSigs > 0) {
         out.Append(fmt("  %d later signature(s) were added; the bytes this signature covers are intact.\n", laterSigs));
+    } else if (signingUpdates == PDF_SIGNING_UPDATE_APPROVAL) {
+        out.Append(StrL("  Only permitted additional signatures were added after signing.\n"));
     } else if (edits) {
         out.Append(StrL("  The document was changed since the signature was applied.\n"));
     } else {
@@ -9865,8 +10355,8 @@ static bool SubFilterIsDocTimeStamp(const char* sf) {
 }
 
 #if OS_WIN || OS_DARWIN || defined(SUMATRA_HAVE_OPENSSL)
-static bool OnlyValidationUpdates(fz_context* ctx, pdf_document* doc, pdf_obj* field) {
-    return pdf_has_only_validation_updates(ctx, doc, SigCoveredEnd(ctx, doc, field));
+static int SigningUpdates(fz_context* ctx, pdf_document* doc, pdf_obj* field) {
+    return pdf_classify_signing_updates(ctx, doc, SigCoveredEnd(ctx, doc, field));
 }
 #endif
 
@@ -10369,14 +10859,14 @@ static void AppendSignatureFieldInfo(fz_context* ctx, str::Builder& s, pdf_pkcs7
     fz_catch(ctx) {
         fz_report_error(ctx);
     }
-    bool validationOnly = edits && digErr == PDF_SIGNATURE_ERROR_OKAY && OnlyValidationUpdates(ctx, pdfdoc, sigObj);
+    int signingUpdates = edits && digErr == PDF_SIGNATURE_ERROR_OKAY ? SigningUpdates(ctx, pdfdoc, sigObj) : 0;
     // A timestamp's presence cannot account for changes to ordinary PDF data.
-    if (docHasDocTs && !validationOnly) {
+    if (docHasDocTs && !signingUpdates) {
         laterSigs = 0;
     }
     SigLevel level = QualifiedLevel(info, chain);
     PdfSigEntry* entry = res ? new PdfSigEntry() : nullptr;
-    bool unexpectedEdit = edits && !validationOnly && laterSigs == 0;
+    bool unexpectedEdit = edits && !signingUpdates && laterSigs == 0;
     AppendVerdict(s, res ? &res->sum : nullptr, entry, isDocTs, level, chain, digErr, unexpectedEdit, provenTime);
 
     s.Append(isDocTs ? StrL("  Timestamp certificate:\n") : StrL("  User certificate:\n"));
@@ -10435,7 +10925,7 @@ static void AppendSignatureFieldInfo(fz_context* ctx, str::Builder& s, pdf_pkcs7
 
     pdf_signature_error certErr = CertErrFromChain(chain);
     if (!isDocTs) {
-        AppendSigValidation(s, certErr, digErr, edits, laterSigs, validationOnly);
+        AppendSigValidation(s, certErr, digErr, edits, laterSigs, signingUpdates);
     }
 
     AppendRevocationLine(s, chain);
@@ -10901,8 +11391,8 @@ static void AppendOpenSslSigText(fz_context* ctx, str::Builder& out, pdf_pkcs7_v
     pdf_signature_error certErr = pdf_check_certificate(ctx, verifier, pdfdoc, field);
     pdf_signature_error digestErr = pdf_check_digest(ctx, verifier, pdfdoc, field);
     bool edits = pdf_signature_incremental_change_since_signing(ctx, pdfdoc, field);
-    bool validationOnly = edits && digestErr == PDF_SIGNATURE_ERROR_OKAY && OnlyValidationUpdates(ctx, pdfdoc, field);
-    AppendSigValidation(out, certErr, digestErr, edits, laterSigs, validationOnly);
+    int signingUpdates = edits && digestErr == PDF_SIGNATURE_ERROR_OKAY ? SigningUpdates(ctx, pdfdoc, field) : 0;
+    AppendSigValidation(out, certErr, digestErr, edits, laterSigs, signingUpdates);
 
     pdf_obj* value = pdf_dict_get(ctx, field, PDF_NAME(V));
     if (!value) {
@@ -13102,6 +13592,427 @@ static void ResyncWrapperList(EngineMupdf* e, int pageNo, Vec<Annotation*>& wrap
     wrappers = res;
 }
 
+//--- inserting pages
+//
+// MuPDF renumbers its open pages when the page tree changes (pdf_insert_page,
+// undo, redo). Our page table, indexed by page number, is rebuilt to match:
+// each entry follows its PDF page object, keeping what was loaded for it.
+
+// the PDF object number of every page, in order. False if the page tree can't
+// be read
+static bool GetPageObjNums(EngineMupdf* e, Vec<int>& out) {
+    VecReset(out);
+    auto* ctx = e->Ctx();
+    ScopedRecursiveMutex docScope(&e->docLock);
+    bool ok = false;
+    fz_var(ok);
+    fz_try(ctx) {
+        int n = pdf_count_pages(ctx, e->pdfdoc);
+        for (int i = 0; i < n; i++) {
+            VecAppend(out, pdf_to_num(ctx, pdf_lookup_page_obj(ctx, e->pdfdoc, i)));
+        }
+        ok = true;
+    }
+    fz_catch(ctx) {
+        fz_report_error(ctx);
+    }
+    return ok;
+}
+
+// the entry of v for page object num, the one nearest to at; -1 if none
+static int FindPageEntry(const Vec<FzPageInfo*>& v, const Vec<u8>& taken, int num, int at) {
+    int n = len(v);
+    for (int d = 0; d < n + at; d++) {
+        int below = at - d;
+        if (below >= 0 && below < n && !taken[below] && v[below]->objNum == num) {
+            return below;
+        }
+        int above = at + d;
+        if (d > 0 && above < n && !taken[above] && v[above]->objNum == num) {
+            return above;
+        }
+    }
+    return -1;
+}
+
+// newPageNo[old page number] is its new number, 0 for a page that is gone
+static int MovedPageNo(const Vec<int>& newPageNo, int pageNo) {
+    if (pageNo < 1 || pageNo >= len(newPageNo)) {
+        return pageNo;
+    }
+    int moved = newPageNo[pageNo];
+    // pointing at a removed page: the one that took its place, or the last
+    return moved > 0 ? moved : std::min(pageNo, len(newPageNo) - 1);
+}
+
+static void MoveTocPages(TocItem* item, const Vec<int>& newPageNo, int nPages) {
+    for (; item; item = item->next) {
+        if (item->pageNo > 0) {
+            item->pageNo = std::min(MovedPageNo(newPageNo, item->pageNo), nPages);
+            item->loc = {};
+        }
+        IPageDestination* dest = item->dest;
+        if (dest && dest->pageNo > 0) {
+            dest->pageNo = std::min(MovedPageNo(newPageNo, dest->pageNo), nPages);
+            dest->loc = {};
+        }
+        MoveTocPages(item->child, newPageNo, nPages);
+    }
+}
+
+// fz_location pages are 0-based
+static void MoveOutlinePages(fz_outline* item, const Vec<int>& newPageNo, int nPages) {
+    for (; item; item = item->next) {
+        if (item->page.page >= 0) {
+            item->page.page = std::min(MovedPageNo(newPageNo, item->page.page + 1), nPages) - 1;
+        }
+        MoveOutlinePages(item->down, newPageNo, nPages);
+    }
+}
+
+// Rebuilds the page table after pages were inserted or removed. Annotations of
+// removed pages go to removedOut, the pages whose /Rotate changed to rotatedOut.
+// False if the pages are as they were (rotatedOut is then not filled in)
+static bool SyncPageTable(const PageRenderScope& scope, Vec<Annotation*>& removedOut, Vec<int>& rotatedOut) {
+    EngineMupdf* e = scope.GetEngine();
+    Vec<int> nums;
+    if (!GetPageObjNums(e, nums) || len(nums) == 0) {
+        return false;
+    }
+    Vec<FzPageInfo*>* old = e->chapterPages[0];
+    int n = len(nums);
+    int nOld = len(*old);
+    bool same = n == nOld;
+    for (int i = 0; same && i < n; i++) {
+        same = nums[i] == (*old)[i]->objNum;
+    }
+    if (same) {
+        return false;
+    }
+
+    auto* pages = New<Vec<FzPageInfo*>>(e->arena);
+    Vec<u8> taken;
+    VecAppendBlanks(taken, nOld);
+    Vec<int> newPageNo;
+    VecAppendBlanks(newPageNo, nOld + 1);
+    for (int i = 0; i < n; i++) {
+        int j = FindPageEntry(*old, taken, nums[i], i);
+        FzPageInfo* pi = j >= 0 ? (*old)[j] : New<FzPageInfo>(e->arena);
+        if (j >= 0) {
+            taken[j] = 1;
+            newPageNo[j + 1] = i + 1;
+        }
+        pi->objNum = nums[i];
+        VecAppend(*pages, pi);
+    }
+
+    // text is cached by page number
+    for (int pageNo = 1; pageNo <= nOld; pageNo++) {
+        e->InvalidateTextForPage(pageNo);
+    }
+    auto* ctx = e->Ctx();
+    for (int j = 0; j < nOld; j++) {
+        if (taken[j]) {
+            continue;
+        }
+        FzPageInfo* pi = (*old)[j];
+        for (Vec<Annotation*>* wrappers : {&pi->annotations, &pi->widgets}) {
+            for (Annotation* w : *wrappers) {
+                // its page is gone: the wrapper must not reach MuPDF again
+                w->pdfannot = nullptr;
+                VecAppend(removedOut, w);
+            }
+            VecReset(*wrappers);
+        }
+        FreePageInfo(ctx, pi);
+        pi->~FzPageInfo();
+    }
+    for (int i = 0; i < n; i++) {
+        FzPageInfo* pi = (*pages)[i];
+        pi->pageNo = i + 1;
+        pi->loc = {1, i + 1};
+        for (Annotation* w : pi->annotations) {
+            w->pageNo = i + 1;
+        }
+        for (Annotation* w : pi->widgets) {
+            w->pageNo = i + 1;
+        }
+    }
+
+    // PageMediabox() takes no lock: never let the count exceed the table it reads
+    e->pageCount = std::min(e->pageCount, n);
+    e->chapterPages[0] = pages;
+    e->pageCount = n;
+    VecAppend(e->retiredPages, old);
+    // brings the chapter table, which PageCount() answers from, in line
+    e->PageCount();
+    for (int pageNo = 1; pageNo <= n; pageNo++) {
+        e->InvalidateTextForPage(pageNo);
+    }
+    {
+        ScopedRecursiveMutex docScope(&e->docLock);
+        LoadPdfPageMediaboxes(e, docScope, &rotatedOut);
+        LoadPdfPageLabels(e, docScope);
+        MoveOutlinePages(e->outline, newPageNo, n);
+        if (e->tocTree) {
+            MoveTocPages(e->tocTree->root, newPageNo, n);
+        }
+    }
+    logf("SyncPageTable: %d pages, was %d\n", n, nOld);
+    return true;
+}
+
+// Before the first change to the page tree: which object each page is
+static bool RecordPageObjNums(const PageRenderScope& scope) {
+    EngineMupdf* e = scope.GetEngine();
+    if (e->pageTreeEdited) {
+        return true;
+    }
+    Vec<int> nums;
+    Vec<FzPageInfo*>* pages = e->chapterPages[0];
+    if (!GetPageObjNums(e, nums) || len(nums) != len(*pages)) {
+        return false;
+    }
+    for (int i = 0; i < len(nums); i++) {
+        (*pages)[i]->objNum = nums[i];
+    }
+    e->pageTreeEdited = true;
+    return true;
+}
+
+// A rotated page is laid out anew: what was loaded for it (display list, text,
+// links, annotation bounds) is in its old orientation. Its annotations go to
+// removedOut and come back fresh when the page loads again
+static void ReleaseRotatedPage(EngineMupdf* e, int pageNo, Vec<Annotation*>& removedOut) {
+    Vec<FzPageInfo*>* pages = e->chapterPages[0];
+    if (pageNo < 1 || pageNo > len(*pages)) {
+        return;
+    }
+    FzPageInfo* pi = (*pages)[pageNo - 1];
+    for (Vec<Annotation*>* wrappers : {&pi->annotations, &pi->widgets}) {
+        for (Annotation* w : *wrappers) {
+            w->pdfannot = nullptr;
+            VecAppend(removedOut, w);
+        }
+        VecReset(*wrappers);
+    }
+    FreePageInfo(e->Ctx(), pi);
+    e->InvalidateTextForPage(pageNo);
+}
+
+// After the pages were inserted, removed or rotated (or an undo / redo of that):
+// bring the page table, sizes and loaded pages in line with the document
+static void SyncPageGeometry(const PageRenderScope& scope, Vec<Annotation*>& removedOut) {
+    EngineMupdf* e = scope.GetEngine();
+    Vec<int> rotated;
+    if (!SyncPageTable(scope, removedOut, rotated)) {
+        ScopedRecursiveMutex docScope(&e->docLock);
+        LoadPdfPageMediaboxes(e, docScope, &rotated);
+    }
+    for (int pageNo : rotated) {
+        ReleaseRotatedPage(e, pageNo, removedOut);
+    }
+    if (len(rotated) > 0) {
+        logf("SyncPageGeometry: %d pages rotated\n", len(rotated));
+    }
+}
+
+static void SyncPagesAfterUndoRedo(EngineMupdf* e, Vec<Annotation*>& removedOut);
+
+bool EngineMupdfPageTreeEdited(EngineBase* engine) {
+    EngineMupdf* e = AsEngineMupdf(engine);
+    return e && e->pageTreeEdited;
+}
+
+// Puts a blank page after page afterPage (0: before the first), as big as that
+// page shows. One undo step. The caller must stop renders and searches first:
+// page numbers move
+bool EngineMupdfInsertBlankPage(EngineBase* engine, int afterPage) {
+    EngineMupdf* e = AsEngineMupdf(engine);
+    if (!e || !e->pdfdoc || e->HasChapters() || afterPage < 0 || afterPage > e->pageCount) {
+        return false;
+    }
+    auto* ctx = e->Ctx();
+    {
+        PageRenderScope scope(e);
+        if (!RecordPageObjNums(scope)) {
+            return false;
+        }
+    }
+    bool ok = false;
+    {
+        ScopedRecursiveMutex docScope(&e->docLock);
+        pdf_obj* resources = nullptr;
+        pdf_obj* page = nullptr;
+        fz_buffer* contents = nullptr;
+        fz_var(resources);
+        fz_var(page);
+        fz_var(contents);
+        fz_var(ok);
+        fz_try(ctx) {
+            int sizeOf = std::max(afterPage, 1) - 1;
+            fz_rect view{};
+            fz_matrix ctm{};
+            pdf_page_obj_transform(ctx, pdf_lookup_page_obj(ctx, e->pdfdoc, sizeOf), &view, &ctm);
+            fz_rect shown = fz_transform_rect(view, ctm);
+            fz_rect box = fz_make_rect(0, 0, shown.x1 - shown.x0, shown.y1 - shown.y0);
+            resources = pdf_new_dict(ctx, e->pdfdoc, 1);
+            contents = fz_new_buffer(ctx, 1);
+            pdf_begin_operation(ctx, e->pdfdoc, "Insert blank page");
+            fz_try(ctx) {
+                page = pdf_add_page(ctx, e->pdfdoc, box, 0, resources, contents);
+                pdf_insert_page(ctx, e->pdfdoc, afterPage, page);
+                pdf_end_operation(ctx, e->pdfdoc);
+            }
+            fz_catch(ctx) {
+                pdf_abandon_operation(ctx, e->pdfdoc);
+                fz_rethrow(ctx);
+            }
+            ok = true;
+        }
+        fz_always(ctx) {
+            pdf_drop_obj(ctx, page);
+            pdf_drop_obj(ctx, resources);
+            fz_drop_buffer(ctx, contents);
+        }
+        fz_catch(ctx) {
+            fz_report_error(ctx);
+            logf("EngineMupdfInsertBlankPage: failed after page %d\n", afterPage);
+        }
+    }
+    if (!ok) {
+        return false;
+    }
+    // no annotation goes away
+    Vec<Annotation*> removed;
+    SyncPagesAfterUndoRedo(e, removed);
+    e->modifiedAnnotations = true;
+    StartLoadingFileBytes(e);
+    return true;
+}
+
+// Puts every page of the PDF at path after page afterPage (0: before the
+// first). One undo step. Returns how many pages went in, 0 if none did; a
+// password-protected PDF sets *needsPassword. The caller must stop renders and
+// searches first: page numbers move
+int EngineMupdfInsertPdfPages(EngineBase* engine, int afterPage, Str path, bool* needsPassword) {
+    if (needsPassword) {
+        *needsPassword = false;
+    }
+    EngineMupdf* e = AsEngineMupdf(engine);
+    if (!e || !e->pdfdoc || e->HasChapters() || afterPage < 0 || afterPage > e->pageCount || len(path) == 0) {
+        return 0;
+    }
+    auto* ctx = e->Ctx();
+    {
+        PageRenderScope scope(e);
+        if (!RecordPageObjNums(scope)) {
+            return 0;
+        }
+    }
+    int inserted = 0;
+    bool locked = false;
+    {
+        ScopedRecursiveMutex docScope(&e->docLock);
+        TempStr pathZ = str::DupTemp(path);
+        pdf_document* src = nullptr;
+        pdf_graft_map* map = nullptr;
+        fz_var(src);
+        fz_var(map);
+        fz_var(inserted);
+        fz_var(locked);
+        fz_try(ctx) {
+            src = pdf_open_document(ctx, pathZ.s);
+            if (pdf_needs_password(ctx, src) && !pdf_authenticate_password(ctx, src, "")) {
+                locked = true;
+                fz_throw(ctx, FZ_ERROR_ARGUMENT, "password needed");
+            }
+            int n = pdf_count_pages(ctx, src);
+            map = pdf_new_graft_map(ctx, e->pdfdoc);
+            pdf_begin_operation(ctx, e->pdfdoc, "Insert pages");
+            fz_try(ctx) {
+                for (int i = 0; i < n; i++) {
+                    pdf_graft_mapped_page(ctx, map, afterPage + i, src, i);
+                }
+                pdf_end_operation(ctx, e->pdfdoc);
+            }
+            fz_catch(ctx) {
+                pdf_abandon_operation(ctx, e->pdfdoc);
+                fz_rethrow(ctx);
+            }
+            inserted = n;
+        }
+        fz_always(ctx) {
+            pdf_drop_graft_map(ctx, map);
+            pdf_drop_document(ctx, src);
+        }
+        fz_catch(ctx) {
+            fz_report_error(ctx);
+            logf("EngineMupdfInsertPdfPages: failed to insert '%s' after page %d\n", path, afterPage);
+            inserted = 0;
+        }
+    }
+    if (needsPassword) {
+        *needsPassword = locked;
+    }
+    if (inserted == 0) {
+        return 0;
+    }
+    Vec<Annotation*> removed;
+    SyncPagesAfterUndoRedo(e, removed);
+    e->modifiedAnnotations = true;
+    StartLoadingFileBytes(e);
+    return inserted;
+}
+
+// Turns page pageNo by degrees (a multiple of 90, positive is clockwise) in the
+// PDF, by its /Rotate. One undo step. The page's annotations go to removedOut:
+// they come back when it loads again. The caller must stop renders first
+bool EngineMupdfRotatePage(EngineBase* engine, int pageNo, int degrees, Vec<Annotation*>& removedOut) {
+    EngineMupdf* e = AsEngineMupdf(engine);
+    if (!e || !e->pdfdoc || e->HasChapters() || pageNo < 1 || pageNo > e->pageCount || degrees % 90 != 0) {
+        return false;
+    }
+    auto* ctx = e->Ctx();
+    {
+        PageRenderScope scope(e);
+        if (!RecordPageObjNums(scope)) {
+            return false;
+        }
+    }
+    bool ok = false;
+    {
+        ScopedRecursiveMutex docScope(&e->docLock);
+        fz_var(ok);
+        fz_try(ctx) {
+            pdf_obj* page = pdf_lookup_page_obj(ctx, e->pdfdoc, pageNo - 1);
+            int rotate = pdf_to_int(ctx, pdf_dict_get_inheritable(ctx, page, PDF_NAME(Rotate)));
+            rotate = (((rotate + degrees) % 360) + 360) % 360;
+            pdf_begin_operation(ctx, e->pdfdoc, "Rotate page");
+            fz_try(ctx) {
+                pdf_dict_put_int(ctx, page, PDF_NAME(Rotate), rotate);
+                pdf_end_operation(ctx, e->pdfdoc);
+            }
+            fz_catch(ctx) {
+                pdf_abandon_operation(ctx, e->pdfdoc);
+                fz_rethrow(ctx);
+            }
+            ok = true;
+        }
+        fz_catch(ctx) {
+            fz_report_error(ctx);
+            logf("EngineMupdfRotatePage: failed for page %d\n", pageNo);
+        }
+    }
+    if (!ok) {
+        return false;
+    }
+    SyncPagesAfterUndoRedo(e, removedOut);
+    e->modifiedAnnotations = true;
+    StartLoadingFileBytes(e);
+    return true;
+}
+
 // Undo / redo restores objects under our feet: MuPDF re-syncs each open page,
 // which frees the pdf_annot of an annotation that went away and makes a fresh
 // one for an annotation that came back. Bring our wrappers in line and drop
@@ -13109,6 +14020,9 @@ static void ResyncWrapperList(EngineMupdf* e, int pageNo, Vec<Annotation*>& wrap
 static void SyncPagesAfterUndoRedo(EngineMupdf* e, Vec<Annotation*>& removedOut) {
     auto* ctx = e->Ctx();
     PageRenderScope scope(e);
+    if (e->pageTreeEdited) {
+        SyncPageGeometry(scope, removedOut);
+    }
     ForEachPageInfo(e, [&](FzPageInfo* pi) {
         if (!pi || !pi->page) {
             return;
@@ -15250,6 +16164,32 @@ static Str LoadArchiveEntry(EngineMupdf* e, Str name) {
 bool EngineMupdfIsEpub(EngineBase* engine) {
     auto* e = AsEngineMupdf(engine);
     return e && fz_epub_narration_archive(e->_doc);
+}
+
+RectF EngineMupdfEpubLinkPreview(EngineBase* engine, IPageDestination* dest) {
+    if (dest->GetKind() != kindDestinationMupdf || !dest->loc.IsValid() || !EngineMupdfIsEpub(engine)) {
+        return {};
+    }
+    auto* link = static_cast<PageDestinationMupdf*>(dest)->link;
+    Str fragment = str::SliceFromChar(FzGetURL(link, nullptr), '#');
+    if (len(fragment) <= 1) {
+        return {};
+    }
+    Str id(fragment.s + 1, len(fragment) - 1);
+
+    auto* e = AsEngineMupdf(engine);
+    auto* ctx = e->Ctx();
+    ScopedRecursiveMutex scope(&e->docLock);
+    fz_rect rect{};
+    bool found = false;
+    fz_var(found);
+    fz_try(ctx) {
+        found = fz_epub_link_paragraph(ctx, e->_doc, dest->loc.chapter - 1, dest->loc.page - 1, CStrTemp(id), &rect);
+    }
+    fz_catch(ctx) {
+        fz_report_error(ctx);
+    }
+    return found ? ToRectF(rect) : RectF{};
 }
 
 static fz_buffer* ReadNarrationEntry(fz_context* ctx, fz_archive* zip, Str path, size_t limit) {

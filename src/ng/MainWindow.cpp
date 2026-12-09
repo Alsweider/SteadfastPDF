@@ -69,6 +69,7 @@
 #include "HomePage.h"
 #include "ImageSaveCropResize.h"
 #include "MainWindowCommon.h"
+#include "LaserPointerCursor.h"
 
 #include "SumatraLog.h"
 
@@ -101,8 +102,12 @@ struct ControllerCallbackHandler : DocControllerCallback {
                 UpdateWindowTitle(win);
             }
         }
+        bool pageChanged = pageNo != win->currPageNo;
         win->currPageNo = pageNo;
         UpdateTocSelection(win, pageNo);
+        if (pageChanged) {
+            AnnotFilterPageChanged(win);
+        }
         ShowPageInfoIfWanted(win);
         AppShellInvalidate(win);
     }
@@ -332,6 +337,7 @@ MainWindow::MainWindow(gpui::Window* w) {
 }
 
 MainWindow::~MainWindow() {
+    delete laserTrail;
     isBeingClosed = true;
     StripGroupsDelete(this);
     FinishStressTest(this);

@@ -355,6 +355,26 @@ enum class ControlCmd : u16 {
     TestFrameTopEdge = 180,
     TestDocumentText = 181,
     TestPdfAdjustment = 182,
+    TestIssueReport = 183,
+    // [action, idx]: drives the open Customize Toolbar dialog, then its two lists
+    TestCustomizeToolbar = 184,
+    // ["select", idx] / ["add"|"update", text, color] / remove / up / down / ok / cancel
+    TestManageStamps = 195,
+    // ["state"] / ["accept", text] / ["cancel"]: the comment editor (Add Comment)
+    TestCommentEdit = 196,
+    // [action, arg]: hover / leave / edit / color idx / close on a commented
+    // highlight's card, then its state (CommentHoverTestTemp)
+    TestCommentHover = 197,
+    // ["selected" | "menu"]: that annotation marker's rects and outline (AnnotMarkTestTemp)
+    TestAnnotMark = 198,
+    // [title, cmdName]: runs a bookmarks pane command on that bookmark (TocEditBookmarkResultTemp)
+    TestTocEditBookmark = 189,
+    // [word1, word2]: double-clicks word1, then Ctrl+double-clicks word2 (adds
+    // it to the selection); reports the selection (CtrlDoubleClickWordsResultTemp)
+    TestCtrlDoubleClickWords = 199,
+    // [action]: "state" reports the Alt+T translation tip and the Translate
+    // dialog, "accel" the command of Alt+T (TranslateTipTestResultTemp)
+    TestTranslateTip = 200,
 };
 
 enum class ControlFrameAction : u8 {
@@ -393,5 +413,6 @@ TempStr WordCountResultTemp(int* exitCodeOut);
 TempStr PageInfoTextResultTemp(int* exitCodeOut);
 TempStr PageInfoBarResultTemp(int* exitCodeOut);
 TempStr SelectedTextResultTemp(int* exitCodeOut);
+TempStr TocEditBookmarkResultTemp(Str title, Str cmdName, int* exitCodeOut);
 // implemented by each app
 TempStr TocRowsResultTemp(int* exitCodeOut);

@@ -216,6 +216,15 @@ export enum ControlCommand {
   TestFrameTopEdge = 180,
   TestDocumentText = 181,
   TestPdfAdjustment = 182,
+  TestIssueReport = 183,
+  TestCustomizeToolbar = 184,
+  TestManageStamps = 195,
+  TestCommentEdit = 196,
+  TestCommentHover = 197,
+  TestAnnotMark = 198,
+  TestTocEditBookmark = 189,
+  TestCtrlDoubleClickWords = 199,
+  TestTranslateTip = 200,
 }
 
 export type ControlArg = number | string | Uint8Array | ControlArg[];

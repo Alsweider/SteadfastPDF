@@ -45,8 +45,13 @@ bool HideContextMenuEntry(const MenuDef* menu, const MenuDef& item, const AppCom
         return !ctx.supportsAnnots || (!ctx.hasTextSelection && !ctx.hasDrawnRectSelection);
     }
     int cmdId = item.cmdId;
-    if (menu == menuDefShow && cmdId == CmdToggleHoverPreview) {
-        return !ctx.isPageContextMenu || !ctx.isPdf;
+    if (menu == menuDefShow) {
+        if (cmdId == CmdToggleHoverPreview) {
+            return !ctx.isPageContextMenu || !ctx.isPdf;
+        }
+        if (cmdId == CmdFindAnnotation) {
+            return ctx.isPageContextMenu;
+        }
     }
     if (menu == menuDefSelection) {
         if (item.submenu == menuDefTranslateWith || item.submenu == menuDefSearchWith) {
@@ -211,7 +216,7 @@ bool CmdIdInList(uintptr_t cmdId, uintptr_t* idsList, int n) {
 // cursor's position after the context menu has closed.
 bool CommandUsesContextMenuPoint(int cmdId) {
     CustomCommand* cmd = FindCustomCommand(cmdId);
-    if (cmd && cmd->origId == CmdInsertTextSnippet) {
+    if (cmd && (cmd->origId == CmdInsertTextSnippet || cmd->origId == CmdInsertTextStamp)) {
         return true;
     }
     if (cmdId == CmdAnnotationHighlightBrush) {

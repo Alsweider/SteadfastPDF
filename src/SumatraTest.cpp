@@ -66,37 +66,6 @@ void EnsureTestSettings() {
     EngineMupdfSetDisableJavaScript(true);
 }
 
-// Headless synctex forward-search test for issue #5633. Loads the pdf, builds
-// the synctex index (decompressing .synctex/.synctex.gz as needed) and runs a
-// SourceToDoc query, returning a machine-readable result line.
-TempStr SynctexResultTemp(Str pdfPath, Str srcPath, int line) {
-    str::Builder out;
-    EngineBase* engine = CreateEngineFromFile(pdfPath, nullptr, false);
-    if (!engine) {
-        out.Append(fmt("ERROR engine-create-failed pdf=%s\n", pdfPath));
-    } else {
-        Synchronizer* sync = nullptr;
-        int err = Synchronizer::Create(pdfPath, engine, &sync);
-        if (err != PDFSYNCERR_SUCCESS || !sync) {
-            out.Append(fmt("ERROR sync-create-failed err=%d\n", err));
-        } else {
-            int page = 0;
-            Vec<Rect> rects;
-            int ret = sync->SourceToDoc(srcPath, line, 0, &page, rects);
-            out.Append(fmt("ret=%d page=%d nrects=%d src=%s line=%d", ret, page, len(rects), srcPath, line));
-            if (len(rects) > 0) {
-                Rect r = rects[0];
-                out.Append(fmt(" rect_x=%d rect_y=%d rect_dx=%d rect_dy=%d", r.x, r.y, r.dx, r.dy));
-            }
-            out.Append(StrL("\n"));
-            delete sync;
-        }
-        SafeEngineRelease(&engine);
-    }
-
-    return ToStrTemp(out);
-}
-
 // Headless CHM exercise test. Opens the chm via chm_open, reads every entry
 // (ASan catches an lzx overflow), and optionally loads ChmFile / EngineChm.
 // Used by tests/issue-chm-lzx.ts; not meant for end users.
@@ -424,7 +393,30 @@ TempStr SelectWordEdgesResultTemp(Str word, int pageNo, int* exitCodeOut) {
 // Mouse-drag text selection of rotated glyphs (issue #4839). Finds `word`,
 // clicks the first glyph and drags to the last, then reports whether that
 // stayed a text selection with tilted quads rather than a rubber-band rect.
-TempStr RotatedTextMouseDragResultTemp(Str word, int* exitCodeOut) {
+// what a double-click sends the canvas; Ctrl is held in this thread's
+// keyboard state, which IsCtrlPressed() reads
+void TestDoubleClickAt(MainWindow* win, Point pt, bool ctrl) {
+    BYTE keys[256];
+    GetKeyboardState(keys);
+    BYTE wasCtrl = keys[VK_CONTROL];
+    if (ctrl) {
+        keys[VK_CONTROL] |= 0x80;
+        SetKeyboardState(keys);
+    }
+    WPARAM mk = ctrl ? MK_CONTROL : 0;
+    LPARAM lp = MAKELPARAM(pt.x, pt.y);
+    SendMessageW(win->hwndCanvas, WM_LBUTTONDOWN, MK_LBUTTON | mk, lp);
+    SendMessageW(win->hwndCanvas, WM_LBUTTONUP, mk, lp);
+    SendMessageW(win->hwndCanvas, WM_LBUTTONDBLCLK, MK_LBUTTON | mk, lp);
+    SendMessageW(win->hwndCanvas, WM_LBUTTONUP, mk, lp);
+    if (ctrl) {
+        GetKeyboardState(keys);
+        keys[VK_CONTROL] = wasCtrl;
+        SetKeyboardState(keys);
+    }
+}
+
+TempStr RotatedTextMouseDragResultTemp(Str word, int* exitCodeOut, bool anyText) {
     str::Builder out;
     auto fail = [&](Str msg) -> Str {
         out.Append(msg);
@@ -548,8 +540,8 @@ TempStr RotatedTextMouseDragResultTemp(Str word, int* exitCodeOut) {
     out.Append(fmt("actionDown=%d actionUp=%d isTextOnly=%d nrects=%d nQuads=%d nTilted=%d selected=%s\n", actionDown,
                    actionUp, isTextOnly ? 1 : 0, nrects, nQuads, nTilted, selected));
 
-    bool ok =
-        (actionDown == (int)MouseAction::SelectingText) && isTextOnly && nTilted > 0 && str::ContainsI(selected, word);
+    bool ok = (actionDown == (int)MouseAction::SelectingText) && isTextOnly && (anyText || nTilted > 0) &&
+              str::ContainsI(selected, word);
     if (!ok) {
         if (exitCodeOut) {
             *exitCodeOut = 1;
@@ -629,23 +621,6 @@ TempStr TripleClickLineSelectResultTemp(Str pdfPath, Str clickWord, Str expected
         *exitCodeOut = ok ? 0 : 1;
     }
     return ToStrTemp(out);
-}
-
-static IPageDestination* FirstLinkDestOnPage(EngineBase* engine, int pageNo) {
-    if (!engine) {
-        return nullptr;
-    }
-    Vec<IPageElement*> els = engine->GetElements(pageNo);
-    for (IPageElement* el : els) {
-        if (!el || !el->Is(kindPageElementDest)) {
-            continue;
-        }
-        IPageDestination* dest = el->AsLink();
-        if (dest) {
-            return dest;
-        }
-    }
-    return nullptr;
 }
 
 // Navigate to the n-th (1-based) outline destination that has a dest, then
@@ -785,57 +760,6 @@ TempStr RenumberSelResultTemp(int layoutChapter, int* exitCodeOut) {
     out.Append(fmt("textSurvived=%d textLen=%d\n", (int)textSurvived, len(dm->textSelection->result)));
     if (exitCodeOut) {
         *exitCodeOut = (survived && textSurvived) ? 0 : 1;
-    }
-    return ToStrTemp(out);
-}
-
-// Follow the first internal link on page 1 after pinning the viewport to the
-// left; used by tests/issue-5064.ts (issue #5064).
-TempStr ScrollToLinkResultTemp(int minViewportDelta, int* exitCodeOut) {
-    str::Builder out;
-    auto fail = [&](Str msg) -> Str {
-        out.Append(msg);
-        out.AppendChar('\n');
-        if (exitCodeOut) {
-            *exitCodeOut = 1;
-        }
-        return ToStrTemp(out);
-    };
-
-    if (len(gWindows) == 0) {
-        return fail(StrL("NOTREADY no-window"));
-    }
-    MainWindow* win = gWindows[0];
-    DisplayModel* dm = win ? win->AsFixed() : nullptr;
-    if (!dm) {
-        return fail(StrL("NOTREADY no-doc"));
-    }
-
-    dm->SetZoomVirtual(200, nullptr);
-    dm->Relayout(200, dm->rotation);
-    dm->viewPort.x = 0;
-    dm->RecalcVisibleParts();
-    dm->RenderVisibleParts();
-
-    int before = dm->viewPort.x;
-    IPageDestination* dest = FirstLinkDestOnPage(dm->GetEngine(), 1);
-    if (!dest) {
-        return fail(StrL("ERROR no-link"));
-    }
-
-    win->ctrl->HandleLink(dest, win->linkHandler);
-
-    int after = dm->viewPort.x;
-    int delta = after - before;
-    bool ok = delta >= minViewportDelta;
-    if (ok) {
-        out.Append(fmt("OK viewport_before=%d viewport_after=%d delta=%d\n", before, after, delta));
-    } else {
-        out.Append(
-            fmt("FAIL viewport_before=%d viewport_after=%d delta=%d min=%d\n", before, after, delta, minViewportDelta));
-    }
-    if (exitCodeOut) {
-        *exitCodeOut = ok ? 0 : 1;
     }
     return ToStrTemp(out);
 }
@@ -1288,6 +1212,10 @@ TempStr PageInfoResultTemp(int* exitCodeOut) {
     PageInfo* cur = dm->GetPageInfo(dm->CurrentPageNo());
     Rect onScreen = cur ? cur->pageOnScreen : Rect{};
     out.Append(fmt(" screen=%d,%d", onScreen.dx, onScreen.dy));
+    // where the top of the view is on the current page, in page coordinates
+    // (tests/issue-6678.ts)
+    PointF viewTop = dm->CvtFromScreen(Point(0, 0), dm->CurrentPageNo());
+    out.Append(fmt(" page=%d viewTop=%d", dm->CurrentPageNo(), (int)lroundf(viewTop.y)));
     return finish(0, fmt("OK %s", ToStrTemp(out)));
 }
 

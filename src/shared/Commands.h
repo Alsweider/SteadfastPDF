@@ -432,8 +432,27 @@ enum {
     CmdOcrLanguageSetup = 626,
     CmdChooseOcrEngine = 627,
     CmdToggleAutoOcr = 628,
+    CmdToggleSidebar = 629,
+    CmdReportBug = 630,
+    CmdRequestFeature = 631,
+    CmdInstallPortable = 632,
+    CmdFileAssociations = 633,
+    CmdShowScannedRegionText = 634,
+    CmdInkEraser = 635,
+    CmdInsertBlankPage = 636,
+    CmdRotatePdfPageLeft = 637,
+    CmdRotatePdfPageRight = 638,
+    CmdInsertPdfPages = 639,
+    CmdIndentPdfBookmark = 640,
+    CmdOutdentPdfBookmark = 641,
+    CmdCustomizeToolbar = 642,
+    CmdInsertTextStamp = 643,
+    CmdManageStamps = 644,
+    CmdAddComment = 645,
+    CmdToggleAIChat = 646,
+    CmdTranslateSelectionTooltip = 647,
 
-    CmdLast = 628,
+    CmdLast = 647,
     CmdFirstCustom = CmdLast + 100,
 
     // aliases, at the end to not mess ordering
@@ -524,6 +543,7 @@ extern const int gCommandAltDescsCount;
 int GetCommandIdByName(Str);
 Str GetCommandName(int commandId);
 Str GetCommandDescription(int commandId);
+TempStr LinkTooltipTemp(Str target);
 
 CustomCommand* CreateCustomCommand(Str definition, int origCmdId, CommandArg* args, Str name = {}, Str key = {});
 CustomCommand* CloneCustomCommand(CustomCommand* cmd, Str name = {}, Str key = {});

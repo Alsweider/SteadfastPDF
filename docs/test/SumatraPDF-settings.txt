@@ -7,11 +7,13 @@ AllowExternalImages = false
 EnableTeXEnhancements = false
 EscToExit = false
 FullPathInTitle = false
+DdeNotifyTopic = control
 LazyLoading = false
 MainWindowBackground = #80fff200
 NoHomeTab = false
 NoCaj2pdfConverterDownload = false
 HomePageSortByFrequentlyRead = false
+HomePageSortBy = opened
 HomePageViewMode = thumbnails
 ThumbnailsType = full
 ReloadModifiedDocuments = true
@@ -227,6 +229,7 @@ AIChat [
 
 AIChatSidebarDx = 0
 
+TranslateClaudeModel = haiku
 
 Annotations [
 	HighlightColor = #ffff00
@@ -273,6 +276,9 @@ SelectionHandlers [
 TextSnippets [
 ]
 
+Stamps [
+]
+
 Shortcuts [
 ]
 
@@ -284,14 +290,18 @@ TabGroups [
 
 CustomScreenDPI = 0
 
+DebugDetectBlockedUI = false
+
 # You're not expected to change those manually
 WindowState = 1
 WindowPos = 0 0 0 0
 SearchUIWindowPos = 0 0 0 0
 AnnotationsWindowShowNote = false
 AnnotationsWindowExpanded = false
+AnnotationsWindowFollowPage = false
 AnnotationsWindowNoteLines = 6
 HelpWindowPos = 0 0 0 0
+AnnotationsWindowPos = 0 0 0 0
 FileStates [
 ]
 SessionData [

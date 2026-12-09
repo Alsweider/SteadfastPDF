@@ -25,6 +25,7 @@
 #include "base/GuessFileType.h"
 #include "EngineAll.h"
 #include "DisplayModel.h"
+#include "RenderCache.h"
 #include "FileHistory.h"
 #include "Commands.h"
 #include "Translations.h"
@@ -36,6 +37,7 @@
 #include "PdfTools.h"
 #include "Favorites.h"
 #include "TableOfContents.h"
+#include "TableOfContentsCommon.h"
 #include "gui/AppShell.h"
 #include "gui/DocCanvas.h"
 #include "FilterHighlightDraw.h"
@@ -703,8 +705,13 @@ static void ToggleContent(MainWindow* win, SidebarContent content) {
     if (!ContentAvailable(win, content)) {
         return;
     }
+    bool restored = RestoreHiddenSidebar(win);
     SidebarSlot shown;
     if (ShownSlot(win, content, &shown)) {
+        if (restored) {
+            SidebarFocusPanel(win, shown);
+            return;
+        }
         HidePanel(win, shown);
         ScheduleSaveSettings();
         return;
@@ -747,13 +754,34 @@ void SidebarToggleFavorites(MainWindow* win) {
     ToggleContent(win, SidebarContent::Favorites);
 }
 
+bool IsSidebarVisible(MainWindow* win) {
+    return win->uiState.tocVisible || win->uiState.favVisible;
+}
+
+void ShowSidebarForToggle(MainWindow* win) {
+    if (!IsSidebarVisible(win)) {
+        SidebarContent content =
+            ContentAvailable(win, SidebarContent::Bookmarks) ? SidebarContent::Bookmarks : SidebarContent::Thumbnails;
+        ToggleContent(win, content);
+        return;
+    }
+    if (gSettings->sidebarAutoHide) {
+        SidebarFocusTop(win);
+    }
+}
+
 // orig's Layers view is about the document, so it shows in the top panel only
 void SidebarToggleLayers(MainWindow* win) {
     if (!win || !win->CurrentTab() || !SidebarHasLayers(win)) {
         return;
     }
+    bool restored = RestoreHiddenSidebar(win);
     SidebarSlot shown;
     if (ShownSlot(win, SidebarContent::Layers, &shown)) {
+        if (restored) {
+            SidebarFocusPanel(win, shown);
+            return;
+        }
         HidePanel(win, shown);
         ScheduleSaveSettings();
         return;
@@ -770,6 +798,7 @@ void SidebarShowSignatures(MainWindow* win) {
     if (!win || !win->CurrentTab() || !TabHasSignatures(win->CurrentTab())) {
         return;
     }
+    RestoreHiddenSidebar(win);
     SetPanelContent(win, SidebarSlot::Top, SidebarContent::Signatures);
     SetSidebarVisibility(win, true, win->uiState.favVisible, SidebarResizeFrame::Adjust);
     SidebarFocusPanel(win, SidebarSlot::Top);
@@ -1319,6 +1348,18 @@ TempStr SidebarTestToc(MainWindow* win, Str op, int arg) {
         }
         TocTreeItemClicked(win, item);
         return StrL("ok");
+    }
+    // expand-row / collapse-row: the row at arg, not the selection, which
+    // syncing to the current page can move between two requests
+    bool expandRow = str::Eq(op, StrL("expand-row"));
+    if (expandRow || str::Eq(op, StrL("collapse-row"))) {
+        TocItem* item = VisibleTocAt(root, arg);
+        if (!item) {
+            return StrL("ERR no-row");
+        }
+        TocSetExpanded(item, expandRow);
+        AppShellInvalidate(win);
+        return fmt("tocRows=%d", CountVisibleToc(root));
     }
     TocItem* sel = ui->tocSel;
     if (!sel) {
@@ -2119,6 +2160,8 @@ struct SidebarThumbWorker {
     int next = 0; // pages[next] is rendered next
 };
 
+// in the colors the view shows the page in: page colors, Invert Colors,
+// grayscale (#6681)
 Pixmap* RenderPageThumb(EngineBase* engine, int pageNo, Location loc, int rotation) {
     int boxPage = loc.IsValid() && engine->isReflowable ? 1 : pageNo;
     RectF pageRect = engine->PageMediabox(boxPage);
@@ -2134,7 +2177,8 @@ Pixmap* RenderPageThumb(EngineBase* engine, int pageNo, Location loc, int rotati
     pageRect = engine->Transform(pageRect, boxPage, 1.0f, rotation, true);
     RenderPageArgs args(pageNo, zoom, rotation, &pageRect, RenderTarget::View);
     args.loc = loc;
-    return PixmapToBgr(engine->RenderPage(args));
+    Pixmap* bmp = gRenderCache ? gRenderCache->RenderInViewColors(engine, args) : engine->RenderPage(args);
+    return PixmapToBgr(bmp);
 }
 
 static void FinishSidebarThumb(SidebarThumbTask* task) {
@@ -2249,6 +2293,13 @@ static void StartSidebarThumbs(MainWindow* win, int firstPage, int lastPage) {
         RunAsync(fn, StrL("SidebarThumbnailRender"));
     } else {
         uitask::Post(fn, "SidebarThumbnailRender");
+    }
+}
+
+// the page colors changed: drop the thumbnails, painting renders them again
+void SidebarRefreshThumbnails(MainWindow* win) {
+    if (win && win->sidebar) {
+        DetachThumbCache(win->sidebar);
     }
 }
 
@@ -2491,7 +2542,7 @@ TempStr SidebarThumbnailsResultTemp(int* exitCodeOut) {
     return ToStrTemp(sb);
 }
 
-// the bookmark rows, for tests: "OK rowDy=18 width=240 wrap=1", then
+// the bookmark rows, for tests: "OK rowDy=18 width=240 wrap=1 laidOutDx=240", then
 // "row y=0 dy=36 title=..." each (#1139)
 TempStr TocRowsResultTemp(int* exitCodeOut) {
     *exitCodeOut = 2;
@@ -2503,7 +2554,10 @@ TempStr TocRowsResultTemp(int* exitCodeOut) {
     *exitCodeOut = 0;
     str::Builder out;
     int wrap = gSettings->tocWrapText ? 1 : 0;
-    out.Append(fmt("OK rowDy=%d width=%d wrap=%d\n", (int)kRowDy, (int)ui->tocView.w, wrap));
+    // laidOutDx: the width the rows were laid out for; the first frame lays
+    // them out before the pane has one
+    out.Append(fmt("OK rowDy=%d width=%d wrap=%d laidOutDx=%d\n", (int)kRowDy, (int)ui->tocView.w, wrap,
+                   (int)ui->tocLayoutKey.viewDx));
     for (const TocRow& r : ui->tocRows) {
         out.Append(fmt("row y=%d dy=%d title=%s\n", (int)r.top, (int)r.dy, r.item->title));
     }

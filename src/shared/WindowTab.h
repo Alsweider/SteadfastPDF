@@ -130,6 +130,9 @@ struct WindowTab {
     TocTree* tocWithFavorites = nullptr; // owned sidebar copy
     TabState* tabState = nullptr;        // when lazy loading
     Annotation* selectedAnnotation = nullptr;
+    // selected from the Annotations list: no property row over the page, it
+    // would cover the text being read (#6675). A canvas click brings it back.
+    bool selectedFromList = false;
 #if !defined(SUMATRA_NG)
     HWND hwndPDFInfo = nullptr;
     HWND hwndPDFOutline = nullptr;
@@ -147,6 +150,9 @@ struct WindowTab {
 #endif
     ReadAloudHighlightMap* readAloudHighlight = nullptr;
     Str filePath;
+#if OS_WIN && !defined(SUMATRA_NG)
+    struct CrashOpenFile* crashOpenFile = nullptr;
+#endif
     // filePath's size for the tab tooltip, looked up once per SetFilePath and
     // unsaved-state change: -1 unreadable, kTabFileSizeUnknown not yet
     i64 tooltipFileSize = kTabFileSizeUnknown;
