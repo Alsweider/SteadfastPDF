@@ -672,8 +672,16 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
 }
 
 static bool ShouldDownloadUpdate(UpdateInfo* updateInfo) {
-    // a store build lets the store install updates
-    return ShouldOfferProgramUpdate(updateInfo->latestVer, currentVersion, gIsStoreBuild);
+    if (gIsStoreBuild || !updateInfo->versionKey) {
+        return false;
+    }
+    // Development builds have no comparable release key, so offer the latest
+    // published release. Tagged builds compare numeric keys, including alpha
+    // ordering, rather than the human-readable version strings.
+    if (!currentVersionKey) {
+        return true;
+    }
+    return CompareProgramVersion(updateInfo->versionKey, currentVersionKey) > 0;
 }
 
 static void OnVisitWebsiteAnswer(int res) {
