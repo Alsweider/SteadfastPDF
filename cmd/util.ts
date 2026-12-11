@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, dirname, extname, resolve } from "node:path";
+import { steadfastVersion } from "./steadfast-version";
 
 // user docs live in the sumatra-website repo, checked out next to this one
 export const websiteDir = resolve(import.meta.dir, "..", "..", "hack", "webapps", "sumatra-website");
@@ -226,6 +227,16 @@ export function msbuildDefinesArg(defines: Record<string, string>): string {
 
 export function preReleaseDefines(sha1: string, preRelVer: string): Record<string, string> {
   return { GIT_COMMIT_ID: sha1, PRE_RELEASE_VER: preRelVer };
+}
+
+export function steadfastVersionDefines(): Record<string, string> | undefined {
+  const version = steadfastVersion();
+  if (!version) return undefined;
+  return {
+    STEADFAST_VERSION: version.version,
+    STEADFAST_VERSION_KEY: version.versionKey,
+    STEADFAST_VERSION_RESOURCE: version.resourceVersion,
+  };
 }
 
 export function findClangFormat(): string {
