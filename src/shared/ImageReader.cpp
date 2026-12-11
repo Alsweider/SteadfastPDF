@@ -1299,7 +1299,7 @@ static Vec<Pixmap*> PixmapsFromIcoData(Str data) {
                 i64 maskOffset = dibPixelOffset + xorStride * iconHeight;
                 bool hasMask = maskOffset >= 0 && maskStride > 0 && maskOffset + maskStride * iconHeight <= imageBytes;
                 bool usePixelAlpha = false;
-                if (frame && !frame->hasAlpha && bpp == 32 && compression == 0 && dibPixelOffset >= 0 &&
+                if (frame && bpp == 32 && compression == 0 && dibPixelOffset >= 0 &&
                     dibPixelOffset + xorStride * iconHeight <= imageBytes) {
                     for (int y = 0; y < iconHeight && !usePixelAlpha; y++) {
                         const u8* src = (const u8*)imageData.s + dibPixelOffset + y * xorStride;
@@ -1321,6 +1321,15 @@ static Vec<Pixmap*> PixmapsFromIcoData(Str data) {
                         u8* dst = frame->data + y * frame->stride;
                         for (int x = 0; x < width; x++, dst += 4) {
                             bool masked = hasMask && (maskRow[x / 8] & (0x80 >> (x % 8)));
+                            if (frame->hasAlpha) {
+                                // The image decoder has already applied the 32-bit alpha channel.
+                                // The ICO AND mask still needs to be honored.
+                                if (masked) {
+                                    dst[0] = dst[1] = dst[2] = dst[3] = 0;
+                                }
+                                hasTransparency |= dst[3] < 255;
+                                continue;
+                            }
                             u8 alpha = usePixelAlpha ? alphaRow[x * 4 + 3] : 255;
                             if (masked) {
                                 alpha = 0;
