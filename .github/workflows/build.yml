@@ -54,6 +54,20 @@ jobs:
         run: bun cmd/ng-build.ts -rel SumatraPDF
       - name: Run ng unit tests
         run: bun cmd/ng-build.ts -rel test_util -run -- -for-ai
+      - name: Package NG Windows x64
+        shell: pwsh
+        run: |
+          $stage = "out/package/SteadfastPDF-NG-64/SteadfastPDF"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "out/win/rel/SteadfastPDF.exe" $stage
+          Compress-Archive -Path "out/package/SteadfastPDF-NG-64/SteadfastPDF" -DestinationPath "out/SteadfastPDF-NG-64.zip" -Force
+      - name: Upload NG Windows package
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: SteadfastPDF-NG-64
+          path: out/SteadfastPDF-NG-64.zip
+          if-no-files-found: error
+          retention-days: 14
 
   classic-release:
     name: Classic semantic-version release build
@@ -69,3 +83,28 @@ jobs:
         env:
           STEADFASTPDF_VERSION: 0.1.0-alpha.3
         run: bun cmd/build.ts -rel
+      - name: Package Classic Windows x64
+        shell: pwsh
+        run: |
+          $stage = "out/package/SteadfastPDF-Classic-64/SteadfastPDF"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          $files = @(
+            "SteadfastPDF.exe",
+            "libsumatrapdf.dll",
+            "PdfFilter.dll",
+            "PdfPreview.dll",
+            "sumatrapdf-tool.exe"
+          )
+          foreach ($file in $files) {
+            $path = Join-Path "out/rel64" $file
+            if (!(Test-Path $path -PathType Leaf)) { throw "Missing release file: $path" }
+            Copy-Item $path $stage
+          }
+          Compress-Archive -Path "out/package/SteadfastPDF-Classic-64/SteadfastPDF" -DestinationPath "out/SteadfastPDF-Classic-64.zip" -Force
+      - name: Upload Classic Windows package
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: SteadfastPDF-Classic-64
+          path: out/SteadfastPDF-Classic-64.zip
+          if-no-files-found: error
+          retention-days: 14
