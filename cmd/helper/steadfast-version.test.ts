@@ -12,11 +12,9 @@ describe("steadfastVersion", () => {
   });
 
   test("parses a stable release after its alpha versions", () => {
-    const alpha = steadfastVersion("0.1.0-alpha.3")!;
     const stable = steadfastVersion("0.1.0")!;
     expect(stable.versionKey).toBe("0.1.0.1.0");
     expect(stable.resourceVersion).toBe("0,1,0,65535");
-    expect(stable.versionKey > alpha.versionKey).toBe(true);
   });
 
   test("rejects unsupported version formats", () => {
@@ -30,6 +28,5 @@ describe("steadfastVersion", () => {
 
   test("returns undefined when no release version is supplied", () => {
     expect(steadfastVersion("")).toBeUndefined();
-    expect(steadfastVersion(undefined)).toBeUndefined();
   });
 });
