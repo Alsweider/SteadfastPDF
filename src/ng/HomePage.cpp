@@ -1986,8 +1986,8 @@ TempStr HomeSelectionForWindowTemp(int* exitCodeOut, int winIdx) {
             "listView=%d listIcon=%s thumbsArea=%s lastCaption=%s tip=%d tipRect=%s %s",
             sel, h->entryCount, searchFocus ? 1 : 0, searchBox, RectCsvTemp(search), RectCsvTemp(outline),
             RectCsvTemp(outlineFull), path, HomePageIsListView() ? 1 : 0, RectCsvTemp(BoundsRect(h->listIconBounds)),
-            RectCsvTemp(BoundsRect(h->entriesView)), RectCsvTemp(lastCaption), gSelectedTipIdx,
-            RectCsvTemp(tipRect), header));
+            RectCsvTemp(BoundsRect(h->entriesView)), RectCsvTemp(lastCaption), gSelectedTipIdx, RectCsvTemp(tipRect),
+            header));
     out.Append(fmt("\nmarquee=%s selected=", RectCsvTemp(h->selection.marquee)));
     for (int i = 0; i < len(h->files); i++) {
         if (h->selection.Contains(h->files[i]->filePath)) {

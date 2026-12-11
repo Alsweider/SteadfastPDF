@@ -194,7 +194,6 @@ bool DocController_UnitTestDestroyHook();
 bool Commands_UnitTestIdLimit();
 bool PathFromFileUriTemp(Str uri, TempStr* pathOut, Str* fragmentOut);
 
-
 // a command link's tooltip is what the command does, not its name
 static void LinkTooltipTest() {
     utassert(str::Eq(LinkTooltipTemp(StrL("CmdInstallPrereleaseUpdate")), StrL("Install Pre-release Update")));

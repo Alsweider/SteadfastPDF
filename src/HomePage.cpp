@@ -2163,12 +2163,12 @@ TempStr HomeSelectionResultTemp(int* exitCodeOut) {
     TempStr header = fmt("vbar=%d logo=%s open=%s views=%s tipText=%s", HomeVScrollShown(win) ? 1 : 0,
                          RectCsvTemp(c.rcLogo), RectCsvTemp(open), RectCsvTemp(views), RectCsvTemp(tipText));
     str::Builder out;
-    out.Append(fmt(
-        "OK sel=%d entries=%d searchFocus=%d searchBox=%d search=%s outline=%s outlineFull=%s path=%s "
-        "listView=%d listIcon=%s thumbsArea=%s lastCaption=%s tip=%d tipRect=%s %s",
-        sel, len(c.thumbs), searchFocus, searchBox, RectCsvTemp(search), RectCsvTemp(outline), RectCsvTemp(outlineFull),
-        path, HomePageIsListView() ? 1 : 0, RectCsvTemp(c.rcIconListView), RectCsvTemp(c.rcThumbsArea),
-        RectCsvTemp(lastCaption), gSelectedTipIdx, RectCsvTemp(tipRect), header));
+    out.Append(
+        fmt("OK sel=%d entries=%d searchFocus=%d searchBox=%d search=%s outline=%s outlineFull=%s path=%s "
+            "listView=%d listIcon=%s thumbsArea=%s lastCaption=%s tip=%d tipRect=%s %s",
+            sel, len(c.thumbs), searchFocus, searchBox, RectCsvTemp(search), RectCsvTemp(outline),
+            RectCsvTemp(outlineFull), path, HomePageIsListView() ? 1 : 0, RectCsvTemp(c.rcIconListView),
+            RectCsvTemp(c.rcThumbsArea), RectCsvTemp(lastCaption), gSelectedTipIdx, RectCsvTemp(tipRect), header));
     out.Append(fmt("\nmarquee=%s selected=", RectCsvTemp(selection.marquee)));
     for (int i = 0; i < len(c.thumbs); i++) {
         if (selection.Contains(c.thumbs[i].fs->filePath)) {

@@ -237,8 +237,7 @@ static void UpdateProgressCb(UpdateProgressData* data, HttpProgress* progress) {
 }
 
 static bool VerifyUpdateFileSha256(Str path, Str expectedDigest) {
-    if (!str::StartsWith(expectedDigest, StrL("sha256:")) ||
-        len(expectedDigest) != (int)len(StrL("sha256:")) + 64) {
+    if (!str::StartsWith(expectedDigest, StrL("sha256:")) || len(expectedDigest) != (int)len(StrL("sha256:")) + 64) {
         return false;
     }
     Str expected = Str(expectedDigest.s + len(StrL("sha256:")), 64);
@@ -412,7 +411,8 @@ static void NotifySuspiciousUpdate(HWND hwndParent, Str dlURL) {
 Download link should come from <a href="%s">%s</a> but is %s.
 
 Visit <a href="%s">%s</a> to download the latest version.)",
-                       kSteadfastReleaseBase, kSteadfastReleaseBase, NoLinkMarkupTemp(dlURL), kSteadfastReleaseBase, kSteadfastReleaseBase);
+                       kSteadfastReleaseBase, kSteadfastReleaseBase, NoLinkMarkupTemp(dlURL), kSteadfastReleaseBase,
+                       kSteadfastReleaseBase);
 
     TASKDIALOGCONFIG dialogConfig{};
     DWORD flags =
@@ -512,7 +512,8 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
 
     UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data));
     if (!updateInfo) {
-        logf("ShowAutoUpdateDialog: ParseGitHubReleaseInfo() failed. URL: '%s'\nAuto update data:\n%s\n", url, ToStr(*data));
+        logf("ShowAutoUpdateDialog: ParseGitHubReleaseInfo() failed. URL: '%s'\nAuto update data:\n%s\n", url,
+             ToStr(*data));
         return ERROR_WINHTTP_INVALID_SERVER_RESPONSE;
     }
     updateInfo->hwndParent = hwndParent;

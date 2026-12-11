@@ -189,7 +189,8 @@ static bool IsJsonKey(StrNode* segment, Str key) {
 }
 
 static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease& best) {
-    if (candidate.draft || !static_cast<bool>(candidate.tagName) || !static_cast<bool>(candidate.htmlUrl) || !static_cast<bool>(candidate.assetUrl) || !static_cast<bool>(candidate.digest) ||
+    if (candidate.draft || !static_cast<bool>(candidate.tagName) || !static_cast<bool>(candidate.htmlUrl) ||
+        !static_cast<bool>(candidate.assetUrl) || !static_cast<bool>(candidate.digest) ||
         !str::StartsWith(candidate.htmlUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/tag/")) ||
         !str::StartsWith(candidate.assetUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/"))) {
         return;

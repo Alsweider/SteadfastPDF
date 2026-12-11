@@ -517,7 +517,6 @@ You can [paste an image from the clipboard](Help/Add-an-image-to-a-PDF#insert-an
 You can [translate selected text](Help/Customize-search-translation-services#search-or-translate-the-selection).
 )tips");
 
-
 void EnsureTipsParsed() {
     if (gTipsParsed) {
         return;
