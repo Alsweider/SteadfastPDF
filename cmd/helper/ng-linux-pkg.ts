@@ -21,12 +21,11 @@ import {
 import { join } from "node:path";
 import { LINUX_ICON_SIZES, linuxIconName } from "../update-linux-icons";
 import { outDir, root, type BuildFlags } from "./ng-compile";
-import { defaultTarget } from "./ng-targets";
 
 export const pkgName = "steadfastpdf";
 export const binName = "steadfastpdf";
 // the name the mac and Windows builds use; keeps `SteadfastPDF` working in a shell
-const binAlias = defaultTarget;
+const binAlias = "SteadfastPDF";
 export const maintainer = "Krzysztof Kowalczyk <kkowalczyk@gmail.com>";
 export const homepage = "https://github.com/Alsweider/SteadfastPDF";
 export const summary = "PDF, ePub, MOBI, CHM, XPS, DjVu, CBZ and CBR viewer";
