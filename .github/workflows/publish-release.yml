@@ -87,19 +87,21 @@ jobs:
       - name: Verify release assets
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          files=(
-            release-assets/SteadfastPDF-Classic-64/*.zip
-            release-assets/SteadfastPDF-NG-64/*.zip
-            release-assets/SteadfastPDF-NG-Linux-x64/*.tar.xz
-            release-assets/macOS-x64/*.zip
-            release-assets/macOS-arm64/*.zip
+          required=(
+            release-assets/SteadfastPDF-Classic-64/SteadfastPDF-Classic-64.zip
+            release-assets/SteadfastPDF-NG-64/SteadfastPDF-NG-64.zip
+            release-assets/SteadfastPDF-NG-Linux-x64/SteadfastPDF-NG-Linux-x64.tar.xz
+            release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip
           )
-          test "${#files[@]}" -ge 4
-          for file in "${files[@]}"; do
-            test -s "$file"
+          for file in "${required[@]}"; do
+            test -s "$file" || { echo "Missing required release asset: $file"; exit 1; }
             sha256sum "$file"
           done
+
+          arm64="release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip"
+          if [[ -s "$arm64" ]]; then
+            sha256sum "$arm64"
+          fi
 
       - name: Create GitHub release
         env:
