@@ -232,11 +232,15 @@ export function preReleaseDefines(sha1: string, preRelVer: string): Record<strin
 export function steadfastVersionDefines(): Record<string, string> | undefined {
   const version = steadfastVersion();
   if (!version) return undefined;
-  return {
+  const defines: Record<string, string> = {
     STEADFAST_VERSION: version.version,
     STEADFAST_VERSION_KEY: version.versionKey,
     STEADFAST_VERSION_RESOURCE: version.resourceVersion,
   };
+  if (version.isPrerelease) {
+    defines.STEADFAST_VERSION_PRERELEASE = "1";
+  }
+  return defines;
 }
 
 export function findClangFormat(): string {
