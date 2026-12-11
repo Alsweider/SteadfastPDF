@@ -39,6 +39,7 @@ Other:
 
 General options:
   -clean                  Clean the selected output directory first
+  STEADFASTPDF_VERSION    Optional release version, e.g. 0.1.0-alpha.3 or 0.1.0 (MSBuild only)
   -ninja                  Use Ninja instead of MSBuild
   -msbuild                Use MSBuild (the default)
   -32                     Select Win32 (valid only with Windows -rel)
@@ -202,12 +203,12 @@ async function buildWindows(config: Config, win32: boolean, clean: boolean, ninj
   const platform = win32 ? "Win32" : "x64";
   const outDir = join("out", windowsOutDir(config, win32));
   console.log(`${configName} ${platform} build`);
-  if (clean) clearDirPreserveSettings(outDir);
   const versionDefines = steadfastVersionDefines();
+  if (ninja && versionDefines) {
+    throw new Error("STEADFASTPDF_VERSION builds currently require MSBuild; Ninja does not pass release version defines");
+  }
+  if (clean) clearDirPreserveSettings(outDir);
   if (ninja) {
-    if (versionDefines) {
-      throw new Error("STEADFASTPDF_VERSION builds currently require MSBuild; Ninja does not pass release version defines");
-    }
     await buildNinja([join(ninjaToRoot, outDir, "SumatraPDF.exe")]);
   } else {
     const { msbuildPath } = detectVisualStudio2022();
