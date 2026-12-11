@@ -651,13 +651,13 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
 }
 
 static bool ShouldDownloadUpdate(UpdateInfo* updateInfo) {
-    if (gIsStoreBuild || !updateInfo->versionKey) {
+    if (gIsStoreBuild || len(updateInfo->versionKey) == 0) {
         return false;
     }
     // Development builds have no comparable release key, so offer the latest
     // published release. Tagged builds compare numeric keys, including alpha
     // ordering, rather than the human-readable version strings.
-    if (!currentVersionKey) {
+    if (len(currentVersionKey) == 0) {
         return true;
     }
     return CompareProgramVersion(updateInfo->versionKey, currentVersionKey) > 0;
