@@ -20,7 +20,7 @@ try {
   $actual = @(
     $zip.Entries |
       Where-Object { !$_.FullName.EndsWith("/") } |
-      ForEach-Object { $_.FullName.Replace("\\", "/") } |
+      ForEach-Object { $_.FullName.Replace([char]92, [char]47) } |
       Sort-Object
   )
 
