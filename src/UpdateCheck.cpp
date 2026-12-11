@@ -514,7 +514,7 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
         return ERROR_WINHTTP_CONNECTION_ERROR;
     }
 
-    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data));
+    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), StrL("SteadfastPDF-64.exe"));
     if (!updateInfo) {
         logf("ShowAutoUpdateDialog: ParseGitHubReleaseInfo() failed. URL: '%s'\nAuto update data:\n%s\n", url,
              ToStr(*data));
