@@ -289,14 +289,14 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data, Str expectedAssetName) {
     auto* result = new UpdateInfo();
     result->latestVer = str::Dup(best.tagName);
     result->versionKey = str::Dup(best.versionKey);
-    result->dlURL = best.assetUrl ? str::Dup(best.assetUrl) : Str{};
-    result->dlSha256 = best.digest ? str::Dup(best.digest) : Str{};
+    result->dlURL = static_cast<bool>(best.assetUrl) ? str::Dup(best.assetUrl) : Str{};
+    result->dlSha256 = static_cast<bool>(best.digest) ? str::Dup(best.digest) : Str{};
     result->downloadPage = str::Dup(best.htmlUrl);
     ClearGitHubRelease(best);
     return result;
 }
 
-// Legacy Sumatra update-information format, still used by the NG updater.
+// Legacy Sumatra update-information format, retained for compatibility.
 UpdateInfo* ParseUpdateInfo(Str data) {
     if (len(data) == 0) {
         return nullptr;
