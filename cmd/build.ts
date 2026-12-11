@@ -235,6 +235,7 @@ function printBinaries(dir: string, targets: Set<string>): void {
   const paths: string[] = [];
   const dynamicFiles = new Set([
     "SumatraPDF.exe",
+    "SteadfastPDF.exe",
     "libsumatrapdf.dll",
     "PdfFilter.dll",
     "PdfPreview.dll",
