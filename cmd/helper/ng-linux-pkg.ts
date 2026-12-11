@@ -20,6 +20,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { LINUX_ICON_SIZES, linuxIconName } from "../update-linux-icons";
+import { defaultTarget } from "./ng-targets";
 import { outDir, root, type BuildFlags } from "./ng-compile";
 
 export const pkgName = "steadfastpdf";
