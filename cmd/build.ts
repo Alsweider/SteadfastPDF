@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 import { $ } from "bun";
 import { clearDirPreserveSettings } from "./clean";
 import { ensureNinja, ninjaDir, ninjaToRoot } from "./ninja";
-import { detectVisualStudio2022, runLogged } from "./util";
+import { detectVisualStudio2022, getGitSha1, msbuildDefinesArg, runLogged, steadfastVersionDefines } from "./util";
 
 type BuildMode = "windows" | "all" | "smoke" | "ci" | "daily" | "codeql" | "build-no";
 type Config = "debug" | "release" | "profile";
@@ -165,13 +165,20 @@ function formatElapsed(ms: number): string {
   return `${minutes}m ${seconds % 60}s`;
 }
 
-async function buildApp(msbuildPath: string, configName: string, platform: string, target: string): Promise<void> {
+async function buildApp(
+  msbuildPath: string,
+  configName: string,
+  platform: string,
+  target: string,
+  definesArg?: string,
+): Promise<void> {
   const targets = ["PdfFilter", "PdfPreview", "sumatrapdf-tool", target];
   for (const name of targets) {
     await runLogged(msbuildPath, [
       String.raw`vs2022\SumatraPDF.sln`,
       `/t:${name}`,
       `/p:Configuration=${configName};Platform=${platform}`,
+      ...(definesArg ? [definesArg] : []),
       "/m",
     ]);
   }
@@ -196,11 +203,18 @@ async function buildWindows(config: Config, win32: boolean, clean: boolean, ninj
   const outDir = join("out", windowsOutDir(config, win32));
   console.log(`${configName} ${platform} build`);
   if (clean) clearDirPreserveSettings(outDir);
+  const versionDefines = steadfastVersionDefines();
   if (ninja) {
+    if (versionDefines) {
+      throw new Error("STEADFASTPDF_VERSION builds currently require MSBuild; Ninja does not pass release version defines");
+    }
     await buildNinja([join(ninjaToRoot, outDir, "SumatraPDF.exe")]);
   } else {
     const { msbuildPath } = detectVisualStudio2022();
-    await buildApp(msbuildPath, configName, platform, "SumatraPDF");
+    const definesArg = versionDefines
+      ? msbuildDefinesArg({ ...versionDefines, GIT_COMMIT_ID: await getGitSha1() })
+      : undefined;
+    await buildApp(msbuildPath, configName, platform, "SumatraPDF", definesArg);
   }
   printBinaries(outDir, new Set(["SumatraPDF.exe"]));
 }
