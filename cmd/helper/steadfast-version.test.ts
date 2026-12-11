@@ -8,6 +8,7 @@ describe("steadfastVersion", () => {
       tag: "v0.1.0-alpha.3",
       versionKey: "0.1.0.0.3",
       resourceVersion: "0,1,0,3",
+      isPrerelease: true,
     });
   });
 
