@@ -1762,7 +1762,7 @@ const globalPrefs: Field[] = [
       "page number for the whole document. the saved position stays a chapter bookmark either way, and " +
       "next / previous page still cross chapters",
   ).ver("3.7"),
-  field("ShowTips", Bool, true, "if true, show tips on the home page").ver("3.7"),
+  field("ShowTips", Bool, false, "if true, show tips on the home page").ver("3.7"),
   field(
     "CustomColors",
     Str,
