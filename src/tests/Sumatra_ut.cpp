@@ -194,18 +194,6 @@ bool DocController_UnitTestDestroyHook();
 bool Commands_UnitTestIdLimit();
 bool PathFromFileUriTemp(Str uri, TempStr* pathOut, Str* fragmentOut);
 
-// promos from the update check arrive after the home page parsed its tips
-static void ServerPromoTest() {
-    EnsureTipsParsed();
-    int n = len(gPromoLines);
-    Str d = StrL(
-        "[SumatraPDF]\nLatest: 3.6\n[Promo]\n"
-        "[\n  Name = Foo\n  URL = https://foo.example\n  Info = Bar\n]\n"
-        "[\n  Name = Edna\n  URL = https://edna.arslexis.io\n  Info = Notes\n]\n");
-    delete ParseUpdateInfo(d);
-    utassert(len(gPromoLines) == n + 1 && str::Eq(gPromoLines[n], StrL("Try [Foo](https://foo.example): Bar")));
-    FreeHomePageTips();
-}
 
 // a command link's tooltip is what the command does, not its name
 static void LinkTooltipTest() {
@@ -1137,7 +1125,6 @@ static void SumatraPDF_UnitTests() {
     FileUriTest();
     DocURITest();
     LinkTooltipTest();
-    ServerPromoTest();
     AIChatReadUntilExitTest();
     AIChatProviderTest();
     GhostButtonDisabledTest();

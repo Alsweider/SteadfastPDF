@@ -191,17 +191,12 @@ bool RunHomeFilesCommand(MainWindow* win, const StrVec& paths, int cmd) {
     return false;
 }
 
-// Home page state that orig and ng keep the same way: the tip of the day and
-// promo lines, and how many files the page lists.
+// Home page state shared by Classic and NG.
 
 // the tip markup, one line each; the selected one is parsed by the tip band
 StrVec gTipLines;
 
-StrVec gPromoLines;
-
 bool gTipsParsed = false;
-
-bool gSelectedIsPromo = false;
 
 int gSelectedTipIdx = -1;
 
@@ -223,39 +218,28 @@ void CollectTipsFromString(Str src, StrVec* out) {
 
 // the markup of the tip currently on show, {} when there is none
 Str SelectedTipLine() {
-    if (!gSettings->showTips || gSelectedTipIdx < 0) {
+    if (!gSettings->showTips || gSelectedTipIdx < 0 || gSelectedTipIdx >= len(gTipLines)) {
         return {};
-    }
-    StrVec& v = gSelectedIsPromo ? gPromoLines : gTipLines;
-    if (gSelectedTipIdx >= len(v)) {
-        return {};
-    }
-    if (gSelectedIsPromo) {
-        return v[gSelectedTipIdx];
     }
     // translated when shown, so a language change applies without re-parsing
-    return str::JoinTemp(Tr("Tip:"), StrL(" "), Tr(v[gSelectedTipIdx]));
+    return str::JoinTemp(Tr("Tip:"), StrL(" "), Tr(gTipLines[gSelectedTipIdx]));
 }
 
-void PickRandomTipOrPromo() {
-    bool pickPromo = (len(gPromoLines) > 0) && (rand() % 100 < 30);
-    if (pickPromo) {
-        gSelectedIsPromo = true;
-        gSelectedTipIdx = rand() % len(gPromoLines);
-    } else if (len(gTipLines) > 0) {
-        gSelectedIsPromo = false;
+static void PickRandomTip() {
+    if (len(gTipLines) > 0) {
         gSelectedTipIdx = rand() % len(gTipLines);
+    } else {
+        gSelectedTipIdx = -1;
     }
 }
 
 void PickAnotherRandomTip() {
-    bool prevIsPromo = gSelectedIsPromo;
     int prev = gSelectedTipIdx;
     // keep picking until we get a different one
     int maxIter = 100;
     while (maxIter-- > 0) {
-        PickRandomTipOrPromo();
-        if (gSelectedIsPromo != prevIsPromo || gSelectedTipIdx != prev) {
+        PickRandomTip();
+        if (gSelectedTipIdx != prev) {
             return;
         }
     }
@@ -533,66 +517,22 @@ You can [paste an image from the clipboard](Help/Add-an-image-to-a-PDF#insert-an
 You can [translate selected text](Help/Customize-search-translation-services#search-or-translate-the-selection).
 )tips");
 
-static Str sumatraPromos = StrL(R"promos(Try [Edna](https://edna.arslexis.io): a note taking web app for power users.
-Try [MarkLexis](https://marklexis.arslexis.io): a bookmarking web application.
-Try [Sumatra File Manager](https://sumatrafilemanager.com): file manager with super powers.
-Try [Sumatra File Manager Web](https://web.sumatrafilemanager.com): file manager for S3, Dropbox and more.
-)promos");
-
-// promotions from the update-check file, shown with the built-in ones
-static Str promoFromServer;
-
-// built-in promos, then the server's except those linking to a built-in's url
-static void CollectPromoLines() {
-    gPromoLines.Reset();
-    CollectTipsFromString(sumatraPromos, &gPromoLines);
-    int nBuiltIn = len(gPromoLines);
-    StrVec server;
-    CollectTipsFromString(promoFromServer, &server);
-    for (Str line : server) {
-        Str url = str::SliceFromChar(line, '(');
-        int end = str::IndexOfChar(url, ')');
-        url = end < 0 ? Str{} : Str(url.s, end + 1);
-        bool dup = false;
-        for (int i = 0; i < nBuiltIn && len(url) > 0; i++) {
-            dup = dup || str::Contains(gPromoLines[i], url);
-        }
-        if (!dup) {
-            gPromoLines.Append(line);
-        }
-    }
-}
 
 void EnsureTipsParsed() {
     if (gTipsParsed) {
         return;
     }
     CollectTipsFromString(sumatraTips, &gTipLines);
-    CollectPromoLines();
     gTipsParsed = true;
-    PickRandomTipOrPromo();
+    PickRandomTip();
 }
 
 void FreeHomePageTips() {
     if (gTipsParsed) {
         gTipLines.Reset();
-        gPromoLines.Reset();
         gTipsParsed = false;
     }
-    str::Free(promoFromServer);
-    promoFromServer = {};
     HomePageInvalidateLayoutCache();
-}
-
-void SetPromoString(Str s) {
-    if (len(s) == 0) {
-        return;
-    }
-    str::ReplaceWithCopy(&promoFromServer, s);
-    // the update check usually ends after the home page parsed its tips
-    if (gTipsParsed) {
-        CollectPromoLines();
-    }
 }
 
 static Str BitnessStr() {

@@ -1263,7 +1263,6 @@ struct HomePageLayoutCache {
     bool showTips = false;
     bool isRtl = false;
     int tipIdx = -1;
-    bool tipIsPromo = false;
     Str filterText; // owned
 
     Rect rcThumbsArea;
@@ -1381,7 +1380,7 @@ static bool HomeLayoutCacheMatches(MainWindow* win, const Rect& rc, Str filterTe
     if (c.isRtl != IsUIRtl()) {
         return false;
     }
-    if (c.tipIdx != gSelectedTipIdx || c.tipIsPromo != gSelectedIsPromo) {
+    if (c.tipIdx != gSelectedTipIdx) {
         return false;
     }
     if (!str::Eq(c.filterText, filterText)) {
@@ -1418,7 +1417,6 @@ static void SaveHomeLayoutCache(const HomePageLayout& l, Str filterText, int scr
     c.showTips = gSettings && gSettings->showTips;
     c.isRtl = IsUIRtl();
     c.tipIdx = gSelectedTipIdx;
-    c.tipIsPromo = gSelectedIsPromo;
     str::ReplaceWithCopy(&c.filterText, filterText);
     c.rcThumbsArea = l.rcThumbsArea;
     c.rcSearchBorder = l.rcSearchBorder;
@@ -2167,10 +2165,10 @@ TempStr HomeSelectionResultTemp(int* exitCodeOut) {
     str::Builder out;
     out.Append(fmt(
         "OK sel=%d entries=%d searchFocus=%d searchBox=%d search=%s outline=%s outlineFull=%s path=%s "
-        "listView=%d listIcon=%s thumbsArea=%s lastCaption=%s tip=%d,%d tipRect=%s %s",
+        "listView=%d listIcon=%s thumbsArea=%s lastCaption=%s tip=%d tipRect=%s %s",
         sel, len(c.thumbs), searchFocus, searchBox, RectCsvTemp(search), RectCsvTemp(outline), RectCsvTemp(outlineFull),
         path, HomePageIsListView() ? 1 : 0, RectCsvTemp(c.rcIconListView), RectCsvTemp(c.rcThumbsArea),
-        RectCsvTemp(lastCaption), gSelectedIsPromo ? 1 : 0, gSelectedTipIdx, RectCsvTemp(tipRect), header));
+        RectCsvTemp(lastCaption), gSelectedTipIdx, RectCsvTemp(tipRect), header));
     out.Append(fmt("\nmarquee=%s selected=", RectCsvTemp(selection.marquee)));
     for (int i = 0; i < len(c.thumbs); i++) {
         if (selection.Contains(c.thumbs[i].fs->filePath)) {

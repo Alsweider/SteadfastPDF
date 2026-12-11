@@ -1190,7 +1190,7 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, showPageNumberInTabs), SettingType::Bool, false},
     {offsetof(Settings, showHomePageReadingProgress), SettingType::Bool, true},
     {offsetof(Settings, showChaptersInEbooks), SettingType::Bool, false},
-    {offsetof(Settings, showTips), SettingType::Bool, true},
+    {offsetof(Settings, showTips), SettingType::Bool, false},
     {offsetof(Settings, customColors), SettingType::String, 0, true},
     {offsetof(Settings, showToolbar), SettingType::Bool, true, true},
     {offsetof(Settings, toolbar), SettingType::String, (intptr_t)"show", false, false, gEnumSettingsToolbar,

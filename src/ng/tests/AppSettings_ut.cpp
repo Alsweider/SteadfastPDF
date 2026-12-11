@@ -40,6 +40,9 @@ void AppSettingsTest() {
     // automatic update checks are disabled by default in SteadfastPDF
     expect = str::ReplaceTemp(expect, StrL("CheckForUpdates = true"), StrL("CheckForUpdates = false"));
 
+    // Tips are disabled by default in SteadfastPDF
+    expect = str::ReplaceTemp(expect, StrL("ShowTips = true"), StrL("ShowTips = false"));
+
     // the defaults serialize to the golden file, with those substitutions
     Settings* def = NewSettings({});
     utassert(def != nullptr);

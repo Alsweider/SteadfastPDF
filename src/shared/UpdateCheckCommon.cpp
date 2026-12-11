@@ -293,29 +293,6 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data) {
     return result;
 }
 
-// each [Name, URL, Info] node of the Promo list as a home page promo line.
-static TempStr PromoMarkupTemp(SquareTreeNode* promo) {
-    if (!promo) {
-        return {};
-    }
-    str::Builder s;
-    for (SquareTreeNode::DataItem* item : promo->data) {
-        SquareTreeNode* n = item->child;
-        Str name = n ? n->GetValue(StrL("Name")) : Str{};
-        Str url = n ? n->GetValue(StrL("URL")) : Str{};
-        if (len(name) == 0 || len(url) == 0) {
-            continue;
-        }
-        s.Append(fmt("Try [%s](%s)", name, url));
-        Str info = n->GetValue(StrL("Info"));
-        if (len(info) > 0) {
-            s.Append(fmt(": %s", info));
-        }
-        s.AppendChar('\n');
-    }
-    return ToStrTemp(s);
-}
-
 // Legacy Sumatra update-information format, still used by the NG updater.
 UpdateInfo* ParseUpdateInfo(Str data) {
     if (len(data) == 0) {
@@ -331,7 +308,6 @@ UpdateInfo* ParseUpdateInfo(Str data) {
         return nullptr;
     }
     AutoDelete delRoot(root);
-    SetPromoString(PromoMarkupTemp(root->GetChild(StrL("Promo"))));
 
     SquareTreeNode* node = root->GetChild(StrL("SumatraPDF"));
     if (!node) {
