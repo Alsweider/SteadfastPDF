@@ -1,0 +1,116 @@
+name: Publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag, e.g. v0.1.0-alpha.3
+        required: true
+        type: string
+      build_run_id:
+        description: Successful Build workflow run containing Windows and Linux packages
+        required: true
+        type: string
+      mac_run_id:
+        description: macOS release workflow run containing the x64 package (ARM64 is included if available)
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    name: Assemble and publish release
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Validate tag and source workflow runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          BUILD_RUN_ID: ${{ inputs.build_run_id }}
+          MAC_RUN_ID: ${{ inputs.mac_run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?$ ]]
+          [[ "$BUILD_RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$MAC_RUN_ID" =~ ^[0-9]+$ ]]
+
+          BUILD="$(gh api "repos/$REPOSITORY/actions/runs/$BUILD_RUN_ID")"
+          MAC="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID")"
+
+          test "$(jq -r .event <<<"$BUILD")" = "push"
+          test "$(jq -r .head_branch <<<"$BUILD")" = "$TAG"
+          test "$(jq -r .conclusion <<<"$BUILD")" = "success"
+
+          test "$(jq -r .event <<<"$MAC")" = "push"
+          test "$(jq -r .head_branch <<<"$MAC")" = "$TAG"
+          test "$(jq -r .head_sha <<<"$MAC")" = "$(jq -r .head_sha <<<"$BUILD")"
+
+          JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID/jobs")"
+          jq -e '.jobs[] | select(.name == "macOS NG x64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
+
+          echo "Validated release tag $TAG at commit $(jq -r .head_sha <<<"$BUILD")"
+
+      - name: Download Windows and Linux packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.build_run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          for name in SteadfastPDF-Classic-64 SteadfastPDF-NG-64 SteadfastPDF-NG-Linux-x64; do
+            gh run download "$RUN_ID" --repo "$REPOSITORY" --name "$name" --dir "release-assets/$name"
+            find "release-assets/$name" -maxdepth 1 -type f -print
+          done
+
+      - name: Download macOS packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.mac_run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-x64 --dir release-assets/macOS-x64
+
+          # ARM64 is optional until a GitHub-hosted Apple Silicon runner is available.
+          if gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-arm64 --dir release-assets/macOS-arm64 2>/dev/null; then
+            echo "Apple Silicon package included."
+          else
+            echo "Apple Silicon artifact not present; publishing without it."
+          fi
+
+      - name: Verify release assets
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(
+            release-assets/SteadfastPDF-Classic-64/*.zip
+            release-assets/SteadfastPDF-NG-64/*.zip
+            release-assets/SteadfastPDF-NG-Linux-x64/*.tar.xz
+            release-assets/macOS-x64/*.zip
+            release-assets/macOS-arm64/*.zip
+          )
+          test "${#files[@]}" -ge 4
+          for file in "${files[@]}"; do
+            test -s "$file"
+            sha256sum "$file"
+          done
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          args=(--repo "$REPOSITORY" --verify-tag --generate-notes)
+          if [[ "$TAG" == *-alpha.* ]]; then
+            args+=(--prerelease)
+          fi
+          mapfile -t files < <(find release-assets -type f \( -name '*.zip' -o -name '*.tar.xz' \) -print | sort)
+          gh release create "$TAG" "${files[@]}" "${args[@]}"
