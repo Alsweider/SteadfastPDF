@@ -217,7 +217,8 @@ async function buildWindows(config: Config, win32: boolean, clean: boolean, ninj
       : undefined;
     await buildApp(msbuildPath, configName, platform, "SumatraPDF", definesArg);
   }
-  printBinaries(outDir, new Set(["SumatraPDF.exe"]));
+  stageSteadfastExe(outDir);
+  printBinaries(outDir, new Set(["SumatraPDF.exe", "SteadfastPDF.exe"]));
 }
 
 async function buildNinja(targets: string[]): Promise<void> {
@@ -226,7 +227,11 @@ async function buildNinja(targets: string[]): Promise<void> {
   await runLogged("ninja", ["-C", ninjaDir, "-j", `${jobs}`, ...targets]);
 }
 
-function stageSteadfastExe(dir: string): void {\n  copyFileSync(join(dir, "SumatraPDF.exe"), join(dir, "SteadfastPDF.exe"));\n}\n\nfunction printBinaries(dir: string, targets: Set<string>): void {
+function stageSteadfastExe(dir: string): void {
+  copyFileSync(join(dir, "SumatraPDF.exe"), join(dir, "SteadfastPDF.exe"));
+}
+
+function printBinaries(dir: string, targets: Set<string>): void {
   const paths: string[] = [];
   const dynamicFiles = new Set([
     "SumatraPDF.exe",
@@ -243,7 +248,7 @@ function stageSteadfastExe(dir: string): void {\n  copyFileSync(join(dir, "Sumat
         continue;
       }
       const relPath = relative(dir, entryPath).replaceAll("\\", "/");
-      const isDynamic = targets.has("SumatraPDF.exe") && dynamicFiles.has(relPath);
+      const isDynamic = (targets.has("SumatraPDF.exe") || targets.has("SteadfastPDF.exe")) && dynamicFiles.has(relPath);
       if (entry.isFile() && (targets.has(entry.name) || isDynamic)) {
         paths.push(entryPath);
       }
