@@ -2,11 +2,11 @@
 // tree under usr/ and the split-off symbols. cmd/ng-deb.ts, cmd/ng-rpm.ts,
 // cmd/ng-arch.ts and cmd/ng-tar.ts wrap it in their format.
 //
-//   usr/bin/sumatrapdf                         the app, usr/bin/SumatraPDF links to it
-//   usr/share/applications/sumatrapdf.desktop  launcher entry and "Open With"
-//   usr/share/mime/packages/sumatrapdf.xml     file types the system doesn't know
+//   usr/bin/steadfastpdf                         the app, usr/bin/SteadfastPDF links to it
+//   usr/share/applications/steadfastpdf.desktop  launcher entry and "Open With"
+//   usr/share/mime/packages/steadfastpdf.xml     file types the system doesn't know
 //   usr/share/icons/hicolor/<n>x<n>/apps/      icons from src/ng/linux/icons
-//   usr/share/doc/sumatrapdf/copyright
+//   usr/share/doc/steadfastpdf/copyright
 
 import {
   chmodSync,
@@ -23,15 +23,15 @@ import { LINUX_ICON_SIZES, linuxIconName } from "../update-linux-icons";
 import { outDir, root, type BuildFlags } from "./ng-compile";
 import { defaultTarget } from "./ng-targets";
 
-export const pkgName = "sumatrapdf";
-export const binName = "sumatrapdf";
-// the name the mac and Windows builds use; keeps `SumatraPDF` working in a shell
+export const pkgName = "steadfastpdf";
+export const binName = "steadfastpdf";
+// the name the mac and Windows builds use; keeps `SteadfastPDF` working in a shell
 const binAlias = defaultTarget;
-export const maintainer = "Krzysztof Kowalczyk <kkowalczyk@gmail.com>";
-export const homepage = "https://www.sumatrapdfreader.org/";
+export const maintainer = "SteadfastPDF contributors";
+export const homepage = "https://www.steadfastpdfreader.org/";
 export const summary = "PDF, ePub, MOBI, CHM, XPS, DjVu, CBZ and CBR viewer";
 export const description = [
-  "SumatraPDF is a small, fast document viewer. It opens PDF, XPS, DjVu,",
+  "SteadfastPDF is a small, fast document viewer. It opens PDF, XPS, DjVu,",
   "ePub, MOBI, FictionBook, CHM, comic book archives and images.",
 ];
 const linuxDir = join(root, "src", "ng", "linux");
@@ -160,17 +160,17 @@ export function sharedLibs(exe: string): Map<string, string> {
 function copyright(): string {
   return [
     "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/",
-    "Upstream-Name: SumatraPDF",
+    "Upstream-Name: SteadfastPDF",
     `Source: ${homepage}`,
     "",
     "Files: *",
     "Copyright: 2006-2026 Krzysztof Kowalczyk and contributors",
     "License: GPL-3+",
-    " SumatraPDF is free software: you can redistribute it and/or modify it under",
+    " SteadfastPDF is free software: you can redistribute it and/or modify it under",
     " the terms of the GNU General Public License as published by the Free Software",
     " Foundation, either version 3 of the License, or (at your option) any later",
     " version. See /usr/share/common-licenses/GPL-3. Bundled third-party",
-    " libraries carry their own licenses: https://github.com/sumatrapdfreader/sumatrapdf/tree/master/ext",
+    " libraries carry their own licenses: https://github.com/steadfastpdfreader/steadfastpdf/tree/master/ext",
     "",
   ].join("\n");
 }
@@ -204,8 +204,8 @@ export function pkgKey(kind: PkgKind): string {
   return `${distro}-${arch}`;
 }
 
-// usr/share/sumatrapdf/package.txt
-export const packageInfoPath = "usr/share/sumatrapdf/package.txt";
+// usr/share/steadfastpdf/package.txt
+export const packageInfoPath = "usr/share/steadfastpdf/package.txt";
 
 export function packageInfo(kind: PkgKind | "aur", key: string): string {
   return `Kind: ${kind}\nKey: ${key}\n`;
@@ -226,8 +226,8 @@ export function stageUsr(exe: string, stage: string, debug: string, kind: PkgKin
   files.push(`usr/bin/${binName}`);
   symlinkSync(binName, join(usr, "bin", binAlias));
   files.push(`usr/bin/${binAlias}`);
-  add(join(linuxDir, "sumatrapdf.desktop"), "usr/share/applications/sumatrapdf.desktop", 0o644);
-  add(join(linuxDir, "sumatrapdf.xml"), "usr/share/mime/packages/sumatrapdf.xml", 0o644);
+  add(join(linuxDir, "steadfastpdf.desktop"), "usr/share/applications/steadfastpdf.desktop", 0o644);
+  add(join(linuxDir, "steadfastpdf.xml"), "usr/share/mime/packages/steadfastpdf.xml", 0o644);
   for (const px of LINUX_ICON_SIZES) {
     add(join(linuxDir, "icons", linuxIconName(px)), `usr/share/icons/hicolor/${px}x${px}/apps/${binName}.png`, 0o644);
   }
