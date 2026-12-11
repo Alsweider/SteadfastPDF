@@ -61,41 +61,16 @@ bool IsArmBuild() {
 }
 #endif
 
-// ng: each platform has its own builds and update info, uploaded to
-// software/sumatrapdfng/<platform>/ in R2, and its own update check url on
-// the website, which also counts that platform's checks apart from the rest.
-// Wasm has no builds of its own to offer and asks orig's release url.
-
-// clang-format off
-// tried in order; later entries are backups if earlier HTTP gets fail
-#if OS_WIN
+// All SteadfastPDF builds check the same GitHub releases. The selected asset
+// is platform-specific; builds without a self-installable asset open the
+// release page instead.
 static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/update-check-ng-win.txt"),
+    StrL("https://api.github.com/repos/Alsweider/SteadfastPDF/releases"),
 };
-#elif OS_DARWIN
-static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/update-check-ng-mac.txt"),
-};
-#elif OS_LINUX
-static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/update-check-ng-linux.txt"),
-};
-#else
-static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/update-check-rel.txt"),
-};
-#endif
 
 #ifndef kWebisteDownloadPageURL
-#if OS_LINUX
-#define kWebisteDownloadPageURL "https://www.sumatrapdfreader.org/linux/download-free-pdf-viewer"
-#elif OS_DARWIN
-#define kWebisteDownloadPageURL "https://www.sumatrapdfreader.org/mac/download-free-pdf-viewer"
-#else
-#define kWebisteDownloadPageURL "https://www.sumatrapdfreader.org/download"
+#define kWebisteDownloadPageURL "https://github.com/Alsweider/SteadfastPDF/releases/"
 #endif
-#endif
-// clang-format on
 
 // prevent multiple update tasks from happening simultaneously
 // (this might e.g. happen if a user checks manually very quickly after startup)
@@ -760,15 +735,17 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
         return 2;
     }
 
-    UpdateInfo* updateInfo = ParseUpdateInfo(ToStr(*data));
+    Str expectedAssetName{};
+#if OS_DARWIN
+    expectedAssetName = IsArmBuild() ? StrL("SteadfastPDF-NG-macOS-arm64.zip")
+                                     : StrL("SteadfastPDF-NG-macOS-x64.zip");
+#endif
+    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), expectedAssetName);
     if (!updateInfo) {
         logf("MaybeStartUpdateDownload: ParseUpdateInfo() failed. URL: '%s'\n", url);
         return 3;
     }
     updateInfo->win = win;
-#if OS_LINUX
-    PickLinuxPackage(updateInfo, ToStr(*data));
-#endif
 
     if (!ShouldDownloadUpdate(updateInfo)) {
         Str myVer = currentVersion;
