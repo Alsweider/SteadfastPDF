@@ -81,8 +81,7 @@ void UpdateSelfTo(Str, int) {}
 #endif
 
 bool IsTrustedUpdateDlUrl(Str dlURL) {
-    static const Str steadfastPrefix = StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/");
-    return str::StartsWith(dlURL, steadfastPrefix) || str::StartsWith(dlURL, kExpectedDlHost);
+    return str::StartsWith(dlURL, kExpectedDlHost);
 }
 
 void BuildUpdateURL(str::Builder& url, Str baseURL, UpdateCheck updateCheckType) {
@@ -168,8 +167,8 @@ static void ClearGitHubRelease(GitHubRelease& release) {
     release = {};
 }
 
-static void FinalizeGitHubAsset(GitHubRelease& release) {
-    if (str::Eq(release.assetName, StrL("SteadfastPDF-64.exe"))) {
+static void FinalizeGitHubAsset(GitHubRelease& release, Str expectedAssetName) {
+    if (len(expectedAssetName) > 0 && str::Eq(release.assetName, expectedAssetName)) {
         str::Free(release.assetUrl);
         str::Free(release.digest);
         release.assetUrl = str::Dup(release.assetUrlCurrent);
@@ -190,17 +189,18 @@ static bool IsJsonKey(StrNode* segment, Str key) {
 
 static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease& best) {
     if (candidate.draft || !static_cast<bool>(candidate.tagName) || !static_cast<bool>(candidate.htmlUrl) ||
-        !static_cast<bool>(candidate.assetUrl) || !static_cast<bool>(candidate.digest) ||
-        !str::StartsWith(candidate.htmlUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/tag/")) ||
-        !str::StartsWith(candidate.assetUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/"))) {
+        !str::StartsWith(candidate.htmlUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/tag/"))) {
         return;
     }
 
     TempStr key = ParseReleaseTagVersionKey(candidate.tagName);
-    if (!static_cast<bool>(key) || !str::StartsWith(candidate.digest, StrL("sha256:")) ||
-        len(candidate.digest) != (int)len(StrL("sha256:")) + 64) {
+    if (!static_cast<bool>(key)) {
         return;
     }
+    bool hasTrustedAsset = str::StartsWith(candidate.assetUrl,
+                                           StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/")) &&
+                           str::StartsWith(candidate.digest, StrL("sha256:")) &&
+                           len(candidate.digest) == (int)len(StrL("sha256:")) + 64;
     if (best.versionKey && CompareProgramVersion(key, best.versionKey) <= 0) {
         return;
     }
@@ -208,12 +208,14 @@ static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease&
     ClearGitHubRelease(best);
     best.tagName = str::Dup(candidate.tagName);
     best.htmlUrl = str::Dup(candidate.htmlUrl);
-    best.assetUrl = str::Dup(candidate.assetUrl);
-    best.digest = str::Dup(candidate.digest);
+    if (hasTrustedAsset) {
+        best.assetUrl = str::Dup(candidate.assetUrl);
+        best.digest = str::Dup(candidate.digest);
+    }
     best.versionKey = str::Dup(key);
 }
 
-UpdateInfo* ParseGitHubReleaseInfo(Str data) {
+UpdateInfo* ParseGitHubReleaseInfo(Str data, Str expectedAssetName) {
     if (len(data) == 0) {
         return nullptr;
     }
@@ -230,7 +232,7 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data) {
         }
 
         if (current.releaseIndex != releaseIndex) {
-            FinalizeGitHubAsset(current);
+            FinalizeGitHubAsset(current, expectedAssetName);
             ConsiderGitHubRelease(current, best);
             ClearGitHubRelease(current);
             current.releaseIndex = releaseIndex;
@@ -255,7 +257,7 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data) {
 
         int assetIndex = json::PathSegIndex(assetArray);
         if (current.assetIndex != assetIndex) {
-            FinalizeGitHubAsset(current);
+            FinalizeGitHubAsset(current, expectedAssetName);
             current.assetIndex = assetIndex;
         }
         if (IsJsonKey(assetField, StrL("name")) && value.type == json::Type::String) {
@@ -275,7 +277,7 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data) {
         ClearGitHubRelease(best);
         return nullptr;
     }
-    FinalizeGitHubAsset(current);
+    FinalizeGitHubAsset(current, expectedAssetName);
     ConsiderGitHubRelease(current, best);
     ClearGitHubRelease(current);
 
@@ -287,8 +289,8 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data) {
     auto* result = new UpdateInfo();
     result->latestVer = str::Dup(best.tagName);
     result->versionKey = str::Dup(best.versionKey);
-    result->dlURL = str::Dup(best.assetUrl);
-    result->dlSha256 = str::Dup(best.digest);
+    result->dlURL = best.assetUrl ? str::Dup(best.assetUrl) : Str{};
+    result->dlSha256 = best.digest ? str::Dup(best.digest) : Str{};
     result->downloadPage = str::Dup(best.htmlUrl);
     ClearGitHubRelease(best);
     return result;
