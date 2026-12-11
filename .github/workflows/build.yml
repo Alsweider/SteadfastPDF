@@ -72,6 +72,43 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+
+  linux-ng-release:
+    name: Linux NG x86_64 release
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config git unzip curl ca-certificates xz-utils binutils file \
+            libx11-dev libxi-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libglib2.0-dev \
+            libfontconfig1-dev libssl-dev libcurl4-openssl-dev
+      - name: Install command dependencies
+        working-directory: cmd
+        run: bun install
+      - name: Run NG unit tests
+        run: bun cmd/ng-build.ts -dbg test_util -run -- -for-ai
+      - name: Build and package Linux x86_64
+        env:
+          STEADFASTPDF_VERSION: 0.1.0-alpha.3
+        run: bun cmd/ng-tar.ts -clean
+      - name: Verify Linux package
+        run: |
+          cp out/linux/rel/steadfastpdf-0.1.0-alpha.3-linux-x86_64.tar.xz out/SteadfastPDF-NG-Linux-x64.tar.xz
+          bash cmd/verify-linux-package.sh out/SteadfastPDF-NG-Linux-x64.tar.xz 0.1.0-alpha.3
+      - name: Upload Linux package
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: SteadfastPDF-NG-Linux-x64
+          path: out/SteadfastPDF-NG-Linux-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 14
+
   classic-release:
     name: Classic semantic-version release build
     runs-on: windows-2022
