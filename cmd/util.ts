@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, dirname, extname, resolve } from "node:path";
-import { steadfastVersion } from "./steadfast-version";
+import { steadfastVersion } from "./helper/steadfast-version";
 
 // user docs live in the sumatra-website repo, checked out next to this one
 export const websiteDir = resolve(import.meta.dir, "..", "..", "hack", "webapps", "sumatra-website");
