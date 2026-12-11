@@ -61,6 +61,9 @@ jobs:
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
           Copy-Item "out/win/rel/SteadfastPDF.exe" $stage
           Compress-Archive -Path "out/package/SteadfastPDF-NG-64/SteadfastPDF" -DestinationPath "out/SteadfastPDF-NG-64.zip" -Force
+      - name: Verify NG Windows package
+        shell: pwsh
+        run: ./cmd/verify-windows-package.ps1 -Archive out/SteadfastPDF-NG-64.zip -Kind NG
       - name: Upload NG Windows package
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -101,6 +104,9 @@ jobs:
             Copy-Item $path $stage
           }
           Compress-Archive -Path "out/package/SteadfastPDF-Classic-64/SteadfastPDF" -DestinationPath "out/SteadfastPDF-Classic-64.zip" -Force
+      - name: Verify Classic Windows package
+        shell: pwsh
+        run: ./cmd/verify-windows-package.ps1 -Archive out/SteadfastPDF-Classic-64.zip -Kind Classic
       - name: Upload Classic Windows package
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
