@@ -1,10 +1,8 @@
 /* Copyright 2022 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-// ng: orig's UpdateCheck.cpp. The download and the parsing are orig's; what
-// differs is the presentation (orig's three TaskDialogs are the port's
-// AlertDialog-backed MsgBox), and that off Windows the http get goes through
-// gpui (base's Http is winhttp) and there is no installer to run.
+// SteadfastPDF's NG updater reads GitHub release metadata. Windows and Linux
+// builds open the release page; macOS can download and install its matching zip.
 
 #include "gui/GpuiBridge.h"
 
@@ -83,27 +81,8 @@ static bool gUpdateAutoInstall = false;
 // the bottom-left "update available" notification (with the download link)
 static Kind kNotifUpdateAvailable = "notifUpdateAvailable";
 
-/*
-The format of update information downloaded from the server:
+// GitHub's release API returns version tags, release pages and asset metadata.
 
-[SumatraPDF]
-Latest: 14276
-BuiltOn: 2026-08-21
-Installer64: https://www.sumatrapdfreader.org/dl/prerel/14276/SumatraPDF-prerel-64-install.exe
-...
-
-ng: Linux has no installer to run, so its info names what the browser should
-open instead:
-
-DownloadPage: https://www.sumatrapdfreader.org/dlng/linux/26.10.03/...
-
-A mac build replaces itself with the .zip of its architecture and opens the
-.dmg in the browser when it can't (see ParseUpdateInfo):
-
-ZipArm64: https://www.sumatrapdfreader.org/dlng/mac/26.10.03/SumatraPDF-mac-arm64.zip
-ZipArm64Sha256: <hex>
-DmgArm64: https://www.sumatrapdfreader.org/dlng/mac/26.10.03/SumatraPDF-mac-arm64.dmg
-*/
 
 static void OpenWebPage(Str url) {
     logf("UpdateCheck: opening '%s'\n", url);
@@ -228,11 +207,11 @@ static void ShowUpdateFailed(MainWindow* win, UpdateInfo* updateInfo) {
     }
     TempStr ver = updateInfo ? fmt(" %s", updateInfo->latestVer) : TempStr{};
     TempStr msg =
-        fmt("Couldn't update SumatraPDF to version%s.\n\n%s\n\nYou can download it from the website and "
+        fmt("Couldn't update SteadfastPDF to version%s.\n\n%s\n\nYou can download it from the website and "
             "install it yourself.",
             ver, gUpdateError);
     UpdateErrorClear();
-    MsgBoxLabeled(win, msg, Tr("SumatraPDF Update"), MbOkCancel | MbIconWarning, Tr("Download from website"),
+    MsgBoxLabeled(win, msg, Tr("SteadfastPDF Update"), MbOkCancel | MbIconWarning, Tr("Download from website"),
                   Tr("Close"), MkFunc1Void(OnUpdateFailedAnswer));
 }
 
@@ -393,7 +372,7 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     // as orig's modal dialog: no other check starts until this is answered
     gUpdateCheckInProgress = true;
     uint flags = MbYesNo | MbIconInformation;
-    MsgBox(updateInfo->win, content, Tr("SumatraPDF Update"), flags,
+    MsgBox(updateInfo->win, content, Tr("SteadfastPDF Update"), flags,
            MkFunc1<UpdateInfo, int>(OnInstallAnswer, updateInfo));
 }
 
@@ -696,7 +675,7 @@ static void NotifySuspiciousUpdate(MainWindow* win, Str dlURL) {
         fmt("Suspicious update.\n\nDownload link should come from %s but is %s.\n\nVisit the website to download the "
             "latest version?",
             kExpectedDlHost, dlURL);
-    MsgBox(win, content, Tr("SumatraPDF Update"), MbYesNo | MbIconWarning, MkFunc1Void(OnVisitWebsiteAnswer));
+    MsgBox(win, content, Tr("SteadfastPDF Update"), MbYesNo | MbIconWarning, MkFunc1Void(OnVisitWebsiteAnswer));
 }
 
 // Shown only for a user-initiated update check that couldn't download/parse the
@@ -707,7 +686,7 @@ static void NotifyUpdateCheckFailed(MainWindow* win, DWORD err) {
     TempStr msg = fmt(Tr("Couldn't download update information (error %#x).").s, err);
     TempStr content = fmt("%s\n\n%s\n\n%s", Tr("Couldn't check for updates"), msg,
                           StrL("Visit the website to download the latest version?"));
-    MsgBox(win, content, Tr("SumatraPDF Update"), MbYesNo | MbIconWarning, MkFunc1Void(OnVisitWebsiteAnswer));
+    MsgBox(win, content, Tr("SteadfastPDF Update"), MbYesNo | MbIconWarning, MkFunc1Void(OnVisitWebsiteAnswer));
 }
 
 static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck updateCheckType) {
@@ -784,7 +763,7 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
     }
 
     if (len(updateInfo->dlURL) == 0) {
-        // currently for release builds we don't set this and redirect to a website instead
+        // no self-installable asset: open the release page instead
         logf("MaybeStartUpdateDownload: didn't find download url\n");
         RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
         NotifyUserOfUpdate(updateInfo);
