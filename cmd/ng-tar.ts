@@ -6,8 +6,8 @@
 //   bun cmd/ng-tar.ts [-rev <n>] [-clean] [-no-build]
 //
 // Output, in out/<linux out dir>/rel/:
-//   sumatrapdf-<ver>-linux-x86_64.tar.xz        sumatrapdf-<ver>/usr/... : run usr/bin/sumatrapdf
-//   sumatrapdf-<ver>-linux-x86_64.debug         its symbols, for crash reports
+//   SteadfastPDF-<ver>-linux-x86_64.tar.xz        SteadfastPDF-<ver>/usr/... : run usr/bin/SteadfastPDF
+//   SteadfastPDF-<ver>-linux-x86_64.debug         its symbols, for crash reports
 
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -32,7 +32,7 @@ async function main(opts: PkgOptions): Promise<void> {
   const tar = join(out, `${stem}.tar.xz`);
   const debug = join(out, `${stem}.debug`);
 
-  const tmp = mkdtempSync(join(tmpdir(), "sumatrapdf-tar-"));
+  const tmp = mkdtempSync(join(tmpdir(), "SteadfastPDF-tar-"));
   try {
     const top = `${pkgName}-${ver}`;
     const stage = join(tmp, top);
