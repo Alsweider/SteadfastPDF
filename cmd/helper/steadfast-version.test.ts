@@ -16,6 +16,7 @@ describe("steadfastVersion", () => {
     const stable = steadfastVersion("0.1.0")!;
     expect(stable.versionKey).toBe("0.1.0.1.0");
     expect(stable.resourceVersion).toBe("0,1,0,65535");
+    expect(stable.isPrerelease).toBe(false);
   });
 
   test("rejects unsupported version formats", () => {
