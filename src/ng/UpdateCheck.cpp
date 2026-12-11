@@ -97,7 +97,7 @@ bool StartInstallerAutoUpgrade(Str installerPath) {
     TempStr installerSigner = GetExecutableSignerTemp(installerPath);
     if (len(expectedSigner) == 0 || len(installerSigner) == 0 || !str::Eq(expectedSigner, installerSigner) ||
         !IsPEFileSigned(installerPath)) {
-        UpdateErrorSet(StrL("The downloaded installer isn't signed by the same publisher as this SumatraPDF."));
+        UpdateErrorSet(StrL("The downloaded installer isn't signed by the same publisher as this SteadfastPDF."));
         return false;
     }
     // orig asks the installer (IsOurExeInstalled()). Here "not portable" means installed.
@@ -117,7 +117,7 @@ static void ExitAfterStartingUpdater() {
 
 #elif OS_DARWIN
 
-// installerPath is the downloaded .zip of SumatraPDF.app
+// installerPath is the downloaded .zip of SteadfastPDF.app
 bool StartInstallerAutoUpgrade(Str installerPath) {
     return MacInstallUpdateZip(installerPath);
 }
@@ -242,7 +242,7 @@ static void PackageInstallFinish(PackageInstallData* d) {
         }
         // installed, but we couldn't restart: the next start is the new version
         if (win) {
-            ShowTemporaryNotification(win, Tr("The update is installed. Restart SumatraPDF to use it."),
+            ShowTemporaryNotification(win, Tr("The update is installed. Restart SteadfastPDF to use it."),
                                       kNotifNoTimeout);
         }
         return;
