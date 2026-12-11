@@ -29,6 +29,8 @@ jobs:
           bun tests/lint-control-ids.ts
           bun cmd/check-clean.ts -gen
 
+      - name: Test SteadfastPDF release versions
+        run: bun test cmd/helper/steadfast-version.test.ts
       - name: Build
         env:
           R2_SECRET: ${{ secrets.R2_SECRET }}
@@ -36,6 +38,11 @@ jobs:
           BB_SECRET: ${{ secrets.BB_SECRET }}
           BB_ACCESS: ${{ secrets.BB_ACCESS }}
         run: bun .\cmd\build.ts -ci
+
+      - name: Build Classic with a semantic release version
+        env:
+          STEADFASTPDF_VERSION: 0.1.0-alpha.3
+        run: bun cmd/build.ts -rel
 
   ng:
     name: Windows ng x64 release
@@ -45,7 +52,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-      - name: Build ng
+      - name: Build ng with a semantic release version
+        env:
+          STEADFASTPDF_VERSION: 0.1.0-alpha.3
         run: bun cmd/ng-build.ts -rel SumatraPDF
       - name: Run ng unit tests
         run: bun cmd/ng-build.ts -rel test_util -run -- -for-ai
