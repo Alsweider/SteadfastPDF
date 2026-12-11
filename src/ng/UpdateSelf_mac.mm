@@ -1,7 +1,7 @@
 /* Copyright 2026 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-// ng: the mac build updates itself from the .zip of SumatraPDF.app that
+// ng: the mac build updates itself from the .zip of SteadfastPDF.app that
 // build-ng-mac.ts uploads. The new bundle is unpacked next to ours (same
 // volume, so the swap is a rename) and must be signed by the same team.
 // The swap runs only after we have exited: moving a bundle out from under
@@ -40,7 +40,7 @@
 extern char** environ;
 
 // the build zips the bundle with ditto --keepParent
-static const Str kZippedAppName = StrL("SumatraPDF.app");
+static const Str kZippedAppName = StrL("SteadfastPDF.app");
 
 static TempStr CFStringTemp(CFStringRef s) {
     if (!s) {
@@ -81,7 +81,7 @@ TempStr MacMachineIdHashTemp() {
         return StrL("unknown");
     }
     u8 digest[32];
-    CalcSHA2Digest(str::JoinTemp(StrL("SumatraPDF:"), id), digest);
+    CalcSHA2Digest(str::JoinTemp(StrL("SteadfastPDF:"), id), digest);
     return str::MemToHexTemp(Str((char*)digest, 16));
 }
 
@@ -199,11 +199,11 @@ static TempStr BundleShortVersionTemp(Str appPath) {
 bool MacCanUpdateSelf() {
     TempStr app = SelfAppBundleTemp();
     if (len(app) == 0) {
-        UpdateErrorSet(StrL("SumatraPDF isn't running from an .app bundle."));
+        UpdateErrorSet(StrL("SteadfastPDF isn't running from an .app bundle."));
         return false;
     }
     if (str::Contains(app, StrL("/AppTranslocation/"))) {
-        UpdateErrorSet(fmt("macOS runs SumatraPDF from a temporary read-only copy (%s). Move SumatraPDF.app to the "
+        UpdateErrorSet(fmt("macOS runs SteadfastPDF from a temporary read-only copy (%s). Move SteadfastPDF.app to the "
                            "Applications folder, start it from there and update again.",
                            app));
         return false;
@@ -215,7 +215,7 @@ bool MacCanUpdateSelf() {
         return false;
     }
     if (len(SelfTeamIdTemp()) == 0) {
-        UpdateErrorSet(StrL("This build of SumatraPDF isn't signed, so it can't check the update's signature."));
+        UpdateErrorSet(StrL("This build of SteadfastPDF isn't signed, so it can't check the update's signature."));
         return false;
     }
     return true;
@@ -231,7 +231,7 @@ bool MacInstallUpdateZip(Str zipPath) {
     TempStr parent = path::GetDirTemp(app);
 
     char stage[PATH_MAX];
-    snprintf(stage, sizeof(stage), "%s/.SumatraPDF-update-XXXXXX", parent.s);
+    snprintf(stage, sizeof(stage), "%s/.SteadfastPDF-update-XXXXXX", parent.s);
     if (!mkdtemp(stage)) {
         UpdateErrorSet(fmt("Couldn't create a folder next to the app ('%s'): %s.", Str(stage), Str(strerror(errno))));
         return false;
