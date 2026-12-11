@@ -111,7 +111,9 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     auto mainInstr = Tr("New version available");
     auto ver = updateInfo->latestVer;
     auto fmtStr = Tr("You have version '%s' and version '%s' is available.\nDo you want to install the new version?");
-#ifdef PRE_RELEASE_VER
+#ifdef STEADFAST_VERSION
+    TempStr currentVer = fmt("v%s", QM(STEADFAST_VERSION));
+#elif defined(PRE_RELEASE_VER)
     TempStr currentVer = fmt("v%u.%u.%u-alpha.%u", CURR_VERSION_COMMA, PRE_RELEASE_VER);
 #else
     TempStr currentVer = fmt("v%u.%u.%u", CURR_VERSION_COMMA);
@@ -359,7 +361,9 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
 }
 
 static TempStr CurrentUpdateVersionKeyTemp() {
-#ifdef PRE_RELEASE_VER
+#ifdef STEADFAST_VERSION
+    return StrL(QM(STEADFAST_VERSION_KEY));
+#elif defined(PRE_RELEASE_VER)
     return fmt("%u.%u.%u.0.%u", CURR_VERSION_COMMA, PRE_RELEASE_VER);
 #else
     return fmt("%u.%u.%u.1.0", CURR_VERSION_COMMA);
