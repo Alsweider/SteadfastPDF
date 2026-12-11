@@ -300,9 +300,7 @@ async function main(): Promise<void> {
   }
   if (plat === "win" && targets.some((t) => t.name === defaultTarget)) {
     const steadfastExe = join(dirname(last), "SteadfastPDF.exe");
-    if (!existsSync(steadfastExe) || statSync(last).mtimeMs > statSync(steadfastExe).mtimeMs) {
-      copyFileSync(last, steadfastExe);
-    }
+    copyFileSync(last, steadfastExe);
     console.log(`staged ${relative(root, steadfastExe)}`);
   }
 
