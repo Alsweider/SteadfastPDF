@@ -226,7 +226,7 @@ async function buildNinja(targets: string[]): Promise<void> {
   await runLogged("ninja", ["-C", ninjaDir, "-j", `${jobs}`, ...targets]);
 }
 
-function printBinaries(dir: string, targets: Set<string>): void {
+function stageSteadfastExe(dir: string): void {\n  copyFileSync(join(dir, "SumatraPDF.exe"), join(dir, "SteadfastPDF.exe"));\n}\n\nfunction printBinaries(dir: string, targets: Set<string>): void {
   const paths: string[] = [];
   const dynamicFiles = new Set([
     "SumatraPDF.exe",
