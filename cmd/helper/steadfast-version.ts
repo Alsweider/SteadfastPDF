@@ -8,6 +8,7 @@ export type SteadfastVersion = {
   tag: string;
   versionKey: string;
   resourceVersion: string;
+  isPrerelease: boolean;
 };
 
 const versionRx = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-alpha\.([1-9]\d*))?$/;
@@ -43,5 +44,6 @@ export function steadfastVersion(value = process.env[steadfastVersionEnv]): Stea
     tag: `v${value}`,
     versionKey,
     resourceVersion,
+    isPrerelease: alpha !== undefined,
   };
 }
