@@ -24,8 +24,15 @@
 #define QM3(x, y, z) _QUOTEME3(x, y, z)
 
 // version as displayed in UI and included in resources
-// CURR_VERSION is 3.6.16105 for pre-release builds
-#ifndef PRE_RELEASE_VER
+// SteadfastPDF release builds pass the complete version and resource fields.
+// The older PRE_RELEASE_VER scheme remains for upstream CI and daily builds.
+#ifdef STEADFAST_VERSION
+#define CURR_VERSION_STRA QM(STEADFAST_VERSION)
+#define VER_RESOURCE_STR CURR_VERSION_STRA
+#define VER_RESOURCE STEADFAST_VERSION_RESOURCE
+#define UPDATE_CHECK_VER TEXT(QM(STEADFAST_VERSION))
+#define UPDATE_CHECK_VERA QM(STEADFAST_VERSION)
+#elif !defined(PRE_RELEASE_VER)
 #define CURR_VERSION_STRA QM(CURR_VERSION)
 #define VER_RESOURCE_STR CURR_VERSION_STRA
 #define VER_RESOURCE CURR_VERSION_COMMA, 0
