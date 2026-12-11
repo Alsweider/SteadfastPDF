@@ -9,7 +9,6 @@
 #include "gui/GpuiBridge.h"
 
 #include "base/UITask.h"
-#include "base/SquareTreeParser.h"
 #include "base/Http.h"
 #include "base/File.h"
 #include "base/Crypto.h"
@@ -673,12 +672,6 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
 }
 
 static bool ShouldDownloadUpdate(UpdateInfo* updateInfo) {
-#if OS_DARWIN
-    // a version not built for our architecture (yet)
-    if (len(updateInfo->dlURL) == 0) {
-        return false;
-    }
-#endif
     // a store build lets the store install updates
     return ShouldOfferProgramUpdate(updateInfo->latestVer, currentVersion, gIsStoreBuild);
 }
@@ -709,10 +702,6 @@ static void NotifyUpdateCheckFailed(MainWindow* win, DWORD err) {
     MsgBox(win, content, Tr("SumatraPDF Update"), MbYesNo | MbIconWarning, MkFunc1Void(OnVisitWebsiteAnswer));
 }
 
-#if OS_LINUX
-static void PickLinuxPackage(UpdateInfo* updateInfo, Str data);
-#endif
-
 static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck updateCheckType) {
     Str url = rsp->url;
     str::Builder* data = &rsp->data;
@@ -742,7 +731,7 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
 #endif
     UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), expectedAssetName);
     if (!updateInfo) {
-        logf("MaybeStartUpdateDownload: ParseUpdateInfo() failed. URL: '%s'\n", url);
+        logf("MaybeStartUpdateDownload: ParseGitHubReleaseInfo() failed. URL: '%s'\n", url);
         return 3;
     }
     updateInfo->win = win;
@@ -856,69 +845,6 @@ static TempStr OsNameTemp() {
     return len(id) > 0 ? id : StrL("linux");
 }
 
-// The package this build was installed from names its own update:
-// Package-<key> and its sha256 (UpdateSelf_linux.cpp). An AppImage, .deb,
-// .rpm or Arch package installs it; the rest open it in the browser. True
-// when it says which build it is.
-static bool PickSelfPackage(UpdateInfo* updateInfo, Str data) {
-    TempStr key;
-    LinuxPkgKind kind = LinuxSelfPackageKind(&key);
-    if (kind == LinuxPkgKind::None) {
-        return false;
-    }
-    if (kind == LinuxPkgKind::Aur) {
-        str::ReplaceWithCopy(&updateInfo->downloadPage, StrL("https://aur.archlinux.org/packages/sumatrapdf-bin"));
-        return true;
-    }
-    TempStr url;
-    TempStr sha256;
-    if (!FindLinuxPackage(data, key, &url, &sha256) || !IsTrustedUpdateDlUrl(url)) {
-        logf("PickSelfPackage: no package for '%s'\n", key);
-        return true;
-    }
-    str::ReplaceWithCopy(&updateInfo->downloadPage, url);
-    // installing needs the sha256 to check the download against
-    if (LinuxPkgInstallsItself(kind) && len(sha256) == 64 && LinuxCanInstallUpdate(kind)) {
-        str::ReplaceWithCopy(&updateInfo->dlURL, url);
-        str::ReplaceWithCopy(&updateInfo->dlSha256, sha256);
-        updateInfo->linuxPkgKind = kind;
-    }
-    logf("PickSelfPackage: '%s' kind %d: '%s', installs: %d\n", key, (int)kind, url, len(updateInfo->dlURL) > 0);
-    return true;
-}
-
-// Opens this distro's package instead of DownloadPage (the list of all) when
-// the update info has one, e.g. "Package-ubuntu24.04-x86_64: <.deb url>".
-// A rolling release has no VERSION_ID: "Package-arch-x86_64".
-static void PickLinuxPackage(UpdateInfo* updateInfo, Str data) {
-    if (PickSelfPackage(updateInfo, data)) {
-        return;
-    }
-    // a build from source, or one from before package.txt: guess from os-release
-    TempStr id = OsReleaseValueTemp(StrL("ID"));
-    TempStr ver = OsReleaseValueTemp(StrL("VERSION_ID"));
-    if (len(id) == 0) {
-        return;
-    }
-#if defined(__aarch64__)
-    Str arch = StrL("aarch64");
-#else
-    Str arch = StrL("x86_64");
-#endif
-    SquareTreeNode* root = ParseSquareTree(data);
-    if (!root) {
-        return;
-    }
-    AutoDelete delRoot(root);
-    SquareTreeNode* node = root->GetChild(StrL("SumatraPDF"));
-    TempStr key = fmt("Package-%s%s-%s", id, ver, arch);
-    Str url = node ? node->GetValue(key) : Str{};
-    logf("PickLinuxPackage: %s: '%s'\n", key, url);
-    if (len(url) == 0 || !IsTrustedUpdateDlUrl(url)) {
-        return;
-    }
-    str::ReplaceWithCopy(&updateInfo->downloadPage, url);
-}
 #elif !OS_WIN
 static TempStr OsNameTemp() {
     return StrL("posix");
