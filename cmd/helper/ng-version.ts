@@ -2,6 +2,7 @@
 // the n-th further build of that day (26.10.03, 26.10.03.1, ...).
 // The build passes it to the compiler as defines; see src/ng/Version.h.
 import { join } from "node:path";
+import { steadfastVersion } from "./steadfast-version";
 
 export const maxRev = 9;
 
@@ -35,7 +36,16 @@ const memo = new Map<number, NgVersion>();
 export function ngVersion(rev = 0): NgVersion {
   let res = memo.get(rev);
   if (res) return res;
+  const release = steadfastVersion();
   const fixed = process.env[ngVerEnv];
+  if (release && fixed) {
+    throw new Error(`${ngVerEnv} and STEADFASTPDF_VERSION cannot be set together`);
+  }
+  if (release) {
+    res = { ver: release.version, rc: release.resourceVersion, gitSha1: gitSha1() };
+    memo.set(rev, res);
+    return res;
+  }
   if (fixed) {
     const m = verRx.exec(fixed);
     if (!m) throw new Error(`${ngVerEnv}=${fixed}: not yy.mm.dd[.n]`);
