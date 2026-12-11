@@ -1,11 +1,11 @@
 /* Copyright 2022 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-// sumatrapdf-tool.exe: a console front end for SumatraPDF.exe. SumatraPDF.exe
+// sumatrapdf-tool.exe: a console front end for SteadfastPDF.exe. SteadfastPDF.exe
 // is a GUI (Windows subsystem) app that can't write to a console or be piped
-// reliably; this console app forwards its args to SumatraPDF.exe next to it
-// over a named pipe and relays SumatraPDF.exe's stdout / stderr back, so
-// everything SumatraPDF.exe's command line does works from cmd.exe /
+// reliably; this console app forwards its args to SteadfastPDF.exe next to it
+// over a named pipe and relays SteadfastPDF.exe's stdout / stderr back, so
+// everything SteadfastPDF.exe's command line does works from cmd.exe /
 // PowerShell. Protocol: ToolPipe.h.
 //
 // Usage: sumatrapdf-tool.exe <args...>   e.g. sumatrapdf-tool.exe info file.pdf
@@ -22,11 +22,11 @@ constexpr DWORD kPipeBufSize = 64 * 1024;
 constexpr DWORD kUnblockPollMs = 50;
 
 static void PrintUsage() {
-    fprintf(stderr, "sumatrapdf-tool: run SumatraPDF.exe's command line from a console\n");
+    fprintf(stderr, "sumatrapdf-tool: run SteadfastPDF.exe's command line from a console\n");
     fprintf(stderr, "usage: sumatrapdf-tool <args...>\n");
     fprintf(stderr, "  e.g. sumatrapdf-tool info file.pdf, sumatrapdf-tool draw -o page.png file.pdf 1\n");
     fprintf(stderr,
-            "  the args are SumatraPDF.exe's: the mupdf tools (draw, convert, info, ...), cli, -print-to, ...\n");
+            "  the args are SteadfastPDF.exe's: the mupdf tools (draw, convert, info, ...), cli, -print-to, ...\n");
 }
 
 // prints a message and the Windows error to stderr
@@ -283,7 +283,7 @@ int main() {
         return 1;
     }
 
-    // SumatraPDF.exe next to us
+    // SteadfastPDF.exe next to us
     WCHAR exePath[MAX_PATH];
     DWORD n = GetModuleFileNameW(nullptr, exePath, MAX_PATH);
     WCHAR* lastSep = (n > 0 && n < MAX_PATH) ? wcsrchr(exePath, L'\\') : nullptr;
@@ -291,9 +291,9 @@ int main() {
         PrintLastError("GetModuleFileNameW() failed");
         return 1;
     }
-    wcscpy_s(lastSep + 1, MAX_PATH - (lastSep + 1 - exePath), L"SumatraPDF.exe");
+    wcscpy_s(lastSep + 1, MAX_PATH - (lastSep + 1 - exePath), L"SteadfastPDF.exe");
     if (GetFileAttributesW(exePath) == INVALID_FILE_ATTRIBUTES) {
-        fprintf(stderr, "sumatrapdf-tool: SumatraPDF.exe not found next to sumatrapdf-tool.exe\n");
+        fprintf(stderr, "sumatrapdf-tool: SteadfastPDF.exe not found next to sumatrapdf-tool.exe\n");
         return 1;
     }
 
@@ -336,7 +336,7 @@ int main() {
     si.cb = sizeof(si);
     PROCESS_INFORMATION pi = {};
     if (!CreateProcessW(exePath, cmdLine, nullptr, nullptr, FALSE, CREATE_SUSPENDED, nullptr, nullptr, &si, &pi)) {
-        PrintLastError("starting SumatraPDF.exe failed");
+        PrintLastError("starting SteadfastPDF.exe failed");
         return 1;
     }
     HANDLE job = CreateKillOnCloseJob();
