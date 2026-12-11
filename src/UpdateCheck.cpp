@@ -112,7 +112,7 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     auto ver = updateInfo->latestVer;
     auto fmtStr = Tr("You have version '%s' and version '%s' is available.\nDo you want to install the new version?");
 #ifdef STEADFAST_VERSION
-    TempStr currentVer = fmt("v%s", QM(STEADFAST_VERSION));
+    TempStr currentVer = fmt("v%s", Str(QM(STEADFAST_VERSION)));
 #elif defined(PRE_RELEASE_VER)
     TempStr currentVer = fmt("v%u.%u.%u-alpha.%u", CURR_VERSION_COMMA, PRE_RELEASE_VER);
 #else
