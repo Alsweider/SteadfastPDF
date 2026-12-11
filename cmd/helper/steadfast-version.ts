@@ -10,7 +10,7 @@ export type SteadfastVersion = {
   resourceVersion: string;
 };
 
-const versionRx = /^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-alpha\\.([1-9]\\d*))?$/;
+const versionRx = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-alpha\.([1-9]\d*))?$/;
 
 export function steadfastVersion(value = process.env[steadfastVersionEnv]): SteadfastVersion | undefined {
   if (!value) return undefined;
