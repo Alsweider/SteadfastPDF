@@ -1324,7 +1324,9 @@ static Vec<Pixmap*> PixmapsFromIcoData(Str data) {
                             if (frame->hasAlpha) {
                                 // The image decoder has already applied the 32-bit alpha channel.
                                 // The ICO AND mask still needs to be honored.
-                                if (masked) {
+                                bool transparentPixelAlpha =
+                                    bpp == 32 && compression == 0 && alphaRow[x * 4 + 3] == 0;
+                                if (masked || transparentPixelAlpha) {
                                     dst[0] = dst[1] = dst[2] = dst[3] = 0;
                                 }
                                 hasTransparency |= dst[3] < 255;
