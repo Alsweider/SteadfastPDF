@@ -56,8 +56,9 @@ Options:
   -v                echo every compiler and linker command
   -h | -help        this text
 
-Optional environment variable SENDMEAFILE_UPLOAD_KEY_XOR takes the key bytes
-XORed with 0x5a and hex encoded.
+Optional environment variables:
+  STEADFASTPDF_VERSION   Release version, e.g. 0.1.0-alpha.3 or 0.1.0
+  SENDMEAFILE_UPLOAD_KEY_XOR  Key bytes XORed with 0x5a and hex encoded.
 
 Targets (default: ${defaultTarget}):`;
 
