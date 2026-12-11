@@ -1,4 +1,4 @@
-// Regenerates src/ng/linux/icons/steadfastpdf-<px>.png, the hicolor icon set
+// Regenerates src/ng/linux/icons/sumatrapdf-<px>.png, the hicolor icon set
 // of the Linux package, from src/gfx/appx/fileicon.png, the same artwork
 // cmd/update-mac-icon.ts turns into the mac icon. Pure TypeScript.
 //
@@ -16,7 +16,7 @@ const DST_DIR = join(ROOT, "src", "ng", "linux", "icons");
 export const LINUX_ICON_SIZES = [16, 24, 32, 48, 64, 128, 256];
 
 export function linuxIconName(px: number): string {
-  return `steadfastpdf-${px}.png`;
+  return `sumatrapdf-${px}.png`;
 }
 
 // area average on premultiplied alpha; unlike png.ts downsampleRgba the
