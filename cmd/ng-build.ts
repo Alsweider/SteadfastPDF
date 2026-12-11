@@ -10,7 +10,7 @@
 //   bun cmd/ng-build.ts -dbg -clean -v        # wipe output dir first, echo commands
 //   bun cmd/ng-build.ts -all -rel             # every target for this platform
 
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { cpus } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { emsdkRoots, findToolchain, hostPlatform, type Platform } from "./helper/ng-toolchain";
