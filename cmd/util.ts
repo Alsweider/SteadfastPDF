@@ -220,8 +220,9 @@ export async function runLogged(cmd: string, args: string[], cwd?: string): Prom
 // src/shared/Version.h) to the projects calling build_defines() in premake5.lua
 // e.g. /p:SumatraBuildDefines=GIT_COMMIT_ID=70cdc0%3BPRE_RELEASE_VER=10175
 export function msbuildDefinesArg(defines: Record<string, string>): string {
-  const pairs = Object.entries(defines).map(([name, value]) => `${name}=${value}`);
-  // %3B: a raw ";" would start the next msbuild property
+  const pairs = Object.entries(defines).map(([name, value]) => `${name}=${value.replace(/,/g, "%2C")}`);
+  // MSBuild treats raw commas and semicolons as property separators.
+  // Escape both so values such as 0,1,0,3 remain a single define.
   return "/p:SumatraBuildDefines=" + pairs.join("%3B");
 }
 
