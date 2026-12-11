@@ -1,8 +1,8 @@
-/* Copyright 2026 the SumatraPDF project authors (see AUTHORS file).
+/* Copyright 2026 the SteadfastPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
 // ng on Linux: installing an update. How depends on how this build was
-// packaged, which usr/share/sumatrapdf/package.txt says (written by
+// packaged, which usr/share/steadfastpdf/package.txt says (written by
 // cmd/helper/ng-linux-pkg.ts, next to usr/bin of the running executable):
 //
 // - AppImage: the new one is downloaded next to $APPIMAGE and renamed over
@@ -53,9 +53,9 @@ LinuxPkgKind LinuxSelfPackageKind(TempStr* keyOut) {
     if (len(exe) == 0) {
         return LinuxPkgKind::None;
     }
-    // <prefix>/usr/bin/sumatrapdf => <prefix>/usr/share/sumatrapdf/package.txt
+    // <prefix>/usr/bin/steadfastpdf => <prefix>/usr/share/steadfastpdf/package.txt
     TempStr binDir = path::GetDirTemp(exe);
-    TempStr infoPath = path::JoinTemp(path::GetDirTemp(binDir), StrL("share/sumatrapdf/package.txt"));
+    TempStr infoPath = path::JoinTemp(path::GetDirTemp(binDir), StrL("share/steadfastpdf/package.txt"));
     Str d = file::ReadFile(infoPath);
     if (len(d) == 0) {
         return LinuxPkgKind::None;
@@ -112,7 +112,7 @@ TempStr LinuxUpdateDownloadPathTemp(LinuxPkgKind kind, Str url) {
         if (len(appImage) == 0) {
             return {};
         }
-        TempStr tmpl = path::JoinTemp(path::GetDirTemp(appImage), StrL(".SumatraPDF-update-XXXXXX"));
+        TempStr tmpl = path::JoinTemp(path::GetDirTemp(appImage), StrL(".SteadfastPDF-update-XXXXXX"));
         int fd = mkstemp(tmpl.s);
         if (fd < 0) {
             logf("LinuxUpdateDownloadPathTemp: mkstemp('%s') failed\n", tmpl);
@@ -125,7 +125,7 @@ TempStr LinuxUpdateDownloadPathTemp(LinuxPkgKind kind, Str url) {
     if (len(tmpDir) == 0) {
         tmpDir = StrL("/tmp");
     }
-    TempStr tmpl = path::JoinTemp(tmpDir, StrL("sumatrapdf-update-XXXXXX"));
+    TempStr tmpl = path::JoinTemp(tmpDir, StrL("steadfastpdf-update-XXXXXX"));
     if (!mkdtemp(tmpl.s)) {
         logf("LinuxUpdateDownloadPathTemp: mkdtemp('%s') failed\n", tmpl);
         return {};
@@ -145,7 +145,7 @@ void LinuxDeleteUpdateDownload(Str path) {
     file::Delete(path);
     // the private directory a package was downloaded into
     TempStr dir = path::GetDirTemp(path);
-    if (str::StartsWith(path::GetBaseNameTemp(dir), StrL("sumatrapdf-update-"))) {
+    if (str::StartsWith(path::GetBaseNameTemp(dir), StrL("steadfastpdf-update-"))) {
         rmdir(dir.s);
     }
 }
@@ -249,7 +249,7 @@ bool LinuxStartRelauncher(Str exePath) {
     posix_spawn_file_actions_destroy(&fa);
     posix_spawnattr_destroy(&attr);
     if (err != 0) {
-        UpdateErrorSet(fmt("Couldn't start the helper that restarts SumatraPDF: %s.", Str(strerror(err))));
+        UpdateErrorSet(fmt("Couldn't start the helper that restarts SteadfastPDF: %s.", Str(strerror(err))));
         return false;
     }
     logf("LinuxStartRelauncher: will start '%s' after exit\n", exePath);
