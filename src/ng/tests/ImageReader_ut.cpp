@@ -162,7 +162,9 @@ void ImageReader_UnitTests() {
                 }
             }
         }
-        utassert(frame->hasAlpha && frame->premultiplied && hasTransparentPixel);
+        utassert(frame->hasAlpha);
+        utassert(frame->premultiplied);
+        utassert(hasTransparentPixel);
         FreePixmap(frame);
     }
     FreeFileTypeInfo(&icoInfo);
