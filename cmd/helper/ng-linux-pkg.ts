@@ -27,8 +27,8 @@ export const pkgName = "steadfastpdf";
 export const binName = "steadfastpdf";
 // the name the mac and Windows builds use; keeps `SteadfastPDF` working in a shell
 const binAlias = defaultTarget;
-export const maintainer = "SteadfastPDF contributors";
-export const homepage = "https://www.steadfastpdfreader.org/";
+export const maintainer = "Krzysztof Kowalczyk <kkowalczyk@gmail.com>";
+export const homepage = "https://github.com/Alsweider/SteadfastPDF";
 export const summary = "PDF, ePub, MOBI, CHM, XPS, DjVu, CBZ and CBR viewer";
 export const description = [
   "SteadfastPDF is a small, fast document viewer. It opens PDF, XPS, DjVu,",
@@ -170,7 +170,7 @@ function copyright(): string {
     " the terms of the GNU General Public License as published by the Free Software",
     " Foundation, either version 3 of the License, or (at your option) any later",
     " version. See /usr/share/common-licenses/GPL-3. Bundled third-party",
-    " libraries carry their own licenses: https://github.com/steadfastpdfreader/steadfastpdf/tree/master/ext",
+    " libraries carry their own licenses: https://github.com/sumatrapdfreader/sumatrapdf/tree/master/ext",
     "",
   ].join("\n");
 }
