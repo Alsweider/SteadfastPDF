@@ -15,6 +15,8 @@ permissions:
 jobs:
   publish:
     name: Assemble and publish release
+    # Release workflow_dispatch must be started from the protected default branch.
+    if: github.ref == 'refs/heads/steadfastpdf'
     runs-on: ubuntu-22.04
     steps:
       - name: Validate tag and source workflow runs
@@ -40,8 +42,22 @@ jobs:
             TAG_COMMIT="$TAG_OBJECT_SHA"
           fi
 
+          # A release tag must identify a commit already contained in the default branch.
+          MAIN_COMMIT="$(gh api "repos/$REPOSITORY/branches/steadfastpdf" --jq .commit.sha)"
+          COMPARE="$(gh api "repos/$REPOSITORY/compare/$TAG_COMMIT...$MAIN_COMMIT")"
+          COMPARE_STATUS="$(jq -r .status <<<"$COMPARE")"
+          if [[ "$COMPARE_STATUS" != "ahead" && "$COMPARE_STATUS" != "identical" ]]; then
+            echo "Release tag $TAG does not point to a commit contained in steadfastpdf"
+            exit 1
+          fi
+
           BUILD_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/build.yml/runs?event=push&head_sha=$TAG_COMMIT&per_page=100")"
           BUILD_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and .status == "completed" and .conclusion == "success")][0].id // empty' <<<"$BUILD_RUNS")"
+          BUILD_JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$BUILD_RUN_ID/jobs")"
+          for job in "Build" "Windows ng x64 release" "Linux NG x86_64 release" "Classic semantic-version release build"; do
+            jq -e --arg name "$job" '.jobs[] | select(.name == $name and .conclusion == "success")' <<<"$BUILD_JOBS" >/dev/null
+          done
+
           MAC_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/mac-release.yml/runs?event=push&head_sha=$TAG_COMMIT&per_page=100")"
           MAC_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and .status == "completed" and .conclusion == "success")][0].id // empty' <<<"$MAC_RUNS")"
 
