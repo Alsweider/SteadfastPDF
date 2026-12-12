@@ -185,7 +185,7 @@ static bool CreateUninstallerWindow() {
 static void ShowUsage() {
     // Note: translation services aren't initialized at this point, so English only
     TempStr caption = str::JoinTemp(StrL(kAppName), StrL(" Uninstaller Usage"));
-    TempStr msg = fmt(R"(SumatraPDF.exe -uninstall [-s][-d <path>]
+    TempStr msg = fmt(R"(SteadfastPDF.exe -uninstall [-s][-d <path>]
 
 -s	uninstalls %s silently (without user interaction).
 -d	changes the directory from where %s will be uninstalled.)",

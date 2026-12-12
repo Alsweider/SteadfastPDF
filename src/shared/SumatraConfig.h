@@ -22,6 +22,6 @@ extern Str currentVersion; // e.g. "0.1.0-alpha.3"
 extern Str currentVersionKey; // numeric ordering key for release updates; empty for development builds
 extern Str gitCommitId;
 
-constexpr const char* kExeName = "SumatraPDF.exe";
+constexpr const char* kExeName = "SteadfastPDF.exe";
 
 int GetAppIconID();
