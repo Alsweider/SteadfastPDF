@@ -201,6 +201,20 @@ void UpdateCheckDecisionTest() {
     utassert(ParseGitHubReleaseInfo(StrL(
         R"([{"tag_name":"v0.1.0-alpha.3","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.1.0-alpha.3","draft":false,"prerelease":false,"assets":[]}])")) == nullptr);
 
+    const char* validAssetRelease =
+        R"([{"tag_name":"v0.1.0","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.1.0","draft":false,"prerelease":false,"assets":[{"name":"SteadfastPDF-NG-macOS-x64.zip","browser_download_url":"https://github.com/Alsweider/SteadfastPDF/releases/download/v0.1.0/SteadfastPDF-NG-macOS-x64.zip","digest":"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}]}])";
+    release = ParseGitHubReleaseInfo(StrL(validAssetRelease), StrL("SteadfastPDF-NG-macOS-x64.zip"));
+    utassert(release != nullptr);
+    utassert(str::Eq(release->dlURL, StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/v0.1.0/SteadfastPDF-NG-macOS-x64.zip")));
+    utassert(str::Eq(release->dlSha256, StrL("sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")));
+    delete release;
+    const char* invalidAssetRelease =
+        R"([{"tag_name":"v0.1.0","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.1.0","draft":false,"prerelease":false,"assets":[{"name":"SteadfastPDF-NG-macOS-x64.zip","browser_download_url":"https://github.com/Alsweider/SteadfastPDF/releases/download/v0.1.0/SteadfastPDF-NG-macOS-x64.zip","digest":"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdefg"}]}])";
+    release = ParseGitHubReleaseInfo(StrL(invalidAssetRelease), StrL("SteadfastPDF-NG-macOS-x64.zip"));
+    utassert(release != nullptr);
+    utassert(len(release->dlURL) == 0);
+    delete release;
+
     UpdateCheckFacts busy;
     busy.inProgress = true;
     busy.userInitiated = true;
