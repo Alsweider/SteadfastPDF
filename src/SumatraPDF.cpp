@@ -17436,9 +17436,10 @@ static void ShowCrashHandlerMessage() {
 }
 
 #if IS_DEBUG
+// Local-only endpoint for developer tests; release builds have no upload URL.
 #define kMinidumpSubmitUrl "http://127.0.0.1:9321/app/sumatrapdf/uploadminidump"
 #else
-#define kMinidumpSubmitUrl "https://www.sumatrapdfreader.org/app/sumatrapdf/uploadminidump"
+#define kMinidumpSubmitUrl ""
 #endif
 
 // Message from MuPDF's uncaught-throw abort (error.c). Looked up at crash time
@@ -17505,13 +17506,9 @@ static Str GetCrashComment(Arena* a, Str condStr, Str fileLine, bool isCrash) {
     return ToStr(b);
 }
 
-// the client info is the same as for the update check and doesn't change while
-// we run, so build the url now rather than at crash time
+// Release builds keep crash reports local. Debug builds may use the local test server.
 static TempStr BuildSubmitUrlTemp() {
-    str::Builder url(GetTempArena());
-    url.Append(StrL(kMinidumpSubmitUrl));
-    AppendClientInfoQuery(url);
-    return ToStr(url);
+    return str::DupTemp(StrL(kMinidumpSubmitUrl));
 }
 
 #define kOfficialSigner "Krzysztof Kowalczyk"
