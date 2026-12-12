@@ -424,8 +424,8 @@ struct FileAssociationsWnd : WindowBase {
 };
 
 static Str FileAssociationCaption(bool any) {
-    return any ? Tr("Make SumatraPDF default app for:")
-               : Tr("SumatraPDF is already the default for its registered file types.");
+    return any ? Tr("Make SteadfastPDF default app for:")
+               : Tr("SteadfastPDF is already the default for its registered file types.");
 }
 
 struct ShellOptionsJob {
