@@ -481,6 +481,11 @@ static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, con
     if (!ok || len(sha256) == 0) {
         return ok;
     }
+    Str expectedDigest;
+    if (!ParseSha256Digest(sha256, &expectedDigest)) {
+        UpdateErrorSet(StrL("The update has an invalid SHA-256 digest."));
+        return false;
+    }
     Str body = file::ReadFile(path);
     if (len(body) != d.nDownloaded) {
         str::Free(body);
@@ -491,8 +496,8 @@ static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, con
     CalcSHA2Digest(body, digest);
     str::Free(body);
     TempStr got = str::MemToHexTemp(Str((char*)digest, 32));
-    if (!str::EqI(got, sha256)) {
-        UpdateErrorSet(fmt("The download is damaged: its SHA-256 is %s, expected %s.", got, sha256));
+    if (!str::EqI(got, expectedDigest)) {
+        UpdateErrorSet(fmt("The download is damaged: its SHA-256 is %s, expected %s.", got, expectedDigest));
         return false;
     }
     return true;
