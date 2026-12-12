@@ -80,25 +80,6 @@ void UpdateSelfTo(Str dstPath, int sleepMs) {
 void UpdateSelfTo(Str, int) {}
 #endif
 
-bool ParseSha256Digest(Str digest, Str* hexOut) {
-    Str prefix = StrL("sha256:");
-    if (str::StartsWith(digest, prefix)) {
-        digest = Str(digest.s + len(prefix), len(digest) - len(prefix));
-    }
-    if (len(digest) != 64) {
-        return false;
-    }
-    for (int i = 0; i < len(digest); i++) {
-        if (str::HexDigitVal(digest.s[i]) < 0) {
-            return false;
-        }
-    }
-    if (hexOut) {
-        *hexOut = digest;
-    }
-    return true;
-}
-
 bool IsTrustedUpdateDlUrl(Str dlURL) {
     return str::StartsWith(dlURL, kExpectedDlHost);
 }
