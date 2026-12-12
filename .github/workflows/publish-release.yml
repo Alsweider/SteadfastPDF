@@ -7,13 +7,7 @@ on:
         description: Existing version tag, e.g. v0.1.0-alpha.3
         required: true
         type: string
-      build_run_id:
-        description: Successful Build workflow run containing Windows and Linux packages
-        required: true
         type: string
-      mac_run_id:
-        description: macOS release workflow run containing both x64 and ARM64 packages
-        required: true
         type: string
 
 permissions:
@@ -26,34 +20,15 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Validate tag and source workflow runs
+        id: validate
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
-          BUILD_RUN_ID: ${{ inputs.build_run_id }}
-          MAC_RUN_ID: ${{ inputs.mac_run_id }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
 
-          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?$ ]]
-          [[ "$BUILD_RUN_ID" =~ ^[0-9]+$ ]]
-          [[ "$MAC_RUN_ID" =~ ^[0-9]+$ ]]
-
-          BUILD="$(gh api "repos/$REPOSITORY/actions/runs/$BUILD_RUN_ID")"
-          MAC="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID")"
-
-          test "$(jq -r .name <<<"$BUILD")" = "Build"
-          test "$(jq -r .path <<<"$BUILD")" = ".github/workflows/build.yml"
-          test "$(jq -r .event <<<"$BUILD")" = "push"
-          test "$(jq -r .head_branch <<<"$BUILD")" = "$TAG"
-          test "$(jq -r .conclusion <<<"$BUILD")" = "success"
-
-          test "$(jq -r .name <<<"$MAC")" = "macOS release build"
-          test "$(jq -r .path <<<"$MAC")" = ".github/workflows/mac-release.yml"
-          test "$(jq -r .event <<<"$MAC")" = "push"
-          test "$(jq -r .head_branch <<<"$MAC")" = "$TAG"
-          test "$(jq -r .head_sha <<<"$MAC")" = "$(jq -r .head_sha <<<"$BUILD")"
-          test "$(jq -r .conclusion <<<"$MAC")" = "success"
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9]*)(-alpha\.[1-9][0-9]*)?$ ]]
 
           TAG_REF="$(gh api "repos/$REPOSITORY/git/ref/tags/$TAG")"
           TAG_OBJECT_SHA="$(jq -r .object.sha <<<"$TAG_REF")"
@@ -66,18 +41,24 @@ jobs:
             test "$TAG_OBJECT_TYPE" = "commit"
             TAG_COMMIT="$TAG_OBJECT_SHA"
           fi
-          test "$TAG_COMMIT" = "$(jq -r .head_sha <<<"$BUILD")"
+
+          BUILD_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/build.yml/runs?event=push&branch=$TAG&per_page=100")"
+          BUILD_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and .status == "completed" and .conclusion == "success")][0].id // empty' <<<"$BUILD_RUNS")"
+          MAC_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/mac-release.yml/runs?event=push&branch=$TAG&per_page=100")"
+          MAC_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and .status == "completed" and .conclusion == "success")][0].id // empty' <<<"$MAC_RUNS")"
 
           JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID/jobs")"
           jq -e '.jobs[] | select(.name == "macOS NG x64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
           jq -e '.jobs[] | select(.name == "macOS NG arm64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
 
-          echo "Validated release tag $TAG at commit $(jq -r .head_sha <<<"$BUILD")"
+          echo "build_run_id=$BUILD_RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "mac_run_id=$MAC_RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "Validated release tag $TAG at commit $TAG_COMMIT using build run $BUILD_RUN_ID and macOS run $MAC_RUN_ID"
 
       - name: Download Windows and Linux packages
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.build_run_id }}
+          RUN_ID: ${{ steps.validate.outputs.build_run_id }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -90,7 +71,7 @@ jobs:
       - name: Download macOS packages
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.mac_run_id }}
+          RUN_ID: ${{ steps.validate.outputs.mac_run_id }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
