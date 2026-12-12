@@ -1712,6 +1712,9 @@
     <ClCompile Include="..\src\shared\UpdateCheckCommon.cpp">
       <Filter>src\shared</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\shared\GitHubReleaseParser.cpp">
+      <Filter>src\shared</Filter>
+    </ClCompile>
     <ClCompile Include="..\src\shared\UpdateTemp.cpp">
       <Filter>src\shared</Filter>
     </ClCompile>
