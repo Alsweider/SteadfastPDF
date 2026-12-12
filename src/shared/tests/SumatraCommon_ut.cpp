@@ -181,6 +181,26 @@ void UpdateCheckDecisionTest() {
                                 &sha256Hex));
     utassert(!ParseSha256Digest(StrL("sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde"),
                                 &sha256Hex));
+    // GitHub release tags must use the same canonical version format as the build scripts.
+    UpdateInfo* release = ParseGitHubReleaseInfo(StrL(
+        R"([{"tag_name":"v0.1.0-alpha.3","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.1.0-alpha.3","draft":false,"prerelease":true,"assets":[]}])"));
+    utassert(release != nullptr);
+    utassert(str::Eq(release->latestVer, StrL("v0.1.0-alpha.3")));
+    utassert(str::Eq(release->versionKey, StrL("0.1.0.0.3")));
+    delete release;
+    release = ParseGitHubReleaseInfo(StrL(
+        R"([{"tag_name":"v0.1.0","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.1.0","draft":false,"prerelease":false,"assets":[]},{"tag_name":"v0.1.0-alpha.3","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.1.0-alpha.3","draft":false,"prerelease":true,"assets":[]}])"));
+    utassert(release != nullptr);
+    utassert(str::Eq(release->latestVer, StrL("v0.1.0")));
+    utassert(str::Eq(release->versionKey, StrL("0.1.0.1.0")));
+    delete release;
+    utassert(ParseGitHubReleaseInfo(StrL(
+        R"([{"tag_name":"v01.1.0","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v01.1.0","draft":false,"prerelease":false,"assets":[]}])")) == nullptr);
+    utassert(ParseGitHubReleaseInfo(StrL(
+        R"([{"tag_name":"v65536.1.0","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v65536.1.0","draft":false,"prerelease":false,"assets":[]}])")) == nullptr);
+    utassert(ParseGitHubReleaseInfo(StrL(
+        R"([{"tag_name":"v0.1.0-alpha.3","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.1.0-alpha.3","draft":false,"prerelease":false,"assets":[]}])")) == nullptr);
+
     UpdateCheckFacts busy;
     busy.inProgress = true;
     busy.userInitiated = true;
