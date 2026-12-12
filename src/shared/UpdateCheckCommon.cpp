@@ -116,10 +116,15 @@ static bool ParseUnsignedPart(Str s, int& off, unsigned int& value) {
     if (off >= len(s) || !str::IsDigit(s.s[off])) {
         return false;
     }
+    // Match the canonical version format produced by steadfast-version.ts.
+    if (s.s[off] == '0' && off + 1 < len(s) && str::IsDigit(s.s[off + 1])) {
+        return false;
+    }
+    constexpr unsigned int kMaxVersionComponent = 65535;
     unsigned int n = 0;
     while (off < len(s) && str::IsDigit(s.s[off])) {
         unsigned int digit = (unsigned int)(s.s[off] - '0');
-        if (n > (UINT_MAX - digit) / 10) {
+        if (n > (kMaxVersionComponent - digit) / 10) {
             return false;
         }
         n = n * 10 + digit;
@@ -132,7 +137,7 @@ static bool ParseUnsignedPart(Str s, int& off, unsigned int& value) {
 // Convert supported GitHub tags to the numeric version syntax used by
 // CompareProgramVersion(). Stable releases sort after prereleases of the
 // same major.minor.patch version.
-static TempStr ParseReleaseTagVersionKey(Str tag) {
+static TempStr ParseReleaseTagVersionKey(Str tag, bool* isPrereleaseOut = nullptr) {
     if (len(tag) < 2 || tag.s[0] != 'v') {
         return {};
     }
@@ -146,6 +151,9 @@ static TempStr ParseReleaseTagVersionKey(Str tag) {
     }
 
     if (off == len(tag)) {
+        if (isPrereleaseOut) {
+            *isPrereleaseOut = false;
+        }
         return fmt("%u.%u.%u.1.0", major, minor, patch);
     }
 
@@ -157,6 +165,9 @@ static TempStr ParseReleaseTagVersionKey(Str tag) {
     if (!ParseUnsignedPart(tag, off, alpha) || alpha == 0 || off != len(tag)) {
         return {};
     }
+    if (isPrereleaseOut) {
+        *isPrereleaseOut = true;
+    }
     return fmt("%u.%u.%u.0.%u", major, minor, patch, alpha);
 }
 
@@ -164,6 +175,7 @@ struct GitHubRelease {
     int releaseIndex = -1;
     int assetIndex = -1;
     bool draft = false;
+    bool prerelease = false;
     Str tagName;
     Str htmlUrl;
     Str assetUrl;
@@ -212,8 +224,9 @@ static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease&
         return;
     }
 
-    TempStr key = ParseReleaseTagVersionKey(candidate.tagName);
-    if (!static_cast<bool>(key)) {
+    bool tagIsPrerelease = false;
+    TempStr key = ParseReleaseTagVersionKey(candidate.tagName, &tagIsPrerelease);
+    if (!static_cast<bool>(key) || candidate.prerelease != tagIsPrerelease) {
         return;
     }
     bool hasTrustedAsset = str::StartsWith(candidate.assetUrl,
@@ -266,6 +279,8 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data, Str expectedAssetName) {
             current.htmlUrl = str::Dup(value.value);
         } else if (IsJsonKey(field, StrL("draft")) && value.type == json::Type::Bool) {
             current.draft = str::Eq(value.value, StrL("true"));
+        } else if (IsJsonKey(field, StrL("prerelease")) && value.type == json::Type::Bool) {
+            current.prerelease = str::Eq(value.value, StrL("true"));
         }
 
         StrNode* assetArray = json::PathNth(value.path, 2);
