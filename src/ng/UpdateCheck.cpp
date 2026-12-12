@@ -974,11 +974,6 @@ static void UpdateCheckAsync(UpdateCheckAsyncData* data) {
         delete rsp;
         str::Builder url;
         BuildUpdateURL(url, updateInfoURL);
-#if OS_DARWIN
-        // tells installs apart in the update check stats
-        url.Append(StrL("&id="));
-        url.Append(MacMachineIdHashTemp());
-#endif
         rsp = UpdateHttpGet(ToStr(url));
         logf("UpdateCheckAsync: response from '%s': error=%d, status=%d, %d bytes\n", rsp->url, (int)rsp->error,
              (int)rsp->httpStatusCode, (int)len(rsp->data));
