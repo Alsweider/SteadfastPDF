@@ -72,8 +72,6 @@ const char* LookupUncaughtMupdfError() {
 static void GetProgramInfo(str::Builder& b) {
     TempStr exePath = GetSelfExePathTemp();
     b.Append(fmt("Exe: %s %s\n", exePath, GetFileSizeAsStrTemp(exePath)));
-    TempStr signer = GetExecutableSignerTemp(exePath);
-    b.Append(fmt("Signer: %s\n", signer ? signer : StrL("(not signed)")));
     b.Append(fmt("BuiltOn: %s\n", BuiltOnDate()));
     Str instType = IsRunningInPortableMode() ? StrL("portable") : StrL("installed");
     b.Append(fmt("ExeType: %s\n", instType));
@@ -111,7 +109,7 @@ bool MacCrashAlert(Str title, Str msg, Str otherButton, int timeoutSecs);
 constexpr int kCrashAlertTimeoutSecs = 60;
 #endif
 
-// static, so the crash path doesn't call realpath, stat or the signer check
+// static, so the crash path does not need to rebuild program information
 static Str gProgramInfo;
 
 // ng: orig shows a win32 MsgBox and, on Cancel, the crash-report page. The
