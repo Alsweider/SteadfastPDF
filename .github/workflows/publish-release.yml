@@ -20,9 +20,9 @@ jobs:
       - name: Validate tag and source workflow runs
         id: validate
         env:
-          GH_TOKEN: \${{ github.token }}
-          TAG: \${{ inputs.tag }}
-          REPOSITORY: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
 
@@ -55,9 +55,9 @@ jobs:
 
       - name: Download Windows and Linux packages
         env:
-          GH_TOKEN: \${{ github.token }}
-          RUN_ID: \${{ steps.validate.outputs.build_run_id }}
-          REPOSITORY: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.validate.outputs.build_run_id }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           mkdir -p release-assets
@@ -68,9 +68,9 @@ jobs:
 
       - name: Download macOS packages
         env:
-          GH_TOKEN: \${{ github.token }}
-          RUN_ID: \${{ steps.validate.outputs.mac_run_id }}
-          REPOSITORY: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.validate.outputs.mac_run_id }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-x64 --dir release-assets/macOS-x64
@@ -86,16 +86,16 @@ jobs:
             release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip
             release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip
           )
-          for file in "\${required[@]}"; do
+          for file in "${required[@]}"; do
             test -s "$file" || { echo "Missing required release asset: $file"; exit 1; }
             sha256sum "$file"
           done
 
       - name: Create GitHub release
         env:
-          GH_TOKEN: \${{ github.token }}
-          TAG: \${{ inputs.tag }}
-          REPOSITORY: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           args=(--repo "$REPOSITORY" --verify-tag --generate-notes)
@@ -103,4 +103,4 @@ jobs:
             args+=(--prerelease)
           fi
           mapfile -t files < <(find release-assets -type f \( -name '*.zip' -o -name '*.tar.xz' \) -print | sort)
-          gh release create "$TAG" "\${files[@]}" "\${args[@]}"
+          gh release create "$TAG" "${files[@]}" "${args[@]}"
