@@ -15,7 +15,7 @@ permissions:
 jobs:
   publish:
     name: Assemble and publish release
-    # Release workflow_dispatch must be started from the protected default branch.
+    # Release workflow_dispatch must be started from the default branch.
     if: github.ref == 'refs/heads/steadfastpdf'
     runs-on: ubuntu-22.04
     steps:
