@@ -52,6 +52,7 @@ jobs:
 
           JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID/jobs")"
           jq -e '.jobs[] | select(.name == "macOS NG x64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
+          jq -e '.jobs[] | select(.name == "macOS NG arm64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
 
           echo "Validated release tag $TAG at commit $(jq -r .head_sha <<<"$BUILD")"
 
@@ -77,12 +78,7 @@ jobs:
           set -euo pipefail
           gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-x64 --dir release-assets/macOS-x64
 
-          # ARM64 is optional until a GitHub-hosted Apple Silicon runner is available.
-          if gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-arm64 --dir release-assets/macOS-arm64 2>/dev/null; then
-            echo "Apple Silicon package included."
-          else
-            echo "Apple Silicon artifact not present; publishing without it."
-          fi
+          gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-arm64 --dir release-assets/macOS-arm64
 
       - name: Verify release assets
         run: |
@@ -92,16 +88,13 @@ jobs:
             release-assets/SteadfastPDF-NG-64/SteadfastPDF-NG-64.zip
             release-assets/SteadfastPDF-NG-Linux-x64/SteadfastPDF-NG-Linux-x64.tar.xz
             release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip
+            release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip
           )
           for file in "${required[@]}"; do
             test -s "$file" || { echo "Missing required release asset: $file"; exit 1; }
             sha256sum "$file"
           done
 
-          arm64="release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip"
-          if [[ -s "$arm64" ]]; then
-            sha256sum "$arm64"
-          fi
 
       - name: Create GitHub release
         env:
