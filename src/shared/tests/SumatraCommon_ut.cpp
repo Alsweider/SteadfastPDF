@@ -204,6 +204,10 @@ void UpdateCheckDecisionTest() {
     // Stable builds must not be offered a newer alpha when a stable release is available.
     Str mixedChannelReleases = StrL(
         R"([{"tag_name":"v0.2.0-alpha.1","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.2.0-alpha.1","draft":false,"prerelease":true,"assets":[]},{"tag_name":"v0.1.0","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.1.0","draft":false,"prerelease":false,"assets":[]}])");
+    release = ParseGitHubReleaseInfo(mixedChannelReleases);
+    utassert(release != nullptr);
+    utassert(str::Eq(release->latestVer, StrL("v0.2.0-alpha.1")));
+    delete release;
     release = ParseGitHubReleaseInfo(mixedChannelReleases, {}, false);
     utassert(release != nullptr);
     utassert(str::Eq(release->latestVer, StrL("v0.1.0")));
