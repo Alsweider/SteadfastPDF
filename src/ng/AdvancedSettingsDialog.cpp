@@ -1190,7 +1190,7 @@ void ShowConfigureRestrictedUseDialog(MainWindow* win) {
             return;
         }
 #endif
-        MsgBox(win, Tr("SumatraPDF cannot create files in its installation folder."), RestrictedUseTitle(),
+        MsgBox(win, Tr("SteadfastPDF cannot create files in its installation folder."), RestrictedUseTitle(),
                MbOk | MbIconError);
         return;
     }
