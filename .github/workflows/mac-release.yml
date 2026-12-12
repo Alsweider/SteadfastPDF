@@ -2,6 +2,10 @@ name: macOS release build
 
 on:
   push:
+    branches:
+      - steadfastpdf
+    tags:
+      - 'v*'
   pull_request:
 
 permissions:

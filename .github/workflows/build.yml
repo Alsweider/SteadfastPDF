@@ -1,6 +1,10 @@
 name: Build
 on:
   push:
+    branches:
+      - steadfastpdf
+    tags:
+      - 'v*'
   pull_request:
   repository_dispatch:
     types: [build-pre-rel]
