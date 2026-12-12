@@ -16,7 +16,6 @@
 #include "base/MacTypesHide.h"
 #define BOOL MacObjcBool
 #import <Foundation/Foundation.h>
-#include <IOKit/IOKitLib.h>
 #include <Security/Security.h>
 #undef BOOL
 #include "base/MacTypesShow.h"
@@ -29,7 +28,6 @@
 #include <unistd.h>
 
 #include "base/File.h"
-#include "base/Crypto.h"
 
 #include "SumatraConfig.h"
 #include "UpdateCheck.h"
@@ -51,38 +49,6 @@ static TempStr CFStringTemp(CFStringRef s) {
         return {};
     }
     return str::DupTemp(Str(buf));
-}
-
-// Hardware UUID, as in System Information
-static TempStr PlatformUuidTemp() {
-    // MACH_PORT_NULL is what kIOMainPortDefault (macOS 12+) is defined as
-    io_service_t svc = IOServiceGetMatchingService(MACH_PORT_NULL, IOServiceMatching("IOPlatformExpertDevice"));
-    if (!svc) {
-        return {};
-    }
-    CFTypeRef v = IORegistryEntryCreateCFProperty(svc, CFSTR(kIOPlatformUUIDKey), kCFAllocatorDefault, 0);
-    IOObjectRelease(svc);
-    if (!v) {
-        return {};
-    }
-    TempStr res{};
-    if (CFGetTypeID(v) == CFStringGetTypeID()) {
-        res = CFStringTemp((CFStringRef)v);
-    }
-    CFRelease(v);
-    return res;
-}
-
-// stable per machine; hashed (and salted, so it doesn't match other apps'
-// ids) so the hardware UUID never leaves the machine
-TempStr MacMachineIdHashTemp() {
-    TempStr id = PlatformUuidTemp();
-    if (len(id) == 0) {
-        return StrL("unknown");
-    }
-    u8 digest[32];
-    CalcSHA2Digest(str::JoinTemp(StrL("SteadfastPDF:"), id), digest);
-    return str::MemToHexTemp(Str((char*)digest, 16));
 }
 
 TempStr MacUpdateZipPathTemp() {
