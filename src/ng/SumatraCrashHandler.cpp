@@ -9,7 +9,6 @@
 
 #include "base/Base.h"
 #include "base/File.h"
-#include "base/Crypto.h"
 #include "base/CrashHandler.h"
 #include "base/SettingsUtil.h"
 #if OS_WIN
@@ -33,22 +32,6 @@
 #include "SumatraCrashCommon.h"
 
 #include "SumatraLog.h"
-
-#if IS_DEBUG
-#define kCrashServer "http://127.0.0.1:9321"
-#else
-#define kCrashServer "https://www.sumatrapdfreader.org"
-#endif
-
-// Windows POSTs a minidump, macOS a text report; each has its own store on
-// the server. Empty: nothing to upload to.
-#if OS_WIN
-#define kCrashSubmitUrl kCrashServer "/app/sumatrapdfng-win/uploadminidump"
-#elif OS_DARWIN
-#define kCrashSubmitUrl kCrashServer "/app/sumatrapdfng-mac/uploadcrash"
-#else
-#define kCrashSubmitUrl ""
-#endif
 
 // ng: orig has GetSumatraBuildSpecificDirTemp(); here the crash info goes next
 // to the screenshots, under the application data directory
@@ -116,7 +99,7 @@ static void GetProgramInfo(str::Builder& b) {
     b.Append(StrL("\n"));
 
     if (gitCommitId) {
-        b.Append(fmt("Git: %s (https://github.com/sumatrapdfreader/sumatrapdf/commit/%s)\n", gitCommitId, gitCommitId));
+        b.Append(fmt("Git: %s (https://github.com/Alsweider/SteadfastPDF/commit/%s)\n", gitCommitId, gitCommitId));
     }
 }
 
@@ -130,7 +113,6 @@ constexpr int kCrashAlertTimeoutSecs = 60;
 
 // static, so the crash path doesn't call realpath, stat or the signer check
 static Str gProgramInfo;
-static bool gWillUploadCrash = false;
 
 // ng: orig shows a win32 MsgBox and, on Cancel, the crash-report page. The
 // port's MsgBox is a gpui dialog that needs a live window and a running frame
@@ -151,9 +133,7 @@ static void ShowCrashHandlerMessage() {
     }
     LaunchFileShell(StrL(kSubmitCrashReportUrl), {}, StrL("open"));
 #elif OS_DARWIN
-    Str msg = gWillUploadCrash && !CrashReportsDisabled()
-                  ? StrL("A crash report will be sent the next time you start SteadfastPDF.")
-                  : StrL("See how to report the crash.");
+    Str msg = StrL("See how to report the crash.");
     if (MacCrashAlert(StrL("SteadfastPDF crashed"), msg, StrL("How to Report"), kCrashAlertTimeoutSecs)) {
         LaunchFileShell(StrL(kSubmitCrashReportUrl), {}, StrL("open"));
     }
@@ -206,31 +186,6 @@ static Str GetCrashComment(Arena* a, Str condStr, Str fileLine, bool isCrash) {
     return ToStr(b);
 }
 
-// the client info is the same as for the update check and doesn't change while
-// we run, so build the url now rather than at crash time
-static TempStr BuildSubmitUrlTemp() {
-    if (sizeof(kCrashSubmitUrl) == 1) {
-        return {};
-    }
-    str::Builder url(GetTempArena());
-    url.Append(StrL(kCrashSubmitUrl));
-    AppendClientInfoQuery(url);
-    return ToStr(url);
-}
-
-#define kOfficialSigner "Krzysztof Kowalczyk"
-
-// crashes from third-party builds (forks, distro rebuilds) aren't ours to fix
-static bool IsOfficialBuild() {
-#if OS_DARWIN
-    // the mac build is ad-hoc signed, so there is no signer to tell builds apart
-    return true;
-#else
-    TempStr signer = GetExecutableSignerTemp(GetSelfExePathTemp());
-    return str::Eq(signer, StrL(kOfficialSigner));
-#endif
-}
-
 void InstallSumatraCrashHandler(bool localOnly) {
     if (gIsAsanBuild) {
         return;
@@ -240,26 +195,13 @@ void InstallSumatraCrashHandler(bool localOnly) {
 
     CrashHandlerConfig cfg{};
     cfg.crashDumpPath = path::JoinTemp(crashInfoDir, StrL("sumatrapdfcrash.dmp"));
-    cfg.submitUrl = BuildSubmitUrlTemp();
+    // SteadfastPDF keeps crash dumps locally; it never uploads crash or debug reports.
+    cfg.submitUrl = {};
     cfg.fullDumpEnvVar = StrL("SUMATRAPDF_FULLDUMP");
     cfg.localOnly = localOnly;
     cfg.forTesting = gForTesting;
-    cfg.uploadCrashes = !gIsAsanBuild;
-    // a debug report carries too much info to send from a release build
-    cfg.uploadDebugReports = gIsPreReleaseBuild;
-    if (!gIsDebugBuild && !IsOfficialBuild()) {
-        log(StrL("InstallSumatraCrashHandler: not signed by us, not uploading\n"));
-        cfg.uploadCrashes = false;
-        cfg.uploadDebugReports = false;
-    }
-    // a policy without internet access still gets a local .dmp to attach to
-    // an issue; must run after InitializePolicies()
-    if (!HasPermission(Perm::InternetAccess | Perm::CrashReports)) {
-        log(StrL("InstallSumatraCrashHandler: upload disabled by policy\n"));
-        cfg.submitUrl = {};
-        cfg.uploadCrashes = false;
-        cfg.uploadDebugReports = false;
-    }
+    cfg.uploadCrashes = false;
+    cfg.uploadDebugReports = false;
     cfg.getCrashComment = GetCrashComment;
     cfg.onCrashBegin = OnCrashBegin;
     cfg.showCrashMessage = ShowCrashHandlerMessage;
@@ -267,7 +209,6 @@ void InstallSumatraCrashHandler(bool localOnly) {
     cfg.canEndCrashedThread = TtsOnEngineCrash;
 
     InstallConfiguredCrashHandler(cfg, CrashSettingsSource::File);
-    gWillUploadCrash = !localOnly && cfg.uploadCrashes && len(cfg.submitUrl) > 0;
     Arena* a = CrashHandlerArena();
     if (a) {
         str::Builder info(a);
