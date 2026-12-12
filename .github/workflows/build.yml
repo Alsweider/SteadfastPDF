@@ -138,6 +138,16 @@ jobs:
         run: |
           cp "out/linux/rel/steadfastpdf-${STEADFASTPDF_VERSION}-linux-x86_64.tar.xz" out/SteadfastPDF-NG-Linux-x64.tar.xz
           bash cmd/verify-linux-package.sh out/SteadfastPDF-NG-Linux-x64.tar.xz "$STEADFASTPDF_VERSION"
+      - name: Smoke-test packaged Linux application
+        run: |
+          sudo apt-get install -y --no-install-recommends xvfb xauth
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          tar -xJf out/SteadfastPDF-NG-Linux-x64.tar.xz -C "$tmp"
+          exe="$(find "$tmp" -type f -path '*/usr/bin/steadfastpdf' -print -quit)"
+          test -n "$exe"
+          xvfb-run -a python3 cmd/smoke-launch.py "$exe" docs/test/attach.pdf
+
       - name: Upload Linux package
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
