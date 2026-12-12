@@ -582,32 +582,6 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
     return 0;
 }
 
-// Used for minidump upload: v, os, 64bit, arm, lang, webview, store, simd.
-void AppendClientInfoQuery(str::Builder& url) {
-    url.Append(StrL("?v="));
-    url.Append(StrL(UPDATE_CHECK_VERA));
-    TempStr osVerTemp = GetWindowsVerTemp();
-    url.Append(StrL("&os="));
-    url.Append(osVerTemp);
-    url.Append(StrL("&64bit="));
-    url.Append(Str(IsProcess64() ? "yes" : "no"));
-    url.Append(StrL("&arm="));
-    url.Append(Str(IsArmBuild() ? "yes" : "no"));
-    Str lang = trans::GetCurrentLangCode();
-    url.Append(StrL("&lang="));
-    url.Append(lang);
-    TempStr webView2ver = GetWebView2VersionTemp();
-    if (webView2ver) {
-        url.Append(StrL("&webview="));
-        url.Append(webView2ver);
-    }
-    if (gIsStoreBuild) {
-        url.Append(StrL("&store"));
-    }
-    url.Append(StrL("&simd="));
-    url.Append(Str(LatestSupportedSIMD().s));
-}
-
 struct UpdateCheckAsyncData {
     MainWindow* win = nullptr;
     UpdateCheck updateCheckType = UpdateCheck::Automatic;
