@@ -81,7 +81,7 @@ void UpdateSelfTo(Str, int) {}
 #endif
 
 bool ParseSha256Digest(Str digest, Str* hexOut) {
-    constexpr Str prefix = StrL("sha256:");
+    Str prefix = StrL("sha256:");
     if (str::StartsWith(digest, prefix)) {
         digest = Str(digest.s + len(prefix), len(digest) - len(prefix));
     }
