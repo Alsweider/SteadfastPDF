@@ -261,7 +261,7 @@ static void OnButtonBrowse(InstallerWnd* wnd) {
     gp::PathPrompt opts;
     opts.files = false;
     opts.directories = true;
-    opts.title = ToGpui(Tr("Select the folder where SumatraPDF should be installed:"));
+    opts.title = ToGpui(Tr("Select the folder where SteadfastPDF should be installed:"));
     TempStr installPath = str::DupTemp(FromGpui(gp::PromptForPathTemp(wnd->win, opts)));
     if (len(installPath) == 0) {
         return;
@@ -291,7 +291,7 @@ static void OnInstallationFinished(InstallerWnd* wnd, Flags* cli) {
         return;
     }
 
-    SetMsg(Tr("Thank you! SumatraPDF has been installed."), kColorMsgOk);
+    SetMsg(Tr("Thank you! SteadfastPDF has been installed."), kColorMsgOk);
     gMsgError = gFirstError;
 
     if (cli->fastInstall || cli->installFromPortable) {
@@ -570,7 +570,7 @@ gp::El* InstallerView::Render(InstallerView*, gp::Ctx* cx) {
 
     if (wnd->showOptions && !wnd->installing && !wnd->finished) {
         gp::El* opts = gp::Div(cx->a)->FlexCol()->W(gp::kFill)->Gap(2)->PadL(margin)->PadR(margin);
-        opts->Child(DlgAccelText(cx, DlgAccelInput(cx, Tr("Install SumatraPDF in &folder:"), wnd->editInstallationDir))
+        opts->Child(DlgAccelText(cx, DlgAccelInput(cx, Tr("Install SteadfastPDF in &folder:"), wnd->editInstallationDir))
                         ->Font(13)
                         ->Fg(ToGpui(kColBlack)));
         gp::El* dirRow = gp::Div(cx->a)->FlexRow()->W(gp::kFill)->ItemsCenter()->Gap(6);
@@ -618,7 +618,7 @@ gp::El* InstallerView::Render(InstallerView*, gp::Ctx* cx) {
     if (wnd->finished) {
         if (gInstallResult != InstallResult::Failed && !gCliNew.fastInstall) {
             bottom->Child(gpc::Button::New(cx, GStrL("inst-start"))
-                              ->Label(ToGpui(Tr("Start SumatraPDF")))
+                              ->Label(ToGpui(Tr("Start SteadfastPDF")))
                               ->Primary()
                               ->WithSize(gp::UiSize::Small)
                               ->OnClick(gp::ListenTo(gInstallerView, &InstallerView::OnStartSumatra))
@@ -631,7 +631,7 @@ gp::El* InstallerView::Render(InstallerView*, gp::Ctx* cx) {
                           ->IntoEl());
     } else if (!wnd->installing && !gCliNew.fastInstall) {
         bottom->Child(gpc::Button::New(cx, GStrL("inst-install"))
-                          ->Label(ToGpui(Tr("Install SumatraPDF")))
+                          ->Label(ToGpui(Tr("Install SteadfastPDF")))
                           ->Primary()
                           ->WithSize(gp::UiSize::Small)
                           ->OnClick(gp::ListenTo(gInstallerView, &InstallerView::OnInstall))
@@ -643,7 +643,7 @@ gp::El* InstallerView::Render(InstallerView*, gp::Ctx* cx) {
 //] ACCESSKEY_GROUP Installer
 
 static bool CreateInstallerWindow(Flags* cli) {
-    gDefaultMsg = Tr("Thank you for choosing SumatraPDF!");
+    gDefaultMsg = Tr("Thank you for choosing SteadfastPDF!");
 
     gWnd = new InstallerWnd();
     gWnd->forAllUsers = cli->allUsers;
@@ -661,7 +661,7 @@ static bool CreateInstallerWindow(Flags* cli) {
     gWnd->editInstallationDir->focus = gp::FocusHandleNew(app);
     gp::InputSetValue(gWnd->editInstallationDir, ToGpui(cli->installDir));
 
-    TempStr title = fmt(Tr("SumatraPDF %s Installer").s, currentVersion);
+    TempStr title = fmt(Tr("SteadfastPDF %s Installer").s, currentVersion);
     int dx = GetInstallerWinDx();
     int dy = kInstallerWinDy;
     gWnd->win = gp::WindowOpenView(app, ToGpui(title), dx, dy, gInstallerView.id, gp::WinOpts{});
