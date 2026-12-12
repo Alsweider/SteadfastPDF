@@ -515,7 +515,7 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
     }
 
     // Windows releases are ZIP archives; open the release page rather than treating one as an installer.
-    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data));
+    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), {}, gIsPreReleaseBuild);
     if (!updateInfo) {
         logf("ShowAutoUpdateDialog: ParseGitHubReleaseInfo() failed. URL: '%s'\nAuto update data:\n%s\n", url,
              ToStr(*data));

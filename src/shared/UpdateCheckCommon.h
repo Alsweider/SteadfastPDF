@@ -158,4 +158,4 @@ struct UpdateInfo {
 };
 
 UpdateInfo* ParseUpdateInfo(Str d);
-UpdateInfo* ParseGitHubReleaseInfo(Str d, Str expectedAssetName = {});
+UpdateInfo* ParseGitHubReleaseInfo(Str d, Str expectedAssetName = {}, bool includePrereleases = true);

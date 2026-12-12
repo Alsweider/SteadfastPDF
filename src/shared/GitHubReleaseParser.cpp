@@ -112,8 +112,8 @@ static bool IsJsonKey(StrNode* segment, Str key) {
     return str::Eq(json::PathSegKey(segment), key);
 }
 
-static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease& best) {
-    if (candidate.draft || !static_cast<bool>(candidate.tagName) || !static_cast<bool>(candidate.htmlUrl) ||
+static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease& best, bool includePrereleases) {
+    if ((candidate.prerelease && !includePrereleases) || candidate.draft || !static_cast<bool>(candidate.tagName) || !static_cast<bool>(candidate.htmlUrl) ||
         !str::StartsWith(candidate.htmlUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/tag/"))) {
         return;
     }
@@ -140,7 +140,7 @@ static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease&
     best.versionKey = str::Dup(key);
 }
 
-UpdateInfo* ParseGitHubReleaseInfo(Str data, Str expectedAssetName) {
+UpdateInfo* ParseGitHubReleaseInfo(Str data, Str expectedAssetName, bool includePrereleases) {
     if (len(data) == 0) {
         return nullptr;
     }
@@ -158,7 +158,7 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data, Str expectedAssetName) {
 
         if (current.releaseIndex != releaseIndex) {
             FinalizeGitHubAsset(current, expectedAssetName);
-            ConsiderGitHubRelease(current, best);
+            ConsiderGitHubRelease(current, best, includePrereleases);
             ClearGitHubRelease(current);
             current.releaseIndex = releaseIndex;
         }
@@ -205,7 +205,7 @@ UpdateInfo* ParseGitHubReleaseInfo(Str data, Str expectedAssetName) {
         return nullptr;
     }
     FinalizeGitHubAsset(current, expectedAssetName);
-    ConsiderGitHubRelease(current, best);
+    ConsiderGitHubRelease(current, best, includePrereleases);
     ClearGitHubRelease(current);
 
     if (!static_cast<bool>(best.versionKey)) {
