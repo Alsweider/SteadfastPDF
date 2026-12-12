@@ -582,7 +582,7 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
     return 0;
 }
 
-// Shared by update check and minidump upload: v, os, 64bit, arm, lang, webview, store, simd.
+// Used for minidump upload: v, os, 64bit, arm, lang, webview, store, simd.
 void AppendClientInfoQuery(str::Builder& url) {
     url.Append(StrL("?v="));
     url.Append(StrL(UPDATE_CHECK_VERA));

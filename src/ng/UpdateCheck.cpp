@@ -841,7 +841,7 @@ static TempStr OsNameTemp() {
 }
 #endif
 
-// Shared by update check and minidump upload: v, os, 64bit, arm, lang, store, simd.
+// Used for minidump upload: v, os, 64bit, arm, lang, store, simd.
 void AppendClientInfoQuery(str::Builder& url) {
     url.Append(StrL("?v="));
     url.Append(currentVersion);
