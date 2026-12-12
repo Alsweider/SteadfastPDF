@@ -562,7 +562,7 @@ static TempStr FormatMoveAsideDialogContentTemp(Str fileName, Str path) {
                           "that only a reboot clears.\n\n"
                           "What to try:\n"
                           "• Temporarily exclude the install folder from antivirus / Controlled Folder Access\n"
-                          "• Reboot, then run the installer again before opening SumatraPDF\n"
+                          "• Reboot, then run the installer again before opening SteadfastPDF\n"
                           "• Or install to a folder your account can write to (Options)\n\n"
                           "The installer keeps retrying every few seconds. Click Abort to cancel.\n\n"
                           "More help: <a href=\"%s\">Installation documentation</a>")
@@ -575,7 +575,7 @@ static TempStr FormatMoveAsideDialogContentTemp(Str fileName, Str path) {
                       "• Run the installer again and accept the administrator (UAC) prompt\n"
                       "• Temporarily exclude the install folder from antivirus / Controlled Folder Access\n"
                       "• Or install to a folder your account can write to (Options)\n"
-                      "• If it still fails when elevated: reboot, then install before opening SumatraPDF\n\n"
+                      "• If it still fails when elevated: reboot, then install before opening SteadfastPDF\n\n"
                       "The installer keeps retrying every few seconds. Click Abort to cancel.\n\n"
                       "More help: <a href=\"%s\">Installation documentation</a>")
                        .s,
@@ -585,11 +585,11 @@ static TempStr FormatMoveAsideDialogContentTemp(Str fileName, Str path) {
                   "Common causes:\n"
                   "• Windows Search Indexer (loads PdfFilter.dll for PDF search)\n"
                   "• File Explorer PDF preview (loads PdfPreview.dll / libsumatrapdf.dll)\n"
-                  "• Another SumatraPDF window or PDF application\n\n"
+                  "• Another SteadfastPDF window or PDF application\n\n"
                   "What to try:\n"
                   "• Close Explorer windows that show a PDF preview pane\n"
                   "• Stop the \"Windows Search\" service temporarily (services.msc)\n"
-                  "• Close all SumatraPDF and other PDF apps\n\n"
+                  "• Close all SteadfastPDF and other PDF apps\n\n"
                   "The installer keeps retrying every few seconds. Click Abort to cancel.\n\n"
                   "More help: <a href=\"%s\">Installation documentation</a>")
                    .s,
@@ -703,7 +703,7 @@ static bool ShowMoveAsideBlockedDialog(Str path, Str copyPath, Str fileName) {
     }
     cfg.cbSize = sizeof(cfg);
     cfg.hwndParent = gWnd ? gWnd->hwnd : nullptr;
-    cfg.pszWindowTitle = L"SumatraPDF";
+    cfg.pszWindowTitle = L"SteadfastPDF";
     cfg.pszMainInstruction = CWStrTemp(fmt(Tr("Cannot update %s").s, fileName));
     cfg.pszContent = CWStrTemp(content);
     cfg.dwFlags = (TASKDIALOG_FLAGS)flags;
@@ -1235,7 +1235,7 @@ static HRESULT CALLBACK InstallationFailedDialogCallback(HWND /*hwnd*/, UINT msg
         case TDN_BUTTON_CLICKED:
             if ((int)wParam == kBtnIdShowInstallLog) {
                 Str logText = gLogBuf ? ToStr(*gLogBuf) : StrL("(no log available)");
-                ShowTextInWindowDialog(Tr("SumatraPDF installation log"), logText);
+                ShowTextInWindowDialog(Tr("SteadfastPDF installation log"), logText);
                 return S_FALSE; // keep TaskDialog open
             }
             break;
@@ -1265,7 +1265,7 @@ static void ShowInstallationFailedUi(HWND hwndParent) {
     }
     dialogConfig.cbSize = sizeof(TASKDIALOGCONFIG);
     dialogConfig.hwndParent = hwndParent;
-    dialogConfig.pszWindowTitle = L"SumatraPDF";
+    dialogConfig.pszWindowTitle = L"SteadfastPDF";
     dialogConfig.pszMainInstruction = L"Installation failed";
     dialogConfig.pszContent = CWStrTemp(content);
     dialogConfig.nDefaultButton = IDOK;
@@ -1310,10 +1310,10 @@ static void OnInstallationFinished(Flags* cli) {
     DeleteWnd(&gWnd->progressBar);
     auto isRtl = IsUIRtl();
     if (!cli->fastInstall && !cli->installFromPortable) {
-        gWnd->btnRunSumatra = CreateDefaultButton(gWnd->hwnd, Tr("Start SumatraPDF"), isRtl);
+        gWnd->btnRunSumatra = CreateDefaultButton(gWnd->hwnd, Tr("Start SteadfastPDF"), isRtl);
         gWnd->btnRunSumatra->onClick = MkFunc0Void(OnButtonStartSumatra);
     }
-    SetMsg(Tr("Thank you! SumatraPDF has been installed."), kColorMsgOk);
+    SetMsg(Tr("Thank you! SteadfastPDF has been installed."), kColorMsgOk);
     gMsgError = gFirstError;
     HwndRepaintNow(gWnd->hwnd);
 
@@ -1501,7 +1501,7 @@ static void OnButtonBrowse(InstallerWnd* wnd) {
         installDir = path::GetDirTemp(installDir);
     }
 
-    auto caption = Tr("Select the folder where SumatraPDF should be installed:");
+    auto caption = Tr("Select the folder where SteadfastPDF should be installed:");
     TempStr installPath = BrowseForFolderTemp(wnd->hwnd, installDir, caption);
     if (len(installPath) == 0) {
         HwndSetFocus(wnd->btnBrowseDir->hwnd);
@@ -1610,7 +1610,7 @@ static void CreateInstallerWindowControls(InstallerWnd* wnd, Flags* cli) {
     wnd->editInstallationDir->SetText(cli->installDir);
 
     wnd->staticInstDir = NewVirtText({
-        .s = Tr("Install SumatraPDF in &folder:"),
+        .s = Tr("Install SteadfastPDF in &folder:"),
         .font = GetDefaultGuiFont(),
         .textColor = kColBlack,
         .isRtl = IsUIRtl(),
@@ -1785,7 +1785,7 @@ static bool CreateInstallerWnd(Flags* cli) {
         RegisterClassExW(&wcex);
     }
 
-    TempStr title = fmt(Tr("SumatraPDF %s Installer").s, StrL(CURR_VERSION_STRA));
+    TempStr title = fmt(Tr("SteadfastPDF %s Installer").s, StrL(CURR_VERSION_STRA));
     DWORD exStyle = 0;
     if (trans::IsCurrLangRtl()) {
         exStyle = WS_EX_LAYOUTRTL;
@@ -1811,7 +1811,7 @@ static bool CreateInstallerWnd(Flags* cli) {
 }
 
 static bool CreateInstallerWindow(Flags* cli) {
-    gDefaultMsg = Tr("Thank you for choosing SumatraPDF!");
+    gDefaultMsg = Tr("Thank you for choosing SteadfastPDF!");
     if (!CreateInstallerWnd(cli)) {
         return false;
     }
@@ -2000,7 +2000,7 @@ static bool EnsureEnoughDiskSpaceForInstall(Str installDir, const lzma::SimpleAr
     }
     int freeMb = (int)(freeBytes / (1024ull * 1024ull));
     int needMb = (int)((need + (1024ll * 1024) - 1) / (1024ll * 1024));
-    NotifyFailed(fmt(Tr("Not enough free disk space to install SumatraPDF.\n\n"
+    NotifyFailed(fmt(Tr("Not enough free disk space to install SteadfastPDF.\n\n"
                         "Required: about %d MB free\nAvailable: %d MB\n\n"
                         "Free up space on this drive and try again.")
                          .s,
@@ -2080,10 +2080,10 @@ static bool ShouldInstallMismatchedArch(HWND hwndParent) {
         flags |= TDF_RTL_LAYOUT;
     }
     dialogConfig.cbSize = sizeof(TASKDIALOGCONFIG);
-    s = Tr("Installing 32-bit SumatraPDF on 64-bit OS");
+    s = Tr("Installing 32-bit SteadfastPDF on 64-bit OS");
     dialogConfig.pszWindowTitle = CWStrTemp(s);
     // dialogConfig.pszMainInstruction = mainInstr;
-    s = Tr("You're installing 32-bit SumatraPDF on 64-bit OS.\nWould you like to download\n64-bit version?");
+    s = Tr("You're installing 32-bit SteadfastPDF on 64-bit OS.\nWould you like to download\n64-bit version?");
     dialogConfig.pszContent = CWStrTemp(s);
     dialogConfig.nDefaultButton = kBtnIdContinue;
     dialogConfig.dwFlags = (TASKDIALOG_FLAGS)flags;
