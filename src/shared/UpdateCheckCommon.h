@@ -7,6 +7,7 @@ struct UpdateInfo;
 extern UpdateInfo* gPendingUpdate;
 static const Str kExpectedDlHost = StrL("https://github.com/Alsweider/SteadfastPDF/releases/");
 bool IsTrustedUpdateDlUrl(Str dlURL);
+bool ParseSha256Digest(Str digest, Str* hexOut);
 TempStr NoLinkMarkupTemp(Str s);
 void BuildUpdateURL(str::Builder& url, Str baseURL, UpdateCheck updateCheckType);
 
