@@ -212,8 +212,7 @@ static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease&
     }
     bool hasTrustedAsset = str::StartsWith(candidate.assetUrl,
                                            StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/")) &&
-                           str::StartsWith(candidate.digest, StrL("sha256:")) &&
-                           len(candidate.digest) == (int)len(StrL("sha256:")) + 64;
+                           ParseSha256Digest(candidate.digest, nullptr);
     if (best.versionKey && CompareProgramVersion(key, best.versionKey) <= 0) {
         return;
     }
