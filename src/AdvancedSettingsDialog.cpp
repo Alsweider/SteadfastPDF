@@ -1822,7 +1822,7 @@ static void CloseRestrictedUseWnd(WindowBase::CloseEvent*) {
 
 void ShowConfigureRestrictedUseDialog(MainWindow* win) {
     if (!CanWriteRestrictedUseConfig()) {
-        Str msg = Tr("SumatraPDF cannot create files in its installation folder.");
+        Str msg = Tr("SteadfastPDF cannot create files in its installation folder.");
         if (!IsProcessRunningElevated()) {
             int res = MsgBox(win ? win->hwndFrame : nullptr, Tr("Administrator access is required. Restart elevated?"),
                              Tr("Configure Restricted Use"), MB_YESNO | MB_ICONERROR);
