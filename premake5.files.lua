@@ -513,6 +513,7 @@ function sumatrapdf_files()
     "Translations.*",
     "Uninstaller.cpp",
     "UpdateCheck.*",
+    "GitHubReleaseParser.cpp",
     "UpdateCheckCommon.*",
     "UpdateTemp.*",
     "Version.h",
