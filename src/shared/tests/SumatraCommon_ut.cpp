@@ -171,6 +171,16 @@ void OpenDdeCmdTest() {
 }
 
 void UpdateCheckDecisionTest() {
+    Str sha256Hex;
+    utassert(ParseSha256Digest(StrL("sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"),
+                               &sha256Hex));
+    utassert(str::Eq(sha256Hex, StrL("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")));
+    utassert(ParseSha256Digest(StrL("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"),
+                               &sha256Hex));
+    utassert(!ParseSha256Digest(StrL("sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg"),
+                                &sha256Hex));
+    utassert(!ParseSha256Digest(StrL("sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde"),
+                                &sha256Hex));
     UpdateCheckFacts busy;
     busy.inProgress = true;
     busy.userInitiated = true;
