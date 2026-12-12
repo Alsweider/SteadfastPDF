@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       mac_run_id:
-        description: macOS release workflow run containing the x64 package (ARM64 is included if available)
+        description: macOS release workflow run containing both x64 and ARM64 packages
         required: true
         type: string
 
@@ -42,13 +42,16 @@ jobs:
           BUILD="$(gh api "repos/$REPOSITORY/actions/runs/$BUILD_RUN_ID")"
           MAC="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID")"
 
+          test "$(jq -r .name <<<"$BUILD")" = "Build"
           test "$(jq -r .event <<<"$BUILD")" = "push"
           test "$(jq -r .head_branch <<<"$BUILD")" = "$TAG"
           test "$(jq -r .conclusion <<<"$BUILD")" = "success"
 
+          test "$(jq -r .name <<<"$MAC")" = "macOS release build"
           test "$(jq -r .event <<<"$MAC")" = "push"
           test "$(jq -r .head_branch <<<"$MAC")" = "$TAG"
           test "$(jq -r .head_sha <<<"$MAC")" = "$(jq -r .head_sha <<<"$BUILD")"
+          test "$(jq -r .conclusion <<<"$MAC")" = "success"
 
           JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID/jobs")"
           jq -e '.jobs[] | select(.name == "macOS NG x64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
