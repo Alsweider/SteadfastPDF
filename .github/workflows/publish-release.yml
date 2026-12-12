@@ -42,7 +42,7 @@ jobs:
 
           BUILD_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/build.yml/runs?event=push&head_sha=$TAG_COMMIT&per_page=100")"
           BUILD_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and .status == "completed" and .conclusion == "success")][0].id // empty' <<<"$BUILD_RUNS")"
-          MAC_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/mac-release.yml/runs?event=push&branch=$TAG&per_page=100")"
+          MAC_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/mac-release.yml/runs?event=push&head_sha=$TAG_COMMIT&per_page=100")"
           MAC_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and .status == "completed" and .conclusion == "success")][0].id // empty' <<<"$MAC_RUNS")"
 
           JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID/jobs")"
