@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 import { $ } from "bun";
 import { clearDirPreserveSettings } from "./clean";
 import { ensureNinja, ninjaDir, ninjaToRoot } from "./ninja";
-import { detectVisualStudio2022, runLogged } from "./util";
+import { detectVisualStudio2022, getGitSha1, msbuildDefinesArg, runLogged, steadfastVersionDefines } from "./util";
 
 type BuildMode = "windows" | "all" | "smoke" | "ci" | "daily" | "codeql" | "build-no";
 type Config = "debug" | "release" | "profile";
@@ -39,6 +39,7 @@ Other:
 
 General options:
   -clean                  Clean the selected output directory first
+  STEADFASTPDF_VERSION    Optional release version, e.g. 0.1.0-alpha.3 or 0.1.0 (MSBuild only)
   -ninja                  Use Ninja instead of MSBuild
   -msbuild                Use MSBuild (the default)
   -32                     Select Win32 (valid only with Windows -rel)
@@ -165,13 +166,20 @@ function formatElapsed(ms: number): string {
   return `${minutes}m ${seconds % 60}s`;
 }
 
-async function buildApp(msbuildPath: string, configName: string, platform: string, target: string): Promise<void> {
+async function buildApp(
+  msbuildPath: string,
+  configName: string,
+  platform: string,
+  target: string,
+  definesArg?: string,
+): Promise<void> {
   const targets = ["PdfFilter", "PdfPreview", "sumatrapdf-tool", target];
   for (const name of targets) {
     await runLogged(msbuildPath, [
       String.raw`vs2022\SumatraPDF.sln`,
       `/t:${name}`,
       `/p:Configuration=${configName};Platform=${platform}`,
+      ...(definesArg ? [definesArg] : []),
       "/m",
     ]);
   }
@@ -195,14 +203,22 @@ async function buildWindows(config: Config, win32: boolean, clean: boolean, ninj
   const platform = win32 ? "Win32" : "x64";
   const outDir = join("out", windowsOutDir(config, win32));
   console.log(`${configName} ${platform} build`);
+  const versionDefines = steadfastVersionDefines();
+  if (ninja && versionDefines) {
+    throw new Error("STEADFASTPDF_VERSION builds currently require MSBuild; Ninja does not pass release version defines");
+  }
   if (clean) clearDirPreserveSettings(outDir);
   if (ninja) {
     await buildNinja([join(ninjaToRoot, outDir, "SumatraPDF.exe")]);
   } else {
     const { msbuildPath } = detectVisualStudio2022();
-    await buildApp(msbuildPath, configName, platform, "SumatraPDF");
+    const definesArg = versionDefines
+      ? msbuildDefinesArg({ ...versionDefines, GIT_COMMIT_ID: await getGitSha1() })
+      : undefined;
+    await buildApp(msbuildPath, configName, platform, "SumatraPDF", definesArg);
   }
-  printBinaries(outDir, new Set(["SumatraPDF.exe"]));
+  stageSteadfastExe(outDir);
+  printBinaries(outDir, new Set(["SumatraPDF.exe", "SteadfastPDF.exe"]));
 }
 
 async function buildNinja(targets: string[]): Promise<void> {
@@ -211,10 +227,15 @@ async function buildNinja(targets: string[]): Promise<void> {
   await runLogged("ninja", ["-C", ninjaDir, "-j", `${jobs}`, ...targets]);
 }
 
+function stageSteadfastExe(dir: string): void {
+  copyFileSync(join(dir, "SumatraPDF.exe"), join(dir, "SteadfastPDF.exe"));
+}
+
 function printBinaries(dir: string, targets: Set<string>): void {
   const paths: string[] = [];
   const dynamicFiles = new Set([
     "SumatraPDF.exe",
+    "SteadfastPDF.exe",
     "libsumatrapdf.dll",
     "PdfFilter.dll",
     "PdfPreview.dll",
@@ -228,7 +249,7 @@ function printBinaries(dir: string, targets: Set<string>): void {
         continue;
       }
       const relPath = relative(dir, entryPath).replaceAll("\\", "/");
-      const isDynamic = targets.has("SumatraPDF.exe") && dynamicFiles.has(relPath);
+      const isDynamic = (targets.has("SumatraPDF.exe") || targets.has("SteadfastPDF.exe")) && dynamicFiles.has(relPath);
       if (entry.isFile() && (targets.has(entry.name) || isDynamic)) {
         paths.push(entryPath);
       }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Types and globs the freedesktop database lacks but SumatraPDF opens.
+<!-- Types and globs the freedesktop database lacks but SteadfastPDF opens.
      Installed to /usr/share/mime/packages; existing types are merged. -->
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="application/x-zip-compressed-fb2">

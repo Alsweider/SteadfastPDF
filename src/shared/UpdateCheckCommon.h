@@ -5,10 +5,28 @@
 
 struct UpdateInfo;
 extern UpdateInfo* gPendingUpdate;
-static const Str kExpectedDlHost = StrL("https://www.sumatrapdfreader.org/");
+static const Str kExpectedDlHost = StrL("https://github.com/Alsweider/SteadfastPDF/releases/");
 bool IsTrustedUpdateDlUrl(Str dlURL);
+inline bool ParseSha256Digest(Str digest, Str* hexOut) {
+    Str prefix = StrL("sha256:");
+    if (str::StartsWith(digest, prefix)) {
+        digest = Str(digest.s + len(prefix), len(digest) - len(prefix));
+    }
+    if (len(digest) != 64) {
+        return false;
+    }
+    for (int i = 0; i < len(digest); i++) {
+        if (str::HexDigitVal(digest.s[i]) < 0) {
+            return false;
+        }
+    }
+    if (hexOut) {
+        *hexOut = digest;
+    }
+    return true;
+}
 TempStr NoLinkMarkupTemp(Str s);
-void BuildUpdateURL(str::Builder& url, Str baseURL, UpdateCheck updateCheckType);
+void BuildUpdateURL(str::Builder& url, Str baseURL);
 
 enum class UpdateCheckChoice : u8 {
     Skip = 0,
@@ -90,7 +108,6 @@ void LinuxDeleteUpdateDownload(Str path);
 
 #if OS_DARWIN
 // ng: UpdateSelf_mac.mm
-TempStr MacMachineIdHashTemp();
 TempStr MacUpdateZipPathTemp();
 bool MacCanUpdateSelf();
 bool MacInstallUpdateZip(Str zipPath);
@@ -140,4 +157,4 @@ struct UpdateInfo {
 };
 
 UpdateInfo* ParseUpdateInfo(Str d);
-UpdateInfo* ParseGitHubReleaseInfo(Str d);
+UpdateInfo* ParseGitHubReleaseInfo(Str d, Str expectedAssetName = {}, bool includePrereleases = true);

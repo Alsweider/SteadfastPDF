@@ -10,7 +10,7 @@
 //   bun cmd/ng-build.ts -dbg -clean -v        # wipe output dir first, echo commands
 //   bun cmd/ng-build.ts -all -rel             # every target for this platform
 
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { cpus } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { emsdkRoots, findToolchain, hostPlatform, type Platform } from "./helper/ng-toolchain";
@@ -56,8 +56,9 @@ Options:
   -v                echo every compiler and linker command
   -h | -help        this text
 
-Optional environment variable SENDMEAFILE_UPLOAD_KEY_XOR takes the key bytes
-XORed with 0x5a and hex encoded.
+Optional environment variables:
+  STEADFASTPDF_VERSION   Release version, e.g. 0.1.0-alpha.3 or 0.1.0
+  SENDMEAFILE_UPLOAD_KEY_XOR  Key bytes XORed with 0x5a and hex encoded.
 
 Targets (default: ${defaultTarget}):`;
 
@@ -297,6 +298,12 @@ async function main(): Promise<void> {
       }
     }
   }
+  if (plat === "win" && targets.some((t) => t.name === defaultTarget)) {
+    const steadfastExe = join(dirname(last), "SteadfastPDF.exe");
+    copyFileSync(last, steadfastExe);
+    console.log(`staged ${relative(root, steadfastExe)}`);
+  }
+
   console.log(`done in ${((performance.now() - started) / 1000).toFixed(1)} s`);
 
   if (opts.run && targets[0]!.kind !== "staticlib") {

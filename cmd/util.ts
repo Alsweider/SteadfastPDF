@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, dirname, extname, resolve } from "node:path";
+import { steadfastVersion } from "./helper/steadfast-version";
 
 // user docs live in the sumatra-website repo, checked out next to this one
 export const websiteDir = resolve(import.meta.dir, "..", "..", "hack", "webapps", "sumatra-website");
@@ -219,13 +220,28 @@ export async function runLogged(cmd: string, args: string[], cwd?: string): Prom
 // src/shared/Version.h) to the projects calling build_defines() in premake5.lua
 // e.g. /p:SumatraBuildDefines=GIT_COMMIT_ID=70cdc0%3BPRE_RELEASE_VER=10175
 export function msbuildDefinesArg(defines: Record<string, string>): string {
-  const pairs = Object.entries(defines).map(([name, value]) => `${name}=${value}`);
-  // %3B: a raw ";" would start the next msbuild property
+  const pairs = Object.entries(defines).map(([name, value]) => `${name}=${value.replace(/,/g, "%2C")}`);
+  // MSBuild treats raw commas and semicolons as property separators.
+  // Escape both so values such as 0,1,0,3 remain a single define.
   return "/p:SumatraBuildDefines=" + pairs.join("%3B");
 }
 
 export function preReleaseDefines(sha1: string, preRelVer: string): Record<string, string> {
   return { GIT_COMMIT_ID: sha1, PRE_RELEASE_VER: preRelVer };
+}
+
+export function steadfastVersionDefines(): Record<string, string> | undefined {
+  const version = steadfastVersion();
+  if (!version) return undefined;
+  const defines: Record<string, string> = {
+    STEADFAST_VERSION: version.version,
+    STEADFAST_VERSION_KEY: version.versionKey,
+    STEADFAST_VERSION_RESOURCE: version.resourceVersion,
+  };
+  if (version.isPrerelease) {
+    defines.STEADFAST_VERSION_PRERELEASE = "1";
+  }
+  return defines;
 }
 
 export function findClangFormat(): string {

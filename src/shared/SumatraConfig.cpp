@@ -10,7 +10,7 @@
 bool gIsDebugBuild = IS_DEBUG;
 bool gIsAsanBuild = IS_ASAN;
 
-#ifdef PRE_RELEASE_VER
+#if defined(PRE_RELEASE_VER) || defined(STEADFAST_VERSION_PRERELEASE)
 bool gIsPreReleaseBuild = true;
 #else
 bool gIsPreReleaseBuild = false;
@@ -38,6 +38,11 @@ TempStr BuiltOnDate() {
 }
 
 Str currentVersion = Str(CURR_VERSION_STRA);
+#ifdef STEADFAST_VERSION_KEY
+Str currentVersionKey = Str(QM(STEADFAST_VERSION_KEY));
+#else
+Str currentVersionKey;
+#endif
 
 #ifdef GIT_COMMIT_ID
 Str gitCommitId = Str(QM(GIT_COMMIT_ID));

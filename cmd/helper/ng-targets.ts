@@ -1369,6 +1369,7 @@ export const targets: Target[] = [
     sources: [
       "src/ng/tools/test_util.cpp",
       "src/ng/tools/AppStubs.cpp",
+      "src/ng/GitHubReleaseParser.cpp",
       "src/ng/gui/BrowserViewNoOp.cpp",
       "src/ng/base/tests/*.cpp",
       "src/ng/tests/*.cpp",
@@ -1675,6 +1676,7 @@ export const targets: Target[] = [
       "src/ng/HangDetector.cpp",
       "src/ng/ExplorerQuickLook.cpp",
       "src/ng/UpdateCheck.cpp",
+      "src/ng/GitHubReleaseParser.cpp",
       "src/ng/UpdateCheckCommon.cpp",
       "src/ng/UpdateSelf_mac.mm",
       "src/ng/UpdateSelf_linux.cpp",

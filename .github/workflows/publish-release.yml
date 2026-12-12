@@ -1,0 +1,132 @@
+name: Publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag, e.g. v0.1.0-alpha.3
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    name: Assemble and publish release
+    # Release workflow_dispatch must be started from the default branch.
+    if: github.ref == 'refs/heads/steadfastpdf'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Validate tag and source workflow runs
+        id: validate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?$ ]]
+
+          TAG_REF="$(gh api "repos/$REPOSITORY/git/ref/tags/$TAG")"
+          TAG_OBJECT_SHA="$(jq -r .object.sha <<<"$TAG_REF")"
+          TAG_OBJECT_TYPE="$(jq -r .object.type <<<"$TAG_REF")"
+          if [[ "$TAG_OBJECT_TYPE" == "tag" ]]; then
+            TAG_OBJECT="$(gh api "repos/$REPOSITORY/git/tags/$TAG_OBJECT_SHA")"
+            test "$(jq -r .object.type <<<"$TAG_OBJECT")" = "commit"
+            TAG_COMMIT="$(jq -r .object.sha <<<"$TAG_OBJECT")"
+          else
+            test "$TAG_OBJECT_TYPE" = "commit"
+            TAG_COMMIT="$TAG_OBJECT_SHA"
+          fi
+
+          # A release tag must identify a commit already contained in the default branch.
+          MAIN_COMMIT="$(gh api "repos/$REPOSITORY/branches/steadfastpdf" --jq .commit.sha)"
+          COMPARE="$(gh api "repos/$REPOSITORY/compare/$TAG_COMMIT...$MAIN_COMMIT")"
+          COMPARE_STATUS="$(jq -r .status <<<"$COMPARE")"
+          if [[ "$COMPARE_STATUS" != "ahead" && "$COMPARE_STATUS" != "identical" ]]; then
+            echo "Release tag $TAG does not point to a commit contained in steadfastpdf"
+            exit 1
+          fi
+
+          BUILD_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/build.yml/runs?event=push&head_sha=$TAG_COMMIT&per_page=100")"
+          BUILD_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and .status == "completed" and .conclusion == "success")][0].id // empty' <<<"$BUILD_RUNS")" || {
+            echo "No successful build run matched tag '$TAG' at commit $TAG_COMMIT."
+            echo "Available push runs for this commit (id, head_branch, status, conclusion):"
+            jq -r '.workflow_runs[] | [.id, (.head_branch // "<null>"), .status, (.conclusion // "<none>")] | @tsv' <<<"$BUILD_RUNS"
+            exit 1
+          }
+          BUILD_JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$BUILD_RUN_ID/jobs")"
+          for job in "Build" "Windows ng x64 release" "Linux NG x86_64 release" "Classic semantic-version release build"; do
+            jq -e --arg name "$job" '.jobs[] | select(.name == $name and .conclusion == "success")' <<<"$BUILD_JOBS" >/dev/null
+          done
+
+          MAC_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/mac-release.yml/runs?event=push&head_sha=$TAG_COMMIT&per_page=100")"
+          MAC_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and .status == "completed" and .conclusion == "success")][0].id // empty' <<<"$MAC_RUNS")" || {
+            echo "No successful macOS build run matched tag '$TAG' at commit $TAG_COMMIT."
+            echo "Available push runs for this commit (id, head_branch, status, conclusion):"
+            jq -r '.workflow_runs[] | [.id, (.head_branch // "<null>"), .status, (.conclusion // "<none>")] | @tsv' <<<"$MAC_RUNS"
+            exit 1
+          }
+
+          JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID/jobs")"
+          jq -e '.jobs[] | select(.name == "macOS NG x64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
+          jq -e '.jobs[] | select(.name == "macOS NG arm64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
+
+          echo "build_run_id=$BUILD_RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "mac_run_id=$MAC_RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "Validated release tag $TAG at commit $TAG_COMMIT using build run $BUILD_RUN_ID and macOS run $MAC_RUN_ID"
+
+      - name: Download Windows and Linux packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.validate.outputs.build_run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          for name in SteadfastPDF-Classic-64 SteadfastPDF-NG-64 SteadfastPDF-NG-Linux-x64; do
+            gh run download "$RUN_ID" --repo "$REPOSITORY" --name "$name" --dir "release-assets/$name"
+            find "release-assets/$name" -maxdepth 1 -type f -print
+          done
+
+      - name: Download macOS packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.validate.outputs.mac_run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-x64 --dir release-assets/macOS-x64
+          gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-arm64 --dir release-assets/macOS-arm64
+
+      - name: Verify release assets
+        run: |
+          set -euo pipefail
+          required=(
+            release-assets/SteadfastPDF-Classic-64/SteadfastPDF-Classic-64.zip
+            release-assets/SteadfastPDF-NG-64/SteadfastPDF-NG-64.zip
+            release-assets/SteadfastPDF-NG-Linux-x64/SteadfastPDF-NG-Linux-x64.tar.xz
+            release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip
+            release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip
+          )
+          for file in "${required[@]}"; do
+            test -s "$file" || { echo "Missing required release asset: $file"; exit 1; }
+            sha256sum "$file"
+          done
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          args=(--repo "$REPOSITORY" --verify-tag --generate-notes)
+          if [[ "$TAG" == *-alpha.* ]]; then
+            args+=(--prerelease)
+          fi
+          mapfile -t files < <(find release-assets -type f \( -name '*.zip' -o -name '*.tar.xz' \) -print | sort)
+          gh release create "$TAG" "${files[@]}" "${args[@]}"

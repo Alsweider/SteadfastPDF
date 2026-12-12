@@ -16557,7 +16557,7 @@ Windows Application Control blocked the file (WDAC, AppLocker, or Smart App Cont
 
 Try:
 • Settings → Privacy & security → Windows Security → App & browser control: check Smart App Control and reputation-based protection
-• If this is a work or school PC, ask IT to allowlist SumatraPDF.exe and libsumatrapdf.dll
+• If this is a work or school PC, ask IT to allowlist SteadfastPDF.exe and libsumatrapdf.dll
 • Unblock the files (right-click → Properties → Unblock) if they show "downloaded from the Internet"
 • Move the portable folder out of Downloads and try again, or install from the official website
 
@@ -16814,7 +16814,7 @@ static i64 GetDirLastActivityAgeSec(Str dirPath, const ULARGE_INTEGER& now) {
 
 // delete stale build dirs and legacy top-level dirs from previous layouts
 // PdfPreview.dll writes one log per preview-host session when logging is enabled
-// but, being a restricted shell host, doesn't prune them -- so SumatraPDF.exe
+// but, being a restricted shell host, doesn't prune them -- so SteadfastPDF.exe
 // keeps only the newest `keep` here (the logs live in our per-build data dir).
 struct PreviewLogFile {
     Str path;
@@ -17119,7 +17119,7 @@ static SeqStrings gToolNames =
 constexpr int kNoMutool = -1234321; // arbitrary negative value that won't collide with any mutool exit code
 
 // Returns the index into gToolNames if the command line invokes one of the
-// mupdf-derived command-line tools (e.g. `SumatraPDF.exe info file.pdf`), else
+// mupdf-derived command-line tools (e.g. `SteadfastPDF.exe info file.pdf`), else
 // -1. CommandLineToArgvW always returns the program path as argv[0], so the tool
 // name (if any) is argv[1]. This must not depend on how the exe path was spelled
 // on the command line (absolute, relative, short, just the name via PATH).
@@ -17199,7 +17199,7 @@ static WStr SkipFirstArg(WStr cmdLine) {
 // our standard handles, so console output and redirection (`> out.txt`, `| more`)
 // keep working. Returns the child's exit code, or kNoMutool when delegation
 // doesn't apply (the caller then runs the tool in-process). The static
-// SumatraPDF.exe (no embedded resources) always runs the tool in-process.
+// SteadfastPDF.exe (no embedded resources) always runs the tool in-process.
 static int MaybeDelegateToToolExe() {
     // the tool runs us: delegating back to it would loop
     if (gDrivenByTool || !HasEmbeddedLibsumatrapdf()) {
@@ -17292,11 +17292,11 @@ static int MaybeRunMutool() {
             // here) to the inherited stderr handle so it survives the bad pipe.
             if (WasLaunchedByPowershellWithPipeRedirect()) {
                 static Str msg = StrL(R"(SumatraPDF: command-line tools don't work when their output is redirected by
-PowerShell (e.g. `SumatraPDF.exe info file.pdf > out.txt` or `... | more`).
+PowerShell (e.g. `SteadfastPDF.exe info file.pdf > out.txt` or `... | more`).
 PowerShell pipes a GUI app's output through a pipe that drops the data.
 
 Run the command from cmd.exe instead, e.g.:
-    cmd /c "SumatraPDF.exe info file.pdf > out.txt"
+    cmd /c "SteadfastPDF.exe info file.pdf > out.txt"
 )");
                 HANDLE hErr = GetStdHandle(STD_ERROR_HANDLE);
                 if (hErr && hErr != INVALID_HANDLE_VALUE) {
@@ -17436,9 +17436,10 @@ static void ShowCrashHandlerMessage() {
 }
 
 #if IS_DEBUG
+// Local-only endpoint for developer tests; release builds have no upload URL.
 #define kMinidumpSubmitUrl "http://127.0.0.1:9321/app/sumatrapdf/uploadminidump"
 #else
-#define kMinidumpSubmitUrl "https://www.sumatrapdfreader.org/app/sumatrapdf/uploadminidump"
+#define kMinidumpSubmitUrl ""
 #endif
 
 // Message from MuPDF's uncaught-throw abort (error.c). Looked up at crash time
@@ -17505,13 +17506,9 @@ static Str GetCrashComment(Arena* a, Str condStr, Str fileLine, bool isCrash) {
     return ToStr(b);
 }
 
-// the client info is the same as for the update check and doesn't change while
-// we run, so build the url now rather than at crash time
+// Release builds keep crash reports local. Debug builds may use the local test server.
 static TempStr BuildSubmitUrlTemp() {
-    str::Builder url(GetTempArena());
-    url.Append(StrL(kMinidumpSubmitUrl));
-    AppendClientInfoQuery(url);
-    return ToStr(url);
+    return str::DupTemp(StrL(kMinidumpSubmitUrl));
 }
 
 #define kOfficialSigner "Krzysztof Kowalczyk"
@@ -18072,7 +18069,7 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
     // which sumatrapdf-tool (a console front end) doesn't do
     if (gDrivenByTool) {
         fprintf(stderr, "sumatrapdf-tool: not a command-line operation, it would open a window\n");
-        fprintf(stderr, "run SumatraPDF.exe to view documents. Operations: the mupdf tools (draw, info, ...),\n");
+        fprintf(stderr, "run SteadfastPDF.exe to view documents. Operations: the mupdf tools (draw, info, ...),\n");
         fprintf(stderr, "cli <command>, -print-to, -dump-exif, ... (see SumatraPDF's command-line arguments)\n");
         goto Exit;
     }

@@ -2,6 +2,7 @@
 // the n-th further build of that day (26.10.03, 26.10.03.1, ...).
 // The build passes it to the compiler as defines; see src/ng/Version.h.
 import { join } from "node:path";
+import { steadfastVersion } from "./steadfast-version";
 
 export const maxRev = 9;
 
@@ -18,6 +19,8 @@ export type NgVersion = {
   rc: string;
   /** "" outside a git checkout */
   gitSha1: string;
+  /** Numeric key for comparing semantic release versions. */
+  versionKey?: string;
 };
 
 const root = join(import.meta.dir, "..", "..");
@@ -35,7 +38,21 @@ const memo = new Map<number, NgVersion>();
 export function ngVersion(rev = 0): NgVersion {
   let res = memo.get(rev);
   if (res) return res;
+  const release = steadfastVersion();
   const fixed = process.env[ngVerEnv];
+  if (release && fixed) {
+    throw new Error(`${ngVerEnv} and STEADFASTPDF_VERSION cannot be set together`);
+  }
+  if (release) {
+    res = {
+      ver: release.version,
+      rc: release.resourceVersion,
+      gitSha1: gitSha1(),
+      versionKey: release.versionKey,
+    };
+    memo.set(rev, res);
+    return res;
+  }
   if (fixed) {
     const m = verRx.exec(fixed);
     if (!m) throw new Error(`${ngVerEnv}=${fixed}: not yy.mm.dd[.n]`);
@@ -59,6 +76,10 @@ export function ngVersion(rev = 0): NgVersion {
 /** defines for SumatraConfig.cpp */
 export function versionDefines(v: NgVersion): string[] {
   const res = [`SUMATRA_VER=${v.ver}`];
+  if (v.versionKey) {
+    res.push(`STEADFAST_VERSION_KEY=${v.versionKey}`);
+    if (v.ver.includes("-alpha.")) res.push("STEADFAST_VERSION_PRERELEASE=1");
+  }
   if (v.gitSha1) res.push(`GIT_COMMIT_ID=${v.gitSha1}`);
   const key = process.env[uploadKeyEnv];
   if (key) {

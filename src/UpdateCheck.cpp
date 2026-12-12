@@ -33,7 +33,7 @@ static const Str kSteadfastReleaseBase = StrL("https://github.com/Alsweider/Stea
 
 // GitHub's release API includes prereleases and stable releases.
 static const Str updateInfoURLs[] = {
-    StrL("https://api.github.com/repos/Alsweider/SteadfastPDF/releases?per_page=30"),
+    StrL("https://api.github.com/repos/Alsweider/SteadfastPDF/releases?per_page=100"),
 };
 #define kWebisteDownloadPageURL "https://github.com/Alsweider/SteadfastPDF/releases/"
 
@@ -111,7 +111,9 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     auto mainInstr = Tr("New version available");
     auto ver = updateInfo->latestVer;
     auto fmtStr = Tr("You have version '%s' and version '%s' is available.\nDo you want to install the new version?");
-#ifdef PRE_RELEASE_VER
+#ifdef STEADFAST_VERSION
+    TempStr currentVer = fmt("v%s", Str(QM(STEADFAST_VERSION)));
+#elif defined(PRE_RELEASE_VER)
     TempStr currentVer = fmt("v%u.%u.%u-alpha.%u", CURR_VERSION_COMMA, PRE_RELEASE_VER);
 #else
     TempStr currentVer = fmt("v%u.%u.%u", CURR_VERSION_COMMA);
@@ -359,7 +361,9 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
 }
 
 static TempStr CurrentUpdateVersionKeyTemp() {
-#ifdef PRE_RELEASE_VER
+#ifdef STEADFAST_VERSION
+    return StrL(QM(STEADFAST_VERSION_KEY));
+#elif defined(PRE_RELEASE_VER)
     return fmt("%u.%u.%u.0.%u", CURR_VERSION_COMMA, PRE_RELEASE_VER);
 #else
     return fmt("%u.%u.%u.1.0", CURR_VERSION_COMMA);
@@ -510,7 +514,8 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
         return ERROR_WINHTTP_CONNECTION_ERROR;
     }
 
-    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data));
+    // Windows releases are ZIP archives; open the release page rather than treating one as an installer.
+    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), {}, gIsPreReleaseBuild);
     if (!updateInfo) {
         logf("ShowAutoUpdateDialog: ParseGitHubReleaseInfo() failed. URL: '%s'\nAuto update data:\n%s\n", url,
              ToStr(*data));
@@ -575,32 +580,6 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
     auto fn = MkFunc0<DownloadUpdateAsyncData>(DownloadUpdateAsync, fnData);
     RunAsync(fn, StrL("DownloadUpdateAsync"));
     return 0;
-}
-
-// Shared by update check and minidump upload: v, os, 64bit, arm, lang, webview, store, simd.
-void AppendClientInfoQuery(str::Builder& url) {
-    url.Append(StrL("?v="));
-    url.Append(StrL(UPDATE_CHECK_VERA));
-    TempStr osVerTemp = GetWindowsVerTemp();
-    url.Append(StrL("&os="));
-    url.Append(osVerTemp);
-    url.Append(StrL("&64bit="));
-    url.Append(Str(IsProcess64() ? "yes" : "no"));
-    url.Append(StrL("&arm="));
-    url.Append(Str(IsArmBuild() ? "yes" : "no"));
-    Str lang = trans::GetCurrentLangCode();
-    url.Append(StrL("&lang="));
-    url.Append(lang);
-    TempStr webView2ver = GetWebView2VersionTemp();
-    if (webView2ver) {
-        url.Append(StrL("&webview="));
-        url.Append(webView2ver);
-    }
-    if (gIsStoreBuild) {
-        url.Append(StrL("&store"));
-    }
-    url.Append(StrL("&simd="));
-    url.Append(Str(LatestSupportedSIMD().s));
 }
 
 struct UpdateCheckAsyncData {

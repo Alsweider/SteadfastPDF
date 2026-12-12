@@ -242,6 +242,7 @@ export const sharedFiles = [
   "src/shared/TipLink.h",
   "src/shared/ToolbarCommon.cpp",
   "src/shared/ToolbarCommon.h",
+  "src/shared/GitHubReleaseParser.cpp",
   "src/shared/UpdateCheckCommon.cpp",
   "src/shared/UpdateCheckCommon.h",
   "src/shared/tests/SumatraCommon_ut.cpp",

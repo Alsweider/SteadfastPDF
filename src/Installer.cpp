@@ -106,7 +106,7 @@ static Checkbox* CreateCheckbox(HWND hwndParent, Str s, bool isChecked) {
 static DWORD gLastWriteInstallerErr = 0;
 
 // Write a file during install/upgrade. libsumatrapdf.dll is often locked by
-// SumatraPDF.exe, dllhost/prevhost (preview), or PdfFilter; a plain
+// SteadfastPDF.exe, dllhost/prevhost (preview), or PdfFilter; a plain
 // CreateFile(CREATE_ALWAYS) then fails and leaves the old DLL (size mismatch
 // with the new exe). Retry: direct write, temp+rename, kill holders, delete.
 static bool WriteInstallerFileRobust(Str path, Str data) {
@@ -799,7 +799,7 @@ static void MoveAsideOrDeleteLegacyLibmupdf(Str installDir) {
     LogLastError();
 }
 
-// destDir\SumatraPDF.exe is the running installer (e.g. `./SumatraPDF.exe -x`
+// destDir\SteadfastPDF.exe is the running installer (e.g. `./SteadfastPDF.exe -x`
 // from the exe's own directory). Overwriting/renaming it is confusing and fails.
 static bool IsExtractingOverSelf(Str destDir) {
     TempStr dstExe = path::JoinTemp(destDir, Str(kExeName));
@@ -822,7 +822,7 @@ static bool PrepareInstallDirByRenaming(Str installDir, bool silent, bool skipEx
         }
     }
     // The exe itself: a just-killed (TerminateProcess is async) or relaunched
-    // instance can still map SumatraPDF.exe, which would make CopySelfToDir's
+    // instance can still map SteadfastPDF.exe, which would make CopySelfToDir's
     // overwrite fail with a sharing violation. Rename it aside too - renaming a
     // mapped image is allowed even though overwriting/deleting it is not.
     // Skip when -x extracts into this exe's own directory: we keep the running
@@ -838,7 +838,7 @@ static bool PrepareInstallDirByRenaming(Str installDir, bool silent, bool skipEx
 static void DeleteInstallCopyLeftovers(Str destDir) {
     static const Str kCopies[] = {
         StrL("libsumatrapdf.dll.copy"), StrL("libmupdf.dll.copy"),   StrL("PdfFilter.dll.copy"),
-        StrL("PdfPreview.dll.copy"),    StrL("SumatraPDF.exe.copy"),
+        StrL("PdfPreview.dll.copy"),    StrL("SteadfastPDF.exe.copy"),
     };
     for (Str name : kCopies) {
         TempStr copyPath = path::JoinTemp(destDir, name);
@@ -857,12 +857,12 @@ static void DeleteInstallCopyLeftovers(Str destDir) {
 }
 
 // After a failed upgrade that renamed install files to *.copy, put the previous
-// install back so the user is not left without SumatraPDF.exe / companion DLLs.
+// install back so the user is not left without SteadfastPDF.exe / companion DLLs.
 // Also undoes a partial PrepareInstallDirByRenaming when a later rename fails.
 static void RestoreInstallCopyFiles(Str installDir) {
     logf("RestoreInstallCopyFiles('%s')\n", installDir);
     static const Str kFiles[] = {
-        StrL("SumatraPDF.exe"), StrL("libsumatrapdf.dll"), StrL("PdfFilter.dll"),
+        StrL("SteadfastPDF.exe"), StrL("libsumatrapdf.dll"), StrL("PdfFilter.dll"),
         StrL("PdfPreview.dll"), StrL("libmupdf.dll"),
     };
     for (Str name : kFiles) {
@@ -2040,7 +2040,7 @@ bool ExtractInstallerFiles(Str dir) {
     }
 
     if (skipSelfExe) {
-        logf("ExtractInstallerFiles: dest is this exe's directory, not copying SumatraPDF.exe\n");
+        logf("ExtractInstallerFiles: dest is this exe's directory, not copying SteadfastPDF.exe\n");
     } else {
         ok = CopySelfToDir(dir);
         if (!ok) {

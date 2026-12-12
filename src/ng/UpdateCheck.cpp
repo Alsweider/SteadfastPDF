@@ -1,16 +1,14 @@
 /* Copyright 2022 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-// ng: orig's UpdateCheck.cpp. The download and the parsing are orig's; what
-// differs is the presentation (orig's three TaskDialogs are the port's
-// AlertDialog-backed MsgBox), and that off Windows the http get goes through
-// gpui (base's Http is winhttp) and there is no installer to run.
+// SteadfastPDF's NG updater reads GitHub release metadata. Windows and Linux
+// builds open the release page; macOS can download and install its matching zip.
 
 #include "gui/GpuiBridge.h"
 
 #include "base/UITask.h"
-#include "base/SquareTreeParser.h"
 #include "base/Http.h"
+#include "base/JsonParser.h"
 #include "base/File.h"
 #include "base/Crypto.h"
 #if OS_WIN
@@ -61,41 +59,16 @@ bool IsArmBuild() {
 }
 #endif
 
-// ng: each platform has its own builds and update info, uploaded to
-// software/sumatrapdfng/<platform>/ in R2, and its own update check url on
-// the website, which also counts that platform's checks apart from the rest.
-// Wasm has no builds of its own to offer and asks orig's release url.
-
-// clang-format off
-// tried in order; later entries are backups if earlier HTTP gets fail
-#if OS_WIN
+// All SteadfastPDF builds check the same GitHub releases. The selected asset
+// is platform-specific; builds without a self-installable asset open the
+// release page instead.
 static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/update-check-ng-win.txt"),
+    StrL("https://api.github.com/repos/Alsweider/SteadfastPDF/releases?per_page=100"),
 };
-#elif OS_DARWIN
-static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/update-check-ng-mac.txt"),
-};
-#elif OS_LINUX
-static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/update-check-ng-linux.txt"),
-};
-#else
-static const Str updateInfoURLs[] = {
-    StrL("https://www.sumatrapdfreader.org/update-check-rel.txt"),
-};
-#endif
 
 #ifndef kWebisteDownloadPageURL
-#if OS_LINUX
-#define kWebisteDownloadPageURL "https://www.sumatrapdfreader.org/linux/download-free-pdf-viewer"
-#elif OS_DARWIN
-#define kWebisteDownloadPageURL "https://www.sumatrapdfreader.org/mac/download-free-pdf-viewer"
-#else
-#define kWebisteDownloadPageURL "https://www.sumatrapdfreader.org/download"
+#define kWebisteDownloadPageURL "https://github.com/Alsweider/SteadfastPDF/releases/"
 #endif
-#endif
-// clang-format on
 
 // prevent multiple update tasks from happening simultaneously
 // (this might e.g. happen if a user checks manually very quickly after startup)
@@ -108,28 +81,6 @@ static bool gUpdateAutoInstall = false;
 
 // the bottom-left "update available" notification (with the download link)
 static Kind kNotifUpdateAvailable = "notifUpdateAvailable";
-
-/*
-The format of update information downloaded from the server:
-
-[SumatraPDF]
-Latest: 14276
-BuiltOn: 2026-08-21
-Installer64: https://www.sumatrapdfreader.org/dl/prerel/14276/SumatraPDF-prerel-64-install.exe
-...
-
-ng: Linux has no installer to run, so its info names what the browser should
-open instead:
-
-DownloadPage: https://www.sumatrapdfreader.org/dlng/linux/26.10.03/...
-
-A mac build replaces itself with the .zip of its architecture and opens the
-.dmg in the browser when it can't (see ParseUpdateInfo):
-
-ZipArm64: https://www.sumatrapdfreader.org/dlng/mac/26.10.03/SumatraPDF-mac-arm64.zip
-ZipArm64Sha256: <hex>
-DmgArm64: https://www.sumatrapdfreader.org/dlng/mac/26.10.03/SumatraPDF-mac-arm64.dmg
-*/
 
 static void OpenWebPage(Str url) {
     logf("UpdateCheck: opening '%s'\n", url);
@@ -144,7 +95,7 @@ bool StartInstallerAutoUpgrade(Str installerPath) {
     TempStr installerSigner = GetExecutableSignerTemp(installerPath);
     if (len(expectedSigner) == 0 || len(installerSigner) == 0 || !str::Eq(expectedSigner, installerSigner) ||
         !IsPEFileSigned(installerPath)) {
-        UpdateErrorSet(StrL("The downloaded installer isn't signed by the same publisher as this SumatraPDF."));
+        UpdateErrorSet(StrL("The downloaded installer isn't signed by the same publisher as this SteadfastPDF."));
         return false;
     }
     // orig asks the installer (IsOurExeInstalled()). Here "not portable" means installed.
@@ -164,7 +115,7 @@ static void ExitAfterStartingUpdater() {
 
 #elif OS_DARWIN
 
-// installerPath is the downloaded .zip of SumatraPDF.app
+// installerPath is the downloaded .zip of SteadfastPDF.app
 bool StartInstallerAutoUpgrade(Str installerPath) {
     return MacInstallUpdateZip(installerPath);
 }
@@ -254,11 +205,11 @@ static void ShowUpdateFailed(MainWindow* win, UpdateInfo* updateInfo) {
     }
     TempStr ver = updateInfo ? fmt(" %s", updateInfo->latestVer) : TempStr{};
     TempStr msg =
-        fmt("Couldn't update SumatraPDF to version%s.\n\n%s\n\nYou can download it from the website and "
+        fmt("Couldn't update SteadfastPDF to version%s.\n\n%s\n\nYou can download it from the website and "
             "install it yourself.",
             ver, gUpdateError);
     UpdateErrorClear();
-    MsgBoxLabeled(win, msg, Tr("SumatraPDF Update"), MbOkCancel | MbIconWarning, Tr("Download from website"),
+    MsgBoxLabeled(win, msg, Tr("SteadfastPDF Update"), MbOkCancel | MbIconWarning, Tr("Download from website"),
                   Tr("Close"), MkFunc1Void(OnUpdateFailedAnswer));
 }
 
@@ -289,7 +240,7 @@ static void PackageInstallFinish(PackageInstallData* d) {
         }
         // installed, but we couldn't restart: the next start is the new version
         if (win) {
-            ShowTemporaryNotification(win, Tr("The update is installed. Restart SumatraPDF to use it."),
+            ShowTemporaryNotification(win, Tr("The update is installed. Restart SteadfastPDF to use it."),
                                       kNotifNoTimeout);
         }
         return;
@@ -419,7 +370,7 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     // as orig's modal dialog: no other check starts until this is answered
     gUpdateCheckInProgress = true;
     uint flags = MbYesNo | MbIconInformation;
-    MsgBox(updateInfo->win, content, Tr("SumatraPDF Update"), flags,
+    MsgBox(updateInfo->win, content, Tr("SteadfastPDF Update"), flags,
            MkFunc1<UpdateInfo, int>(OnInstallAnswer, updateInfo));
 }
 
@@ -528,6 +479,11 @@ static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, con
     if (!ok || len(sha256) == 0) {
         return ok;
     }
+    Str expectedDigest;
+    if (!ParseSha256Digest(sha256, &expectedDigest)) {
+        UpdateErrorSet(StrL("The update has an invalid SHA-256 digest."));
+        return false;
+    }
     Str body = file::ReadFile(path);
     if (len(body) != d.nDownloaded) {
         str::Free(body);
@@ -538,8 +494,8 @@ static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, con
     CalcSHA2Digest(body, digest);
     str::Free(body);
     TempStr got = str::MemToHexTemp(Str((char*)digest, 32));
-    if (!str::EqI(got, sha256)) {
-        UpdateErrorSet(fmt("The download is damaged: its SHA-256 is %s, expected %s.", got, sha256));
+    if (!str::EqI(got, expectedDigest)) {
+        UpdateErrorSet(fmt("The download is damaged: its SHA-256 is %s, expected %s.", got, expectedDigest));
         return false;
     }
     return true;
@@ -698,14 +654,16 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
 }
 
 static bool ShouldDownloadUpdate(UpdateInfo* updateInfo) {
-#if OS_DARWIN
-    // a version not built for our architecture (yet)
-    if (len(updateInfo->dlURL) == 0) {
+    if (gIsStoreBuild || len(updateInfo->versionKey) == 0) {
         return false;
     }
-#endif
-    // a store build lets the store install updates
-    return ShouldOfferProgramUpdate(updateInfo->latestVer, currentVersion, gIsStoreBuild);
+    // Development builds have no comparable release key, so offer the latest
+    // published release. Tagged builds compare numeric keys, including alpha
+    // ordering, rather than the human-readable version strings.
+    if (len(currentVersionKey) == 0) {
+        return true;
+    }
+    return CompareProgramVersion(updateInfo->versionKey, currentVersionKey) > 0;
 }
 
 static void OnVisitWebsiteAnswer(int res) {
@@ -720,7 +678,7 @@ static void NotifySuspiciousUpdate(MainWindow* win, Str dlURL) {
         fmt("Suspicious update.\n\nDownload link should come from %s but is %s.\n\nVisit the website to download the "
             "latest version?",
             kExpectedDlHost, dlURL);
-    MsgBox(win, content, Tr("SumatraPDF Update"), MbYesNo | MbIconWarning, MkFunc1Void(OnVisitWebsiteAnswer));
+    MsgBox(win, content, Tr("SteadfastPDF Update"), MbYesNo | MbIconWarning, MkFunc1Void(OnVisitWebsiteAnswer));
 }
 
 // Shown only for a user-initiated update check that couldn't download/parse the
@@ -731,12 +689,8 @@ static void NotifyUpdateCheckFailed(MainWindow* win, DWORD err) {
     TempStr msg = fmt(Tr("Couldn't download update information (error %#x).").s, err);
     TempStr content = fmt("%s\n\n%s\n\n%s", Tr("Couldn't check for updates"), msg,
                           StrL("Visit the website to download the latest version?"));
-    MsgBox(win, content, Tr("SumatraPDF Update"), MbYesNo | MbIconWarning, MkFunc1Void(OnVisitWebsiteAnswer));
+    MsgBox(win, content, Tr("SteadfastPDF Update"), MbYesNo | MbIconWarning, MkFunc1Void(OnVisitWebsiteAnswer));
 }
-
-#if OS_LINUX
-static void PickLinuxPackage(UpdateInfo* updateInfo, Str data);
-#endif
 
 static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck updateCheckType) {
     Str url = rsp->url;
@@ -760,15 +714,17 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
         return 2;
     }
 
-    UpdateInfo* updateInfo = ParseUpdateInfo(ToStr(*data));
+    Str expectedAssetName{};
+#if OS_DARWIN
+    expectedAssetName = IsArmBuild() ? StrL("SteadfastPDF-NG-macOS-arm64.zip")
+                                     : StrL("SteadfastPDF-NG-macOS-x64.zip");
+#endif
+    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), expectedAssetName, gIsPreReleaseBuild || len(currentVersionKey) == 0);
     if (!updateInfo) {
-        logf("MaybeStartUpdateDownload: ParseUpdateInfo() failed. URL: '%s'\n", url);
+        logf("MaybeStartUpdateDownload: ParseGitHubReleaseInfo() failed. URL: '%s'\n", url);
         return 3;
     }
     updateInfo->win = win;
-#if OS_LINUX
-    PickLinuxPackage(updateInfo, ToStr(*data));
-#endif
 
     if (!ShouldDownloadUpdate(updateInfo)) {
         Str myVer = currentVersion;
@@ -810,7 +766,7 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
     }
 
     if (len(updateInfo->dlURL) == 0) {
-        // currently for release builds we don't set this and redirect to a website instead
+        // no self-installable asset: open the release page instead
         logf("MaybeStartUpdateDownload: didn't find download url\n");
         RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
         NotifyUserOfUpdate(updateInfo);
@@ -879,76 +835,13 @@ static TempStr OsNameTemp() {
     return len(id) > 0 ? id : StrL("linux");
 }
 
-// The package this build was installed from names its own update:
-// Package-<key> and its sha256 (UpdateSelf_linux.cpp). An AppImage, .deb,
-// .rpm or Arch package installs it; the rest open it in the browser. True
-// when it says which build it is.
-static bool PickSelfPackage(UpdateInfo* updateInfo, Str data) {
-    TempStr key;
-    LinuxPkgKind kind = LinuxSelfPackageKind(&key);
-    if (kind == LinuxPkgKind::None) {
-        return false;
-    }
-    if (kind == LinuxPkgKind::Aur) {
-        str::ReplaceWithCopy(&updateInfo->downloadPage, StrL("https://aur.archlinux.org/packages/sumatrapdf-bin"));
-        return true;
-    }
-    TempStr url;
-    TempStr sha256;
-    if (!FindLinuxPackage(data, key, &url, &sha256) || !IsTrustedUpdateDlUrl(url)) {
-        logf("PickSelfPackage: no package for '%s'\n", key);
-        return true;
-    }
-    str::ReplaceWithCopy(&updateInfo->downloadPage, url);
-    // installing needs the sha256 to check the download against
-    if (LinuxPkgInstallsItself(kind) && len(sha256) == 64 && LinuxCanInstallUpdate(kind)) {
-        str::ReplaceWithCopy(&updateInfo->dlURL, url);
-        str::ReplaceWithCopy(&updateInfo->dlSha256, sha256);
-        updateInfo->linuxPkgKind = kind;
-    }
-    logf("PickSelfPackage: '%s' kind %d: '%s', installs: %d\n", key, (int)kind, url, len(updateInfo->dlURL) > 0);
-    return true;
-}
-
-// Opens this distro's package instead of DownloadPage (the list of all) when
-// the update info has one, e.g. "Package-ubuntu24.04-x86_64: <.deb url>".
-// A rolling release has no VERSION_ID: "Package-arch-x86_64".
-static void PickLinuxPackage(UpdateInfo* updateInfo, Str data) {
-    if (PickSelfPackage(updateInfo, data)) {
-        return;
-    }
-    // a build from source, or one from before package.txt: guess from os-release
-    TempStr id = OsReleaseValueTemp(StrL("ID"));
-    TempStr ver = OsReleaseValueTemp(StrL("VERSION_ID"));
-    if (len(id) == 0) {
-        return;
-    }
-#if defined(__aarch64__)
-    Str arch = StrL("aarch64");
-#else
-    Str arch = StrL("x86_64");
-#endif
-    SquareTreeNode* root = ParseSquareTree(data);
-    if (!root) {
-        return;
-    }
-    AutoDelete delRoot(root);
-    SquareTreeNode* node = root->GetChild(StrL("SumatraPDF"));
-    TempStr key = fmt("Package-%s%s-%s", id, ver, arch);
-    Str url = node ? node->GetValue(key) : Str{};
-    logf("PickLinuxPackage: %s: '%s'\n", key, url);
-    if (len(url) == 0 || !IsTrustedUpdateDlUrl(url)) {
-        return;
-    }
-    str::ReplaceWithCopy(&updateInfo->downloadPage, url);
-}
 #elif !OS_WIN
 static TempStr OsNameTemp() {
     return StrL("posix");
 }
 #endif
 
-// Shared by update check and minidump upload: v, os, 64bit, arm, lang, store, simd.
+// Used for minidump upload: v, os, 64bit, arm, lang, store, simd.
 void AppendClientInfoQuery(str::Builder& url) {
     url.Append(StrL("?v="));
     url.Append(currentVersion);
@@ -1061,7 +954,7 @@ static void UpdateCheckWasmStart(UpdateCheckAsyncData* data) {
     delete data->rsp;
     data->rsp = nullptr;
     str::Builder url;
-    BuildUpdateURL(url, updateInfoURLs[data->nextUrl++], data->updateCheckType);
+    BuildUpdateURL(url, updateInfoURLs[data->nextUrl++]);
     data->rsp = new HttpRsp;
     str::ReplaceWithCopy(&data->rsp->url, ToStr(url));
     gp::HttpReq req;
@@ -1080,12 +973,7 @@ static void UpdateCheckAsync(UpdateCheckAsyncData* data) {
     for (auto updateInfoURL : updateInfoURLs) {
         delete rsp;
         str::Builder url;
-        BuildUpdateURL(url, updateInfoURL, updateCheckType);
-#if OS_DARWIN
-        // tells installs apart in the update check stats
-        url.Append(StrL("&id="));
-        url.Append(MacMachineIdHashTemp());
-#endif
+        BuildUpdateURL(url, updateInfoURL);
         rsp = UpdateHttpGet(ToStr(url));
         logf("UpdateCheckAsync: response from '%s': error=%d, status=%d, %d bytes\n", rsp->url, (int)rsp->error,
              (int)rsp->httpStatusCode, (int)len(rsp->data));

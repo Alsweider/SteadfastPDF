@@ -269,7 +269,7 @@ TempStr GetPdfPreviewLogDirTemp() {
     if (len(exeDir) == 0) {
         return {};
     }
-    TempStr exePath = path::JoinTemp(exeDir, StrL("SumatraPDF.exe"));
+    TempStr exePath = path::JoinTemp(exeDir, StrL("SteadfastPDF.exe"));
     TempStr buildId = GetPeBuildIdTemp(exePath);
     if (len(buildId) == 0) {
         return {};

@@ -1,7 +1,7 @@
 /* Copyright 2026 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-// ng: the mac build updates itself from the .zip of SumatraPDF.app that
+// ng: the mac build updates itself from the .zip of SteadfastPDF.app that
 // build-ng-mac.ts uploads. The new bundle is unpacked next to ours (same
 // volume, so the swap is a rename) and must be signed by the same team.
 // The swap runs only after we have exited: moving a bundle out from under
@@ -16,7 +16,6 @@
 #include "base/MacTypesHide.h"
 #define BOOL MacObjcBool
 #import <Foundation/Foundation.h>
-#include <IOKit/IOKitLib.h>
 #include <Security/Security.h>
 #undef BOOL
 #include "base/MacTypesShow.h"
@@ -29,7 +28,6 @@
 #include <unistd.h>
 
 #include "base/File.h"
-#include "base/Crypto.h"
 
 #include "SumatraConfig.h"
 #include "UpdateCheck.h"
@@ -40,7 +38,7 @@
 extern char** environ;
 
 // the build zips the bundle with ditto --keepParent
-static const Str kZippedAppName = StrL("SumatraPDF.app");
+static const Str kZippedAppName = StrL("SteadfastPDF.app");
 
 static TempStr CFStringTemp(CFStringRef s) {
     if (!s) {
@@ -51,38 +49,6 @@ static TempStr CFStringTemp(CFStringRef s) {
         return {};
     }
     return str::DupTemp(Str(buf));
-}
-
-// Hardware UUID, as in System Information
-static TempStr PlatformUuidTemp() {
-    // MACH_PORT_NULL is what kIOMainPortDefault (macOS 12+) is defined as
-    io_service_t svc = IOServiceGetMatchingService(MACH_PORT_NULL, IOServiceMatching("IOPlatformExpertDevice"));
-    if (!svc) {
-        return {};
-    }
-    CFTypeRef v = IORegistryEntryCreateCFProperty(svc, CFSTR(kIOPlatformUUIDKey), kCFAllocatorDefault, 0);
-    IOObjectRelease(svc);
-    if (!v) {
-        return {};
-    }
-    TempStr res{};
-    if (CFGetTypeID(v) == CFStringGetTypeID()) {
-        res = CFStringTemp((CFStringRef)v);
-    }
-    CFRelease(v);
-    return res;
-}
-
-// stable per machine; hashed (and salted, so it doesn't match other apps'
-// ids) so the hardware UUID never leaves the machine
-TempStr MacMachineIdHashTemp() {
-    TempStr id = PlatformUuidTemp();
-    if (len(id) == 0) {
-        return StrL("unknown");
-    }
-    u8 digest[32];
-    CalcSHA2Digest(str::JoinTemp(StrL("SumatraPDF:"), id), digest);
-    return str::MemToHexTemp(Str((char*)digest, 16));
 }
 
 TempStr MacUpdateZipPathTemp() {
@@ -199,11 +165,11 @@ static TempStr BundleShortVersionTemp(Str appPath) {
 bool MacCanUpdateSelf() {
     TempStr app = SelfAppBundleTemp();
     if (len(app) == 0) {
-        UpdateErrorSet(StrL("SumatraPDF isn't running from an .app bundle."));
+        UpdateErrorSet(StrL("SteadfastPDF isn't running from an .app bundle."));
         return false;
     }
     if (str::Contains(app, StrL("/AppTranslocation/"))) {
-        UpdateErrorSet(fmt("macOS runs SumatraPDF from a temporary read-only copy (%s). Move SumatraPDF.app to the "
+        UpdateErrorSet(fmt("macOS runs SteadfastPDF from a temporary read-only copy (%s). Move SteadfastPDF.app to the "
                            "Applications folder, start it from there and update again.",
                            app));
         return false;
@@ -215,7 +181,7 @@ bool MacCanUpdateSelf() {
         return false;
     }
     if (len(SelfTeamIdTemp()) == 0) {
-        UpdateErrorSet(StrL("This build of SumatraPDF isn't signed, so it can't check the update's signature."));
+        UpdateErrorSet(StrL("This build of SteadfastPDF isn't signed, so it can't check the update's signature."));
         return false;
     }
     return true;
@@ -231,7 +197,7 @@ bool MacInstallUpdateZip(Str zipPath) {
     TempStr parent = path::GetDirTemp(app);
 
     char stage[PATH_MAX];
-    snprintf(stage, sizeof(stage), "%s/.SumatraPDF-update-XXXXXX", parent.s);
+    snprintf(stage, sizeof(stage), "%s/.SteadfastPDF-update-XXXXXX", parent.s);
     if (!mkdtemp(stage)) {
         UpdateErrorSet(fmt("Couldn't create a folder next to the app ('%s'): %s.", Str(stage), Str(strerror(errno))));
         return false;
