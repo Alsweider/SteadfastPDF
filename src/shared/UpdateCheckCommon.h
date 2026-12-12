@@ -108,7 +108,6 @@ void LinuxDeleteUpdateDownload(Str path);
 
 #if OS_DARWIN
 // ng: UpdateSelf_mac.mm
-TempStr MacMachineIdHashTemp();
 TempStr MacUpdateZipPathTemp();
 bool MacCanUpdateSelf();
 bool MacInstallUpdateZip(Str zipPath);
