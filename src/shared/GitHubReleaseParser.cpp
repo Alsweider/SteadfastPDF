@@ -3,7 +3,7 @@
 
 #include "base/Base.h"
 #include "base/JsonParser.h"
-#include "Version.h"
+#include "UpdateCheck.h"
 #include "UpdateCheckCommon.h"
 
 static bool ParseUnsignedPart(Str s, int& off, unsigned int& value) {
