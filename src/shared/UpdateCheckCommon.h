@@ -26,7 +26,7 @@ inline bool ParseSha256Digest(Str digest, Str* hexOut) {
     return true;
 }
 TempStr NoLinkMarkupTemp(Str s);
-void BuildUpdateURL(str::Builder& url, Str baseURL, UpdateCheck updateCheckType);
+void BuildUpdateURL(str::Builder& url, Str baseURL);
 
 enum class UpdateCheckChoice : u8 {
     Skip = 0,

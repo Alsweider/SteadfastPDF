@@ -954,7 +954,7 @@ static void UpdateCheckWasmStart(UpdateCheckAsyncData* data) {
     delete data->rsp;
     data->rsp = nullptr;
     str::Builder url;
-    BuildUpdateURL(url, updateInfoURLs[data->nextUrl++], data->updateCheckType);
+    BuildUpdateURL(url, updateInfoURLs[data->nextUrl++]);
     data->rsp = new HttpRsp;
     str::ReplaceWithCopy(&data->rsp->url, ToStr(url));
     gp::HttpReq req;
@@ -973,7 +973,7 @@ static void UpdateCheckAsync(UpdateCheckAsyncData* data) {
     for (auto updateInfoURL : updateInfoURLs) {
         delete rsp;
         str::Builder url;
-        BuildUpdateURL(url, updateInfoURL, updateCheckType);
+        BuildUpdateURL(url, updateInfoURL);
 #if OS_DARWIN
         // tells installs apart in the update check stats
         url.Append(StrL("&id="));

@@ -84,13 +84,9 @@ bool IsTrustedUpdateDlUrl(Str dlURL) {
     return str::StartsWith(dlURL, kExpectedDlHost);
 }
 
-void BuildUpdateURL(str::Builder& url, Str baseURL, UpdateCheck updateCheckType) {
+// GitHub's release API needs no client-identifying query parameters.
+void BuildUpdateURL(str::Builder& url, Str baseURL) {
     url.Reset(baseURL);
-    AppendClientInfoQuery(url);
-    url.Append(StrL("&withPromo"));
-    if (UpdateCheck::UserInitiated == updateCheckType) {
-        url.Append(StrL("&force"));
-    }
 }
 
 // Legacy Sumatra update-information format, retained for compatibility.
