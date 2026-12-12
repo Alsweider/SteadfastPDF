@@ -43,15 +43,30 @@ jobs:
           MAC="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID")"
 
           test "$(jq -r .name <<<"$BUILD")" = "Build"
+          test "$(jq -r .path <<<"$BUILD")" = ".github/workflows/build.yml"
           test "$(jq -r .event <<<"$BUILD")" = "push"
           test "$(jq -r .head_branch <<<"$BUILD")" = "$TAG"
           test "$(jq -r .conclusion <<<"$BUILD")" = "success"
 
           test "$(jq -r .name <<<"$MAC")" = "macOS release build"
+          test "$(jq -r .path <<<"$MAC")" = ".github/workflows/mac-release.yml"
           test "$(jq -r .event <<<"$MAC")" = "push"
           test "$(jq -r .head_branch <<<"$MAC")" = "$TAG"
           test "$(jq -r .head_sha <<<"$MAC")" = "$(jq -r .head_sha <<<"$BUILD")"
           test "$(jq -r .conclusion <<<"$MAC")" = "success"
+
+          TAG_REF="$(gh api "repos/$REPOSITORY/git/ref/tags/$TAG")"
+          TAG_OBJECT_SHA="$(jq -r .object.sha <<<"$TAG_REF")"
+          TAG_OBJECT_TYPE="$(jq -r .object.type <<<"$TAG_REF")"
+          if [[ "$TAG_OBJECT_TYPE" == "tag" ]]; then
+            TAG_OBJECT="$(gh api "repos/$REPOSITORY/git/tags/$TAG_OBJECT_SHA")"
+            test "$(jq -r .object.type <<<"$TAG_OBJECT")" = "commit"
+            TAG_COMMIT="$(jq -r .object.sha <<<"$TAG_OBJECT")"
+          else
+            test "$TAG_OBJECT_TYPE" = "commit"
+            TAG_COMMIT="$TAG_OBJECT_SHA"
+          fi
+          test "$TAG_COMMIT" = "$(jq -r .head_sha <<<"$BUILD")"
 
           JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID/jobs")"
           jq -e '.jobs[] | select(.name == "macOS NG x64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
