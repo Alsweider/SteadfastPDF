@@ -63,7 +63,7 @@ bool IsArmBuild() {
 // is platform-specific; builds without a self-installable asset open the
 // release page instead.
 static const Str updateInfoURLs[] = {
-    StrL("https://api.github.com/repos/Alsweider/SteadfastPDF/releases"),
+    StrL("https://api.github.com/repos/Alsweider/SteadfastPDF/releases?per_page=100"),
 };
 
 #ifndef kWebisteDownloadPageURL
