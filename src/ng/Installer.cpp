@@ -788,11 +788,11 @@ int RunInstaller(Flags* cli) {
     log(StrL("Installer finished\n"));
     if (installerLogPath && gInstallStarted) {
         RunNonElevated(installerLogPath);
-    } else if (!gCli->silent && ret != 0) {
-        // if installation failed, save log to file and show it
+    } else if (ret != 0) {
+        // Keep failure diagnostics locally, including for silent installations.
         installerLogPath = GetInstallerLogPath();
         bool ok = WriteCurrentLogToFile(installerLogPath);
-        if (ok) {
+        if (ok && !gCli->silent) {
             LaunchFileIfExists(installerLogPath);
         }
     }
