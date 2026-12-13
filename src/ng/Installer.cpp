@@ -141,6 +141,8 @@ static void InstallerThread(Flags* cli) {
 
     CreateAppShortcuts(allUsers, !cli->noDesktopShortcut, installedExePath);
 
+    AddInstallDirToPath(allUsers, cli->installDir);
+
 
     gInstallResult = InstallResult::Complete;
     ProgressStep();
