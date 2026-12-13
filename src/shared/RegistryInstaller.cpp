@@ -238,9 +238,9 @@ static void WriteUninstallerInfo(InstallRegWriter& reg, Str installDir, DesktopS
     reg.String(regPathUninst, StrL("UninstallString"), uninstallCmdLine);
     TempStr uninstallCmdLineSilent = str::JoinTemp(uninstallCmdLine, StrL(" -silent"));
     reg.String(regPathUninst, StrL("QuietUninstallString"), uninstallCmdLineSilent);
-    reg.String(regPathUninst, StrL("URLInfoAbout"), StrL("https://www.sumatrapdfreader.org/"));
+    reg.String(regPathUninst, StrL("URLInfoAbout"), StrL("https://github.com/Alsweider/SteadfastPDF"));
     reg.String(regPathUninst, StrL("URLUpdateInfo"),
-               StrL("https://www.sumatrapdfreader.org/docs/Version-history.html"));
+               StrL("https://github.com/Alsweider/SteadfastPDF/releases"));
     reg.Dword(regPathUninst, StrL(kRegDesktopShortcut), shortcut == DesktopShortcut::Create ? 1 : 0);
 }
 
@@ -274,7 +274,7 @@ static bool HasDefaultPrograms(HKEY root) {
 static void RegisterForDefaultPrograms(InstallRegWriter& reg, Str installedExePath) {
     TempStr appCapabilityPath = CapabilitiesPathTemp();
 
-    Str desc = StrL("SumatraPDF is a PDF reader.");
+    Str desc = StrL("SteadfastPDF is a PDF reader.");
     reg.String(appCapabilityPath, StrL("ApplicationDescription"), desc);
     // ApplicationName must match the RegisteredApplications value name (kAppName).
     reg.String(appCapabilityPath, StrL("ApplicationName"), StrL(kAppName));
