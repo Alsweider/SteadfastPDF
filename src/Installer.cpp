@@ -1044,6 +1044,8 @@ static void InstallerThread(Flags* cli) {
 
     CreateAppShortcuts(allUsers, !cli->noDesktopShortcut, installedExePath);
 
+    AddInstallDirToPath(allUsers, cli->installDir);
+
 
     gInstallFailed = false;
     ProgressStep();
