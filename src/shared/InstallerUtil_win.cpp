@@ -506,6 +506,32 @@ Str GetEnvRegKey(bool allUsers) {
     return StrL("Environment");
 }
 
+void AddInstallDirToPath(bool allUsers, Str installDir) {
+    HKEY root = allUsers ? HKEY_LOCAL_MACHINE : HKEY_CURRENT_USER;
+    Str keyName = GetEnvRegKey(allUsers);
+    TempStr currPath = ReadRegStrTemp(root, keyName, StrL("Path"));
+    // check if installDir is already in PATH (case-insensitive)
+    if (currPath && IsDirInPath(currPath, installDir)) {
+        logf("AddInstallDirToPath: '%s' already in PATH\n", installDir);
+        return;
+    }
+    str::Builder newPath;
+    if (len(currPath) > 0) {
+        newPath.Append(currPath);
+        if (newPath.LastChar() != ';') {
+            newPath.Append(StrL(";"));
+        }
+    }
+    newPath.Append(installDir);
+
+    if (!WriteRegExpandSz(root, keyName, StrL("Path"), ToStr(newPath))) {
+        return;
+    }
+    logf("AddInstallDirToPath: added '%s' to PATH\n", installDir);
+    // notify other processes that environment has changed
+    SendMessageTimeoutW(HWND_BROADCAST, WM_SETTINGCHANGE, 0, (LPARAM)L"Environment", SMTO_ABORTIFHUNG, 5000, nullptr);
+}
+
 // in pre-release the window is wider to accommodate bigger version number
 // TODO: instead of changing size of the window, change how we draw version number
 int GetInstallerWinDx() {
