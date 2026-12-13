@@ -26,7 +26,7 @@
 #include "SumatraLog.h"
 
 // The parts of the installer and uninstaller that orig and ng have in common:
-// finding and checking the installation directory, shortcuts, and PATH cleanup,
+// finding and checking the installation directory, shortcuts, and PATH management,
 // killing processes that hold our files, relaunching the uninstaller from the
 // temp directory. Each app draws its own installer window.
 
