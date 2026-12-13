@@ -23,7 +23,7 @@ Release packages can be verified using the SHA-256 checksums provided alongside 
 - **[Configurable periodic session saving](https://github.com/sumatrapdfreader/sumatrapdf/pull/6634):** Automatically saves the current session, including open documents and reading positions, at user-defined intervals. Enabled by default every 5 minutes. Configure `SaveSessionInterval` in Advanced Settings, or set it to `0` to disable periodic saving.
 - **Crash resilience:** Helps preserve reading progress after an unexpected application termination by allowing the last saved session to be restored.
 - **Automatic settings backups:** Creates a `.bak` backup of the previous settings file before saving changes. Enabled by default and configurable through `CreateSettingsBackup`.
-- **Removal of promotional content:** Removes built-in and server-supplied promotional content from the home page.
+- **[Removal of promotional content](https://github.com/Alsweider/SteadfastPDF/commit/80300751e4):** Removes built-in and server-supplied promotional content from the home page.
 - **Tips disabled by default:** Home page tips are no longer displayed automatically. They can be re-enabled by setting `ShowTips` to `true`.
 
 <img width="600" height="auto" alt="2026-12-04 10_03_21-Advanced Settings" src="https://github.com/user-attachments/assets/cc41016e-1cda-449a-b652-93ad121099da" />
