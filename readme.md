@@ -10,13 +10,13 @@ SteadfastPDF is licensed under the (A)GPLv3, with some code under the BSD licens
 
 **Download:** [Latest release](https://github.com/Alsweider/SteadfastPDF/releases/latest)
 
+<img width=auto height="150" alt="SteadfastPDF" src="https://github.com/user-attachments/assets/6e1bdcda-ac3d-4596-a026-d612ff5c42e3" />
+
 ### Windows SmartScreen notice
 
 SteadfastPDF is currently distributed without a code-signing certificate. Windows Defender SmartScreen may therefore show a warning when launching the application. This is a standard precaution for unsigned applications and does not necessarily indicate a security issue.
 
 Release packages can be verified using the SHA-256 checksums provided alongside the download files.
-
-<img width=auto height="150" alt="SteadfastPDF" src="https://github.com/user-attachments/assets/6e1bdcda-ac3d-4596-a026-d612ff5c42e3" />
 
 ### Key Features
 
@@ -38,9 +38,9 @@ Release packages can be verified using the SHA-256 checksums provided alongside 
 - **No automatic remote crash uploads:** Crash reports are not automatically uploaded to a remote service.
 - **Reduced update request data:** Update checks do not transmit additional client or system identification parameters.
 
-### More Information
+### Documentation and Source
 
-- [Original Website](https://www.sumatrapdfreader.org/free-pdf-reader)
-- [Original Manual](https://www.sumatrapdfreader.org/manual)
-- [Original Developer Documentation](https://www.sumatrapdfreader.org/docs/Contribute-to-SumatraPDF)
+- [SumatraPDF Website](https://www.sumatrapdfreader.org/free-pdf-reader)
+- [User Manual](https://www.sumatrapdfreader.org/manual)
+- [Developer Documentation](https://www.sumatrapdfreader.org/docs/Contribute-to-SumatraPDF)
 - [Upstream Repository](https://github.com/sumatrapdfreader/sumatrapdf)
