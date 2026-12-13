@@ -16,6 +16,7 @@ bool IsDiskFullError(DWORD err);
 void CopySettingsFile(Flags* cli);
 bool CanConvertPortable();
 void CreateAppShortcuts(bool forAllUsers, bool withDesktop, Str installedExePath);
+void AddInstallDirToPath(bool allUsers, Str installDir);
 TempStr GetInstalledExePathTemp(Flags* cli);
 void StartSumatra();
 TempStr GetDefaultInstallationDirTemp(bool forAllUsers, bool ignorePrev);
