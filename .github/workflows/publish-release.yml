@@ -1,10 +1,10 @@
-name: Publish release
+name: Prepare release draft
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing version tag, e.g. v0.1.0-alpha.3
+        description: Existing version tag, e.g. v0.1.0
         required: true
         type: string
 
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   publish:
-    name: Assemble and publish release
+    name: Assemble release draft
     # Release workflow_dispatch must be started from the default branch.
     if: github.ref == 'refs/heads/steadfastpdf'
     runs-on: ubuntu-22.04
@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?$ ]]
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-alpha\\.[1-9][0-9]*)?$ ]]
 
           TAG_REF="$(gh api "repos/$REPOSITORY/git/ref/tags/$TAG")"
           TAG_OBJECT_SHA="$(jq -r .object.sha <<<"$TAG_REF")"
@@ -117,16 +117,16 @@ jobs:
             sha256sum "$file"
           done
 
-      - name: Create GitHub release
+      - name: Create GitHub release draft
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
-          args=(--repo "$REPOSITORY" --verify-tag --generate-notes)
+          args=(--repo "$REPOSITORY" --verify-tag --draft --title "SteadfastPDF ${TAG#v}" --notes "Add the final release notes before publishing.")
           if [[ "$TAG" == *-alpha.* ]]; then
             args+=(--prerelease)
           fi
-          mapfile -t files < <(find release-assets -type f \( -name '*.zip' -o -name '*.tar.xz' \) -print | sort)
+          mapfile -t files < <(find release-assets -type f \\( -name '*.zip' -o -name '*.tar.xz' \\) -print | sort)
           gh release create "$TAG" "${files[@]}" "${args[@]}"
