@@ -143,7 +143,6 @@ static void InstallerThread(Flags* cli) {
 
     AddInstallDirToPath(allUsers, cli->installDir);
 
-
     gInstallResult = InstallResult::Complete;
     ProgressStep();
     log(StrL("Installer thread finished\n"));
@@ -795,8 +794,6 @@ int RunInstaller(Flags* cli) {
         if (ok && !gCli->silent) {
             LaunchFileIfExists(installerLogPath);
         }
-    }
-    if (ret == 0 && gCliNew.silent && gInstallStarted) {
     }
     return ret;
 }
