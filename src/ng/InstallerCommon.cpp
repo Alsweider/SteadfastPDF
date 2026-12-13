@@ -143,23 +143,22 @@ void ProcessesUsingInstallation(StrVec& names) {
 void InstallerRepaintNow() {}
 
 // clang-format off
-LetterInfo gLetters[kSumatraLettersCount] = {
+LetterInfo gLetters[kSteadfastLettersCount] = {
     {'S', gCol1, gCol1Shadow, -3.f, 0},
-    {'U', gCol2, gCol2Shadow, 0.f, 0},
-    {'M', gCol3, gCol3Shadow, 2.f, -2.f},
+    {'T', gCol2, gCol2Shadow, 0.f, 0},
+    {'E', gCol3, gCol3Shadow, 2.f, -2.f},
     {'A', gCol4, gCol4Shadow, 0.f, -2.4f},
-    {'T', gCol5, gCol5Shadow, 0.f, 0},
-    {'R', gCol5, gCol5Shadow, 2.3f, -1.4f},
+    {'D', gCol5, gCol5Shadow, 0.f, 0},
+    {'F', gCol5, gCol5Shadow, 2.3f, -1.4f},
     {'A', gCol4, gCol4Shadow, 0.f, 0},
-    {'P', gCol3, gCol3Shadow, 0.f, -2.3f},
-    {'D', gCol2, gCol2Shadow, 0.f, 3.f},
-    {'F', gCol1, gCol1Shadow, 0.f, 0}
+    {'S', gCol3, gCol3Shadow, 0.f, -2.3f},
+    {'T', gCol2, gCol2Shadow, 0.f, 3.f}
 };
 // clang-format on
 
-static void SetLettersSumatraUpTo(int n) {
-    Str s = StrL("SUMATRAPDF");
-    for (int i = 0; i < kSumatraLettersCount; i++) {
+static void SetLettersSteadfastUpTo(int n) {
+    Str s = StrL("STEADFAST");
+    for (int i = 0; i < kSteadfastLettersCount; i++) {
         char c = ' ';
         if (i < n) {
             c = s.s[i];
@@ -168,8 +167,8 @@ static void SetLettersSumatraUpTo(int n) {
     }
 }
 
-static void SetLettersSumatra() {
-    SetLettersSumatraUpTo(kSumatraLettersCount);
+static void SetLettersSteadfast() {
+    SetLettersSteadfastUpTo(kSteadfastLettersCount);
 }
 
 // an animation that reveals letters one by one
@@ -182,7 +181,7 @@ void RevealingLettersAnimStart() {
     gRevealingLettersAnim = true;
     gRevealingAnimStart = TimeGet();
     gRevealingLettersAnimLettersToShow = 0;
-    SetLettersSumatraUpTo(0);
+    SetLettersSteadfastUpTo(0);
 }
 
 bool IsRevealingLettersAnimRunning() {
@@ -191,7 +190,7 @@ bool IsRevealingLettersAnimRunning() {
 
 static void RevealingLettersAnimStop() {
     gRevealingLettersAnim = false;
-    SetLettersSumatra();
+    SetLettersSteadfast();
 }
 
 void RevealingLettersAnim() {
@@ -200,12 +199,12 @@ void RevealingLettersAnim() {
         RevealingLettersAnimStop();
         return;
     }
-    int want = (int)(elapsed * (double)kSumatraLettersCount / kRevealingAnimDur) + 1;
+    int want = (int)(elapsed * (double)kSteadfastLettersCount / kRevealingAnimDur) + 1;
     if (want <= gRevealingLettersAnimLettersToShow) {
         return;
     }
     gRevealingLettersAnimLettersToShow = want;
-    SetLettersSumatraUpTo(want);
+    SetLettersSteadfastUpTo(want);
 }
 
 #endif // OS_WIN

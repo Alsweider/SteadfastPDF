@@ -232,7 +232,7 @@ static TempStr WriteInstallerFileFailureMsgTemp(Str filePath) {
 // blocked, show a dialog that retries every 3s (or silent retries for ~60s).
 
 static Str kInstallDocsURL() {
-    return StrL("https://www.sumatrapdfreader.org/docs/Installation");
+    return StrL("https://github.com/Alsweider/SteadfastPDF");
 }
 
 // Wait until a service is stopped (or timeout / query failure).
@@ -614,13 +614,13 @@ static void NotifyMoveAsideFailed(Str fileName, Str path, bool userAborted) {
         } else if (elevated) {
             NotifyFailed(fmt(Tr("Could not update %s: access denied (antivirus, Controlled Folder Access, or "
                                 "file ACL). Exclude the install folder, reboot and retry, or choose a different "
-                                "folder. See https://www.sumatrapdfreader.org/docs/Installation")
+                                "folder. See https://github.com/Alsweider/SteadfastPDF")
                                  .s,
                              fileName));
         } else {
             NotifyFailed(fmt(Tr("Could not update %s: access denied. Run the installer as administrator, "
                                 "or choose a folder you can write to. "
-                                "See https://www.sumatrapdfreader.org/docs/Installation")
+                                "See https://github.com/Alsweider/SteadfastPDF")
                                  .s,
                              fileName));
         }
@@ -631,7 +631,7 @@ static void NotifyMoveAsideFailed(Str fileName, Str path, bool userAborted) {
     } else {
         NotifyFailed(fmt(Tr("Could not update %s because it is in use by another program. "
                             "Stop Windows Search / close Explorer previews and try again. "
-                            "See https://www.sumatrapdfreader.org/docs/Installation")
+                            "See https://github.com/Alsweider/SteadfastPDF")
                              .s,
                          fileName));
     }
@@ -1496,7 +1496,7 @@ static void OnButtonBrowse(InstallerWnd* wnd) {
     auto* editDir = wnd->editInstallationDir;
     TempStr installDir = HwndGetTextTemp(editDir->hwnd);
 
-    // strip a trailing "\SumatraPDF" if that directory doesn't exist (yet)
+    // strip a trailing "\SteadfastPDF" if that directory doesn't exist (yet)
     if (!dir::Exists(installDir)) {
         installDir = path::GetDirTemp(installDir);
     }
@@ -1508,7 +1508,7 @@ static void OnButtonBrowse(InstallerWnd* wnd) {
         return;
     }
 
-    // force paths that aren't entered manually to end in ...\SumatraPDF
+    // force paths that aren't entered manually to end in ...\SteadfastPDF
     // to prevent unintended installations into e.g. %ProgramFiles% itself
     TempStr end = str::JoinTemp(StrL("\\"), StrL(kAppName));
     if (!str::EndsWithI(installPath, end)) {
@@ -2100,10 +2100,7 @@ static bool ShouldInstallMismatchedArch(HWND hwndParent) {
     auto hr = TaskDialogIndirect(&dialogConfig, &buttonPressedId, nullptr, nullptr);
     ReportIf(hr == E_INVALIDARG);
     if (buttonPressedId == kBtnIdDownload) {
-        Str url = StrL("https://www.sumatrapdfreader.org/download-free-pdf-viewer");
-        if (gIsPreReleaseBuild) {
-            url = StrL("https://www.sumatrapdfreader.org/prerelease");
-        }
+        Str url = StrL("https://github.com/Alsweider/SteadfastPDF/releases");
         LaunchBrowser(url);
         return false;
     }
@@ -2138,7 +2135,7 @@ int RunInstaller() {
         bool removeLog = !gCli->runInstallNow;
         StartLogToFile(installerLogPath, removeLog);
     }
-    logf("------------- Starting SumatraPDF installation\n");
+    logf("------------- Starting SteadfastPDF installation\n");
     LogParentProcessChain();
     if (!gCli->silent && !IsProcessAndOsArchSame()) {
         logf("quitting because !IsProcessAndOsArchSame()\n");

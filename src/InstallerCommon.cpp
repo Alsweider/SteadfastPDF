@@ -131,7 +131,7 @@ void UnRegisterSearchFilter() {
         return;
     }
     log(StrL("  failed to unregister\n"));
-    NotifyFailed(Tr("Couldn't uninstall Sumatra search filter"));
+    NotifyFailed(Tr("Couldn't uninstall SteadfastPDF search filter"));
 }
 
 constexpr const char* kPreviewDllName = "PdfPreview.dll";
@@ -383,23 +383,22 @@ typedef struct {
 // clang-format off
 static LetterInfo gLetters[] = {
     {'S', gCol1, gCol1Shadow, -3.f, 0, 0, 0},
-    {'U', gCol2, gCol2Shadow, 0.f, 0, 0, 0},
-    {'M', gCol3, gCol3Shadow, 2.f, -2.f, 0, 0},
+    {'T', gCol2, gCol2Shadow, 0.f, 0, 0, 0},
+    {'E', gCol3, gCol3Shadow, 2.f, -2.f, 0, 0},
     {'A', gCol4, gCol4Shadow, 0.f, -2.4f, 0, 0},
-    {'T', gCol5, gCol5Shadow, 0.f, 0, 0, 0},
-    {'R', gCol5, gCol5Shadow, 2.3f, -1.4f, 0, 0},
+    {'D', gCol5, gCol5Shadow, 0.f, 0, 0, 0},
+    {'F', gCol5, gCol5Shadow, 2.3f, -1.4f, 0, 0},
     {'A', gCol4, gCol4Shadow, 0.f, 0, 0, 0},
-    {'P', gCol3, gCol3Shadow, 0.f, -2.3f, 0, 0},
-    {'D', gCol2, gCol2Shadow, 0.f, 3.f, 0, 0},
-    {'F', gCol1, gCol1Shadow, 0.f, 0, 0, 0}
+    {'S', gCol3, gCol3Shadow, 0.f, -2.3f, 0, 0},
+    {'T', gCol2, gCol2Shadow, 0.f, 3.f, 0, 0}
 };
 // clang-format on
 
-constexpr int kSumatraLettersCount = dimofi(gLetters);
+constexpr int kSteadfastLettersCount = dimofi(gLetters);
 
-static void SetLettersSumatraUpTo(size_t n) {
-    Str s = StrL("SUMATRAPDF");
-    for (size_t i = 0; i < kSumatraLettersCount; i++) {
+static void SetLettersSteadfastUpTo(size_t n) {
+    Str s = StrL("STEADFAST");
+    for (size_t i = 0; i < kSteadfastLettersCount; i++) {
         char c = ' ';
         if (i < n) {
             c = s.s[i];
@@ -408,8 +407,8 @@ static void SetLettersSumatraUpTo(size_t n) {
     }
 }
 
-static void SetLettersSumatra() {
-    SetLettersSumatraUpTo(kSumatraLettersCount);
+static void SetLettersSteadfast() {
+    SetLettersSteadfastUpTo(kSteadfastLettersCount);
 }
 
 // an animation that reveals letters one by one
@@ -419,16 +418,16 @@ static FrameTimeoutCalculator* gRevealingLettersAnim = nullptr;
 static int gRevealingLettersAnimLettersToShow;
 
 static void RevealingLettersAnimStart() {
-    int framesPerSec = (int)(double(kSumatraLettersCount) / kRevealingAnimDur);
+    int framesPerSec = (int)(double(kSteadfastLettersCount) / kRevealingAnimDur);
     gRevealingLettersAnim = new FrameTimeoutCalculator(framesPerSec);
     gRevealingLettersAnimLettersToShow = 0;
-    SetLettersSumatraUpTo(0);
+    SetLettersSteadfastUpTo(0);
 }
 
 static void RevealingLettersAnimStop() {
     delete gRevealingLettersAnim;
     gRevealingLettersAnim = nullptr;
-    SetLettersSumatra();
+    SetLettersSteadfast();
     InvalidateFrame();
 }
 
@@ -445,7 +444,7 @@ void RevealingLettersAnim() {
     if (timeOut != 0) {
         return;
     }
-    SetLettersSumatraUpTo(++gRevealingLettersAnimLettersToShow);
+    SetLettersSteadfastUpTo(++gRevealingLettersAnimLettersToShow);
     gRevealingLettersAnim->Step();
     InvalidateFrame();
 }
@@ -519,7 +518,7 @@ static float DrawMessage(Graphics& g, Str msg, float y, float dx, Gdiplus::Color
     return bbox.Height;
 }
 
-static void DrawSumatraLetters(Graphics& g, Font* f, Font* fVer, float y) {
+static void DrawSteadfastLetters(Graphics& g, Font* f, Font* fVer, float y) {
     WCHAR s[2]{};
     for (const LetterInfo& li : gLetters) {
         s[0] = li.c;
@@ -576,7 +575,7 @@ static void DrawFrame2(Graphics& g, Rect r, bool skipMessage) {
     g.FillRectangle(&bgBrush, r2);
 
     Font f2(L"Impact", ImpactPx(16), FontStyleRegular, UnitPixel);
-    DrawSumatraLetters(g, &f, &f2, (float)DpiScale(18));
+    DrawSteadfastLetters(g, &f, &f2, (float)DpiScale(18));
 
     if (skipMessage) {
         return;

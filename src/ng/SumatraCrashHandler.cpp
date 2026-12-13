@@ -184,7 +184,7 @@ static Str GetCrashComment(Arena* a, Str condStr, Str fileLine, bool isCrash) {
     return ToStr(b);
 }
 
-void InstallSumatraCrashHandler(bool localOnly) {
+void InstallSumatraCrashHandler() {
     if (gIsAsanBuild) {
         return;
     }
@@ -192,11 +192,11 @@ void InstallSumatraCrashHandler(bool localOnly) {
     TempStr crashInfoDir = GetCrashInfoDirTemp();
 
     CrashHandlerConfig cfg{};
-    cfg.crashDumpPath = path::JoinTemp(crashInfoDir, StrL("sumatrapdfcrash.dmp"));
+    cfg.crashDumpPath = path::JoinTemp(crashInfoDir, StrL("steadfastpdfcrash.dmp"));
     // SteadfastPDF keeps crash dumps locally; it never uploads crash or debug reports.
     cfg.submitUrl = {};
     cfg.fullDumpEnvVar = StrL("SUMATRAPDF_FULLDUMP");
-    cfg.localOnly = localOnly;
+    cfg.localOnly = true;
     cfg.forTesting = gForTesting;
     cfg.uploadCrashes = false;
     cfg.uploadDebugReports = false;
@@ -213,5 +213,5 @@ void InstallSumatraCrashHandler(bool localOnly) {
         GetProgramInfo(info);
         gProgramInfo = ToStr(info);
     }
-    logf("InstallSumatraCrashHandler: dump '%s', localOnly=%d\n", cfg.crashDumpPath, (int)localOnly);
+    logf("InstallSumatraCrashHandler: dump '%s' (local-only)\n", cfg.crashDumpPath);
 }

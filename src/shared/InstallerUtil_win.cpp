@@ -293,7 +293,7 @@ static bool IsSumatraProcess(HANDLE hProcess, const ProcWindows& pw) {
     return str::EqI(name, Str(kExeName)) || str::EqI(name, selfName);
 }
 
-// A running SumatraPDF is asked to quit the way File > Exit does, so it saves
+// A running SteadfastPDF is asked to quit the way File > Exit does, so it saves
 // its session first (issue #4291). [CmdExit] over WM_COPYDATA needs 3.6+;
 // older versions get WM_CLOSE on their windows. true once it exited.
 static bool QuitSumatra(HANDLE hProcess, DWORD pid) {
@@ -382,7 +382,7 @@ bool HasPreviousInstall() {
     return hasPrev;
 }
 
-constexpr const char* kLogFileName = "sumatra-install-log.txt";
+constexpr const char* kLogFileName = "steadfastpdf-install-log.txt";
 
 // caller has to free()
 Str GetInstallerLogPath() {
@@ -609,7 +609,7 @@ TempStr GetDefaultInstallationDirTemp(bool forAllUsers, bool ignorePrev) {
         return dir;
     }
 
-    // %APPLOCALDATA%\SumatraPDF
+    // %APPLOCALDATA%\SteadfastPDF
     TempStr dirUser = GetSpecialFolderTemp(CSIDL_LOCAL_APPDATA, false);
     TempStr dir = path::JoinTemp(dirUser, StrL(kAppName));
     logf("  using '%s' from GetSpecialFolderTemp(CSIDL_LOCAL_APPDATA)\n", dir);
@@ -927,12 +927,12 @@ bool CopySelfToDir(Str destDir) {
             Tr("Couldn't copy SteadfastPDF.exe to the installation directory (access denied). "
                "Temporarily disable antivirus or Controlled Folder Access for this folder, "
                "run the installer as administrator, or choose a different install folder. "
-               "See https://www.sumatrapdfreader.org/docs/Installation"));
+               "See https://github.com/Alsweider/SteadfastPDF"));
     } else if (lastErr == ERROR_SHARING_VIOLATION || lastErr == ERROR_LOCK_VIOLATION) {
         NotifyFailed(
             Tr("Couldn't copy SteadfastPDF.exe to the installation directory (file in use). "
-               "Close all SumatraPDF windows and Explorer PDF previews, then try again. "
-               "See https://www.sumatrapdfreader.org/docs/Installation"));
+               "Close all SteadfastPDF windows and Explorer PDF previews, then try again. "
+               "See https://github.com/Alsweider/SteadfastPDF"));
     } else if (IsDiskFullError(lastErr)) {
         NotifyFailed(
             Tr("Not enough free disk space to copy SteadfastPDF.exe to the installation directory.\n\n"
