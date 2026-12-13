@@ -2,9 +2,9 @@
 
 ## Supported Versions
 
-We only support master / latest pre-release version for security reports.
+We support the latest stable release and the latest pre-release version for security reports.
 
-If the issue doesn't reproduce in latest pre-release then it was already fixed.
+Please check whether an issue also reproduces in the latest available version. If it does not, it may already have been fixed.
 
 ## Reporting a Vulnerability
 
