@@ -26,7 +26,7 @@
 #include "SumatraLog.h"
 
 // The parts of the installer and uninstaller that orig and ng have in common:
-// finding and checking the installation directory, shortcuts, the PATH entry,
+// finding and checking the installation directory, shortcuts, and PATH management,
 // killing processes that hold our files, relaunching the uninstaller from the
 // temp directory. Each app draws its own installer window.
 
@@ -549,47 +549,6 @@ TempStr GetInstalledExePathTemp(Flags* cli) {
 void StartSumatra() {
     TempStr exePath = GetInstalledExePathTemp(&gCliNew);
     RunNonElevated(exePath);
-}
-
-static bool LaunchPortableCleanup(Str exe, Str args) {
-    TempStr cmd = fmt("%s %s", QuoteCmdLineArgTemp(exe), args);
-    if (!IsProcessRunningElevated()) {
-        AutoCloseHandle process(LaunchProcessInDir(cmd, {}, CREATE_NO_WINDOW));
-        return process.IsValid();
-    }
-
-    // Use the desktop shell's token for cleanup after an elevated install.
-    DWORD shellId = 0;
-    GetWindowThreadProcessId(GetShellWindow(), &shellId);
-    AutoCloseHandle shell(OpenProcess(PROCESS_CREATE_PROCESS | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, shellId));
-    HANDLE rawToken = nullptr;
-    if (!shell.IsValid() || !OpenProcessToken(shell, TOKEN_QUERY, &rawToken)) {
-        return false;
-    }
-    AutoCloseHandle token(rawToken);
-    TOKEN_ELEVATION elevation{};
-    DWORD size = sizeof(elevation);
-    if (!GetTokenInformation(token, TokenElevation, &elevation, size, &size) || elevation.TokenIsElevated) {
-        return false;
-    }
-    AutoCloseHandle process(LaunchProcessInDir(cmd, {}, CREATE_NO_WINDOW, shell));
-    return process.IsValid();
-}
-
-void DeletePortableAfterInstall(Flags* cli) {
-    if (!cli->installFromPortable) {
-        return;
-    }
-    TempStr portableExe = GetSelfExePathTemp();
-    TempStr installedExe = GetInstalledExePathTemp(cli);
-    if (len(portableExe) == 0 || !file::Exists(installedExe) || path::IsSame(portableExe, installedExe)) {
-        return;
-    }
-    // The installed copy can delete the portable copy once this process exits.
-    TempStr args = fmt("-exit-when-done -sleep-ms 500 -delete-file %s", QuoteCmdLineArgTemp(portableExe));
-    if (!LaunchPortableCleanup(installedExe, args)) {
-        logf("DeletePortableAfterInstall: couldn't start cleanup for '%s'\n", portableExe);
-    }
 }
 
 TempStr GetDefaultInstallationDirTemp(bool forAllUsers, bool ignorePrev) {

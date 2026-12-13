@@ -1320,7 +1320,6 @@ static void OnInstallationFinished(Flags* cli) {
     if (cli->fastInstall || cli->installFromPortable) {
         StartSumatra();
         ScheduleDeleteTempInstaller();
-        DeletePortableAfterInstall(cli);
         ::ExitProcess(0);
     }
 }
@@ -2249,8 +2248,5 @@ Exit:
     str::Free(installerLogPath);
     str::Free(gFirstError);
 #endif
-    if (gCliNew.silent && gInstallStarted && !gInstallFailed) {
-        DeletePortableAfterInstall(&gCliNew);
-    }
     return ret;
 }

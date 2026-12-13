@@ -15,7 +15,6 @@ void ClearReadOnly(Str path);
 bool IsDiskFullError(DWORD err);
 void CopySettingsFile(Flags* cli);
 bool CanConvertPortable();
-void DeletePortableAfterInstall(Flags* cli);
 void CreateAppShortcuts(bool forAllUsers, bool withDesktop, Str installedExePath);
 void AddInstallDirToPath(bool allUsers, Str installDir);
 TempStr GetInstalledExePathTemp(Flags* cli);
