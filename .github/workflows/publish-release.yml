@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-alpha\\.[1-9][0-9]*)?$ ]]
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?$ ]]
 
           TAG_REF="$(gh api "repos/$REPOSITORY/git/ref/tags/$TAG")"
           TAG_OBJECT_SHA="$(jq -r .object.sha <<<"$TAG_REF")"
@@ -128,5 +128,5 @@ jobs:
           if [[ "$TAG" == *-alpha.* ]]; then
             args+=(--prerelease)
           fi
-          mapfile -t files < <(find release-assets -type f \\( -name '*.zip' -o -name '*.tar.xz' \\) -print | sort)
+          mapfile -t files < <(find release-assets -type f \( -name '*.zip' -o -name '*.tar.xz' \) -print | sort)
           gh release create "$TAG" "${files[@]}" "${args[@]}"
