@@ -253,7 +253,7 @@ static void ForAllUsersStateChanged(InstallerWnd* wnd) {
 static void OnButtonBrowse(InstallerWnd* wnd) {
     TempStr installDir = str::DupTemp(InstallDirFromUiTemp());
 
-    // strip a trailing "\SumatraPDF" if that directory doesn't exist (yet)
+    // strip a trailing "\SteadfastPDF" if that directory doesn't exist (yet)
     if (!dir::Exists(installDir)) {
         installDir = path::GetDirTemp(installDir);
     }
@@ -267,7 +267,7 @@ static void OnButtonBrowse(InstallerWnd* wnd) {
         return;
     }
 
-    // force paths that aren't entered manually to end in ...\SumatraPDF
+    // force paths that aren't entered manually to end in ...\SteadfastPDF
     // to prevent unintended installations into e.g. %ProgramFiles% itself
     TempStr end = str::JoinTemp(StrL("\\"), StrL(kAppName));
     if (!str::EndsWithI(installPath, end)) {
@@ -711,7 +711,7 @@ int RunInstaller(Flags* cli) {
         bool removeLog = !gCli->runInstallNow;
         StartLogToFile(installerLogPath, removeLog);
     }
-    logf("------------- Starting SumatraPDF installation\n");
+    logf("------------- Starting SteadfastPDF installation\n");
 
     GetPreviousInstallInfo(&gPrevInstall);
     // with -run-install all values should be explicitly set
@@ -788,11 +788,11 @@ int RunInstaller(Flags* cli) {
     log(StrL("Installer finished\n"));
     if (installerLogPath && gInstallStarted) {
         RunNonElevated(installerLogPath);
-    } else if (!gCli->silent && ret != 0) {
-        // if installation failed, save log to file and show it
+    } else if (ret != 0) {
+        // Keep failure diagnostics locally, including for silent installations.
         installerLogPath = GetInstallerLogPath();
         bool ok = WriteCurrentLogToFile(installerLogPath);
-        if (ok) {
+        if (ok && !gCli->silent) {
             LaunchFileIfExists(installerLogPath);
         }
     }

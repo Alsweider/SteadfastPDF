@@ -1676,9 +1676,9 @@ void ShowDefaultAppNotification(MainWindow* win, const StrVec& missing) {
         return;
     }
 
-    // "SumatraPDF is no longer the default app for opening [pdf](CmdFixDefaultApp .pdf), ..."
+    // "SteadfastPDF is no longer the default app for opening [pdf](CmdFixDefaultApp .pdf), ..."
     str::Builder sb;
-    sb.Append(StrL("SumatraPDF is no longer the default app for opening "));
+    sb.Append(StrL("SteadfastPDF is no longer the default app for opening "));
     int nShow = std::min(len(missing), kMaxDefaultAppLinks);
     for (int i = 0; i < nShow; i++) {
         if (i > 0) {
@@ -4787,7 +4787,7 @@ static void FinishExit(PendingExit* p) {
         ResetSavePrompts(p->tabs);
         gExitPending = false;
         if (len(gWindows) > 0) {
-            MsgBox(gWindows[0], Tr("The installer could not be started."), Tr("Install SumatraPDF"),
+            MsgBox(gWindows[0], Tr("The installer could not be started."), Tr("Install SteadfastPDF"),
                    MB_OK | MB_ICONERROR);
         }
         return;
@@ -8769,7 +8769,7 @@ int GpuiMain(int argc, char** argv) {
 
     InitializePolicies(gFlags->restrictedUse);
     // must follow InitializePolicies(): it asks whether we may use the network
-    InstallSumatraCrashHandler(gFlags->forTesting);
+    InstallSumatraCrashHandler();
     gCrashOnOpen = gFlags->crashOnOpen;
     // the installer / uninstaller modes of the exe: their own window, no
     // settings, no document model (orig runs them from WinMain the same way)

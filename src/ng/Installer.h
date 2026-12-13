@@ -34,7 +34,7 @@ struct PreviousInstallationInfo {
 struct Flags;
 
 // ng: orig reads the global `gCli`; the port's parsed command line is private
-// to SumatraPDF.cpp, so it is passed in and kept in `gCli` here
+// to the main application, so it is passed in and kept in `gCli` here
 int RunInstaller(Flags* cli);
 int RunUninstaller(Flags* cli);
 
@@ -65,8 +65,8 @@ struct LetterInfo {
     float dyOff; // displacement
 };
 
-constexpr int kSumatraLettersCount = 10;
-extern LetterInfo gLetters[kSumatraLettersCount];
+constexpr int kSteadfastLettersCount = 9;
+extern LetterInfo gLetters[kSteadfastLettersCount];
 
 void RevealingLettersAnimStart();
 void AnimStep();

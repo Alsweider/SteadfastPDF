@@ -3211,9 +3211,9 @@ static void MaybeShowDefaultAppNotification(MainWindow* win) {
         return;
     }
 
-    // "SumatraPDF is no longer the default app for opening [pdf](CmdFixDefaultApp .pdf), ..."
+    // "SteadfastPDF is no longer the default app for opening [pdf](CmdFixDefaultApp .pdf), ..."
     str::Builder sb;
-    sb.Append(StrL("SumatraPDF is no longer the default app for opening "));
+    sb.Append(StrL("SteadfastPDF is no longer the default app for opening "));
     int nShow = std::min(len(missing), kMaxDefaultAppLinks);
     for (int i = 0; i < nShow; i++) {
         if (i > 0) {
@@ -12237,7 +12237,7 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             if (CanInstallPortable()) {
                 OnMenuExit();
                 if (len(gWindows) == 0 && !LaunchPortableInstaller()) {
-                    MsgBox(nullptr, Tr("The installer could not be started."), Tr("Install SumatraPDF"),
+                    MsgBox(nullptr, Tr("The installer could not be started."), Tr("Install SteadfastPDF"),
                            MB_OK | MB_ICONERROR);
                 }
             }
@@ -16169,7 +16169,7 @@ static bool IsInstallerButNotInstalled() {
 // if not, at least I can add logging to figure out why it fails
 constexpr int kBtnIdLearnMore = 100;
 static Str kFailedToLoadURL() {
-    return StrL("https://www.sumatrapdfreader.org/docs/Failed-to-load-libmupdf");
+    return StrL("https://github.com/Alsweider/SteadfastPDF");
 }
 
 static HRESULT CALLBACK LoadLibsumatrapdfDialogCallback(HWND /*hwnd*/, UINT msg, WPARAM wParam, LPARAM lParam,
@@ -16551,7 +16551,7 @@ static bool LoadLibsumatrapdf(bool showErrorDialog) {
     TempStr msg;
     if (IsLibsumatrapdfAppControlError(err)) {
         msg = fmt(
-            R"(SumatraPDF failed to load libsumatrapdf.dll (error code %d).
+            R"(SteadfastPDF failed to load libsumatrapdf.dll (error code %d).
 
 Windows Application Control blocked the file (WDAC, AppLocker, or Smart App Control). The DLL is present on disk but the OS policy will not allow it to load.
 
@@ -16565,9 +16565,9 @@ For more information see <a href="%s">Failed to load libsumatrapdf.dll</a>.)",
             (int)err, kFailedToLoadURL());
     } else {
         msg = fmt(
-            R"(SumatraPDF failed to load libsumatrapdf.dll (error code %d).
+            R"(SteadfastPDF failed to load libsumatrapdf.dll (error code %d).
 
-This is often caused by antivirus software blocking or quarantining libsumatrapdf.dll when SumatraPDF extracts it.
+This is often caused by antivirus software blocking or quarantining libsumatrapdf.dll when SteadfastPDF extracts it.
 
 Try:
 • Add an exclusion for the SteadfastPDF folder and %%LocalAppData%%\SteadfastPDF-data
@@ -16590,7 +16590,7 @@ For more information see <a href="%s">Failed to load libsumatrapdf.dll</a>.)",
         flags |= TDF_RTL_LAYOUT;
     }
     dialogConfig.cbSize = sizeof(TASKDIALOGCONFIG);
-    dialogConfig.pszWindowTitle = L"SumatraPDF";
+    dialogConfig.pszWindowTitle = L"SteadfastPDF";
     dialogConfig.pszMainInstruction = L"Failed to load libsumatrapdf.dll";
     dialogConfig.pszContent = CWStrTemp(msg);
     dialogConfig.nDefaultButton = IDOK;
@@ -16643,11 +16643,11 @@ static bool ForceRunningAsInstaller() {
     }
 
     Str corruptedInstallationConsole = StrL(R"(
-Looks like corrupted installation of SumatraPDF.
+Looks like corrupted installation of SteadfastPDF.
 
-Learn more at https://www.sumatrapdfreader.org/docs/Corrupted-installation
+Learn more at https://github.com/Alsweider/SteadfastPDF
 )");
-    Str corruptedInstallation = StrL(R"(Looks like corrupted installation of SumatraPDF.
+    Str corruptedInstallation = StrL(R"(Looks like corrupted installation of SteadfastPDF.
 )");
     bool ok = RedirectIOToExistingConsole();
     if (ok) {
@@ -16655,7 +16655,7 @@ Learn more at https://www.sumatrapdfreader.org/docs/Corrupted-installation
         printf("%s", corruptedInstallationConsole.s);
     }
 
-    const auto* title = L"SumatraPDF installer";
+    const auto* title = L"SteadfastPDF installer";
     TASKDIALOGCONFIG dialogConfig{};
 
     DWORD flags =
@@ -16667,7 +16667,7 @@ Learn more at https://www.sumatrapdfreader.org/docs/Corrupted-installation
     dialogConfig.pszWindowTitle = title;
     dialogConfig.pszMainInstruction = CWStrTemp(corruptedInstallation);
     dialogConfig.pszContent =
-        LR"(Learn more at <a href="https://www.sumatrapdfreader.org/docs/Corrupted-installation">www.sumatrapdfreader.org/docs/Corrupted-installation</a>.)";
+        LR"(Learn more at <a href="https://github.com/Alsweider/SteadfastPDF">github.com/Alsweider/SteadfastPDF</a>.)";
     dialogConfig.nDefaultButton = IDOK;
     dialogConfig.dwFlags = (TASKDIALOG_FLAGS)flags;
     dialogConfig.cxWidth = 0;
@@ -16697,7 +16697,7 @@ static Str kInstallerHelpTmpl() {
 -x
     extracts the files, doesn't install
 -log
-    writes installation log to %LOCALAPPDATA%\sumatra-install-log.txt
+    writes installation log to %TEMP%\steadfastpdf-install-log.txt
 )");
 }
 
@@ -16708,7 +16708,7 @@ static void ShowInstallerHelp() {
     bool ok = RedirectIOToExistingConsole();
     if (ok) {
         // if we're launched from console, print help to consle window
-        printf("%s\n%s\n", msg.s, "See more at https://www.sumatrapdfreader.org/docs/Installer-cmd-line-arguments");
+        printf("%s\n%s\n", msg.s, "See the SteadfastPDF project page at https://github.com/Alsweider/SteadfastPDF");
         return;
     }
 
@@ -16720,10 +16720,10 @@ static void ShowInstallerHelp() {
         flags |= TDF_RTL_LAYOUT;
     }
     dialogConfig.cbSize = sizeof(TASKDIALOGCONFIG);
-    dialogConfig.pszWindowTitle = L"SumatraPDF installer usage";
+    dialogConfig.pszWindowTitle = L"SteadfastPDF installer usage";
     dialogConfig.pszMainInstruction = CWStrTemp(msg);
     dialogConfig.pszContent =
-        LR"(<a href="https://www.sumatrapdfreader.org/docs/Installer-cmd-line-arguments">Read more on website</a>)";
+        LR"(<a href="https://github.com/Alsweider/SteadfastPDF">SteadfastPDF project page</a>)";
     dialogConfig.nDefaultButton = IDOK;
     dialogConfig.dwFlags = (TASKDIALOG_FLAGS)flags;
     dialogConfig.pfCallback = TaskdialogHandleLinkscallback;
@@ -17407,7 +17407,7 @@ static void GetProgramInfo(str::Builder& b) {
     b.Append(StrL("\n"));
 
     if (gitCommitId) {
-        b.Append(fmt("Git: %s (https://github.com/sumatrapdfreader/sumatrapdf/commit/%s)\n", gitCommitId, gitCommitId));
+        b.Append(fmt("Git: %s (https://github.com/Alsweider/SteadfastPDF/commit/%s)\n", gitCommitId, gitCommitId));
     }
 }
 
@@ -17422,11 +17422,11 @@ static void ShowCrashHandlerMessage() {
         return;
     }
 
-    Str msg = Tr("SumatraPDF crashed.\n\nPress 'Cancel' to see how to report the crash.");
+    Str msg = Tr("SteadfastPDF crashed.\n\nPress 'Cancel' to see how to report the crash.");
     uint flags = MB_ICONERROR | MB_OK | MB_OKCANCEL | MbRtlReadingMaybe();
     flags |= MB_SETFOREGROUND | MB_TOPMOST;
 
-    int res = MsgBox(nullptr, msg, Tr("SumatraPDF crashed"), flags);
+    int res = MsgBox(nullptr, msg, Tr("SteadfastPDF crashed"), flags);
     if (IDCANCEL != res) {
         log(StrL("ShowCrashHandlerMessage: res != IDCANCEL\n"));
         return;
@@ -17435,12 +17435,6 @@ static void ShowCrashHandlerMessage() {
     LaunchFileShell(Str(url), {}, StrL("open"));
 }
 
-#if IS_DEBUG
-// Local-only endpoint for developer tests; release builds have no upload URL.
-#define kMinidumpSubmitUrl "http://127.0.0.1:9321/app/sumatrapdf/uploadminidump"
-#else
-#define kMinidumpSubmitUrl ""
-#endif
 
 // Message from MuPDF's uncaught-throw abort (error.c). Looked up at crash time
 // so we do not need a hard link for every tool that builds CrashHandlerNoOp.
@@ -17506,77 +17500,27 @@ static Str GetCrashComment(Arena* a, Str condStr, Str fileLine, bool isCrash) {
     return ToStr(b);
 }
 
-// Release builds keep crash reports local. Debug builds may use the local test server.
-static TempStr BuildSubmitUrlTemp() {
-    return str::DupTemp(StrL(kMinidumpSubmitUrl));
-}
-
-#define kOfficialSigner "Krzysztof Kowalczyk"
-
-// crashes from third-party builds (forks, distro rebuilds) aren't ours to fix
-static bool IsOfficialBuild() {
-    TempStr signer = GetExecutableSignerTemp(GetSelfExePathTemp());
-    return str::Eq(signer, StrL(kOfficialSigner));
-}
-
-static void InstallSumatraCrashHandler(bool localOnly) {
+static void InstallSumatraCrashHandler() {
     if (gIsAsanBuild) {
         return;
     }
 
-    bool testCrashUpload = gIsDebugBuild && gForTesting && gCli && gCli->sendMeAFileUrl && CanUploadCrashFiles();
-    TempStr crashInfoDir =
-        testCrashUpload ? path::JoinTemp(GetAppDataDirTemp(), StrL("crashinfo")) : GetCrashInfoDirTemp();
+    TempStr crashInfoDir = GetCrashInfoDirTemp();
 
     CrashHandlerConfig cfg{};
-    cfg.crashDumpPath = path::JoinTemp(crashInfoDir, StrL("sumatrapdfcrash.dmp"));
-    cfg.submitUrl = BuildSubmitUrlTemp();
+    cfg.crashDumpPath = path::JoinTemp(crashInfoDir, StrL("steadfastpdfcrash.dmp"));
+    // SteadfastPDF keeps crash dumps and diagnostic reports local.
+    // No crash or debug report is sent to an upstream service.
+    cfg.submitUrl = {};
     cfg.fullDumpEnvVar = StrL("SUMATRAPDF_FULLDUMP");
-    cfg.localOnly = localOnly && !testCrashUpload;
+    cfg.localOnly = true;
     cfg.forTesting = gForTesting;
-    // a debug build submits to a local test server (see kMinidumpSubmitUrl), so
-    // it uploads too, otherwise that path would never be exercised
-    cfg.uploadCrashes = !gIsAsanBuild;
-    // a debug report carries too much info to send from a release build
-    cfg.uploadDebugReports = gIsPreReleaseBuild;
-    if (!gIsDebugBuild && !IsOfficialBuild()) {
-        log(StrL("InstallSumatraCrashHandler: not signed by us, not uploading\n"));
-        cfg.uploadCrashes = false;
-        cfg.uploadDebugReports = false;
-    }
-    // a policy without internet access still gets a local .dmp to attach to
-    // an issue; must run after InitializePolicies()
-    if (!HasPermission(Perm::InternetAccess | Perm::CrashReports)) {
-        log(StrL("InstallSumatraCrashHandler: upload disabled by policy\n"));
-        cfg.submitUrl = {};
-        cfg.uploadCrashes = false;
-        cfg.uploadDebugReports = false;
-    }
+    cfg.uploadCrashes = false;
+    cfg.uploadDebugReports = false;
     cfg.getCrashComment = GetCrashComment;
     cfg.onCrashBegin = OnCrashBegin;
-    cfg.showCrashMessage = testCrashUpload ? nullptr : ShowCrashHandlerMessage;
+    cfg.showCrashMessage = ShowCrashHandlerMessage;
     cfg.canEndCrashedThread = TtsOnEngineCrash;
-    if (gCli && !gCli->hwndPluginParent && !cfg.localOnly && cfg.uploadCrashes && CanUploadCrashFiles()) {
-        str::Builder args(GetTempArena());
-        if (gForTesting) {
-            args.Append(StrL("-for-testing"));
-        }
-        if (gCli->appdataDir) {
-            args.Append(fmt(" -appdata %s", QuoteCmdLineArgTemp(gCli->appdataDir)));
-        }
-        if (gCli->lang) {
-            args.Append(fmt(" -lang %s", QuoteCmdLineArgTemp(gCli->lang)));
-        }
-        if (gCli->sendMeAFileUrl) {
-            args.Append(fmt(" -sendmeafile-url %s", QuoteCmdLineArgTemp(gCli->sendMeAFileUrl)));
-        }
-        if (gCli->sendMeAFileApiKey) {
-            args.Append(fmt(" -sendmeafile-api-key %s", QuoteCmdLineArgTemp(gCli->sendMeAFileApiKey)));
-        }
-        SetupCrashFileLauncher(ToStr(args));
-        cfg.onCrashUploaded = LaunchCrashFileDialog;
-    }
-
     auto source = IsInstallerOrUninstallerExe() ? CrashSettingsSource::Defaults : CrashSettingsSource::File;
     InstallConfiguredCrashHandler(cfg, source);
 }
@@ -17639,7 +17583,7 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
     Flags flags;
     if (ExeHasNameOfStoreInstaller()) {
         InitializePolicies(false);
-        InstallSumatraCrashHandler(false);
+        InstallSumatraCrashHandler();
         logf("Running store installer\n");
         flags.install = true;
         flags.silent = true;
@@ -17681,7 +17625,7 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
         return ApplyShellOptions(flags.applyShellOptions) ? 0 : 1;
     }
     if (len(flags.crashFiles) == 0) {
-        InstallSumatraCrashHandler(flags.forTesting || flags.controlPipeName);
+        InstallSumatraCrashHandler();
     }
 
     AutoOleUninitialize ole;
@@ -17867,7 +17811,7 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
             }
         };
         if (!HasEmbeddedLibsumatrapdf()) {
-            printExtractErr(StrL("this is not a SumatraPDF installer, -x option not available"));
+            printExtractErr(StrL("this is not a SteadfastPDF installer, -x option not available"));
             HandleRedirectedConsoleOnShutdown();
             return 1;
         }
