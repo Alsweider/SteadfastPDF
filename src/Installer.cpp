@@ -1046,7 +1046,6 @@ static void InstallerThread(Flags* cli) {
 
     AddInstallDirToPath(allUsers, cli->installDir);
 
-
     gInstallFailed = false;
     ProgressStep();
     log(StrL("Installer thread finished\n"));
@@ -2249,7 +2248,5 @@ Exit:
     str::Free(installerLogPath);
     str::Free(gFirstError);
 #endif
-    if (gCliNew.silent && gInstallStarted && !gInstallFailed) {
-    }
     return ret;
 }
