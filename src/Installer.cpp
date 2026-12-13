@@ -1044,7 +1044,6 @@ static void InstallerThread(Flags* cli) {
 
     CreateAppShortcuts(allUsers, !cli->noDesktopShortcut, installedExePath);
 
-    AddInstallDirToPath(allUsers, cli->installDir);
 
     gInstallFailed = false;
     ProgressStep();
@@ -1320,7 +1319,6 @@ static void OnInstallationFinished(Flags* cli) {
     if (cli->fastInstall || cli->installFromPortable) {
         StartSumatra();
         ScheduleDeleteTempInstaller();
-        DeletePortableAfterInstall(cli);
         ::ExitProcess(0);
     }
 }
@@ -2250,7 +2248,6 @@ Exit:
     str::Free(gFirstError);
 #endif
     if (gCliNew.silent && gInstallStarted && !gInstallFailed) {
-        DeletePortableAfterInstall(&gCliNew);
     }
     return ret;
 }
