@@ -38,9 +38,6 @@ void AppSettingsTest() {
     // ng also sizes tabs to their names by default
     TempStr expect = str::ReplaceTemp(expectLoaded, StrL("TabsEqualWidth = true"), StrL("TabsEqualWidth = false"));
 
-    // automatic update checks are disabled by default in SteadfastPDF
-    expect = str::ReplaceTemp(expect, StrL("CheckForUpdates = true"), StrL("CheckForUpdates = false"));
-
     // Tips are disabled by default in SteadfastPDF
     expect = str::ReplaceTemp(expect, StrL("ShowTips = true"), StrL("ShowTips = false"));
 

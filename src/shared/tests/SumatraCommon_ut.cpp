@@ -111,9 +111,9 @@ void CrashReportSettingsTest() {
     utassert(str::Contains(report, StrL("TEST_CUSTOM_AI_KEY")));
     utassert(str::Contains(report, StrL("session.pdf")));
     utassert(!settings->disableCrashReports);
-    utassert(!settings->checkForUpdates);
-    auto* disabled = NewSettings(StrL("DisableCrashReports = true\nCheckForUpdates = true\n"));
-    utassert(disabled->disableCrashReports && disabled->checkForUpdates);
+    utassert(settings->checkForUpdates);
+    auto* disabled = NewSettings(StrL("DisableCrashReports = true\nCheckForUpdates = false\n"));
+    utassert(disabled->disableCrashReports && !disabled->checkForUpdates);
     DeleteSettings(disabled);
     str::Free(all);
     str::Free(report);
