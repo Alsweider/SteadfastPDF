@@ -88,7 +88,7 @@ bool IsHttpRspOk(const HttpRsp* rsp) {
 // whatever cookies happen to be lying around.
 
 // per RFC 1945 10.15 and 3.7, a user agent product token shouldn't contain whitespace
-constexpr const WCHAR* kUserAgent = L"SumatraPdfHTTP";
+constexpr const WCHAR* kUserAgent = L"SteadfastPDFHTTP";
 
 // Not in the SDK headers when the build targets Windows 7.
 #ifndef WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2
