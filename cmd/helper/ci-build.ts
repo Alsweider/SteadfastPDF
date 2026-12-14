@@ -12,31 +12,11 @@ import {
   preReleaseDefines,
 } from "../util";
 
-// const { msbuildPath, llvmPdbutilPath } = detectVisualStudio2022();
 // const slnPath = join("vs2022", "SumatraPDF.sln");
 
-const { msbuildPath, llvmPdbutilPath } = detectVisualStudio();
+const { msbuildPath } = detectVisualStudio();
 const slnPath = join("vs2022", "SumatraPDF.sln");
 
-
-// === Command Execution ===
-
-async function runCaptureOutput(cmd: string, args: string[], cwd?: string): Promise<Uint8Array> {
-  const short = [cmd.split("\\").pop(), ...args].join(" ");
-  console.log(`> ${short}`);
-  const proc = Bun.spawn([cmd, ...args], {
-    stdout: "pipe",
-    stderr: "pipe",
-    cwd: cwd,
-  });
-  const out = await new Response(proc.stdout).arrayBuffer();
-  const exitCode = await proc.exited;
-  if (exitCode !== 0) {
-    const stderr = await new Response(proc.stderr).text();
-    throw new Error(`${short} failed with exit code ${exitCode}\n${stderr}`);
-  }
-  return new Uint8Array(out);
-}
 
 // === GitHub Event Detection ===
 
