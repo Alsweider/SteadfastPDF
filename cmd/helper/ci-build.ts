@@ -12,11 +12,8 @@ import {
   preReleaseDefines,
 } from "../util";
 
-// const slnPath = join("vs2022", "SumatraPDF.sln");
-
 const { msbuildPath } = detectVisualStudio();
 const slnPath = join("vs2022", "SumatraPDF.sln");
-
 
 // === GitHub Event Detection ===
 
