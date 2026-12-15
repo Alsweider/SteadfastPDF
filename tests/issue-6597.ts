@@ -124,7 +124,11 @@ export async function testit(): Promise<void> {
         const cleared = await waitSelected("", false);
         if (cleared.outline[2] !== 0) throw new Error("issue-6597: Escape left a selection outline");
 
-        const start = { x: Math.floor((second[0]! + second[2]! + third[0]!) / 2), y: center(first).y - 15 };
+        // If the third item wraps, the gap after the second item ends at the
+        // right margin, not at the third item's x position on the next row.
+        const right = second[0]! + second[2]!;
+        const gapEnd = third[0]! > right ? third[0]! : cleared.thumbsArea[0]! + cleared.thumbsArea[2]!;
+        const start = { x: Math.floor((right + gapEnd) / 2), y: center(first).y - 15 };
         const end = { x: center(first).x, y: center(first).y + 15 };
         if (USE_NG) {
           await input("down", start.x, start.y, 0, 0);
@@ -145,7 +149,8 @@ export async function testit(): Promise<void> {
           "issue-6597: Remove from History did not remove exactly the selected files",
         );
       },
-      ["-appdata", appdata, "-window-pos", "1060x720@20x20"],
+      // Keep all three thumbnails in one row even on a 1024 x 720 desktop.
+      ["-appdata", appdata, "-window-pos", "960x660@20x20"],
     );
   } finally {
     rmSync(dir, { recursive: true, force: true });

@@ -65,14 +65,22 @@ async function waitHome(client: ControlClient, ok: (h: HomeSelection) => boolean
 
 async function testHomeScrollbar(): Promise<void> {
   // ng has no windows mode; its smart bar would auto-hide
-  const dir = makeAppDir("scroll", 20, USE_NG ? "Scrollbars = overlay\n" : "");
+  // Six thumbnails overflow the small window but fit in two rows on
+  // a 1024 x 720 desktop. Windows limits oversized frames to the work area.
+  const count = 6;
+  const dir = makeAppDir("scroll", count, USE_NG ? "Scrollbars = overlay\n" : "");
   const { proc, client, frame } = await launchControlled(["-appdata", dir]);
   try {
     moveWindow(frame, 100, 100, 700, 450);
-    await waitHome(client, (h) => h.entries === 20 && h.vbar, "no scrollbar for 20 files in a small window");
+    await waitHome(client, (h) => h.entries === count && h.vbar, "no scrollbar in a small window");
     // tall enough for every entry: no bar
-    moveWindow(frame, 0, 0, 1900, 1400);
-    await waitHome(client, (h) => !h.vbar, "scrollbar shown with nothing to scroll");
+    moveWindow(frame, 0, 0, 960, 680);
+    await waitHome(
+      client,
+      (h) =>
+        h.entries === count && !h.vbar && h.lastCaption[1]! + h.lastCaption[3]! <= h.thumbsArea[1]! + h.thumbsArea[3]!,
+      "expected all thumbnails to fit without a scrollbar",
+    );
     await client.quit();
   } finally {
     await killAndWait(proc);
