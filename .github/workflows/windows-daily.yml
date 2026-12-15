@@ -19,7 +19,9 @@ jobs:
   build-daily:
     name: Daily build
     # only its own cron; a workflow_dispatch or the build-daily dispatch runs it too
-    if: github.event_name != 'schedule' || github.event.schedule == '0 1 * * *'
+    if: >-
+      (github.event_name != 'schedule' || github.event.schedule == '0 1 * * *') &&
+      (github.event_name != 'workflow_dispatch' || inputs.tests == '')
     #runs-on: SumatraBuilder
     runs-on: windows-2025-vs2026
     steps:
@@ -47,7 +49,8 @@ jobs:
     runs-on: windows-2025-vs2026
     # the suite drives a real GUI; a hung test should fail the run, not sit
     # there burning runner minutes
-    timeout-minutes: 120
+    # A targeted diagnostic run should not occupy a runner for two hours.
+    timeout-minutes: 20
     steps:
       - name: Check out source code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -89,7 +92,9 @@ jobs:
 
   ng:
     name: Windows ng (${{ matrix.config }})
-    if: github.event_name != 'schedule' || github.event.schedule == '0 1 * * *'
+    if: >-
+      (github.event_name != 'schedule' || github.event.schedule == '0 1 * * *') &&
+      (github.event_name != 'workflow_dispatch' || inputs.tests == '')
     runs-on: windows-2025-vs2026
     strategy:
       fail-fast: false
