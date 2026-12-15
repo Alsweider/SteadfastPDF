@@ -96,7 +96,7 @@ export async function testit(): Promise<void> {
         await sleep(80);
       }
       if (!panel?.visible || panel.rect.dx <= 40) {
-        console.log("issue-6017: AI chat panel did not open (Claude/WebView2 missing); skipping checkbox check");
+        console.log("issue-6017: AI chat panel did not open (WebView2 unavailable); skipping checkbox check");
         return;
       }
 
@@ -138,6 +138,9 @@ export async function testit(): Promise<void> {
       }
     },
     [pdf],
+    // No prompt is sent. Give the CLI lookup an existing file so a missing
+    // Claude installation cannot block SendMessage with a modal dialog.
+    { env: { ...process.env, CLAUDE_CLI_PATH: import.meta.path } },
   );
 }
 
