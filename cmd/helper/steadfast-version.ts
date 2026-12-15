@@ -31,10 +31,7 @@ export function steadfastVersion(value = process.env[steadfastVersionEnv]): Stea
     throw new Error(`${steadfastVersionEnv}=${value}: version components must be between 0 and 65535`);
   }
 
-  const versionKey =
-    alpha === undefined
-      ? `${major}.${minor}.${patch}.1.0`
-      : `${major}.${minor}.${patch}.0.${alpha}`;
+  const versionKey = alpha === undefined ? `${major}.${minor}.${patch}.1.0` : `${major}.${minor}.${patch}.0.${alpha}`;
 
   // Stable releases sort after prereleases of the same major.minor.patch.
   const resourceVersion = `${major},${minor},${patch},${alpha ?? 65535}`;

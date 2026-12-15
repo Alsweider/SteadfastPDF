@@ -239,8 +239,7 @@ static void WriteUninstallerInfo(InstallRegWriter& reg, Str installDir, DesktopS
     TempStr uninstallCmdLineSilent = str::JoinTemp(uninstallCmdLine, StrL(" -silent"));
     reg.String(regPathUninst, StrL("QuietUninstallString"), uninstallCmdLineSilent);
     reg.String(regPathUninst, StrL("URLInfoAbout"), StrL("https://github.com/Alsweider/SteadfastPDF"));
-    reg.String(regPathUninst, StrL("URLUpdateInfo"),
-               StrL("https://github.com/Alsweider/SteadfastPDF/releases"));
+    reg.String(regPathUninst, StrL("URLUpdateInfo"), StrL("https://github.com/Alsweider/SteadfastPDF/releases"));
     reg.Dword(regPathUninst, StrL(kRegDesktopShortcut), shortcut == DesktopShortcut::Create ? 1 : 0);
 }
 

@@ -113,7 +113,8 @@ static bool IsJsonKey(StrNode* segment, Str key) {
 }
 
 static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease& best, bool includePrereleases) {
-    if ((candidate.prerelease && !includePrereleases) || candidate.draft || !static_cast<bool>(candidate.tagName) || !static_cast<bool>(candidate.htmlUrl) ||
+    if ((candidate.prerelease && !includePrereleases) || candidate.draft || !static_cast<bool>(candidate.tagName) ||
+        !static_cast<bool>(candidate.htmlUrl) ||
         !str::StartsWith(candidate.htmlUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/tag/"))) {
         return;
     }
@@ -123,9 +124,9 @@ static void ConsiderGitHubRelease(const GitHubRelease& candidate, GitHubRelease&
     if (!static_cast<bool>(key) || candidate.prerelease != tagIsPrerelease) {
         return;
     }
-    bool hasTrustedAsset = str::StartsWith(candidate.assetUrl,
-                                           StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/")) &&
-                           ParseSha256Digest(candidate.digest, nullptr);
+    bool hasTrustedAsset =
+        str::StartsWith(candidate.assetUrl, StrL("https://github.com/Alsweider/SteadfastPDF/releases/download/")) &&
+        ParseSha256Digest(candidate.digest, nullptr);
     if (best.versionKey && CompareProgramVersion(key, best.versionKey) <= 0) {
         return;
     }

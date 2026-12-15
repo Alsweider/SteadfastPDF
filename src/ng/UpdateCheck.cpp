@@ -716,10 +716,10 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
 
     Str expectedAssetName{};
 #if OS_DARWIN
-    expectedAssetName = IsArmBuild() ? StrL("SteadfastPDF-NG-macOS-arm64.zip")
-                                     : StrL("SteadfastPDF-NG-macOS-x64.zip");
+    expectedAssetName = IsArmBuild() ? StrL("SteadfastPDF-NG-macOS-arm64.zip") : StrL("SteadfastPDF-NG-macOS-x64.zip");
 #endif
-    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), expectedAssetName, gIsPreReleaseBuild || len(currentVersionKey) == 0);
+    UpdateInfo* updateInfo =
+        ParseGitHubReleaseInfo(ToStr(*data), expectedAssetName, gIsPreReleaseBuild || len(currentVersionKey) == 0);
     if (!updateInfo) {
         logf("MaybeStartUpdateDownload: ParseGitHubReleaseInfo() failed. URL: '%s'\n", url);
         return 3;

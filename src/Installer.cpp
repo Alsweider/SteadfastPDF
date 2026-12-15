@@ -837,7 +837,7 @@ static bool PrepareInstallDirByRenaming(Str installDir, bool silent, bool skipEx
 
 static void DeleteInstallCopyLeftovers(Str destDir) {
     static const Str kCopies[] = {
-        StrL("libsumatrapdf.dll.copy"), StrL("libmupdf.dll.copy"),   StrL("PdfFilter.dll.copy"),
+        StrL("libsumatrapdf.dll.copy"), StrL("libmupdf.dll.copy"),     StrL("PdfFilter.dll.copy"),
         StrL("PdfPreview.dll.copy"),    StrL("SteadfastPDF.exe.copy"),
     };
     for (Str name : kCopies) {
@@ -863,7 +863,7 @@ static void RestoreInstallCopyFiles(Str installDir) {
     logf("RestoreInstallCopyFiles('%s')\n", installDir);
     static const Str kFiles[] = {
         StrL("SteadfastPDF.exe"), StrL("libsumatrapdf.dll"), StrL("PdfFilter.dll"),
-        StrL("PdfPreview.dll"), StrL("libmupdf.dll"),
+        StrL("PdfPreview.dll"),   StrL("libmupdf.dll"),
     };
     for (Str name : kFiles) {
         TempStr path = path::JoinTemp(installDir, name);

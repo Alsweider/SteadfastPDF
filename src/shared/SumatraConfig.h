@@ -18,7 +18,7 @@ TempStr BuiltOnDate();
 void SetSendMeAFileOverrides(Str url, Str apiKey);
 Str SendMeAFileUrl();
 TempStr SendMeAFileUploadKeyTemp();
-extern Str currentVersion; // e.g. "0.1.0-alpha.3"
+extern Str currentVersion;    // e.g. "0.1.0-alpha.3"
 extern Str currentVersionKey; // numeric ordering key for release updates; empty for development builds
 extern Str gitCommitId;
 

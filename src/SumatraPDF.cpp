@@ -16722,8 +16722,7 @@ static void ShowInstallerHelp() {
     dialogConfig.cbSize = sizeof(TASKDIALOGCONFIG);
     dialogConfig.pszWindowTitle = L"SteadfastPDF installer usage";
     dialogConfig.pszMainInstruction = CWStrTemp(msg);
-    dialogConfig.pszContent =
-        LR"(<a href="https://github.com/Alsweider/SteadfastPDF">SteadfastPDF project page</a>)";
+    dialogConfig.pszContent = LR"(<a href="https://github.com/Alsweider/SteadfastPDF">SteadfastPDF project page</a>)";
     dialogConfig.nDefaultButton = IDOK;
     dialogConfig.dwFlags = (TASKDIALOG_FLAGS)flags;
     dialogConfig.pfCallback = TaskdialogHandleLinkscallback;
@@ -17434,7 +17433,6 @@ static void ShowCrashHandlerMessage() {
     const auto* url = "https://github.com/Alsweider/SteadfastPDF/issues";
     LaunchFileShell(Str(url), {}, StrL("open"));
 }
-
 
 // Message from MuPDF's uncaught-throw abort (error.c). Looked up at crash time
 // so we do not need a hard link for every tool that builds CrashHandlerNoOp.

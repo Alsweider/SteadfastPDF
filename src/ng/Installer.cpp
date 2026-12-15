@@ -569,9 +569,10 @@ gp::El* InstallerView::Render(InstallerView*, gp::Ctx* cx) {
 
     if (wnd->showOptions && !wnd->installing && !wnd->finished) {
         gp::El* opts = gp::Div(cx->a)->FlexCol()->W(gp::kFill)->Gap(2)->PadL(margin)->PadR(margin);
-        opts->Child(DlgAccelText(cx, DlgAccelInput(cx, Tr("Install SteadfastPDF in &folder:"), wnd->editInstallationDir))
-                        ->Font(13)
-                        ->Fg(ToGpui(kColBlack)));
+        opts->Child(
+            DlgAccelText(cx, DlgAccelInput(cx, Tr("Install SteadfastPDF in &folder:"), wnd->editInstallationDir))
+                ->Font(13)
+                ->Fg(ToGpui(kColBlack)));
         gp::El* dirRow = gp::Div(cx->a)->FlexRow()->W(gp::kFill)->ItemsCenter()->Gap(6);
         gp::El* dirField = gpc::Input::New(cx, GStrL("inst-dir"), wnd->editInstallationDir)
                                ->WithSize(gp::UiSize::Small)

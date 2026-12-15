@@ -205,7 +205,9 @@ async function buildWindows(config: Config, win32: boolean, clean: boolean, ninj
   console.log(`${configName} ${platform} build`);
   const versionDefines = steadfastVersionDefines();
   if (ninja && versionDefines) {
-    throw new Error("STEADFASTPDF_VERSION builds currently require MSBuild; Ninja does not pass release version defines");
+    throw new Error(
+      "STEADFASTPDF_VERSION builds currently require MSBuild; Ninja does not pass release version defines",
+    );
   }
   if (clean) clearDirPreserveSettings(outDir);
   if (ninja) {
