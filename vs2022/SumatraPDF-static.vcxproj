@@ -2314,6 +2314,7 @@
     <ClCompile Include="..\src\shared\TranslationLangs.cpp" />
     <ClCompile Include="..\src\shared\Translations.cpp" />
     <ClCompile Include="..\src\shared\UpdateCheckCommon.cpp" />
+    <ClCompile Include="..\src\shared\GitHubReleaseParser.cpp" />
     <ClCompile Include="..\src\shared\UpdateTemp.cpp" />
     <ClCompile Include="..\src\shared\WebViewCapture_win.cpp" />
     <ClCompile Include="..\src\shared\WebpReader.cpp" />
