@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { IS_MAC } from "./host.ts";
 import type { ControlClient, LayoutInfo, LayoutItem } from "./control.ts";
 import { cmdId, makeBlankPdf, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG } from "./util.ts";
-import { killAndWait, launchControlled, sendCommand } from "./win-automation.ts";
+import { CANVAS_CLASS, killAndWait, launchControlled, sendCommand } from "./win-automation.ts";
 import {
   canMoveCursor,
   clientToScreen,
@@ -20,7 +20,6 @@ import {
 } from "./winapi.ts";
 
 const kNotifClass = "SumatraWgDefaultWinClass";
-const kCanvasClass = "SUMATRA_PDF_CANVAS";
 
 const bottom = (it: LayoutItem) => it.rect.y + it.rect.dy;
 
@@ -29,7 +28,7 @@ function topNotifY(frame: number): number | null {
   const origin = clientToScreen(frame, 0, 0);
   let y: number | null = null;
   enumChildWindows(frame, (h) => {
-    if (getClassName(h) === kNotifClass && isWindowVisible(h) && getClassName(getParentWindow(h)) === kCanvasClass) {
+    if (getClassName(h) === kNotifClass && isWindowVisible(h) && getClassName(getParentWindow(h)) === CANVAS_CLASS) {
       const r = getWindowRect(h);
       const ny = r.top - origin.y;
       if (y === null || ny < y) y = ny;
