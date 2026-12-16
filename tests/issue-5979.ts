@@ -41,13 +41,14 @@ export async function testit(): Promise<void> {
   }
 
   const pdf = join(ROOT, "ext", "a-zlib", "zlib.3.pdf");
-  const find = await launchControlled(["-appdata", dir, pdf]);
+  // Only the panel layout is under test. An existing file satisfies the CLI
+  // lookup without opening the modal install dialog. No prompt is sent.
+  const find = await launchControlled(["-appdata", dir, pdf], { env: { CLAUDE_CLI_PATH: import.meta.path } });
   try {
     await find.client.waitForRenderIdle();
     toggleTo150(find.frame);
     sendCommandSync(find.frame, cmdId("CmdFindFirst"));
-    // This creates the panel when Claude and WebView2 are available; the DPI
-    // assertions below stay optional so hosted runners without them can pass.
+    // The panel still requires WebView2, so its DPI checks remain conditional.
     sendCommandSync(find.frame, cmdId("CmdAIChatWithClaudeCode"));
     const high = await waitForDpiFrame(find.client, 144, (s) => (s.find ?? 0) > 0);
     toggleTo75(find.frame);
