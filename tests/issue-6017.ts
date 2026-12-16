@@ -138,6 +138,8 @@ export async function testit(): Promise<void> {
       }
     },
     [pdf],
+    // This test checks the panel's colors, not CLI installation or execution.
+    { env: { CLAUDE_CLI_PATH: import.meta.path } },
   );
 }
 
