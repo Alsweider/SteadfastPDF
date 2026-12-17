@@ -124,7 +124,23 @@ export async function testit(): Promise<void> {
         const cleared = await waitSelected("", false);
         if (cleared.outline[2] !== 0) throw new Error("issue-6597: Escape left a selection outline");
 
-        const start = { x: Math.floor((second[0]! + second[2]! + third[0]!) / 2), y: center(first).y - 15 };
+        // On a two-column Home grid the third thumbnail wraps. In that case
+        // start in the blank space to the right of the second thumbnail,
+        // not at the midpoint between thumbnails on different rows.
+        const firstCenter = center(first);
+        const startY = firstCenter.y - 15;
+        const secondRight = second[0]! + second[2]!;
+        const [, areaY, , areaHeight] = cleared.thumbsArea;
+        const areaRight = cleared.thumbsArea[0]! + cleared.thumbsArea[2]!;
+        const thirdInDragBand = third[1]! < firstCenter.y + 15 && third[1]! + third[3]! > startY;
+        const gapRight = thirdInDragBand ? third[0]! : areaRight;
+        if (startY < areaY! || firstCenter.y + 15 >= areaY! + areaHeight! ||
+            second[1]! >= firstCenter.y + 15 || second[1]! + second[3]! <= startY ||
+            gapRight - secondRight < 4) {
+          throw new Error(`issue-6597: no blank drag origin for first=${first} second=${second} third=${third} area=${cleared.thumbsArea}`);
+        }
+        const start = { x: Math.floor((secondRight + gapRight) / 2), y: startY };
+        console.log(`issue-6597: marquee first=${first} second=${second} third=${third} start=${start.x},${start.y}`);
         const end = { x: center(first).x, y: center(first).y + 15 };
         if (USE_NG) {
           await input("down", start.x, start.y, 0, 0);
