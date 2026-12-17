@@ -1291,7 +1291,7 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, tabsMru), SettingType::Bool, false},
     {offsetof(Settings, ctrlTabSimple), SettingType::Bool, false},
     {offsetof(Settings, zoomLevels), SettingType::FloatArray, (intptr_t)""},
-    {offsetof(Settings, zoomIncrement), SettingType::Float, (intptr_t)"0"},
+    {offsetof(Settings, zoomIncrement), SettingType::Float, (intptr_t)"10"},
     {offsetof(Settings, fitWidthPercent), SettingType::Int, 100},
     {(size_t)-1, SettingType::Comment, 0},
     {offsetof(Settings, fixedPageUI), SettingType::Struct, (intptr_t)&gFixedPageUIInfo},
