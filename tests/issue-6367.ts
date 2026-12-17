@@ -23,7 +23,7 @@ async function testHomeTitle(): Promise<void> {
       { error: (t) => `issue-6367: document title missing: '${t}'` },
     );
     sendCommand(frame, cmdId("CmdGoToHomePage"));
-    const want = "Home - SumatraPDF";
+    const want = "Home - SteadfastPDF";
     await pollUntil(
       () => getWindowText(frame),
       (t) => t === want,
