@@ -5,6 +5,9 @@
 #include "base/File.h"
 #include "base/FileWatcher.h"
 #include "base/Win.h"
+#if OS_POSIX && !OS_WASM
+#include <stdlib.h>
+#endif
 
 // must be last due to assert() over-write
 #include "base/tests/UtAssert.h"
@@ -18,8 +21,40 @@ static void HomeDirTest() {
 #endif
 }
 
+// Look up an ordinary system executable through one absolute PATH entry.
+// The executable is only resolved, never started, and PATH is restored.
+static void InstalledToolLookupTest() {
+#if OS_WIN
+    WCHAR systemDir[MAX_PATH + 1];
+    UINT n = GetSystemDirectoryW(systemDir, dimof(systemDir));
+    utassert(n > 0 && n < dimof(systemDir));
+    TempStr dir = ToUtf8Temp(WStr(systemDir, (int)n));
+    Str name = StrL("cmd.exe");
+    DWORD oldSize = GetEnvironmentVariableW(L"PATH", nullptr, 0);
+    WCHAR* oldPath = AllocArrayTemp<WCHAR>((int)oldSize + 1);
+    if (oldSize > 0) {
+        GetEnvironmentVariableW(L"PATH", oldPath, oldSize);
+    }
+    BOOL setOk = SetEnvironmentVariableW(L"PATH", systemDir);
+    TempStr found = FindExeInPathEnvTemp(name);
+    BOOL restoreOk = SetEnvironmentVariableW(L"PATH", oldSize > 0 ? oldPath : nullptr);
+    utassert(setOk && restoreOk);
+    utassert(str::EqI(found, path::JoinTemp(dir, name)));
+#elif OS_POSIX && !OS_WASM
+    const char* old = getenv("PATH");
+    bool hadPath = old != nullptr;
+    TempStr saved = hadPath ? str::DupTemp(Str(old)) : TempStr{};
+    int setResult = setenv("PATH", "/bin", 1);
+    TempStr found = FindExeInPathEnvTemp(StrL("sh"));
+    int restoreResult = hadPath ? setenv("PATH", CStrTemp(saved), 1) : unsetenv("PATH");
+    utassert(setResult == 0 && restoreResult == 0);
+    utassert(str::Eq(found, StrL("/bin/sh")));
+#endif
+}
+
 void FileUtilTest() {
     HomeDirTest();
+    InstalledToolLookupTest();
     FILETIME epoch = FileTimeFromU64(kFileTimeUnixEpoch);
     FILETIME oneSecond = FileTimeFromU64(kFileTimeUnixEpoch + kFileTimeTicksPerSec);
     utassert(FileTimeToU64(epoch) == kFileTimeUnixEpoch);
