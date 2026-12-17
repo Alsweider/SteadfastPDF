@@ -1,4 +1,4 @@
-// A build dir in SumatraPDF-data whose mtime is in the future (clock skew, a
+// A build dir in SteadfastPDF-data whose mtime is in the future (clock skew, a
 // copy from another machine) is not stale: the debug build must keep it.
 import { existsSync, mkdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,7 +16,7 @@ export async function testit(): Promise<void> {
     console.log("stale-build-dir-future: orig on Windows only, skipping");
     return;
   }
-  const dir = join(localAppData, "SumatraPDF-data", kDirName);
+  const dir = join(localAppData, "SteadfastPDF-data", kDirName);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "marker.txt"), "x");
   const future = Date.now() / 1000 + kYearSec;
