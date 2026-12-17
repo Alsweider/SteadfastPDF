@@ -330,6 +330,7 @@ import { testit as issue6566 } from "./issue-6566.ts";
 import { testit as issue6521 } from "./issue-6521.ts";
 import { testit as issue6560 } from "./issue-6560.ts";
 import { testit as issue6709 } from "./issue-6709.ts";
+import { testit as issue6712 } from "./issue-6712.ts";
 import { testit as issue6567 } from "./issue-6567.ts";
 import { testit as issue6568 } from "./issue-6568.ts";
 import { testit as issue5884 } from "./issue-5884.ts";
@@ -464,6 +465,7 @@ import { testit as createAnnotEntersEditMode } from "./create-annot-enters-edit-
 import { testit as issue6111 } from "./issue-6111.ts";
 import { testit as annotListPlacement } from "./annot-list-placement.ts";
 import { testit as issue6675 } from "./issue-6675.ts";
+import { testit as duplicateTabPosition } from "./duplicate-tab-position.ts";
 import { testit as duplicateTabView } from "./duplicate-tab-view.ts";
 import { testit as thumbnailCacheDir } from "./thumbnail-cache-dir.ts";
 import { testit as reuseInstanceSettingsFlags } from "./reuse-instance-settings-flags.ts";
@@ -1069,6 +1071,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6111", issue6111],
   ["annot-list-placement", annotListPlacement],
   ["issue-6675", issue6675],
+  ["duplicate-tab-position", duplicateTabPosition],
   ["duplicate-tab-view", duplicateTabView],
   ["thumbnail-cache-dir", thumbnailCacheDir],
   ["reuse-instance-settings-flags", reuseInstanceSettingsFlags],
@@ -1484,6 +1487,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6521", issue6521],
   ["issue-6560", issue6560],
   ["issue-6709", issue6709],
+  ["issue-6712", issue6712],
   ["issue-6567", issue6567],
   ["issue-6568", issue6568],
   ["issue-5884", issue5884],
