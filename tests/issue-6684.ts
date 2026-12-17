@@ -6,11 +6,10 @@
 import { resolve } from "node:path";
 import { IS_MAC } from "./host.ts";
 import { runStandalone, USE_NG, writeAppdata } from "./util.ts";
-import { killAndWait, launchControlled } from "./win-automation.ts";
+import { findCanvas, killAndWait, launchControlled } from "./win-automation.ts";
 import {
   clientToScreen,
   enumWindows,
-  findChildWindow,
   getClassName,
   getWindowPid,
   getWindowRect,
@@ -49,7 +48,7 @@ export async function testit(): Promise<void> {
   try {
     await client.waitForRenderIdle();
     const sb = findVertScrollbar(proc.pid);
-    const canvas = findChildWindow(frame, "SUMATRA_PDF_CANVAS");
+    const canvas = findCanvas(frame);
     if (!sb || !canvas) throw new Error(`issue-6684: no scrollbar (${sb}) or canvas (${canvas}) window`);
     for (const [name, cmd] of [
       ["maximized", SW_MAXIMIZE],
