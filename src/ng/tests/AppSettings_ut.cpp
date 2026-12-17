@@ -41,6 +41,9 @@ void AppSettingsTest() {
     // Tips are disabled by default in SteadfastPDF
     expect = str::ReplaceTemp(expect, StrL("ShowTips = true"), StrL("ShowTips = false"));
 
+    // Fresh settings default to 10%; the legacy fixture's explicit 0 must round-trip unchanged.
+    expect = str::ReplaceTemp(expect, StrL("ZoomIncrement = 0"), StrL("ZoomIncrement = 10"));
+
     // the defaults serialize to the golden file, with those substitutions
     Settings* def = NewSettings({});
     utassert(def != nullptr);
@@ -49,7 +52,7 @@ void AppSettingsTest() {
     str::Free(serialized);
     DeleteSettings(def);
 
-    // and a load + save of it changes nothing, apart from that scrollbar value
+    // a load + save keeps explicit values (including ZoomIncrement = 0)
     Settings* loaded = NewSettings(golden);
     utassert(loaded != nullptr);
     Str out = SerializeSettings(loaded, golden, SerializeOpt::All);
