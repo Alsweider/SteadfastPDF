@@ -143,10 +143,10 @@ export async function testit(): Promise<void> {
       (q) => backOn("SmoothScroll")(q) && q.selValue === "true",
     );
 
-    await typeQuery(client, frame, "=ZoomIncrement = 25", 1);
+    await typeQuery(client, frame, "=ZoomIncrement = 0", 1);
     p = await pressKey(client, frame, VK_RETURN, "Enter did not apply ZoomIncrement", backOn("ZoomIncrement"));
-    if (p.selValue !== "25") {
-      throw new Error(`settings-restore-default: ZoomIncrement is '${p.selValue}' after Enter, expected '25'`);
+    if (p.selValue !== "0") {
+      throw new Error(`settings-restore-default: ZoomIncrement is '${p.selValue}' after Enter, expected '0'`);
     }
     // Delete in the value stage restores the setting being edited
     await typeQuery(client, frame, "=ZoomIncrement = 33", 1);
@@ -155,7 +155,7 @@ export async function testit(): Promise<void> {
       frame,
       VK_DELETE,
       "Delete in the value stage did not restore ZoomIncrement",
-      (q) => backOn("ZoomIncrement")(q) && q.selValue !== "25" && q.selValue !== "33",
+      (q) => backOn("ZoomIncrement")(q) && Number(q.selValue) === 10,
     );
     const zoomDefault = p.selValue;
     await pressKey(client, frame, VK_ESCAPE, "Esc did not close the palette", (q) => !q.open);

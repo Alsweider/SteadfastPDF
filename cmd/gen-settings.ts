@@ -2419,7 +2419,7 @@ const globalPrefs: Field[] = [
   field(
     "ZoomIncrement",
     Float,
-    0,
+    10,
     "how much a single zoom in / zoom out step changes the zoom, as a percentage of the " +
       "current zoom level. If 0 or negative, zooming steps through ZoomLevels instead",
   ),
