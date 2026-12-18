@@ -1,0 +1,93 @@
+name: Linux NG first-start language checks
+on:
+  push:
+    branches: [ci/ng-first-start-language]
+    paths: ['.github/workflows/ng-first-start-language-test.yml']
+permissions:
+  contents: read
+jobs:
+  locale:
+    name: Linux NG visible language - ${{ matrix.case.name }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+          - { name: baseline, source: '88f715161e18831d3cc0d5bd67082821e64bb000', expected: en }
+          - { name: candidate, source: '0f6ac4fe788b34f871592156ab4f42cbc9bed9bf', expected: de }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ matrix.case.source }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config git unzip curl ca-certificates xz-utils binutils file \
+            libx11-dev libxi-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libglib2.0-dev \
+            libfontconfig1-dev libssl-dev libcurl4-openssl-dev
+      - name: Install command dependencies
+        working-directory: cmd
+        run: bun install
+      - name: Build Linux NG
+        run: bun cmd/ng-build.ts -rel SumatraPDF
+      - name: Check visible Home labels in isolated profiles
+        env:
+          EXPECTED: ${{ matrix.case.expected }}
+        run: |
+          sudo apt-get install -y --no-install-recommends xvfb xauth imagemagick tesseract-ocr tesseract-ocr-deu locales
+          sudo localedef -i de_DE -f UTF-8 de_DE.UTF-8
+          xvfb-run -a -s '-screen 0 1280x900x24' python3 - "$EXPECTED" <<'PY'
+          import os, pathlib, re, subprocess, sys, tempfile, time, unicodedata
+          
+          exe = pathlib.Path("out/linux/rel/SumatraPDF").resolve()
+          if not exe.is_file():
+              raise RuntimeError(f"Expected NG executable not found: {exe}")
+          cases = [("fresh-de", "de_DE.UTF-8", None, [], sys.argv[1])]
+          if sys.argv[1] == "de":
+              cases += [("saved-de", "C.UTF-8", "de", [], "de"),
+                        ("explicit-en", "de_DE.UTF-8", "de", ["-lang", "en"], "en")]
+          for name, locale, saved, flags, expected in cases:
+              with tempfile.TemporaryDirectory(prefix=f"steadfast-{name}-") as tmp:
+                  root = pathlib.Path(tmp)
+                  profile = root / "profile"
+                  profile.mkdir()
+                  if saved:
+                      (profile / "SumatraPDF-settings.txt").write_text(
+                          f"UiLanguage = {saved}\nCheckForUpdates = false\n", encoding="utf-8")
+                  env = os.environ | {"LC_ALL": locale, "LC_MESSAGES": locale, "LANG": locale,
+                                      "XDG_CONFIG_HOME": tmp, "XDG_DATA_HOME": tmp, "XDG_CACHE_HOME": tmp}
+                  with (root / "app.log").open("w+") as log:
+                      app = subprocess.Popen([str(exe), "-appdata", str(profile), *flags], env=env,
+                                             stdout=log, stderr=subprocess.STDOUT)
+                      seen = ""
+                      try:
+                          for _ in range(20):
+                              time.sleep(0.35)
+                              if app.poll() is not None:
+                                  log.seek(0)
+                                  raise RuntimeError(f"{name}: application exited ({app.returncode})\n{log.read()}")
+                              pixels = subprocess.check_output(["import", "-window", "root", "png:-"], timeout=8)
+                              seen = subprocess.check_output(["tesseract", "stdin", "stdout", "-l", "deu+eng", "--psm", "11"],
+                                                             input=pixels, stderr=subprocess.DEVNULL, timeout=8).decode()
+                              flat = "".join(c for c in unicodedata.normalize("NFKD", seen.casefold()) if not unicodedata.combining(c))
+                              english = re.search(r"\bopen\b", flat) is not None
+                              german = re.search(r"\boffnen\b", flat) is not None
+                              if (english, german) == ((expected == "en"), (expected == "de")):
+                                  print(f"{name}: visible Home open label agrees with {expected}: {seen.strip()!r}", flush=True)
+                                  break
+                          else:
+                              log.seek(0)
+                              raise RuntimeError(f"{name}: expected visible {expected} Home label. Last OCR: {seen!r}\n{log.read()}")
+                      finally:
+                          if app.poll() is None:
+                              app.terminate()
+                              try:
+                                  app.wait(timeout=5)
+                              except subprocess.TimeoutExpired:
+                                  app.kill()
+                                  app.wait(timeout=5)
+          PY
