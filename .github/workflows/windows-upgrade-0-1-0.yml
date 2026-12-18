@@ -1,0 +1,64 @@
+name: Windows NG upgrade from published v0.1.0
+on:
+  push:
+    branches: [ci/windows-upgrade-0-1-0]
+    paths: ['.github/workflows/windows-upgrade-0-1-0.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  upgrade:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - name: Fetch and verify the published and candidate packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repo = 'Alsweider/SteadfastPDF'
+          $run = 50360842951
+          $head = gh api "repos/$repo/actions/runs/$run" --jq .head_sha
+          if ($LASTEXITCODE -ne 0 -or $head -ne 'a727a791f3ed1528e46758b8b096d25753743537') { throw 'Unexpected candidate SHA' }
+          $art = gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-64" and .expired == false) | .id'
+          if ($LASTEXITCODE -ne 0 -or $art -ne '17255494056') { throw 'Unexpected candidate artifact' }
+          curl.exe --fail --silent --show-error --location -H "Authorization: Bearer $env:GH_TOKEN" "https://api.github.com/repos/$repo/actions/artifacts/$art/zip" -o candidate-artifact.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate archive unavailable' }
+          Expand-Archive candidate-artifact.zip -DestinationPath artifact
+          Expand-Archive artifact/SteadfastPDF-NG-64.zip -DestinationPath candidate
+          curl.exe --fail --silent --show-error --location 'https://github.com/Alsweider/SteadfastPDF/releases/download/v0.1.0/SteadfastPDF-NG-64.zip' -o published.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Published archive unavailable' }
+          $digest = (Get-FileHash -LiteralPath published.zip -Algorithm SHA256).Hash
+          if ($digest -ine 'd1b9facb4254f5710efe1024ec995f2873ab100e324d8caf5e945c82d811c33c') { throw 'Published archive digest mismatch' }
+          Expand-Archive published.zip -DestinationPath published
+      - name: Upgrade a disposable installation and check settings byte for byte
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $old = (Resolve-Path published/SteadfastPDF.exe).Path
+          $new = (Resolve-Path candidate/SteadfastPDF.exe).Path
+          $root = Join-Path $env:RUNNER_TEMP ("SteadfastPDF-upgrade-" + [guid]::NewGuid().ToString("N"))
+          $installDir = Join-Path $root installed
+          $installed = Join-Path $installDir SteadfastPDF.exe
+          $settingsDir = Join-Path $env:LOCALAPPDATA SteadfastPDF
+          $settings = Join-Path $settingsDir SumatraPDF-settings.txt
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SteadfastPDF'
+          if ((Test-Path -LiteralPath $key) -or (Test-Path -LiteralPath $settings)) { throw 'Upgrade test requires a fresh hosted runner profile' }
+          New-Item -ItemType Directory -Path $installDir -Force | Out-Null
+          function RunInstaller([string]$exe) {
+            $argsLine = '-install -silent -no-desktop-shortcut -d "' + $installDir + '"'
+            $p = Start-Process -FilePath $exe -ArgumentList $argsLine -WindowStyle Hidden -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "Installer exit code $($p.ExitCode)" }
+          }
+          function Hash([string]$file) { (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash }
+          RunInstaller $old
+          if ((Hash $installed) -ne (Hash $old)) { throw 'Published binary was not installed' }
+          if ((Get-ItemProperty -LiteralPath $key).InstallLocation.TrimEnd('\') -ine $installDir.TrimEnd('\')) { throw 'Unexpected installation directory' }
+          New-Item -ItemType Directory -Path $settingsDir -Force | Out-Null
+          @('UiLanguage = en','ZoomIncrement = 0','CheckForUpdates = false','RestoreSession = false') | Set-Content -LiteralPath $settings -Encoding utf8NoBOM
+          $settingsHash = Hash $settings
+          Write-Host "Published v0.1.0 installed; preference fixture has SHA256 $settingsHash"
+          RunInstaller $new
+          if ((Hash $installed) -ne (Hash $new)) { throw 'Candidate binary did not replace v0.1.0' }
+          if ((Hash $settings) -ne $settingsHash) { throw 'The existing settings file changed during upgrade' }
+          if ((Get-ItemProperty -LiteralPath $key).InstallLocation.TrimEnd('\') -ine $installDir.TrimEnd('\')) { throw 'The registered installation directory changed' }
+          Write-Host 'Candidate replaced v0.1.0; settings are byte-for-byte identical.'
