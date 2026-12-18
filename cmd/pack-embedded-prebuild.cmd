@@ -11,7 +11,7 @@ REM                       plus libsumatrapdf.dll & co (the installer payload)
 REM                       passed as extra files
 REM
 REM Staged (in-archive names are relative to the staging dir):
-REM   .work\translations.txt  (created empty when trans-dl.ts never ran)
+REM   translations\catalog.txt (versioned offline catalog)
 REM   ext\markdown-it.min.js, ext\pele.min.js, ext\microlighter.min.js,
 REM   ext\temml.min.js, ext\temml.css
 REM   fonts\*                 mupdf's built-in fonts, picked from
@@ -58,7 +58,11 @@ if not exist "%ROOT%\bin\MakeLZSA.exe" (
   exit /b 1
 )
 if not exist "%WORK%" mkdir "%WORK%"
-if not exist "%WORK%\translations.txt" type nul > "%WORK%\translations.txt"
+if not exist "%ROOT%\translations\catalog.txt" (
+  echo SteadfastPDF offline translation catalog missing
+  exit /b 1
+)
+for %%I in ("%ROOT%\translations\catalog.txt") do if %%~zI EQU 0 exit /b 1
 
 REM mirror the manual first (/MIR also drops files no longer in .work\docs;
 REM fonts\ is excluded so it survives); robocopy exit codes below 8 are success
@@ -73,7 +77,7 @@ if exist "%WORK%\docs\" (
   if exist "%STAGING%\" rmdir /s /q "%STAGING%"
 )
 if not exist "%STAGING%\" mkdir "%STAGING%"
-copy /y "%WORK%\translations.txt" "%STAGING%\translations.txt" >nul || exit /b 1
+copy /y "%ROOT%\translations\catalog.txt" "%STAGING%\translations.txt" >nul || exit /b 1
 if exist "%WORK%\scripts.js" (
   copy /y "%WORK%\scripts.js" "%STAGING%\scripts.js" >nul || exit /b 1
 ) else (

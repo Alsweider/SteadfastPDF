@@ -1,0 +1,6 @@
+AppTranslator: SteadfastPDF
+0000000000000000000000000000000000000000
+:Open...
+de:Öffnen...
+:Search %d files (Ctrl + F)
+de:%d Dateien suchen (Strg + F)
