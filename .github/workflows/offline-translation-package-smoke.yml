@@ -17,9 +17,15 @@ jobs:
         run: |
           set -euo pipefail
           repo='Alsweider/SteadfastPDF'
-          run=50285668583
+          run=''
+          for attempt in {1..24}; do
+            run=$(gh api "repos/$repo/actions/workflows/build.yml/runs?head_sha=8991152e1a66ff456397ff8e9afa453bdde9bd6b" --jq '.workflow_runs[0].id // empty')
+            if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
+            sleep 10
+          done
+          if [[ ! "$run" =~ ^[0-9]+$ ]]; then echo "No build for exact candidate"; exit 1; fi
           head=$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)
-          test "$head" = 'eddea2dbc70ff1d1c09e2015b7cc75ae08910da8'
+          test "$head" = '8991152e1a66ff456397ff8e9afa453bdde9bd6b'
           artifact=''
           for attempt in {1..100}; do
             artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
@@ -90,15 +96,15 @@ jobs:
                               if not windows:
                                   raise RuntimeError(f"{name}: no application window")
                               subprocess.run(["xdotool", "windowfocus", "--sync", windows[-1], "key", "--clearmodifiers", "ctrl+comma"], check=True, timeout=6)
-                              expected = "einstellungen" if name.endswith("-de") else "settings"
+                              expected = ("automatisch nach updates suchen", "abbrechen") if name.endswith("-de") else ("automatically check for updates", "cancel")
                               for _ in range(20):
                                   time.sleep(0.35)
                                   pixels = subprocess.check_output(["import", "-window", "root", "png:-"], timeout=8)
                                   seen = subprocess.check_output(["tesseract", "stdin", "stdout", "-l", "deu+eng", "--psm", "11"],
                                                                  input=pixels, stderr=subprocess.DEVNULL, timeout=8).decode()
-                                  if any(line.strip().casefold() == expected for line in seen.splitlines()) and "zoom" in seen.casefold():
-                                      settings_observed[name] = expected
-                                      print(f"{name}: visible Settings dialog title={expected}; {seen.strip()!r}", flush=True)
+                                  if all(label in seen.casefold() for label in expected):
+                                      settings_observed[name] = True
+                                      print(f"{name}: visible Settings controls={expected}; {seen.strip()!r}", flush=True)
                                       break
                               else:
                                   log.seek(0)
@@ -113,6 +119,6 @@ jobs:
                                   app.wait(timeout=5)
           if observed != {"saved-de": "de", "explicit-de": "de", "explicit-en": "en"}:
               raise RuntimeError(f"Existing release-CI package did not show the expected interface language: {observed}")
-          if settings_observed != {"explicit-de": "einstellungen", "explicit-en": "settings"}:
+          if settings_observed != {"explicit-de": True, "explicit-en": True}:
               raise RuntimeError(f"Settings dialog was not verified: {settings_observed}")
           PY
