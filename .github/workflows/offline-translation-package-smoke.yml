@@ -1,4 +1,4 @@
-name: Compare published v0.1.0 and fixed NG Save As
+name: Verify Save As with the translation catalog and keyboard fix
 on:
   push:
     branches: [ci/offline-translation-package]
@@ -8,37 +8,34 @@ permissions:
   actions: read
 jobs:
   locale:
-    name: "${{ matrix.label }}"
-    strategy:
-      fail-fast: false
-      matrix:
-        label: [Published v0.1.0, PR 20 candidate]
     runs-on: ubuntu-22.04
     timeout-minutes: 40
     steps:
-      - name: Fetch the exact package
+      - name: Fetch the exact combined PR package
         env:
           GH_TOKEN: ${{ github.token }}
-          PACKAGE_LABEL: ${{ matrix.label }}
         run: |
           set -euo pipefail
-          mkdir -p package
-          if [[ "$PACKAGE_LABEL" == "Published v0.1.0" ]]; then
-            curl --fail --silent --show-error --location \
-              https://github.com/Alsweider/SteadfastPDF/releases/download/v0.1.0/SteadfastPDF-NG-Linux-x64.tar.xz \
-              -o package/SteadfastPDF-NG-Linux-x64.tar.xz
-            printf '%s  %s\n' 400af9cd9185a23b4cb26a65d15e60e4dd0a3fd40fc110c1db453e5b2b28b0cc package/SteadfastPDF-NG-Linux-x64.tar.xz | sha256sum --check
-          else
-            repo='Alsweider/SteadfastPDF'
-            run=50302528373
-            head=$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)
-            test "$head" = 'f945f5f30a763e9a6fda1e56225f99a6ad59b7e9'
+          repo='Alsweider/SteadfastPDF'
+          run=''
+          for attempt in {1..100}; do
+            run=$(gh api "repos/$repo/actions/workflows/build.yml/runs?head_sha=b9417897fa9f32aa493ff7ace69eb065edd57b78" --jq '.workflow_runs[0].id // empty')
+            if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
+            sleep 10
+          done
+          [[ "$run" =~ ^[0-9]+$ ]]
+          test "$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)" = 'b9417897fa9f32aa493ff7ace69eb065edd57b78'
+          artifact=''
+          for attempt in {1..100}; do
             artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
-            [[ "$artifact" =~ ^[0-9]+$ ]]
-            curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" \
-              "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" -o "$RUNNER_TEMP/package.zip"
-            unzip -q "$RUNNER_TEMP/package.zip" -d package
-          fi
+            if [[ "$artifact" =~ ^[0-9]+$ ]]; then break; fi
+            sleep 10
+          done
+          [[ "$artifact" =~ ^[0-9]+$ ]]
+          mkdir -p package
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" -o "$RUNNER_TEMP/package.zip"
+          unzip -q "$RUNNER_TEMP/package.zip" -d package
       - name: Launch the unchanged Linux package in isolated profiles
         run: |
           set -euo pipefail
@@ -92,7 +89,7 @@ jobs:
               log.seek(0)
               raise RuntimeError(f"{stage}: expected {expected}, saw {last!r}\n{log.read()}")
           
-          for lang, open_word, save_word, cancel, name in [("en", "open", "save", "cancel", "copytest.pdf"), ("en", "open", "save", "cancel", "bunny.pdf")]:
+          for lang, open_word, save_word, cancel, name in [("de", "offnen", "speichern", "abbrechen", "copytest.pdf"), ("en", "open", "save", "cancel", "bunny.pdf")]:
               with tempfile.TemporaryDirectory(prefix="steadfast-file-locale-") as work:
                   root = pathlib.Path(work)
                   profile = root / "profile"
