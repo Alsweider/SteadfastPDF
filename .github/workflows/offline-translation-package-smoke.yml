@@ -1,4 +1,4 @@
-name: Verify NG Save As preserves typed filenames
+name: Verify filename input in the published SteadfastPDF v0.1.0 package
 on:
   push:
     branches: [ci/offline-translation-package]
@@ -11,35 +11,14 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 40
     steps:
-      - name: Fetch the exact existing PR release-CI package
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Fetch the published v0.1.0 Linux NG package and verify its digest
         run: |
           set -euo pipefail
-          repo='Alsweider/SteadfastPDF'
-          run=''
-          for attempt in {1..24}; do
-            run=$(gh api "repos/$repo/actions/workflows/build.yml/runs?head_sha=f945f5f30a763e9a6fda1e56225f99a6ad59b7e9" --jq '.workflow_runs[0].id // empty')
-            if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
-            sleep 10
-          done
-          if [[ ! "$run" =~ ^[0-9]+$ ]]; then echo "No build for exact candidate"; exit 1; fi
-          head=$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)
-          test "$head" = 'f945f5f30a763e9a6fda1e56225f99a6ad59b7e9'
-          artifact=''
-          for attempt in {1..100}; do
-            artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
-            if [[ "$artifact" =~ ^[0-9]+$ ]]; then break; fi
-            sleep 15
-          done
-          if [[ ! "$artifact" =~ ^[0-9]+$ ]]; then echo "Exact Linux CI artifact never appeared"; exit 1; fi
           mkdir -p package
           curl --fail --silent --show-error --location \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" \
-            -o "$RUNNER_TEMP/steadfast-linux-artifact.zip"
-          unzip -q "$RUNNER_TEMP/steadfast-linux-artifact.zip" -d package
-          sha256sum package/SteadfastPDF-NG-Linux-x64.tar.xz
+            https://github.com/Alsweider/SteadfastPDF/releases/download/v0.1.0/SteadfastPDF-NG-Linux-x64.tar.xz \
+            -o package/SteadfastPDF-NG-Linux-x64.tar.xz
+          printf '%s  %s\n' 400af9cd9185a23b4cb26a65d15e60e4dd0a3fd40fc110c1db453e5b2b28b0cc package/SteadfastPDF-NG-Linux-x64.tar.xz | sha256sum --check
       - name: Launch the unchanged Linux package in isolated profiles
         run: |
           set -euo pipefail
