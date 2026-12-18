@@ -797,6 +797,8 @@ tw:複製到剪貼簿(&C)
 uk:Скопіювати до буфера обміну
 uz:Buferga nusxalash
 vn:&Lưu Sao Chép
+:&Customize Toolbar...
+de:Symbolleiste &anpassen...
 :&Discard changes
 am:&Մերժել
 ar:أس&تبعد التغييرات
@@ -7070,6 +7072,8 @@ de:Komprimierte Bits pro Pixel:
 it:Bit/Pixel compressi:
 nl:Gecomprimeerd Bits/Pixels
 pl:Skompresowane bity/piksel:
+:Configure &Restricted Use...
+de:&Eingeschränkte Nutzung konfigurieren...
 :Contents:
 am:Բովանդակությունը՝
 ar:المحتويات:
@@ -15220,6 +15224,10 @@ tw:漫畫模式(&G)
 uk:Режим манги
 uz:Man&ga usuli
 vn:Kiểu &Manga
+:Manage Sta&mps...
+de:&Stempel verwalten...
+:Manage Stamps...
+de:Stempel verwalten...
 :Manual On Website
 am:Ձեռնարկը կայքում
 ar:دليل الاستخدام في الموقع
