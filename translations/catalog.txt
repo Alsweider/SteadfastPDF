@@ -1047,7 +1047,7 @@ uk:&Файл
 uz:&Fayl
 vn:Tập tin
 :&File Associations...
-de:&Dateizuordnungen...
+de:Datei&zuordnungen...
 :&Find what:
 am:&Ինչ գտնել.
 ar:ابحث عن&:
@@ -1981,7 +1981,7 @@ vn:Chỉ những trang chẵn
 :&Open
 de:Ö&ffnen
 :&Open Advanced Settings File
-de:Datei mit er&weiterten Einstellungen öffnen
+de:Datei mit erweiterten Einstellungen ö&ffnen
 :&Open Document
 am:&Բացել փաստաթուղթ
 ar:فتح مستند&
@@ -7073,7 +7073,7 @@ it:Bit/Pixel compressi:
 nl:Gecomprimeerd Bits/Pixels
 pl:Skompresowane bity/piksel:
 :Configure &Restricted Use...
-de:&Eingeschränkte Nutzung konfigurieren...
+de:Eingeschränkte &Nutzung konfigurieren...
 :Contents:
 am:Բովանդակությունը՝
 ar:المحتويات:
