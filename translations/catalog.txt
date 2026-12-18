@@ -17405,6 +17405,8 @@ nl:Open in PDF-XChange
 pl:Otwórz w PDF-XChange
 sk:Otvoriť v PDF-XChange
 tw:在 PDF-XChange 中開啟
+:Open in a window
+de:In einem Fenster öffnen
 :Open...
 de:Öffnen...
 :Options...
@@ -26398,6 +26400,8 @@ tw:正在複製文字
 uk:копіювання тексту
 uz:matnni nusxa olish
 vn:đang chép văn bản
+:delete file
+de:Datei löschen
 :don't use
 am:մի՛ օգտագործեք
 br:Não use
@@ -26411,6 +26415,10 @@ pl:nie używaj
 ru:не использовать
 sk:nepoužiť
 tw:不要使用
+:open in current tab
+de:im aktuellen Tab öffnen
+:open in new tab
+de:in neuem Tab öffnen
 :page %d,
 am:էջ %d,
 br:Página %d,
