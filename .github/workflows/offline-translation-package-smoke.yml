@@ -17,21 +17,11 @@ jobs:
         run: |
           set -euo pipefail
           repo='Alsweider/SteadfastPDF'
-          run=''
-          for attempt in {1..100}; do
-            run=$(gh api "repos/$repo/actions/workflows/build.yml/runs?head_sha=699a1b85982c11525f092816ddfc36c67e04f05b" --jq '.workflow_runs[0].id // empty')
-            if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
-            sleep 10
-          done
-          [[ "$run" =~ ^[0-9]+$ ]]
+          run=50335882920
           test "$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)" = '699a1b85982c11525f092816ddfc36c67e04f05b'
-          artifact=''
-          for attempt in {1..100}; do
-            artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
-            if [[ "$artifact" =~ ^[0-9]+$ ]]; then break; fi
-            sleep 10
-          done
-          [[ "$artifact" =~ ^[0-9]+$ ]]
+          artifact=17245653618
+          lookup=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
+          test "$lookup" = "$artifact"
           mkdir -p package
           curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" \
             "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" -o "$RUNNER_TEMP/package.zip"
