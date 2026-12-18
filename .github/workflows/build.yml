@@ -28,6 +28,7 @@ jobs:
 
       - name: Lint repo rules
         run: |
+          bun cmd/steadfast-translations.ts --check
           bun tests/lint-repo-rules.ts
           bun tests/lint-command-ids.ts
           bun tests/lint-control-ids.ts

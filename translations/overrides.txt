@@ -1,0 +1,162 @@
+AppTranslator: SteadfastPDF
+0000000000000000000000000000000000000000
+:Open...
+de:Öffnen...
+:Search %d files (Ctrl + F)
+de:%d Dateien suchen (Strg + F)
+:Settings
+de:Einstellungen
+:&Settings...
+de:&Einstellungen...
+:Settings...
+de:Einstellungen...
+:Advanced Settings
+de:Erweiterte Einstellungen
+:&Advanced Settings...
+de:Er&weiterte Einstellungen...
+:Filter settings
+de:Einstellungen filtern
+:Open Settings File
+de:Einstellungsdatei öffnen
+:&Open Advanced Settings File
+de:Datei mit erweiterten Einstellungen ö&ffnen
+:Language:
+de:Sprache:
+:File Associations
+de:Dateizuordnungen
+:&File Associations...
+de:Datei&zuordnungen...
+:Make SteadfastPDF default app for:
+de:SteadfastPDF als Standard-App festlegen für:
+:SteadfastPDF is already the default for its registered file types.
+de:SteadfastPDF ist bereits die Standard-App für seine registrierten Dateitypen.
+:Could not apply the Windows integration settings.
+de:Die Einstellungen zur Windows-Integration konnten nicht übernommen werden.
+:Let Windows show &thumbnails of PDF documents
+de:Windows &Miniaturansichten von PDF-Dokumenten anzeigen lassen
+:Apply
+de:Übernehmen
+:The file could not be read
+de:Die Datei konnte nicht gelesen werden
+:Couldn't open '%s'
+de:„%s“ konnte nicht geöffnet werden
+:Couldn't save '%s'
+de:„%s“ konnte nicht gespeichert werden
+:The update is installed. Restart SteadfastPDF to use it.
+de:Das Update ist installiert. Starte SteadfastPDF neu, um es zu verwenden.
+:SteadfastPDF Update
+de:SteadfastPDF-Update
+:Update
+de:Aktualisieren
+:Downloading update: %s
+de:Update wird heruntergeladen: %s
+:Downloading update...
+de:Update wird heruntergeladen ...
+:Installing update...
+de:Update wird installiert ...
+:Couldn't check for updates
+de:Die Suche nach Updates ist fehlgeschlagen
+:Couldn't download update information (error %#x).
+de:Die Updateinformationen konnten nicht heruntergeladen werden (Fehler %#x).
+:&Open
+de:Ö&ffnen
+:&Save...
+de:&Speichern...
+:Save As
+de:Speichern unter
+:Save As...
+de:Speichern unter...
+:Save as
+de:Speichern unter
+:Save PDF
+de:PDF speichern
+:Save Changes
+de:Änderungen speichern
+:Save changes?
+de:Änderungen speichern?
+:Unsaved changes
+de:Nicht gespeicherte Änderungen
+:Unsaved changes: %d
+de:Nicht gespeicherte Änderungen: %d
+:Unsaved changes in '%s'
+de:Nicht gespeicherte Änderungen in „%s“
+:Save Changes to Existing PDF
+de:Änderungen in der vorhandenen PDF speichern
+:&Save Changes to Existing PDF
+de:Änderungen in der vorhandenen PDF &speichern
+:Save Changes to a New PDF
+de:Änderungen in einer neuen PDF speichern
+:Save Changes to &New PDF...
+de:Änderungen in einer &neuen PDF speichern...
+:Save to New File...
+de:In neuer Datei speichern...
+:Save Changes to %s
+de:Änderungen in %s speichern
+:&Print Selection...
+de:Auswahl &drucken...
+:Print Selection...
+de:Auswahl drucken...
+:Search
+de:Suchen
+:Find...
+de:Suchen...
+:Search Favorites
+de:Favoriten durchsuchen
+:Recently Closed
+de:Kürzlich geschlossen
+:&Bookmarks
+de:&Lesezeichen
+:Custom Zoom
+de:Benutzerdefinierter Zoom
+:&Zoom to Selection
+de:Auf Auswahl &zoomen
+:Page Number
+de:Seitennummer
+:Recognize Text (OCR)
+de:Text erkennen (OCR)
+:Recognize Text on Selected Pages
+de:Text auf ausgewählten Seiten erkennen
+:Search Scanned Pages
+de:Gescannte Seiten durchsuchen
+:Choose OCR Language...
+de:OCR-Sprache wählen...
+:Choose OCR Language
+de:OCR-Sprache wählen
+:OCR language
+de:OCR-Sprache
+:Save as Searchable PDF
+de:Als durchsuchbare PDF speichern
+:Save as Searchable PDF...
+de:Als durchsuchbare PDF speichern...
+:Couldn't save the searchable PDF.
+de:Die durchsuchbare PDF konnte nicht gespeichert werden.
+:Find will recognize text on scanned pages.
+de:Bei der Suche wird Text auf gescannten Seiten erkannt.
+:Find will search selectable text.
+de:Die Suche durchsucht nur auswählbaren Text.
+:%d files of the session were not found
+de:%d Dateien der Sitzung wurden nicht gefunden
+:Rename
+de:Umbenennen
+:Rename Group
+de:Gruppe umbenennen
+:Rename Group...
+de:Gruppe umbenennen...
+:Save Tab Group...
+de:Tab-Gruppe speichern...
+:Configure &Restricted Use...
+de:Eingeschränkte &Nutzung konfigurieren...
+:&Customize Toolbar...
+de:Symbolleiste &anpassen...
+:Manage Sta&mps...
+de:&Stempel verwalten...
+:Manage Stamps...
+de:Stempel verwalten...
+:open in current tab
+de:im aktuellen Tab öffnen
+:open in new tab
+de:in neuem Tab öffnen
+:delete file
+de:Datei löschen
+:Open in a window
+de:In einem Fenster öffnen
