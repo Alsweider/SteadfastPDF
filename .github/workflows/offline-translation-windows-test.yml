@@ -9,19 +9,27 @@ permissions:
 jobs:
   packages:
     runs-on: windows-2025-vs2026
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - name: Fetch and verify exact Windows packages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $repo = 'Alsweider/SteadfastPDF'
-          $run = 50278768613
+          $run = 50285668583
           $head = gh api "repos/$repo/actions/runs/$run" --jq .head_sha
-          if ($LASTEXITCODE -ne 0 -or $head -ne 'befe9169fb7619cd571fb48007ce84972ac0b903') { throw 'Unexpected source SHA' }
+          if ($LASTEXITCODE -ne 0 -or $head -ne 'eddea2dbc70ff1d1c09e2015b7cc75ae08910da8') { throw 'Unexpected source SHA' }
           foreach ($kind in @('Classic','NG')) {
-            if ($kind -eq 'Classic') { $artifact = 17219347150 } else { $artifact = 17220365460 }
             $name = "SteadfastPDF-$kind-64"
+            $artifact = ''
+            for ($attempt=0; $attempt -lt 80; $attempt++) {
+              $data = gh api "repos/$repo/actions/runs/$run/artifacts" | ConvertFrom-Json
+              if ($LASTEXITCODE -ne 0) { throw 'Could not list exact run artifacts' }
+              $asset = $data.artifacts | Where-Object { $_.name -eq $name -and !$_.expired } | Select-Object -First 1
+              if ($asset) { $artifact = $asset.id; break }
+              Start-Sleep -Seconds 10
+            }
+            if (!$artifact) { throw "Exact artifact missing: $name" }
             $meta = gh api "repos/$repo/actions/artifacts/$artifact" --jq .name
             if ($LASTEXITCODE -ne 0 -or $meta -ne $name) { throw "Unexpected artifact for $kind" }
             curl.exe --fail --silent --show-error --location -H "Authorization: Bearer $env:GH_TOKEN" "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" -o "$kind-artifact.zip"
@@ -30,7 +38,7 @@ jobs:
             Get-FileHash "package-$kind/$name.zip"
             Expand-Archive "package-$kind/$name.zip" -DestinationPath "unpacked-$kind"
           }
-      - name: Verify the Classic menu and NG catalog loading
+      - name: Verify German, English and French in Classic and the German catalog in NG
         run: |
           $ErrorActionPreference = 'Stop'
           Add-Type @'
@@ -43,15 +51,18 @@ jobs:
             public static extern int GetMenuString(IntPtr menu, uint pos, StringBuilder text, int length, uint flags);
           }
           '@
-          foreach ($kind in @('Classic','NG')) {
+          $cases = @(@{Kind='Classic'; Lang='de'; Label='Datei'}, @{Kind='Classic'; Lang='en'; Label='File'}, @{Kind='Classic'; Lang='fr'; Label='Fichier'}, @{Kind='NG'; Lang='de'; Label='' })
+          foreach ($case in $cases) {
+            $kind = $case.Kind
+            $language = $case.Lang
             $app = Get-ChildItem ("unpacked-" + $kind) -Filter SteadfastPDF.exe -Recurse | Select-Object -First 1
             if (!$app) { throw "$kind package has no SteadfastPDF.exe" }
-            $profile = Join-Path $env:RUNNER_TEMP ("steadfast-language-" + $kind)
+            $profile = Join-Path $env:RUNNER_TEMP ("steadfast-language-" + $kind + "-" + $language)
             New-Item $profile -ItemType Directory -Force | Out-Null
             $log = Join-Path $profile 'app.log'
             @('UseTabs = false','ShowMenubar = true','CheckForUpdates = false','RestoreSession = false') |
               Set-Content (Join-Path $profile 'SumatraPDF-settings.txt') -Encoding utf8NoBOM
-            $p = Start-Process $app.FullName -ArgumentList "-appdata `"$profile`" -lang de -log-to-file `"$log`"" -PassThru
+            $p = Start-Process $app.FullName -ArgumentList "-appdata `"$profile`" -lang $language -log-to-file `"$log`"" -PassThru
             try {
               $ok = $false
               $menu = ''
@@ -64,7 +75,7 @@ jobs:
                     $buf = [System.Text.StringBuilder]::new(512)
                     [void][SteadfastMenu]::GetMenuString($h, 0, $buf, $buf.Capacity, 0x400)
                     $menu = $buf.ToString().Replace('&','')
-                    if ($menu -eq 'Datei') { $ok = $true; Write-Host "Classic main menu: $menu"; break }
+                    if ($menu -eq $case.Label) { $ok = $true; Write-Host "Classic ${language}: $menu"; break }
                   }
                 } else {
                   if (Test-Path $log) {
@@ -81,7 +92,7 @@ jobs:
               }
               if (!$ok) {
                 if (Test-Path $log) { Get-Content $log -Tail 30 }
-                throw "$kind language evidence missing (Classic menu: $menu)"
+                throw "$kind $language evidence missing (Classic menu: $menu)"
               }
             } finally {
               if (!$p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -93,7 +104,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: befe9169fb7619cd571fb48007ce84972ac0b903
+          ref: eddea2dbc70ff1d1c09e2015b7cc75ae08910da8
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - name: Report offline German source coverage
