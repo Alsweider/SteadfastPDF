@@ -71,8 +71,8 @@ jobs:
         run: bun cmd/ng-build.ts -rel test_util -run -- -for-ai
       - name: Test NG issue report destination and privacy
         env:
-          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SteadfastPDF.exe
-        run: bun tests/ad-hoc-issue-report.ts --no-build -ng
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
+        run: bun tests/ad-hoc-issue-report.ts --ci -ng
       - name: Package NG Windows x64
         shell: pwsh
         run: |
@@ -187,8 +187,8 @@ jobs:
         run: bun cmd/build.ts -rel
       - name: Test Classic issue report destination and privacy
         env:
-          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SteadfastPDF.exe
-        run: bun tests/ad-hoc-issue-report.ts --no-build
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
+        run: bun tests/ad-hoc-issue-report.ts --ci
       - name: Package Classic Windows x64
         shell: pwsh
         run: |

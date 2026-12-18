@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ControlCommand, withControlledSumatra } from "./control.ts";
-import { EXE, makeOneLinePdf, runStandalone, tmpPath } from "./util.ts";
+import { EXE, makeOneLinePdf, prepareTestEnvironment, runStandalone, tmpPath } from "./util.ts";
 
 export async function testit(): Promise<void> {
   const secret = "local-test-setting-not-for-github";
@@ -77,5 +77,12 @@ export async function testit(): Promise<void> {
 }
 
 if (import.meta.main) {
-  await runStandalone(testit);
+  if (process.argv.includes("--ci")) {
+    // CI has already built the executable. Bun runs this test directly.
+    prepareTestEnvironment();
+    await testit();
+    console.log("SteadfastPDF bug and feature reports opened locally; no attachment requests.");
+  } else {
+    await runStandalone(testit);
+  }
 }
