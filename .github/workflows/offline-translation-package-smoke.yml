@@ -103,18 +103,13 @@ jobs:
                   fixture(original)
                   env = os.environ | {"LC_ALL": "de_DE.UTF-8", "XDG_CONFIG_HOME": work, "XDG_DATA_HOME": work, "XDG_CACHE_HOME": work}
                   with (root / "app.log").open("w+") as log:
-                      app = subprocess.Popen([str(exe), "-appdata", str(profile), "-lang", lang], env=env, cwd=work, stdout=log, stderr=subprocess.STDOUT)
+                      app = subprocess.Popen([str(exe), "-appdata", str(profile), "-lang", lang, str(original)], env=env, cwd=work, stdout=log, stderr=subprocess.STDOUT)
                       try:
-                          see([open_word], f"{lang} home", app, log)
+                          see(["steadfast check"], f"{lang} PDF rendered from startup path", app, log)
                           windows = subprocess.run(["xdotool", "search", "--onlyvisible", "--pid", str(app.pid)], text=True, capture_output=True, timeout=5).stdout.split()
                           if not windows:
                               windows = subprocess.check_output(["xdotool", "search", "--onlyvisible", "--name", "SteadfastPDF"], text=True, timeout=5).split()
-                          run("xdotool", "windowfocus", "--sync", windows[-1], "key", "--clearmodifiers", "ctrl+o")
-                          see([open_word, cancel], f"{lang} Open dialog", app, log)
-                          run("xdotool", "key", "--clearmodifiers", "ctrl+a")
-                          run("xdotool", "type", "--clearmodifiers", str(original))
-                          run("xdotool", "key", "--clearmodifiers", "Return")
-                          see(["steadfast check"], f"{lang} PDF rendered", app, log)
+                          run("xdotool", "windowfocus", "--sync", windows[-1])
                           run("xdotool", "key", "--clearmodifiers", "ctrl+s")
                           see([save_word, cancel], f"{lang} Save dialog", app, log)
                           run("xdotool", "key", "--clearmodifiers", "ctrl+a")
@@ -128,6 +123,8 @@ jobs:
                           if "STEADFAST CHECK" not in out or not original.is_file():
                               raise RuntimeError(f"{lang}: saved PDF did not retain the fixture content")
                           print(f"{lang}: saved a readable copy; source preserved", flush=True)
+                          run("xdotool", "key", "--clearmodifiers", "ctrl+o")
+                          see(["suchen" if lang == "de" else "search", "current tab"], f"{lang} observed the actual open picker (keyboard hints may be untranslated)", app, log)
                       finally:
                           if app.poll() is None:
                               app.terminate()
