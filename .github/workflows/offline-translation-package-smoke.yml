@@ -1,4 +1,4 @@
-name: Verify filename input in the published SteadfastPDF v0.1.0 package
+name: Compare published v0.1.0 and fixed NG Save As
 on:
   push:
     branches: [ci/offline-translation-package]
@@ -8,17 +8,37 @@ permissions:
   actions: read
 jobs:
   locale:
+    name: "${{ matrix.label }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [Published v0.1.0, PR 20 candidate]
     runs-on: ubuntu-22.04
     timeout-minutes: 40
     steps:
-      - name: Fetch the published v0.1.0 Linux NG package and verify its digest
+      - name: Fetch the exact package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_LABEL: ${{ matrix.label }}
         run: |
           set -euo pipefail
           mkdir -p package
-          curl --fail --silent --show-error --location \
-            https://github.com/Alsweider/SteadfastPDF/releases/download/v0.1.0/SteadfastPDF-NG-Linux-x64.tar.xz \
-            -o package/SteadfastPDF-NG-Linux-x64.tar.xz
-          printf '%s  %s\n' 400af9cd9185a23b4cb26a65d15e60e4dd0a3fd40fc110c1db453e5b2b28b0cc package/SteadfastPDF-NG-Linux-x64.tar.xz | sha256sum --check
+          if [[ "$PACKAGE_LABEL" == "Published v0.1.0" ]]; then
+            curl --fail --silent --show-error --location \
+              https://github.com/Alsweider/SteadfastPDF/releases/download/v0.1.0/SteadfastPDF-NG-Linux-x64.tar.xz \
+              -o package/SteadfastPDF-NG-Linux-x64.tar.xz
+            printf '%s  %s\n' 400af9cd9185a23b4cb26a65d15e60e4dd0a3fd40fc110c1db453e5b2b28b0cc package/SteadfastPDF-NG-Linux-x64.tar.xz | sha256sum --check
+          else
+            repo='Alsweider/SteadfastPDF'
+            run=50302528373
+            head=$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)
+            test "$head" = 'f945f5f30a763e9a6fda1e56225f99a6ad59b7e9'
+            artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
+            [[ "$artifact" =~ ^[0-9]+$ ]]
+            curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" -o "$RUNNER_TEMP/package.zip"
+            unzip -q "$RUNNER_TEMP/package.zip" -d package
+          fi
       - name: Launch the unchanged Linux package in isolated profiles
         run: |
           set -euo pipefail
@@ -80,7 +100,7 @@ jobs:
                   (profile / "SumatraPDF-settings.txt").write_text("CheckForUpdates = false\n", encoding="utf-8")
                   original, saved = root / "fixture.pdf", root / name
                   fixture(original)
-              original_bytes = original.read_bytes()
+                  original_bytes = original.read_bytes()
                   env = os.environ | {"LC_ALL": "de_DE.UTF-8", "XDG_CONFIG_HOME": work, "XDG_DATA_HOME": work, "XDG_CACHE_HOME": work}
                   with (root / "app.log").open("w+") as log:
                       app = subprocess.Popen([str(exe), "-appdata", str(profile), "-lang", lang, str(original)], env=env, cwd=work, stdout=log, stderr=subprocess.STDOUT)
