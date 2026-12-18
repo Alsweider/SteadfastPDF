@@ -20,14 +20,15 @@ jobs:
           run=50271469391
           head=$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)
           test "$head" = '0f6ac4fe788b34f871592156ab4f42cbc9bed9bf'
-          for attempt in {1..50}; do
-            if gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id' | grep -q '[0-9]'; then
-              break
-            fi
-            sleep 15
-          done
+          artifact=17217101629
+          name=$(gh api "repos/$repo/actions/artifacts/$artifact" --jq .name)
+          test "$name" = 'SteadfastPDF-NG-Linux-x64'
           mkdir -p package
-          gh run download "$run" -R "$repo" -n SteadfastPDF-NG-Linux-x64 -D package
+          curl --fail --silent --show-error --location \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" \
+            -o "$RUNNER_TEMP/steadfast-linux-artifact.zip"
+          unzip -q "$RUNNER_TEMP/steadfast-linux-artifact.zip" -d package
           sha256sum package/SteadfastPDF-NG-Linux-x64.tar.xz
       - name: Launch the unchanged Linux package in isolated profiles
         run: |
