@@ -73,7 +73,7 @@ static void SubmitIssueDialog() {
     }
     TempStr error = OpenIssueReportDraft(dlg->form, FromGpui(gp::InputValue(&dlg->subject)),
                                          FromGpui(gp::InputValue(&dlg->body)));
-    if (!error) {
+    if (len(error) == 0) {
         CloseIssueDialog();
         return;
     }

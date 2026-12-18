@@ -99,7 +99,7 @@ TempStr OpenIssueReportDraft(const IssueReportForm& form, Str subject, Str body)
         return Tr("Enter a subject and a description.");
     }
     TempStr url = IssueUrlTemp(subject, body, form.info);
-    if (!url) {
+    if (len(url) == 0) {
         return Tr("The report is too long to open in GitHub. Shorten the subject or description.");
     }
     return OpenIssueReportUrl(url) ? Str{} : Tr("Could not open GitHub in your browser.");
