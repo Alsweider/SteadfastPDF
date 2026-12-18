@@ -114,8 +114,19 @@ jobs:
                           see([save_word, cancel], f"{lang} Save dialog", app, log)
                           run("xdotool", "key", "--clearmodifiers", "ctrl+a")
                           run("xdotool", "type", "--clearmodifiers", "--delay", "80", saved.name)
-                          see(["copytest"], f"{lang} entered copy name", app, log)
-                          run("xdotool", "key", "--clearmodifiers", "Return")
+                          pixels = subprocess.check_output(["import", "-window", "root", "png:-"], timeout=8)
+                          tsv = subprocess.check_output(["tesseract", "stdin", "stdout", "-l", "deu+eng", "--psm", "11", "tsv"],
+                                                        input=pixels, stderr=subprocess.DEVNULL, timeout=8).decode()
+                          matches = []
+                          for row in tsv.splitlines():
+                              cols = row.split("\t")
+                              if len(cols) == 12 and cols[-1].strip().casefold() == save_word:
+                                  x, y, w, h = map(int, cols[6:10])
+                                  matches.append((y, x+w//2, y+h//2))
+                          if not matches:
+                              raise RuntimeError(f"{lang}: could not locate Save button")
+                          _, x, y = max(matches)
+                          run("xdotool", "mousemove", str(x), str(y), "click", "1")
                           for _ in range(24):
                               time.sleep(0.25)
                               if saved.is_file() and saved.stat().st_size:
