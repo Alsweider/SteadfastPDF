@@ -1,0 +1,100 @@
+name: Offline translations in Windows CI packages
+on:
+  push:
+    branches: [ci/offline-translation-windows]
+    paths: ['.github/workflows/offline-translation-windows-test.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packages:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 15
+    steps:
+      - name: Fetch and verify exact Windows packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $repo = 'Alsweider/SteadfastPDF'
+          $run = 50278768613
+          $head = gh api "repos/$repo/actions/runs/$run" --jq .head_sha
+          if ($LASTEXITCODE -ne 0 -or $head -ne 'befe9169fb7619cd571fb48007ce84972ac0b903') { throw 'Unexpected source SHA' }
+          foreach ($kind in @('Classic','NG')) {
+            if ($kind -eq 'Classic') { $artifact = 17219347150 } else { $artifact = 17220365460 }
+            $name = "SteadfastPDF-$kind-64"
+            $meta = gh api "repos/$repo/actions/artifacts/$artifact" --jq .name
+            if ($LASTEXITCODE -ne 0 -or $meta -ne $name) { throw "Unexpected artifact for $kind" }
+            curl.exe --fail --silent --show-error --location -H "Authorization: Bearer $env:GH_TOKEN" "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" -o "$kind-artifact.zip"
+            if ($LASTEXITCODE -ne 0) { throw "Could not download $kind artifact" }
+            Expand-Archive "$kind-artifact.zip" -DestinationPath "package-$kind"
+            Get-FileHash "package-$kind/$name.zip"
+            Expand-Archive "package-$kind/$name.zip" -DestinationPath "unpacked-$kind"
+          }
+      - name: Verify the Classic menu and NG catalog loading
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+          using System.Text;
+          public static class SteadfastMenu {
+            [DllImport("user32.dll")] public static extern IntPtr GetMenu(IntPtr hwnd);
+            [DllImport("user32.dll", CharSet=CharSet.Unicode)]
+            public static extern int GetMenuString(IntPtr menu, uint pos, StringBuilder text, int length, uint flags);
+          }
+          '@
+          foreach ($kind in @('Classic','NG')) {
+            $app = Get-ChildItem ("unpacked-" + $kind) -Filter SteadfastPDF.exe -Recurse | Select-Object -First 1
+            if (!$app) { throw "$kind package has no SteadfastPDF.exe" }
+            $profile = Join-Path $env:RUNNER_TEMP ("steadfast-language-" + $kind)
+            New-Item $profile -ItemType Directory -Force | Out-Null
+            $log = Join-Path $profile 'app.log'
+            @('UseTabs = false','ShowMenubar = true','CheckForUpdates = false','RestoreSession = false') |
+              Set-Content (Join-Path $profile 'SumatraPDF-settings.txt') -Encoding utf8NoBOM
+            $p = Start-Process $app.FullName -ArgumentList "-appdata `"$profile`" -lang de -log-to-file `"$log`"" -PassThru
+            try {
+              $ok = $false
+              $menu = ''
+              for ($i=0; $i -lt 100; $i++) {
+                if ($p.HasExited) { throw "$kind exited early: $($p.ExitCode)" }
+                if ($kind -eq 'Classic') {
+                  $p.Refresh()
+                  if ($p.MainWindowHandle -ne [IntPtr]::Zero) {
+                    $h = [SteadfastMenu]::GetMenu($p.MainWindowHandle)
+                    $buf = [System.Text.StringBuilder]::new(512)
+                    [void][SteadfastMenu]::GetMenuString($h, 0, $buf, $buf.Capacity, 0x400)
+                    $menu = $buf.ToString().Replace('&','')
+                    if ($menu -eq 'Datei') { $ok = $true; Write-Host "Classic main menu: $menu"; break }
+                  }
+                } else {
+                  if (Test-Path $log) {
+                    $out = Get-Content $log -Raw
+                    if ($out -match 'ParseTranslationsTxt: \d+ lines, nStrings: [1-9]\d*') {
+                      if ($out -match 'translations.txt (is empty|has no strings|not found)') { throw 'NG language catalog fallback' }
+                      $ok = $true
+                      Write-Host "NG: parsed embedded nonempty translations with explicit -lang de"
+                      break
+                    }
+                  }
+                }
+                Start-Sleep -Milliseconds 250
+              }
+              if (!$ok) {
+                if (Test-Path $log) { Get-Content $log -Tail 30 }
+                throw "$kind language evidence missing (Classic menu: $menu)"
+              }
+            } finally {
+              if (!$p.HasExited) { Stop-Process -Id $p.Id -Force }
+            }
+          }
+  audit:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: befe9169fb7619cd571fb48007ce84972ac0b903
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Report offline German source coverage
+        run: bun cmd/steadfast-translations.ts --audit
