@@ -17,9 +17,9 @@ jobs:
         run: |
           set -euo pipefail
           repo='Alsweider/SteadfastPDF'
-          run=50278768613
+          run=50285668583
           head=$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)
-          test "$head" = 'befe9169fb7619cd571fb48007ce84972ac0b903'
+          test "$head" = 'eddea2dbc70ff1d1c09e2015b7cc75ae08910da8'
           artifact=''
           for attempt in {1..100}; do
             artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
