@@ -19,6 +19,8 @@ sat:# ᱨᱮᱫ ᱦᱤᱛᱟᱹᱞ
 sk:# História súboru
 sr-rs:# Историја датотека
 tw:# 檔案歷程記錄
+:%d files of the session were not found
+de:%d Dateien der Sitzung wurden nicht gefunden
 :%s annotation. Ctrl+click to edit.
 am:%s մեկնաբանություն: Ctrl+քլիք՝ խմբագրելու համար:
 ar:شرح %s. مفتاح التحكم Ctrl مع النقر للتحرير.
@@ -261,6 +263,8 @@ tw:進階選項(&A)...
 uk:&Розширені налаштування...
 uz:&Qo'shimcha parametrlar...
 vn:Tùy Chọn Nâng Cao...
+:&Advanced Settings...
+de:Er&weiterte Einstellungen...
 :&All selected pages
 am:&Ընտրված բոլոր էջերը
 ar:كل الصفحات المحددة&
@@ -439,6 +443,8 @@ tw:書本檢視(&B)
 uk:Подання книги
 uz:Kitob ko‘rinishi
 vn:Đọc Sách
+:&Bookmarks
+de:&Lesezeichen
 :&Cancel
 am:Չեղարկել
 ar:&إلغاء
@@ -1038,6 +1044,8 @@ tw:檔案(&F)
 uk:&Файл
 uz:&Fayl
 vn:Tập tin
+:&File Associations...
+de:&Dateizuordnungen...
 :&Find what:
 am:&Ինչ գտնել.
 ar:ابحث عن&:
@@ -1968,6 +1976,10 @@ tw:僅奇數頁(&O)
 uk:Тільки непарні сторінки
 uz:&Faqat toq betlar
 vn:Chỉ những trang chẵn
+:&Open
+de:Ö&ffnen
+:&Open Advanced Settings File
+de:Datei mit er&weiterten Einstellungen öffnen
 :&Open Document
 am:&Բացել փաստաթուղթ
 ar:فتح مستند&
@@ -2404,6 +2416,8 @@ tw:上一頁(&P)
 uk:Попередня сторінка
 uz:Oldingi sahifa
 vn:&Trang Trước
+:&Print Selection...
+de:Auswahl &drucken...
 :&Print...
 am:&Տպել...
 ar:&طباعة...
@@ -2800,6 +2814,8 @@ tw:另存新檔(&S)...
 uk:Зберегти як...
 uz:&Quyidagicha saqlash...
 vn:Lưu thành...
+:&Save Changes to Existing PDF
+de:Änderungen in der vorhandenen PDF &speichern
 :&Save to existing PDF
 am:&Պահել առկա PDF-ում
 ar:&حفظ إلى ملف PDF موجود
@@ -2856,6 +2872,8 @@ tw:儲存到現有的 PDF 檔(&S)
 uk:Зберегти в наявному PDF-файлі
 uz:Mavjud PDF-ga &saqlash
 vn:&Lưu và thoát PDF
+:&Save...
+de:&Speichern...
 :&Search With Google
 am:&Որոնել Google-ով
 ar:&بحث في Google
@@ -2979,6 +2997,8 @@ tw:設定(&S)...
 uk:Налаштування
 uz:&Moslamalar
 vn:Cài đặt
+:&Settings...
+de:&Einstellungen...
 :&Show password
 br:&Mostrar senha
 cn:显示密码(&S)
@@ -3729,6 +3749,8 @@ tw:縮放(&Z)
 uk:&Збільшення
 uz:&Miqyos
 vn:Thu-&Phóng
+:&Zoom to Selection
+de:Auf Auswahl &zoomen
 :(of %d)
 am:(%d-ից)
 ar:(من %d)
@@ -4363,6 +4385,8 @@ sat:ᱞᱟᱦᱟᱱᱛᱤ ᱢᱚᱱᱮ ᱛᱮᱭᱟᱜ ...
 sk:Pokročilé možnosti
 sr-rs:Напредне опције...
 tw:進階選項…
+:Advanced Settings
+de:Erweiterte Einstellungen
 :Advanced Settings...
 am:Ընդլայնված կարգավորումներ...
 br:Configurações Avançadas...
@@ -4652,6 +4676,8 @@ tw:應用程式:
 uk:Прикладна програма:
 uz:Dastur:
 vn:Ứng dụng:
+:Apply
+de:Übernehmen
 :Apply Crop
 br:Aplicar Corte
 cn:应用裁切
@@ -6217,6 +6243,10 @@ tw:檢查更新中...
 uk:Перевірка оновлення...
 uz:Yangilanish tekshirilmoqda...
 vn:Kiểm tra bản cập nhật mới...
+:Choose OCR Language
+de:OCR-Sprache wählen
+:Choose OCR Language...
+de:OCR-Sprache wählen...
 :Circle
 am:Շրջան
 ar:دائرة
@@ -7821,6 +7851,8 @@ tw:版權:
 uk:Копірайт:
 uz:Mualliflik huquqi:
 vn:Quyền tác giả:
+:Could not apply the Windows integration settings.
+de:Die Einstellungen zur Windows-Integration konnten nicht übernommen werden.
 :Could not obtain Printer properties
 am:Տպիչի հատկությունները հասանելի չեն
 ar:تعذر الحصول على خصائص الطابعة
@@ -7888,6 +7920,8 @@ tw:無法取得印表機內容
 uk:Неможливо отримати налаштування принтера
 uz:Printer xossalarini olib bo'lmadi
 vn:Không thể có được thuộc tính Máy in
+:Couldn't check for updates
+de:Die Suche nach Updates ist fehlgeschlagen
 :Couldn't create the installation directory
 am:Հնարավոր չեղավ ստեղծել տեղադրման թղթապանակը
 ar:لا يمكن إنشاء دليل التثبيت
@@ -7955,6 +7989,8 @@ tw:無法建立安裝資料夾
 uk:Не вдалося створити папку для встановлення
 uz:O'rnatish directoriyasini yaratib bo'lmadi
 vn:Không tạo được thư mục cài đặt
+:Couldn't download update information (error %#x).
+de:Die Updateinformationen konnten nicht heruntergeladen werden (Fehler %#x).
 :Couldn't get printer name
 am:Հնարավոր չեղավ ստանալ տպիչի անունը
 ar:تعذّر الحصول على اسم الطابعة
@@ -8212,6 +8248,8 @@ tw:無法安裝 PDF 搜尋篩選器
 uk:Не вдалося встановити фільтр пошуку для PDF
 uz:PDF qidirish filtrini o'rnatib bo'lmadi
 vn:Không thể cài đặt bộ lọc tìm kiếm PDF
+:Couldn't open '%s'
+de:„%s“ konnte nicht geöffnet werden
 :Couldn't render the page
 am:Հնարավոր չեղավ ստեղծել էջի պատկերը
 ar:لا يستطيع أن يعيد الصفحة
@@ -8280,6 +8318,10 @@ tw:無法渲染頁面
 uk:Неможливо згенерувати(відобразити) сторінку
 uz:Betni render qilib bo'lmadi
 vn:Không hiện được trang
+:Couldn't save '%s'
+de:„%s“ konnte nicht gespeichert werden
+:Couldn't save the searchable PDF.
+de:Die durchsuchbare PDF konnte nicht gespeichert werden.
 :Couldn't uninstall PDF previewer
 am:Հնարավոր չեղավ հեռացնել PDF-ի նախադիտումը
 ar:لا يمكن إلغاء تثبيت معاين المستندات المحمولة
@@ -9189,6 +9231,8 @@ tw:自訂縮放(&Z)...
 uk:Нетиповий масштаб...
 uz:Maxsus kattalashtirish...
 vn:Thiết Lập &Phóng...
+:Custom Zoom
+de:Benutzerdefinierter Zoom
 :DPI:
 br:DPI:
 cn:DPI:
@@ -10151,6 +10195,10 @@ it:Scarica aggiornamento
 nl:Download update
 pl:Pobierz aktualizację
 sk:Stiahnuť aktualizáciu
+:Downloading update...
+de:Update wird heruntergeladen ...
+:Downloading update: %s
+de:Update wird heruntergeladen: %s
 :E&xit
 am:Փ&ակել
 ar:إ&نهاء
@@ -11823,6 +11871,8 @@ tw:找不到 %s 檔案
 uk:Файл %s не знайдено
 uz:%s fayli topilmadi
 vn:Không tìm thấy tập tin %s
+:File Associations
+de:Dateizuordnungen
 :File Attachment
 am:Ֆայլի կցորդ
 ar:ملف مرفق
@@ -12050,6 +12100,8 @@ it:File:
 nl:Bestanden:
 pl:Pliki:
 sk:Súbory:
+:Filter settings
+de:Einstellungen filtern
 :Fin&d...
 am:Գտն&ել...
 ar:ال&بحث...
@@ -12341,6 +12393,12 @@ nl:Zoek Vorige Selectie
 pl:Znajdź poprzednie zaznaczenie
 sk:Hľadať predchádzajúci výber
 tw:尋找上個選取内容
+:Find will recognize text on scanned pages.
+de:Bei der Suche wird Text auf gescannten Seiten erkannt.
+:Find will search selectable text.
+de:Die Suche durchsucht nur auswählbaren Text.
+:Find...
+de:Suchen...
 :Find:
 af:Soek:
 am:Գտնել.
@@ -14397,6 +14455,8 @@ tw:安裝 32 位元版本 SumatraPDF 於 64 位元版系統
 uk:Встановлення 32-розрядної SumatraPDF на 64-розрядну ОС
 uz:64-bit operatsion tizimga 32-bit SumatraPDF o‘rnatish
 vn:Cài đặt SumatraPDF 32-bit trên hệ điều hành 64-bit
+:Installing update...
+de:Update wird installiert ...
 :Interior Color:
 am:Ներքին գույնը.
 ar:لون الداخل:
@@ -14557,6 +14617,8 @@ it:Parole chiave:
 nl:Sleutelwoorden:
 pl:Słowa kluczowe:
 sk:Kľúčové slová:
+:Language:
+de:Sprache:
 :Last Page
 am:Վերջին էջ
 br:Última Página
@@ -14713,6 +14775,8 @@ tw:讓 Windows 顯示 PDF 文件的預覽(&P)
 uk:Дозволити Windows здійснювати попередній перегляд для PDF
 uz:Windows yordamida PDF hujjatlarini oldindan &ko'rish
 vn:Cho phép Windows hiển thị hình ảnh &xem trước của các tài liệu PDF
+:Let Windows show &thumbnails of PDF documents
+de:Windows &Miniaturansichten von PDF-Dokumenten anzeigen lassen
 :Light
 am:Լուսավոր
 ar:خفيف
@@ -15089,6 +15153,8 @@ tw:MB
 uk:MB
 uz:MB
 vn:MB
+:Make SteadfastPDF default app for:
+de:SteadfastPDF als Standard-App festlegen für:
 :Man&ga Mode
 am:Man&ga եղանակ
 ar:نمط Man&ga
@@ -16002,6 +16068,8 @@ tw:頁數：
 uk:Кількість сторінок:
 uz:Betlar soni:
 vn:Số trang:
+:OCR language
+de:OCR-Sprache
 :OK
 af:OK
 am:Լավ
@@ -16857,6 +16925,8 @@ nl:Open Geselecteerd Document
 pl:Otwórz zaznaczony dokument
 sk:Otvoriť vybraný dokument
 tw:開啟選取的文件
+:Open Settings File
+de:Einstellungsdatei öffnen
 :Open With Pdf&Djvu Bookmarker
 am:Բացել PDF և Djvu էջանիշով
 br:Abrir com Pdf&Djvu Bookmarker
@@ -17883,6 +17953,8 @@ tw:第 %s 頁
 uk:Сторінка %s
 uz:Bet %s
 vn:Trang %s
+:Page Number
+de:Seitennummer
 :Page number %u inexistant
 am:%u էջը գոյություն չունի
 ar:غير موجود %u رقم الصفحة
@@ -18895,6 +18967,8 @@ nl:Print Document...
 pl:Drukuj dokument...
 sk:Tlač dokumentu…
 tw:列印文件…
+:Print Selection...
+de:Auswahl drucken...
 :Print range
 am:Տպելու կարգը
 ar:نطاق الطباعة
@@ -19415,6 +19489,8 @@ tw:重新命名(&N)...
 uk:Перейменувати...
 uz:Qayta &nomlash...
 vn:Đổi &Tên
+:Recently Closed
+de:Kürzlich geschlossen
 :Recently Opened
 am:Վերջերս բացված
 br:Abertos Recentemente
@@ -19433,6 +19509,10 @@ sat:ᱱᱤᱛᱚᱜ ᱠᱷᱩᱞᱟ ᱮᱱᱟ
 sk:Naposledy otvorené
 tr:Yakın Zamanda Açılan
 tw:最近開啟
+:Recognize Text (OCR)
+de:Text erkennen (OCR)
+:Recognize Text on Selected Pages
+de:Text auf ausgewählten Seiten erkennen
 :Rect: x=%d y=%d dx=%d dy=%d
 am:Ուղղանկյուն` x=%d y=%d dx=%d dy=%d
 ar:المربع: x=%d y=%d dx=%d dy=%d
@@ -19799,6 +19879,8 @@ tw:從我的最愛移除第 %s 頁
 uk:Видалити %s сторінку із закладок
 uz:%s betni tanlanganlardan o'chirish
 vn:Xoá trang %s khỏi Ưa thích
+:Rename
+de:Umbenennen
 :Rename File...
 am:Վերանվանել ֆայլը...
 br:Renomear Arquivo...
@@ -19812,6 +19894,10 @@ pl:Zmień nazwę pliku...
 ru:Переименовать файл...
 sk:Premenovať súbor…
 tw:重新命名檔案…
+:Rename Group
+de:Gruppe umbenennen
+:Rename Group...
+de:Gruppe umbenennen...
 :Rename To
 af:Hernoem na
 am:Վերանվանել՝
@@ -20306,6 +20392,10 @@ tw:儲存註解到現有的 PDF 檔案
 uk:Збереження приміток до наявного PDF-файлу
 uz:Izohlarni mavjud PDF-ga saqlash
 vn:Lưu Chú Thích và thoát PDF
+:Save As
+de:Speichern unter
+:Save As...
+de:Speichern unter...
 :Save Attachment
 br:Salvar Anexo
 cn:保存附件
@@ -20366,6 +20456,16 @@ tr:Eki kaydet
 tw:儲存附件...
 uk:Зберегти вкладення...
 uz:Ilovani saqlash...
+:Save Changes
+de:Änderungen speichern
+:Save Changes to %s
+de:Änderungen in %s speichern
+:Save Changes to &New PDF...
+de:Änderungen in einer &neuen PDF speichern...
+:Save Changes to Existing PDF
+de:Änderungen in der vorhandenen PDF speichern
+:Save Changes to a New PDF
+de:Änderungen in einer neuen PDF speichern
 :Save Embedded File...
 am:Պահել ներկառուցված ֆայլը...
 ar:حفظ الملف المدمج
@@ -20444,6 +20544,8 @@ it:Salva immagine
 nl:Afbeelding Opslaan
 pl:Zapisz obraz
 sk:Uložiť obrázok
+:Save PDF
+de:PDF speichern
 :Save S&hortcut...
 am:Պահել դ&յուրանցումը...
 ar:احفظ الا&ختصار...
@@ -20504,6 +20606,8 @@ it:Salva gruppo di schede
 nl:Tab Groep Opslaan
 pl:Zapisz grupę kart
 sk:Uložiť skupinu kariet
+:Save Tab Group...
+de:Tab-Gruppe speichern...
 :Save annotations?
 am:Պահե՞լ մեկնաբանությունը?
 ar:أحفظ الشروحات؟
@@ -20559,6 +20663,12 @@ tw:是否要儲存註解?
 uk:Зберегти анотації?
 uz:Izohlarni saqlaysizmi?
 vn:Lưu chú thích?
+:Save as
+de:Speichern unter
+:Save as Searchable PDF
+de:Als durchsuchbare PDF speichern
+:Save as Searchable PDF...
+de:Als durchsuchbare PDF speichern...
 :Save changes to a new PDF
 am:Պահել փոփոխությունները նոր PDF-ում
 ar:حفظ التغييرات إلى ملف PDF جديد
@@ -20674,6 +20784,8 @@ tw:儲存變更到現有的 PDF 檔
 uk:Зберегти зміни в поточний PDF
 uz:O‘zgarishlarni mavjud PDF-ga saqlash
 vn:Lưu thay đổi và thoát PDF
+:Save changes?
+de:Änderungen speichern?
 :Save to &new PDF
 am:Պահել &նոր PDF-ում
 ar:حفظ إلى ملف PDF &جديد
@@ -20730,6 +20842,8 @@ tw:儲存到新的 PDF 檔(&N)
 uk:Зберегти в новому PDF-файлі
 uz:Yangi PDF-ga saqlash
 vn:Lưu &PDF mới
+:Save to New File...
+de:In neuer Datei speichern...
 :Save...
 am:Պահել
 br:Salvar...
@@ -20977,6 +21091,8 @@ nl:Scroll Omhoog Per Pagina
 pl:Przewiń w górę o stronę
 sk:Posúvať hore na strane
 tw:向上捲動一頁
+:Search
+de:Suchen
 :Search %d files (Ctrl + F)
 de:%d Dateien suchen (Strg + F)
 :Search Bookmarks
@@ -20988,6 +21104,10 @@ it:Cerca nei segnalibri
 nl:Zoek Bladwijzers
 pl:Wyszukaj zakładki
 sk:Hľadať v záložkách
+:Search Favorites
+de:Favoriten durchsuchen
+:Search Scanned Pages
+de:Gescannte Seiten durchsuchen
 :Search Selection with Bing
 am:Որոնել ընտրումը Bing-ի միջոցով
 br:Procurar Seleção com Bing
@@ -21788,6 +21908,10 @@ pl:Ustaw motyw '%s'
 ru:Установить тему '%s'
 sk:Nastaviť motív '%s'
 tw:設定成 '%s' 主題
+:Settings
+de:Einstellungen
+:Settings...
+de:Einstellungen...
 :Show &Bookmarks
 am:Ցուցադրել &Էջանիշերը
 ar:اظهار &قوائم العناوين
@@ -22880,6 +23004,10 @@ tw:啟動 SumatraPDF
 uk:Запустити SumatraPDF
 uz:SumatraPDF ishga tushirish
 vn:Mở SumatraPDF
+:SteadfastPDF Update
+de:SteadfastPDF-Update
+:SteadfastPDF is already the default for its registered file types.
+de:SteadfastPDF ist bereits die Standard-App für seine registrierten Dateitypen.
 :Subject:
 af:Onderwerp
 am:Ֆայլը.
@@ -23992,6 +24120,8 @@ tw:謝謝！ SumatraPDF 已安裝。
 uk:Дякуємо! SumatraPDF було успішно встановлено.
 uz:Tashakkur! SumatraPDF o'rnatildi.
 vn:Cảm ơn bạn! SumatraPDF đã được cài đặt.
+:The file could not be read
+de:Die Datei konnte nicht gelesen werden
 :The installer has been corrupted. Please download it again.\nSorry for the inconvenience!
 am:Ծրագրի տեղադրիչը վնասված է: Կրկին բեռնեք այն:\nՀայցում ենք Ձեր ներողամտությունը:
 ar:اسف للازعاج! \n . تم إتلاف المثبت. الرجاء تحميله مرة أخرى
@@ -24057,6 +24187,8 @@ tw:安裝程式已損壞。請重新下載。\n很抱歉給您帶來不便！
 uk:Інсталятор було пошкоджено. Будь ласка завантажте його знову.\nВибачте за незручності!
 uz:O'rnatuvchi buzilgan. Qaytadan yuklab oling. \nNoqulayliklar uchun uzr so'raymiz!
 vn:Trình cài đặt đã bị lỗi. Xin vui lòng tải về lần nữa.\nRất tiếc về sự bất tiện này!
+:The update is installed. Restart SteadfastPDF to use it.
+de:Das Update ist installiert. Starte SteadfastPDF neu, um es zu verwenden.
 :This document uses unsupported features (%s) and might not render properly
 am:Փաստաթուղթը օգտագործում է չաջակցվող յուրահատկություններ (%s) և հնարավոր է նորմալ չաշխատի:
 ar:وقد لا تعرض بشكل صحيح (%s) هذا المستند يستخدم ميزات غير معتمدة
@@ -24935,6 +25067,14 @@ tw: '%s' 尚未儲存註解
 uk:Незбережені анотації в '%s'
 uz:'%s' dagi saqlanmagan izohlar
 vn:Lưu chú không được lưu trong '%s'
+:Unsaved changes
+de:Nicht gespeicherte Änderungen
+:Unsaved changes in '%s'
+de:Nicht gespeicherte Änderungen in „%s“
+:Unsaved changes: %d
+de:Nicht gespeicherte Änderungen: %d
+:Update
+de:Aktualisieren
 :Use &tabs
 am:Ավելացնել &ներդիրներ
 ar:استعمال ال&تبويبات
