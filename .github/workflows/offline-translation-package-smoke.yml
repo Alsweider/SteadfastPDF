@@ -1,4 +1,4 @@
-name: Verify Save As with the translation catalog and keyboard fix
+name: Verify localized NG file picker and Save As
 on:
   push:
     branches: [ci/offline-translation-package]
@@ -19,12 +19,12 @@ jobs:
           repo='Alsweider/SteadfastPDF'
           run=''
           for attempt in {1..100}; do
-            run=$(gh api "repos/$repo/actions/workflows/build.yml/runs?head_sha=b9417897fa9f32aa493ff7ace69eb065edd57b78" --jq '.workflow_runs[0].id // empty')
+            run=$(gh api "repos/$repo/actions/workflows/build.yml/runs?head_sha=699a1b85982c11525f092816ddfc36c67e04f05b" --jq '.workflow_runs[0].id // empty')
             if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
             sleep 10
           done
           [[ "$run" =~ ^[0-9]+$ ]]
-          test "$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)" = 'b9417897fa9f32aa493ff7ace69eb065edd57b78'
+          test "$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)" = '699a1b85982c11525f092816ddfc36c67e04f05b'
           artifact=''
           for attempt in {1..100}; do
             artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
@@ -135,6 +135,9 @@ jobs:
                           if "STEADFAST CHECK" not in out or original.read_bytes() != original_bytes:
                               raise RuntimeError(f"{lang}: saved PDF did not retain the fixture content")
                           print(f"{lang}: saved a readable copy {saved.name}; source preserved", flush=True)
+                          run("xdotool", "key", "--clearmodifiers", "ctrl+o")
+                          hints = ["aktuellen tab", "neuem tab"] if lang == "de" else ["current tab", "new tab"]
+                          see(hints, f"{lang} localized file picker hints", app, log)
                       finally:
                           if app.poll() is None:
                               app.terminate()
