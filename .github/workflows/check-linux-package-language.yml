@@ -1,0 +1,90 @@
+name: Linux release-package language smoke test
+on:
+  push:
+    branches: [ci/ng-first-start-language]
+    paths: ['.github/workflows/check-linux-package-language.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  locale:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Fetch the exact existing PR release-CI package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo='Alsweider/SteadfastPDF'
+          run=50271469391
+          head=$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)
+          test "$head" = '0f6ac4fe788b34f871592156ab4f42cbc9bed9bf'
+          for attempt in {1..50}; do
+            if gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id' | grep -q '[0-9]'; then
+              break
+            fi
+            sleep 15
+          done
+          mkdir -p package
+          gh run download "$run" -R "$repo" -n SteadfastPDF-NG-Linux-x64 -D package
+          sha256sum package/SteadfastPDF-NG-Linux-x64.tar.xz
+      - name: Launch the unchanged Linux package in isolated profiles
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth imagemagick tesseract-ocr tesseract-ocr-deu locales libx11-6 libxi6 libcairo2 libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libglib2.0-0 libfontconfig1 libssl3 libcurl4
+          sudo localedef -i de_DE -f UTF-8 de_DE.UTF-8
+          mkdir unpacked
+          tar -xJf package/SteadfastPDF-NG-Linux-x64.tar.xz -C unpacked
+          PACKAGE_EXE=$(find "$PWD/unpacked" -type f -path '*/usr/bin/steadfastpdf' -print -quit)
+          test -x "$PACKAGE_EXE"
+          export PACKAGE_EXE
+          xvfb-run -a -s '-screen 0 1280x900x24' python3 - <<'PY'
+          import os, pathlib, re, subprocess, tempfile, time, unicodedata
+          
+          exe = pathlib.Path(os.environ["PACKAGE_EXE"]).resolve()
+          cases = [("fresh-de", []), ("explicit-de", ["-lang", "de"]), ("explicit-en", ["-lang", "en"])]
+          observed = {}
+          for name, flags in cases:
+              with tempfile.TemporaryDirectory(prefix="steadfast-package-locale-") as work:
+                  root = pathlib.Path(work)
+                  profile = root / "profile"
+                  profile.mkdir()
+                  (profile / "SumatraPDF-settings.txt").write_text("CheckForUpdates = false\n", encoding="utf-8")
+                  env = os.environ | {"LC_ALL": "de_DE.UTF-8", "LC_MESSAGES": "de_DE.UTF-8", "LANG": "de_DE.UTF-8",
+                                      "XDG_CONFIG_HOME": work, "XDG_DATA_HOME": work, "XDG_CACHE_HOME": work}
+                  with (root / "app.log").open("w+") as log:
+                      app = subprocess.Popen([str(exe), "-appdata", str(profile), *flags], env=env,
+                                             stdout=log, stderr=subprocess.STDOUT)
+                      seen = ""
+                      try:
+                          for _ in range(24):
+                              time.sleep(0.35)
+                              if app.poll() is not None:
+                                  log.seek(0)
+                                  raise RuntimeError(f"{name}: application exited ({app.returncode})\n{log.read()}")
+                              pixels = subprocess.check_output(["import", "-window", "root", "png:-"], timeout=8)
+                              seen = subprocess.check_output(["tesseract", "stdin", "stdout", "-l", "deu+eng", "--psm", "11"],
+                                                             input=pixels, stderr=subprocess.DEVNULL, timeout=8).decode()
+                              flat = "".join(c for c in unicodedata.normalize("NFKD", seen.casefold()) if not unicodedata.combining(c))
+                              english = re.search(r"\bopen\b", flat) is not None
+                              german = re.search(r"\boffnen\b", flat) is not None
+                              if english != german:
+                                  observed[name] = "de" if german else "en"
+                                  print(f"{name}: released-package Home open label={observed[name]}; {seen.strip()!r}", flush=True)
+                                  break
+                          else:
+                              log.seek(0)
+                              raise RuntimeError(f"{name}: no unambiguous visible label. Last OCR: {seen!r}\n{log.read()}")
+                      finally:
+                          if app.poll() is None:
+                              app.terminate()
+                              try:
+                                  app.wait(timeout=5)
+                              except subprocess.TimeoutExpired:
+                                  app.kill()
+                                  app.wait(timeout=5)
+          if observed != {"fresh-de": "de", "explicit-de": "de", "explicit-en": "en"}:
+              raise RuntimeError(f"Existing release-CI package did not show the expected interface language: {observed}")
+          PY
