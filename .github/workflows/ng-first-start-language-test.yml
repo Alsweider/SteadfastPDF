@@ -32,6 +32,11 @@ jobs:
       - name: Install command dependencies
         working-directory: cmd
         run: bun install
+      - name: Supply a test-only translation catalog
+        run: |
+          mkdir -p .work
+          printf '%s\n' 'test catalog' 'Linux first-start UI check' ':Open...' 'de:Öffnen...' > .work/translations.txt
+          test -s .work/translations.txt
       - name: Build Linux NG
         run: bun cmd/ng-build.ts -rel SumatraPDF
       - name: Check visible Home labels in isolated profiles
