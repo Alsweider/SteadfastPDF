@@ -1,0 +1,31 @@
+name: Focused Windows release preflight
+on:
+  push:
+    branches:
+      - ci/pr10-and-session-release-preflight
+
+permissions:
+  contents: read
+
+jobs:
+  focused-windows:
+    name: PR 10 tests and fullscreen session restore
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build Windows Classic with ASan
+        id: build
+        run: bun cmd/build.ts -asan -dbg
+      - name: Check four PR 10 tests without a full-suite run
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts issue-6683,issue-6684,stale-build-dir-future,stale-cache-cleanup
+      - name: Check fullscreen session restoration separately
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts fullscreen-session-restore

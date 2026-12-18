@@ -17,7 +17,7 @@ function dataDir(appdata: string): string {
   if (USE_NG) {
     return join(appdata, "data");
   }
-  return join(process.env.LOCALAPPDATA ?? "", "SumatraPDF-data");
+  return join(process.env.LOCALAPPDATA ?? "", "SteadfastPDF-data");
 }
 
 function makeOld(path: string, ageDays: number): void {

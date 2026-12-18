@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { IS_MAC } from "./host.ts";
 import type { ControlClient, LayoutInfo, LayoutItem } from "./control.ts";
 import { cmdId, makeBlankPdf, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG } from "./util.ts";
-import { killAndWait, launchControlled, sendCommand } from "./win-automation.ts";
+import { findCanvas, killAndWait, launchControlled, sendCommand } from "./win-automation.ts";
 import {
   canMoveCursor,
   clientToScreen,
@@ -20,16 +20,15 @@ import {
 } from "./winapi.ts";
 
 const kNotifClass = "SumatraWgDefaultWinClass";
-const kCanvasClass = "SUMATRA_PDF_CANVAS";
 
 const bottom = (it: LayoutItem) => it.rect.y + it.rect.dy;
 
 // frame-client y of the highest visible notification on the canvas
-function topNotifY(frame: number): number | null {
+function topNotifY(frame: number, canvas: number): number | null {
   const origin = clientToScreen(frame, 0, 0);
   let y: number | null = null;
   enumChildWindows(frame, (h) => {
-    if (getClassName(h) === kNotifClass && isWindowVisible(h) && getClassName(getParentWindow(h)) === kCanvasClass) {
+    if (getClassName(h) === kNotifClass && isWindowVisible(h) && getParentWindow(h) === canvas) {
       const r = getWindowRect(h);
       const ny = r.top - origin.y;
       if (y === null || ny < y) y = ny;
@@ -71,12 +70,14 @@ async function run(caption: boolean, toolbar: string, covered: (l: LayoutInfo) =
   );
   setCursorPos(0, 0);
   const { proc, client, frame } = await launchControlled(["-appdata", dir, doc]);
-  const snap = async (): Promise<Snap> => ({
-    layout: await (client as ControlClient).layout(),
-    notifY: topNotifY(frame),
-  });
   try {
     await client.waitForRenderIdle();
+    const canvasHwnd = findCanvas(frame);
+    if (!canvasHwnd) throw new Error("issue-6683: no document canvas");
+    const snap = async (): Promise<Snap> => ({
+      layout: await (client as ControlClient).layout(),
+      notifY: topNotifY(frame, canvasHwnd),
+    });
     sendCommand(frame, cmdId("CmdDebugShowNotif"));
     // the overlay toolbar is revealed on start; it hides once the cursor is away
     const before = await waitFor(
