@@ -20033,6 +20033,8 @@ it:Ripristina gruppo di schede
 nl:Herstel Tab Groep
 pl:Przywróć grupę kart
 sk:Obnoviť skupinu kariet
+:Review your report on GitHub before posting it publicly.
+de:Prüfe deinen Bericht auf GitHub, bevor du ihn veröffentlichst.
 :Rotate &Left
 am:Պտտել &ձախ
 ar:دوّ&ر يسارا

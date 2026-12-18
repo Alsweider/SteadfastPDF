@@ -160,3 +160,5 @@ de:in neuem Tab öffnen
 de:Datei löschen
 :Open in a window
 de:In einem Fenster öffnen
+:Review your report on GitHub before posting it publicly.
+de:Prüfe deinen Bericht auf GitHub, bevor du ihn veröffentlichst.

@@ -46,9 +46,9 @@ Str IssueReportForm::Prompt() const {
 
 static TempStr ProgramInfoTemp() {
 #if defined(SUMATRA_NG)
-    Str app = StrL("SumatraPDF ng");
+    Str app = StrL("SteadfastPDF NG");
 #else
-    Str app = StrL("SumatraPDF");
+    Str app = StrL("SteadfastPDF");
 #endif
     Str os = CrashHandlerSystemInfo();
 #if OS_LINUX
@@ -61,68 +61,22 @@ static TempStr ProgramInfoTemp() {
                gitCommitId ? gitCommitId : StrL("unknown"), os);
 }
 
-void IssueReportForm::Init(MainWindow* win, IssueReportKind reportKind) {
+void IssueReportForm::Init(IssueReportKind reportKind) {
     kind = reportKind;
     info = str::Dup(ProgramInfoTemp());
-    auto addTab = [&](WindowTab* tab) {
-        if (len(docs) >= kIssueReportDocLimit || !tab || tab->IsAboutTab() || len(tab->filePath) == 0 ||
-            docs.FindI(tab->filePath) >= 0) {
-            return;
-        }
-        docs.Append(tab->filePath);
-    };
-    addTab(win->currentTabTemp);
-    for (WindowTab* tab : win->Tabs()) {
-        addTab(tab);
-    }
-    for (MainWindow* other : gWindows) {
-        if (other != win && len(docs) < kIssueReportDocLimit) {
-            for (WindowTab* tab : other->Tabs()) {
-                addTab(tab);
-            }
-        }
-    }
 }
 
 bool CanReportIssue() {
     return !OS_WASM && !gPluginMode && HasPermission(Perm::InternetAccess | Perm::DiskAccess | Perm::CrashReports);
 }
 
-struct IssueAttachment {
-    Str name;
-    Str data;
-    Str path;
-    int slot = -1;
-};
-
-struct IssueReportJob {
-    Arena* arena = ArenaNew();
-    Str subject;
-    Str body;
-    Str info;
-    Str server;
-    Str key;
-    // Shown by the upload server for the whole group of files.
-    Str groupNote;
-    Vec<IssueAttachment> files;
-    IssueReportResult result;
-    Func1<const IssueReportResult*> done;
-    bool crashFiles = false;
-    u8 seed[16]{};
-
-    ~IssueReportJob() { ArenaDelete(arena); }
-};
-
-static TempStr IssueUrlTemp(Str subject, Str body, Str info, Str attachments) {
-    constexpr Str base = StrL("https://github.com/sumatrapdfreader/sumatrapdf/issues/new?title=");
+static TempStr IssueUrlTemp(Str subject, Str body, Str info) {
+    constexpr Str base = StrL("https://github.com/Alsweider/SteadfastPDF/issues/new?title=");
     constexpr Str bodyParam = StrL("&body=");
     TempStr issue =
         fmt("<details>\n<summary>Program and machine information</summary>\n\n"
             "```text\n%s\n```\n\n</details>\n\n%s",
             info, body);
-    if (attachments) {
-        issue = str::JoinTemp(issue, fmt("\n\n[Private attachments](%s)\n", attachments));
-    }
     bool truncated = false;
     int budget = kMaxUrlEncodedLen - len(base) - len(bodyParam);
     TempStr titleEncoded = URLEncodeMayTruncateTemp(subject, budget, &truncated);
@@ -136,6 +90,42 @@ static TempStr IssueUrlTemp(Str subject, Str body, Str info, Str attachments) {
     }
     return str::JoinTemp(base, titleEncoded, bodyParam, bodyEncoded);
 }
+
+TempStr OpenIssueReportDraft(const IssueReportForm& form, Str subject, Str body) {
+    if (!CanReportIssue()) {
+        return Tr("Report submission is unavailable.");
+    }
+    if (str::IsEmptyOrWhiteSpace(subject) || str::IsEmptyOrWhiteSpace(body)) {
+        return Tr("Enter a subject and a description.");
+    }
+    TempStr url = IssueUrlTemp(subject, body, form.info);
+    if (len(url) == 0) {
+        return Tr("The report is too long to open in GitHub. Shorten the subject or description.");
+    }
+    return OpenIssueReportUrl(url) ? Str{} : Tr("Could not open GitHub in your browser.");
+}
+
+#if OS_WIN && !defined(SUMATRA_NG)
+struct IssueAttachment {
+    Str name;
+    Str data;
+    Str path;
+    int slot = -1;
+};
+
+struct IssueReportJob {
+    Arena* arena = ArenaNew();
+    Str server;
+    Str key;
+    // Shown by the upload server for the whole group of files.
+    Str groupNote;
+    Vec<IssueAttachment> files;
+    IssueReportResult result;
+    Func1<const IssueReportResult*> done;
+    u8 seed[16]{};
+
+    ~IssueReportJob() { ArenaDelete(arena); }
+};
 
 static TempStr ReportServerTemp() {
     Str url = SendMeAFileUrl();
@@ -221,34 +211,18 @@ static TempStr UnescapeResultTemp(Str value) {
 // The server keeps 512 bytes of a group note; encoded, a byte takes up to 3 characters.
 constexpr int kMaxGroupNoteEncodedLen = 3 * 512;
 
-static Str IssueGroupNote(Arena* arena, IssueReportKind kind, Str description) {
-    Str label = kind == IssueReportKind::Bug ? StrL("Bug report") : StrL("Feature request");
-    str::TrimWsBoth(description);
-    if (len(description) == 0) {
-        return label;
-    }
-    return str::Format(arena, "%s: %s", label, description);
-}
-
 static bool NewUploadSeed(u8 (&seed)[16]) {
-#if defined(SUMATRA_NG)
-    return gpui::shell::SecureRandom(seed, sizeof(seed));
-#else
     GUID guid;
     if (FAILED(CoCreateGuid(&guid))) {
         return false;
     }
     memcpy(seed, &guid, sizeof(seed));
     return true;
-#endif
 }
 
 static TempStr UploadIssueFilesTemp(IssueReportJob* job, Str& link) {
     if (len(job->files) == 0) {
         return {};
-    }
-    if (!job->crashFiles && !NewUploadSeed(job->seed)) {
-        return Tr("Could not start the upload.");
     }
     u32 seed;
     memcpy(&seed, job->seed, sizeof(seed));
@@ -308,11 +282,6 @@ static void RunIssueJob(IssueReportJob* job) {
     Str error = UploadIssueFilesTemp(job, link);
     if (error) {
         job->result.error = str::Dup(job->arena, error);
-    } else if (!job->crashFiles) {
-        job->result.url = str::Dup(job->arena, IssueUrlTemp(job->subject, job->body, job->info, link));
-        if (len(job->result.url) == 0) {
-            job->result.error = Tr("The report is too long to open in GitHub.");
-        }
     }
     if (!uitask::Post(MkFunc0(FinishIssueJob, job))) {
         delete job;
@@ -329,66 +298,6 @@ static bool LaunchIssueUpload(IssueReportJob* job) {
     return true;
 }
 
-TempStr StartIssueReport(const IssueReportForm& form, Str subject, Str body,
-                         const Func1<const IssueReportResult*>& done) {
-    if (!CanReportIssue()) {
-        return Tr("Report submission is unavailable.");
-    }
-    if (str::IsEmptyOrWhiteSpace(subject) || str::IsEmptyOrWhiteSpace(body)) {
-        return Tr("Enter a subject and a description.");
-    }
-    bool haveFiles = form.attachLog || form.attachSettings;
-    for (int i = 0; i < len(form.docs); i++) {
-        haveFiles |= form.attachDoc[i];
-    }
-    Str server;
-    Str key;
-    Str linkPreview;
-    if (haveFiles) {
-        server = ReportServerTemp();
-        key = SendMeAFileUploadKeyTemp();
-        if (len(server) == 0 || !SafeToken(key)) {
-            return Tr("Attachment uploads are unavailable. Uncheck the files to continue.");
-        }
-        char* token = AllocArrayTemp<char>(160);
-        memset(token, 'x', 160);
-        linkPreview = fmt("%s/uploads/%s", server, Str(token, 160));
-    }
-    if (len(IssueUrlTemp(subject, body, form.info, linkPreview)) == 0) {
-        return Tr("The report is too long to open in GitHub. Shorten the subject or description.");
-    }
-    auto* job = new IssueReportJob();
-    job->done = done;
-    job->subject = str::Dup(job->arena, subject);
-    job->body = str::Dup(job->arena, body);
-    job->info = str::Dup(job->arena, form.info);
-    job->server = str::Dup(job->arena, server);
-    job->key = str::Dup(job->arena, key);
-    job->groupNote = IssueGroupNote(job->arena, form.kind, body);
-    if (haveFiles) {
-        // first, so the description arrives even if the user never posts the issue
-        Str report = str::Format(job->arena, "%s\n\n%s", subject, body);
-        VecAppend(job->files, IssueAttachment{StrL("report.txt"), report, {}});
-    }
-    if (form.attachLog) {
-        VecAppend(job->files, IssueAttachment{StrL("SumatraPDF-log.txt"), CopyCurrentLog(job->arena), {}});
-    }
-    if (form.attachSettings) {
-        Str settings = SerializeSettings(gSettings, {}, SerializeOpt::NoSecrets);
-        VecAppend(job->files, IssueAttachment{StrL("SumatraPDF-settings.txt"), str::Dup(job->arena, settings), {}});
-        str::Free(settings);
-    }
-    for (int i = 0; i < len(form.docs); i++) {
-        if (!form.attachDoc[i]) {
-            continue;
-        }
-        Str path = str::Dup(job->arena, form.docs[i]);
-        VecAppend(job->files, IssueAttachment{str::Dup(job->arena, path::GetBaseNameTemp(path)), {}, path});
-    }
-    return LaunchIssueUpload(job) ? Str{} : Tr("Could not start the report.");
-}
-
-#if OS_WIN && !defined(SUMATRA_NG)
 CrashFileUpload::~CrashFileUpload() {
     str::Free(dumpPath);
     str::Free(crashId);
@@ -434,7 +343,6 @@ TempStr StartCrashFileUpload(const CrashFileUpload& request, const Vec<int>& sel
         return Tr("Attachment uploads are unavailable.");
     }
     auto* job = new IssueReportJob();
-    job->crashFiles = true;
     memcpy(job->seed, request.seed, sizeof(job->seed));
     job->server = str::Dup(job->arena, ReportServerTemp());
     job->key = str::Dup(job->arena, SendMeAFileUploadKeyTemp());

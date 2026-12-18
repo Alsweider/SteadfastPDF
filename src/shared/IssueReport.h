@@ -7,18 +7,11 @@ enum class IssueReportKind {
     Bug,
     Feature
 };
-constexpr int kIssueReportDocLimit = 5;
-
 struct IssueReportForm {
     IssueReportKind kind = IssueReportKind::Bug;
     Str info;
-    StrVec docs;
-    bool attachLog = true;
-    bool attachSettings = true;
-    bool attachDoc[kIssueReportDocLimit]{};
-
     ~IssueReportForm();
-    void Init(MainWindow*, IssueReportKind);
+    void Init(IssueReportKind);
     Str Title() const;
     Str Prompt() const;
 };
@@ -29,7 +22,7 @@ struct IssueReportResult {
 };
 
 bool CanReportIssue();
-TempStr StartIssueReport(const IssueReportForm&, Str subject, Str body, const Func1<const IssueReportResult*>&);
+TempStr OpenIssueReportDraft(const IssueReportForm&, Str subject, Str body);
 bool OpenIssueReportUrl(Str url);
 Str LastIssueReportUrlForTest();
 
