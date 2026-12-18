@@ -27,8 +27,6 @@ struct IssueReportDialog {
     gp::InputState subject;
     gp::InputState body;
     Str status;
-    u64 session = 0;
-    bool uploading = false;
     bool wantFocus = true;
 
     ~IssueReportDialog() { str::Free(status); }
@@ -42,7 +40,6 @@ struct IssueReportDialog {
 };
 
 static IssueReportDialog* gIssueDialog;
-static u64 gIssueSession;
 
 static Str IssueDialogTitle() {
     return gIssueDialog ? gIssueDialog->form.Title() : Str{};
@@ -69,52 +66,24 @@ static void CloseIssueDialog() {
     delete dlg;
 }
 
-static void IssueSubmitDone(u64* serial, const IssueReportResult* result) {
-    u64 expected = *serial;
-    delete serial;
-    auto* dlg = gIssueDialog;
-    if (!dlg || dlg->session != expected) {
-        return;
-    }
-    dlg->uploading = false;
-    if (result->error) {
-        str::ReplaceWithCopy(&dlg->status, result->error);
-    } else if (OpenIssueReportUrl(result->url)) {
-        CloseIssueDialog();
-        return;
-    } else {
-        str::ReplaceWithCopy(&dlg->status, Tr("Could not open GitHub in your browser."));
-    }
-    dlg->Refresh();
-}
-
 static void SubmitIssueDialog() {
     auto* dlg = gIssueDialog;
-    if (!dlg || dlg->uploading) {
+    if (!dlg) {
         return;
     }
-    auto* serial = new u64(dlg->session);
-    TempStr error = StartIssueReport(dlg->form, FromGpui(gp::InputValue(&dlg->subject)),
-                                     FromGpui(gp::InputValue(&dlg->body)), MkFunc1(IssueSubmitDone, serial));
-    if (error) {
-        delete serial;
-        str::ReplaceWithCopy(&dlg->status, error);
-    } else {
-        dlg->uploading = true;
-        str::ReplaceWithCopy(&dlg->status, Tr("Preparing issue…"));
+    TempStr error = OpenIssueReportDraft(dlg->form, FromGpui(gp::InputValue(&dlg->subject)),
+                                         FromGpui(gp::InputValue(&dlg->body)));
+    if (!error) {
+        CloseIssueDialog();
+        return;
     }
+    str::ReplaceWithCopy(&dlg->status, error);
     dlg->Refresh();
 }
 
 struct IssueReportView {
     static void Submit(IssueReportView*, gp::Ctx*, const gp::ClickEvent*) { SubmitIssueDialog(); }
     static void Close(IssueReportView*, gp::Ctx*, const gp::ClickEvent*) { CloseIssueDialog(); }
-    static void Toggle(IssueReportView*, gp::Ctx* cx, const gp::ClickEvent*, int64_t index) {
-        auto& form = gIssueDialog->form;
-        bool& value = index == -2 ? form.attachLog : index == -1 ? form.attachSettings : form.attachDoc[index];
-        value = !value;
-        gp::Notify(cx);
-    }
 };
 
 static gp::Entity<IssueReportView> gIssueView;
@@ -140,25 +109,12 @@ gp::El* IssueReportDialogBuild(MainWindow* win, gp::Ctx* cx) {
               ->IntoEl());
     col->Child(DlgCaption(cx, dlg->form.Prompt()));
     field(DlgUnderlineInput(cx, GStrL("issue-subject"), &dlg->subject, kToolDlgTextFontPx, ThemeEdgeColor(), false,
-                            dlg->uploading));
+                            false));
     field(gpc::Textarea::New(cx, GStrL("issue-description"), &dlg->body)->H(7 * kIssueLineHeight + 8)->IntoEl());
 
-    auto check = [&](Str id, Str text, bool checked, int64_t index) {
-        return DlgCheck(cx, id, text, checked, gp::ListenTo(gIssueView, &IssueReportView::Toggle, index),
-                        DlgCheckKind::Checkbox, dlg->uploading);
-    };
-    field(gp::Div(cx->a)
-              ->FlexRow()
-              ->Gap(kToolDlgGapDx)
-              ->Child(check(StrL("issue-log"), Tr("Log file"), dlg->form.attachLog, -2))
-              ->Child(check(StrL("issue-settings"), Tr("Settings"), dlg->form.attachSettings, -1)));
-    for (int i = 0; i < len(dlg->form.docs); i++) {
-        Str label = str::ReplaceTemp(path::GetBaseNameTemp(dlg->form.docs[i]), StrL("&"), StrL("&&"));
-        field(check(fmt("issue-file-%d", i), label, dlg->form.attachDoc[i], i));
-    }
-    col->Child(DlgCaption(cx, Tr("The files are not public, only visible by SumatraPDF developer")));
+    col->Child(DlgCaption(cx, Tr("Review your report on GitHub before posting it publicly.")));
     col->Child(DlgCaption(cx, dlg->status ? dlg->status : StrL(" ")));
-    col->Child(DlgFooter(cx, Tr("Create issue on GitHub"), onSubmit, onClose, nullptr, dlg->uploading));
+    col->Child(DlgFooter(cx, Tr("Create issue on GitHub"), onSubmit, onClose, nullptr, false));
     if (dlg->wantFocus) {
         gp::InputFocus(&dlg->subject, cx->app, cx->win);
         dlg->wantFocus = cx->win->input != &dlg->subject;
@@ -172,8 +128,7 @@ void ShowIssueReportDialog(MainWindow* win, IssueReportKind kind) {
     }
     auto* dlg = new IssueReportDialog();
     dlg->win = win;
-    dlg->form.Init(win, kind);
-    dlg->session = ++gIssueSession;
+    dlg->form.Init(kind);
     gp::App* app = win->gpuiWin->app;
     dlg->info.kind = gp::InputKind::Textarea;
     dlg->info.readonly = true;
@@ -196,7 +151,7 @@ void ShowIssueReportDialog(MainWindow* win, IssueReportKind kind) {
     dlg->Refresh();
 }
 
-TempStr IssueReportDialogTestTemp(Str action, Str arg1, Str arg2, Str arg3) {
+TempStr IssueReportDialogTestTemp(Str action, Str arg1, Str arg2, Str) {
     if (str::Eq(action, StrL("result"))) {
         return LastIssueReportUrlForTest();
     }
@@ -207,22 +162,11 @@ TempStr IssueReportDialogTestTemp(Str action, Str arg1, Str arg2, Str arg3) {
     if (str::Eq(action, StrL("submit"))) {
         gp::InputSetValue(&dlg->subject, ToGpui(arg1));
         gp::InputSetValue(&dlg->body, ToGpui(arg2));
-        if (len(arg3) == 1) {
-            int idx = arg3.s[0] - '0';
-            if (idx >= 0 && idx < len(dlg->form.docs)) {
-                dlg->form.attachDoc[idx] = true;
-            }
-        }
         SubmitIssueDialog();
     } else if (str::Eq(action, StrL("close"))) {
         CloseIssueDialog();
     } else if (str::Eq(action, StrL("state"))) {
-        str::Builder b(GetTempArena());
-        b.Append(fmt("%s\n%d %d\n", dlg->form.Title(), (int)dlg->form.attachLog, (int)dlg->form.attachSettings));
-        for (int i = 0; i < len(dlg->form.docs); i++) {
-            b.Append(fmt("%d %s\n", (int)dlg->form.attachDoc[i], dlg->form.docs[i]));
-        }
-        return ToStr(b);
+        return dlg->form.Title();
     } else if (str::Eq(action, StrL("status"))) {
         return dlg->status;
     }
