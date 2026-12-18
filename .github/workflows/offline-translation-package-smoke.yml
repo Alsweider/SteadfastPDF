@@ -1,4 +1,4 @@
-name: Offline translation catalog in the Linux CI package
+name: Open and save a document in the Linux CI package
 on:
   push:
     branches: [ci/offline-translation-package]
@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool imagemagick tesseract-ocr tesseract-ocr-deu locales libx11-6 libxi6 libcairo2 libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libglib2.0-0 libfontconfig1 libssl3 libcurl4
+          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool imagemagick poppler-utils tesseract-ocr tesseract-ocr-deu locales libx11-6 libxi6 libcairo2 libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libglib2.0-0 libfontconfig1 libssl3 libcurl4
           sudo localedef -i de_DE -f UTF-8 de_DE.UTF-8
           mkdir unpacked
           tar -xJf package/SteadfastPDF-NG-Linux-x64.tar.xz -C unpacked
@@ -55,60 +55,79 @@ jobs:
           import os, pathlib, re, subprocess, tempfile, time, unicodedata
           
           exe = pathlib.Path(os.environ["PACKAGE_EXE"]).resolve()
-          cases = [("saved-de", []), ("explicit-de", ["-lang", "de"]), ("explicit-en", ["-lang", "en"])]
-          observed = {}
-          settings_observed = {}
-          for name, flags in cases:
-              with tempfile.TemporaryDirectory(prefix="steadfast-package-locale-") as work:
+          def fixture(path):
+              stream = b"BT /F1 28 Tf 72 700 Td (STEADFAST CHECK) Tj ET"
+              objects = [b"<< /Type /Catalog /Pages 2 0 R >>",
+                         b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                         b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+                         b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+                         b"<< /Length %d >>\nstream\n%s\nendstream" % (len(stream), stream)]
+              buf = bytearray(b"%PDF-1.4\n")
+              offsets = []
+              for i, body in enumerate(objects, 1):
+                  offsets.append(len(buf))
+                  buf.extend(b"%d 0 obj\n%s\nendobj\n" % (i, body))
+              xref = len(buf)
+              buf.extend(b"xref\n0 6\n0000000000 65535 f \n")
+              for pos in offsets:
+                  buf.extend(b"%010d 00000 n \n" % pos)
+              buf.extend(b"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % xref)
+              path.write_bytes(buf)
+          
+          def run(*args):
+              subprocess.run(args, check=True, timeout=7)
+          
+          def see(expected, stage, app, log):
+              last = ""
+              for _ in range(24):
+                  time.sleep(0.35)
+                  if app.poll() is not None:
+                      raise RuntimeError(f"{stage}: app exited {app.returncode}")
+                  pixels = subprocess.check_output(["import", "-window", "root", "png:-"], timeout=8)
+                  last = subprocess.check_output(["tesseract", "stdin", "stdout", "-l", "deu+eng", "--psm", "11"],
+                                                 input=pixels, stderr=subprocess.DEVNULL, timeout=8).decode()
+                  flat = "".join(c for c in unicodedata.normalize("NFKD", last.casefold()) if not unicodedata.combining(c))
+                  if all(re.search(r"\b" + re.escape(token) + r"\b", flat) for token in expected):
+                      print(f"{stage}: {last.strip()!r}", flush=True)
+                      return
+              log.seek(0)
+              raise RuntimeError(f"{stage}: expected {expected}, saw {last!r}\n{log.read()}")
+          
+          for lang, open_word, save_word, cancel in [("de", "offnen", "speichern", "abbrechen"), ("en", "open", "save", "cancel")]:
+              with tempfile.TemporaryDirectory(prefix="steadfast-file-locale-") as work:
                   root = pathlib.Path(work)
                   profile = root / "profile"
                   profile.mkdir()
-                  (profile / "SumatraPDF-settings.txt").write_text("CheckForUpdates = false\n" + ("UiLanguage = de\n" if name == "saved-de" else ""), encoding="utf-8")
-                  env = os.environ | {"LC_ALL": "de_DE.UTF-8", "LC_MESSAGES": "de_DE.UTF-8", "LANG": "de_DE.UTF-8",
-                                      "XDG_CONFIG_HOME": work, "XDG_DATA_HOME": work, "XDG_CACHE_HOME": work}
+                  (profile / "SumatraPDF-settings.txt").write_text("CheckForUpdates = false\n", encoding="utf-8")
+                  original, saved = root / "fixture.pdf", root / "saved-copy.pdf"
+                  fixture(original)
+                  env = os.environ | {"LC_ALL": "de_DE.UTF-8", "XDG_CONFIG_HOME": work, "XDG_DATA_HOME": work, "XDG_CACHE_HOME": work}
                   with (root / "app.log").open("w+") as log:
-                      app = subprocess.Popen([str(exe), "-appdata", str(profile), *flags], env=env,
-                                             stdout=log, stderr=subprocess.STDOUT)
-                      seen = ""
+                      app = subprocess.Popen([str(exe), "-appdata", str(profile), "-lang", lang], env=env, cwd=work, stdout=log, stderr=subprocess.STDOUT)
                       try:
+                          see([open_word], f"{lang} home", app, log)
+                          windows = subprocess.run(["xdotool", "search", "--onlyvisible", "--pid", str(app.pid)], text=True, capture_output=True, timeout=5).stdout.split()
+                          if not windows:
+                              windows = subprocess.check_output(["xdotool", "search", "--onlyvisible", "--name", "SteadfastPDF"], text=True, timeout=5).split()
+                          run("xdotool", "windowfocus", "--sync", windows[-1], "key", "--clearmodifiers", "ctrl+o")
+                          see([open_word, cancel], f"{lang} Open dialog", app, log)
+                          run("xdotool", "key", "--clearmodifiers", "ctrl+a")
+                          run("xdotool", "type", "--clearmodifiers", str(original))
+                          run("xdotool", "key", "--clearmodifiers", "Return")
+                          see(["steadfast check"], f"{lang} PDF rendered", app, log)
+                          run("xdotool", "key", "--clearmodifiers", "ctrl+s")
+                          see([save_word, cancel], f"{lang} Save dialog", app, log)
+                          run("xdotool", "key", "--clearmodifiers", "ctrl+a")
+                          run("xdotool", "type", "--clearmodifiers", str(saved))
+                          run("xdotool", "key", "--clearmodifiers", "Return")
                           for _ in range(24):
-                              time.sleep(0.35)
-                              if app.poll() is not None:
-                                  log.seek(0)
-                                  raise RuntimeError(f"{name}: application exited ({app.returncode})\n{log.read()}")
-                              pixels = subprocess.check_output(["import", "-window", "root", "png:-"], timeout=8)
-                              seen = subprocess.check_output(["tesseract", "stdin", "stdout", "-l", "deu+eng", "--psm", "11"],
-                                                             input=pixels, stderr=subprocess.DEVNULL, timeout=8).decode()
-                              flat = "".join(c for c in unicodedata.normalize("NFKD", seen.casefold()) if not unicodedata.combining(c))
-                              english = re.search(r"\bopen\b", flat) is not None
-                              german = re.search(r"\boffnen\b", flat) is not None
-                              if english != german:
-                                  observed[name] = "de" if german else "en"
-                                  print(f"{name}: released-package Home open label={observed[name]}; {seen.strip()!r}", flush=True)
+                              time.sleep(0.25)
+                              if saved.is_file() and saved.stat().st_size:
                                   break
-                          else:
-                              log.seek(0)
-                              raise RuntimeError(f"{name}: no unambiguous visible label. Last OCR: {seen!r}\n{log.read()}")
-                          if name in ("explicit-de", "explicit-en"):
-                              windows = subprocess.run(["xdotool", "search", "--onlyvisible", "--pid", str(app.pid)], text=True, capture_output=True, timeout=5).stdout.split()
-                              if not windows:
-                                  windows = subprocess.check_output(["xdotool", "search", "--onlyvisible", "--name", "SteadfastPDF"], text=True, timeout=5).split()
-                              if not windows:
-                                  raise RuntimeError(f"{name}: no application window")
-                              subprocess.run(["xdotool", "windowfocus", "--sync", windows[-1], "key", "--clearmodifiers", "ctrl+comma"], check=True, timeout=6)
-                              expected = ("automatisch nach updates suchen", "abbrechen") if name.endswith("-de") else ("automatically check for updates", "cancel")
-                              for _ in range(20):
-                                  time.sleep(0.35)
-                                  pixels = subprocess.check_output(["import", "-window", "root", "png:-"], timeout=8)
-                                  seen = subprocess.check_output(["tesseract", "stdin", "stdout", "-l", "deu+eng", "--psm", "11"],
-                                                                 input=pixels, stderr=subprocess.DEVNULL, timeout=8).decode()
-                                  if all(label in seen.casefold() for label in expected):
-                                      settings_observed[name] = True
-                                      print(f"{name}: visible Settings controls={expected}; {seen.strip()!r}", flush=True)
-                                      break
-                              else:
-                                  log.seek(0)
-                                  raise RuntimeError(f"{name}: no visible Settings dialog. Last OCR: {seen!r}\n{log.read()}")
+                          out = subprocess.check_output(["pdftotext", str(saved), "-"], text=True, timeout=8)
+                          if "STEADFAST CHECK" not in out or not original.is_file():
+                              raise RuntimeError(f"{lang}: saved PDF did not retain the fixture content")
+                          print(f"{lang}: saved a readable copy; source preserved", flush=True)
                       finally:
                           if app.poll() is None:
                               app.terminate()
@@ -117,8 +136,4 @@ jobs:
                               except subprocess.TimeoutExpired:
                                   app.kill()
                                   app.wait(timeout=5)
-          if observed != {"saved-de": "de", "explicit-de": "de", "explicit-en": "en"}:
-              raise RuntimeError(f"Existing release-CI package did not show the expected interface language: {observed}")
-          if settings_observed != {"explicit-de": True, "explicit-en": True}:
-              raise RuntimeError(f"Settings dialog was not verified: {settings_observed}")
           PY
