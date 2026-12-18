@@ -99,7 +99,7 @@ jobs:
                   profile = root / "profile"
                   profile.mkdir()
                   (profile / "SumatraPDF-settings.txt").write_text("CheckForUpdates = false\n", encoding="utf-8")
-                  original, saved = root / "fixture.pdf", root / "saved-copy.pdf"
+                  original, saved = root / "fixture.pdf", root / "copytest.pdf"
                   fixture(original)
                   env = os.environ | {"LC_ALL": "de_DE.UTF-8", "XDG_CONFIG_HOME": work, "XDG_DATA_HOME": work, "XDG_CACHE_HOME": work}
                   with (root / "app.log").open("w+") as log:
@@ -113,12 +113,16 @@ jobs:
                           run("xdotool", "key", "--clearmodifiers", "ctrl+s")
                           see([save_word, cancel], f"{lang} Save dialog", app, log)
                           run("xdotool", "key", "--clearmodifiers", "ctrl+a")
-                          run("xdotool", "type", "--clearmodifiers", str(saved))
+                          run("xdotool", "type", "--clearmodifiers", "--delay", "80", saved.name)
+                          see(["copytest"], f"{lang} entered copy name", app, log)
                           run("xdotool", "key", "--clearmodifiers", "Return")
                           for _ in range(24):
                               time.sleep(0.25)
                               if saved.is_file() and saved.stat().st_size:
                                   break
+                          if not saved.is_file():
+                              log.seek(0)
+                              raise RuntimeError(f"{lang}: no saved copy, files={list(root.iterdir())!r}\n{log.read()}")
                           out = subprocess.check_output(["pdftotext", str(saved), "-"], text=True, timeout=8)
                           if "STEADFAST CHECK" not in out or not original.is_file():
                               raise RuntimeError(f"{lang}: saved PDF did not retain the fixture content")
