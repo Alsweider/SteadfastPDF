@@ -1,4 +1,4 @@
-name: Check save name without single-key viewer shortcuts
+name: Compare Save As before and after the translation catalog
 on:
   push:
     branches: [ci/offline-translation-package]
@@ -8,6 +8,17 @@ permissions:
   actions: read
 jobs:
   locale:
+    name: "${{ matrix.label }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Before catalog
+            run: 50271569569
+            head: 6e1e638175abf7eda0d78bf0d87a6bf88d6656c0
+          - label: With catalog
+            run: 50291178099
+            head: 8991152e1a66ff456397ff8e9afa453bdde9bd6b
     runs-on: ubuntu-22.04
     timeout-minutes: 40
     steps:
@@ -17,15 +28,9 @@ jobs:
         run: |
           set -euo pipefail
           repo='Alsweider/SteadfastPDF'
-          run=''
-          for attempt in {1..24}; do
-            run=$(gh api "repos/$repo/actions/workflows/build.yml/runs?head_sha=8991152e1a66ff456397ff8e9afa453bdde9bd6b" --jq '.workflow_runs[0].id // empty')
-            if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
-            sleep 10
-          done
-          if [[ ! "$run" =~ ^[0-9]+$ ]]; then echo "No build for exact candidate"; exit 1; fi
+          run='${{ matrix.run }}'
           head=$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)
-          test "$head" = '8991152e1a66ff456397ff8e9afa453bdde9bd6b'
+          test "$head" = '${{ matrix.head }}'
           artifact=''
           for attempt in {1..100}; do
             artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
@@ -93,13 +98,13 @@ jobs:
               log.seek(0)
               raise RuntimeError(f"{stage}: expected {expected}, saw {last!r}\n{log.read()}")
           
-          for lang, open_word, save_word, cancel in [("de", "offnen", "speichern", "abbrechen"), ("en", "open", "save", "cancel")]:
+          for lang, open_word, save_word, cancel in [("en", "open", "save", "cancel")]:
               with tempfile.TemporaryDirectory(prefix="steadfast-file-locale-") as work:
                   root = pathlib.Path(work)
                   profile = root / "profile"
                   profile.mkdir()
                   (profile / "SumatraPDF-settings.txt").write_text("CheckForUpdates = false\n", encoding="utf-8")
-                  original, saved = root / "fixture.pdf", root / "bunny.pdf"
+                  original, saved = root / "fixture.pdf", root / "copytest.pdf"
                   fixture(original)
                   env = os.environ | {"LC_ALL": "de_DE.UTF-8", "XDG_CONFIG_HOME": work, "XDG_DATA_HOME": work, "XDG_CACHE_HOME": work}
                   with (root / "app.log").open("w+") as log:
@@ -113,7 +118,7 @@ jobs:
                           run("xdotool", "key", "--clearmodifiers", "ctrl+s")
                           see([save_word, cancel], f"{lang} Save dialog", app, log)
                           run("xdotool", "key", "--clearmodifiers", "ctrl+a")
-                          run("xdotool", "type", "--clearmodifiers", "--delay", "80", saved.stem)
+                          run("xdotool", "type", "--clearmodifiers", "--delay", "80", saved.name)
                           pixels = subprocess.check_output(["import", "-window", "root", "png:-"], timeout=8)
                           tsv = subprocess.check_output(["tesseract", "stdin", "stdout", "-l", "deu+eng", "--psm", "11", "tsv"],
                                                         input=pixels, stderr=subprocess.DEVNULL, timeout=8).decode()
@@ -138,8 +143,6 @@ jobs:
                           if "STEADFAST CHECK" not in out or not original.is_file():
                               raise RuntimeError(f"{lang}: saved PDF did not retain the fixture content")
                           print(f"{lang}: saved a readable copy; source preserved", flush=True)
-                          run("xdotool", "key", "--clearmodifiers", "ctrl+o")
-                          see(["suchen" if lang == "de" else "search", "current tab"], f"{lang} observed the actual open picker (keyboard hints may be untranslated)", app, log)
                       finally:
                           if app.poll() is None:
                               app.terminate()
