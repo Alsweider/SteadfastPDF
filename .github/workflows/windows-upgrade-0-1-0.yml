@@ -34,8 +34,42 @@ jobs:
       - name: Upgrade a disposable installation and check settings byte for byte
         run: |
           $ErrorActionPreference = 'Stop'
-          $old = (Resolve-Path published/SteadfastPDF.exe).Path
-          $new = (Resolve-Path candidate/SteadfastPDF.exe).Path
+          function FindPackageExecutable([string]$folder) {
+            $files = @(Get-ChildItem -LiteralPath $folder -Recurse -File)
+            $files | ForEach-Object { Write-Host "Package entry: $($_.FullName)" }
+            $exe = @($files | Where-Object { $_.Name -match '^(SteadfastPDF|SumatraPDF)([-._].*)?\.exe
+          $root = Join-Path $env:RUNNER_TEMP ("SteadfastPDF-upgrade-" + [guid]::NewGuid().ToString("N"))
+          $installDir = Join-Path $root installed
+          $installed = Join-Path $installDir SteadfastPDF.exe
+          $settingsDir = Join-Path $env:LOCALAPPDATA SteadfastPDF
+          $settings = Join-Path $settingsDir SumatraPDF-settings.txt
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SteadfastPDF'
+          if ((Test-Path -LiteralPath $key) -or (Test-Path -LiteralPath $settings)) { throw 'Upgrade test requires a fresh hosted runner profile' }
+          New-Item -ItemType Directory -Path $installDir -Force | Out-Null
+          function RunInstaller([string]$exe) {
+            $argsLine = '-install -silent -no-desktop-shortcut -d "' + $installDir + '"'
+            $p = Start-Process -FilePath $exe -ArgumentList $argsLine -WindowStyle Hidden -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "Installer exit code $($p.ExitCode)" }
+          }
+          function Hash([string]$file) { (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash }
+          RunInstaller $old
+          if ((Hash $installed) -ne (Hash $old)) { throw 'Published binary was not installed' }
+          if ((Get-ItemProperty -LiteralPath $key).InstallLocation.TrimEnd('\') -ine $installDir.TrimEnd('\')) { throw 'Unexpected installation directory' }
+          New-Item -ItemType Directory -Path $settingsDir -Force | Out-Null
+          @('UiLanguage = en','ZoomIncrement = 0','CheckForUpdates = false','RestoreSession = false') | Set-Content -LiteralPath $settings -Encoding utf8NoBOM
+          $settingsHash = Hash $settings
+          Write-Host "Published v0.1.0 installed; preference fixture has SHA256 $settingsHash"
+          RunInstaller $new
+          if ((Hash $installed) -ne (Hash $new)) { throw 'Candidate binary did not replace v0.1.0' }
+          if ((Hash $settings) -ne $settingsHash) { throw 'The existing settings file changed during upgrade' }
+          if ((Get-ItemProperty -LiteralPath $key).InstallLocation.TrimEnd('\') -ine $installDir.TrimEnd('\')) { throw 'The registered installation directory changed' }
+          Write-Host 'Candidate replaced v0.1.0; settings are byte-for-byte identical.'
+ })
+            if ($exe.Count -ne 1) { throw "Expected one SteadfastPDF binary under $folder, found $($exe.Count)" }
+            return $exe[0].FullName
+          }
+          $old = FindPackageExecutable published
+          $new = FindPackageExecutable candidate
           $root = Join-Path $env:RUNNER_TEMP ("SteadfastPDF-upgrade-" + [guid]::NewGuid().ToString("N"))
           $installDir = Join-Path $root installed
           $installed = Join-Path $installDir SteadfastPDF.exe
