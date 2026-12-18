@@ -17,21 +17,11 @@ jobs:
         run: |
           set -euo pipefail
           repo='Alsweider/SteadfastPDF'
-          run=''
-          for attempt in {1..100}; do
-            run=$(gh api "repos/$repo/actions/workflows/build.yml/runs?head_sha=0efe1f25af5928f77af3d8acbad5acea30abf596&event=pull_request" --jq '.workflow_runs[0].id // empty')
-            if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
-            sleep 10
-          done
-          [[ "$run" =~ ^[0-9]+$ ]]
+          run=50355593870
           test "$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)" = '0efe1f25af5928f77af3d8acbad5acea30abf596'
-          artifact=''
-          for attempt in {1..100}; do
-            artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
-            if [[ "$artifact" =~ ^[0-9]+$ ]]; then break; fi
-            sleep 10
-          done
-          if [[ ! "$artifact" =~ ^[0-9]+$ ]]; then echo "Exact Linux CI artifact never appeared"; exit 1; fi
+          artifact=17253204314
+          lookup=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
+          test "$lookup" = "$artifact"
           mkdir -p package
           curl --fail --silent --show-error --location \
             -H "Authorization: Bearer $GH_TOKEN" \
