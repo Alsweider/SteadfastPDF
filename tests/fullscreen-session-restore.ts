@@ -44,9 +44,10 @@ export async function testit(): Promise<void> {
   writeFileSync(
     settingsPath,
     "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = true\nReuseInstance = false\n" +
-      "WindowState = 1\nWindowPos = 560 120 800 860\n",
+      "WindowState = 1\nWindowPos = 40 40 720 580\n",
   );
 
+  // CI probe: keep the complete starting rectangle inside its 1024 x 720 desktop.
   // 1: a normal window with a document, fullscreen, quit
   const first = await launchControlled(["-appdata", dir, PDF], { defaultWindowPos: true, saveSettings: true });
   let normal: Rect;
@@ -92,3 +93,4 @@ export async function testit(): Promise<void> {
 if (import.meta.main) {
   await runStandalone(testit);
 }
+

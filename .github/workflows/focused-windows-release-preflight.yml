@@ -20,12 +20,13 @@ jobs:
       - name: Build Windows Classic with ASan
         id: build
         run: bun cmd/build.ts -asan -dbg
-      - name: Check four PR 10 tests without a full-suite run
-        env:
-          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
-        run: bun tests/run-github-ci.ts issue-6683,issue-6684,stale-build-dir-future,stale-cache-cleanup
-      - name: Check fullscreen session restoration separately
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - name: Record Windows screen and work area
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms
+          [System.Windows.Forms.Screen]::AllScreens | ForEach-Object {
+            Write-Host "Bounds: $($_.Bounds) Work area: $($_.WorkingArea)"
+          }
+      - name: Check fullscreen restore with a window inside the work area
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
         run: bun tests/run-github-ci.ts fullscreen-session-restore
