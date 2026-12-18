@@ -47,6 +47,18 @@ jobs:
           using System.Text;
           public static class SteadfastMenu {
             [DllImport("user32.dll")] public static extern IntPtr GetMenu(IntPtr hwnd);
+            [DllImport("user32.dll")] public static extern IntPtr GetSubMenu(IntPtr menu, int position);
+            [DllImport("user32.dll")] public static extern int GetMenuItemCount(IntPtr menu);
+            public static string LabelAt(IntPtr menu, int position) {
+              var text = new StringBuilder(512);
+              GetMenuString(menu, (uint)position, text, text.Capacity, 0x400);
+              return text.ToString().Split('\t')[0].Replace("&", "").Replace("…", "...");
+            }
+            public static string[] Entries(IntPtr menu) {
+              var labels = new System.Collections.Generic.List<string>();
+              for (int i=0; i<GetMenuItemCount(menu); i++) labels.Add(LabelAt(menu, i));
+              return labels.ToArray();
+            }
             [DllImport("user32.dll", CharSet=CharSet.Unicode)]
             public static extern int GetMenuString(IntPtr menu, uint pos, StringBuilder text, int length, uint flags);
           }
@@ -75,7 +87,23 @@ jobs:
                     $buf = [System.Text.StringBuilder]::new(512)
                     [void][SteadfastMenu]::GetMenuString($h, 0, $buf, $buf.Capacity, 0x400)
                     $menu = $buf.ToString().Replace('&','')
-                    if ($menu -eq $case.Label) { $ok = $true; Write-Host "Classic ${language}: $menu"; break }
+                    if ($menu -eq $case.Label) {
+                      if ($language -ne 'fr') {
+                        $top = [SteadfastMenu]::Entries($h)
+                        $settings = if ($language -eq 'de') { 'Einstellungen' } else { 'Settings' }
+                        $idx = [Array]::IndexOf($top, $settings)
+                        if ($idx -lt 0) { throw "$language settings menu not found: $($top -join ' | ')" }
+                        $entries = [SteadfastMenu]::Entries([SteadfastMenu]::GetSubMenu($h, $idx))
+                        $expected = if ($language -eq 'de') { @('Einstellungen...','Erweiterte Einstellungen...') } else { @('Settings...','Advanced Settings...') }
+                        foreach ($entry in $expected) {
+                          if ($entry -cnotin $entries) { throw "$language missing '$entry': $($entries -join ' | ')" }
+                        }
+                        Write-Host "Classic ${language} settings submenu: $($entries -join ' | ')"
+                      }
+                      $ok = $true
+                      Write-Host "Classic ${language}: $menu"
+                      break
+                    }
                   }
                 } else {
                   if (Test-Path $log) {
