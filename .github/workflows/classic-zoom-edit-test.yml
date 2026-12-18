@@ -1,0 +1,24 @@
+name: Classic widened edit regressions
+on:
+  push:
+    branches: [ci/classic-zoom-edit-6702]
+    paths: ['.github/workflows/classic-zoom-edit-test.yml']
+permissions:
+  contents: read
+jobs:
+  target:
+    name: Windows Classic ASan - zoom and search edits
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: 9359b59b0f61ddcc9c110306791d3d2baee2a6c5
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Build Classic with ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Verify zoom dialog, Home search and Find window
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts custom-zoom-dialog,issue-6694,find-window-layout
