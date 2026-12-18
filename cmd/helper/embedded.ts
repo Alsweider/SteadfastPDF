@@ -75,8 +75,10 @@ export async function packEmbedded(
   if (opts.manual) {
     for (const src of filesUnder(docs)) inputs.set(relative(docs, src), src);
   }
-  const translations = join(inputRoot, ".work/translations.txt");
-  if (!existsSync(translations)) writeChanged(translations, "");
+  const translations = join(inputRoot, "translations/catalog.txt");
+  if (!existsSync(translations) || statSync(translations).size === 0) {
+    throw new Error("SteadfastPDF offline translation catalog missing or empty");
+  }
   inputs.set("translations.txt", translations);
   for (const name of extScripts) inputs.set(name, join(inputRoot, "ext", name));
   if (opts.linuxWindowIcon) {
