@@ -1,4 +1,4 @@
-name: Compare Save As before and after the translation catalog
+name: Verify NG Save As preserves typed filenames
 on:
   push:
     branches: [ci/offline-translation-package]
@@ -8,17 +8,6 @@ permissions:
   actions: read
 jobs:
   locale:
-    name: "${{ matrix.label }}"
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - label: Before catalog
-            run: 50271569569
-            head: 6e1e638175abf7eda0d78bf0d87a6bf88d6656c0
-          - label: With catalog
-            run: 50291178099
-            head: 8991152e1a66ff456397ff8e9afa453bdde9bd6b
     runs-on: ubuntu-22.04
     timeout-minutes: 40
     steps:
@@ -28,9 +17,15 @@ jobs:
         run: |
           set -euo pipefail
           repo='Alsweider/SteadfastPDF'
-          run='${{ matrix.run }}'
+          run=''
+          for attempt in {1..24}; do
+            run=$(gh api "repos/$repo/actions/workflows/build.yml/runs?head_sha=f945f5f30a763e9a6fda1e56225f99a6ad59b7e9" --jq '.workflow_runs[0].id // empty')
+            if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
+            sleep 10
+          done
+          if [[ ! "$run" =~ ^[0-9]+$ ]]; then echo "No build for exact candidate"; exit 1; fi
           head=$(gh api "repos/$repo/actions/runs/$run" --jq .head_sha)
-          test "$head" = '${{ matrix.head }}'
+          test "$head" = 'f945f5f30a763e9a6fda1e56225f99a6ad59b7e9'
           artifact=''
           for attempt in {1..100}; do
             artifact=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')
@@ -98,14 +93,15 @@ jobs:
               log.seek(0)
               raise RuntimeError(f"{stage}: expected {expected}, saw {last!r}\n{log.read()}")
           
-          for lang, open_word, save_word, cancel in [("en", "open", "save", "cancel")]:
+          for lang, open_word, save_word, cancel, name in [("en", "open", "save", "cancel", "copytest.pdf"), ("en", "open", "save", "cancel", "bunny.pdf")]:
               with tempfile.TemporaryDirectory(prefix="steadfast-file-locale-") as work:
                   root = pathlib.Path(work)
                   profile = root / "profile"
                   profile.mkdir()
                   (profile / "SumatraPDF-settings.txt").write_text("CheckForUpdates = false\n", encoding="utf-8")
-                  original, saved = root / "fixture.pdf", root / "copytest.pdf"
+                  original, saved = root / "fixture.pdf", root / name
                   fixture(original)
+              original_bytes = original.read_bytes()
                   env = os.environ | {"LC_ALL": "de_DE.UTF-8", "XDG_CONFIG_HOME": work, "XDG_DATA_HOME": work, "XDG_CACHE_HOME": work}
                   with (root / "app.log").open("w+") as log:
                       app = subprocess.Popen([str(exe), "-appdata", str(profile), "-lang", lang, str(original)], env=env, cwd=work, stdout=log, stderr=subprocess.STDOUT)
@@ -140,9 +136,9 @@ jobs:
                               log.seek(0)
                               raise RuntimeError(f"{lang}: no saved copy, files={list(root.iterdir())!r}\n{log.read()}")
                           out = subprocess.check_output(["pdftotext", str(saved), "-"], text=True, timeout=8)
-                          if "STEADFAST CHECK" not in out or not original.is_file():
+                          if "STEADFAST CHECK" not in out or original.read_bytes() != original_bytes:
                               raise RuntimeError(f"{lang}: saved PDF did not retain the fixture content")
-                          print(f"{lang}: saved a readable copy; source preserved", flush=True)
+                          print(f"{lang}: saved a readable copy {saved.name}; source preserved", flush=True)
                       finally:
                           if app.poll() is None:
                               app.terminate()
