@@ -2840,6 +2840,12 @@ static void OnCmdOutsideShell(gp::Window* gw, gp::ActionEvent* ev) {
         ev->propagate = true;
         return;
     }
+    // Do not re-dispatch a command rejected by the main shell while its
+    // modal dialog owns the keyboard. Leave printable keys to the input.
+    if (win->gpuiWin == gw && DialogsAccelTable(win) == DialogAccels::None) {
+        ev->propagate = true;
+        return;
+    }
     ExecuteCmd(win, cmdId);
     AppShellInvalidate(win);
 }
