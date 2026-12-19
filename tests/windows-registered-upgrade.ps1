@@ -76,9 +76,11 @@ public static class UpgradeTestDialog {
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder name, int max);
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern int GetWindowText(IntPtr hwnd, StringBuilder text, int max);
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern IntPtr SendMessageTimeout(IntPtr hwnd, uint message, IntPtr wparam, StringBuilder text, uint flags, uint timeout, out IntPtr result);
-    [DllImport("user32.dll")] private static extern IntPtr GetDlgItem(IntPtr hwnd, int id);
-    [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam);
-    public static bool Answer(int pid, int id, string expected, out string seen) {
+    [DllImport("user32.dll")] private static extern int GetDlgCtrlID(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern bool IsWindowEnabled(IntPtr hwnd);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
+    private static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam);
+    public static bool Answer(int pid, string buttonText, string expected, out string seen) {
         bool posted = false;
         var windows = new List<string>();
         EnumWindows((hwnd, context) => {
@@ -91,22 +93,38 @@ public static class UpgradeTestDialog {
             windows.Add(cls + " [" + title + "]");
             if (cls.ToString() != "#32770") return true;
             bool matches = false;
+            var buttons = new List<IntPtr>();
             EnumChildWindows(hwnd, (child, unused) => {
                 var childClass = new StringBuilder(32);
                 GetClassName(child, childClass, childClass.Capacity);
-                if (childClass.ToString() != "Static") return true;
+                string kind = childClass.ToString();
+                if (kind != "Static" && kind != "Button") return true;
                 var value = new StringBuilder(2048);
                 // GetWindowText cannot read child controls in another process.
                 if (SendMessageTimeout(child, 0x000D, (IntPtr)value.Capacity, value, 2, 200, out _) != IntPtr.Zero && value.Length != 0) {
-                    windows.Add(value.ToString());
-                    matches |= value.ToString().Contains(expected, StringComparison.Ordinal);
+                    string label = value.ToString();
+                    if (kind == "Static") {
+                        windows.Add(label);
+                        matches |= label.Contains(expected, StringComparison.Ordinal);
+                    } else {
+                        int controlId = GetDlgCtrlID(child);
+                        windows.Add("button [" + label + "] id=" + controlId);
+                        if (IsWindowEnabled(child) &&
+                            string.Equals(label.Replace("&", "").Trim(), buttonText, StringComparison.OrdinalIgnoreCase)) {
+                            buttons.Add(child);
+                        }
+                    }
                 }
                 return true;
             }, IntPtr.Zero);
-            if (title.ToString() != "SteadfastPDF Update" || !matches) return true;
-            var button = GetDlgItem(hwnd, id);
-            if (button == IntPtr.Zero) return true;
+            if (title.ToString() != "SteadfastPDF Update" || !matches || buttons.Count != 1) return true;
+            // A native OK-only dialog need not use the same control ID as OK/Cancel.
+            // Send BN_CLICKED (notification zero) with the actual control's ID.
+            var button = buttons[0];
+            int id = GetDlgCtrlID(button);
+            if (id <= 0 || id > 0xffff) return true;
             posted = PostMessage(hwnd, 0x0111, (IntPtr)id, button);
+            if (!posted) windows.Add("PostMessage Win32 error " + Marshal.GetLastWin32Error());
             return !posted;
         }, IntPtr.Zero);
         seen = string.Join(" | ", windows);
@@ -115,13 +133,13 @@ public static class UpgradeTestDialog {
 }
 '@
 
-function Answer-Dialog([Diagnostics.Process] $Process, [int] $Id, [string] $Stage, [string] $Expected) {
+function Answer-Dialog([Diagnostics.Process] $Process, [string] $Button, [string] $Stage, [string] $Expected) {
     $until = (Get-Date).AddSeconds(20)
     $lastSeen = "(none)"
     do {
         if ($Process.HasExited) { throw "${Stage}: Process exited with code $($Process.ExitCode); last observed windows: $lastSeen" }
         $seen = ""
-        if ([UpgradeTestDialog]::Answer($Process.Id, $Id, $Expected, [ref] $seen)) {
+        if ([UpgradeTestDialog]::Answer($Process.Id, $Button, $Expected, [ref] $seen)) {
             Write-Host "${Stage}: observed and answered the expected dialog."
             return
         }
@@ -145,19 +163,19 @@ $settingsHash = (Get-FileHash -LiteralPath $settings).Hash
 $before = @(Get-ChildItem -LiteralPath $installedDir -File | Sort-Object Name | ForEach-Object { $_.Name + ":" + (Get-FileHash -LiteralPath $_.FullName).Hash })
 
 $wrong = Start-TestExe $Candidate @("-upgrade-installed", "-install-dir", $wrongDir)
-Answer-Dialog $wrong 1 "Wrong target" "No matching older SteadfastPDF installation was found."
+Answer-Dialog $wrong "OK" "Wrong target" "No matching older SteadfastPDF installation was found."
 Assert-Exit $wrong 1
 if (@(Get-ChildItem -LiteralPath $wrongDir -Force).Count -ne 0) { throw "Unregistered folder was modified." }
 
 $cancel = Start-TestExe $Candidate @("-upgrade-installed", "-install-dir", $installedDir)
-Answer-Dialog $cancel 2 "Cancel" "Update the existing SteadfastPDF installation in:"
+Answer-Dialog $cancel "Cancel" "Cancel" "Update the existing SteadfastPDF installation in:"
 Assert-Exit $cancel 0
 $afterCancel = @(Get-ChildItem -LiteralPath $installedDir -File | Sort-Object Name | ForEach-Object { $_.Name + ":" + (Get-FileHash -LiteralPath $_.FullName).Hash })
 if (Compare-Object $before $afterCancel) { throw "Cancelling changed the installed files." }
 
 $apply = Start-TestExe $Candidate @("-upgrade-installed", "-install-dir", $installedDir)
-Answer-Dialog $apply 1 "Confirm" "Update the existing SteadfastPDF installation in:"
-Answer-Dialog $apply 1 "Completion" "The update is installed. Restart SteadfastPDF to use it."
+Answer-Dialog $apply "OK" "Confirm" "Update the existing SteadfastPDF installation in:"
+Answer-Dialog $apply "OK" "Completion" "The update is installed. Restart SteadfastPDF to use it."
 Assert-Exit $apply 0
 Assert-InstallLocation
 if ((Get-FileHash -LiteralPath $installedExe).Hash -ne (Get-FileHash -LiteralPath $Candidate).Hash) {
