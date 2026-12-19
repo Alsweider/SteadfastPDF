@@ -3943,6 +3943,8 @@ sat:@ ᱴᱮᱵᱠᱚ
 sk:@ Karty
 sr-rs:@ Картице
 tw:@ 索引標籤
+:About SteadfastPDF
+de:Über SteadfastPDF
 :About SumatraPDF
 af:Omtrent SumatraPDF
 am:SumatraPDF-ի մասին
@@ -5195,6 +5197,8 @@ nl:Creëer PDF Bestand
 pl:Upiecz plik PDF
 sat:PDF ᱨᱮᱫ ᱵᱮᱠ ᱢᱮ
 sk:Vytvoriť súbor PDF
+:Based on SumatraPDF
+de:Basiert auf SumatraPDF
 :Bits Per Sample:
 br:Bits por Amostra:
 cn:采样位数
@@ -5538,6 +5542,8 @@ tw:邊界: %d
 uk:Межа: %d
 uz:Chegara: %d
 vn:Viền: %d
+:Bug reports and ideas
+de:Fehlermeldungen und Ideen
 :Bytes
 am:Բայթ
 ar:بايت
@@ -13468,6 +13474,8 @@ tw:前往頁
 uk:Перейти на сторінку
 uz:Betga o'tish
 vn:Nhảy đến trang
+:Help: About SteadfastPDF...
+de:Hilfe: Über SteadfastPDF …
 :Help: About SumatraPDF
 am:Օգնություն՝ SumatraPDF-ի մասին
 br:Ajuda: Sobre o SumatraPDF
@@ -14781,6 +14789,8 @@ uz:Windows yordamida PDF hujjatlarini oldindan &ko'rish
 vn:Cho phép Windows hiển thị hình ảnh &xem trước của các tài liệu PDF
 :Let Windows show &thumbnails of PDF documents
 de:Windows &Miniaturansichten von PDF-Dokumenten anzeigen lassen
+:License
+de:Lizenz
 :Light
 am:Լուսավոր
 ar:خفيف
@@ -19389,6 +19399,8 @@ tw:列印問題
 uk:Помилка друкування.
 uz:Chop etish muammosi.
 vn:Lỗi in.
+:Project website
+de:Projektseite
 :Properties...
 am:Հատկություններ...
 ar:الخصائص...
@@ -22818,6 +22830,8 @@ tw:抱歉，這不應該發生的！\n\n如果您想要協助我們修正這個�
 uk:Вибачте, але це не мало статись!\n\nНатисніть "Скасувати", якщо ви бажаєте допомогти нам виправити причину збою.
 uz:Kutilmagan voqea sodir bo'ldi.\n\nUshbu nosozlikni tuzatish uchun bizga yordam bermoqchi bo'lsaniz 'Bekor qilish' tugmasini bosing.
 vn:Xin lỗi, điều đó không nên xảy ra!\n\nVui lòng bấm 'Cancel', nếu bạn muốn giúp chúng tôi sửa chữa lý do của trường hợp lỗi này.
+:Source code
+de:Quellcode
 :Source file %s has no synchronization point
 am:%s ֆայլը չունի համաժամեցման կետ
 ar:الملف المصدر %s لم تتم مزامنته عند هذه النقطة
@@ -23020,6 +23034,8 @@ vn:Mở SumatraPDF
 de:SteadfastPDF-Update
 :SteadfastPDF is already the default for its registered file types.
 de:SteadfastPDF ist bereits die Standard-App für seine registrierten Dateitypen.
+:SteadfastPDF on GitHub
+de:SteadfastPDF auf GitHub
 :Subject:
 af:Onderwerp
 am:Ֆայլը.
@@ -23352,6 +23368,8 @@ tw:SumatraPDF 更新
 uk:Оновлення SumatraPDF
 uz:SumatraPDF yangilash
 vn:Cập nhật SumatraPDF
+:SumatraPDF contributors
+de:Mitwirkende an SumatraPDF
 :SumatraPDF crashed
 am:SumatraPDF-ի ձախողում
 ar:مستندات Sumatra المحمولة تحطمت
@@ -23548,6 +23566,12 @@ tw:未找到 SumatraPDF 安裝。
 uk:Встановлений SumatraPDF не було знайдено.
 uz:SumatraPDF o'rnatilganligi topilmadi.
 vn:Không tìm thấy gói cài đặt SumatraPDF.
+:SumatraPDF manual
+de:SumatraPDF-Handbuch
+:SumatraPDF project
+de:SumatraPDF-Projekt
+:Support
+de:Hilfe
 :Synchronization file cannot be opened
 am:Հնարավոր չէ բացել համաժամեցման ֆայլը
 ar:لايمكن فتح مزامنة الملف
@@ -25087,6 +25111,8 @@ de:Nicht gespeicherte Änderungen in „%s“
 de:Nicht gespeicherte Änderungen: %d
 :Update
 de:Aktualisieren
+:Upstream manual
+de:Originalhandbuch
 :Use &tabs
 am:Ավելացնել &ներդիրներ
 ar:استعمال ال&تبويبات
@@ -25160,6 +25186,8 @@ de:Benutzerkommentar:
 it:Commento utente:
 nl:Gebruiker Opmerking:
 pl:Komentarz użytkownika:
+:Version history
+de:Versionsverlauf
 :View
 af:Vertoon
 am:Տեսք

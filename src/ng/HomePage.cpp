@@ -73,19 +73,18 @@ struct AboutRow {
 };
 
 static AboutRow gAboutRows[] = {
-    {StrL("manual"), StrL("SumatraPDF manual"), StrL("https://www.sumatrapdfreader.org/docs/SumatraPDF-documentation")},
-    {StrL("version history"), StrL("What's new"), Str(kReleasesURL)},
-    {StrL("website"), StrL("SteadfastPDF on GitHub"), StrL("https://github.com/Alsweider/SteadfastPDF")},
-    {StrL("forums"), StrL("Bug reports and ideas"), StrL("https://github.com/Alsweider/SteadfastPDF/issues")},
-    {StrL("licenses"), StrL("Various Open Source"),
-     StrL("https://github.com/sumatrapdfreader/sumatrapdf/blob/master/AUTHORS")},
+    {TrN("Upstream manual"), TrN("SumatraPDF manual"), StrL("https://www.sumatrapdfreader.org/docs/SumatraPDF-documentation")},
+    {TrN("Version history"), TrN("What's new"), Str(kReleasesURL)},
+    {TrN("Project website"), TrN("SteadfastPDF on GitHub"), StrL("https://github.com/Alsweider/SteadfastPDF")},
+    {TrN("Support"), TrN("Bug reports and ideas"), StrL("https://github.com/Alsweider/SteadfastPDF/issues")},
+    {TrN("License"), StrL("GPLv3"), StrL("https://github.com/Alsweider/SteadfastPDF/blob/steadfastpdf/COPYING")},
     // filled in by AboutSourceRow()
-    {StrL("source"), {}, {}},
-    {StrL("more software by me"), StrL("Sumatra File Manager"), StrL("https://sumatrafilemanager.com")},
-    {{}, StrL("Sumatra File Manager Web"), StrL("https://web.sumatrafilemanager.com")},
+    {TrN("Source code"), {}, {}},
+    {TrN("Based on SumatraPDF"), TrN("SumatraPDF project"), StrL("https://github.com/sumatrapdfreader/sumatrapdf")},
+    {{}, TrN("SumatraPDF contributors"), StrL("https://github.com/sumatrapdfreader/sumatrapdf/blob/master/AUTHORS")},
     {{}, {}, {}}};
 
-// the rows from kAboutSoftwareRow on are the other software, in the footer
+// the rows from kAboutSoftwareRow on acknowledge the upstream project in the footer
 constexpr int kAboutSoftwareEnd = dimofi(gAboutRows) - 1;
 constexpr int kAboutSoftwareRow = kAboutSoftwareEnd - 2;
 constexpr int kAboutSourceRow = kAboutSoftwareRow - 1;
@@ -963,11 +962,11 @@ static gp::El* AboutBoxEl(MainWindow* win, gp::Ctx* cx, bool withBorder) {
     AboutSourceRow(&source->rightTxt, &source->url);
     for (int i = 0; i < kAboutSoftwareRow; i++) {
         AboutRow* el = &gAboutRows[i];
-        labels->Child(gp::TextEl(cx->a, GpuiDup(cx->a, el->leftTxt))
+        labels->Child(gp::TextEl(cx->a, GpuiDup(cx->a, trans::GetTranslation(el->leftTxt)))
                           ->Font((float)kAboutTextFontPx)
                           ->Fg(ToGpui(colMuted))
                           ->H((float)kAboutRowDy));
-        values->Child(AboutLinkEl(win, cx, el->rightTxt, el->url, fmt("about-row-%d", i), i));
+        values->Child(AboutLinkEl(win, cx, trans::GetTranslation(el->rightTxt), el->url, fmt("about-row-%d", i), i));
     }
     box->Child(gp::Div(cx->a)->FlexRow()->Gap((float)kAboutColGap)->Child(labels)->Child(values));
 
@@ -991,13 +990,13 @@ static gp::El* AboutBoxEl(MainWindow* win, gp::Ctx* cx, bool withBorder) {
                         ->Child(reportLink(CmdRequestFeature, StrL("about-request-feature"))));
     }
     gp::El* software = gp::Div(cx->a)->FlexCol()->ItemsCenter()->Gap((float)kAboutSoftwareGap);
-    software->Child(gp::TextEl(cx->a, GpuiDup(cx->a, gAboutRows[kAboutSoftwareRow].leftTxt))
+    software->Child(gp::TextEl(cx->a, GpuiDup(cx->a, trans::GetTranslation(gAboutRows[kAboutSoftwareRow].leftTxt)))
                         ->Font((float)kAboutMetaFontPx)
                         ->Fg(ToGpui(colMuted))
                         ->H((float)kAboutMetaDy));
     for (int i = kAboutSoftwareRow; i < kAboutSoftwareEnd; i++) {
         AboutRow* el = &gAboutRows[i];
-        software->Child(AboutLinkEl(win, cx, el->rightTxt, el->url, fmt("about-software-%d", i), i));
+        software->Child(AboutLinkEl(win, cx, trans::GetTranslation(el->rightTxt), el->url, fmt("about-software-%d", i), i));
     }
     foot->Child(software);
     box->Child(foot);
@@ -1095,7 +1094,7 @@ static void EnsureHomeView(MainWindow* win, gp::Ctx* cx) {
 // --- the About box as a window of its own (Windows) --------------------------
 
 static Str AboutToolTitle() {
-    return Tr("About SumatraPDF");
+    return Tr("About SteadfastPDF");
 }
 
 // orig's WndProcAbout: Esc closes, Ctrl + C copies the about info
@@ -1169,7 +1168,7 @@ gp::El* AboutDialogBuild(MainWindow* win, gp::Ctx* cx) {
     gp::El* body = gp::Div(cx->a)->FlexCol()->ItemsCenter()->W(gp::kFill)->Child(AboutBoxEl(win, cx, false));
     return gpc::Dialog::New(cx)
         ->Open(true)
-        ->Title(ToGpui(Tr("About SumatraPDF")))
+        ->Title(ToGpui(Tr("About SteadfastPDF")))
         ->Body(body)
         ->W((float)kAboutBoxDx + 40)
         ->OkText(ToGpui(Tr("Close")))
