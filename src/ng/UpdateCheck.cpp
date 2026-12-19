@@ -583,7 +583,8 @@ static void ShowUpdateAvailableNotification(MainWindow* win, UpdateInfo* updateI
     if (!win || !updateInfo) {
         return;
     }
-    TempStr link = fmt("[%s](CmdInstallPrereleaseUpdate)", Tr("Update"));
+    Str action = len(updateInfo->dlURL) > 0 ? Tr("Update") : Tr("Open download page");
+    TempStr link = fmt("[%s](CmdInstallPrereleaseUpdate)", action);
     Str displayVer = updateInfo->latestVer;
     TempStr msg;
     if (updateInfo->builtOn) {
@@ -757,19 +758,11 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
     // ng: every build is dated like orig's pre-release ones, so an automatic
     // check doesn't download yet. A bottom-left notification's "Update" link
     // does the download + install, or opens the download page.
-    if (updateCheckType == UpdateCheck::Automatic) {
+    if (updateCheckType == UpdateCheck::Automatic || len(updateInfo->dlURL) == 0) {
         RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
         delete gPendingUpdate;       // drop any update from a previous check
         gPendingUpdate = updateInfo; // take ownership (freed when installed/replaced)
         ShowUpdateAvailableNotification(win, updateInfo);
-        return 0;
-    }
-
-    if (len(updateInfo->dlURL) == 0) {
-        // no self-installable asset: open the release page instead
-        logf("MaybeStartUpdateDownload: didn't find download url\n");
-        RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
-        NotifyUserOfUpdate(updateInfo);
         return 0;
     }
 

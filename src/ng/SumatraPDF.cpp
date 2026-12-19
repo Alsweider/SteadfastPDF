@@ -7794,7 +7794,11 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             break;
 
         case CmdCheckUpdate:
+#if OS_WIN
+            StartAsyncUpdateCheck(win, UpdateCheck::UserInitiated);
+#else
             SumatraLaunchBrowser(Str(kReleasesURL));
+#endif
             break;
 
         case CmdInstallPrereleaseUpdate:

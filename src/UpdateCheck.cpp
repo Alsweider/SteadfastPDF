@@ -110,7 +110,11 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
 
     auto mainInstr = Tr("New version available");
     auto ver = updateInfo->latestVer;
-    auto fmtStr = Tr("You have version '%s' and version '%s' is available.\nDo you want to install the new version?");
+    auto installerPath = updateInfo->installerPath;
+    bool didDownloadInstaller = file::Exists(installerPath);
+    auto fmtStr = didDownloadInstaller
+                      ? Tr("You have version '%s' and version '%s' is available.\nDo you want to install the new version?")
+                      : Tr("You have version '%s' and version '%s' is available.");
 #ifdef STEADFAST_VERSION
     TempStr currentVer = fmt("v%s", Str(QM(STEADFAST_VERSION)));
 #elif defined(PRE_RELEASE_VER)
@@ -119,9 +123,6 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     TempStr currentVer = fmt("v%u.%u.%u", CURR_VERSION_COMMA);
 #endif
     TempStr content = fmt(fmtStr.s, currentVer, ver);
-
-    auto installerPath = updateInfo->installerPath;
-    bool didDownloadInstaller = file::Exists(installerPath);
 
     constexpr int kBtnIdDontInstall = 100;
     constexpr int kBtnIdInstall = 101;
@@ -136,7 +137,7 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
     if (didDownloadInstaller) {
         s = Tr("Install and relaunch");
     } else {
-        s = Tr("Download update");
+        s = Tr("Open download page");
     }
     buttons[1].pszButtonText = CWStrTemp(s);
 
