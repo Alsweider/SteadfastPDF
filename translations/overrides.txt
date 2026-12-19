@@ -212,3 +212,15 @@ de:Der Installationsordner ist nicht beschreibbar oder ein anderes Update läuft
 de:Das Update konnte nicht vollständig rückgängig gemacht werden. Die Sicherungskopien sind im Installationsordner geblieben.
 :The program files could not be updated. Close any PDF previews and try again.
 de:Die Programmdateien konnten nicht aktualisiert werden. Schließe offene PDF-Vorschauen und versuche es erneut.
+:Help: SteadfastPDF Website
+de:Hilfe: SteadfastPDF-Website
+:Help: SumatraPDF Manual on Website
+de:Hilfe: SumatraPDF-Handbuch im Web
+:SteadfastPDF &website
+de:SteadfastPDF-&Website
+:SumatraPDF manual on website
+de:SumatraPDF-Handbuch im Web
+:Report Bug
+de:Fehler melden
+:Request Feature
+de:Funktion vorschlagen

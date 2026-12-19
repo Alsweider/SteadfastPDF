@@ -13532,6 +13532,10 @@ pl:Pomoc: instrukcja obsługi na stronie internetowej
 ru:Справка: Инструкция На Сайте
 sk:Pomoc: Príručka na webovej stránke
 tw:說明：線上手冊
+:Help: SteadfastPDF Website
+de:Hilfe: SteadfastPDF-Website
+:Help: SumatraPDF Manual on Website
+de:Hilfe: SumatraPDF-Handbuch im Web
 :Help: SumatraPDF Website
 am:Օգնություն՝ SumatraPDF-ի կայք
 br:Ajuda: Site do SumatraPDF
@@ -20009,6 +20013,10 @@ nl:Heropen Laatst Gesloten
 pl:Otwórz ponownie ostatnio zamknięty
 sk:Znovu otvoriť naposledy zatvorené
 tw:重新開啟上次關閉的內容
+:Report Bug
+de:Fehler melden
+:Request Feature
+de:Funktion vorschlagen
 :Resize
 br:Redimensionar
 cn:调整尺寸
@@ -23038,6 +23046,8 @@ tw:啟動 SumatraPDF
 uk:Запустити SumatraPDF
 uz:SumatraPDF ishga tushirish
 vn:Mở SumatraPDF
+:SteadfastPDF &website
+de:SteadfastPDF-&Website
 :SteadfastPDF Update
 de:SteadfastPDF-Update
 :SteadfastPDF is already the default for its registered file types.
@@ -23576,6 +23586,8 @@ uz:SumatraPDF o'rnatilganligi topilmadi.
 vn:Không tìm thấy gói cài đặt SumatraPDF.
 :SumatraPDF manual
 de:SumatraPDF-Handbuch
+:SumatraPDF manual on website
+de:SumatraPDF-Handbuch im Web
 :SumatraPDF project
 de:SumatraPDF-Projekt
 :Support

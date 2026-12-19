@@ -52,7 +52,6 @@
 #include "gui/DialogWidgets.h"
 #include "OverlayScrollbar.h"
 #include "SumatraDialogs.h"
-#include "IssueReport.h"
 #include "ServerFiles.h"
 #include "HomePage.h"
 #include "HomePageCommon.h"
@@ -75,7 +74,7 @@ struct AboutRow {
 static AboutRow gAboutRows[] = {
     {TrN("Upstream manual"), TrN("SumatraPDF manual"), StrL("https://www.sumatrapdfreader.org/docs/SumatraPDF-documentation")},
     {TrN("Version history"), TrN("What's new"), Str(kReleasesURL)},
-    {TrN("Project website"), TrN("SteadfastPDF on GitHub"), StrL("https://github.com/Alsweider/SteadfastPDF")},
+    {TrN("Project website"), TrN("SteadfastPDF on GitHub"), Str(kWebsiteURL)},
     {TrN("Support"), TrN("Bug reports and ideas"), StrL("https://github.com/Alsweider/SteadfastPDF/issues")},
     {TrN("License"), StrL("GPLv3"), StrL("https://github.com/Alsweider/SteadfastPDF/blob/steadfastpdf/COPYING")},
     // filled in by AboutSourceRow()
@@ -103,7 +102,6 @@ constexpr int kAboutRowDy = 18;
 constexpr int kAboutMetaDy = 16;
 constexpr int kAboutRowGap = 7;
 constexpr int kAboutColGap = 20;
-constexpr int kAboutFootRowGap = 10;
 constexpr int kAboutSoftwareGap = 4;
 constexpr int kAboutTextFontPx = 13;
 constexpr int kAboutMetaFontPx = 12;
@@ -463,7 +461,6 @@ struct HomeView {
     static void OnTipLink(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*, int64_t spanIdx);
     static void OnShowFreqRead(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*);
     static void OnAboutLink(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*, int64_t rowIdx);
-    static void OnAboutReport(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*, int64_t cmdId);
     static void OnAboutClose(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*);
     static void OnAboutHover(HomeView* self, gp::Ctx* cx, const gp::HoverCardOpenChangeEvent* ev);
 };
@@ -970,26 +967,7 @@ static gp::El* AboutBoxEl(MainWindow* win, gp::Ctx* cx, bool withBorder) {
     }
     box->Child(gp::Div(cx->a)->FlexRow()->Gap((float)kAboutColGap)->Child(labels)->Child(values));
 
-    gp::El* foot = gp::Div(cx->a)->FlexCol()->ItemsCenter()->W(gp::kFill)->Gap((float)kAboutFootRowGap);
-    if (CanReportIssue()) {
-        auto reportLink = [&](int cmdId, Str id) {
-            Str text = Tr(GetCommandDescription(cmdId));
-            return gp::TextEl(cx->a, GpuiDup(cx->a, text))
-                ->Font((float)kAboutTextFontPx)
-                ->Fg(ToGpui(colText))
-                ->H((float)kAboutRowDy)
-                ->BorderB(1, ToGpui(colMuted))
-                ->Cursor(gp::CursorKind::Pointer)
-                ->PathClick(ToGpui(id))
-                ->OnClick(gp::ListenTo(Ui(win)->view, &HomeView::OnAboutReport, cmdId));
-        };
-        foot->Child(gp::Div(cx->a)
-                        ->FlexRow()
-                        ->Gap((float)kAboutColGap)
-                        ->Child(reportLink(CmdReportBug, StrL("about-report-bug")))
-                        ->Child(reportLink(CmdRequestFeature, StrL("about-request-feature"))));
-    }
-    gp::El* software = gp::Div(cx->a)->FlexCol()->ItemsCenter()->Gap((float)kAboutSoftwareGap);
+    gp::El* software = gp::Div(cx->a)->FlexCol()->ItemsCenter()->W(gp::kFill)->Gap((float)kAboutSoftwareGap);
     software->Child(gp::TextEl(cx->a, GpuiDup(cx->a, trans::GetTranslation(gAboutRows[kAboutSoftwareRow].leftTxt)))
                         ->Font((float)kAboutMetaFontPx)
                         ->Fg(ToGpui(colMuted))
@@ -998,8 +976,7 @@ static gp::El* AboutBoxEl(MainWindow* win, gp::Ctx* cx, bool withBorder) {
         AboutRow* el = &gAboutRows[i];
         software->Child(AboutLinkEl(win, cx, trans::GetTranslation(el->rightTxt), el->url, fmt("about-software-%d", i), i));
     }
-    foot->Child(software);
-    box->Child(foot);
+    box->Child(software);
     return box;
 }
 
@@ -1008,9 +985,6 @@ static int AboutBoxDy() {
     int n = kAboutSoftwareRow;
     int dy = kAboutPadTop + kAboutBrandDy + kAboutVersionGap + kAboutMetaDy;
     dy += kAboutGroupGap + (n * kAboutRowDy) + ((n - 1) * kAboutRowGap);
-    if (CanReportIssue()) {
-        dy += kAboutRowDy + kAboutFootRowGap;
-    }
     int nSoftware = kAboutSoftwareEnd - kAboutSoftwareRow;
     dy += kAboutGroupGap + kAboutMetaDy + (nSoftware * (kAboutSoftwareGap + kAboutRowDy)) + kAboutPadBottom;
     return dy;
@@ -1064,15 +1038,6 @@ void ShowAboutWindow(MainWindow* win) {
 void HomeView::OnAboutClose(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*) {
     CloseAboutWindow();
     HomeNotify(self->win, cx);
-}
-
-void HomeView::OnAboutReport(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*, int64_t cmdId) {
-    MainWindow* win = self->win;
-    if (gAboutWin == win) {
-        CloseAboutWindow();
-    }
-    ExecuteCmd(win, (int)cmdId);
-    HomeNotify(win, cx);
 }
 
 void HomeView::OnAboutHover(HomeView* self, gp::Ctx* cx, const gp::HoverCardOpenChangeEvent* ev) {

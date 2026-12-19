@@ -4,7 +4,7 @@
 // Run: bun tests/issue-6269.ts [--no-build]
 
 import { dlopen, FFIType } from "bun:ffi";
-import { ControlCommand, type ControlClient, type LayoutRect } from "./control.ts";
+import { type ControlClient, type LayoutRect } from "./control.ts";
 import { IS_WIN } from "./host.ts";
 import { runStandalone, USE_NG } from "./util.ts";
 import {
@@ -23,7 +23,6 @@ import {
   sleep,
   windowFromPoint,
   WM_LBUTTONDOWN,
-  WM_LBUTTONUP,
   WM_MOUSEMOVE,
 } from "./winapi.ts";
 import { findCanvas, killAndWait, launchControlled } from "./win-automation.ts";
@@ -60,27 +59,6 @@ function forceForeground(hwnd: number): void {
   win32.user32.AttachThreadInput(me, fgThread, false);
   if (getForegroundWindow() !== hwnd) {
     throw new Error("issue-6269: could not bring SumatraPDF to the foreground");
-  }
-}
-
-function clipboardText(): string {
-  const res = Bun.spawnSync(["powershell.exe", "-NoProfile", "-Command", "Get-Clipboard -Raw"], {
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  if (res.exitCode !== 0) {
-    throw new Error(`issue-6269: Get-Clipboard failed: ${res.stderr.toString()}`);
-  }
-  return res.stdout.toString().replace(/\r?\n$/, "");
-}
-
-function setClipboard(value: string): void {
-  const res = Bun.spawnSync(["powershell.exe", "-NoProfile", "-Command", `Set-Clipboard -Value '${value}'`], {
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  if (res.exitCode !== 0) {
-    throw new Error(`issue-6269: Set-Clipboard failed: ${res.stderr.toString()}`);
   }
 }
 
@@ -181,38 +159,22 @@ async function walkTo(hover: number, from: { x: number; y: number }, to: { x: nu
   }
 }
 
-// mouse-down, a gap, then mouse-up. The popup used to close inside the down,
-// so the up never reached the button.
-async function clickReportLink(
+// Check the original focus regression on the remaining project link. Do not
+// complete the click: Classic can open a real browser from this About popup.
+async function assertAboutLinkKeepsFocus(
   client: ControlClient,
   hover: number,
   from: { x: number; y: number },
-  name: string,
-  title: string,
 ): Promise<void> {
-  const { x, y } = centerOf(await waitNamed(client, kAboutHoverClass, name));
+  const { x, y } = centerOf(await waitNamed(client, kAboutHoverClass, "aboutProjectWebsite"));
   await walkTo(hover, from, screenAt(hover, x, y));
-  const lp = packCoords(x, y);
-  sendMessage(hover, WM_LBUTTONDOWN, MK_LBUTTON, lp);
+  sendMessage(hover, WM_LBUTTONDOWN, MK_LBUTTON, packCoords(x, y));
   if (!isWindowVisible(hover)) {
-    throw new Error(`issue-6269: About popup closed on ${title} mouse-down`);
+    throw new Error("issue-6269: About popup closed on project link mouse-down");
   }
   await sleep(120);
   if (!isWindowVisible(hover)) {
-    throw new Error(`issue-6269: About popup closed between ${title} mouse-down and mouse-up`);
-  }
-  sendMessage(hover, WM_LBUTTONUP, 0, lp);
-  const deadline = Date.now() + 3000;
-  for (;;) {
-    const [, state] = await client.request(ControlCommand.TestIssueReport, ["state"]);
-    if (typeof state === "string" && state.startsWith(title + "\n")) {
-      await client.request(ControlCommand.TestIssueReport, ["close"]);
-      return;
-    }
-    if (Date.now() > deadline) {
-      throw new Error(`issue-6269: ${title} did not open its dialog`);
-    }
-    await sleep(40);
+    throw new Error("issue-6269: About popup closed while the project link was pressed");
   }
 }
 
@@ -227,17 +189,7 @@ export async function testit(): Promise<void> {
   try {
     const canvas = findCanvas(frame);
     const { hover, from } = await showByHover(client, frame, canvas, proc.pid!);
-    await clickReportLink(client, hover, from, "aboutReportBug", "Report Bug");
-
-    // Click the title to put the frame in front before trying the other link.
-    const logo = centerOf(await waitNamed(client, kCanvasClass, "homeLogo"));
-    postMove(canvas, logo.x, logo.y);
-    const lp = packCoords(logo.x, logo.y);
-    sendMessage(canvas, WM_LBUTTONDOWN, MK_LBUTTON, lp);
-    sendMessage(canvas, WM_LBUTTONUP, 0, lp);
-    forceForeground(frame);
-    const again = await showByHover(client, frame, canvas, proc.pid!);
-    await clickReportLink(client, again.hover, again.from, "aboutRequestFeature", "Request Feature");
+    await assertAboutLinkKeepsFocus(client, hover, from);
   } finally {
     await ensureModifierKeysUp();
     await killAndWait(proc);
