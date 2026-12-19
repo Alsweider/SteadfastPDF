@@ -15,7 +15,7 @@ constexpr int kFrameResizeHitTest = 5;
 extern bool gRedrawLog;
 extern bool gTestFailSavePrompt;
 
-constexpr const char* kWebsiteURL = "https://www.sumatrapdfreader.org/";
+constexpr const char* kWebsiteURL = "https://github.com/Alsweider/SteadfastPDF";
 constexpr const char* kManualURL = "https://www.sumatrapdfreader.org/manual";
 constexpr const char* kReleasesURL = "https://github.com/Alsweider/SteadfastPDF/releases";
 constexpr const char* kContributeTranslationsURL = "https://www.sumatrapdfreader.org/docs/Contribute-translation";

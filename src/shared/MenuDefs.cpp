@@ -796,11 +796,11 @@ MenuDef menuDefHelp[] = {
         CmdHelpOpenKeyboardShortcuts
     },
     {
-        TrN("Manual on Website"),
+        TrN("SumatraPDF manual on website"),
         CmdHelpOpenManualOnWebsite,
     },
     {
-        TrN("Visit &Website"),
+        TrN("SteadfastPDF &website"),
         CmdHelpVisitWebsite,
     },
     {

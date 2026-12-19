@@ -5,7 +5,7 @@
 // of MainWindow / WindowTab / HWND. The declarations below are copied
 // verbatim from orig, in orig's order; what the gpui shell replaced is gone.
 
-constexpr const char* kWebsiteURL = "https://www.sumatrapdfreader.org/";
+constexpr const char* kWebsiteURL = "https://github.com/Alsweider/SteadfastPDF";
 constexpr const char* kContributeTranslationsURL = "https://www.sumatrapdfreader.org/docs/Contribute-translation";
 
 // in plugin mode the "file path" is the URL the document came from. ng: the
