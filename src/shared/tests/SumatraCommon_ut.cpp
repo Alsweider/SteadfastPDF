@@ -240,6 +240,12 @@ void UpdateCheckDecisionTest() {
     UpdateCheckFacts asked;
     asked.userInitiated = true;
     asked.hasInternet = true;
+    asked.firstStart = true;
+    utassert(DecideUpdateCheck(asked) == UpdateCheckChoice::Check);
+    asked.firstStart = false;
+    asked.checkForUpdates = false;
+    asked.canSavePrefs = true;
+    asked.secsSinceLast = 60;
     utassert(DecideUpdateCheck(asked) == UpdateCheckChoice::Check);
 
     UpdateCheckFacts noPrefs;

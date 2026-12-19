@@ -583,7 +583,8 @@ static void ShowUpdateAvailableNotification(MainWindow* win, UpdateInfo* updateI
     if (!win || !updateInfo) {
         return;
     }
-    TempStr link = fmt("[%s](CmdInstallPrereleaseUpdate)", Tr("Update"));
+    Str action = len(updateInfo->dlURL) > 0 ? Tr("Download and install update") : Tr("Open download page");
+    TempStr link = fmt("[%s](CmdInstallPrereleaseUpdate)", action);
     Str displayVer = updateInfo->latestVer;
     TempStr msg;
     if (updateInfo->builtOn) {
@@ -754,33 +755,12 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
         return 0;
     }
 
-    // ng: every build is dated like orig's pre-release ones, so an automatic
-    // check doesn't download yet. A bottom-left notification's "Update" link
-    // does the download + install, or opens the download page.
-    if (updateCheckType == UpdateCheck::Automatic) {
-        RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
-        delete gPendingUpdate;       // drop any update from a previous check
-        gPendingUpdate = updateInfo; // take ownership (freed when installed/replaced)
-        ShowUpdateAvailableNotification(win, updateInfo);
-        return 0;
-    }
-
-    if (len(updateInfo->dlURL) == 0) {
-        // no self-installable asset: open the release page instead
-        logf("MaybeStartUpdateDownload: didn't find download url\n");
-        RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
-        NotifyUserOfUpdate(updateInfo);
-        return 0;
-    }
-
-    // download the installer to make update feel instant to the user
-    logf("MaybeStartUpdateDownload: starting to download '%s'\n", updateInfo->dlURL);
-    gUpdateCheckInProgress = true;
-
-    auto* fnData = new DownloadUpdateAsyncData;
-    fnData->win = win;
-    fnData->updateInfo = updateInfo;
-    RunAsync(MkFunc0<DownloadUpdateAsyncData>(DownloadUpdateAsync, fnData), StrL("DownloadUpdateAsync"));
+    // Both manual and automatic checks only fetch release information. The
+    // notification's action is the separate opt-in to download or open the release page.
+    RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
+    delete gPendingUpdate;
+    gPendingUpdate = updateInfo; // take ownership (freed when installed/replaced)
+    ShowUpdateAvailableNotification(win, updateInfo);
     return 0;
 }
 

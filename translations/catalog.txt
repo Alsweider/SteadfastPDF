@@ -10196,6 +10196,8 @@ tw:下載 64 位元版本
 uk:Завантажити 64-bit версію
 uz:64-bit versiyasini yuklab olish
 vn:Tải phiên bản 64-bit
+:Download and install update
+de:Update herunterladen und installieren
 :Download update
 br:Baixar atualização
 cn:下载更新
@@ -17024,6 +17026,8 @@ tw:開啟文件...
 uk:Відкрити документ...
 uz:Hujjatni ochish...
 vn:Mở một tập tin...
+:Open download page
+de:Downloadseite öffnen
 :Open in %s
 am:Բացել %s-ում
 ar:فتح في  %s
@@ -25621,6 +25625,8 @@ tw:您已擁有最新版本。
 uk:Ви вже маєте найновішу версію.
 uz:Sizda so'nggi versiya.
 vn:Bạn đang dùng phiên bản mới nhất.
+:You have version '%s' and version '%s' is available.
+de:Du hast Version „%s“. Version „%s“ ist verfügbar.
 :You have version '%s' and version '%s' is available.\nDo you want to install new version?
 am:Ձեր տարբերակն է՝ '%s', իսկ մատչելի է '%s' տարբերակը:\nՑանկանո՞ւմ եք տեղադրել նոր տարբերակը:
 ar:لديك الإصدار '%s' ويتوفر الإصدار '%s'.\nأتريد تثبيت الإصدار الجديد؟

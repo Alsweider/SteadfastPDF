@@ -48,6 +48,10 @@ de:Das Update ist installiert. Starte SteadfastPDF neu, um es zu verwenden.
 de:SteadfastPDF-Update
 :Update
 de:Aktualisieren
+:Open download page
+de:Downloadseite öffnen
+:You have version '%s' and version '%s' is available.
+de:Du hast Version „%s“. Version „%s“ ist verfügbar.
 :Downloading update: %s
 de:Update wird heruntergeladen: %s
 :Downloading update...
@@ -190,3 +194,5 @@ de:Basiert auf SumatraPDF
 de:SumatraPDF-Projekt
 :SumatraPDF contributors
 de:Mitwirkende an SumatraPDF
+:Download and install update
+de:Update herunterladen und installieren
