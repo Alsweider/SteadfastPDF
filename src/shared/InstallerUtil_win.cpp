@@ -4,6 +4,7 @@
 #include "base/Base.h"
 #include "base/File.h"
 #include "base/ScopedWin.h"
+#include "base/Crypto.h"
 #include "base/Win.h"
 #include "base/CmdLineArgs.h"
 #include "base/Timer.h"
@@ -22,6 +23,7 @@
 #include "UpdateTemp.h"
 #include "Installer.h"
 #include "InstallerUtil.h"
+#include "EmbeddedResources.h"
 
 #include "SumatraLog.h"
 
@@ -129,6 +131,353 @@ static bool HasRegisteredInstall(HKEY root, Str key) {
         location = path::JoinTemp(location, Str(kExeName));
     }
     return file::Exists(location);
+}
+
+
+struct InstallIdentity {
+    u16 edition = 0;
+    u16 version[4] = {};
+};
+
+static bool ReadInstallIdentity(HMODULE module, InstallIdentity& identity) {
+    LoadedDataResource data;
+    if (!LockDataResource(241, &data, module) || data.dataSize != 14) {
+        return false;
+    }
+    u16 words[7];
+    memcpy(words, data.data, sizeof(words));
+    if (words[0] != 0x5354 || words[1] != 1 || (words[2] != 1 && words[2] != 2)) {
+        return false;
+    }
+    identity.edition = words[2];
+    memcpy(identity.version, words + 3, sizeof(identity.version));
+    return true;
+}
+
+static bool IsX64InstallImage(Str exe) {
+    HANDLE h = CreateFileW(CWStrTemp(exe), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, nullptr,
+                           OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) {
+        return false;
+    }
+    defer {
+        CloseHandle(h);
+    };
+    IMAGE_DOS_HEADER dos = {};
+    DWORD read = 0;
+    if (!ReadFile(h, &dos, sizeof(dos), &read, nullptr) || read != sizeof(dos) ||
+        dos.e_magic != IMAGE_DOS_SIGNATURE || dos.e_lfanew < (LONG)sizeof(dos)) {
+        return false;
+    }
+    LARGE_INTEGER ntOffset = {};
+    ntOffset.QuadPart = dos.e_lfanew;
+    DWORD signature = 0;
+    IMAGE_FILE_HEADER header = {};
+    return SetFilePointerEx(h, ntOffset, nullptr, FILE_BEGIN) &&
+           ReadFile(h, &signature, sizeof(signature), &read, nullptr) && read == sizeof(signature) &&
+           signature == IMAGE_NT_SIGNATURE && ReadFile(h, &header, sizeof(header), &read, nullptr) &&
+           read == sizeof(header) && header.Machine == IMAGE_FILE_MACHINE_AMD64;
+}
+
+
+static InstallIdentity ReadInstalledIdentity(Str exe) {
+    if (!IsX64InstallImage(exe)) {
+        return {};
+    }
+    InstallIdentity identity;
+    HMODULE module = LoadLibraryExW(CWStrTemp(exe), nullptr,
+                                    LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+    if (!module) {
+        return identity;
+    }
+    bool hasMarker = FindResourceW(module, MAKEINTRESOURCEW(241), RT_RCDATA) != nullptr;
+    if (hasMarker) {
+        ReadInstallIdentity(module, identity);
+    }
+    FreeLibrary(module);
+    if (hasMarker) {
+        return identity;
+    }
+
+    // Only the original Windows x64 v0.2.0 files qualify for this legacy fallback.
+    // The uninstall registry key and "SteadfastPDF.exe" name are shared by both editions.
+    i64 size = file::GetSize(exe);
+    if (size <= 0 || size > 64 * 1024 * 1024) {
+        return identity;
+    }
+    Str bytes = file::ReadFile(exe);
+    defer {
+        str::Free(bytes);
+    };
+    if (len(bytes) != size) {
+        return identity;
+    }
+    u8 digest[32];
+    CalcSHA2Digest(bytes, digest);
+    TempStr hex = str::MemToHexTemp(Str((char*)digest, sizeof(digest)));
+    if (str::EqI(hex, StrL("760a4653a9f3b9dab66452df9dffc9ac14be89f25ba9fcc5e0795f3b907fa0ba"))) {
+        identity = {1, {0, 2, 0, 65535}};
+    } else if (str::EqI(hex, StrL("cdd8888bbe059d5845ab5a65f98903e1760e04717e6d190705070e3cda5a9e5b"))) {
+        identity = {2, {0, 2, 0, 65535}};
+    }
+    return identity;
+}
+
+static bool IsNewerMatchingInstall(const InstallIdentity& candidate, const InstallIdentity& installed) {
+    if (candidate.edition == 0 || candidate.edition != installed.edition) {
+        return false;
+    }
+    // The release resource uses 65535 for stable builds and the sequence number for alphas.
+    for (int i = 0; i < dimofi(candidate.version); i++) {
+        if (candidate.version[i] != installed.version[i]) {
+            return candidate.version[i] > installed.version[i];
+        }
+    }
+    return false;
+}
+
+TempStr GetPortableUpgradeDirTemp(bool* machineScope) {
+    // The release offers x64 Windows builds only. Do not mix registry views or architectures.
+    if (!IsProcess64() || IsArmBuild() || gPluginMode || gIsStoreBuild || !CanAccessDisk() ||
+        !HasPermission(Perm::RegistryAccess) || !IsRunningInPortableMode()) {
+        return {};
+    }
+    InstallIdentity candidate;
+    if (!ReadInstallIdentity(GetModuleHandleW(nullptr), candidate) || candidate.version[3] != 65535) {
+        return {};
+    }
+    TempStr key = GetRegPathUninstTemp(StrL(kAppName));
+    TempStr machine = ReadRegStrTemp(HKEY_LOCAL_MACHINE, key, StrL("InstallLocation"));
+    TempStr user = ReadRegStrTemp(HKEY_CURRENT_USER, key, StrL("InstallLocation"));
+    // The existing installer cannot safely distinguish two registry entries.
+    if ((len(machine) == 0) == (len(user) == 0)) {
+        return {};
+    }
+    TempStr dir = len(machine) > 0 ? machine : user;
+    if (!path::IsAbsolute(dir)) {
+        return {};
+    }
+    if (str::EndsWithI(dir, StrL(".exe"))) {
+        if (!str::EqI(path::GetBaseNameTemp(dir), Str(kExeName))) {
+            return {};
+        }
+        dir = path::GetDirTemp(dir);
+    }
+    if (!dir::Exists(dir) || path::IsSame(dir, GetSelfExeDirTemp())) {
+        return {};
+    }
+    TempStr installedExe = path::JoinTemp(dir, Str(kExeName));
+    if (!file::Exists(installedExe) || !IsNewerMatchingInstall(candidate, ReadInstalledIdentity(installedExe))) {
+        return {};
+    }
+    if (machineScope) {
+        *machineScope = len(machine) > 0;
+    }
+    return dir;
+}
+
+static bool InstalledReaderIsRunning(Str dir);
+
+static TempStr CreateUpgradeTempFile(Str dir) {
+    WCHAR path[MAX_PATH] = {};
+    if (!GetTempFileNameW(CWStrTemp(dir), L"sfp", 0, path)) {
+        return {};
+    }
+    return ToUtf8Temp(path);
+}
+
+struct UpgradeReplacement {
+    Str target;
+    Str staged;
+    Str backup;
+    bool keepBackup = false;
+};
+
+// Only the known application binaries are touched. This path does not run the
+// clean-install routines that stop services, delete shortcuts or kill the reader.
+enum class UpgradeReplaceResult { Complete, Failed, RollbackFailed };
+
+static UpgradeReplaceResult CommitUpgradeFiles(UpgradeReplacement* files, int count) {
+    bool restoreFailed = false;
+    constexpr DWORD flags = MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH;
+    for (int i = 0; i < count; i++) {
+        auto& f = files[i];
+        if (MoveFileExW(CWStrTemp(f.staged), CWStrTemp(f.target), flags)) {
+            f.staged = {};
+            continue;
+        }
+        for (int j = i - 1; j >= 0; j--) {
+            auto& prev = files[j];
+            if (MoveFileExW(CWStrTemp(prev.backup), CWStrTemp(prev.target), flags)) {
+                prev.backup = {};
+            } else {
+                // A failed rollback must never destroy the only copy of the previous file.
+                prev.keepBackup = true;
+                restoreFailed = true;
+                logf("Upgrade rollback failed for '%s'; original preserved at '%s'\n", prev.target, prev.backup);
+            }
+        }
+        return restoreFailed ? UpgradeReplaceResult::RollbackFailed : UpgradeReplaceResult::Failed;
+    }
+    return UpgradeReplaceResult::Complete;
+}
+
+static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic) {
+    const Str classicFiles[] = {
+        StrL("libsumatrapdf.dll"), StrL("PdfFilter.dll"), StrL("PdfPreview.dll"), StrL("sumatrapdf-tool.exe"),
+        Str(kExeName),
+    };
+    const Str ngFiles[] = {Str(kExeName)};
+    const Str* names = classic ? classicFiles : ngFiles;
+    int count = classic ? dimofi(classicFiles) : dimofi(ngFiles);
+    UpgradeReplacement files[dimofi(classicFiles)] = {};
+    defer {
+        for (auto& f : files) {
+            if (len(f.staged) > 0) {
+                file::Delete(f.staged);
+            }
+            if (len(f.backup) > 0 && !f.keepBackup) {
+                file::Delete(f.backup);
+            }
+        }
+    };
+
+    for (int i = 0; i < count; i++) {
+        auto& f = files[i];
+        f.target = path::JoinTemp(dir, names[i]);
+        DWORD attrs = GetFileAttributesW(CWStrTemp(f.target));
+        if (attrs == INVALID_FILE_ATTRIBUTES ||
+            (attrs & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_READONLY))) {
+            return UpgradeReplaceResult::Failed;
+        }
+        f.staged = CreateUpgradeTempFile(dir);
+        f.backup = CreateUpgradeTempFile(dir);
+        if (len(f.staged) == 0 || len(f.backup) == 0 || !CopyFileW(CWStrTemp(f.target), CWStrTemp(f.backup), FALSE)) {
+            return UpgradeReplaceResult::Failed;
+        }
+        if (i == count - 1) {
+            // Copy the downloaded executable rather than recreating it; keep its zone information.
+            if (!CopyFileW(CWStrTemp(GetSelfExePathTemp()), CWStrTemp(f.staged), FALSE)) {
+                return UpgradeReplaceResult::Failed;
+            }
+        } else {
+            int dataSize = 0;
+            u8* data = GetEmbeddedFileData(names[i], &dataSize);
+            defer {
+                free(data);
+            };
+            if (!data || dataSize <= 0 || !file::WriteFile(f.staged, Str((char*)data, dataSize))) {
+                return UpgradeReplaceResult::Failed;
+            }
+        }
+    }
+
+    // Revalidate the registration and target edition after staging but before replacing files.
+    TempStr target = GetPortableUpgradeDirTemp();
+    if (len(target) == 0 || !path::IsSame(target, dir) || InstalledReaderIsRunning(dir)) {
+        return UpgradeReplaceResult::Failed;
+    }
+    return CommitUpgradeFiles(files, count);
+}
+
+
+static bool InstalledReaderIsRunning(Str dir) {
+    TempStr exe = path::JoinTemp(dir, Str(kExeName));
+    AutoCloseHandle snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snapshot == INVALID_HANDLE_VALUE) {
+        return true;
+    }
+    PROCESSENTRY32W entry = {};
+    entry.dwSize = sizeof(entry);
+    if (!Process32FirstW(snapshot, &entry)) {
+        return true;
+    }
+    do {
+        if (entry.th32ProcessID == GetCurrentProcessId() || _wcsicmp(entry.szExeFile, CWStrTemp(Str(kExeName))) != 0) {
+            continue;
+        }
+        AutoCloseHandle proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, entry.th32ProcessID);
+        WCHAR image[32768];
+        DWORD size = dimofi(image);
+        if (!proc || !QueryFullProcessImageNameW(proc, 0, image, &size)) {
+            return true;
+        }
+        if (path::IsSame(exe, ToUtf8Temp(image))) {
+            return true;
+        }
+    } while (Process32NextW(snapshot, &entry));
+    return false;
+}
+
+static void ShowPortableUpgradeMsg(HWND hwnd, Str message, UINT flags) {
+    MessageBoxW(hwnd, CWStrTemp(message), CWStrTemp(Tr("SteadfastPDF Update")), flags);
+}
+
+void LaunchPortableUpgrade(HWND hwnd) {
+    TempStr dir = GetPortableUpgradeDirTemp();
+    if (gForTesting || len(dir) == 0) {
+        return;
+    }
+    TempStr args = str::JoinTemp(StrL("-upgrade-installed -install-dir "), QuoteCmdLineArgTemp(dir));
+    if (!CreateProcessHelper(GetSelfExePathTemp(), args)) {
+        ShowPortableUpgradeMsg(hwnd, Tr("The update could not be started."), MB_OK | MB_ICONWARNING);
+    }
+}
+
+int RunPortableUpgrade(Str expectedDir) {
+    trans::SetCurrentLangByCode(trans::DetectUserLang());
+    if (gForTesting || len(expectedDir) == 0) {
+        return 1;
+    }
+    bool machine = false;
+    TempStr dir = GetPortableUpgradeDirTemp(&machine);
+    if (len(dir) == 0 || !path::IsSame(dir, expectedDir) || (!machine && IsPathUnderProgramFiles(dir))) {
+        ShowPortableUpgradeMsg(nullptr, Tr("No matching older SteadfastPDF installation was found."), MB_OK | MB_ICONWARNING);
+        return 1;
+    }
+    if (machine && !IsProcessRunningElevated()) {
+        TempStr args = str::JoinTemp(StrL("-upgrade-installed -install-dir "), QuoteCmdLineArgTemp(dir));
+        return LaunchElevated(GetSelfExePathTemp(), args) ? 0 : 1;
+    }
+    TempStr prompt = fmt(Tr("Update the existing SteadfastPDF installation in:\n%s\n\nSave your work and close the installed copy before continuing.").s,
+                         dir);
+    if (MessageBoxW(nullptr, CWStrTemp(prompt), CWStrTemp(Tr("SteadfastPDF Update")),
+                    MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONQUESTION) != IDOK) {
+        return 0;
+    }
+    if (InstalledReaderIsRunning(dir)) {
+        ShowPortableUpgradeMsg(nullptr, Tr("Close the installed SteadfastPDF and try again."), MB_OK | MB_ICONWARNING);
+        return 1;
+    }
+    TempStr lockPath = path::JoinTemp(dir, StrL("SteadfastPDF-upgrade.lock"));
+    HANDLE lock = CreateFileW(CWStrTemp(lockPath), GENERIC_READ | GENERIC_WRITE | DELETE, 0, nullptr, CREATE_NEW,
+                              FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, nullptr);
+    if (lock == INVALID_HANDLE_VALUE) {
+        ShowPortableUpgradeMsg(nullptr, Tr("The installation folder is not writable or another update is running."),
+                               MB_OK | MB_ICONWARNING);
+        return 1;
+    }
+    defer {
+        CloseHandle(lock);
+    };
+#ifdef SUMATRA_NG
+    constexpr bool classic = false;
+#else
+    constexpr bool classic = true;
+#endif
+    UpgradeReplaceResult result = ReplacePortableUpgradeFiles(dir, classic);
+    if (result == UpgradeReplaceResult::RollbackFailed) {
+        ShowPortableUpgradeMsg(nullptr, Tr("The update could not be rolled back completely. Backups were kept in the installation folder."),
+                               MB_OK | MB_ICONERROR);
+        return 1;
+    }
+    if (result != UpgradeReplaceResult::Complete) {
+        ShowPortableUpgradeMsg(nullptr, Tr("The program files could not be updated. Close any PDF previews and try again."),
+                               MB_OK | MB_ICONWARNING);
+        return 1;
+    }
+    ShowPortableUpgradeMsg(nullptr, Tr("The update is installed. Restart SteadfastPDF to use it."), MB_OK | MB_ICONINFORMATION);
+    return 0;
 }
 
 bool CanConvertPortable() {

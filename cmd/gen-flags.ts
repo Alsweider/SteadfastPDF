@@ -100,6 +100,7 @@ const args = [
     "InstallFromPortable", "install-from-portable",
     "ApplyShellOptions", "apply-shell-options",
     "CrashFiles", "crash-files",
+    "UpgradeInstalled", "upgrade-installed",
 ];
 
 function generateCode(): string {

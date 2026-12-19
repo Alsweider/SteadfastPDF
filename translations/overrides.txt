@@ -196,3 +196,19 @@ de:SumatraPDF-Projekt
 de:Mitwirkende an SumatraPDF
 :Download and install update
 de:Update herunterladen und installieren
+:Update Existing Installation...
+de:Bestehende Installation aktualisieren …
+:The update could not be started.
+de:Das Update konnte nicht gestartet werden.
+:No matching older SteadfastPDF installation was found.
+de:Es wurde keine passende ältere SteadfastPDF-Installation gefunden.
+:Update the existing SteadfastPDF installation in:\n%s\n\nSave your work and close the installed copy before continuing.
+de:Die bestehende SteadfastPDF-Installation in diesem Ordner aktualisieren?\n%s\n\nSpeichere deine Änderungen und schließe die installierte Version, bevor du fortfährst.
+:Close the installed SteadfastPDF and try again.
+de:Schließe das installierte SteadfastPDF und versuche es erneut.
+:The installation folder is not writable or another update is running.
+de:Der Installationsordner ist nicht beschreibbar oder ein anderes Update läuft bereits.
+:The update could not be rolled back completely. Backups were kept in the installation folder.
+de:Das Update konnte nicht vollständig rückgängig gemacht werden. Die Sicherungskopien sind im Installationsordner geblieben.
+:The program files could not be updated. Close any PDF previews and try again.
+de:Die Programmdateien konnten nicht aktualisiert werden. Schließe offene PDF-Vorschauen und versuche es erneut.

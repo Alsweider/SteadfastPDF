@@ -12252,6 +12252,10 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             ShowAdvancedSettingsDialog(win);
             break;
 
+        case CmdUpgradeInstalled:
+            LaunchPortableUpgrade(win->hwndFrame);
+            break;
+
         case CmdInstallPortable:
             if (CanInstallPortable()) {
                 OnMenuExit();
@@ -17640,6 +17644,9 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
     // must precede InstallSumatraCrashHandler(): it needs to know whether we're
     // allowed to send the report at all
     InitializePolicies(flags.restrictedUse);
+    if (flags.upgradeInstalled) {
+        return RunPortableUpgrade(flags.installDir);
+    }
     if (len(flags.applyShellOptions) > 0) {
         return ApplyShellOptions(flags.applyShellOptions) ? 0 : 1;
     }

@@ -116,6 +116,7 @@ struct Flags {
     bool showHelp = false;
     bool install = false;
     bool installFromPortable = false;
+    bool upgradeInstalled = false;
     Str applyShellOptions;
     Str crashFiles;
     bool uninstall = false;
