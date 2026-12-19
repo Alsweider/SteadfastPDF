@@ -334,6 +334,10 @@ tw:所有已選取頁面(&A)
 uk:Обрано всі сторінки
 uz:&Hamma tanlangan betlar
 vn:Tất cả các trang được chọn
+:&Auto-Hide Sidebar
+de:Seitenleiste &automatisch ausblenden
+:&Automatically Scroll
+de:&Automatisch scrollen
 :&Back
 am:&Վերադառնալ
 ar:&عودة
@@ -445,6 +449,10 @@ uz:Kitob ko‘rinishi
 vn:Đọc Sách
 :&Bookmarks
 de:&Lesezeichen
+:&Browse Documents...
+de:Dokumente &durchsuchen …
+:&Browse Files in Folder...
+de:Dateien im Ordner &durchsuchen …
 :&Cancel
 am:Չեղարկել
 ar:&إلغاء
@@ -505,6 +513,8 @@ tw:取消(&C)
 uk:&Скасувати
 uz:Bekor qilish
 vn:&Hủy
+:&Caption
+de:&Titelleiste
 :&Caret
 am:&Ստեղն
 ar:&إقحام
@@ -797,8 +807,12 @@ tw:複製到剪貼簿(&C)
 uk:Скопіювати до буфера обміну
 uz:Buferga nusxalash
 vn:&Lưu Sao Chép
+:&Copy to Clipboard
+de:In Zwischenablage &kopieren
 :&Customize Toolbar...
 de:Symbolleiste &anpassen...
+:&Discard Changes
+de:Änderungen &verwerfen
 :&Discard changes
 am:&Մերժել
 ar:أس&تبعد التغييرات
@@ -857,6 +871,8 @@ tw:放棄變更(&D)
 uk:&Скасувати зміни
 uz:O‘zgarishlarni rad etish
 vn:&Không Lưu thay đổi
+:&Download caj2pdf
+de:caj2pdf &herunterladen
 :&Even pages only
 am:&Միայն զույգ էջերը
 ar:الصفحات &الزوجية فقط
@@ -973,6 +989,8 @@ tw:雙頁檢視(&F)
 uk:По дві сторінки
 uz:Yuzma-yuz
 vn:&Trang kép
+:&Favorites
+de:&Favoriten
 :&File
 af:&Lêer
 am:&Ֆայլ
@@ -1554,6 +1572,10 @@ tw:螢光標示(&H)
 uk:Виділити
 uz:Ajratib ko‘rsatish
 vn:&Nổi Bật
+:&Highlight Form Fields
+de:Formularfelder &hervorheben
+:&Highlighter
+de:Text&marker
 :&Image
 br:&Imagem
 cn:图像(&I)
@@ -1563,6 +1585,10 @@ it:&Immagine
 nl:&Afbeelding
 pl:&Obraz
 sk:O&brázok
+:&Image from Clipboard
+de:&Bild aus Zwischenablage
+:&Install...
+de:&Installieren …
 :&Keyboard Shortcuts
 am:&Հիմնաբառի դյուրանցումներ
 ar:اختصارات &لوحة المفاتيح
@@ -1860,6 +1886,12 @@ tw:符合大小寫(&M)
 uk:Враховувати регістр
 uz:&Registrni hisobga olish
 vn:Phân biệt &HOA-thường
+:&Menu Bar
+de:&Menüleiste
+:&Next Document
+de:&Nächstes Dokument
+:&Next File in Folder
+de:&Nächste Datei im Ordner
 :&Next Page
 am:&Հաջորդ էջ
 ar:الصفحة ال&تالية
@@ -2367,6 +2399,10 @@ tw:釘選文件(&P)
 uk:Документ pin
 uz:&Hujjatni eslab qolish
 vn:Ghim tập tin
+:&Previous Document
+de:&Vorheriges Dokument
+:&Previous File in Folder
+de:&Vorherige Datei im Ordner
 :&Previous Page
 am:&Նախորդ էջ
 ar:الصفحة ال&سابقة
@@ -2741,6 +2777,10 @@ tw:從歷程記錄中移除(&R)
 uk:&Видалити з історії
 uz:Tarixdan o‘chirish
 vn:&Xoá Khỏi Lịch Sử
+:&Remove from History
+de:Aus Verlauf &entfernen
+:&Rotate
+de:&Drehen
 :&Save
 br:&Salvar
 cn:保存(&S)
@@ -2818,6 +2858,8 @@ uz:&Quyidagicha saqlash...
 vn:Lưu thành...
 :&Save Changes to Existing PDF
 de:Änderungen in der vorhandenen PDF &speichern
+:&Save as Image...
+de:Als Bild &speichern …
 :&Save to existing PDF
 am:&Պահել առկա PDF-ում
 ar:&حفظ إلى ملف PDF موجود
@@ -3084,6 +3126,10 @@ tw:如有需要，縮小頁面符合可列印區域(&S)
 uk:Урізати сторінки до зони друку (при необхідності)
 uz:&Betlarni printerga moslab kichraytirish (zarur bo'lganda)
 vn:Nén vừa trang in (nếu cần thiết)
+:&Shrink to Fit
+de:Zum &Einpassen verkleinern
+:&Sidebar
+de:&Seitenleiste
 :&Single Page
 am:&Մեկ էջ
 ar:صفحة م&فردة
@@ -3366,6 +3412,12 @@ tw:主題(&T)
 uk:&Тема
 uz:Mavzu
 vn:&Chủ đề
+:&Thumbnails
+de:Miniat&uransichten
+:&To Selection
+de:An Aus&wahl anpassen
+:&Translate With
+de:Übers&etzen mit
 :&Translate With Google
 am:&Թարգմանել Google-ով
 ar:&ترجمة في Google
@@ -3422,6 +3474,10 @@ tw:使用 Google 翻譯(&T)
 uk:Перекласти за допомогою Google
 uz:&Google bilan tarjima qilish
 vn:&Dịch Với Google
+:&Trim Empty Margins
+de:Leere &Ränder abschneiden
+:&Trim Pages to Selection
+de:A&nsicht auf Auswahl zuschneiden
 :&Underline
 am:&Ընդգծված
 ar:&تحته خط
@@ -3477,6 +3533,8 @@ tw:底線(&U)
 uk:Підкреслити
 uz:Tagi chizilgan
 vn:&Gạch Chân
+:&Uniform Page Width
+de:&Einheitliche Seitenbreite
 :&Use original page sizes
 am:&Օգտագործել էջերի իրական չափը
 ar:&استخدام الحجم الأصلي للصفحة
@@ -4018,6 +4076,8 @@ tw:關於 SumatraPDF
 uk:Про програму SumatraPDF
 uz:SumatraPDF haqida
 vn:Giới thiệu SumatraPDF
+:Add Child Bookmark...
+de:Untergeordnetes Lesezeichen hinzufügen …
 :Add Favorite
 af:Maak Gunstelling
 am:Ավելացնել ընտրյալներին
@@ -4089,6 +4149,14 @@ tw:加到我的最愛
 uk:Додати закладку
 uz:Tanlanganlarga qo'shish
 vn:Thêm Ưa Thích
+:Add PDF Bookmark...
+de:PDF-Lesezeichen hinzufügen …
+:Add Page Numbers...
+de:Seitenzahlen hinzufügen …
+:Add Tab to New Group
+de:Tab einer neuen Gruppe hinzufügen
+:Add Watermark...
+de:Wasserzeichen hinzufügen …
 :Add page %s to favorites
 af:Maak bladsy %s 'n gunstelling
 am:Ավելացնել %s էջը ընտրյալներին
@@ -4230,6 +4298,8 @@ tw:將第 %s 頁加到我的最愛，並命名 (可留白) :
 uk:Додати %s сторінку до закладок з іменем(необов'язково):
 uz:%s betni Tanlanganlarga (boshqa) nom bilan qo'shish:
 vn:Thêm trang %s vào Ưa thích với tên (tùy chọn):
+:Add to Favorites...
+de:Zu Favoriten hinzufügen …
 :Add to favorites
 am:Ավելացնել ընտրյալներին
 ar:اضافة للمفضلة
@@ -4300,6 +4370,8 @@ tw:加到我的最愛
 uk:Додати до закладок
 uz:Tanlanganlarga qo'shish
 vn:Thêm vào Ưa thích
+:Adjust PDF Pages...
+de:PDF-Seiten anpassen …
 :Advanced
 af:Gevorderde
 am:Ընդլայնված
@@ -4975,6 +5047,10 @@ tw:作者: %s
 uk:Автор: %s
 uz:Muallif: %s
 vn:Tác Giả: %s
+:Auto OCR
+de:Automatische Texterkennung
+:Auto-Rotate Wide Pages
+de:Breite Seiten automatisch drehen
 :Automatic
 af:Outomaties
 am:Ինքնաշխատ
@@ -5623,6 +5699,8 @@ it:C&opia negli Appunti
 nl:Kopieer naar Klembord
 pl:Kopiuj do sc&howka
 sk:K&opírovať do schránky
+:C&opy to Clipboard
+de:In Zwischenablage &kopieren
 :C&rop
 br:C&ortar
 cn:裁切(&R)
@@ -5632,6 +5710,8 @@ it:&Ritaglia
 nl:B&ijsnijden
 pl:Przy&tnij
 sk:O&rezať
+:C&rop...
+de:&Zuschneiden …
 :CHM documents
 af:CHM dokumente
 am:CHM փաստաթղթեր
@@ -5861,6 +5941,8 @@ tw:取消
 uk:Скасувати
 uz:Bekor qilish
 vn:Hủy
+:Cancel Page OCR
+de:Texterkennung für diese Seite abbrechen
 :Cannot print this file
 am:Հնարավոր չէ տպել այս ֆայլը
 ar:لايمكن طباعة هذا الملف
@@ -6106,6 +6188,8 @@ it:Modifica barra di scorrimento
 nl:Wijzig Scrolbalk
 pl:Zmień pasek przewijania
 sk:Zmeniť posuvník
+:Change Tab Color...
+de:Tabfarbe ändern …
 :Check For Updates
 am:Ստուգել թարմացումները
 br:Procurar Atualizações
@@ -6251,6 +6335,8 @@ tw:檢查更新中...
 uk:Перевірка оновлення...
 uz:Yangilanish tekshirilmoqda...
 vn:Kiểm tra bản cập nhật mới...
+:Choose OCR Engine...
+de:Programm für Texterkennung auswählen …
 :Choose OCR Language
 de:OCR-Sprache wählen
 :Choose OCR Language...
@@ -6568,6 +6654,8 @@ ru:Закрыть документ
 sk:Zatvoriť dokument
 sr-rs:Затвори документ
 tw:關閉文件
+:Close Group
+de:Gruppe schließen
 :Close Other Tabs
 am:Փակել այլ ներդիրները
 ar:أغلق علامات التبويب الأخرى
@@ -6714,6 +6802,10 @@ tr:Sağdaki sekmeleri kapat
 tw:關閉右側分頁
 uk:Закрити вкладки праворуч
 uz:O‘ng tomondagi ichki oynalarni yopish
+:Close Tabs to the Left
+de:Tabs links schließen
+:Close Tabs to the Right
+de:Tabs rechts schließen
 :Close the installed SteadfastPDF and try again.
 de:Schließe das installierte SteadfastPDF und versuche es erneut.
 :Collapse All
@@ -6777,6 +6869,12 @@ tw:全部摺疊
 uk:Згорнути всі
 uz:Barchasini yig‘ish
 vn:Thu gọn tất cả
+:Collapse Chapter
+de:Kapitel einklappen
+:Collapse Group
+de:Gruppe einklappen
+:Collapse Same Level
+de:Gleiche Ebene einklappen
 :Collecting list of printers
 br:Coletando lista de impressoras
 cn:检索打印机列表
@@ -7072,6 +7170,8 @@ it:Comprimi
 nl:Comprimeer PDF
 pl:Kompresuj PDF
 sk:Komprimovať PDF
+:Compress PDF...
+de:PDF komprimieren …
 :Compressed Bits/Pixel:
 br:Bits/Pixels Comprimidos:
 cn:每像素位数:
@@ -7082,6 +7182,8 @@ nl:Gecomprimeerd Bits/Pixels
 pl:Skompresowane bity/piksel:
 :Configure &Restricted Use...
 de:Eingeschränkte &Nutzung konfigurieren...
+:Configure Page Grid...
+de:Seitenraster konfigurieren …
 :Contents:
 am:Բովանդակությունը՝
 ar:المحتويات:
@@ -7428,6 +7530,16 @@ tw:提供翻譯
 uk:Допоможіть перекласти
 uz:Tarjima qilish
 vn:Đóng góp dịch thuật
+:Convert CAJ to PDF...
+de:CAJ in PDF umwandeln …
+:Convert EPUB to PDF...
+de:EPUB in PDF umwandeln …
+:Convert Page to &PDF...
+de:Seite in &PDF umwandeln …
+:Convert to Images...
+de:In Bilder umwandeln …
+:Convert to PDF...
+de:In PDF umwandeln …
 :Copy &Link Address
 am:Պատճենել &հղումը
 ar:نسخ &رابط العنوان
@@ -7496,6 +7608,8 @@ tw:複製連結位址(&L)
 uk:Копіювати адресну стрічку
 uz:&Bog' manzilini nusxa olish
 vn:Chép địa chỉ liên kết
+:Copy Annotation
+de:Anmerkung kopieren
 :Copy Co&mment
 am:Պատճենել մեկ&նաբանությունը
 ar:نسخ ال&تعليق
@@ -7672,6 +7786,8 @@ ru:Скопировать Выделение
 sk:Kopírovať výber
 sr-rs:Ископирај изабрано
 tw:複製選取内容
+:Copy Text from Scanned Region
+de:Text aus gescanntem Bereich kopieren
 :Copy To Clipboard
 am:Պատճենել սեղմնատախտակին
 ar:نسخ إلى الحافظة
@@ -7725,6 +7841,8 @@ tw:複製到剪貼簿
 uk:Скопіювати до буфера обміну
 uz:Buferga nusxalash
 vn:Lưu Sao Chép
+:Copy as &Image to Clipboard
+de:Als &Bild in die Zwischenablage kopieren
 :Copying text was denied (copying as image only)
 am:Գրվածքի պատճենումը թույլատրված չէ (պատճենում է որպես պատկեր)
 ar:(ناسخ النص رفض (ناسخ باسم صورة فقط
@@ -8594,6 +8712,8 @@ tw:無法將 %s 寫入磁碟
 uk:Не вдалося записати %s на диск
 uz:%s diskka yozib bo'lmadi
 vn:Không thể ghi %s vào đĩa
+:Count &Words
+de:&Wörter zählen
 :Create .lnk Shortcut
 am:Ստեղծել .lnk դյուրանցում
 br:Criar Atalho .lnk
@@ -9029,6 +9149,10 @@ it:Ritaglia immagine
 nl:Afbeelding Bijsnijden
 pl:Przytnij obraz
 sk:Orezať obrázok
+:Crop Pages To Selection...
+de:PDF-Seiten auf Auswahl zuschneiden …
+:Crop This Page To Selection
+de:Diese PDF-Seite auf Auswahl zuschneiden
 :Ctrl+Tab to navigate
 br:Ctrl + Tab pra navegar
 cn:按 Ctrl+Tab 进行导航
@@ -9245,6 +9369,8 @@ uz:Maxsus kattalashtirish...
 vn:Thiết Lập &Phóng...
 :Custom Zoom
 de:Benutzerdefinierter Zoom
+:Cut Annotation
+de:Anmerkung ausschneiden
 :DPI:
 br:DPI:
 cn:DPI:
@@ -9577,6 +9703,8 @@ it:Decomprimi
 nl:Uitpakken PDF
 pl:Dekompresuj PDF
 sk:Dekomprimovať PDF
+:Decompress PDF...
+de:PDF dekomprimieren …
 :Decrypt PDF
 br:Decriptografar PDF
 cn:解密 PDF
@@ -9810,6 +9938,8 @@ tr:Açıklamayı Sil
 tw:刪除註解
 uk:Видалити анотацію
 uz:Izohni o‘chirish
+:Delete Bookmark
+de:Lesezeichen löschen …
 :Delete Favorite
 am:Ջնջել ընտրյալը
 br:Apagar Favorito
@@ -9855,6 +9985,8 @@ it:Elimina pagine
 nl:Verwijder Pagina's Van PDF
 pl:Usuń strony z PDF
 sk:Odstrániť strany z PDF
+:Delete Pages from PDF...
+de:Seiten aus PDF löschen …
 :Denied Permissions:
 am:Լիազորությունները մերժված են.
 ar:رفض الأذونات:
@@ -9922,6 +10054,8 @@ tw:權限不足:
 uk:У доступі відмовлено:
 uz:Taqiqlangan huquqlar:
 vn:Các quyền bị từ chối
+:Discard Changes
+de:Änderungen verwerfen
 :DjVu documents
 af:DjVu dokumente
 am:DjVu ֆայլեր
@@ -10005,6 +10139,8 @@ pl:Nic nie rób
 ru:Ничего не делать
 sk:Nič nerobiť
 tw:不執行任何動作
+:Do&n't ask again
+de:&Nicht erneut fragen
 :Document
 br:Documento
 cn:文档
@@ -10082,6 +10218,8 @@ tw:文件內容
 uk:Властивості документа
 uz:Hujjat xossalari
 vn:Thuộc tính tập tin
+:Document Properties...
+de:Dokumenteigenschaften …
 :Don't install
 am:Չտեղադրել
 ar:لا تثبّت
@@ -10200,6 +10338,10 @@ uz:64-bit versiyasini yuklab olish
 vn:Tải phiên bản 64-bit
 :Download and install update
 de:Update herunterladen und installieren
+:Download caj2pdf
+de:caj2pdf herunterladen
+:Download from website
+de:Von der Website herunterladen
 :Download update
 br:Baixar atualização
 cn:下载更新
@@ -10213,6 +10355,8 @@ sk:Stiahnuť aktualizáciu
 de:Update wird heruntergeladen ...
 :Downloading update: %s
 de:Update wird heruntergeladen: %s
+:Duplicate
+de:Duplizieren
 :E&xit
 am:Փ&ակել
 ar:إ&نهاء
@@ -10437,6 +10581,8 @@ sv:Redigera %s kommentar
 tr:%s Açıklamayı Düzenle
 tw:編輯 %s 註解
 uz:%s izohini tahrirlash
+:Edit Annotation Text
+de:Anmerkungstext bearbeiten
 :Edit Annotations
 am:Խմբագրել ծանոթագրությունները
 ar:تعديل الشرح و التوضيح
@@ -10496,6 +10642,10 @@ tw:編輯註解
 uk:Змінити анотації
 uz:Izohlarni tahrirlash
 vn:Chỉnh Sửa Chú Thích
+:Edit Favorites...
+de:Favoriten bearbeiten …
+:Edit Image in &Another App
+de:Bild in &anderer Anwendung bearbeiten
 :Embed...
 am:Ներկառուցված...
 br:Embutir...
@@ -10958,6 +11108,20 @@ tw:全部展開
 uk:Розгорнути всі
 uz:Barchasini kengaytirish
 vn:Mở Rộng Tất Cả
+:Expand Chapter
+de:Kapitel ausklappen
+:Expand to Current Page
+de:Bis zur aktuellen Seite ausklappen
+:Expand to Level 1
+de:Bis Ebene 1 ausklappen
+:Expand to Level 2
+de:Bis Ebene 2 ausklappen
+:Expand to Level 3
+de:Bis Ebene 3 ausklappen
+:Export Annotations...
+de:Anmerkungen exportieren …
+:Export as Markdown...
+de:Als Markdown exportieren …
 :Exposure Bias:
 br:Tendência da Exposição:
 cn:曝光偏差:
@@ -11003,6 +11167,8 @@ it:Estrai pagine
 nl:Pagina's Van PDF Uitpakken
 pl:Wyodrębnij strony z PDF
 sk:Extrahovať strany z PDF
+:Extract Pages...
+de:Seiten extrahieren …
 :Extract Text
 br:Extrair Texto
 cn:提取文本
@@ -11021,6 +11187,8 @@ it:Estrai testo
 nl:Tekst Uit Document Uitpakken
 pl:Wyodrębnij tekst z dokumentu
 sk:Extrahovať text z dokumentu
+:Extract Text from Document...
+de:Text aus Dokument extrahieren …
 :F&avorites
 am:Ը&նտրյալներ
 ar:المفضلة
@@ -12237,6 +12405,8 @@ tw:尋找
 uk:Знайти
 uz:Qidirish
 vn:Tìm kiếm
+:Find Annotation
+de:Anmerkung suchen
 :Find Next
 af:Soek Volgende
 am:Գտնել հաջորդը
@@ -12563,6 +12733,8 @@ tw:符合內容(&C)
 uk:Підігнати вміст
 uz:Tarkibga moslashtirish
 vn:Vừa &Nội Dung
+:Fit &Height
+de:An &Höhe anpassen
 :Fit &Page
 am:Հարմարեցնել &էջը
 ar:لائم ال&صفحة
@@ -12614,6 +12786,8 @@ tw:符合頁面(&P)
 uk:Підігнати сторінку
 uz:Sahifaga moslashtirish
 vn:Vừa &Trang
+:Fit &Visible
+de:Sichtbaren Be&reich einpassen
 :Fit &Width
 am:Հարմարեցնել &լայնությունը
 ar:لائم العُ&رض
@@ -13007,6 +13181,8 @@ tw:符合單頁
 uk:Вмістити на сторінку
 uz:Bitta betga moslash
 vn:Vừa một trang đơn
+:Fit by &Orientation
+de:An &Ausrichtung anpassen
 :Flash:
 br:Flash:
 cn:闪光灯:
@@ -13309,6 +13485,8 @@ tw:經常開啟的檔案
 uk:Часто читані
 uz:Tez-tez o'qiladiganlar
 vn:Đọc thường xuyên
+:Fulls&creen
+de:&Vollbild
 :GB
 af:GB
 am:ԳԲ
@@ -13920,6 +14098,8 @@ tw:圖片檔案 (*.%s)
 uk:Файли зображень (*.%s)
 uz:Rasm fayllari (*.%s)
 vn:Tập tin ảnh (*.%s)
+:Image from Fi&le...
+de:Bild aus &Datei …
 :Images
 am:Պատկերներ
 ar:صور
@@ -13980,6 +14160,12 @@ tw:圖片
 uk:Зображення
 uz:Rasmlar
 vn:Hình Ảnh
+:In New Tab
+de:In neuem Tab
+:In New Window
+de:In neuem Fenster
+:Indent Bookmark
+de:Lesezeichen eine Ebene tiefer setzen
 :Ink
 am:Թանաք
 ar:حبر
@@ -14040,6 +14226,12 @@ tw:筆跡
 uk:Чорнила
 uz:Qalam izi
 vn:Mực
+:Insert Blank Page
+de:Leere Seite einfügen
+:Insert Image...
+de:Bild einfügen …
+:Insert Pages From PDF...
+de:Seiten aus einer PDF einfügen …
 :Install SumatraPDF
 af:Installeer SumatraPDF
 am:Տեղադրել SumatraPDF-ը
@@ -15098,6 +15290,10 @@ tr:Yükleniyor %s ...
 tw:正在載入 %s ...
 uk:Завантаження %s
 uz:%s yuklanmoqda...
+:Locate File
+de:Datei suchen
+:Lock Selection Aspect Ratio
+de:Seitenverhältnis der Auswahl sperren
 :MB
 af:MB
 am:ՄԲ
@@ -15171,6 +15367,8 @@ tw:MB
 uk:MB
 uz:MB
 vn:MB
+:Make PDF from Images...
+de:PDF aus Bildern erstellen …
 :Make SteadfastPDF default app for:
 de:SteadfastPDF als Standard-App festlegen für:
 :Man&ga Mode
@@ -15289,6 +15487,8 @@ de:Maximale Blende:
 it:Apertura massima:
 nl:Max Diafragmaopening:
 pl:Maksymalna przysłona:
+:Measure
+de:Messen
 :Menu
 br:Menu
 cn:菜单
@@ -15298,6 +15498,8 @@ it:Menu
 nl:Menu
 pl:Menu
 sk:Ponuka
+:Merge PDF...
+de:PDFs zusammenführen …
 :Metering Mode:
 br:Modo de Medição:
 cn:测光模式:
@@ -15307,6 +15509,8 @@ it:Modalità misurazione:
 nl:Meet Modus:
 pl:Tryb pomiaru:
 sk:Režim merania:
+:Mirror Pages
+de:Seiten spiegeln
 :Mobi documents
 am:XPS ֆայլեր
 ar:مستندات Mobi
@@ -15444,6 +15648,10 @@ tw:修改日期:
 uk:Змінено:
 uz:O'zgartirilgan:
 vn:Ngày chỉnh sửa
+:Move Bookmark Down
+de:Lesezeichen nach unten verschieben
+:Move Bookmark Up
+de:Lesezeichen nach oben verschieben
 :Move Frame Focus
 am:Տեղափոխել կադրի ֆոկուսը
 br:Mover o Foco do Frame
@@ -15511,6 +15719,10 @@ pl:Nawiguj do przodu
 ru:Перейти вперед
 sk:Prejsť dopredu
 tw:向前巡覽
+:Navigate Thumbnails
+de:In Miniaturansichten navigieren
+:New &Window
+de:Ne&ues Fenster
 :New &window
 am:Նոր &պատուհան
 ar:&نافذة جديدة
@@ -15621,6 +15833,8 @@ tw:有新的版本!
 uk:Доступна нова версія
 uz:Yangi versiya mavjud
 vn:Phiên bản mới sẵn sàng
+:Next &Chapter
+de:Nächstes &Kapitel
 :Next Page
 af:Volgende Bladsy
 am:Հաջորդ էջը
@@ -16092,6 +16306,8 @@ tw:頁數：
 uk:Кількість сторінок:
 uz:Betlar soni:
 vn:Số trang:
+:OCR Language Setup...
+de:Sprachen für Texterkennung einrichten …
 :OCR language
 de:OCR-Sprache
 :OK
@@ -16684,6 +16900,8 @@ tr:Dizini &Total Commander ile aç
 tw:在 Total Commander 中開啟資料夾 (&T)
 uk:Відкрити папку в &Total Commander
 uz:Papkani &Total Commander’da ochish
+:Open Directory in Director&y Opus
+de:Ordner in Director&y Opus öffnen
 :Open Directory in Directory &Opus
 am:Բացել գրացուցակը Directory &Opus-ում
 ar:افتح المجل&د في Directory Opus
@@ -16951,6 +17169,8 @@ sk:Otvoriť vybraný dokument
 tw:開啟選取的文件
 :Open Settings File
 de:Einstellungsdatei öffnen
+:Open Using &Windows File Picker...
+de:Mit dem &Windows-Dateidialog öffnen …
 :Open With Pdf&Djvu Bookmarker
 am:Բացել PDF և Djvu էջանիշով
 br:Abrir com Pdf&Djvu Bookmarker
@@ -17032,6 +17252,8 @@ uz:Hujjatni ochish...
 vn:Mở một tập tin...
 :Open download page
 de:Downloadseite öffnen
+:Open from &URL...
+de:Über &URL öffnen …
 :Open in %s
 am:Բացել %s-ում
 ar:فتح في  %s
@@ -17427,6 +17649,8 @@ tw:在 PDF-XChange 中開啟
 de:In einem Fenster öffnen
 :Open...
 de:Öffnen...
+:Opening CAJ files needs the caj2pdf converter
+de:Zum Öffnen von CAJ-Dateien wird der Konverter caj2pdf benötigt
 :Options...
 am:Ընտրանքներ...
 br:Opções...
@@ -17449,6 +17673,8 @@ it:Orientamento:
 nl:Oriëntatie:
 pl:Orientacja:
 sk:Orientácia:
+:Outdent Bookmark
+de:Lesezeichen eine Ebene höher setzen
 :Overwrite
 br:Sobrescrever
 cn:覆盖
@@ -17523,6 +17749,8 @@ tw:內容(&R)...
 uk:Властивості
 uz:&Xossalari
 vn:Thuộc tính
+:P&roperties...
+de:Ei&genschaften …
 :PDF Document
 af:PDF Dokument
 am:PDF ֆայլ
@@ -17981,6 +18209,10 @@ tw:第 %s 頁
 uk:Сторінка %s
 uz:Bet %s
 vn:Trang %s
+:Page &Display
+de:&Seitenanzeige
+:Page Grid
+de:Seitenraster
 :Page Number
 de:Seitennummer
 :Page number %u inexistant
@@ -18288,6 +18520,8 @@ it:Password:
 nl:Wachtwoord:
 pl:Hasło:
 sk:Heslo:
+:Paste Annotation
+de:Anmerkung einfügen
 :Paste Image From Clipboard
 br:Colar Imagem da Área de Transferência
 cn:从剪贴板复制图像
@@ -18305,6 +18539,8 @@ de:Pfad:
 it:Percorso:
 nl:Pad:
 pl:Ścieżka:
+:Pin
+de:Anheften
 :Pin Selected Document
 am:Ամրացնել ընտրված փաստաթուղթը
 br:Fixar Documento Selecionado
@@ -18629,6 +18865,8 @@ tw:多邊形
 uk:Багатокутник
 uz:Ko‘pburchak
 vn:Đa Hình
+:Polyline
+de:Linienzug
 :Popup: %d 0 R
 am:Թռուցիկ՝ %d 0 R
 ar:المنبثقة: %d 0 R
@@ -18830,6 +19068,10 @@ it:Premi una combinazione di tasti:
 nl:Gebruik een toets combinatie:
 pl:Naciśnij kombinację klawiszy:
 sk:Stlačte kombináciu klávesov:
+:Preview Crops
+de:Zuschnittvorschau anzeigen
+:Previous C&hapter
+de:Vor&heriges Kapitel
 :Previous Page
 af:Vorige Bladsy
 am:Նախորդ էջը
@@ -19467,6 +19709,8 @@ it:Ridim&ensiona
 nl:W&ijzig Formaat
 pl:Z&mień rozmiar
 sk:Zm&eniť veľkosť
+:R&esize...
+de:&Größe ändern …
 :Re&name...
 am:Ան&վանափոխել...
 ar:إعادة ت&سمية...
@@ -19519,6 +19763,16 @@ tw:重新命名(&N)...
 uk:Перейменувати...
 uz:Qayta &nomlash...
 vn:Đổi &Tên
+:Re&place Image...
+de:Bild &ersetzen …
+:Read &Columns
+de:Spalten &lesen
+:Read Aloud
+de:Vorlesen
+:Read Columns: Show &Whole Page
+de:Spalten lesen: &Ganze Seite anzeigen
+:Read&ing Bar
+de:&Lesebalken
 :Recently Closed
 de:Kürzlich geschlossen
 :Recently Opened
@@ -19541,8 +19795,12 @@ tr:Yakın Zamanda Açılan
 tw:最近開啟
 :Recognize Text (OCR)
 de:Text erkennen (OCR)
+:Recognize Text on Pages...
+de:Text auf Seiten erkennen …
 :Recognize Text on Selected Pages
 de:Text auf ausgewählten Seiten erkennen
+:Recognize Text on This Page
+de:Text auf dieser Seite erkennen
 :Rect: x=%d y=%d dx=%d dy=%d
 am:Ուղղանկյուն` x=%d y=%d dx=%d dy=%d
 ar:المربع: x=%d y=%d dx=%d dy=%d
@@ -19651,6 +19909,8 @@ tw:標記密文
 uk:Редагувати
 uz:Tahrirlash
 vn:Biên tập
+:Redo OCR on This Page
+de:Texterkennung auf dieser Seite wiederholen
 :Register Windows Previewer
 br:Registrar o Pré-Visualizador do Windows
 cn:注册 Windows 预览器
@@ -19777,6 +20037,12 @@ nl:Verwijder Geselecteerde Document uit Geschiedenis
 pl:Usuń zaznaczony dokument z historii
 sk:Odstrániť vybraný dokument z histórie
 tw:從歷程紀錄中移除被選取的文件
+:Remove Tab from Group
+de:Tab aus Gruppe entfernen
+:Remove from Favorites
+de:Aus Favoriten entfernen
+:Remove from Frequently Read
+de:Aus „Häufig gelesen“ entfernen
 :Remove from favorites
 af:Verwyder van gunstelinge
 am:Հեռացնել ընտրյալներից
@@ -19911,6 +20177,8 @@ uz:%s betni tanlanganlardan o'chirish
 vn:Xoá trang %s khỏi Ưa thích
 :Rename
 de:Umbenennen
+:Rename Bookmark...
+de:Lesezeichen umbenennen …
 :Rename File...
 am:Վերանվանել ֆայլը...
 br:Renomear Arquivo...
@@ -20053,6 +20321,8 @@ it:Ripristina gruppo di schede
 nl:Herstel Tab Groep
 pl:Przywróć grupę kart
 sk:Obnoviť skupinu kariet
+:Restore Tab Group...
+de:Tab-Gruppe wiederherstellen …
 :Review your report on GitHub before posting it publicly.
 de:Prüfe deinen Bericht auf GitHub, bevor du ihn veröffentlichst.
 :Rotate &Left
@@ -20172,6 +20442,10 @@ pl:Obróć w lewo
 ru:Повернуть влево
 sk:Otočiť doľava
 tw:向左旋轉
+:Rotate Page Left in PDF
+de:PDF-Seite nach links drehen
+:Rotate Page Right in PDF
+de:PDF-Seite nach rechts drehen
 :Rotate Right
 am:Պտտել աջ
 br:Girar pra Direita
@@ -20185,6 +20459,8 @@ pl:Obróć w prawo
 ru:Поворот вправо
 sk:Otočiť doprava
 tw:向右旋轉
+:S&earch With
+de:Su&chen mit
 :S&election
 am:Ը&նտրում
 ar:ال&تحديد
@@ -20629,6 +20905,8 @@ tw:儲存捷徑(&H)...
 uk:Зберегти ярлик...
 uz:Qisqa yo‘lni saqlash
 vn:Lưu Đ&ường Tắt
+:Save Shortc&ut...
+de:&Verknüpfung speichern …
 :Save Tab Group
 br:Salvar o Grupo das Abas
 cn:保存标签组
@@ -20640,6 +20918,8 @@ pl:Zapisz grupę kart
 sk:Uložiť skupinu kariet
 :Save Tab Group...
 de:Tab-Gruppe speichern...
+:Save Trimmed Pages As...
+de:Zugeschnittene Seiten speichern unter …
 :Save annotations?
 am:Պահե՞լ մեկնաբանությունը?
 ar:أحفظ الشروحات؟
@@ -21526,6 +21806,8 @@ pl:Zaznacz wszystko
 ru:Выбрать всё
 sk:Vybrať všetko
 tw:選取全部
+:Select C&urrent Page
+de:Akt&uelle Seite auswählen
 :Select content with Ctrl+left mouse button
 am:Նշել ընտրվածը Ctrl+մկնիկի ձախ կոճակով
 ar:حدد المحتوى بالضغط على زر الفأرة الأيسر و Ctrl
@@ -21669,6 +21951,8 @@ tw:選擇 SumatraPDF 應安裝的資料夾:
 uk:Виберіть папку, в яку буде встановлено SumatraPDF
 uz:SumatraPDF o'rnatish uchun jildni tanlang:
 vn:Chọn thư mục nơi mà SumatraPDF sẽ được cài đặt:
+:Selected &Image
+de:Ausgewähltes &Bild
 :Selection:
 am:Նշվածը.
 ar:التحديد
@@ -21735,6 +22019,8 @@ tw:選取:
 uk:Виділення:
 uz:Tanlash:
 vn:Lựa chọn:
+:Send &by E-mail...
+de:Per E-Ma&il senden …
 :Send Document By Email...
 am:Ուղարկել փաստաթուղթը էլ. փոստով...
 br:Enviar Documento por Email...
@@ -21824,6 +22110,8 @@ it:Imposta
 nl:Instellen
 pl:Ustaw
 sk:Nastaviť
+:Set Bookmark To Current Page
+de:Lesezeichen auf aktuelle Seite setzen
 :Set Screenshot Hotkey
 br:Definir a Tecla de Atalho das Screenshots
 cn:设置截屏快捷键
@@ -21944,6 +22232,8 @@ tw:設定成 '%s' 主題
 de:Einstellungen
 :Settings...
 de:Einstellungen...
+:Sh&ow
+de:Anzei&gen
 :Show &Bookmarks
 am:Ցուցադրել &Էջանիշերը
 ar:اظهار &قوائم العناوين
@@ -22307,6 +22597,8 @@ pl:Pokaż właściwości dokumentu...
 ru:Показать свойства документа...
 sk:Zobraziť vlastnosti dokumentu…
 tw:顯示文件內容…
+:Show Document Table of Contents...
+de:Inhaltsverzeichnis des Dokuments anzeigen …
 :Show Errors
 br:Mostrar Erros
 cn:显示错误
@@ -22382,6 +22674,8 @@ tw:顯示我的最愛
 uk:Перелік закладок
 uz:Tanlanganlarni ko'rsatish
 vn:Hiện Ưa thích
+:Show Favorites in Tab
+de:Favoriten in einem Tab anzeigen
 :Show File In Folder...
 am:Ցուցադրել ֆայլը թղթապանակում...
 br:Mostrar Arquivo na Pasta...
@@ -22417,6 +22711,16 @@ it:Mostra Info PDF
 nl:Toon PDF Info
 pl:Pokaż informacje o PDF
 sk:Zobraziť informácie o PDF
+:Show PDF Info...
+de:PDF-Informationen anzeigen …
+:Show Selected Te&xt
+de:Ausgewählten Te&xt anzeigen
+:Show Whole Pages
+de:Ganze Seiten anzeigen
+:Show as list
+de:Als Liste anzeigen
+:Show as thumbnails
+de:Als Miniaturansichten anzeigen
 :Show frequently read
 am:Ցուցադրել հաճախակի բացվածները
 ar:إظهار الأكثر قراءة
@@ -22540,6 +22844,10 @@ tw:在資料夾中顯示(&F)
 uk:Показати в п&апці
 uz:Papkada ko‘rsatish
 vn:Hiển thị trong &thư mục
+:Show in Fo&lder
+de:Im Ordne&r anzeigen
+:Show in Folder
+de:Im Ordner anzeigen
 :Show in folder
 am:Ցուցադրել պանակում
 ar:إظهار في المجلد
@@ -22838,6 +23146,8 @@ tw:抱歉，這不應該發生的！\n\n如果您想要協助我們修正這個�
 uk:Вибачте, але це не мало статись!\n\nНатисніть "Скасувати", якщо ви бажаєте допомогти нам виправити причину збою.
 uz:Kutilmagan voqea sodir bo'ldi.\n\nUshbu nosozlikni tuzatish uchun bizga yordam bermoqchi bo'lsaniz 'Bekor qilish' tugmasini bosing.
 vn:Xin lỗi, điều đó không nên xảy ra!\n\nVui lòng bấm 'Cancel', nếu bạn muốn giúp chúng tôi sửa chữa lý do của trường hợp lỗi này.
+:Sort by Name
+de:Nach Namen sortieren
 :Source code
 de:Quellcode
 :Source file %s has no synchronization point
@@ -22973,6 +23283,8 @@ tw:矩形
 uk:Квадрат
 uz:Kvadrat
 vn:Vuông
+:Start Reading from Top
+de:Von oben vorlesen
 :Start SumatraPDF
 am:Բացել SumatraPDF-ը
 ar:بدء SumatraPDF
@@ -23044,6 +23356,8 @@ de:SteadfastPDF-Update
 de:SteadfastPDF ist bereits die Standard-App für seine registrierten Dateitypen.
 :SteadfastPDF on GitHub
 de:SteadfastPDF auf GitHub
+:Stop Reading
+de:Vorlesen beenden
 :Subject:
 af:Onderwerp
 am:Ֆայլը.
@@ -23646,6 +23960,8 @@ tw:無法開啟同步檔案
 uk:Неможливо відкрити файл синхронізації
 uz:Sinxronlanish faylini ochib bo'lmadi
 vn:Không mở được tập tin đồng bộ
+:T&oolbar
+de:&Werkzeugleiste
 :Tab Groups
 br:Grupos de Abas
 cn:标签组
@@ -24727,6 +25043,12 @@ tw:使用 DeepL 翻譯(&D)
 uk:Перекласти за допомогою &DeepL
 uz:&DeepL bilan tarjima qilish
 vn:Dịch với &DeepL
+:Transparency Gri&d
+de:Transparenz&raster
+:Tri&m
+de:&Zuschneiden
+:Trim Pages to Selection
+de:Ansicht auf Auswahl zuschneiden
 :Un-register Windows Previewer
 br:Remover o registro do Pré-Visualizador do Windows
 cn:解除注册 Windows 预览器
@@ -24745,6 +25067,8 @@ it:Annulla registrazione come filtro ricerca di WIndows
 nl:Deactiveer Windows Zoek Filter
 pl:Wyrejestruj filtr wyszukiwania Windows
 sk:Zrušiť registráciu Windows Search Filter
+:Ungroup
+de:Gruppe auflösen
 :Uninstall SumatraPDF
 am:Ջնջել SumatraPDF-ը
 ar:إزالة SumatraPDF
@@ -25008,6 +25332,8 @@ tw:未知來源檔案 (%s)
 uk:Невідомий файл-джерело (%s)
 uz:Noma'lum manba fayli (%s)
 vn:Không rõ tập tin nguồn (%s)
+:Unpin
+de:Anheftung lösen
 :Unsaved annotations
 am:Չպահված մեկնաբանություններ
 ar:شروحات غير محفوظة
@@ -25206,6 +25532,10 @@ de:Benutzerkommentar:
 it:Commento utente:
 nl:Gebruiker Opmerking:
 pl:Komentarz użytkownika:
+:Version %s available. %s
+de:Version %s ist verfügbar. %s
+:Version %s from %s available. %s
+de:Version %s vom %s ist verfügbar. %s
 :Version history
 de:Versionsverlauf
 :View
@@ -25281,6 +25611,8 @@ tw:檢視
 uk:Вигляд
 uz:Ko'rish
 vn:Hiển thị
+:View OCR Results...
+de:Ergebnisse der Texterkennung anzeigen …
 :View With Custom External Viewer
 am:Դիտել հատուկ արտաքին դիտակով
 br:Visualizar com o Visualizador Externo Personalizado
@@ -25294,6 +25626,8 @@ pl:Widok za pomocą niestandardowej przeglądarki zewnętrznej
 ru:Просмотр с помощью внешнего просмотрщика
 sk:Zobraziť pomocou vlastného externého prehliadača
 tw:以自訂外部檢視器檢視
+:View as &Hex
+de:Als &Hexdump anzeigen
 :View: Presentation Mode
 am:Դիտել՝ Ներկայացման ռեժիմ
 br:Visualizar: Modo de Apresentação
@@ -25448,6 +25782,8 @@ tw:警告
 uk:Застереження
 uz:Diqqat
 vn:Cảnh báo
+:What's new
+de:Was ist neu?
 :White Balance:
 br:Equilíbrio dos Brancos:
 cn:白平衡:
@@ -25698,6 +26034,8 @@ tw:目前安裝版本: '%s'，最新可用版本: '%s'。 \n是否要下載新�
 uk:У вас є версія '%s'.Версія '%s' доступна.\nВи хочете встановити нову версію?
 uz:Sizda '%s' versiyasi o'rnatilgan va '%s' versiyasi mavjud.\nYangi versiyani o‘rnatmoqchimisiz?
 vn:Bạn có phiên bản '%s' và phiên bản '%s' sẵn sàng. \nBạn muốn cài đặt phiên bản mới?
+:You have version '%s' and version '%s' is available.\nDo you want to install the new version?
+de:Du hast Version „%s“. Version „%s“ ist verfügbar.\nMöchtest du die neue Version installieren?
 :You're installing 32-bit SumatraPDF on 64-bit OS.\nWould you like to download\n64-bit version?
 am:Դուք տեադրում եք SumatraPDF-ի 32 բիթային տարբերակը 64 բիթային OS-ում:\nՑանկանո՞ւմ եք ներբեռնել\n64 բիթային տարբերակը:
 ar:أنت تثبّت القارئ SumatraPDF‏ 32-بت على نظام تشغيلي 64-بت.\nأتودّ تحميل\nإصدار 64-بت؟
