@@ -6,7 +6,7 @@
 #include "Version.h"
 #include "VersionRc.h"
 
-#ifdef STEADFAST_VERSION
+#ifdef STEADFAST_INSTALL_RESOURCE
 // Application edition and release version, read without launching the installed EXE.
 241 RCDATA { 0x5354, 1, 2, VER_RESOURCE }
 #endif
