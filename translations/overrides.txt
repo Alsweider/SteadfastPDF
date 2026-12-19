@@ -1,5 +1,343 @@
 AppTranslator: SteadfastPDF
 0000000000000000000000000000000000000000
+:What's new
+de:Was ist neu?
+:Unpin
+de:Anheftung lösen
+:Pin
+de:Anheften
+:Remove from Frequently Read
+de:Aus „Häufig gelesen“ entfernen
+:Show as thumbnails
+de:Als Miniaturansichten anzeigen
+:Show as list
+de:Als Liste anzeigen
+:Measure
+de:Messen
+:Fit &Height
+de:An &Höhe anpassen
+:Fit by &Orientation
+de:An &Ausrichtung anpassen
+:Fit &Visible
+de:Sichtbaren Be&reich einpassen
+:&Shrink to Fit
+de:Zum &Einpassen verkleinern
+:&To Selection
+de:An Aus&wahl anpassen
+:Selected &Image
+de:Ausgewähltes &Bild
+:Sh&ow
+de:Anzei&gen
+:Read Aloud
+de:Vorlesen
+:&Remove from History
+de:Aus Verlauf &entfernen
+:Page Grid
+de:Seitenraster
+:Stop Reading
+de:Vorlesen beenden
+:Start Reading from Top
+de:Von oben vorlesen
+:&Download caj2pdf
+de:caj2pdf &herunterladen
+:Download caj2pdf
+de:caj2pdf herunterladen
+:Opening CAJ files needs the caj2pdf converter
+de:Zum Öffnen von CAJ-Dateien wird der Konverter caj2pdf benötigt
+:Do&n't ask again
+de:&Nicht erneut fragen
+:Discard Changes
+de:Änderungen verwerfen
+:Version %s from %s available. %s
+de:Version %s vom %s ist verfügbar. %s
+:Version %s available. %s
+de:Version %s ist verfügbar. %s
+:Locate File
+de:Datei suchen
+:Download from website
+de:Von der Website herunterladen
+:Polyline
+de:Linienzug
+:Open Using &Windows File Picker...
+de:Mit dem &Windows-Dateidialog öffnen …
+:Open from &URL...
+de:Über &URL öffnen …
+:&Next Document
+de:&Nächstes Dokument
+:&Previous Document
+de:&Vorheriges Dokument
+:&Browse Documents...
+de:Dokumente &durchsuchen …
+:&Next File in Folder
+de:&Nächste Datei im Ordner
+:&Previous File in Folder
+de:&Vorherige Datei im Ordner
+:&Browse Files in Folder...
+de:Dateien im Ordner &durchsuchen …
+:New &Window
+de:Ne&ues Fenster
+:Show in Fo&lder
+de:Im Ordne&r anzeigen
+:Convert to PDF...
+de:In PDF umwandeln …
+:Save Shortc&ut...
+de:&Verknüpfung speichern …
+:Open Directory in Director&y Opus
+de:Ordner in Director&y Opus öffnen
+:Send &by E-mail...
+de:Per E-Ma&il senden …
+:P&roperties...
+de:Ei&genschaften …
+:&Sidebar
+de:&Seitenleiste
+:&Thumbnails
+de:Miniat&uransichten
+:&Favorites
+de:&Favoriten
+:T&oolbar
+de:&Werkzeugleiste
+:&Menu Bar
+de:&Menüleiste
+:&Auto-Hide Sidebar
+de:Seitenleiste &automatisch ausblenden
+:Find Annotation
+de:Anmerkung suchen
+:&Highlight Form Fields
+de:Formularfelder &hervorheben
+:Transparency Gri&d
+de:Transparenz&raster
+:Configure Page Grid...
+de:Seitenraster konfigurieren …
+:&Uniform Page Width
+de:&Einheitliche Seitenbreite
+:Auto-Rotate Wide Pages
+de:Breite Seiten automatisch drehen
+:Read &Columns
+de:Spalten &lesen
+:Read Columns: Show &Whole Page
+de:Spalten lesen: &Ganze Seite anzeigen
+:View as &Hex
+de:Als &Hexdump anzeigen
+:Mirror Pages
+de:Seiten spiegeln
+:&Trim Empty Margins
+de:Leere &Ränder abschneiden
+:Trim Pages to Selection
+de:Ansicht auf Auswahl zuschneiden
+:Crop Pages To Selection...
+de:PDF-Seiten auf Auswahl zuschneiden …
+:Crop This Page To Selection
+de:Diese PDF-Seite auf Auswahl zuschneiden
+:Lock Selection Aspect Ratio
+de:Seitenverhältnis der Auswahl sperren
+:Preview Crops
+de:Zuschnittvorschau anzeigen
+:Show Whole Pages
+de:Ganze Seiten anzeigen
+:Save Trimmed Pages As...
+de:Zugeschnittene Seiten speichern unter …
+:Page &Display
+de:&Seitenanzeige
+:&Rotate
+de:&Drehen
+:Tri&m
+de:&Zuschneiden
+:Fulls&creen
+de:&Vollbild
+:&Automatically Scroll
+de:&Automatisch scrollen
+:Read&ing Bar
+de:&Lesebalken
+:Navigate Thumbnails
+de:In Miniaturansichten navigieren
+:Next &Chapter
+de:Nächstes &Kapitel
+:Previous C&hapter
+de:Vor&heriges Kapitel
+:Auto OCR
+de:Automatische Texterkennung
+:Copy Text from Scanned Region
+de:Text aus gescanntem Bereich kopieren
+:Recognize Text on This Page
+de:Text auf dieser Seite erkennen
+:Recognize Text on Pages...
+de:Text auf Seiten erkennen …
+:Redo OCR on This Page
+de:Texterkennung auf dieser Seite wiederholen
+:Cancel Page OCR
+de:Texterkennung für diese Seite abbrechen
+:View OCR Results...
+de:Ergebnisse der Texterkennung anzeigen …
+:Choose OCR Engine...
+de:Programm für Texterkennung auswählen …
+:OCR Language Setup...
+de:Sprachen für Texterkennung einrichten …
+:&Install...
+de:&Installieren …
+:Restore Tab Group...
+de:Tab-Gruppe wiederherstellen …
+:Add to Favorites...
+de:Zu Favoriten hinzufügen …
+:Remove from Favorites
+de:Aus Favoriten entfernen
+:Show Favorites in Tab
+de:Favoriten in einem Tab anzeigen
+:Edit Favorites...
+de:Favoriten bearbeiten …
+:&Copy to Clipboard
+de:In Zwischenablage &kopieren
+:Copy as &Image to Clipboard
+de:Als &Bild in die Zwischenablage kopieren
+:&Save as Image...
+de:Als Bild &speichern …
+:&Trim Pages to Selection
+de:A&nsicht auf Auswahl zuschneiden
+:Count &Words
+de:&Wörter zählen
+:Show Selected Te&xt
+de:Ausgewählten Te&xt anzeigen
+:&Translate With
+de:Übers&etzen mit
+:S&earch With
+de:Su&chen mit
+:Select C&urrent Page
+de:Akt&uelle Seite auswählen
+:Edit Annotation Text
+de:Anmerkungstext bearbeiten
+:Cut Annotation
+de:Anmerkung ausschneiden
+:Copy Annotation
+de:Anmerkung kopieren
+:Paste Annotation
+de:Anmerkung einfügen
+:C&opy to Clipboard
+de:In Zwischenablage &kopieren
+:C&rop...
+de:&Zuschneiden …
+:R&esize...
+de:&Größe ändern …
+:Re&place Image...
+de:Bild &ersetzen …
+:Edit Image in &Another App
+de:Bild in &anderer Anwendung bearbeiten
+:Convert Page to &PDF...
+de:Seite in &PDF umwandeln …
+:Show PDF Info...
+de:PDF-Informationen anzeigen …
+:Show Document Table of Contents...
+de:Inhaltsverzeichnis des Dokuments anzeigen …
+:Extract Pages...
+de:Seiten extrahieren …
+:Delete Pages from PDF...
+de:Seiten aus PDF löschen …
+:Merge PDF...
+de:PDFs zusammenführen …
+:Make PDF from Images...
+de:PDF aus Bildern erstellen …
+:Extract Text from Document...
+de:Text aus Dokument extrahieren …
+:Export as Markdown...
+de:Als Markdown exportieren …
+:Export Annotations...
+de:Anmerkungen exportieren …
+:Compress PDF...
+de:PDF komprimieren …
+:Decompress PDF...
+de:PDF dekomprimieren …
+:Add Watermark...
+de:Wasserzeichen hinzufügen …
+:Add Page Numbers...
+de:Seitenzahlen hinzufügen …
+:Adjust PDF Pages...
+de:PDF-Seiten anpassen …
+:Insert Blank Page
+de:Leere Seite einfügen
+:Insert Pages From PDF...
+de:Seiten aus einer PDF einfügen …
+:Rotate Page Left in PDF
+de:PDF-Seite nach links drehen
+:Rotate Page Right in PDF
+de:PDF-Seite nach rechts drehen
+:Insert Image...
+de:Bild einfügen …
+:Convert to Images...
+de:In Bilder umwandeln …
+:Convert EPUB to PDF...
+de:EPUB in PDF umwandeln …
+:Convert CAJ to PDF...
+de:CAJ in PDF umwandeln …
+:Show in Folder
+de:Im Ordner anzeigen
+:In New Window
+de:In neuem Fenster
+:In New Tab
+de:In neuem Tab
+:&Discard Changes
+de:Änderungen &verwerfen
+:Document Properties...
+de:Dokumenteigenschaften …
+:Duplicate
+de:Duplizieren
+:Change Tab Color...
+de:Tabfarbe ändern …
+:Close Tabs to the Right
+de:Tabs rechts schließen
+:Close Tabs to the Left
+de:Tabs links schließen
+:Add Tab to New Group
+de:Tab einer neuen Gruppe hinzufügen
+:Remove Tab from Group
+de:Tab aus Gruppe entfernen
+:Collapse Group
+de:Gruppe einklappen
+:Ungroup
+de:Gruppe auflösen
+:Close Group
+de:Gruppe schließen
+:Expand to Level 1
+de:Bis Ebene 1 ausklappen
+:Expand to Level 2
+de:Bis Ebene 2 ausklappen
+:Expand to Level 3
+de:Bis Ebene 3 ausklappen
+:Collapse Same Level
+de:Gleiche Ebene einklappen
+:Expand Chapter
+de:Kapitel ausklappen
+:Collapse Chapter
+de:Kapitel einklappen
+:Expand to Current Page
+de:Bis zur aktuellen Seite ausklappen
+:Add PDF Bookmark...
+de:PDF-Lesezeichen hinzufügen …
+:Add Child Bookmark...
+de:Untergeordnetes Lesezeichen hinzufügen …
+:Rename Bookmark...
+de:Lesezeichen umbenennen …
+:Set Bookmark To Current Page
+de:Lesezeichen auf aktuelle Seite setzen
+:Move Bookmark Up
+de:Lesezeichen nach oben verschieben
+:Move Bookmark Down
+de:Lesezeichen nach unten verschieben
+:Indent Bookmark
+de:Lesezeichen eine Ebene tiefer setzen
+:Outdent Bookmark
+de:Lesezeichen eine Ebene höher setzen
+:Delete Bookmark
+de:Lesezeichen löschen …
+:Sort by Name
+de:Nach Namen sortieren
+:&Highlighter
+de:Text&marker
+:&Image from Clipboard
+de:&Bild aus Zwischenablage
+:Image from Fi&le...
+de:Bild aus &Datei …
+:&Caption
+de:&Titelleiste
+:You have version '%s' and version '%s' is available.\nDo you want to install the new version?
+de:Du hast Version „%s“. Version „%s“ ist verfügbar.\nMöchtest du die neue Version installieren?
 :Open...
 de:Öffnen...
 :Search %d files (Ctrl + F)
