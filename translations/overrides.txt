@@ -166,3 +166,5 @@ de:Datei löschen
 de:In einem Fenster öffnen
 :Review your report on GitHub before posting it publicly.
 de:Prüfe deinen Bericht auf GitHub, bevor du ihn veröffentlichst.
+:Download and install update
+de:Update herunterladen und installieren

@@ -10190,6 +10190,8 @@ tw:下載 64 位元版本
 uk:Завантажити 64-bit версію
 uz:64-bit versiyasini yuklab olish
 vn:Tải phiên bản 64-bit
+:Download and install update
+de:Update herunterladen und installieren
 :Download update
 br:Baixar atualização
 cn:下载更新

@@ -7794,7 +7794,7 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             break;
 
         case CmdCheckUpdate:
-#if OS_WIN
+#if !OS_WASM && (OS_WIN || OS_DARWIN || OS_LINUX)
             StartAsyncUpdateCheck(win, UpdateCheck::UserInitiated);
 #else
             SumatraLaunchBrowser(Str(kReleasesURL));

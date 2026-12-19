@@ -583,7 +583,7 @@ static void ShowUpdateAvailableNotification(MainWindow* win, UpdateInfo* updateI
     if (!win || !updateInfo) {
         return;
     }
-    Str action = len(updateInfo->dlURL) > 0 ? Tr("Update") : Tr("Open download page");
+    Str action = len(updateInfo->dlURL) > 0 ? Tr("Download and install update") : Tr("Open download page");
     TempStr link = fmt("[%s](CmdInstallPrereleaseUpdate)", action);
     Str displayVer = updateInfo->latestVer;
     TempStr msg;
@@ -755,25 +755,12 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
         return 0;
     }
 
-    // ng: every build is dated like orig's pre-release ones, so an automatic
-    // check doesn't download yet. A bottom-left notification's "Update" link
-    // does the download + install, or opens the download page.
-    if (updateCheckType == UpdateCheck::Automatic || len(updateInfo->dlURL) == 0) {
-        RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
-        delete gPendingUpdate;       // drop any update from a previous check
-        gPendingUpdate = updateInfo; // take ownership (freed when installed/replaced)
-        ShowUpdateAvailableNotification(win, updateInfo);
-        return 0;
-    }
-
-    // download the installer to make update feel instant to the user
-    logf("MaybeStartUpdateDownload: starting to download '%s'\n", updateInfo->dlURL);
-    gUpdateCheckInProgress = true;
-
-    auto* fnData = new DownloadUpdateAsyncData;
-    fnData->win = win;
-    fnData->updateInfo = updateInfo;
-    RunAsync(MkFunc0<DownloadUpdateAsyncData>(DownloadUpdateAsync, fnData), StrL("DownloadUpdateAsync"));
+    // Both manual and automatic checks only fetch release information. The
+    // notification's action is the separate opt-in to download or open the release page.
+    RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
+    delete gPendingUpdate;
+    gPendingUpdate = updateInfo; // take ownership (freed when installed/replaced)
+    ShowUpdateAvailableNotification(win, updateInfo);
     return 0;
 }
 
