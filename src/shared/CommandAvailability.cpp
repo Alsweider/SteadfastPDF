@@ -24,6 +24,7 @@
 #include "UpdateCheck.h"
 #if OS_WIN
 #include "Installer.h"
+#include "InstallerUtil.h"
 #endif
 #include "CommandAvailability.h"
 #if OS_DARWIN && defined(SUMATRA_NG)
@@ -45,6 +46,7 @@ static const i32 gNoDocWhitelist[] = {
     CmdContributeTranslation,
     CmdOptions,
     CmdInstallPortable,
+    CmdUpgradeInstalled,
     CmdFileAssociations,
     CmdSetInverseSearch,
     CmdAdvancedSettings,
@@ -509,6 +511,15 @@ CommandVisibility GetCommandVisibility(int cmdId, const AppCommandCtx& ctx, Comm
     if (cmdId == CmdInstallPortable) {
 #if OS_WIN
         if (!CanInstallPortable()) {
+            return CommandVisibility::Hide;
+        }
+#else
+        return CommandVisibility::Hide;
+#endif
+    }
+    if (cmdId == CmdUpgradeInstalled) {
+#if OS_WIN
+        if (len(GetPortableUpgradeDirTemp()) == 0) {
             return CommandVisibility::Hide;
         }
 #else

@@ -6,6 +6,11 @@
 #include "Version.h"
 #include "VersionRc.h"
 
+#ifdef STEADFAST_INSTALL_RESOURCE
+// Application edition and release version, read without launching the installed EXE.
+241 RCDATA { 0x5354, 1, 2, VER_RESOURCE }
+#endif
+
 #define APSTUDIO_HIDDEN_SYMBOLS
 #include "windows.h"
 #undef APSTUDIO_HIDDEN_SYMBOLS

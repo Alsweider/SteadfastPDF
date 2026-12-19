@@ -571,6 +571,14 @@ void ParseCommandLineTest() {
 
     {
         Flags i;
+        ParseFlags(GetPermArena(), L"SteadfastPDF.exe -upgrade-installed -install-dir \"C:\\Program Files\\SteadfastPDF\"", i);
+        utassert(i.upgradeInstalled && !i.install && !i.installFromPortable && !i.silent);
+        utassert(str::Eq(i.installDir, StrL("C:\\Program Files\\SteadfastPDF")));
+        utassert(len(i.fileNames) == 0);
+    }
+
+    {
+        Flags i;
         ParseFlags(GetPermArena(), L"SumatraPDF.exe -install -no-desktop-shortcut", i);
         utassert(i.install);
         utassert(i.noDesktopShortcut);

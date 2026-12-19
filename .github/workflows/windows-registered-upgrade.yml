@@ -1,0 +1,44 @@
+name: Windows registered upgrade smoke
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/windows-registered-upgrade.yml"
+      - "tests/windows-registered-upgrade.ps1"
+      - "src/shared/InstallerUtil_win.cpp"
+
+permissions:
+  contents: read
+
+jobs:
+  registered-upgrade:
+    name: Windows registered upgrade (${{ matrix.edition }})
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [Classic, NG]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Build Classic candidate
+        if: matrix.edition == 'Classic'
+        env:
+          STEADFASTPDF_VERSION: "0.2.1"
+        run: bun cmd/build.ts -rel
+      - name: Build NG candidate
+        if: matrix.edition == 'NG'
+        env:
+          STEADFASTPDF_VERSION: "0.2.1"
+        run: bun cmd/ng-build.ts -rel SumatraPDF
+      - name: Test upgrading an actual v0.2.0 installation
+        shell: pwsh
+        env:
+          EDITION: ${{ matrix.edition }}
+        run: |
+          $path = if ($env:EDITION -eq "Classic") { "./out/rel64/SteadfastPDF.exe" } else { "./out/win/rel/SteadfastPDF.exe" }
+          ./tests/windows-registered-upgrade.ps1 -Edition $env:EDITION -Candidate $path

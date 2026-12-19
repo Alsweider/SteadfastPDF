@@ -62,6 +62,9 @@
 #include "ExplorerQuickLook.h"
 #include "EmbeddedResources.h"
 #include "Installer.h"
+#if OS_WIN
+#include "InstallerUtil.h"
+#endif
 #include "VirtKeys.h"
 #include "PerfLog.h"
 #include "StressTesting.h"
@@ -7583,6 +7586,10 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             break;
 
 #if OS_WIN
+        case CmdUpgradeInstalled:
+            LaunchPortableUpgrade(AppShellNativeHwnd(win));
+            break;
+
         case CmdInstallPortable:
             if (CanInstallPortable()) {
                 StartAppExit(ExitAction::InstallPortable);
@@ -8781,6 +8788,13 @@ int GpuiMain(int argc, char** argv) {
     }
 
     InitializePolicies(gFlags->restrictedUse);
+#if OS_WIN
+    if (gFlags->upgradeInstalled) {
+        int result = RunPortableUpgrade(gFlags->installDir);
+        uitask::Destroy();
+        return result;
+    }
+#endif
     // must follow InitializePolicies(): it asks whether we may use the network
     InstallSumatraCrashHandler();
     gCrashOnOpen = gFlags->crashOnOpen;

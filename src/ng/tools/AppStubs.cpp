@@ -58,6 +58,11 @@ bool CanAccessDisk() {
 bool CanInstallPortable() {
     return false;
 }
+
+// Model-only tools do not link InstallerUtil_win.cpp or expose install actions.
+TempStr GetPortableUpgradeDirTemp(bool*) {
+    return {};
+}
 #endif
 
 #if OS_DARWIN

@@ -6714,6 +6714,8 @@ tr:Sağdaki sekmeleri kapat
 tw:關閉右側分頁
 uk:Закрити вкладки праворуч
 uz:O‘ng tomondagi ichki oynalarni yopish
+:Close the installed SteadfastPDF and try again.
+de:Schließe das installierte SteadfastPDF und versuche es erneut.
 :Collapse All
 am:Կոծկել բոլորը
 ar:طي الكل
@@ -15813,6 +15815,8 @@ tw:找不到結果
 uk:Співпадінь не виявлено
 uz:Mos keladigan topilmadi
 vn:Không tìm thấy
+:No matching older SteadfastPDF installation was found.
+de:Es wurde keine passende ältere SteadfastPDF-Installation gefunden.
 :No result found around line %u in file %s
 am:Ոչինչ չի գտնվել %u տողում %s ֆայլի
 ar:لم يتم العثور على نتائج حول السطر %u في الملف %s
@@ -24162,6 +24166,8 @@ uz:Tashakkur! SumatraPDF o'rnatildi.
 vn:Cảm ơn bạn! SumatraPDF đã được cài đặt.
 :The file could not be read
 de:Die Datei konnte nicht gelesen werden
+:The installation folder is not writable or another update is running.
+de:Der Installationsordner ist nicht beschreibbar oder ein anderes Update läuft bereits.
 :The installer has been corrupted. Please download it again.\nSorry for the inconvenience!
 am:Ծրագրի տեղադրիչը վնասված է: Կրկին բեռնեք այն:\nՀայցում ենք Ձեր ներողամտությունը:
 ar:اسف للازعاج! \n . تم إتلاف المثبت. الرجاء تحميله مرة أخرى
@@ -24227,6 +24233,12 @@ tw:安裝程式已損壞。請重新下載。\n很抱歉給您帶來不便！
 uk:Інсталятор було пошкоджено. Будь ласка завантажте його знову.\nВибачте за незручності!
 uz:O'rnatuvchi buzilgan. Qaytadan yuklab oling. \nNoqulayliklar uchun uzr so'raymiz!
 vn:Trình cài đặt đã bị lỗi. Xin vui lòng tải về lần nữa.\nRất tiếc về sự bất tiện này!
+:The program files could not be updated. Close any PDF previews and try again.
+de:Die Programmdateien konnten nicht aktualisiert werden. Schließe offene PDF-Vorschauen und versuche es erneut.
+:The update could not be rolled back completely. Backups were kept in the installation folder.
+de:Das Update konnte nicht vollständig rückgängig gemacht werden. Die Sicherungskopien sind im Installationsordner geblieben.
+:The update could not be started.
+de:Das Update konnte nicht gestartet werden.
 :The update is installed. Restart SteadfastPDF to use it.
 de:Das Update ist installiert. Starte SteadfastPDF neu, um es zu verwenden.
 :This document uses unsupported features (%s) and might not render properly
@@ -25115,6 +25127,10 @@ de:Nicht gespeicherte Änderungen in „%s“
 de:Nicht gespeicherte Änderungen: %d
 :Update
 de:Aktualisieren
+:Update Existing Installation...
+de:Bestehende Installation aktualisieren …
+:Update the existing SteadfastPDF installation in:\n%s\n\nSave your work and close the installed copy before continuing.
+de:Die bestehende SteadfastPDF-Installation in diesem Ordner aktualisieren?\n%s\n\nSpeichere deine Änderungen und schließe die installierte Version, bevor du fortfährst.
 :Upstream manual
 de:Originalhandbuch
 :Use &tabs

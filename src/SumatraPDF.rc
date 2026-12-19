@@ -3,6 +3,11 @@
 #include "resource.h"
 #include "Version.h"
 
+#ifdef STEADFAST_VERSION
+// Application edition and release version, read without launching the installed EXE.
+241 RCDATA { 0x5354, 1, 1, VER_RESOURCE }
+#endif
+
 #define APSTUDIO_READONLY_SYMBOLS
 /////////////////////////////////////////////////////////////////////////////
 //

@@ -719,6 +719,10 @@ MenuDef menuDefSettings[] = {
         CmdInstallPortable,
     },
     {
+        TrN("Update Existing Installation..."),
+        CmdUpgradeInstalled,
+    },
+    {
         TrN("&File Associations..."),
         CmdFileAssociations,
     },

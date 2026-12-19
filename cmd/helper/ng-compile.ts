@@ -682,7 +682,9 @@ async function compileRc(tc: Toolchain, t: Target, f: BuildFlags, dir: string, f
   const v = ngVersion(f.rev);
   const genDir = join(dir, "generated", `${t.name}-rc`);
   const verHeader = join(genDir, "VersionRc.h");
-  const verContent = `#define VER_RESOURCE ${v.rc}\n#define VER_RESOURCE_STR "${v.ver}"\n`;
+  // Only semantic SteadfastPDF builds can identify their edition for the updater.
+  const installIdentity = v.versionKey ? "#define STEADFAST_INSTALL_RESOURCE 1\n" : "";
+  const verContent = installIdentity + `#define VER_RESOURCE ${v.rc}\n#define VER_RESOURCE_STR "${v.ver}"\n`;
   if (!existsSync(verHeader) || readFileSync(verHeader, "utf8") !== verContent) {
     mkdirSync(genDir, { recursive: true });
     writeFileSync(verHeader, verContent);
