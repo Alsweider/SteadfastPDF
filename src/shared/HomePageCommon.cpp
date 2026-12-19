@@ -256,10 +256,10 @@ void AboutSourceRow(Str* text, Str* url) {
     if (str::IsNull(gText)) {
         if (len(gitCommitId) > 0) {
             gText = str::Dup(Str(gitCommitId.s, std::min(len(gitCommitId), kAboutCommitDigits)));
-            gUrl = str::Dup(fmt("https://github.com/sumatrapdfreader/sumatrapdf/commit/%s", gitCommitId));
+            gUrl = str::Dup(fmt("https://github.com/Alsweider/SteadfastPDF/commit/%s", gitCommitId));
         } else {
             gText = str::Dup(StrL("local build"));
-            gUrl = str::Dup(StrL("https://github.com/sumatrapdfreader/sumatrapdf"));
+            gUrl = str::Dup(StrL("https://github.com/Alsweider/SteadfastPDF"));
         }
     }
     *text = gText;
