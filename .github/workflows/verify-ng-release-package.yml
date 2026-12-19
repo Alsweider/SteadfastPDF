@@ -1,4 +1,4 @@
-name: Verify Windows NG release package
+name: Rescan exact Windows NG release files
 on:
   push:
     branches:
@@ -7,77 +7,59 @@ permissions:
   contents: read
   actions: read
 jobs:
-  scan-original:
+  rescan:
     runs-on: windows-2025-vs2026
     timeout-minutes: 30
     steps:
-      - name: Check original tag artifact with Defender without running it
+      - name: Refresh security intelligence and scan three layers without executing files
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $sample = Join-Path $env:RUNNER_TEMP 'v020-ng-original.zip'
+          Update-MpSignature -ErrorAction Stop
+          $status = Get-MpComputerStatus
+          $status | Select-Object AMRunningMode,AntivirusEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated | Format-List
+          if (-not $status.AntivirusEnabled -or $status.AMRunningMode -ne 'Normal' -or [version]$status.AntivirusSignatureVersion -lt [version]'1.467.65.0' -or $status.AntivirusSignatureLastUpdated -lt (Get-Date).AddDays(-2)) {
+            throw 'Defender active with current signatures was not verified.'
+          }
+          $dir = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'v020-ng-rescan') -ErrorAction Stop
+          $mp = Join-Path (Split-Path (Get-CimInstance Win32_Service -Filter "Name='WinDefend'").PathName.Trim('"') -Parent) 'MpCmdRun.exe'
+          if (-not (Test-Path -LiteralPath $mp)) { $mp = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe' }
+          if (-not (Test-Path -LiteralPath $mp)) { throw 'MpCmdRun unavailable' }
+          $started = Get-Date
+          function Scan-Artifact([string]$sample) {
+            if (-not (Test-Path -LiteralPath $sample -PathType Leaf)) { throw 'File unavailable at scan time' }
+            Get-FileHash -LiteralPath $sample -Algorithm SHA256 | Format-List
+            & $mp -Scan -ScanType 3 -File $sample
+            $code = $LASTEXITCODE
+            Start-Sleep -Seconds 2
+            $detections = @(Get-MpThreatDetection | Where-Object { $_.InitialDetectionTime -ge $started.AddMinutes(-1) -and (($_.Resources -join ' ') -match 'v020-ng-rescan') })
+            $detections | Select-Object InitialDetectionTime,ThreatID,ActionSuccess,Resources | Format-List
+            if ($detections.Count -gt 0) { Get-MpThreat | Select-Object ThreatID,ThreatName,IsActive | Format-List; throw 'Defender logged a detection' }
+            if ($code -ne 0 -or -not (Test-Path -LiteralPath $sample)) { throw "Scan result requires investigation (exit $code)" }
+            Write-Host "Custom scan completed with no logged detection for $(Split-Path $sample -Leaf)"
+          }
+          function Copy-KnownZipEntry([string]$archive, [string]$name, [string]$dest) {
+            $zip = [System.IO.Compression.ZipFile]::OpenRead($archive)
+            try {
+              $entries = @($zip.Entries | Where-Object { $_.Name -eq $name })
+              if ($entries.Count -ne 1 -or $entries[0].Length -gt 100MB) { throw 'Unexpected archive contents' }
+              [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entries[0], $dest)
+            } finally { $zip.Dispose() }
+          }
+          $outer = Join-Path $dir.FullName 'outer.zip'
+          $inner = Join-Path $dir.FullName 'SteadfastPDF-NG-64.zip'
+          $exe = Join-Path $dir.FullName 'SteadfastPDF.exe'
           try {
-            Invoke-WebRequest -Uri 'https://api.github.com/repos/Alsweider/SteadfastPDF/actions/artifacts/17279558856/zip' -Headers @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' } -OutFile $sample
-            $actual = (Get-FileHash -LiteralPath $sample -Algorithm SHA256).Hash
-            Write-Host "Original archive SHA-256: $actual"
-            if ($actual -ne 'f3419de59faf9d4a6ed3741398339ddf86a97bc6230b3071a5a0dc27f6854e2d') { throw 'Artifact digest differs from the original upload.' }
+            Invoke-WebRequest -Uri 'https://api.github.com/repos/Alsweider/SteadfastPDF/actions/artifacts/17279558856/zip' -Headers @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' } -OutFile $outer
+            if ((Get-FileHash -LiteralPath $outer -Algorithm SHA256).Hash -ne 'f3419de59faf9d4a6ed3741398339ddf86a97bc6230b3071a5a0dc27f6854e2d') { throw 'Outer archive does not match the GitHub artifact' }
+            Scan-Artifact $outer
+            Copy-KnownZipEntry $outer 'SteadfastPDF-NG-64.zip' $inner
+            Scan-Artifact $inner
+            Copy-KnownZipEntry $inner 'SteadfastPDF.exe' $exe
+            Scan-Artifact $exe
           } catch {
-            Get-MpThreatDetection | Where-Object { ($_.Resources -join ' ') -match 'v020-ng' } | Select-Object InitialDetectionTime,ThreatID,ActionSuccess,Resources | Format-List
+            Get-MpThreatDetection | Where-Object { ($_.Resources -join ' ') -match 'v020-ng-rescan' } | Select-Object InitialDetectionTime,ThreatID,ActionSuccess,Resources | Format-List
             throw
           }
-          $ErrorActionPreference = 'Stop'
-          $status = Get-MpComputerStatus
-          $status | Select-Object AMRunningMode,AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated | Format-List
-          if (-not $status.AntivirusEnabled -or $status.AMRunningMode -ne 'Normal') { throw 'Defender is not in active antivirus mode; scan is inconclusive.' }
-          $scanStarted = Get-Date
-          if (-not (Test-Path -LiteralPath $sample -PathType Leaf)) { throw 'Sample unavailable for scan; inspect Defender detection events.' }
-          try {
-            Start-MpScan -ScanType CustomScan -ScanPath $sample -ErrorAction Stop
-          } finally {
-            $found = @(Get-MpThreatDetection | Where-Object { $_.InitialDetectionTime -ge $scanStarted.AddMinutes(-5) -and (($_.Resources -join ' ') -match 'v020-ng') })
-            $found | Select-Object InitialDetectionTime,ThreatID,ActionSuccess,Resources | Format-List
-            if ($found.Count -gt 0) { Get-MpThreat | Select-Object ThreatID,ThreatName,IsActive | Format-List; throw 'Defender logged a detection for this package.' }
-            if (-not (Test-Path -LiteralPath $sample -PathType Leaf)) { throw 'Sample disappeared; scan is inconclusive.' }
-          }
-          Write-Host 'Custom scan returned with no matching recent detection; this does not prove the package is clean.'
-
-  scan-rebuild:
-    runs-on: windows-2025-vs2026
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: ce55022a61986f87d3002bd1e0a63b11f184fd4f
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-        with:
-          bun-version: '1.5.0'
-      - name: Rebuild Windows NG from the exact release commit
-        env:
-          STEADFASTPDF_VERSION: '0.2.0'
-        run: bun cmd/ng-build.ts -rel SumatraPDF
-      - name: Check a fresh package with Defender without running it
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $sample = Join-Path $env:RUNNER_TEMP 'v020-ng-rebuilt.zip'
-          Get-FileHash -LiteralPath 'out/win/rel/SteadfastPDF.exe' -Algorithm SHA256 | Format-List
-          Compress-Archive -LiteralPath 'out/win/rel/SteadfastPDF.exe' -DestinationPath $sample
-          Get-FileHash -LiteralPath $sample -Algorithm SHA256 | Format-List
-          $ErrorActionPreference = 'Stop'
-          $status = Get-MpComputerStatus
-          $status | Select-Object AMRunningMode,AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated | Format-List
-          if (-not $status.AntivirusEnabled -or $status.AMRunningMode -ne 'Normal') { throw 'Defender is not in active antivirus mode; scan is inconclusive.' }
-          $scanStarted = Get-Date
-          if (-not (Test-Path -LiteralPath $sample -PathType Leaf)) { throw 'Sample unavailable for scan; inspect Defender detection events.' }
-          try {
-            Start-MpScan -ScanType CustomScan -ScanPath $sample -ErrorAction Stop
-          } finally {
-            $found = @(Get-MpThreatDetection | Where-Object { $_.InitialDetectionTime -ge $scanStarted.AddMinutes(-5) -and (($_.Resources -join ' ') -match 'v020-ng') })
-            $found | Select-Object InitialDetectionTime,ThreatID,ActionSuccess,Resources | Format-List
-            if ($found.Count -gt 0) { Get-MpThreat | Select-Object ThreatID,ThreatName,IsActive | Format-List; throw 'Defender logged a detection for this package.' }
-            if (-not (Test-Path -LiteralPath $sample -PathType Leaf)) { throw 'Sample disappeared; scan is inconclusive.' }
-          }
-          Write-Host 'Custom scan returned with no matching recent detection; this does not prove the package is clean.'
