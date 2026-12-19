@@ -132,19 +132,18 @@ struct AboutRow {
 };
 
 static AboutRow gAboutRows[] = {
-    {StrL("manual"), StrL("SumatraPDF manual"), StrL("https://www.sumatrapdfreader.org/docs/SumatraPDF-documentation")},
-    {StrL("version history"), StrL("What's new"), Str(kReleasesURL)},
-    {StrL("website"), StrL("SteadfastPDF on GitHub"), StrL("https://github.com/Alsweider/SteadfastPDF")},
-    {StrL("forums"), StrL("Bug reports and ideas"), StrL("https://github.com/Alsweider/SteadfastPDF/issues")},
-    {StrL("licenses"), StrL("Various Open Source"),
-     StrL("https://github.com/sumatrapdfreader/sumatrapdf/blob/master/AUTHORS")},
+    {TrN("Upstream manual"), TrN("SumatraPDF manual"), StrL("https://www.sumatrapdfreader.org/docs/SumatraPDF-documentation")},
+    {TrN("Version history"), TrN("What's new"), Str(kReleasesURL)},
+    {TrN("Project website"), TrN("SteadfastPDF on GitHub"), StrL("https://github.com/Alsweider/SteadfastPDF")},
+    {TrN("Support"), TrN("Bug reports and ideas"), StrL("https://github.com/Alsweider/SteadfastPDF/issues")},
+    {TrN("License"), StrL("GPLv3"), StrL("https://github.com/Alsweider/SteadfastPDF/blob/steadfastpdf/COPYING")},
     // filled in by AboutSourceRow()
-    {StrL("source"), {}, {}},
-    {StrL("more software by me"), StrL("Sumatra File Manager"), StrL("https://sumatrafilemanager.com")},
-    {{}, StrL("Sumatra File Manager Web"), StrL("https://web.sumatrafilemanager.com")},
+    {TrN("Source code"), {}, {}},
+    {TrN("Based on SumatraPDF"), TrN("SumatraPDF project"), StrL("https://github.com/sumatrapdfreader/sumatrapdf")},
+    {{}, TrN("SumatraPDF contributors"), StrL("https://github.com/sumatrapdfreader/sumatrapdf/blob/master/AUTHORS")},
     {{}, {}, {}}};
 
-// the rows from kAboutSoftwareRow on are the other software, in the footer
+// the rows from kAboutSoftwareRow on acknowledge the upstream project in the footer
 constexpr int kAboutSoftwareEnd = dimofi(gAboutRows) - 1;
 constexpr int kAboutSoftwareRow = kAboutSoftwareEnd - 2;
 constexpr int kAboutSourceRow = kAboutSoftwareRow - 1;
@@ -290,10 +289,10 @@ AboutCtrl::AboutCtrl() {
     reportLinks[0] = addReportLink(CmdReportBug, StrL("aboutReportBug"));
     reportLinks[1] = addReportLink(CmdRequestFeature, StrL("aboutRequestFeature"));
     AboutRow& software = gAboutRows[kAboutSoftwareRow];
-    softwareHeader = new VirtText(software.leftTxt);
+    softwareHeader = new VirtText(trans::GetTranslation(software.leftTxt));
     AddChild(softwareHeader);
     for (int i = kAboutSoftwareRow; i < kAboutSoftwareEnd; i++) {
-        auto* link = new VirtLink(gAboutRows[i].rightTxt);
+        auto* link = new VirtLink(trans::GetTranslation(gAboutRows[i].rightTxt));
         link->SetTarget(gAboutRows[i].url);
         link->SetTooltip(gAboutRows[i].url);
         link->withUnderline = true;
@@ -326,11 +325,11 @@ void AboutCtrl::Sync() {
         AboutSourceRow(&source->rightTxt, &source->url);
         for (int i = 0; i < n; i++) {
             AboutRow* el = &gAboutRows[i];
-            auto* label = new VirtText(el->leftTxt);
+            auto* label = new VirtText(trans::GetTranslation(el->leftTxt));
             label->align = VirtTextAlign::Right;
             AddChild(label);
             VecAppend(labels, label);
-            auto* link = new VirtLink(el->rightTxt);
+            auto* link = new VirtLink(trans::GetTranslation(el->rightTxt));
             link->SetTarget(el->url);
             link->SetTooltip(el->url);
             link->underlineOffsetY = kAboutLinkUnderlineDy;
@@ -709,7 +708,7 @@ void ShowAboutWindow(MainWindow* win) {
         ReportIf(!gAtomAbout);
     }
 
-    WCHAR* title = CWStrTemp(Tr("About SumatraPDF"));
+    WCHAR* title = CWStrTemp(Tr("About SteadfastPDF"));
     DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU;
     int x = CW_USEDEFAULT;
     int y = CW_USEDEFAULT;

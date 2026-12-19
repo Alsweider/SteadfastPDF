@@ -162,3 +162,31 @@ de:Datei löschen
 de:In einem Fenster öffnen
 :Review your report on GitHub before posting it publicly.
 de:Prüfe deinen Bericht auf GitHub, bevor du ihn veröffentlichst.
+:About SteadfastPDF
+de:Über SteadfastPDF
+:Help: About SteadfastPDF...
+de:Hilfe: Über SteadfastPDF …
+:Upstream manual
+de:Originalhandbuch
+:SumatraPDF manual
+de:SumatraPDF-Handbuch
+:Version history
+de:Versionsverlauf
+:Project website
+de:Projektseite
+:SteadfastPDF on GitHub
+de:SteadfastPDF auf GitHub
+:Support
+de:Hilfe
+:Bug reports and ideas
+de:Fehlermeldungen und Ideen
+:License
+de:Lizenz
+:Source code
+de:Quellcode
+:Based on SumatraPDF
+de:Basiert auf SumatraPDF
+:SumatraPDF project
+de:SumatraPDF-Projekt
+:SumatraPDF contributors
+de:Mitwirkende an SumatraPDF
