@@ -8788,11 +8788,13 @@ int GpuiMain(int argc, char** argv) {
     }
 
     InitializePolicies(gFlags->restrictedUse);
+#if OS_WIN
     if (gFlags->upgradeInstalled) {
         int result = RunPortableUpgrade(gFlags->installDir);
         uitask::Destroy();
         return result;
     }
+#endif
     // must follow InitializePolicies(): it asks whether we may use the network
     InstallSumatraCrashHandler();
     gCrashOnOpen = gFlags->crashOnOpen;
