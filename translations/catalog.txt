@@ -112678,7 +112678,7 @@ sl:Lahko [označite strani kot priljubljene](Help/Managing-favorites).
 sn:Unogona [kuisa mapeji sezvinodiwa](Help/Managing-favorites).
 sp-rs:Možete [označiti stranice kao favorite](Help/Managing-favorites).
 sq:Ju mund të [ruani faqet si të preferuara](Help/Managing-favorites).
-sr-rs:Можете да [обележите странице као омiljене](Help/Managing-favorites).
+sr-rs:Можете да [обележите странице као омиљене](Help/Managing-favorites).
 sv:Du kan [bokmärka sidor som favoriter](Help/Managing-favorites).
 ta:நீங்கள் [பக்கங்களை பிடித்தவையாக புக்மார்க் செய்யலாம்](Help/Managing-favorites).
 th:คุณสามารถ[บุ๊กมาร์กหน้าเป็นรายการโปรด](Help/Managing-favorites)
@@ -114298,7 +114298,7 @@ vn:Bạn có thể [dịch văn bản đã chọn](Help/Customize-search-transla
 de:[SteadfastPDF und LaTeX](Help/LaTeX-integration) unterstützen die Vorwärts- und Rückwärtssuche.
 :You can [zoom to fit the page content](Help/Scrolling-and-zooming#fit-the-page-content).
 af:Jy kan [zoem om by die bladsy-inhoud te pas](Help/Scrolling-and-zooming#fit-the-page-content).
-am:Դուք կարող եք [մասштабավորել՝ էջի բովանդակությանը տեղավորելու համար](Help/Scrolling-and-zooming#fit-the-page-content):
+am:Դուք կարող եք [մասշտաբավորել՝ էջի բովանդակությանը տեղավորելու համար](Help/Scrolling-and-zooming#fit-the-page-content):
 ar:يمكنك [التكبير لملاءمة محتوى الصفحة](Help/Scrolling-and-zooming#fit-the-page-content).
 az:Siz [səhifə məzmununa uyğunlaşdırmaq üçün yaxınlaşdıra bilərsiniz](Help/Scrolling-and-zooming#fit-the-page-content).
 bg:Можете да [мащабирате за да побере съдържанието на страницата](Help/Scrolling-and-zooming#fit-the-page-content).
@@ -114529,8 +114529,8 @@ ca:Podeu superposar una [graella de pàgina](Help/Scrolling-and-zooming#overlay-
 ca-xv:Podeu superposar una [quadrícula de pàgina](Help/Scrolling-and-zooming#overlay-a-page-grid) per a mesurament i cal·ligrafia.
 cn:您可以叠加[页面网格](Help/Scrolling-and-zooming#overlay-a-page-grid)以进行测量和书法练习。
 co:Si pò fà incavalcà una [quadrittera nant’à a pagina](Help/Scrolling-and-zooming#overlay-a-page-grid) per misurà è calligrafà.
-cy:Gallwch osod [grid tudalen](Help/Scrolling-and-zooming#overlay-a-page-grid) ar ben ar gyfer mesur a chaليgraffeg.
-cz:Můžete překrýt [mřížku stránky](Help/Scrolling-and-zooming#overlay-a-page-grid) pro měření a kaligrafiи.
+cy:Gallwch osod [grid tudalen](Help/Scrolling-and-zooming#overlay-a-page-grid) ar ben ar gyfer mesur a chaligraffeg.
+cz:Můžete překrýt [mřížku stránky](Help/Scrolling-and-zooming#overlay-a-page-grid) pro měření a kaligrafii.
 de:Zum Messen und für Kalligrafie lässt sich ein [Seitenraster einblenden](Help/Scrolling-and-zooming#overlay-a-page-grid).
 dk:Du kan lægge et [sidegitter](Help/Scrolling-and-zooming#overlay-a-page-grid) over til måling og kalligrafi.
 el:Μπορείτε να εμφανίσετε ένα [πλέγμα σελίδας](Help/Scrolling-and-zooming#overlay-a-page-grid) για μέτρηση και καλλιγραφία.
@@ -114582,7 +114582,7 @@ sr-rs:Можете да прекријете страницу [мрежом](Hel
 sv:Du kan lägga över ett [sidrutnät](Help/Scrolling-and-zooming#overlay-a-page-grid) för mätning och kalligrafi.
 ta:அளவீடு மற்றும் எழுத்துக்கலைக்காக [பக்க கட்டத்தை](Help/Scrolling-and-zooming#overlay-a-page-grid) மேலிடலாம்.
 th:คุณสามารถวาง[ตารางกริดบนหน้า](Help/Scrolling-and-zooming#overlay-a-page-grid)สำหรับการวัดและการเขียนตัวอักษรได้
-tl:Maaari kang maglagay ng [grid ng pahina](Help/Scrolling-and-zooming#overlay-a-page-grid) para sa pagsukat at kaligrапiya.
+tl:Maaari kang maglagay ng [grid ng pahina](Help/Scrolling-and-zooming#overlay-a-page-grid) para sa pagsukat at kaligrapiya.
 tr:Ölçüm ve kaligrafi için [sayfa ızgarası](Help/Scrolling-and-zooming#overlay-a-page-grid) ekleyebilirsiniz.
 tw:您可以覆蓋[頁面格線](Help/Scrolling-and-zooming#overlay-a-page-grid)以進行測量和書法練習。
 uk:Ви можете накласти [сітку сторінки](Help/Scrolling-and-zooming#overlay-a-page-grid) для вимірювання та каліграфії.
