@@ -101,7 +101,7 @@ de:Farbschema wechseln
 :Chapter %d Page %d
 de:Kapitel %d, Seite %d
 :Choose OCR Engine
-de:OCR-Engine auswählen
+de:Programm für Texterkennung auswählen
 :Click to edit the path
 de:Klicken, um den Pfad zu bearbeiten
 :Convert
@@ -201,7 +201,7 @@ de:&Desktopverknüpfung erstellen
 :Install SteadfastPDF
 de:SteadfastPDF installieren
 :Install SteadfastPDF in &folder:
-de:SteadfastPDF in folgendem &Ordner installieren:
+de:SteadfastPDF in folgendem O&rdner installieren:
 :Installation aborted: could not update %s (file in use).
 de:Installation abgebrochen: %s wird verwendet und konnte nicht aktualisiert werden.
 :Installation could not be completed.

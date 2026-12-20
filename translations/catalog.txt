@@ -6475,7 +6475,7 @@ uk:Перевірка оновлення...
 uz:Yangilanish tekshirilmoqda...
 vn:Kiểm tra bản cập nhật mới...
 :Choose OCR Engine
-de:OCR-Engine auswählen
+de:Programm für Texterkennung auswählen
 :Choose OCR Engine...
 de:Programm für Texterkennung auswählen …
 :Choose OCR Language
@@ -14589,7 +14589,7 @@ de:&Desktopverknüpfung erstellen
 :Install SteadfastPDF
 de:SteadfastPDF installieren
 :Install SteadfastPDF in &folder:
-de:SteadfastPDF in folgendem &Ordner installieren:
+de:SteadfastPDF in folgendem O&rdner installieren:
 :Install SumatraPDF
 af:Installeer SumatraPDF
 am:Տեղադրել SumatraPDF-ը
