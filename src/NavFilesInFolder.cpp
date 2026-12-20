@@ -1304,6 +1304,11 @@ TempStr NavFilesInFolderStateTemp(Str action, int idx, int* exitCodeOut) {
             *exitCodeOut = 0;
         }
         return fmt("OK %d %d %d %d", r.x, r.y, r.dx, r.dy);
+    } else if (str::Eq(action, StrL("window-handle"))) {
+        if (exitCodeOut) {
+            *exitCodeOut = 0;
+        }
+        return fmt("OK %llu", (unsigned long long)(uintptr_t)wnd->hwnd);
     } else if (str::Eq(action, StrL("list-screen-rect"))) {
         // where a test must touch to pan the list (screen coords)
         Rect r = wnd->listBox->VisibleRectInWindow();

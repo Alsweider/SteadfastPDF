@@ -834,12 +834,19 @@ TempStr WordCountResultTemp(int* exitCodeOut) {
 }
 
 // the Show Selected Text window's text (#6496, #6668): "OK <text>"
-TempStr SelectedTextResultTemp(int* exitCodeOut) {
+// Tests that exercise pointer input can also read the current selection without opening a window.
+TempStr SelectedTextResultTemp(int* exitCodeOut, bool current) {
     *exitCodeOut = 2;
     if (len(gWindows) == 0 || !gWindows[0]->IsDocLoaded()) {
         return str::DupTemp(StrL("NOTREADY no-doc\n"));
     }
     *exitCodeOut = 0;
+    if (current) {
+        WindowTab* tab = gWindows[0]->CurrentTab();
+        bool isTextOnly = false;
+        TempStr text = tab ? GetSelectedTextTemp(tab, StrL("\n"), isTextOnly) : TempStr{};
+        return fmt("OK %s", text);
+    }
     return fmt("OK %s", SelectedTextWindowTextTemp());
 }
 
