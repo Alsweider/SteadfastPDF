@@ -8,7 +8,7 @@ import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ControlClient, HomeSelection } from "./control.ts";
 import { cmdId, makeTextPdf, pollUntil, ROOT, runStandalone, tmpPath, USE_NG } from "./util.ts";
-import { getWindowText, moveWindow } from "./winapi.ts";
+import { getWindowText, getWorkArea, moveWindow } from "./winapi.ts";
 import { killAndWait, launchControlled, sendCommand } from "./win-automation.ts";
 
 async function testHomeTitle(): Promise<void> {
@@ -65,14 +65,33 @@ async function waitHome(client: ControlClient, ok: (h: HomeSelection) => boolean
 
 async function testHomeScrollbar(): Promise<void> {
   // ng has no windows mode; its smart bar would auto-hide
-  const dir = makeAppDir("scroll", 20, USE_NG ? "Scrollbars = overlay\n" : "");
+  const nFiles = 6;
+  const dir = makeAppDir("scroll", nFiles, USE_NG ? "Scrollbars = overlay\n" : "");
   const { proc, client, frame } = await launchControlled(["-appdata", dir]);
   try {
-    moveWindow(frame, 100, 100, 700, 450);
-    await waitHome(client, (h) => h.entries === 20 && h.vbar, "no scrollbar for 20 files in a small window");
-    // tall enough for every entry: no bar
-    moveWindow(frame, 0, 0, 1900, 1400);
-    await waitHome(client, (h) => !h.vbar, "scrollbar shown with nothing to scroll");
+    const wa = getWorkArea();
+    const width = wa.right - wa.left;
+    const height = wa.bottom - wa.top;
+    const hasEntries = (h: HomeSelection) =>
+      h.entries === nFiles && h.thumbsArea[3]! > 0 && h.lastCaption[3]! > 0;
+    const lastFits = (h: HomeSelection) =>
+      h.lastCaption[1]! + h.lastCaption[3]! <= h.thumbsArea[1]! + h.thumbsArea[3]!;
+
+    moveWindow(frame, wa.left, wa.top, Math.min(560, width), Math.min(360, height));
+    await waitHome(
+      client,
+      (h) => hasEntries(h) && !lastFits(h) && h.vbar,
+      "expected the last thumbnail to overflow and a scrollbar to be shown",
+    );
+
+    // Stay within the real desktop work area. A requested size larger than
+    // the runner's display can be clamped by Windows.
+    moveWindow(frame, wa.left, wa.top, width, height);
+    await waitHome(
+      client,
+      (h) => hasEntries(h) && lastFits(h) && !h.vbar,
+      `expected all thumbnails to fit without a scrollbar in the ${width}x${height} work area`,
+    );
     await client.quit();
   } finally {
     await killAndWait(proc);
