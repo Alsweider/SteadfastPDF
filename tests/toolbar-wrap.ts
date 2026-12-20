@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { type ControlClient, ControlCommand } from "./control.ts";
 import { ROOT, runStandalone, tmpPath } from "./util.ts";
 import { killAndWait, launchControlled } from "./win-automation.ts";
-import { captureWindowToPng, findChildWindow, sleep } from "./winapi.ts";
+import { captureWindowToPng, findChildWindow, getClientRect, getWindowRect, getWorkArea, sleep } from "./winapi.ts";
 
 // wide enough for one row, and too narrow for it
 const kWideDx = 1400;
@@ -32,6 +32,10 @@ async function measure(dx: number, png: string): Promise<{ dy: number; editDy: n
     await sleep(200);
     const dy = await toolbarDy(client);
     const hwnd = findChildWindow(frame, "SUMATRA_VIRT_TOOLBAR");
+    console.log("  toolbar bounds:", JSON.stringify({
+      requestedWidth: dx, frame: getWindowRect(frame), client: getClientRect(frame), desktop: getWorkArea(),
+      toolbar: hwnd ? getWindowRect(hwnd) : null,
+    }));
     if (hwnd) {
       captureWindowToPng(hwnd, tmpPath(png));
     }

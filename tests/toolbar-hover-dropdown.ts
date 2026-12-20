@@ -19,6 +19,7 @@ import { assemblePdf, cmdId, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG }
 import {
   captureWindowToPng,
   getWorkArea,
+  getCursorPos,
   clientToScreen,
   findTopWindow,
   getWindowRect,
@@ -954,7 +955,12 @@ export async function testit(): Promise<void> {
       }
       await sleep(kQueuedMovesMs);
     }
+    console.log("  save-menu geometry before right click:", JSON.stringify({
+      requested: WINDOW_POS, frame: getWindowRect(frame), toolbar: getWindowRect(toolbar), desktop: getWorkArea(),
+      target: clientToScreen(toolbar, sx, sy), save: save3, cursor: getCursorPos(),
+    }));
     await rightClickToolbar(client, toolbar, sx, sy);
+    console.log("  save-menu immediate state:", JSON.stringify({ cursor: getCursorPos(), popup: await menuShowing(client, pid) }));
     await waitMenu(client, pid, true, "right-clicking Save did not open the drop-down before the icon click");
     if (USE_NG) {
       await ngInput(client, ["click", sx, sy, 0, 0]);
