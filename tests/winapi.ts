@@ -1912,6 +1912,19 @@ const TOUCH_FEEDBACK_NONE = 3;
 const kPointerTouchInfoSize = 144;
 let touchInjectionReady = false;
 
+function reportInjectedPointer(kind: string, x: number, y: number, flag: number, ok: boolean, penFlags = 0): boolean {
+  const err = ok ? 0 : kernel32.symbols.GetLastError();
+  if (!ok || flag === POINTER_FLAG_DOWN || flag === POINTER_FLAG_UP) {
+    const target = windowFromPoint(x, y);
+    const foreground = getForegroundWindow();
+    console.log("pointer injection:", JSON.stringify({
+      kind, x, y, flag, penFlags, ok, err, targetClass: target ? getClassName(target) : "",
+      targetPid: target ? getWindowPid(target) : 0, foregroundPid: foreground ? getWindowPid(foreground) : 0,
+    }));
+  }
+  return ok;
+}
+
 export function injectTouch(x: number, y: number, flag: number): boolean {
   if (!IS_WIN) {
     return false;
@@ -1926,7 +1939,7 @@ export function injectTouch(x: number, y: number, flag: number): boolean {
   v.setUint32(12, flag | contact, true);
   v.setInt32(32, x, true);
   v.setInt32(36, y, true);
-  return user32.symbols.InjectTouchInput(1, ptr(buf));
+  return reportInjectedPointer("touch", x, y, flag, user32.symbols.InjectTouchInput(1, ptr(buf)));
 }
 
 // Pen injection through a synthetic pointer device (Windows 10 1809+).
@@ -1979,7 +1992,8 @@ export function injectPen(x: number, y: number, flag: number, opts: PenOpts = {}
   // PEN_MASK_PRESSURE, half way
   v.setUint32(o + 100, 1, true);
   v.setUint32(o + 104, contact ? 512 : 0, true);
-  return user32.symbols.InjectSyntheticPointerInput(penDevice as unknown as number, ptr(buf), 1);
+  const ok = user32.symbols.InjectSyntheticPointerInput(penDevice as unknown as number, ptr(buf), 1);
+  return reportInjectedPointer("pen", x, y, flag, ok, penFlags);
 }
 
 // The real cursor position, in screen (physical, when this process is DPI

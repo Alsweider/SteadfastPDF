@@ -2,6 +2,7 @@
    License: GPLv3 */
 
 #include "base/Base.h"
+#include <cstdio>
 #include "base/WinDynCalls.h"
 #include "gui/Dpi.h"
 #include "base/File.h"
@@ -4284,6 +4285,10 @@ static LRESULT OnGesture(MainWindow* win, UINT msg, WPARAM wp, LPARAM lp) {
         }
 
         case GID_PAN: {
+            if (gi.dwFlags & (GF_BEGIN | GF_END)) {
+                std::fprintf(stderr, "[canvas pan] flags=%lx screen=%d,%d\n", (unsigned long)gi.dwFlags,
+                             (int)gi.ptsLocation.x, (int)gi.ptsLocation.y);
+            }
             // A single finger on the glass is a pan as far as Windows is
             // concerned, whether it moves or not, so a long press and a
             // selection-handle drag both have to be recognized from this
@@ -4597,6 +4602,10 @@ static bool OnPointerMessage(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, LP
     if (!DynGetPointerType(pointerId, &pointerType)) {
         return false;
     }
+    if (msg == WM_POINTERDOWN || msg == WM_POINTERUP) {
+        std::fprintf(stderr, "[canvas pointer] msg=%x type=%lu screen=%d,%d flags=%x\n", msg,
+                     (unsigned long)pointerType, GET_X_LPARAM(lp), GET_Y_LPARAM(lp), (unsigned)HIWORD(wp));
+    }
     if (pointerType == kSumatraPtTouch) {
         // Watch the raw contact but don't consume it: gestures (panning,
         // zooming) still have to come out of DefWindowProc. This is the only
@@ -4620,6 +4629,10 @@ static bool OnPointerMessage(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, LP
     SumatraPointerPenInfo penInfo{};
     bool eraser = DynGetPointerPenInfo && DynGetPointerPenInfo(pointerId, &penInfo) &&
                   (penInfo.penFlags & (kSumatraPenFlagInverted | kSumatraPenFlagEraser)) != 0;
+    if (msg == WM_POINTERDOWN || msg == WM_POINTERUP) {
+        std::fprintf(stderr, "[canvas pen] msg=%x penFlags=%lx client=%d,%d\n", msg,
+                     (unsigned long)penInfo.penFlags, x, y);
+    }
     if (eraser && (IsPlacingInkAnnotation(win) || IsPlacingEraser(win))) {
         WORD flags = HIWORD(wp);
         bool inContact = (flags & kSumatraPointerMessageFlagInContact) != 0;

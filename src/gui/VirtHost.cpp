@@ -2,6 +2,7 @@
    License: Simplified BSD (see COPYING.BSD) */
 
 #include "base/Base.h"
+#include <cstdio>
 
 #include "base/Win.h"
 #include "gui/Dpi.h"
@@ -85,6 +86,13 @@ static LRESULT CALLBACK WndProcVirtHost(HWND hwnd, UINT msg, WPARAM wp, LPARAM l
         host->native = nullptr;
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0);
         return DefWindowProcW(hwnd, msg, wp, lp);
+    }
+
+    // Temporary diagnostics for the file navigator's native host.
+    if (msg == WM_GESTURE || msg == 0x0246 /* WM_POINTERDOWN */ || msg == 0x0247 /* WM_POINTERUP */) {
+        WCHAR cls[128]{};
+        GetClassNameW(hwnd, cls, 128);
+        std::fprintf(stderr, "[virtual host pointer] msg=%x class=%ls flags=%x\n", msg, cls, (unsigned)HIWORD(wp));
     }
 
     // the host previously relied on whatever dpi the last window left behind
