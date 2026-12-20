@@ -8,7 +8,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, cmdId, runStandalone, tmpPath } from "./util.ts";
-import { getWindowRect, isZoomed, postMessage, sleep, WM_CLOSE, type Rect } from "./winapi.ts";
+import { getWindowRect, getWorkArea, isZoomed, postMessage, sleep, WM_CLOSE, type Rect } from "./winapi.ts";
 import { killAndWait, launchControlled, sendCommand, waitForExit } from "./win-automation.ts";
 
 const PDF = join(ROOT, "ext", "a-zlib", "zlib.3.pdf");
@@ -41,10 +41,19 @@ export async function testit(): Promise<void> {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const settingsPath = join(dir, "SumatraPDF-settings.txt");
+  // A saved window that is already off-screen can be clamped on restart.
+  // Leave room on all sides so this only checks fullscreen restoration.
+  const work = getWorkArea();
+  const workWidth = work.right - work.left;
+  const workHeight = work.bottom - work.top;
+  const width = Math.min(800, Math.floor(workWidth * 0.75));
+  const height = Math.min(600, Math.floor(workHeight * 0.75));
+  const left = work.left + Math.floor((workWidth - width) / 2);
+  const top = work.top + Math.floor((workHeight - height) / 2);
   writeFileSync(
     settingsPath,
     "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = true\nReuseInstance = false\n" +
-      "WindowState = 1\nWindowPos = 560 120 800 860\n",
+      `WindowState = 1\nWindowPos = ${left} ${top} ${width} ${height}\n`,
   );
 
   // 1: a normal window with a document, fullscreen, quit
@@ -55,6 +64,16 @@ export async function testit(): Promise<void> {
     normal = await settledRect(first.frame);
     if (isZoomed(first.frame)) {
       throw new Error("fullscreen-session-restore: the first window started maximized");
+    }
+    if (
+      normal.left < work.left ||
+      normal.top < work.top ||
+      normal.right > work.right ||
+      normal.bottom > work.bottom
+    ) {
+      throw new Error(
+        `fullscreen-session-restore: normal test window ${JSON.stringify(normal)} is outside ${JSON.stringify(work)}`,
+      );
     }
     await toggleFullscreen(first.frame);
     postMessage(first.frame, WM_CLOSE, 0, 0);
