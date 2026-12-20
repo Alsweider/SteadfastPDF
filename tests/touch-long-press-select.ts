@@ -40,9 +40,7 @@ async function wordPos(client: ControlClient, word: string): Promise<Pt> {
 }
 
 async function selectedText(client: ControlClient): Promise<string> {
-  await client.request(ControlCommand.TestInvokeCommand, ["CmdShowSelectedText"]);
-  await sleep(100);
-  const [, raw] = await client.request(ControlCommand.TestSelectedText, []);
+  const [, raw] = await client.request(ControlCommand.TestSelectedText, ["current"]);
   return String(raw ?? "")
     .replace(/^OK ?/, "")
     .trim();

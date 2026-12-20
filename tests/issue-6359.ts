@@ -9,7 +9,7 @@ import { ControlCommand, type ControlClient } from "./control.ts";
 import { IS_WIN } from "./host.ts";
 import { runStandalone, tmpPath } from "./util.ts";
 import { killAndWait, launchControlled, prepareTouchTarget, touchSwipe } from "./win-automation.ts";
-import { setProcessDpiAware, sleep } from "./winapi.ts";
+import { getForegroundWindow, setProcessDpiAware, sleep, topLevelWindowFromPoint } from "./winapi.ts";
 
 const SRC_PDF = join(import.meta.dir, "issue-3219.pdf");
 // enough files that the list scrolls
@@ -56,6 +56,8 @@ export async function testit(): Promise<void> {
 
   const { proc, client, frame } = await launchControlled([join(dir, "f000.pdf")]);
   try {
+    // Activate the document before opening the navigator, not over its list.
+    await prepareTouchTarget(proc.pid, frame);
     await client.request(ControlCommand.TestInvokeCommand, ["CmdNavigateFilesInFolder"]);
     await waitListed(client);
     const before = scrollY(await nav(client));
@@ -68,8 +70,18 @@ export async function testit(): Promise<void> {
     const [x, y, dx, dy] = m.slice(1, 5).map(Number) as [number, number, number, number];
     // finger up the middle of the list (away from the scrollbar on the right)
     const cx = x + Math.round(dx / 3);
-    await prepareTouchTarget(proc.pid, frame);
-    if (!(await touchSwipe(cx, y + Math.round(dy * 0.8), y + Math.round(dy * 0.2)))) {
+    const y0 = y + Math.round(dy * 0.8);
+    const y1 = y + Math.round(dy * 0.2);
+    const target = Number(/^OK (\d+)$/.exec(await nav(client, "window-handle"))?.[1] ?? 0);
+    const foreground = getForegroundWindow();
+    const startWindow = topLevelWindowFromPoint(cx, y0);
+    const endWindow = topLevelWindowFromPoint(cx, y1);
+    if (!target || target !== foreground || startWindow !== target || endWindow !== target) {
+      throw new Error(
+        `issue-6359: navigator not ready for swipe (target=${target}, foreground=${foreground}, hits=${startWindow},${endWindow})`,
+      );
+    }
+    if (!(await touchSwipe(cx, y0, y1))) {
       console.log("issue-6359: touch injection not available here, skipping");
       return;
     }

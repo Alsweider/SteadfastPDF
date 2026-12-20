@@ -38,11 +38,9 @@ async function wordPos(client: ControlClient, word: string): Promise<Pt> {
   return { x: Number(m[1]), y: Number(m[2]) };
 }
 
-// the selection as CmdShowSelectedText's notification shows it
+// Read the selection without opening an editor over the pen target.
 async function selectedText(client: ControlClient): Promise<string> {
-  await client.request(ControlCommand.TestInvokeCommand, ["CmdShowSelectedText"]);
-  await sleep(100);
-  const [, raw] = await client.request(ControlCommand.TestSelectedText, []);
+  const [, raw] = await client.request(ControlCommand.TestSelectedText, ["current"]);
   return String(raw ?? "")
     .replace(/^OK ?/, "")
     .trim();

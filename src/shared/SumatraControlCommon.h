@@ -412,7 +412,7 @@ TempStr DisplayModeResultTemp(Str action, int* exitCodeOut);
 TempStr WordCountResultTemp(int* exitCodeOut);
 TempStr PageInfoTextResultTemp(int* exitCodeOut);
 TempStr PageInfoBarResultTemp(int* exitCodeOut);
-TempStr SelectedTextResultTemp(int* exitCodeOut);
+TempStr SelectedTextResultTemp(int* exitCodeOut, bool current);
 TempStr TocEditBookmarkResultTemp(Str title, Str cmdName, int* exitCodeOut);
 // implemented by each app
 TempStr TocRowsResultTemp(int* exitCodeOut);

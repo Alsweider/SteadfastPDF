@@ -1272,7 +1272,7 @@ static void ExecuteControlRequest(ControlRequest* req) {
 
         case ControlCmd::TestSelectedText: {
             int exitCode = 0;
-            Str res = SelectedTextResultTemp(&exitCode);
+            Str res = SelectedTextResultTemp(&exitCode, str::Eq(StringArg(req, 0), StrL("current")));
             AppendTestResult(req, exitCode, res);
             break;
         }
