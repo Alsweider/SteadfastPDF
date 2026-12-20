@@ -1,4 +1,4 @@
-name: Classic Arabic: screen versus PrintWindow
+name: "Classic Arabic: screen versus PrintWindow"
 on:
   push:
     branches: [verify/pr31-arabic-desktop]
