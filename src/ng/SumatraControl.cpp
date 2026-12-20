@@ -2931,7 +2931,14 @@ static void ExecuteControlRequest(ControlRequest* req) {
         case ControlCmd::TestReadAloudPlaybackBar: {
             // ng: an optional "show" / "hide" (ReadAloudPlaybackBarTestTemp)
             int exitCode = 0;
-            Str res = ReadAloudPlaybackBarTestTemp(StringArg(req, 0), &exitCode);
+            Str action = StringArg(req, 0);
+            if (str::Eq(action, StrL("epub-clips"))) {
+                MainWindow* win = FirstWindow();
+                Str res = ReadAloudInspectEpubClipsTemp(win ? win->CurrentTab() : nullptr, &exitCode);
+                AppendTestResult(req, exitCode, res);
+                break;
+            }
+            Str res = ReadAloudPlaybackBarTestTemp(action, &exitCode);
             AppendTestResult(req, exitCode, res);
             break;
         }

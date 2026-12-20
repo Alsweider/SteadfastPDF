@@ -195,6 +195,7 @@ void ReadAloudPlaybackStop();
 void ReadAloudPlaybackBarDestroy(MainWindow* win);
 TempStr ReadAloudPlaybackBarStateTemp(int* exitCodeOut);
 TempStr ReadAloudNarrationStateTemp();
+TempStr ReadAloudInspectEpubClipsTemp(WindowTab*, int* exitCode);
 #if defined(SUMATRA_NG)
 TempStr ReadAloudPlaybackBarTestTemp(Str action, int* exitCodeOut);
 gpui::El* ReadAloudPlaybackBarBuild(MainWindow* win, gpui::Ctx* cx);
