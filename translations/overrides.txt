@@ -391,7 +391,7 @@ de:Neue Namen verwenden
 :filter %d annotations
 de:%d Anmerkungen filtern
 :{n} is the page number, {total} the last one
-de:{n} steht für die aktuelle Seitenzahl, {total} für die letzte.
+de:{n}: Seitenzahl; {total}: letzte Seite
 :Advanced Options...
 ar:خيارات متقدمة
 az:Əlavə seçimlər...

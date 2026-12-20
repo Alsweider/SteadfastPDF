@@ -27571,7 +27571,7 @@ uk:друк документа
 uz:hujjatni chop etish
 vn:đang in tập tin
 :{n} is the page number, {total} the last one
-de:{n} steht für die aktuelle Seitenzahl, {total} für die letzte.
+de:{n}: Seitenzahl; {total}: letzte Seite
 :↑ ↓ to navigate
 br:↑ ↓ pra navegar
 cn:按 ↑ ↓ 键进行导航
