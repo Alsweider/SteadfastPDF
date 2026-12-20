@@ -1,0 +1,61 @@
+name: PR 34 Go To menu mnemonic smoke
+on:
+  push:
+    branches: [verify/pr34-goto-mnemonics]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  screenshots:
+    name: Keyboard smoke (${{ matrix.edition }})
+    runs-on: windows-2022
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [Classic, NG]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Fetch exact PR packages
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITION: ${{ matrix.edition }}
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          $build = $null
+          for ($attempt=0; $attempt -lt 75; $attempt++) {
+            $runs = gh run list --repo Alsweider/SteadfastPDF --workflow build.yml --branch work/localize-goto-menu-access-keys --event pull_request --commit 34621fef539b38f831a47eb2a3425ee1eee1b99a --limit 5 --json databaseId,headSha | ConvertFrom-Json
+            if ($LASTEXITCODE -eq 0) { $build = $runs | Where-Object { $_.headSha -eq '34621fef539b38f831a47eb2a3425ee1eee1b99a' } | Select-Object -First 1 }
+            if ($build) {
+              gh run download $build.databaseId --repo Alsweider/SteadfastPDF --name "SteadfastPDF-${env:EDITION}-64" --dir artifacts
+              if ($LASTEXITCODE -eq 0) { break }
+            }
+            Start-Sleep -Seconds 20
+          }
+          if (!$build) { throw 'Exact PR build was not found' }
+          $zip = Get-ChildItem artifacts -File -Filter '*.zip' | Select-Object -First 1
+          if (!$zip) { throw 'Windows package missing' }
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath artifacts/package
+          $exe = Get-ChildItem artifacts/package -Recurse -Filter SteadfastPDF.exe | Select-Object -First 1
+          if (!$exe) { throw 'Package executable missing' }
+          "SUMATRA_TEST_EXE=$($exe.FullName)" >> $env:GITHUB_ENV
+      - name: Exercise Go To menu mnemonic
+        env:
+          EDITION: ${{ matrix.edition }}
+        shell: pwsh
+        run: |
+          if ($env:EDITION -eq "NG") { bun tests/adhoc-pr34-goto-mnemonics.ts -ng }
+          else { bun tests/adhoc-pr34-goto-mnemonics.ts }
+          exit $LASTEXITCODE
+      - name: Keep screenshots and dialog observations
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: pr34-goto-mnemonics-${{ matrix.edition }}
+          path: verify-pr34
+          if-no-files-found: warn
+          retention-days: 7
