@@ -74658,11 +74658,224 @@ co:Appughjà nant’à (Kbd/&) per navigà trà e vignette.
 de:Mit (Kbd/&) lässt sich über die Miniaturansichten blättern.
 tw:按 (Kbd/&) 透過縮圖進行瀏覽。
 :Press (Kbd/(Key/CmdCommandPalette)) to open [command palette](CmdCommandPalette).
+af:Druk (Kbd/(Key/CmdCommandPalette)) om [bevelportaal](CmdCommandPalette) oop te maak.
+am:Սեղմեք (Kbd/(Key/CmdCommandPalette)) [հրամանների ցանկը](CmdCommandPalette) բացելու համար։
+ar:اضغط (Kbd/(Key/CmdCommandPalette)) لفتح [لوحة الأوامر](CmdCommandPalette).
+az:[Əmr pəncərəsini](CmdCommandPalette) açmaq üçün (Kbd/(Key/CmdCommandPalette)) basın.
+bg:Натиснете (Kbd/(Key/CmdCommandPalette)), за да отворите [палитра с команди](CmdCommandPalette).
+bn:[কমান্ড প্যালেট](CmdCommandPalette) খুলতে (Kbd/(Key/CmdCommandPalette)) চাপুন।
+br:Pressione (Kbd/(Key/CmdCommandPalette)) pra abrir a [paleta de comandos](CmdCommandPalette).
+bs:Pritisnite (Kbd/(Key/CmdCommandPalette)) da otvorite [paletu komandi](CmdCommandPalette).
+by:Націсніце (Kbd/(Key/CmdCommandPalette)), каб адкрыць [палітру каманд](CmdCommandPalette).
+ca:Premeu (Kbd/(Key/CmdCommandPalette)) per obrir la [paleta d'ordres](CmdCommandPalette).
+ca-xv:Premeu (Kbd/(Key/CmdCommandPalette)) per obrir la [paleta d'ordres](CmdCommandPalette).
+cn:按 (Kbd/(Key/CmdCommandPalette)) 打开[命令面板](CmdCommandPalette)。
+co:Appughjà nant’à (Kbd/(Key/CmdCommandPalette)) per apre a [tavuletta di cumande](CmdCommandPalette).
+cy:Pwyswch (Kbd/(Key/CmdCommandPalette)) i agor [palet gorchmynion](CmdCommandPalette).
+cz:Stiskněte (Kbd/(Key/CmdCommandPalette)) pro otevření [palety příkazů](CmdCommandPalette).
 de:Mit (Kbd/(Key/CmdCommandPalette)) öffnet sich die [Befehlspalette](CmdCommandPalette).
+dk:Tryk på (Kbd/(Key/CmdCommandPalette)) for at åbne [kommandopalet](CmdCommandPalette).
+el:Πατήστε (Kbd/(Key/CmdCommandPalette)) για να ανοίξετε την [παλέτα εντολών](CmdCommandPalette).
+es:Presiona (Kbd/(Key/CmdCommandPalette)) para abrir la [paleta de comandos](CmdCommandPalette).
+et:Vajuta (Kbd/(Key/CmdCommandPalette)), et avada [käsupalett](CmdCommandPalette).
+eu:Sakatu (Kbd/(Key/CmdCommandPalette)) [komando paleta](CmdCommandPalette) irekitzeko.
+fa:برای باز کردن [پالت فرمان](CmdCommandPalette)، (Kbd/(Key/CmdCommandPalette)) را فشار دهید.
+fi:Avaa [komentovalikko](CmdCommandPalette) painamalla (Kbd/(Key/CmdCommandPalette)).
+fo:Trýst (Kbd/(Key/CmdCommandPalette)) fyri at opna [skipanarpallið](CmdCommandPalette).
+fr:Appuyez sur (Kbd/(Key/CmdCommandPalette)) pour ouvrir la [palette de commandes](CmdCommandPalette).
+fy-nl:Druk op (Kbd/(Key/CmdCommandPalette)) om [kommandopalet](CmdCommandPalette) te iepenjen.
+ga:Brúigh (Kbd/(Key/CmdCommandPalette)) chun [pailéad orduithe](CmdCommandPalette) a oscailt.
+gl:Prema (Kbd/(Key/CmdCommandPalette)) para abrir a [paleta de comandos](CmdCommandPalette).
+he:לחץ על (Kbd/(Key/CmdCommandPalette)) כדי לפתוח את [לוח הפקודות](CmdCommandPalette).
+hi:[कमांड पैलेट](CmdCommandPalette) खोलने के लिए (Kbd/(Key/CmdCommandPalette)) दबाएँ।
+hr:Pritisnite (Kbd/(Key/CmdCommandPalette)) za otvaranje [palete naredbi](CmdCommandPalette).
+hu:Nyomja meg a (Kbd/(Key/CmdCommandPalette)) billentyűt a [parancspaletta](CmdCommandPalette) megnyitásához.
+id:Tekan (Kbd/(Key/CmdCommandPalette)) untuk membuka [palet perintah](CmdCommandPalette).
+it:Premi (Kbd/(Key/CmdCommandPalette)) per aprire la [tavolozza dei comandi](CmdCommandPalette).
+ja:(Kbd/(Key/CmdCommandPalette))を押して[コマンドパレット](CmdCommandPalette)を開きます。
+jv:Pencet (Kbd/(Key/CmdCommandPalette)) kanggo mbukak [palet printah](CmdCommandPalette).
+ka:დააჭირეთ (Kbd/(Key/CmdCommandPalette)) [ბრძანებების პალიტრის](CmdCommandPalette) გასახსნელად.
+kr:(Kbd/(Key/CmdCommandPalette))를 눌러 [명령 팔레트](CmdCommandPalette)를 엽니다.
+ku:(Kbd/(Key/CmdCommandPalette)) داگرە بۆ کردنەوەی [پەڵەی فەرمانەکان](CmdCommandPalette).
+kw:Gwask (Kbd/(Key/CmdCommandPalette)) rag egery an [lien gormendyow](CmdCommandPalette).
+lt:Paspauskite (Kbd/(Key/CmdCommandPalette)), kad atidarytumėte [komandų paletę](CmdCommandPalette).
+lv:Nospiediet (Kbd/(Key/CmdCommandPalette)), lai atvērtu [komandu paleti](CmdCommandPalette).
+mk:Притисни (Kbd/(Key/CmdCommandPalette)) за да ја отвориш [палетата со команди](CmdCommandPalette).
+ml:[കമാൻഡ് പാലറ്റ്](CmdCommandPalette) തുറക്കാൻ (Kbd/(Key/CmdCommandPalette)) അമർത്തുക.
+mm:[command palette](CmdCommandPalette) ကိုဖွင့်ရန် (Kbd/(Key/CmdCommandPalette)) ကိုနှိပ်ပါ။
+my:Tekan (Kbd/(Key/CmdCommandPalette)) untuk membuka [palet arahan](CmdCommandPalette).
+ne:[आदेश प्यालेट](CmdCommandPalette) खोल्न (Kbd/(Key/CmdCommandPalette)) थिच्नुहोस्।
+nl:Druk op (Kbd/(Key/CmdCommandPalette)) om het [opdrachtenpalet](CmdCommandPalette) te openen.
+nn:Trykk (Kbd/(Key/CmdCommandPalette)) for å opne [kommandopalett](CmdCommandPalette).
+no:Trykk (Kbd/(Key/CmdCommandPalette)) for å åpne [kommandopalett](CmdCommandPalette).
+pa:[ਕਮਾਂਡ ਪੈਲੇਟ](CmdCommandPalette) ਖੋਲ੍ਹਣ ਲਈ (Kbd/(Key/CmdCommandPalette)) ਦਬਾਓ।
+pl:Naciśnij (Kbd/(Key/CmdCommandPalette)), aby otworzyć [paletę poleceń](CmdCommandPalette).
+pt:Prima (Kbd/(Key/CmdCommandPalette)) para abrir a [paleta de comandos](CmdCommandPalette).
+ro:Apasă (Kbd/(Key/CmdCommandPalette)) pentru a deschide [paleta de comenzi](CmdCommandPalette).
+ru:Нажмите (Kbd/(Key/CmdCommandPalette)), чтобы открыть [палитру команд](CmdCommandPalette).
+sat:[ᱠᱚᱢᱟᱸᱰ ᱯᱟᱞᱮᱴ](CmdCommandPalette) ᱡᱷᱤᱡᱽ ᱞᱟᱹᱜᱤᱫ (Kbd/(Key/CmdCommandPalette)) ᱫᱚᱵᱟᱹᱣ ᱢᱮ᱾
+si:[විධාන පුවරුව](CmdCommandPalette) විවෘත කිරීමට (Kbd/(Key/CmdCommandPalette)) ඔබන්න.
+sk:Stlačte (Kbd/(Key/CmdCommandPalette)) na otvorenie [palety príkazov](CmdCommandPalette).
+sl:Pritisnite (Kbd/(Key/CmdCommandPalette)) za odprtje [palete ukazov](CmdCommandPalette).
+sn:Dzvanya (Kbd/(Key/CmdCommandPalette)) kuti uvhure [command palette](CmdCommandPalette).
+sp-rs:Pritisnite (Kbd/(Key/CmdCommandPalette)) da otvorite [paletu komandi](CmdCommandPalette).
+sq:Shtyp (Kbd/(Key/CmdCommandPalette)) për të hapur [paletën e komandave](CmdCommandPalette).
+sr-rs:Притисните (Kbd/(Key/CmdCommandPalette)) да бисте отворили [палету команди](CmdCommandPalette).
+sv:Tryck på (Kbd/(Key/CmdCommandPalette)) för att öppna [kommandopaletten](CmdCommandPalette).
+ta:[கட்டளை தட்டைத்](CmdCommandPalette) திறக்க (Kbd/(Key/CmdCommandPalette)) அழுத்தவும்.
+th:กด (Kbd/(Key/CmdCommandPalette)) เพื่อเปิด[จานคำสั่ง](CmdCommandPalette)
+tl:Pindutin ang (Kbd/(Key/CmdCommandPalette)) upang buksan ang [command palette](CmdCommandPalette).
+tr:[Komut paletini](CmdCommandPalette) açmak için (Kbd/(Key/CmdCommandPalette)) tuşuna basın.
+tw:按下 (Kbd/(Key/CmdCommandPalette)) 以開啟[命令面板](CmdCommandPalette)。
+uk:Натисніть (Kbd/(Key/CmdCommandPalette)), щоб відкрити [палітру команд](CmdCommandPalette).
+uz:[Buyruqlar panelini](CmdCommandPalette) ochish uchun (Kbd/(Key/CmdCommandPalette)) tugmasini bosing.
+vn:Nhấn (Kbd/(Key/CmdCommandPalette)) để mở [bảng lệnh](CmdCommandPalette).
 :Press (Kbd/(Key/CmdToggleAutomaticallyScroll)) to [scroll automatically](Help/Scrolling-and-zooming#scroll-automatically).
+af:Druk (Kbd/(Key/CmdToggleAutomaticallyScroll)) om [outomaties te rol](Help/Scrolling-and-zooming#scroll-automatically).
+am:Սեղմեք (Kbd/(Key/CmdToggleAutomaticallyScroll))՝ [ինքնաշխատ ոլորելու](Help/Scrolling-and-zooming#scroll-automatically) համար:
+ar:اضغط (Kbd/(Key/CmdToggleAutomaticallyScroll)) إلى [التمرير تلقائيًا](Help/Scrolling-and-zooming#scroll-automatically).
+az:[Avtomatik sürüşdürmək](Help/Scrolling-and-zooming#scroll-automatically) üçün (Kbd/(Key/CmdToggleAutomaticallyScroll)) düyməsini basın.
+bg:Натиснете (Kbd/(Key/CmdToggleAutomaticallyScroll)), за да [превъртате автоматично](Help/Scrolling-and-zooming#scroll-automatically).
+bn:[স্বয়ংক্রিয়ভাবে স্ক্রোল](Help/Scrolling-and-zooming#scroll-automatically) করতে (Kbd/(Key/CmdToggleAutomaticallyScroll)) চাপুন।
+br:Pressione (Kbd/(Key/CmdToggleAutomaticallyScroll)) pra [rolar automaticamente](Help/Scrolling-and-zooming#scroll-automatically).
+bs:Pritisnite (Kbd/(Key/CmdToggleAutomaticallyScroll)) za [automatsko pomicanje](Help/Scrolling-and-zooming#scroll-automatically).
+by:Націсніце (Kbd/(Key/CmdToggleAutomaticallyScroll)), каб [пракручваць аўтаматычна](Help/Scrolling-and-zooming#scroll-automatically).
+ca:Premeu (Kbd/(Key/CmdToggleAutomaticallyScroll)) per [desplaçar-vos automàticament](Help/Scrolling-and-zooming#scroll-automatically).
+ca-xv:Premeu (Kbd/(Key/CmdToggleAutomaticallyScroll)) per a [desplaçar automàticament](Help/Scrolling-and-zooming#scroll-automatically).
+cn:按 (Kbd/(Key/CmdToggleAutomaticallyScroll)) [自动滚动](Help/Scrolling-and-zooming#scroll-automatically)。
+co:Appughjà nant’à (Kbd/(Key/CmdToggleAutomaticallyScroll)) per [fà sfilà autumaticamente](Help/Scrolling-and-zooming#scroll-automatically).
+cy:Pwyswch (Kbd/(Key/CmdToggleAutomaticallyScroll)) i [sgrolio'n awtomatig](Help/Scrolling-and-zooming#scroll-automatically).
+cz:Stiskněte (Kbd/(Key/CmdToggleAutomaticallyScroll)) pro [automatické posouvání](Help/Scrolling-and-zooming#scroll-automatically).
 de:Mit (Kbd/(Key/CmdToggleAutomaticallyScroll)) beginnt der [automatische Bildlauf](Help/Scrolling-and-zooming#scroll-automatically).
+dk:Tryk (Kbd/(Key/CmdToggleAutomaticallyScroll)) for at [rulle automatisk](Help/Scrolling-and-zooming#scroll-automatically).
+el:Πατήστε (Kbd/(Key/CmdToggleAutomaticallyScroll)) για [αυτόματη κύλιση](Help/Scrolling-and-zooming#scroll-automatically).
+es:Presiona (Kbd/(Key/CmdToggleAutomaticallyScroll)) para [desplazarse automáticamente](Help/Scrolling-and-zooming#scroll-automatically).
+et:Vajutage (Kbd/(Key/CmdToggleAutomaticallyScroll)), et [automaatselt kerida](Help/Scrolling-and-zooming#scroll-automatically).
+eu:Sakatu (Kbd/(Key/CmdToggleAutomaticallyScroll)) [automatikoki korritzeko](Help/Scrolling-and-zooming#scroll-automatically).
+fa:(Kbd/(Key/CmdToggleAutomaticallyScroll)) را فشار دهید تا [به صورت خودکار پیمایش کنید](Help/Scrolling-and-zooming#scroll-automatically).
+fi:Paina (Kbd/(Key/CmdToggleAutomaticallyScroll)) [vierittääksesi automaattisesti](Help/Scrolling-and-zooming#scroll-automatically).
+fo:Trýst (Kbd/(Key/CmdToggleAutomaticallyScroll)) fyri at [rulla sjálvvirkandi](Help/Scrolling-and-zooming#scroll-automatically).
+fr:Appuyez sur (Kbd/(Key/CmdToggleAutomaticallyScroll)) pour [faire défiler automatiquement](Help/Scrolling-and-zooming#scroll-automatically).
+fy-nl:Druk op (Kbd/(Key/CmdToggleAutomaticallyScroll)) om [automatysk te blêdzjen](Help/Scrolling-and-zooming#scroll-automatically).
+ga:Brúigh (Kbd/(Key/CmdToggleAutomaticallyScroll)) chun [scrollú go huathoibríoch](Help/Scrolling-and-zooming#scroll-automatically).
+gl:Prema (Kbd/(Key/CmdToggleAutomaticallyScroll)) para [desprazar automaticamente](Help/Scrolling-and-zooming#scroll-automatically).
+he:לחץ (Kbd/(Key/CmdToggleAutomaticallyScroll)) כדי [לגלול אוטומטית](Help/Scrolling-and-zooming#scroll-automatically).
+hi:[स्वचालित रूप से स्क्रॉल करने](Help/Scrolling-and-zooming#scroll-automatically) के लिए (Kbd/(Key/CmdToggleAutomaticallyScroll)) दबाएं।
+hr:Pritisnite (Kbd/(Key/CmdToggleAutomaticallyScroll)) za [automatsko pomicanje](Help/Scrolling-and-zooming#scroll-automatically).
+hu:Nyomja meg a (Kbd/(Key/CmdToggleAutomaticallyScroll)) billentyűt az [automatikus görgetéshez](Help/Scrolling-and-zooming#scroll-automatically).
+id:Tekan (Kbd/(Key/CmdToggleAutomaticallyScroll)) untuk [gulir secara otomatis](Help/Scrolling-and-zooming#scroll-automatically).
+it:Premi (Kbd/(Key/CmdToggleAutomaticallyScroll)) per [scorrere automaticamente](Help/Scrolling-and-zooming#scroll-automatically).
+ja:[自動スクロール](Help/Scrolling-and-zooming#scroll-automatically)するには (Kbd/(Key/CmdToggleAutomaticallyScroll)) を押してください。
+jv:Pencet (Kbd/(Key/CmdToggleAutomaticallyScroll)) kanggo [gulung kanthi otomatis](Help/Scrolling-and-zooming#scroll-automatically).
+ka:დააჭირეთ (Kbd/(Key/CmdToggleAutomaticallyScroll)) [ავტომატური გადაადგილებისთვის](Help/Scrolling-and-zooming#scroll-automatically).
+kr:(Kbd/(Key/CmdToggleAutomaticallyScroll))를 눌러 [자동으로 스크롤](Help/Scrolling-and-zooming#scroll-automatically)하세요.
+ku:دەستی لەسەر (Kbd/(Key/CmdToggleAutomaticallyScroll)) دابنێ بۆ [خشاندنی خۆکار](Help/Scrolling-and-zooming#scroll-automatically).
+kw:Gwask (Kbd/(Key/CmdToggleAutomaticallyScroll)) dhe [gorransya yn awtomatek](Help/Scrolling-and-zooming#scroll-automatically).
+lt:Paspauskite (Kbd/(Key/CmdToggleAutomaticallyScroll)), kad [automatiškai slinkti](Help/Scrolling-and-zooming#scroll-automatically).
+lv:Nospiediet (Kbd/(Key/CmdToggleAutomaticallyScroll)), lai [ritinātu automātiski](Help/Scrolling-and-zooming#scroll-automatically).
+mk:Притиснете (Kbd/(Key/CmdToggleAutomaticallyScroll)) за да [лизгате автоматски](Help/Scrolling-and-zooming#scroll-automatically).
+ml:[സ്വയമേവ സ്ക്രോൾ ചെയ്യാൻ](Help/Scrolling-and-zooming#scroll-automatically) (Kbd/(Key/CmdToggleAutomaticallyScroll)) അമർത്തുക.
+mm:[အလိုအလျောက် လှိမ့်ရန်](Help/Scrolling-and-zooming#scroll-automatically) (Kbd/(Key/CmdToggleAutomaticallyScroll)) ကို နှိပ်ပါ။
+my:Tekan (Kbd/(Key/CmdToggleAutomaticallyScroll)) untuk [tatal secara automatik](Help/Scrolling-and-zooming#scroll-automatically).
+ne:[स्वचालित रूपमा स्क्रोल गर्न](Help/Scrolling-and-zooming#scroll-automatically) (Kbd/(Key/CmdToggleAutomaticallyScroll)) थिच्नुहोस्।
+nl:Druk op (Kbd/(Key/CmdToggleAutomaticallyScroll)) om [automatisch te scrollen](Help/Scrolling-and-zooming#scroll-automatically).
+nn:Trykk (Kbd/(Key/CmdToggleAutomaticallyScroll)) for å [rulle automatisk](Help/Scrolling-and-zooming#scroll-automatically).
+no:Trykk (Kbd/(Key/CmdToggleAutomaticallyScroll)) for å [rulle automatisk](Help/Scrolling-and-zooming#scroll-automatically).
+pa:[ਆਟੋਮੈਟਿਕਲੀ ਸਕ੍ਰੋਲ](Help/Scrolling-and-zooming#scroll-automatically) ਕਰਨ ਲਈ (Kbd/(Key/CmdToggleAutomaticallyScroll)) ਦਬਾਓ।
+pl:Naciśnij (Kbd/(Key/CmdToggleAutomaticallyScroll)), aby [przewijać automatycznie](Help/Scrolling-and-zooming#scroll-automatically).
+pt:Prima (Kbd/(Key/CmdToggleAutomaticallyScroll)) para [deslocar automaticamente](Help/Scrolling-and-zooming#scroll-automatically).
+ro:Apăsați (Kbd/(Key/CmdToggleAutomaticallyScroll)) pentru a [derula automat](Help/Scrolling-and-zooming#scroll-automatically).
+ru:Нажмите (Kbd/(Key/CmdToggleAutomaticallyScroll)) для [автоматической прокрутки](Help/Scrolling-and-zooming#scroll-automatically).
+sat:[ᱟᱡ ᱛᱮᱜᱮ ᱥᱠᱨᱚᱞ](Help/Scrolling-and-zooming#scroll-automatically) ᱞᱟᱹᱜᱤᱫ (Kbd/(Key/CmdToggleAutomaticallyScroll)) ᱫᱟᱵᱟᱣ ᱢᱮ᱾
+si:[ස්වයංක්‍රීයව අනුචලනය කිරීමට](Help/Scrolling-and-zooming#scroll-automatically) (Kbd/(Key/CmdToggleAutomaticallyScroll)) ඔබන්න.
+sk:Stlačte (Kbd/(Key/CmdToggleAutomaticallyScroll)) pre [automatické posúvanie](Help/Scrolling-and-zooming#scroll-automatically).
+sl:Pritisnite (Kbd/(Key/CmdToggleAutomaticallyScroll)) za [samodejno pomikanje](Help/Scrolling-and-zooming#scroll-automatically).
+sn:Dzvanya (Kbd/(Key/CmdToggleAutomaticallyScroll)) kuti [uskorocha otomatiki](Help/Scrolling-and-zooming#scroll-automatically).
+sp-rs:Pritisnite (Kbd/(Key/CmdToggleAutomaticallyScroll)) da biste [automatski pomerali prikaz](Help/Scrolling-and-zooming#scroll-automatically).
+sq:Shtyp (Kbd/(Key/CmdToggleAutomaticallyScroll)) për të [lëvizur automatikisht](Help/Scrolling-and-zooming#scroll-automatically).
+sr-rs:Притисните (Kbd/(Key/CmdToggleAutomaticallyScroll)) да бисте [аутоматски скроловали](Help/Scrolling-and-zooming#scroll-automatically).
+sv:Tryck (Kbd/(Key/CmdToggleAutomaticallyScroll)) för att [scrolla automatiskt](Help/Scrolling-and-zooming#scroll-automatically).
+ta:[தானாக உருட்ட](Help/Scrolling-and-zooming#scroll-automatically) (Kbd/(Key/CmdToggleAutomaticallyScroll)) ஐ அழுத்தவும்.
+th:กด (Kbd/(Key/CmdToggleAutomaticallyScroll)) เพื่อ[เลื่อนโดยอัตโนมัติ](Help/Scrolling-and-zooming#scroll-automatically)
+tl:Pindutin ang (Kbd/(Key/CmdToggleAutomaticallyScroll)) upang [mag-scroll nang awtomatiko](Help/Scrolling-and-zooming#scroll-automatically).
+tr:[Otomatik kaydırma](Help/Scrolling-and-zooming#scroll-automatically) için (Kbd/(Key/CmdToggleAutomaticallyScroll)) tuşuna basın.
+tw:按 (Kbd/(Key/CmdToggleAutomaticallyScroll)) [自動捲動](Help/Scrolling-and-zooming#scroll-automatically)。
+uk:Натисніть (Kbd/(Key/CmdToggleAutomaticallyScroll)), щоб [прокручувати автоматично](Help/Scrolling-and-zooming#scroll-automatically).
+uz:[Avtomatik aylantirish](Help/Scrolling-and-zooming#scroll-automatically) uchun (Kbd/(Key/CmdToggleAutomaticallyScroll)) bosing.
+vn:Nhấn (Kbd/(Key/CmdToggleAutomaticallyScroll)) để [cuộn tự động](Help/Scrolling-and-zooming#scroll-automatically).
 :Press (Kbd/=) to [change a setting](CmdQuickEditSettings) without opening Advanced Settings.
+af:Druk (Kbd/=) om ['n instelling te verander](CmdQuickEditSettings) sonder om Gevorderde Instellings oop te maak.
+am:Սեղմեք (Kbd/=)՝ [կարգավորումը փոխելու](CmdQuickEditSettings) համար՝ առանց Ընդլայնված կարգավորումներ բացելու:
+ar:اضغط (Kbd/=) إلى [تغيير إعداد](CmdQuickEditSettings) بدون فتح الإعدادات المتقدمة.
+az:Qabaqcıl Parametrləri açmadan [parametri dəyişmək](CmdQuickEditSettings) üçün (Kbd/=) düyməsini basın.
+bg:Натиснете (Kbd/=), за да [промените настройка](CmdQuickEditSettings) без да отваряте Разширени настройки.
+bn:উন্নত সেটিংস না খুলেই [একটি সেটিং পরিবর্তন](CmdQuickEditSettings) করতে (Kbd/=) চাপুন।
+br:Pressione (Kbd/=) pra [mudar uma configuração](CmdQuickEditSettings) sem abrir Configurações Avançadas.
+bs:Pritisnite (Kbd/=) da [promijenite postavku](CmdQuickEditSettings) bez otvaranja naprednih postavki.
+by:Націсніце (Kbd/=), каб [змяніць налады](CmdQuickEditSettings) без адкрыцця пашыраных налад.
+ca:Premeu (Kbd/=) per [canviar una configuració](CmdQuickEditSettings) sense obrir Configuració avançada.
+ca-xv:Premeu (Kbd/=) per a [canviar una configuració](CmdQuickEditSettings) sense obrir Configuració avançada.
+cn:按 (Kbd/=) 可以在不打开高级设置的情况下[更改设置](CmdQuickEditSettings)。
+co:Appughjà nant’à (Kbd/=) per [cambià un parametru](CmdQuickEditSettings) senza apre i Parametri d’espertu.
+cy:Pwyswch (Kbd/=) i [newid gosodiad](CmdQuickEditSettings) heb agor Gosodiadau Uwch.
+cz:Stiskněte (Kbd/=) pro [změnu nastavení](CmdQuickEditSettings) bez otevření pokročilých nastavení.
 de:Mit (Kbd/=) lässt sich [eine Einstellung ändern](CmdQuickEditSettings), ohne die erweiterten Einstellungen zu öffnen.
+dk:Tryk (Kbd/=) for at [ændre en indstilling](CmdQuickEditSettings) uden at åbne Avancerede indstillinger.
+el:Πατήστε (Kbd/=) για να [αλλάξετε μια ρύθμιση](CmdQuickEditSettings) χωρίς να ανοίξετε τις Προηγμένες Ρυθμίσεις.
+es:Presiona (Kbd/=) para [cambiar una configuración](CmdQuickEditSettings) sin abrir Configuración avanzada.
+et:Vajutage (Kbd/=), et [muuta seadet](CmdQuickEditSettings) avamata täpsemaid seadeid.
+eu:Sakatu (Kbd/=) [ezarpen bat aldatzeko](CmdQuickEditSettings) Ezarpen aurreratuak ireki gabe.
+fa:(Kbd/=) را فشار دهید تا بدون باز کردن تنظیمات پیشرفته، [یک تنظیم را تغییر دهید](CmdQuickEditSettings).
+fi:Paina (Kbd/=) [muuttaaksesi asetusta](CmdQuickEditSettings) avaamatta lisäasetuksia.
+fo:Trýst (Kbd/=) fyri at [broyta eina innstilling](CmdQuickEditSettings) uttan at opna Víðkaðar innstillingar.
+fr:Appuyez sur (Kbd/=) pour [modifier un paramètre](CmdQuickEditSettings) sans ouvrir les paramètres avancés.
+fy-nl:Druk op (Kbd/=) om [in ynstelling te wizigjen](CmdQuickEditSettings) sûnder Avansearre ynstellingen te iepenjen.
+ga:Brúigh (Kbd/=) chun [socrú a athrú](CmdQuickEditSettings) gan Ardsocruithe a oscailt.
+gl:Prema (Kbd/=) para [cambiar unha configuración](CmdQuickEditSettings) sen abrir Configuración avanzada.
+he:לחץ (Kbd/=) כדי [לשנות הגדרה](CmdQuickEditSettings) מבלי לפתוח הגדרות מתקדמות.
+hi:एडवांस्ड सेटिंग्स खोले बिना [सेटिंग बदलने](CmdQuickEditSettings) के लिए (Kbd/=) दबाएं।
+hr:Pritisnite (Kbd/=) za [promjenu postavke](CmdQuickEditSettings) bez otvaranja naprednih postavki.
+hu:Nyomja meg a (Kbd/=) billentyűt egy [beállítás módosításához](CmdQuickEditSettings) a Speciális beállítások megnyitása nélkül.
+id:Tekan (Kbd/=) untuk [mengubah pengaturan](CmdQuickEditSettings) tanpa membuka Pengaturan Lanjutan.
+it:Premi (Kbd/=) per [modificare un'impostazione](CmdQuickEditSettings) senza aprire le Impostazioni Avanzate.
+ja:詳細設定を開かずに[設定を変更](CmdQuickEditSettings)するには (Kbd/=) を押してください。
+jv:Pencet (Kbd/=) kanggo [ngganti setelan](CmdQuickEditSettings) tanpa mbukak Setelan Lanjutan.
+ka:დააჭირეთ (Kbd/=) [პარამეტრის შესაცვლელად](CmdQuickEditSettings) დამატებითი პარამეტრების გახსნის გარეშე.
+kr:(Kbd/=)를 눌러 고급 설정을 열지 않고 [설정 변경](CmdQuickEditSettings)하세요.
+ku:دەستی لەسەر (Kbd/=) دابنێ بۆ [گۆڕینی ڕێکخستنێک](CmdQuickEditSettings) بەبێ کردنەوەی ڕێکخستنە پێشکەوتووەکان.
+kw:Gwask (Kbd/=) dhe [janjya settans](CmdQuickEditSettings) heb ygeri Settansow Avonsys.
+lt:Paspauskite (Kbd/=), kad [pakeistumėte nustatymą](CmdQuickEditSettings) neatidarę išplėstinių nustatymų.
+lv:Nospiediet (Kbd/=), lai [mainītu iestatījumu](CmdQuickEditSettings), neatverot Papildu iestatījumus.
+mk:Притиснете (Kbd/=) за да [промените поставка](CmdQuickEditSettings) без да отворате Напредни поставки.
+ml:വിപുലമായ ക്രമീകരണങ്ങൾ തുറക്കാതെ [ഒരു ക്രമീകരണം മാറ്റാൻ](CmdQuickEditSettings) (Kbd/=) അമർത്തുക.
+mm:Advanced Settings မဖွင့်ဘဲ [ချိန်ညှိမှုတစ်ခုကို ပြောင်းလဲရန်](CmdQuickEditSettings) (Kbd/=) ကို နှိပ်ပါ။
+my:Tekan (Kbd/=) untuk [tukar tetapan](CmdQuickEditSettings) tanpa membuka Tetapan Lanjutan.
+ne:उन्नत सेटिङहरू नखोलिकन [सेटिङ परिवर्तन गर्न](CmdQuickEditSettings) (Kbd/=) थिच्नुहोस्।
+nl:Druk op (Kbd/=) om [een instelling te wijzigen](CmdQuickEditSettings) zonder Geavanceerde instellingen te openen.
+nn:Trykk (Kbd/=) for å [endre ei innstilling](CmdQuickEditSettings) utan å opne Avanserte innstillingar.
+no:Trykk (Kbd/=) for å [endre en innstilling](CmdQuickEditSettings) uten å åpne Avanserte innstillinger.
+pa:ਐਡਵਾਂਸਡ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੇ ਬਿਨਾਂ [ਇੱਕ ਸੈਟਿੰਗ ਬਦਲਣ](CmdQuickEditSettings) ਲਈ (Kbd/=) ਦਬਾਓ।
+pl:Naciśnij (Kbd/=), aby [zmienić ustawienie](CmdQuickEditSettings) bez otwierania Ustawień zaawansowanych.
+pt:Prima (Kbd/=) para [alterar uma definição](CmdQuickEditSettings) sem abrir Definições Avançadas.
+ro:Apăsați (Kbd/=) pentru a [modifica o setare](CmdQuickEditSettings) fără a deschide Setări avansate.
+ru:Нажмите (Kbd/=) чтобы [изменить настройку](CmdQuickEditSettings) без открытия расширенных настроек.
+sat:ᱮᱰᱵᱷᱟᱱᱥᱰ ᱥᱮᱴᱤᱝᱥ ᱵᱟᱝ ᱡᱷᱤᱡᱽ ᱠᱟᱛᱮ [ᱢᱤᱫ ᱥᱮᱴᱤᱝ ᱵᱚᱫᱚᱞ](CmdQuickEditSettings) ᱞᱟᱹᱜᱤᱫ (Kbd/=) ᱫᱟᱵᱟᱣ ᱢᱮ᱾
+si:උසස් සැකසීම් විවෘත නොකර [සැකසීමක් වෙනස් කිරීමට](CmdQuickEditSettings) (Kbd/=) ඔබන්න.
+sk:Stlačte (Kbd/=) pre [zmenu nastavenia](CmdQuickEditSettings) bez otvárania pokročilých nastavení.
+sl:Pritisnite (Kbd/=) za [spremembo nastavitve](CmdQuickEditSettings) brez odpiranja naprednih nastavitev.
+sn:Dzvanya (Kbd/=) kuti [ushandure chimiro](CmdQuickEditSettings) usina kuvhura Advanced Settings.
+sp-rs:Pritisnite (Kbd/=) da biste [promenili podešavanje](CmdQuickEditSettings) bez otvaranja naprednih podešavanja.
+sq:Shtyp (Kbd/=) për të [ndryshuar një cilësim](CmdQuickEditSettings) pa hapur Cilësimet e Avancuara.
+sr-rs:Притисните (Kbd/=) да бисте [променили подешавање](CmdQuickEditSettings) без отварања Напредних подешавања.
+sv:Tryck (Kbd/=) för att [ändra en inställning](CmdQuickEditSettings) utan att öppna Avancerade inställningar.
+ta:மேம்பட்ட அமைப்புகளைத் திறக்காமல் [அமைப்பை மாற்ற](CmdQuickEditSettings) (Kbd/=) ஐ அழுத்தவும்.
+th:กด (Kbd/=) เพื่อ[เปลี่ยนการตั้งค่า](CmdQuickEditSettings)โดยไม่ต้องเปิดการตั้งค่าขั้นสูง
+tl:Pindutin ang (Kbd/=) upang [baguhin ang setting](CmdQuickEditSettings) nang hindi binubuksan ang Advanced Settings.
+tr:Gelişmiş Ayarlar'ı açmadan [bir ayarı değiştirmek](CmdQuickEditSettings) için (Kbd/=) tuşuna basın.
+tw:按 (Kbd/=) [變更設定](CmdQuickEditSettings)而無需開啟進階設定。
+uk:Натисніть (Kbd/=), щоб [змінити налаштування](CmdQuickEditSettings) без відкриття розширених налаштувань.
+uz:Kengaytirilgan sozlamalarni ochmasdan [sozlamani o'zgartirish](CmdQuickEditSettings) uchun (Kbd/=) bosing.
+vn:Nhấn (Kbd/=) để [thay đổi cài đặt](CmdQuickEditSettings) mà không cần mở Cài đặt Nâng cao.
 :Press (Kbd/@) to quickly switch between tabs.
 af:Druk (Kbd/@) om vinnig tussen oortjies te wissel.
 am:Սեղմեք (Kbd/@)՝ ներդիրների միջև արագ անցնելու համար:
@@ -112403,61 +112616,1978 @@ uk:Так
 uz:Ha
 vn:Có
 :You can [bookmark pages as favorites](Help/Managing-favorites).
+af:Jy kan [bladsye as gunstelinge boekmerk](Help/Managing-favorites).
+am:Դուք կարող եք [էջերը որպես ընտրյալներ նշանակել](Help/Managing-favorites)։
+ar:يمكنك [وضع إشارة مرجعية على الصفحات كمفضلة](Help/Managing-favorites).
+az:Siz [səhifələri sevimlilər kimi əlfəcin edə bilərsiniz](Help/Managing-favorites).
+bg:Можете да [добавяте страници като любими](Help/Managing-favorites).
+bn:আপনি [পছন্দের হিসেবে পৃষ্ঠা বুকমার্ক করতে পারেন](Help/Managing-favorites)।
+br:Você pode [adicionar as páginas aos favoritos](Help/Managing-favorites).
+bs:Možete [dodati stranice kao favorite](Help/Managing-favorites).
+by:Вы можаце [дадаць старонкі ў абранае](Help/Managing-favorites).
+ca:Podeu [afegir pàgines com a preferides](Help/Managing-favorites).
+ca-xv:Podeu [marcar pàgines com a favorites](Help/Managing-favorites).
+cn:您可以[将页面添加为收藏](Help/Managing-favorites)。
+co:Si pò [indettà e pagine cum’è favurite](Help/Managing-favorites).
+cy:Gallwch [nodi tudalennau fel ffefrynnau](Help/Managing-favorites).
+cz:Můžete si [uložit stránky jako oblíbené](Help/Managing-favorites).
 de:Einzelne Seiten lassen sich [als Favoriten speichern](Help/Managing-favorites).
+dk:Du kan [bogmærke sider som favoritter](Help/Managing-favorites).
+el:Μπορείτε να [αποθηκεύσετε σελίδες ως αγαπημένες](Help/Managing-favorites).
+es:Puedes [guardar páginas como favoritas](Help/Managing-favorites).
+et:Võid [lisada lehti lemmikutesse](Help/Managing-favorites).
+eu:[Orrialdeak gogoko gisa laster-marka ditzakezu](Help/Managing-favorites).
+fa:شما می‌توانید [صفحات را به عنوان مورد علاقه نشانک‌گذاری کنید](Help/Managing-favorites).
+fi:Voit [tallentaa sivuja suosikkeihin](Help/Managing-favorites).
+fo:Tú kanst [bókamerkja síður sum yndisíður](Help/Managing-favorites).
+fr:Vous pouvez [ajouter des pages aux favoris](Help/Managing-favorites).
+fy-nl:Jo kinne [siden as favoriten blêdwizer meitsje](Help/Managing-favorites).
+ga:Is féidir leat [leathanaigh a chur mar leabharmharcanna ceanán](Help/Managing-favorites).
+gl:Pode [marcar páxinas como favoritas](Help/Managing-favorites).
+he:אתה יכול [לסמן דפים כמועדפים](Help/Managing-favorites).
+hi:आप [पृष्ठों को पसंदीदा के रूप में बुकमार्क कर सकते हैं](Help/Managing-favorites)।
+hr:Možete [označiti stranice kao favorite](Help/Managing-favorites).
+hu:[Kedvencként könyvjelzőzheti az oldalakat](Help/Managing-favorites).
+id:Anda dapat [menandai halaman sebagai favorit](Help/Managing-favorites).
+it:Puoi [aggiungere pagine ai preferiti](Help/Managing-favorites).
+ja:[ページをお気に入りとしてブックマーク](Help/Managing-favorites)できます。
+jv:Sampeyan bisa [nandhani kaca minangka favorit](Help/Managing-favorites).
+ka:შეგიძლიათ [გვერდები ფავორიტებში დაამატოთ](Help/Managing-favorites).
+kr:[페이지를 즐겨찾기로 북마크](Help/Managing-favorites)할 수 있습니다.
+ku:دەتوانیت [پەڕەکان وەک دڵخوازەکان نیشانە بکەیت](Help/Managing-favorites).
+kw:Ty a yll [merkya folennow avel re wovyn](Help/Managing-favorites).
+lt:Galite [pažymėti puslapius kaip mėgstamiausius](Help/Managing-favorites).
+lv:Jūs varat [pievienot lapas grāmatzīmēm kā izlases](Help/Managing-favorites).
+mk:Можеш да [зачуваш страници како омилени](Help/Managing-favorites).
+ml:നിങ്ങൾക്ക് [പേജുകൾ പ്രിയങ്കരങ്ങളായി ബുക്ക്മാർക്ക് ചെയ്യാം](Help/Managing-favorites).
+mm:သင်သည် [စာမျက်နှာများကို အနှစ်သက်ဆုံးများအဖြစ် စာညှပ်တပ်](Help/Managing-favorites)နိုင်သည်။
+my:Anda boleh [menanda halaman sebagai kegemaran](Help/Managing-favorites).
+ne:तपाईं [पृष्ठहरूलाई मनपर्नेमा बुकमार्क गर्न सक्नुहुन्छ](Help/Managing-favorites)।
+nl:U kunt [pagina's als favorieten markeren](Help/Managing-favorites).
+nn:Du kan [bokmerkje sider som favorittar](Help/Managing-favorites).
+no:Du kan [legge til sider som favoritter](Help/Managing-favorites).
+pa:ਤੁਸੀਂ [ਪੰਨਿਆਂ ਨੂੰ ਮਨਪਸੰਦ ਵਜੋਂ ਬੁੱਕਮਾਰਕ ਕਰ](Help/Managing-favorites) ਸਕਦੇ ਹੋ।
+pl:Możesz [dodawać strony do ulubionych](Help/Managing-favorites).
+pt:Pode [adicionar páginas como favoritos](Help/Managing-favorites).
+ro:Poți [adăuga pagini ca favorite](Help/Managing-favorites).
+ru:Вы можете [добавлять страницы в избранное](Help/Managing-favorites).
+sat:ᱟᱢ [ᱥᱟᱦᱴᱟ ᱠᱚ ᱞᱮᱠᱟᱛᱮ ᱥᱟᱦᱴᱟᱠᱚ ᱵᱩᱠᱢᱟᱨᱠ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ](Help/Managing-favorites)᱾
+si:ඔබට [පිටු ප්‍රියතමයන් ලෙස පිටු සලකුණු කළ හැක](Help/Managing-favorites).
+sk:Môžete si [uložiť stránky do obľúbených](Help/Managing-favorites).
+sl:Lahko [označite strani kot priljubljene](Help/Managing-favorites).
+sn:Unogona [kuisa mapeji sezvinodiwa](Help/Managing-favorites).
+sp-rs:Možete [označiti stranice kao favorite](Help/Managing-favorites).
+sq:Ju mund të [ruani faqet si të preferuara](Help/Managing-favorites).
+sr-rs:Можете да [обележите странице као омиљене](Help/Managing-favorites).
+sv:Du kan [bokmärka sidor som favoriter](Help/Managing-favorites).
+ta:நீங்கள் [பக்கங்களை பிடித்தவையாக புக்மார்க் செய்யலாம்](Help/Managing-favorites).
+th:คุณสามารถ[บุ๊กมาร์กหน้าเป็นรายการโปรด](Help/Managing-favorites)
+tl:Maaari mong [i-bookmark ang mga pahina bilang mga paborito](Help/Managing-favorites).
+tr:[Sayfaları sık kullanılanlara ekleyebilirsiniz](Help/Managing-favorites).
+tw:您可以[將頁面加入書籤作為我的最愛](Help/Managing-favorites)。
+uk:Ви можете [додавати сторінки до обраного](Help/Managing-favorites).
+uz:Siz [sahifalarni sevimlilar sifatida xatcho'plashingiz](Help/Managing-favorites) mumkin.
+vn:Bạn có thể [đánh dấu trang làm mục yêu thích](Help/Managing-favorites).
 :You can [browse files in the current folder](CmdNavigateFilesInFolder). [Learn more](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+af:Jy kan [lêers in die huidige vouer deurblaai](CmdNavigateFilesInFolder). [Leer meer](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+am:Դուք կարող եք [դիտարկել ընթացիկ պանակի ֆայլերը](CmdNavigateFilesInFolder): [Իմացեք ավելին](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ar:يمكنك [تصفح الملفات في المجلد الحالي](CmdNavigateFilesInFolder). [اعرف المزيد](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+az:[Cari qovluqdakı faylları nəzərdən keçirə bilərsiniz](CmdNavigateFilesInFolder). [Ətraflı məlumat](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+bg:Можете да [разглеждате файлове в текущата папка](CmdNavigateFilesInFolder). [Научете повече](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+bn:আপনি [বর্তমান ফোল্ডারে ফাইল ব্রাউজ করতে](CmdNavigateFilesInFolder) পারেন। [আরও জানুন](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+br:Você pode [navegar pelos arquivos na pasta atual](CmdNavigateFilesInFolder). [Saiba mais](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+bs:Možete [pregledati datoteke u trenutnom folderu](CmdNavigateFilesInFolder). [Saznajte više](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+by:Вы можаце [прагледзець файлы ў бягучай папцы](CmdNavigateFilesInFolder). [Даведацца больш](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ca:Podeu [navegar pels fitxers de la carpeta actual](CmdNavigateFilesInFolder). [Més informació](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ca-xv:Podeu [explorar fitxers a la carpeta actual](CmdNavigateFilesInFolder). [Més informació](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+cn:您可以[浏览当前文件夹中的文件](CmdNavigateFilesInFolder)。[了解更多](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+co:Si pò [navigà trà i schedarii in u cartulare attuale](CmdNavigateFilesInFolder). [Per sapene di più](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+cy:Gallwch [bori ffeiliau yn y ffolder presennol](CmdNavigateFilesInFolder). [Dysgwch fwy](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+cz:Můžete [procházet soubory v aktuální složce](CmdNavigateFilesInFolder). [Zjistit více](Help/Scrolling-and-zooming#browse-files-in-the-folder)
 de:Die [Dateien im aktuellen Ordner](CmdNavigateFilesInFolder) lassen sich durchblättern. [Mehr erfahren](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+dk:Du kan [gennemse filer i den aktuelle mappe](CmdNavigateFilesInFolder). [Lær mere](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+el:Μπορείτε να [περιηγηθείτε στα αρχεία του τρέχοντος φακέλου](CmdNavigateFilesInFolder). [Μάθετε περισσότερα](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+es:Puedes [explorar archivos en la carpeta actual](CmdNavigateFilesInFolder). [Más información](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+et:Saate [sirvida praeguses kaustas olevaid faile](CmdNavigateFilesInFolder). [Lisateave](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+eu:[Uneko karpetako fitxategiak arakatu ditzakezu](CmdNavigateFilesInFolder). [Ikasi gehiago](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+fa:می‌توانید [فایل‌ها را در پوشه جاری مرور کنید](CmdNavigateFilesInFolder). [بیشتر بدانید](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+fi:Voit [selata tiedostoja nykyisessä kansiossa](CmdNavigateFilesInFolder). [Lue lisää](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+fo:Tú kanst [kaga fílir í verandi mappu](CmdNavigateFilesInFolder). [Lær meira](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+fr:Vous pouvez [parcourir les fichiers dans le dossier actuel](CmdNavigateFilesInFolder). [En savoir plus](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+fy-nl:Jo kinne [troch triemmen yn de aktuele map blêdzje](CmdNavigateFilesInFolder). [Mear ynformaasje](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ga:Is féidir leat [comhaid san fhillteán reatha a bhrabhsáil](CmdNavigateFilesInFolder). [Foghlaim níos mó](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+gl:Pode [explorar ficheiros no cartafol actual](CmdNavigateFilesInFolder). [Máis información](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+he:אתה יכול [לעיין בקבצים בתיקייה הנוכחית](CmdNavigateFilesInFolder). [למד עוד](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+hi:आप [वर्तमान फ़ोल्डर में फ़ाइलें ब्राउज़ कर सकते हैं](CmdNavigateFilesInFolder)। [और जानें](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+hr:Možete [pregledavati datoteke u trenutnoj mapi](CmdNavigateFilesInFolder). [Saznajte više](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+hu:[Böngészhet a fájlokat az aktuális mappában](CmdNavigateFilesInFolder). [További információ](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+id:Anda dapat [menjelajahi file dalam folder saat ini](CmdNavigateFilesInFolder). [Pelajari lebih lanjut](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+it:Puoi [sfogliare i file nella cartella corrente](CmdNavigateFilesInFolder). [Ulteriori informazioni](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ja:[現在のフォルダ内のファイルを参照](CmdNavigateFilesInFolder)できます。[詳細を見る](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+jv:Sampeyan bisa [njelajah berkas ing folder saiki](CmdNavigateFilesInFolder). [Sinau luwih akeh](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ka:შეგიძლიათ [მიმდინარე საქაღალდეში ფაილების დათვალიერება](CmdNavigateFilesInFolder). [გაიგეთ მეტი](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+kr:[현재 폴더의 파일을 탐색](CmdNavigateFilesInFolder)할 수 있습니다. [자세히 알아보기](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ku:دەتوانیت [بگەڕێیت بە پەڕگەکاندا لە بوخچەی ئێستادا](CmdNavigateFilesInFolder). [زیاتر فێربە](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+kw:Ty a yll [peury restrennow y'n omvolgva a-lemmyn](CmdNavigateFilesInFolder). [Dyski moy](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+lt:Galite [naršyti failus esamame aplanke](CmdNavigateFilesInFolder). [Sužinokite daugiau](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+lv:Jūs varat [pārlūkot failus pašreizējā mapē](CmdNavigateFilesInFolder). [Uzzināt vairāk](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+mk:Можете да [прелистувате датотеки во тековната папка](CmdNavigateFilesInFolder). [Дознајте повеќе](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ml:നിങ്ങൾക്ക് [നിലവിലെ ഫോൾഡറിലെ ഫയലുകൾ ബ്രൗസ് ചെയ്യാം](CmdNavigateFilesInFolder). [കൂടുതലറിയുക](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+mm:သင်သည် [လက်ရှိဖိုလ်ဒါရှိ ဖိုင်များကို ကြည့်ရှုနိုင်သည်](CmdNavigateFilesInFolder)။ [ပိုမိုလေ့လာပါ](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+my:Anda boleh [melayari fail dalam folder semasa](CmdNavigateFilesInFolder). [Ketahui lanjut](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ne:तपाईं [हालको फोल्डरमा फाइलहरू ब्राउज गर्न](CmdNavigateFilesInFolder) सक्नुहुन्छ। [थप जान्नुहोस्](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+nl:U kunt [bestanden in de huidige map bladeren](CmdNavigateFilesInFolder). [Meer informatie](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+nn:Du kan [bla gjennom filer i gjeldande mappe](CmdNavigateFilesInFolder). [Les meir](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+no:Du kan [bla gjennom filer i gjeldende mappe](CmdNavigateFilesInFolder). [Les mer](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+pa:ਤੁਸੀਂ [ਮੌਜੂਦਾ ਫੋਲਡਰ ਵਿੱਚ ਫਾਈਲਾਂ ਬ੍ਰਾਊਜ਼ ਕਰ ਸਕਦੇ ਹੋ](CmdNavigateFilesInFolder)। [ਹੋਰ ਜਾਣੋ](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+pl:Możesz [przeglądać pliki w bieżącym folderze](CmdNavigateFilesInFolder). [Dowiedz się więcej](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+pt:Pode [navegar pelos ficheiros na pasta atual](CmdNavigateFilesInFolder). [Saiba mais](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ro:Puteți [răsfoi fișierele din folderul curent](CmdNavigateFilesInFolder). [Aflați mai multe](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ru:Вы можете [просматривать файлы в текущей папке](CmdNavigateFilesInFolder). [Узнать больше](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+sat:ᱟᱢ [ᱱᱤᱛᱚᱜᱟᱜ ᱯᱷᱚᱞᱰᱚᱨ ᱨᱮ ᱨᱮᱫᱠᱚ ᱵᱽᱨᱟᱣᱡᱽ](CmdNavigateFilesInFolder) ᱫᱟᱲᱮᱭᱟᱜ-ᱟᱢ᱾ [ᱰᱷᱮᱨ ᱥᱮᱬᱟᱭ ᱢᱮ](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+si:ඔබට [වත්මන් ෆෝල්ඩරයේ ගොනු බ්‍රවුස් කළ හැකිය](CmdNavigateFilesInFolder). [තව දැනගන්න](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+sk:Môžete [prechádzať súbory v aktuálnom priečinku](CmdNavigateFilesInFolder). [Dozvedieť sa viac](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+sl:Lahko [brskate po datotekah v trenutni mapi](CmdNavigateFilesInFolder). [Več informacij](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+sn:Unogona [kutarisa mafaira ari mufolda iripo](CmdNavigateFilesInFolder). [Dzidza zvakawanda](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+sp-rs:Možete [pregledati fajlove u trenutnom folderu](CmdNavigateFilesInFolder). [Saznajte više](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+sq:Mund të [shfletoni skedarët në dosjen aktuale](CmdNavigateFilesInFolder). [Mëso më shumë](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+sr-rs:Можете [прегледати датотеке у тренутном фолдеру](CmdNavigateFilesInFolder). [Сазнајте више](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+sv:Du kan [bläddra bland filer i den aktuella mappen](CmdNavigateFilesInFolder). [Läs mer](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+ta:நீங்கள் [தற்போதைய கோப்புறையில் உள்ள கோப்புகளை உலாவலாம்](CmdNavigateFilesInFolder). [மேலும் அறிக](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+th:คุณสามารถ[เรียกดูไฟล์ในโฟลเดอร์ปัจจุบัน](CmdNavigateFilesInFolder) [เรียนรู้เพิ่มเติม](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+tl:Maaari kang [mag-browse ng mga file sa kasalukuyang folder](CmdNavigateFilesInFolder). [Matuto pa](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+tr:[Geçerli klasördeki dosyalara göz atabilirsiniz](CmdNavigateFilesInFolder). [Daha fazla bilgi](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+tw:您可以[瀏覽目前資料夾中的檔案](CmdNavigateFilesInFolder)。[深入了解](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+uk:Ви можете [переглядати файли в поточній папці](CmdNavigateFilesInFolder). [Докладніше](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+uz:Siz [joriy papkadagi fayllarni ko'rishingiz](CmdNavigateFilesInFolder) mumkin. [Batafsil](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+vn:Bạn có thể [duyệt tệp trong thư mục hiện tại](CmdNavigateFilesInFolder). [Tìm hiểu thêm](Help/Scrolling-and-zooming#browse-files-in-the-folder)
 :You can [chat with AI about a document](Help/AI-Chat-with-document).
+af:Jy kan [met KI gesels oor 'n dokument](Help/AI-Chat-with-document).
+am:Դուք կարող եք [AI-ի հետ զրուցել փաստաթղթի մասին](Help/AI-Chat-with-document)։
+ar:يمكنك [الدردشة مع الذكاء الاصطناعي حول مستند](Help/AI-Chat-with-document).
+az:Siz [sənəd haqqında AI ilə söhbət edə bilərsiniz](Help/AI-Chat-with-document).
+bg:Можете да [чатите с AI относно документ](Help/AI-Chat-with-document).
+bn:আপনি [ডকুমেন্ট সম্পর্কে AI-এর সাথে চ্যাট করতে পারেন](Help/AI-Chat-with-document)।
+br:Você pode [conversar com a IA sobre um documento](Help/AI-Chat-with-document).
+bs:Možete [razgovarati sa AI o dokumentu](Help/AI-Chat-with-document).
+by:Вы можаце [размаўляць з AI пра дакумент](Help/AI-Chat-with-document).
+ca:Podeu [xerrar amb la IA sobre un document](Help/AI-Chat-with-document).
+ca-xv:Podeu [conversar amb IA sobre un document](Help/AI-Chat-with-document).
+cn:您可以[与 AI 聊天讨论文档](Help/AI-Chat-with-document)。
+co:Si pò [chjachjerà cù l’intelligenza artificiale apprupositu d’un ducumentu](Help/AI-Chat-with-document).
+cy:Gallwch [sgwrsio ag AI am ddogfen](Help/AI-Chat-with-document).
+cz:Můžete [chatovat s AI o dokumentu](Help/AI-Chat-with-document).
 de:Im [KI-Chat](Help/AI-Chat-with-document) lassen sich Fragen zum Dokument stellen.
+dk:Du kan [chatte med AI om et dokument](Help/AI-Chat-with-document).
+el:Μπορείτε να [συνομιλήσετε με AI σχετικά με ένα έγγραφο](Help/AI-Chat-with-document).
+es:Puedes [chatear con IA sobre un documento](Help/AI-Chat-with-document).
+et:Võid [vestelda tehisintellektiga dokumendi kohta](Help/AI-Chat-with-document).
+eu:[AI-rekin txateatu dezakezu dokumentu bati buruz](Help/AI-Chat-with-document).
+fa:شما می‌توانید [درباره یک سند با هوش مصنوعی گفتگو کنید](Help/AI-Chat-with-document).
+fi:Voit [keskustella tekoälyn kanssa asiakirjasta](Help/AI-Chat-with-document).
+fo:Tú kanst [pratar við AI um eitt skjal](Help/AI-Chat-with-document).
+fr:Vous pouvez [discuter avec l'IA à propos d'un document](Help/AI-Chat-with-document).
+fy-nl:Jo kinne [mei AI petearje oer in dokumint](Help/AI-Chat-with-document).
+ga:Is féidir leat [comhrá a dhéanamh le AI faoi dhoiciméad](Help/AI-Chat-with-document).
+gl:Pode [conversar coa IA sobre un documento](Help/AI-Chat-with-document).
+he:אתה יכול [לשוחח עם AI על מסמך](Help/AI-Chat-with-document).
+hi:आप [दस्तावेज़ के बारे में AI के साथ चैट कर सकते हैं](Help/AI-Chat-with-document)।
+hr:Možete [razgovarati s AI-jem o dokumentu](Help/AI-Chat-with-document).
+hu:[Cseveghet az AI-val egy dokumentumról](Help/AI-Chat-with-document).
+id:Anda dapat [mengobrol dengan AI tentang dokumen](Help/AI-Chat-with-document).
+it:Puoi [chattare con l'IA su un documento](Help/AI-Chat-with-document).
+ja:[ドキュメントについて AI とチャット](Help/AI-Chat-with-document)できます。
+jv:Sampeyan bisa [obrolan karo AI babagan dokumen](Help/AI-Chat-with-document).
+ka:შეგიძლიათ [AI-თან ჩატი დოკუმენტის შესახებ](Help/AI-Chat-with-document).
+kr:[문서에 대해 AI와 채팅](Help/AI-Chat-with-document)할 수 있습니다.
+ku:دەتوانیت [لەگەڵ AI دەربارەی بەڵگەنامە گفتوگۆ بکەیت](Help/AI-Chat-with-document).
+kw:Ty a yll [kescows gans AI a-dro dhe dhokument](Help/AI-Chat-with-document).
+lt:Galite [kalbėtis su AI apie dokumentą](Help/AI-Chat-with-document).
+lv:Jūs varat [sarunāties ar AI par dokumentu](Help/AI-Chat-with-document).
+mk:Можеш да [разговараш со AI за документ](Help/AI-Chat-with-document).
+ml:നിങ്ങൾക്ക് [ഡോക്യുമെന്റിനെക്കുറിച്ച് AI-യുമായി ചാറ്റ് ചെയ്യാം](Help/AI-Chat-with-document).
+mm:သင်သည် [စာရွက်စာတမ်းနှင့်ပတ်သက်၍ AI နှင့် စကားပြော](Help/AI-Chat-with-document)နိုင်သည်။
+my:Anda boleh [berbual dengan AI tentang dokumen](Help/AI-Chat-with-document).
+ne:तपाईं [कागजातको बारेमा AI सँग कुराकानी गर्न सक्नुहुन्छ](Help/AI-Chat-with-document)।
+nl:U kunt [met AI chatten over een document](Help/AI-Chat-with-document).
+nn:Du kan [chatte med AI om eit dokument](Help/AI-Chat-with-document).
+no:Du kan [chatte med AI om et dokument](Help/AI-Chat-with-document).
+pa:ਤੁਸੀਂ [ਦਸਤਾਵੇਜ਼ ਬਾਰੇ AI ਨਾਲ ਗੱਲਬਾਤ ਕਰ](Help/AI-Chat-with-document) ਸਕਦੇ ਹੋ।
+pl:Możesz [rozmawiać z AI o dokumencie](Help/AI-Chat-with-document).
+pt:Pode [conversar com IA sobre um documento](Help/AI-Chat-with-document).
+ro:Poți [discuta cu AI despre un document](Help/AI-Chat-with-document).
+ru:Вы можете [общаться с ИИ о документе](Help/AI-Chat-with-document).
+sat:ᱟᱢ [ᱫᱚᱞᱤᱞ ᱵᱟᱵᱚᱛ AI ᱥᱟᱶ ᱜᱟᱞᱢᱟᱨᱟᱣ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ](Help/AI-Chat-with-document)᱾
+si:ඔබට [ලේඛනයක් පිළිබඳව AI සමඟ කතාබස් කළ හැක](Help/AI-Chat-with-document).
+sk:Môžete [komunikovať s AI o dokumente](Help/AI-Chat-with-document).
+sl:Lahko [klepetate z AI o dokumentu](Help/AI-Chat-with-document).
+sn:Unogona [kutaura neAI nezve gwaro](Help/AI-Chat-with-document).
+sp-rs:Možete [razgovarati sa AI o dokumentu](Help/AI-Chat-with-document).
+sq:Ju mund të [bisedoni me AI në lidhje me një dokument](Help/AI-Chat-with-document).
+sr-rs:Можете да [ћаскате са AI о документу](Help/AI-Chat-with-document).
+sv:Du kan [chatta med AI om ett dokument](Help/AI-Chat-with-document).
+ta:நீங்கள் [ஆவணத்தைப் பற்றி AI உடன் அரட்டையடிக்கலாம்](Help/AI-Chat-with-document).
+th:คุณสามารถ[แชทกับ AI เกี่ยวกับเอกสาร](Help/AI-Chat-with-document)
+tl:Maaari kang [makipag-chat sa AI tungkol sa isang dokumento](Help/AI-Chat-with-document).
+tr:[Bir belge hakkında yapay zeka ile sohbet edebilirsiniz](Help/AI-Chat-with-document).
+tw:您可以[與 AI 就文件進行對話](Help/AI-Chat-with-document)。
+uk:Ви можете [спілкуватися зі ШІ про документ](Help/AI-Chat-with-document).
+uz:Siz [hujjat haqida AI bilan suhbatlashishingiz](Help/AI-Chat-with-document) mumkin.
+vn:Bạn có thể [trò chuyện với AI về tài liệu](Help/AI-Chat-with-document).
 :You can [customize keyboard shortcuts](Help/Customize-keyboard-shortcuts).
+af:Jy kan [sleutelbordkortpaaie aanpas](Help/Customize-keyboard-shortcuts).
+am:Դուք կարող եք [ստեղնաշարի կարճատներն անհատականացնել](Help/Customize-keyboard-shortcuts)։
+ar:يمكنك [تخصيص اختصارات لوحة المفاتيح](Help/Customize-keyboard-shortcuts).
+az:Siz [klaviatura qısayollarını fərdiləşdirə bilərsiniz](Help/Customize-keyboard-shortcuts).
+bg:Можете да [персонализирате клавишните комбинации](Help/Customize-keyboard-shortcuts).
+bn:আপনি [কীবোর্ড শর্টকাট কাস্টমাইজ করতে পারেন](Help/Customize-keyboard-shortcuts)।
+br:Você pode [personalizar atalhos de teclado](Help/Customize-keyboard-shortcuts).
+bs:Možete [prilagoditi prečice na tastaturi](Help/Customize-keyboard-shortcuts).
+by:Вы можаце [наладзіць спалучэнні клавіш](Help/Customize-keyboard-shortcuts).
+ca:Podeu [personalitzar les dreceres de teclat](Help/Customize-keyboard-shortcuts).
+ca-xv:Podeu [personalitzar les dreceres de teclat](Help/Customize-keyboard-shortcuts).
+cn:您可以[自定义键盘快捷键](Help/Customize-keyboard-shortcuts)。
+co:Si pò [persunalizà l’accurtatoghji di tastera](Help/Customize-keyboard-shortcuts).
+cy:Gallwch [addasu llwybrau byr bysellfwrdd](Help/Customize-keyboard-shortcuts).
+cz:Můžete si [přizpůsobit klávesové zkratky](Help/Customize-keyboard-shortcuts).
 de:Die [Tastenkürzel lassen sich anpassen](Help/Customize-keyboard-shortcuts).
+dk:Du kan [tilpasse tastaturgenveje](Help/Customize-keyboard-shortcuts).
+el:Μπορείτε να [προσαρμόσετε τις συντομεύσεις πληκτρολογίου](Help/Customize-keyboard-shortcuts).
+es:Puedes [personalizar los atajos de teclado](Help/Customize-keyboard-shortcuts).
+et:Võid [kohandada kiirklahve](Help/Customize-keyboard-shortcuts).
+eu:[Teklatuko lasterbideak pertsonalizatu ditzakezu](Help/Customize-keyboard-shortcuts).
+fa:شما می‌توانید [میانبرهای صفحه‌کلید را سفارشی کنید](Help/Customize-keyboard-shortcuts).
+fi:Voit [mukauttaa pikanäppäimiä](Help/Customize-keyboard-shortcuts).
+fo:Tú kanst [seta knappasnarveigir upp](Help/Customize-keyboard-shortcuts).
+fr:Vous pouvez [personnaliser les raccourcis clavier](Help/Customize-keyboard-shortcuts).
+fy-nl:Jo kinne [toetseboerdfluchtoetsen oanpasse](Help/Customize-keyboard-shortcuts).
+ga:Is féidir leat [aicearraí méarchláir a shaincheapadh](Help/Customize-keyboard-shortcuts).
+gl:Pode [personalizar os atallos de teclado](Help/Customize-keyboard-shortcuts).
+he:אתה יכול [להתאים אישית קיצורי מקלדת](Help/Customize-keyboard-shortcuts).
+hi:आप [कीबोर्ड शॉर्टकट कस्टमाइज़ कर सकते हैं](Help/Customize-keyboard-shortcuts)।
+hr:Možete [prilagoditi prečace tipkovnice](Help/Customize-keyboard-shortcuts).
+hu:[Testreszabhatja a billentyűparancsokat](Help/Customize-keyboard-shortcuts).
+id:Anda dapat [menyesuaikan pintasan keyboard](Help/Customize-keyboard-shortcuts).
+it:Puoi [personalizzare le scorciatoie da tastiera](Help/Customize-keyboard-shortcuts).
+ja:[キーボードショートカットをカスタマイズ](Help/Customize-keyboard-shortcuts)できます。
+jv:Sampeyan bisa [ngatur tombol cepet](Help/Customize-keyboard-shortcuts).
+ka:შეგიძლიათ [კლავიატურის მალსახმობების მორგება](Help/Customize-keyboard-shortcuts).
+kr:[키보드 단축키를 사용자 지정](Help/Customize-keyboard-shortcuts)할 수 있습니다.
+ku:دەتوانیت [کورتبڕەکانی تەختەکلیل خۆکاربکەیت](Help/Customize-keyboard-shortcuts).
+kw:Ty a yll [customya bewfordhow vysworow](Help/Customize-keyboard-shortcuts).
+lt:Galite [tinkinti klaviatūros sparčiuosius klavišus](Help/Customize-keyboard-shortcuts).
+lv:Jūs varat [pielāgot tastatūras īsceļus](Help/Customize-keyboard-shortcuts).
+mk:Можеш да [прилагодиш кратенки на тастатура](Help/Customize-keyboard-shortcuts).
+ml:നിങ്ങൾക്ക് [കീബോർഡ് കുറുക്കുവഴികൾ ഇഷ്ടാനുസൃതമാക്കാം](Help/Customize-keyboard-shortcuts).
+mm:သင်သည် [ကီးဘုတ်အတိုကောက်များကို စိတ်ကြိုက်ပြင်ဆင်](Help/Customize-keyboard-shortcuts)နိုင်သည်။
+my:Anda boleh [menyesuaikan pintasan papan kekunci](Help/Customize-keyboard-shortcuts).
+ne:तपाईं [किबोर्ड सर्टकटहरू अनुकूलन गर्न सक्नुहुन्छ](Help/Customize-keyboard-shortcuts)।
+nl:U kunt [sneltoetsen aanpassen](Help/Customize-keyboard-shortcuts).
+nn:Du kan [tilpasse tastatursnarvegar](Help/Customize-keyboard-shortcuts).
+no:Du kan [tilpasse tastatursnarveier](Help/Customize-keyboard-shortcuts).
+pa:ਤੁਸੀਂ [ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਕਸਟਮਾਈਜ਼ ਕਰ](Help/Customize-keyboard-shortcuts) ਸਕਦੇ ਹੋ।
+pl:Możesz [dostosować skróty klawiszowe](Help/Customize-keyboard-shortcuts).
+pt:Pode [personalizar os atalhos de teclado](Help/Customize-keyboard-shortcuts).
+ro:Poți [personaliza combinațiile de taste](Help/Customize-keyboard-shortcuts).
+ru:Вы можете [настроить сочетания клавиш](Help/Customize-keyboard-shortcuts).
+sat:ᱟᱢ [ᱠᱤᱵᱚᱰ ᱥᱚᱨᱴᱠᱚᱴ ᱠᱚ ᱠᱚᱥᱴᱚᱢᱟᱭᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ](Help/Customize-keyboard-shortcuts)᱾
+si:ඔබට [යතුරුපුවරු කෙටිමං අභිරුචිකරණය කළ හැක](Help/Customize-keyboard-shortcuts).
+sk:Môžete si [prispôsobiť klávesové skratky](Help/Customize-keyboard-shortcuts).
+sl:Lahko [prilagodite bližnjice na tipkovnici](Help/Customize-keyboard-shortcuts).
+sn:Unogona [kugadzirisa makiyi emapfupi](Help/Customize-keyboard-shortcuts).
+sp-rs:Možete [prilagoditi prečice na tastaturi](Help/Customize-keyboard-shortcuts).
+sq:Ju mund të [personalizoni shkurtoret e tastierës](Help/Customize-keyboard-shortcuts).
+sr-rs:Можете да [прилагодите пречице на тастатури](Help/Customize-keyboard-shortcuts).
+sv:Du kan [anpassa kortkommandon](Help/Customize-keyboard-shortcuts).
+ta:நீங்கள் [விசைப்பலகை குறுக்குவழிகளை தனிப்பயனாக்கலாம்](Help/Customize-keyboard-shortcuts).
+th:คุณสามารถ[กำหนดแป้นพิมพ์ลัดเอง](Help/Customize-keyboard-shortcuts)
+tl:Maaari mong [i-customize ang mga keyboard shortcut](Help/Customize-keyboard-shortcuts).
+tr:[Klavye kısayollarını özelleştirebilirsiniz](Help/Customize-keyboard-shortcuts).
+tw:您可以[自訂鍵盤快速鍵](Help/Customize-keyboard-shortcuts)。
+uk:Ви можете [налаштувати комбінації клавіш](Help/Customize-keyboard-shortcuts).
+uz:Siz [klaviatura yorliqlarini sozlashingiz](Help/Customize-keyboard-shortcuts) mumkin.
+vn:Bạn có thể [tùy chỉnh phím tắt](Help/Customize-keyboard-shortcuts).
 :You can [customize scrollbar](CmdChangeScrollbar).
+af:Jy kan [rolstaaf aanpas](CmdChangeScrollbar).
+am:Դուք կարող եք [ոլորման տողը կարգավորել](CmdChangeScrollbar)։
+ar:يمكنك [تخصيص شريط التمرير](CmdChangeScrollbar).
+az:Siz [sürüşdürmə çubuğunu fərdiləşdirə bilərsiniz](CmdChangeScrollbar).
+bg:Можете да [персонализирате лентата за превъртане](CmdChangeScrollbar).
+bn:আপনি [স্ক্রলবার কাস্টমাইজ করতে পারেন](CmdChangeScrollbar)।
+br:Você pode [personalizar a barra de rolagem](CmdChangeScrollbar).
+bs:Možete [prilagoditi traku za pomjeranje](CmdChangeScrollbar).
+by:Вы можаце [наладзіць паласу пракруткі](CmdChangeScrollbar).
+ca:Podeu [personalitzar la barra de desplaçament](CmdChangeScrollbar).
+ca-xv:Podeu [personalitzar la barra de desplaçament](CmdChangeScrollbar).
+cn:您可以[自定义滚动条](CmdChangeScrollbar)。
+co:Si pò [persunalizà a barra di sfilarata](CmdChangeScrollbar).
+cy:Gallwch [addasu'r bar sgrolio](CmdChangeScrollbar).
+cz:Můžete si [přizpůsobit posuvník](CmdChangeScrollbar).
 de:Die [Bildlaufleiste lässt sich anpassen](CmdChangeScrollbar).
+dk:Du kan [tilpasse rullebjælke](CmdChangeScrollbar).
+el:Μπορείτε να [προσαρμόσετε τη γραμμή κύλισης](CmdChangeScrollbar).
+es:Puedes [personalizar la barra de desplazamiento](CmdChangeScrollbar).
+et:Võid [kohandada kerimisriba](CmdChangeScrollbar).
+eu:[Korritze-barra pertsonalizatu dezakezu](CmdChangeScrollbar).
+fa:شما می‌توانید [نوار اسکرول را سفارشی کنید](CmdChangeScrollbar).
+fi:Voit [mukauttaa vierityspalkkia](CmdChangeScrollbar).
+fo:Tú kanst [seta rullabjalka upp](CmdChangeScrollbar).
+fr:Vous pouvez [personnaliser la barre de défilement](CmdChangeScrollbar).
+fy-nl:Jo kinne [scrollbalke oanpasse](CmdChangeScrollbar).
+ga:Is féidir leat [scrollbharra a shaincheapadh](CmdChangeScrollbar).
+gl:Pode [personalizar a barra de desprazamento](CmdChangeScrollbar).
+he:אתה יכול [להתאים אישית את פס הגלילה](CmdChangeScrollbar).
+hi:आप [स्क्रॉलबार कस्टमाइज़ कर सकते हैं](CmdChangeScrollbar)।
+hr:Možete [prilagoditi kliznu traku](CmdChangeScrollbar).
+hu:[Testreszabhatja a görgetősávot](CmdChangeScrollbar).
+id:Anda dapat [menyesuaikan scrollbar](CmdChangeScrollbar).
+it:Puoi [personalizzare la barra di scorrimento](CmdChangeScrollbar).
+ja:[スクロールバーをカスタマイズ](CmdChangeScrollbar)できます。
+jv:Sampeyan bisa [ngatur scrollbar](CmdChangeScrollbar).
+ka:შეგიძლიათ [გადახვევის ზოლის მორგება](CmdChangeScrollbar).
+kr:[스크롤바를 사용자 지정](CmdChangeScrollbar)할 수 있습니다.
+ku:دەتوانیت [شریتی خلیسکاندن خۆکاربکەیت](CmdChangeScrollbar).
+kw:Ty a yll [customya an skrollvarr](CmdChangeScrollbar).
+lt:Galite [tinkinti slinkties juostą](CmdChangeScrollbar).
+lv:Jūs varat [pielāgot ritjoslu](CmdChangeScrollbar).
+mk:Можеш да [прилагодиш лента за лизгање](CmdChangeScrollbar).
+ml:നിങ്ങൾക്ക് [സ്ക്രോൾബാർ ഇഷ്ടാനുസൃതമാക്കാം](CmdChangeScrollbar).
+mm:သင်သည် [scrollbar ကို စိတ်ကြိုက်ပြင်ဆင်](CmdChangeScrollbar)နိုင်သည်။
+my:Anda boleh [menyesuaikan bar skrol](CmdChangeScrollbar).
+ne:तपाईं [स्क्रोलबार अनुकूलन गर्न सक्नुहुन्छ](CmdChangeScrollbar)।
+nl:U kunt de [scrollbalk aanpassen](CmdChangeScrollbar).
+nn:Du kan [tilpasse rullefelt](CmdChangeScrollbar).
+no:Du kan [tilpasse rullefelt](CmdChangeScrollbar).
+pa:ਤੁਸੀਂ [ਸਕ੍ਰੋਲਬਾਰ ਕਸਟਮਾਈਜ਼ ਕਰ](CmdChangeScrollbar) ਸਕਦੇ ਹੋ।
+pl:Możesz [dostosować pasek przewijania](CmdChangeScrollbar).
+pt:Pode [personalizar a barra de deslocamento](CmdChangeScrollbar).
+ro:Poți [personaliza bara de derulare](CmdChangeScrollbar).
+ru:Вы можете [настроить полосу прокрутки](CmdChangeScrollbar).
+sat:ᱟᱢ [ᱥᱠᱨᱚᱞᱵᱟᱨ ᱠᱚᱥᱴᱚᱢᱟᱭᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ](CmdChangeScrollbar)᱾
+si:ඔබට [අනුචලන තීරුව අභිරුචිකරණය කළ හැක](CmdChangeScrollbar).
+sk:Môžete si [prispôsobiť posuvník](CmdChangeScrollbar).
+sl:Lahko [prilagodite drsnik](CmdChangeScrollbar).
+sn:Unogona [kugadzirisa scrollbar](CmdChangeScrollbar).
+sp-rs:Možete [prilagoditi klizač](CmdChangeScrollbar).
+sq:Ju mund të [personalizoni shiritin e lëvizjes](CmdChangeScrollbar).
+sr-rs:Можете да [прилагодите траку за померање](CmdChangeScrollbar).
+sv:Du kan [anpassa rullningslisten](CmdChangeScrollbar).
+ta:நீங்கள் [ஸ்க்ரோல்பாரை தனிப்பயனாக்கலாம்](CmdChangeScrollbar).
+th:คุณสามารถ[กำหนดแถบเลื่อนเอง](CmdChangeScrollbar)
+tl:Maaari mong [i-customize ang scrollbar](CmdChangeScrollbar).
+tr:[Kaydırma çubuğunu özelleştirebilirsiniz](CmdChangeScrollbar).
+tw:您可以[自訂捲軸](CmdChangeScrollbar)。
+uk:Ви можете [налаштувати смугу прокрутки](CmdChangeScrollbar).
+uz:Siz [aylantirish panelini sozlashingiz](CmdChangeScrollbar) mumkin.
+vn:Bạn có thể [tùy chỉnh thanh cuộn](CmdChangeScrollbar).
 :You can [customize theme colors](Help/Customize-theme-colors).
+af:Jy kan [tema kleure aanpas](Help/Customize-theme-colors).
+am:Դուք կարող եք [թեմայի գույները փոխել](Help/Customize-theme-colors)։
+ar:يمكنك [تخصيص ألوان السمة](Help/Customize-theme-colors).
+az:Siz [tema rənglərini fərdiləşdirə bilərsiniz](Help/Customize-theme-colors).
+bg:Можете да [персонализирате цветовете на темата](Help/Customize-theme-colors).
+bn:আপনি [থিম রং কাস্টমাইজ করতে পারেন](Help/Customize-theme-colors)।
+br:Você pode [personalizar as cores do tema](Help/Customize-theme-colors).
+bs:Možete [prilagoditi boje teme](Help/Customize-theme-colors).
+by:Вы можаце [наладзіць колеры тэмы](Help/Customize-theme-colors).
+ca:Podeu [personalitzar els colors del tema](Help/Customize-theme-colors).
+ca-xv:Podeu [personalitzar els colors del tema](Help/Customize-theme-colors).
+cn:您可以[自定义主题颜色](Help/Customize-theme-colors)。
+co:Si pò [persunalizà i culori d’un tema](Help/Customize-theme-colors).
+cy:Gallwch [addasu lliwiau'r thema](Help/Customize-theme-colors).
+cz:Můžete si [přizpůsobit barvy motivu](Help/Customize-theme-colors).
 de:Das [Farbschema lässt sich anpassen](Help/Customize-theme-colors).
+dk:Du kan [tilpasse temafarver](Help/Customize-theme-colors).
+el:Μπορείτε να [προσαρμόσετε τα χρώματα θέματος](Help/Customize-theme-colors).
+es:Puedes [personalizar los colores del tema](Help/Customize-theme-colors).
+et:Võid [kohandada teema värve](Help/Customize-theme-colors).
+eu:[Itxuraren koloreak pertsonalizatu ditzakezu](Help/Customize-theme-colors).
+fa:شما می‌توانید [رنگ‌های تم را سفارشی کنید](Help/Customize-theme-colors).
+fi:Voit [mukauttaa teeman värejä](Help/Customize-theme-colors).
+fo:Tú kanst [seta yvirskinsálitir upp](Help/Customize-theme-colors).
+fr:Vous pouvez [personnaliser les couleurs du thème](Help/Customize-theme-colors).
+fy-nl:Jo kinne [tema kleuren oanpasse](Help/Customize-theme-colors).
+ga:Is féidir leat [dathanna téama a shaincheapadh](Help/Customize-theme-colors).
+gl:Pode [personalizar as cores do tema](Help/Customize-theme-colors).
+he:אתה יכול [להתאים אישית צבעי ערכת נושא](Help/Customize-theme-colors).
+hi:आप [थीम रंग कस्टमाइज़ कर सकते हैं](Help/Customize-theme-colors)।
+hr:Možete [prilagoditi boje teme](Help/Customize-theme-colors).
+hu:[Testreszabhatja a téma színeit](Help/Customize-theme-colors).
+id:Anda dapat [menyesuaikan warna tema](Help/Customize-theme-colors).
+it:Puoi [personalizzare i colori del tema](Help/Customize-theme-colors).
+ja:[テーマの色をカスタマイズ](Help/Customize-theme-colors)できます。
+jv:Sampeyan bisa [ngatur werna tema](Help/Customize-theme-colors).
+ka:შეგიძლიათ [თემის ფერების მორგება](Help/Customize-theme-colors).
+kr:[테마 색상을 사용자 지정](Help/Customize-theme-colors)할 수 있습니다.
+ku:دەتوانیت [ڕەنگەکانی ڕووکار خۆکاربکەیت](Help/Customize-theme-colors).
+kw:Ty a yll [customya lywow an them](Help/Customize-theme-colors).
+lt:Galite [tinkinti temos spalvas](Help/Customize-theme-colors).
+lv:Jūs varat [pielāgot motīva krāsas](Help/Customize-theme-colors).
+mk:Можеш да [прилагодиш бои на темата](Help/Customize-theme-colors).
+ml:നിങ്ങൾക്ക് [തീം നിറങ്ങൾ ഇഷ്ടാനുസൃതമാക്കാം](Help/Customize-theme-colors).
+mm:သင်သည် [အပြင်အဆင် အရောင်များကို စိတ်ကြိုက်ပြင်ဆင်](Help/Customize-theme-colors)နိုင်သည်။
+my:Anda boleh [menyesuaikan warna tema](Help/Customize-theme-colors).
+ne:तपाईं [थिम रङहरू अनुकूलन गर्न सक्नुहुन्छ](Help/Customize-theme-colors)।
+nl:U kunt [themakleuren aanpassen](Help/Customize-theme-colors).
+nn:Du kan [tilpasse temafargar](Help/Customize-theme-colors).
+no:Du kan [tilpasse temafarger](Help/Customize-theme-colors).
+pa:ਤੁਸੀਂ [ਥੀਮ ਰੰਗ ਕਸਟਮਾਈਜ਼ ਕਰ](Help/Customize-theme-colors) ਸਕਦੇ ਹੋ।
+pl:Możesz [dostosować kolory motywu](Help/Customize-theme-colors).
+pt:Pode [personalizar as cores do tema](Help/Customize-theme-colors).
+ro:Poți [personaliza culorile temei](Help/Customize-theme-colors).
+ru:Вы можете [настроить цвета темы](Help/Customize-theme-colors).
+sat:ᱟᱢ [ᱛᱷᱤᱢ ᱨᱚᱝ ᱠᱚ ᱠᱚᱥᱴᱚᱢᱟᱭᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ](Help/Customize-theme-colors)᱾
+si:ඔබට [තේමා වර්ණ අභිරුචිකරණය කළ හැක](Help/Customize-theme-colors).
+sk:Môžete si [prispôsobiť farby témy](Help/Customize-theme-colors).
+sl:Lahko [prilagodite barve teme](Help/Customize-theme-colors).
+sn:Unogona [kugadzirisa mavara edingindira](Help/Customize-theme-colors).
+sp-rs:Možete [prilagoditi boje teme](Help/Customize-theme-colors).
+sq:Ju mund të [personalizoni ngjyrat e temës](Help/Customize-theme-colors).
+sr-rs:Можете да [прилагодите боје теме](Help/Customize-theme-colors).
+sv:Du kan [anpassa temafärger](Help/Customize-theme-colors).
+ta:நீங்கள் [தீம் நிறங்களை தனிப்பயனாக்கலாம்](Help/Customize-theme-colors).
+th:คุณสามารถ[กำหนดสีธีมเอง](Help/Customize-theme-colors)
+tl:Maaari mong [i-customize ang mga kulay ng theme](Help/Customize-theme-colors).
+tr:[Tema renklerini özelleştirebilirsiniz](Help/Customize-theme-colors).
+tw:您可以[自訂主題色彩](Help/Customize-theme-colors)。
+uk:Ви можете [налаштувати кольори теми](Help/Customize-theme-colors).
+uz:Siz [mavzu ranglarini sozlashingiz](Help/Customize-theme-colors) mumkin.
+vn:Bạn có thể [tùy chỉnh màu giao diện](Help/Customize-theme-colors).
 :You can [customize toolbar](Help/Customize-toolbar).
+af:Jy kan [nutsbalk aanpas](Help/Customize-toolbar).
+am:Դուք կարող եք [գործիքների վահանակը կարգավորել](Help/Customize-toolbar)։
+ar:يمكنك [تخصيص شريط الأدوات](Help/Customize-toolbar).
+az:Siz [alətlər panelini fərdiləşdirə bilərsiniz](Help/Customize-toolbar).
+bg:Можете да [персонализирате лентата с инструменти](Help/Customize-toolbar).
+bn:আপনি [টুলবার কাস্টমাইজ করতে পারেন](Help/Customize-toolbar)।
+br:Você pode [personalizar a barra de ferramentas](Help/Customize-toolbar).
+bs:Možete [prilagoditi alatnu traku](Help/Customize-toolbar).
+by:Вы можаце [наладзіць панэль інструментаў](Help/Customize-toolbar).
+ca:Podeu [personalitzar la barra d'eines](Help/Customize-toolbar).
+ca-xv:Podeu [personalitzar la barra d'eines](Help/Customize-toolbar).
+cn:您可以[自定义工具栏](Help/Customize-toolbar)。
+co:Si pò [persunalizà a barra d’attrezzi](Help/Customize-toolbar).
+cy:Gallwch [addasu'r bar offer](Help/Customize-toolbar).
+cz:Můžete si [přizpůsobit panel nástrojů](Help/Customize-toolbar).
 de:Die [Symbolleiste lässt sich anpassen](Help/Customize-toolbar).
+dk:Du kan [tilpasse værktøjslinje](Help/Customize-toolbar).
+el:Μπορείτε να [προσαρμόσετε τη γραμμή εργαλείων](Help/Customize-toolbar).
+es:Puedes [personalizar la barra de herramientas](Help/Customize-toolbar).
+et:Võid [kohandada tööriistariba](Help/Customize-toolbar).
+eu:[Tresna-barra pertsonalizatu dezakezu](Help/Customize-toolbar).
+fa:شما می‌توانید [نوار ابزار را سفارشی کنید](Help/Customize-toolbar).
+fi:Voit [mukauttaa työkaluriviä](Help/Customize-toolbar).
+fo:Tú kanst [seta amboðsstrikuna upp](Help/Customize-toolbar).
+fr:Vous pouvez [personnaliser la barre d'outils](Help/Customize-toolbar).
+fy-nl:Jo kinne [arkbalke oanpasse](Help/Customize-toolbar).
+ga:Is féidir leat [barra uirlisí a shaincheapadh](Help/Customize-toolbar).
+gl:Pode [personalizar a barra de ferramentas](Help/Customize-toolbar).
+he:אתה יכול [להתאים אישית את סרגל הכלים](Help/Customize-toolbar).
+hi:आप [टूलबार कस्टमाइज़ कर सकते हैं](Help/Customize-toolbar)।
+hr:Možete [prilagoditi alatnu traku](Help/Customize-toolbar).
+hu:[Testreszabhatja az eszköztárat](Help/Customize-toolbar).
+id:Anda dapat [menyesuaikan toolbar](Help/Customize-toolbar).
+it:Puoi [personalizzare la barra degli strumenti](Help/Customize-toolbar).
+ja:[ツールバーをカスタマイズ](Help/Customize-toolbar)できます。
+jv:Sampeyan bisa [ngatur toolbar](Help/Customize-toolbar).
+ka:შეგიძლიათ [ხელსაწყოთა ზოლის მორგება](Help/Customize-toolbar).
+kr:[도구 모음을 사용자 지정](Help/Customize-toolbar)할 수 있습니다.
+ku:دەتوانیت [شریتی ئامرازەکان خۆکاربکەیت](Help/Customize-toolbar).
+kw:Ty a yll [customya an varr-toulys](Help/Customize-toolbar).
+lt:Galite [tinkinti įrankių juostą](Help/Customize-toolbar).
+lv:Jūs varat [pielāgot rīkjoslu](Help/Customize-toolbar).
+mk:Можеш да [прилагодиш лента со алатки](Help/Customize-toolbar).
+ml:നിങ്ങൾക്ക് [ടൂൾബാർ ഇഷ്ടാനുസൃതമാക്കാം](Help/Customize-toolbar).
+mm:သင်သည် [toolbar ကို စိတ်ကြိုက်ပြင်ဆင်](Help/Customize-toolbar)နိုင်သည်။
+my:Anda boleh [menyesuaikan bar alat](Help/Customize-toolbar).
+ne:तपाईं [टूलबार अनुकूलन गर्न सक्नुहुन्छ](Help/Customize-toolbar)।
+nl:U kunt de [werkbalk aanpassen](Help/Customize-toolbar).
+nn:Du kan [tilpasse verktøylinje](Help/Customize-toolbar).
+no:Du kan [tilpasse verktøylinjen](Help/Customize-toolbar).
+pa:ਤੁਸੀਂ [ਟੂਲਬਾਰ ਕਸਟਮਾਈਜ਼ ਕਰ](Help/Customize-toolbar) ਸਕਦੇ ਹੋ।
+pl:Możesz [dostosować pasek narzędzi](Help/Customize-toolbar).
+pt:Pode [personalizar a barra de ferramentas](Help/Customize-toolbar).
+ro:Poți [personaliza bara de instrumente](Help/Customize-toolbar).
+ru:Вы можете [настроить панель инструментов](Help/Customize-toolbar).
+sat:ᱟᱢ [ᱴᱩᱞᱵᱟᱨ ᱠᱚᱥᱴᱚᱢᱟᱭᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ](Help/Customize-toolbar)᱾
+si:ඔබට [මෙවලම් තීරුව අභිරුචිකරණය කළ හැක](Help/Customize-toolbar).
+sk:Môžete si [prispôsobiť panel nástrojov](Help/Customize-toolbar).
+sl:Lahko [prilagodite orodno vrstico](Help/Customize-toolbar).
+sn:Unogona [kugadzirisa toolbar](Help/Customize-toolbar).
+sp-rs:Možete [prilagoditi traku sa alatkama](Help/Customize-toolbar).
+sq:Ju mund të [personalizoni shiritin e veglave](Help/Customize-toolbar).
+sr-rs:Можете да [прилагодите траку са алаткама](Help/Customize-toolbar).
+sv:Du kan [anpassa verktygsfältet](Help/Customize-toolbar).
+ta:நீங்கள் [கருவிப்பட்டியை தனிப்பயனாக்கலாம்](Help/Customize-toolbar).
+th:คุณสามารถ[กำหนดแถบเครื่องมือเอง](Help/Customize-toolbar)
+tl:Maaari mong [i-customize ang toolbar](Help/Customize-toolbar).
+tr:[Araç çubuğunu özelleştirebilirsiniz](Help/Customize-toolbar).
+tw:您可以[自訂工具列](Help/Customize-toolbar)。
+uk:Ви можете [налаштувати панель інструментів](Help/Customize-toolbar).
+uz:Siz [asboblar panelini sozlashingiz](Help/Customize-toolbar) mumkin.
+vn:Bạn có thể [tùy chỉnh thanh công cụ](Help/Customize-toolbar).
 :You can [edit PDF annotations](Help/Editing-annotations).
+af:Jy kan [PDF-aantekeninge redigeer](Help/Editing-annotations).
+am:Դուք կարող եք [PDF ծանոթագրությունները խմբագրել](Help/Editing-annotations)։
+ar:يمكنك [تحرير التعليقات التوضيحية في ملفات PDF](Help/Editing-annotations).
+az:Siz [PDF qeydlərini redaktə edə bilərsiniz](Help/Editing-annotations).
+bg:Можете да [редактирате PDF анотации](Help/Editing-annotations).
+bn:আপনি [PDF টীকা সম্পাদনা করতে পারেন](Help/Editing-annotations)।
+br:Você pode [editar anotações em PDF](Help/Editing-annotations).
+bs:Možete [uređivati PDF napomene](Help/Editing-annotations).
+by:Вы можаце [рэдагаваць PDF анатацыі](Help/Editing-annotations).
+ca:Podeu [editar anotacions PDF](Help/Editing-annotations).
+ca-xv:Podeu [editar anotacions PDF](Help/Editing-annotations).
+cn:您可以[编辑 PDF 注释](Help/Editing-annotations)。
+co:Si pò [mudificà l’annutazioni di PDF](Help/Editing-annotations).
+cy:Gallwch [olygu anodiadau PDF](Help/Editing-annotations).
+cz:Můžete [upravovat PDF anotace](Help/Editing-annotations).
 de:[Anmerkungen in PDF-Dateien](Help/Editing-annotations) lassen sich bearbeiten.
+dk:Du kan [redigere PDF-annoteringer](Help/Editing-annotations).
+el:Μπορείτε να [επεξεργαστείτε σχολιασμούς PDF](Help/Editing-annotations).
+es:Puedes [editar anotaciones PDF](Help/Editing-annotations).
+et:Võid [muuta PDF märkusi](Help/Editing-annotations).
+eu:[PDF oharrak editatu ditzakezu](Help/Editing-annotations).
+fa:شما می‌توانید [حاشیه‌نویسی‌های PDF را ویرایش کنید](Help/Editing-annotations).
+fi:Voit [muokata PDF-merkintöjä](Help/Editing-annotations).
+fo:Tú kanst [rætta PDF viðmerkingar](Help/Editing-annotations).
+fr:Vous pouvez [modifier les annotations PDF](Help/Editing-annotations).
+fy-nl:Jo kinne [PDF-annotaasjes bewurkje](Help/Editing-annotations).
+ga:Is féidir leat [anótálacha PDF a chur in eagar](Help/Editing-annotations).
+gl:Pode [editar anotacións de PDF](Help/Editing-annotations).
+he:אתה יכול [לערוך הערות PDF](Help/Editing-annotations).
+hi:आप [PDF एनोटेशन संपादित कर सकते हैं](Help/Editing-annotations)।
+hr:Možete [uređivati PDF napomene](Help/Editing-annotations).
+hu:[Szerkesztheti a PDF megjegyzéseket](Help/Editing-annotations).
+id:Anda dapat [mengedit anotasi PDF](Help/Editing-annotations).
+it:Puoi [modificare le annotazioni PDF](Help/Editing-annotations).
+ja:[PDF の注釈を編集](Help/Editing-annotations)できます。
+jv:Sampeyan bisa [nyunting anotasi PDF](Help/Editing-annotations).
+ka:შეგიძლიათ [PDF ანოტაციების რედაქტირება](Help/Editing-annotations).
+kr:[PDF 주석을 편집](Help/Editing-annotations)할 수 있습니다.
+ku:دەتوانیت [تێبینیەکانی PDF دەستکاری بکەیت](Help/Editing-annotations).
+kw:Ty a yll [chanjya notenow PDF](Help/Editing-annotations).
+lt:Galite [redaguoti PDF anotacijas](Help/Editing-annotations).
+lv:Jūs varat [rediģēt PDF anotācijas](Help/Editing-annotations).
+mk:Можеш да [уредуваш PDF забелешки](Help/Editing-annotations).
+ml:നിങ്ങൾക്ക് [PDF വ്യാഖ്യാനങ്ങൾ എഡിറ്റ് ചെയ്യാം](Help/Editing-annotations).
+mm:သင်သည် [PDF မှတ်ချက်များကို တည်းဖြတ်](Help/Editing-annotations)နိုင်သည်။
+my:Anda boleh [mengedit anotasi PDF](Help/Editing-annotations).
+ne:तपाईं [PDF एनोटेसनहरू सम्पादन गर्न सक्नुहुन्छ](Help/Editing-annotations)।
+nl:U kunt [PDF-annotaties bewerken](Help/Editing-annotations).
+nn:Du kan [redigere PDF-merknader](Help/Editing-annotations).
+no:Du kan [redigere PDF-merknader](Help/Editing-annotations).
+pa:ਤੁਸੀਂ [PDF ਐਨੋਟੇਸ਼ਨਾਂ ਨੂੰ ਸੰਪਾਦਿਤ ਕਰ](Help/Editing-annotations) ਸਕਦੇ ਹੋ।
+pl:Możesz [edytować adnotacje PDF](Help/Editing-annotations).
+pt:Pode [editar anotações de PDF](Help/Editing-annotations).
+ro:Poți [edita adnotările PDF](Help/Editing-annotations).
+ru:Вы можете [редактировать аннотации PDF](Help/Editing-annotations).
+sat:ᱟᱢ [PDF ᱮᱱᱚᱴᱮᱥᱚᱱ ᱠᱚ ᱥᱟᱯᱲᱟᱣ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ](Help/Editing-annotations)᱾
+si:ඔබට [PDF විවරණ සංස්කරණය කළ හැක](Help/Editing-annotations).
+sk:Môžete [upravovať PDF anotácie](Help/Editing-annotations).
+sl:Lahko [urejate opombe PDF](Help/Editing-annotations).
+sn:Unogona [kugadzirisa zvirevo zvePDF](Help/Editing-annotations).
+sp-rs:Možete [uređivati PDF anotacije](Help/Editing-annotations).
+sq:Ju mund të [modifikoni shënimet e PDF](Help/Editing-annotations).
+sr-rs:Можете да [уређујете PDF напомене](Help/Editing-annotations).
+sv:Du kan [redigera PDF-anteckningar](Help/Editing-annotations).
+ta:நீங்கள் [PDF குறிப்புகளைத் திருத்தலாம்](Help/Editing-annotations).
+th:คุณสามารถ[แก้ไขคำอธิบายประกอบ PDF](Help/Editing-annotations)
+tl:Maaari mong [i-edit ang mga PDF annotation](Help/Editing-annotations).
+tr:[PDF açıklamalarını düzenleyebilirsiniz](Help/Editing-annotations).
+tw:您可以[編輯 PDF 註解](Help/Editing-annotations)。
+uk:Ви можете [редагувати анотації PDF](Help/Editing-annotations).
+uz:Siz [PDF izohlarini tahrirlashingiz](Help/Editing-annotations) mumkin.
+vn:Bạn có thể [chỉnh sửa chú thích PDF](Help/Editing-annotations).
 :You can [extract text from PDF file](Help/Tool-x-extract-text-from-pdf).
+af:Jy kan [teks uit PDF-lêer onttrek](Help/Tool-x-extract-text-from-pdf).
+am:Դուք կարող եք [PDF ֆայլից տեքստ արտահանել](Help/Tool-x-extract-text-from-pdf)։
+ar:يمكنك [استخراج النص من ملف PDF](Help/Tool-x-extract-text-from-pdf).
+az:Siz [PDF faylından mətn çıxara bilərsiniz](Help/Tool-x-extract-text-from-pdf).
+bg:Можете да [извлечете текст от PDF файл](Help/Tool-x-extract-text-from-pdf).
+bn:আপনি [PDF ফাইল থেকে টেক্সট এক্সট্র্যাক্ট করতে পারেন](Help/Tool-x-extract-text-from-pdf)।
+br:Você pode [extrair texto de arquivo PDF](Help/Tool-x-extract-text-from-pdf).
+bs:Možete [izdvojiti tekst iz PDF datoteke](Help/Tool-x-extract-text-from-pdf).
+by:Вы можаце [атрымаць тэкст з PDF файла](Help/Tool-x-extract-text-from-pdf).
+ca:Podeu [extreure text d'un fitxer PDF](Help/Tool-x-extract-text-from-pdf).
+ca-xv:Podeu [extraure text d'un fitxer PDF](Help/Tool-x-extract-text-from-pdf).
+cn:您可以[从 PDF 文件中提取文本](Help/Tool-x-extract-text-from-pdf)。
+co:Si pò [estrae un testu da un schedariu PDF](Help/Tool-x-extract-text-from-pdf).
+cy:Gallwch [echdynnu testun o ffeil PDF](Help/Tool-x-extract-text-from-pdf).
+cz:Můžete [extrahovat text z PDF souboru](Help/Tool-x-extract-text-from-pdf).
 de:Aus einer PDF-Datei lässt sich [Text extrahieren](Help/Tool-x-extract-text-from-pdf).
+dk:Du kan [udtrække tekst fra PDF-fil](Help/Tool-x-extract-text-from-pdf).
+el:Μπορείτε να [εξάγετε κείμενο από αρχείο PDF](Help/Tool-x-extract-text-from-pdf).
+es:Puedes [extraer texto de un archivo PDF](Help/Tool-x-extract-text-from-pdf).
+et:Võid [eraldada teksti PDF-failist](Help/Tool-x-extract-text-from-pdf).
+eu:[Testua atera dezakezu PDF fitxategitik](Help/Tool-x-extract-text-from-pdf).
+fa:شما می‌توانید [متن را از فایل PDF استخراج کنید](Help/Tool-x-extract-text-from-pdf).
+fi:Voit [poimia tekstiä PDF-tiedostosta](Help/Tool-x-extract-text-from-pdf).
+fo:Tú kanst [útdraga tekst úr PDF fílu](Help/Tool-x-extract-text-from-pdf).
+fr:Vous pouvez [extraire le texte d'un fichier PDF](Help/Tool-x-extract-text-from-pdf).
+fy-nl:Jo kinne [tekst út PDF-bestân ekstrahearre](Help/Tool-x-extract-text-from-pdf).
+ga:Is féidir leat [téacs a bhaint as comhad PDF](Help/Tool-x-extract-text-from-pdf).
+gl:Pode [extraer texto dun ficheiro PDF](Help/Tool-x-extract-text-from-pdf).
+he:אתה יכול [לחלץ טקסט מקובץ PDF](Help/Tool-x-extract-text-from-pdf).
+hi:आप [PDF फ़ाइल से टेक्स्ट निकाल सकते हैं](Help/Tool-x-extract-text-from-pdf)।
+hr:Možete [izdvojiti tekst iz PDF datoteke](Help/Tool-x-extract-text-from-pdf).
+hu:[Szöveget nyerhet ki PDF fájlból](Help/Tool-x-extract-text-from-pdf).
+id:Anda dapat [mengekstrak teks dari file PDF](Help/Tool-x-extract-text-from-pdf).
+it:Puoi [estrarre testo da file PDF](Help/Tool-x-extract-text-from-pdf).
+ja:[PDF ファイルからテキストを抽出](Help/Tool-x-extract-text-from-pdf)できます。
+jv:Sampeyan bisa [njupuk teks saka berkas PDF](Help/Tool-x-extract-text-from-pdf).
+ka:შეგიძლიათ [PDF ფაილიდან ტექსტის ამოღება](Help/Tool-x-extract-text-from-pdf).
+kr:[PDF 파일에서 텍스트를 추출](Help/Tool-x-extract-text-from-pdf)할 수 있습니다.
+ku:دەتوانیت [دەق لە پەڕگەی PDF دەربهێنیت](Help/Tool-x-extract-text-from-pdf).
+kw:Ty a yll [tennos tekst dhyworth restren PDF](Help/Tool-x-extract-text-from-pdf).
+lt:Galite [išgauti tekstą iš PDF failo](Help/Tool-x-extract-text-from-pdf).
+lv:Jūs varat [izvilkt tekstu no PDF faila](Help/Tool-x-extract-text-from-pdf).
+mk:Можеш да [извлечеш текст од PDF датотека](Help/Tool-x-extract-text-from-pdf).
+ml:നിങ്ങൾക്ക് [PDF ഫയലിൽ നിന്ന് ടെക്സ്റ്റ് എക്സ്ട്രാക്റ്റ് ചെയ്യാം](Help/Tool-x-extract-text-from-pdf).
+mm:သင်သည် [PDF ဖိုင်မှ စာသားကို ထုတ်ယူ](Help/Tool-x-extract-text-from-pdf)နိုင်သည်။
+my:Anda boleh [mengekstrak teks daripada fail PDF](Help/Tool-x-extract-text-from-pdf).
+ne:तपाईं [PDF फाइलबाट पाठ निकाल्न सक्नुहुन्छ](Help/Tool-x-extract-text-from-pdf)।
+nl:U kunt [tekst uit een PDF-bestand extraheren](Help/Tool-x-extract-text-from-pdf).
+nn:Du kan [hente ut tekst frå PDF-fil](Help/Tool-x-extract-text-from-pdf).
+no:Du kan [hente ut tekst fra PDF-fil](Help/Tool-x-extract-text-from-pdf).
+pa:ਤੁਸੀਂ [PDF ਫਾਈਲ ਤੋਂ ਟੈਕਸਟ ਕੱਢ](Help/Tool-x-extract-text-from-pdf) ਸਕਦੇ ਹੋ।
+pl:Możesz [wyodrębnić tekst z pliku PDF](Help/Tool-x-extract-text-from-pdf).
+pt:Pode [extrair texto de ficheiros PDF](Help/Tool-x-extract-text-from-pdf).
+ro:Poți [extrage text din fișierul PDF](Help/Tool-x-extract-text-from-pdf).
+ru:Вы можете [извлечь текст из PDF-файла](Help/Tool-x-extract-text-from-pdf).
+sat:ᱟᱢ [PDF ᱨᱮᱫ ᱠᱷᱚᱱ ᱚᱞ ᱚᱰᱚᱠ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ](Help/Tool-x-extract-text-from-pdf)᱾
+si:ඔබට [PDF ගොනුවෙන් පෙළ උකහා ගත හැක](Help/Tool-x-extract-text-from-pdf).
+sk:Môžete [extrahovať text zo súboru PDF](Help/Tool-x-extract-text-from-pdf).
+sl:Lahko [ekstrahirate besedilo iz datoteke PDF](Help/Tool-x-extract-text-from-pdf).
+sn:Unogona [kuburitsa mavara kubva mufaira rePDF](Help/Tool-x-extract-text-from-pdf).
+sp-rs:Možete [izvući tekst iz PDF fajla](Help/Tool-x-extract-text-from-pdf).
+sq:Ju mund të [nxirrni tekst nga skedari PDF](Help/Tool-x-extract-text-from-pdf).
+sr-rs:Можете да [издвојите текст из PDF датотеке](Help/Tool-x-extract-text-from-pdf).
+sv:Du kan [extrahera text från PDF-fil](Help/Tool-x-extract-text-from-pdf).
+ta:நீங்கள் [PDF கோப்பிலிருந்து உரையைப் பிரித்தெடுக்கலாம்](Help/Tool-x-extract-text-from-pdf).
+th:คุณสามารถ[แยกข้อความจากไฟล์ PDF](Help/Tool-x-extract-text-from-pdf)
+tl:Maaari mong [kunin ang text mula sa PDF file](Help/Tool-x-extract-text-from-pdf).
+tr:[PDF dosyasından metin çıkarabilirsiniz](Help/Tool-x-extract-text-from-pdf).
+tw:您可以[從 PDF 檔案中擷取文字](Help/Tool-x-extract-text-from-pdf)。
+uk:Ви можете [витягувати текст з PDF-файлу](Help/Tool-x-extract-text-from-pdf).
+uz:Siz [PDF faylidan matnni ajratib olishingiz](Help/Tool-x-extract-text-from-pdf) mumkin.
+vn:Bạn có thể [trích xuất văn bản từ tệp PDF](Help/Tool-x-extract-text-from-pdf).
 :You can [fill PDF forms](Help/Fill-PDF-forms).
+af:Jy kan [PDF-vorms invul](Help/Fill-PDF-forms).
+am:Դուք կարող եք [PDF ձևաթղթերը լրացնել](Help/Fill-PDF-forms)։
+ar:يمكنك [ملء نماذج PDF](Help/Fill-PDF-forms).
+az:Siz [PDF formaları dolduura bilərsiniz](Help/Fill-PDF-forms).
+bg:Можете да [попълвате PDF формуляри](Help/Fill-PDF-forms).
+bn:আপনি [PDF ফর্ম পূরণ করতে পারেন](Help/Fill-PDF-forms)।
+br:Você pode [preencher os formulários PDF](Help/Fill-PDF-forms).
+bs:Možete [popuniti PDF formulare](Help/Fill-PDF-forms).
+by:Вы можаце [запаўняць PDF формы](Help/Fill-PDF-forms).
+ca:Podeu [emplenar formularis PDF](Help/Fill-PDF-forms).
+ca-xv:Podeu [omplir formularis PDF](Help/Fill-PDF-forms).
+cn:您可以[填写 PDF 表单](Help/Fill-PDF-forms)。
+co:Si pò [riempie i furmularii PDF](Help/Fill-PDF-forms).
+cy:Gallwch [lenwi ffurflenni PDF](Help/Fill-PDF-forms).
+cz:Můžete [vyplňovat PDF formuláře](Help/Fill-PDF-forms).
 de:[PDF-Formulare](Help/Fill-PDF-forms) lassen sich direkt ausfüllen.
+dk:Du kan [udfylde PDF-formularer](Help/Fill-PDF-forms).
+el:Μπορείτε να [συμπληρώσετε φόρμες PDF](Help/Fill-PDF-forms).
+es:Puedes [rellenar formularios PDF](Help/Fill-PDF-forms).
+et:Võid [täita PDF vorme](Help/Fill-PDF-forms).
+eu:[PDF inprimakiak bete ditzakezu](Help/Fill-PDF-forms).
+fa:شما می‌توانید [فرم‌های PDF را پر کنید](Help/Fill-PDF-forms).
+fi:Voit [täyttää PDF-lomakkeita](Help/Fill-PDF-forms).
+fo:Tú kanst [fylla PDF formbløð](Help/Fill-PDF-forms).
+fr:Vous pouvez [remplir des formulaires PDF](Help/Fill-PDF-forms).
+fy-nl:Jo kinne [PDF-formulieren ynfolje](Help/Fill-PDF-forms).
+ga:Is féidir leat [foirmeacha PDF a líonadh](Help/Fill-PDF-forms).
+gl:Pode [encher formularios PDF](Help/Fill-PDF-forms).
+he:אתה יכול [למלא טפסי PDF](Help/Fill-PDF-forms).
+hi:आप [PDF फॉर्म भर सकते हैं](Help/Fill-PDF-forms)।
+hr:Možete [ispuniti PDF obrasce](Help/Fill-PDF-forms).
+hu:[Kitölthet PDF űrlapokat](Help/Fill-PDF-forms).
+id:Anda dapat [mengisi formulir PDF](Help/Fill-PDF-forms).
+it:Puoi [compilare moduli PDF](Help/Fill-PDF-forms).
+ja:[PDF フォームに入力](Help/Fill-PDF-forms)できます。
+jv:Sampeyan bisa [ngisi formulir PDF](Help/Fill-PDF-forms).
+ka:შეგიძლიათ [PDF ფორმების შევსება](Help/Fill-PDF-forms).
+kr:[PDF 양식을 작성](Help/Fill-PDF-forms)할 수 있습니다.
+ku:دەتوانیت [فۆڕمەکانی PDF پڕبکەیتەوە](Help/Fill-PDF-forms).
+kw:Ty a yll [lenwel furvyow PDF](Help/Fill-PDF-forms).
+lt:Galite [užpildyti PDF formas](Help/Fill-PDF-forms).
+lv:Jūs varat [aizpildīt PDF veidlapas](Help/Fill-PDF-forms).
+mk:Можеш да [пополнуваш PDF формулари](Help/Fill-PDF-forms).
+ml:നിങ്ങൾക്ക് [PDF ഫോമുകൾ പൂരിപ്പിക്കാം](Help/Fill-PDF-forms).
+mm:သင်သည် [PDF ပုံစံများကို ဖြည့်သွင်း](Help/Fill-PDF-forms)နိုင်သည်။
+my:Anda boleh [mengisi borang PDF](Help/Fill-PDF-forms).
+ne:तपाईं [PDF फारमहरू भर्न सक्नुहुन्छ](Help/Fill-PDF-forms)।
+nl:U kunt [PDF-formulieren invullen](Help/Fill-PDF-forms).
+nn:Du kan [fylle ut PDF-skjema](Help/Fill-PDF-forms).
+no:Du kan [fylle ut PDF-skjemaer](Help/Fill-PDF-forms).
+pa:ਤੁਸੀਂ [PDF ਫਾਰਮ ਭਰ](Help/Fill-PDF-forms) ਸਕਦੇ ਹੋ।
+pl:Możesz [wypełniać formularze PDF](Help/Fill-PDF-forms).
+pt:Pode [preencher formulários PDF](Help/Fill-PDF-forms).
+ro:Poți [completa formulare PDF](Help/Fill-PDF-forms).
+ru:Вы можете [заполнять PDF-формы](Help/Fill-PDF-forms).
+sat:ᱟᱢ [PDF ᱯᱷᱚᱨᱢ ᱠᱚ ᱯᱮᱨᱮᱡ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ](Help/Fill-PDF-forms)᱾
+si:ඔබට [PDF ආකෘති පුරවා ගත හැක](Help/Fill-PDF-forms).
+sk:Môžete [vyplniť PDF formuláre](Help/Fill-PDF-forms).
+sl:Lahko [izpolnite obrazce PDF](Help/Fill-PDF-forms).
+sn:Unogona [kuzadza mafomu ePDF](Help/Fill-PDF-forms).
+sp-rs:Možete [popuniti PDF formulare](Help/Fill-PDF-forms).
+sq:Ju mund të [plotësoni formularët PDF](Help/Fill-PDF-forms).
+sr-rs:Можете да [попуните PDF форме](Help/Fill-PDF-forms).
+sv:Du kan [fylla i PDF-formulär](Help/Fill-PDF-forms).
+ta:நீங்கள் [PDF படிவங்களை நிரப்பலாம்](Help/Fill-PDF-forms).
+th:คุณสามารถ[กรอกแบบฟอร์ม PDF](Help/Fill-PDF-forms)
+tl:Maaari mong [punan ang mga PDF form](Help/Fill-PDF-forms).
+tr:[PDF formlarını doldurabilirsiniz](Help/Fill-PDF-forms).
+tw:您可以[填寫 PDF 表單](Help/Fill-PDF-forms)。
+uk:Ви можете [заповнювати PDF-форми](Help/Fill-PDF-forms).
+uz:Siz [PDF shakllarini to'ldirishingiz](Help/Fill-PDF-forms) mumkin.
+vn:Bạn có thể [điền vào biểu mẫu PDF](Help/Fill-PDF-forms).
 :You can [have documents read aloud](Help/Read-Aloud).
+af:Jy kan [dokumente hardop laat voorlees](Help/Read-Aloud).
+am:Դուք կարող եք [փաստաթղթերը բարձրաձայն կարդալ](Help/Read-Aloud):
+ar:يمكنك [قراءة المستندات بصوت عالٍ](Help/Read-Aloud).
+az:[Sənədləri səsli oxuda](Help/Read-Aloud) bilərsiniz.
+bg:Можете да [чувате документи на глас](Help/Read-Aloud).
+bn:আপনি [নথি উচ্চস্বরে পড়তে](Help/Read-Aloud) পারেন।
+br:Você pode [ler os documentos em voz alta](Help/Read-Aloud).
+bs:Možete [čitati dokumente naglas](Help/Read-Aloud).
+by:Вы можаце [чытаць дакументы ўслых](Help/Read-Aloud).
+ca:Podeu [fer que els documents es llegeixin en veu alta](Help/Read-Aloud).
+ca-xv:Podeu [fer que els documents es llegisquen en veu alta](Help/Read-Aloud).
+cn:您可以[朗读文档](Help/Read-Aloud)。
+co:Si pò [fà leghje i ducumenti ad alta voce](Help/Read-Aloud).
+cy:Gallwch [gael dogfennau wedi'u darllen yn uchel](Help/Read-Aloud).
+cz:Můžete si nechat [dokumenty přečíst nahlas](Help/Read-Aloud).
 de:SteadfastPDF kann [Dokumente vorlesen](Help/Read-Aloud).
+dk:Du kan [få dokumenter læst højt](Help/Read-Aloud).
+el:Μπορείτε να [ακούσετε έγγραφα με φωνή](Help/Read-Aloud).
+es:Puedes [hacer que los documentos se lean en voz alta](Help/Read-Aloud).
+et:Saate [lasta dokumente ette lugeda](Help/Read-Aloud).
+eu:[Dokumentuak ozenik irakurri](Help/Read-Aloud) ditzakezu.
+fa:می‌توانید [اسناد را با صدای بلند بخوانید](Help/Read-Aloud).
+fi:Voit [kuunnella asiakirjoja ääneen](Help/Read-Aloud).
+fo:Tú kanst [fáa skjøl upplæst](Help/Read-Aloud).
+fr:Vous pouvez [faire lire des documents à voix haute](Help/Read-Aloud).
+fy-nl:Jo kinne [dokuminten foarlêze litte](Help/Read-Aloud).
+ga:Is féidir leat [cáipéisí a léamh os ard](Help/Read-Aloud).
+gl:Podes [escoitar documentos en voz alta](Help/Read-Aloud).
+he:אתה יכול [להאזין להקראה של מסמכים](Help/Read-Aloud).
+hi:आप [दस्तावेज़ों को ज़ोर से पढ़वा](Help/Read-Aloud) सकते हैं।
+hr:Možete [čitati dokumente naglas](Help/Read-Aloud).
+hu:[Felolvastathatja a dokumentumokat](Help/Read-Aloud).
+id:Anda dapat [membaca dokumen dengan suara](Help/Read-Aloud).
+it:Puoi [far leggere i documenti ad alta voce](Help/Read-Aloud).
+ja:[ドキュメントを音読](Help/Read-Aloud)できます。
+jv:Sampeyan bisa [nggawe dokumen diwaca kanthi banter](Help/Read-Aloud).
+ka:შეგიძლიათ [დოკუმენტების ხმამაღლა წაკითხვა](Help/Read-Aloud).
+kr:[문서를 소리 내어 읽을](Help/Read-Aloud) 수 있습니다.
+ku:دەتوانیت [بەڵگەنامەکان بە دەنگی بەرز بخوێنیتەوە](Help/Read-Aloud).
+kw:Ty a yll [kavoes dogfennow redyys yn ughel](Help/Read-Aloud).
+lt:Galite [garsiai skaityti dokumentus](Help/Read-Aloud).
+lv:Jūs varat [lasīt dokumentus skaļi](Help/Read-Aloud).
+mk:Можете да [читате документи наглас](Help/Read-Aloud).
+ml:നിങ്ങൾക്ക് [പ്രമാണങ്ങൾ ഉച്ചത്തിൽ വായിക്കാം](Help/Read-Aloud).
+mm:သင်သည် [စာရွက်စာတမ်းများကို အသံဖြင့်ဖတ်ခြင်း](Help/Read-Aloud) ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [mendengar dokumen dibacakan dengan kuat](Help/Read-Aloud).
+ne:तपाईं [कागजातहरू ठूलो स्वरमा पढ्न](Help/Read-Aloud) सक्नुहुन्छ।
+nl:U kunt [documenten laten voorlezen](Help/Read-Aloud).
+nn:Du kan [få dokument leste opp høgt](Help/Read-Aloud).
+no:Du kan [få dokumenter lest opp](Help/Read-Aloud).
+pa:ਤੁਸੀਂ [ਦਸਤਾਵੇਜ਼ਾਂ ਨੂੰ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਪੜ੍ਹ ਸਕਦੇ ਹੋ](Help/Read-Aloud)।
+pl:Możesz [czytać dokumenty na głos](Help/Read-Aloud).
+pt:Pode [ter documentos lidos em voz alta](Help/Read-Aloud).
+ro:Puteți [citi documentele cu voce tare](Help/Read-Aloud).
+ru:Вы можете [слушать документы вслух](Help/Read-Aloud).
+sat:ᱟᱢ [ᱚᱞ ᱠᱚ ᱟᱲᱟᱝ ᱛᱮ ᱯᱟᱲᱦᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Read-Aloud)᱾
+si:ඔබට [ලේඛන හඬ නගා කියවිය](Help/Read-Aloud) හැකිය.
+sk:Môžete si nechať [prečítať dokumenty nahlas](Help/Read-Aloud).
+sl:Lahko [poslušate glasno branje dokumentov](Help/Read-Aloud).
+sn:Unogona [kuita kuti magwaro averengwe nenzwi](Help/Read-Aloud).
+sp-rs:Možete [učiniti da dokumenti budu pročitani naglas](Help/Read-Aloud).
+sq:Mund të [lexoni dokumentet me zë të lartë](Help/Read-Aloud).
+sr-rs:Можете [читати документе наглас](Help/Read-Aloud).
+sv:Du kan [få dokument upplästa](Help/Read-Aloud).
+ta:நீங்கள் [ஆவணங்களை சத்தமாக படிக்கலாம்](Help/Read-Aloud).
+th:คุณสามารถ[ให้อ่านเอกสารออกเสียง](Help/Read-Aloud)ได้
+tl:Maaari mong [pabasahin ang mga dokumento](Help/Read-Aloud).
+tr:[Belgelerin sesli okunmasını](Help/Read-Aloud) sağlayabilirsiniz.
+tw:您可以[朗讀文件](Help/Read-Aloud)。
+uk:Ви можете [слухати документи вголос](Help/Read-Aloud).
+uz:Siz [hujjatlarni ovoz bilan o'qitishingiz](Help/Read-Aloud) mumkin.
+vn:Bạn có thể [đọc to tài liệu](Help/Read-Aloud).
 :You can [merge PDFs](Help/Merge-PDFs) and [reorder pages](Help/Reorder-PDF-pages).
+af:Jy kan [PDF's saamvoeg](Help/Merge-PDFs) en [bladsye herrangskik](Help/Reorder-PDF-pages).
+am:Դուք կարող եք [միաձուլել PDF-ներ](Help/Merge-PDFs) և [վերադասավորել էջերը](Help/Reorder-PDF-pages):
+ar:يمكنك [دمج ملفات PDF](Help/Merge-PDFs) و[إعادة ترتيب الصفحات](Help/Reorder-PDF-pages).
+az:[PDF-ləri birləşdirə](Help/Merge-PDFs) və [səhifələri yenidən sıralaya](Help/Reorder-PDF-pages) bilərsiniz.
+bg:Можете да [обединявате PDF файлове](Help/Merge-PDFs) и [пренареждате страници](Help/Reorder-PDF-pages).
+bn:আপনি [PDF মার্জ করতে](Help/Merge-PDFs) এবং [পৃষ্ঠাগুলি পুনর্বিন্যাস করতে](Help/Reorder-PDF-pages) পারেন।
+br:Você pode [unir o PDFs](Help/Merge-PDFs) e [reordenar páginas](Help/Reorder-PDF-pages).
+bs:Možete [spojiti PDF-ove](Help/Merge-PDFs) i [promijeniti redoslijed stranica](Help/Reorder-PDF-pages).
+by:Вы можаце [аб'ядноўваць PDF](Help/Merge-PDFs) і [змяняць парадак старонак](Help/Reorder-PDF-pages).
+ca:Podeu [fusionar PDFs](Help/Merge-PDFs) i [reordenar pàgines](Help/Reorder-PDF-pages).
+ca-xv:Podeu [combinar PDF](Help/Merge-PDFs) i [reordenar pàgines](Help/Reorder-PDF-pages).
+cn:您可以[合并PDF](Help/Merge-PDFs)和[重新排列页面](Help/Reorder-PDF-pages)。
+co:Si pò [unisce parechji PDF](Help/Merge-PDFs) è [riurdinà e pagine](Help/Reorder-PDF-pages).
+cy:Gallwch [uno PDFau](Help/Merge-PDFs) ac [aildrefnu tudalennau](Help/Reorder-PDF-pages).
+cz:Můžete [sloučit PDF](Help/Merge-PDFs) a [změnit pořadí stránek](Help/Reorder-PDF-pages).
 de:Es lassen sich [PDF-Dateien zusammenführen](Help/Merge-PDFs) und [Seiten neu anordnen](Help/Reorder-PDF-pages).
+dk:Du kan [flette PDF'er](Help/Merge-PDFs) og [ændre rækkefølgen af sider](Help/Reorder-PDF-pages).
+el:Μπορείτε να [συγχωνεύσετε PDF](Help/Merge-PDFs) και να [αναδιατάξετε σελίδες](Help/Reorder-PDF-pages).
+es:Puedes [combinar PDFs](Help/Merge-PDFs) y [reordenar páginas](Help/Reorder-PDF-pages).
+et:Saate [PDF-e ühendada](Help/Merge-PDFs) ja [lehekülgi ümber järjestada](Help/Reorder-PDF-pages).
+eu:[PDF-ak batu](Help/Merge-PDFs) eta [orriak berrantolatu](Help/Reorder-PDF-pages) ditzakezu.
+fa:می‌توانید [فایل‌های PDF را ادغام کنید](Help/Merge-PDFs) و [صفحات را مرتب‌سازی مجدد کنید](Help/Reorder-PDF-pages).
+fi:Voit [yhdistää PDF-tiedostoja](Help/Merge-PDFs) ja [järjestää sivuja uudelleen](Help/Reorder-PDF-pages).
+fo:Tú kanst [sameina PDF-ir](Help/Merge-PDFs) og [umlýsa síður](Help/Reorder-PDF-pages).
+fr:Vous pouvez [fusionner des PDF](Help/Merge-PDFs) et [réorganiser les pages](Help/Reorder-PDF-pages).
+fy-nl:Jo kinne [PDF's gearfoegje](Help/Merge-PDFs) en [siden op 'e nij oarderje](Help/Reorder-PDF-pages).
+ga:Is féidir leat [PDFanna a chumasc](Help/Merge-PDFs) agus [leathanaigh a athordú](Help/Reorder-PDF-pages).
+gl:Podes [combinar PDFs](Help/Merge-PDFs) e [reordenar páxinas](Help/Reorder-PDF-pages).
+he:אתה יכול [למזג קובצי PDF](Help/Merge-PDFs) ו[לשנות סדר עמודים](Help/Reorder-PDF-pages).
+hi:आप [PDFs को मर्ज](Help/Merge-PDFs) कर सकते हैं और [पृष्ठों को पुनः व्यवस्थित](Help/Reorder-PDF-pages) कर सकते हैं।
+hr:Možete [spojiti PDF-ove](Help/Merge-PDFs) i [preurediti stranice](Help/Reorder-PDF-pages).
+hu:[PDF-eket egyesíthet](Help/Merge-PDFs) és [átrendezheti az oldalakat](Help/Reorder-PDF-pages).
+id:Anda dapat [menggabungkan PDF](Help/Merge-PDFs) dan [menyusun ulang halaman](Help/Reorder-PDF-pages).
+it:Puoi [unire PDF](Help/Merge-PDFs) e [riordinare le pagine](Help/Reorder-PDF-pages).
+ja:[PDF の結合](Help/Merge-PDFs)や[ページの並べ替え](Help/Reorder-PDF-pages)ができます。
+jv:Sampeyan bisa [nggabungake PDF](Help/Merge-PDFs) lan [ngatur ulang kaca](Help/Reorder-PDF-pages).
+ka:შეგიძლიათ [PDF-ების გაერთიანება](Help/Merge-PDFs) და [გვერდების გადალაგება](Help/Reorder-PDF-pages).
+kr:[PDF를 병합](Help/Merge-PDFs)하고 [페이지 순서를 변경](Help/Reorder-PDF-pages)할 수 있습니다.
+ku:دەتوانیت [PDFەکان یەکبخەیت](Help/Merge-PDFs) و [پەڕەکان ڕێکبخەیتەوە](Help/Reorder-PDF-pages).
+kw:Ty a yll [kesunya PDFow](Help/Merge-PDFs) ha [dasordna folennow](Help/Reorder-PDF-pages).
+lt:Galite [sujungti PDF failus](Help/Merge-PDFs) ir [pertvarkyti puslapius](Help/Reorder-PDF-pages).
+lv:Jūs varat [apvienot PDF](Help/Merge-PDFs) un [pārkārtot lapas](Help/Reorder-PDF-pages).
+mk:Можете да [спојувате PDF-ови](Help/Merge-PDFs) и [преуредувате страници](Help/Reorder-PDF-pages).
+ml:നിങ്ങൾക്ക് [PDF-കൾ ലയിപ്പിക്കാനും](Help/Merge-PDFs) [പേജുകൾ പുനഃക്രമീകരിക്കാനും](Help/Reorder-PDF-pages) കഴിയും.
+mm:သင်သည် [PDF များကို ပေါင်းစည်းခြင်း](Help/Merge-PDFs) နှင့် [စာမျက်နှာများကို ပြန်လည်စီစဉ်ခြင်း](Help/Reorder-PDF-pages) ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [menggabungkan PDF](Help/Merge-PDFs) dan [menyusun semula halaman](Help/Reorder-PDF-pages).
+ne:तपाईं [PDFहरू मर्ज गर्न](Help/Merge-PDFs) र [पृष्ठहरू पुनः क्रमबद्ध गर्न](Help/Reorder-PDF-pages) सक्नुहुन्छ।
+nl:U kunt [PDF's samenvoegen](Help/Merge-PDFs) en [pagina's herschikken](Help/Reorder-PDF-pages).
+nn:Du kan [slå saman PDF-ar](Help/Merge-PDFs) og [endre rekkjefølgja på sider](Help/Reorder-PDF-pages).
+no:Du kan [slå sammen PDF-er](Help/Merge-PDFs) og [endre rekkefølgen på sider](Help/Reorder-PDF-pages).
+pa:ਤੁਸੀਂ [PDFs ਨੂੰ ਮਿਲਾ ਸਕਦੇ ਹੋ](Help/Merge-PDFs) ਅਤੇ [ਪੰਨਿਆਂ ਨੂੰ ਮੁੜ ਕ੍ਰਮਬੱਧ ਕਰ ਸਕਦੇ ਹੋ](Help/Reorder-PDF-pages)।
+pl:Możesz [łączyć pliki PDF](Help/Merge-PDFs) i [zmieniać kolejność stron](Help/Reorder-PDF-pages).
+pt:Pode [unir PDFs](Help/Merge-PDFs) e [reordenar páginas](Help/Reorder-PDF-pages).
+ro:Puteți [combina fișiere PDF](Help/Merge-PDFs) și [reordona pagini](Help/Reorder-PDF-pages).
+ru:Вы можете [объединять PDF](Help/Merge-PDFs) и [изменять порядок страниц](Help/Reorder-PDF-pages).
+sat:ᱟᱢ [PDF ᱠᱚ ᱢᱮᱥᱟ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Merge-PDFs) ᱟᱨ [ᱥᱟᱦᱴᱟ ᱠᱚ ᱫᱚᱦᱲᱟ ᱥᱟᱡᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Reorder-PDF-pages)᱾
+si:ඔබට [PDF ඒකාබද්ධ කළ](Help/Merge-PDFs) හැකි අතර [පිටු නැවත පිළිවෙළට සකස් කළ](Help/Reorder-PDF-pages) හැකිය.
+sk:Môžete [zlúčiť PDF súbory](Help/Merge-PDFs) a [zmeniť poradie strán](Help/Reorder-PDF-pages).
+sl:Lahko [združujete PDF-je](Help/Merge-PDFs) in [prerazporejate strani](Help/Reorder-PDF-pages).
+sn:Unogona [kubatanidza maPDF](Help/Merge-PDFs) uye [kurongadzve mapeji](Help/Reorder-PDF-pages).
+sp-rs:Možete [spojiti PDF-ove](Help/Merge-PDFs) i [promeniti redosled stranica](Help/Reorder-PDF-pages).
+sq:Mund të [bashkoni PDF-të](Help/Merge-PDFs) dhe [riorganizoni faqet](Help/Reorder-PDF-pages).
+sr-rs:Можете [спојити PDF-ове](Help/Merge-PDFs) и [преуредити странице](Help/Reorder-PDF-pages).
+sv:Du kan [slå samman PDF-filer](Help/Merge-PDFs) och [ändra ordning på sidor](Help/Reorder-PDF-pages).
+ta:நீங்கள் [PDF களை ஒன்றிணைக்கலாம்](Help/Merge-PDFs) மற்றும் [பக்கங்களை மறுவரிசைப்படுத்தலாம்](Help/Reorder-PDF-pages).
+th:คุณสามารถ[รวมไฟล์ PDF](Help/Merge-PDFs) และ[จัดเรียงหน้าใหม่](Help/Reorder-PDF-pages)ได้
+tl:Maaari mong [pagsamahin ang mga PDF](Help/Merge-PDFs) at [ayusin muli ang mga pahina](Help/Reorder-PDF-pages).
+tr:[PDF'leri birleştirebilir](Help/Merge-PDFs) ve [sayfaları yeniden sıralayabilirsiniz](Help/Reorder-PDF-pages).
+tw:您可以[合併 PDF](Help/Merge-PDFs) 和[重新排序頁面](Help/Reorder-PDF-pages)。
+uk:Ви можете [об'єднувати PDF](Help/Merge-PDFs) та [змінювати порядок сторінок](Help/Reorder-PDF-pages).
+uz:Siz [PDF fayllarni birlashtirish](Help/Merge-PDFs) va [sahifalar tartibini o'zgartirish](Help/Reorder-PDF-pages)ingiz mumkin.
+vn:Bạn có thể [gộp các file PDF](Help/Merge-PDFs) và [sắp xếp lại các trang](Help/Reorder-PDF-pages).
 :You can [paste an image from the clipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+af:Jy kan ['n prent vanaf die knipbord plak](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+am:Դուք կարող եք [տեղադրել պատկեր սեղմատախտակից](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard):
+ar:يمكنك [لصق صورة من الحافظة](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+az:[Mübadilə buferindən şəkil yapışdıra bilərsiniz](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+bg:Можете да [поставите изображение от клипборда](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+bn:আপনি [ক্লিপবোর্ড থেকে একটি চিত্র পেস্ট করতে](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard) পারেন।
+br:Você pode [colar uma imagem da área de transferência](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+bs:Možete [zalijepiti sliku iz privremene memorije](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+by:Вы можаце [уставіць выяву з буфера абмену](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ca:Podeu [enganxar una imatge des del porta-retalls](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ca-xv:Podeu [enganxar una imatge des del porta-retalls](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+cn:您可以[从剪贴板粘贴图像](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard)。
+co:Si pò [incullà una fiura da u preme’papei](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+cy:Gallwch [gludo delwedd o'r clipfwrdd](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+cz:Můžete [vložit obrázek ze schránky](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
 de:Ein [Bild aus der Zwischenablage](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard) lässt sich direkt einfügen.
+dk:Du kan [indsætte et billede fra udklipsholderen](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+el:Μπορείτε να [επικολλήσετε μια εικόνα από το πρόχειρο](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+es:Puedes [pegar una imagen desde el portapapeles](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+et:Saate [asetada lõikelauale salvestatud pildi](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+eu:[Arbeleko irudi bat itsatsi dezakezu](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+fa:می‌توانید [یک تصویر از کلیپ‌بورد بچسبانید](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+fi:Voit [liittää kuvan leikepöydältä](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+fo:Tú kanst [lima eina mynd frá klemmuspjaldinum](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+fr:Vous pouvez [coller une image depuis le presse-papiers](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+fy-nl:Jo kinne [in ôfbylding fan it klamboerd plakke](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ga:Is féidir leat [íomhá a ghreamú ón ghearrthaisce](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+gl:Pode [pegar unha imaxe desde o portapapeis](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+he:אתה יכול [להדביק תמונה מלוח הגזירים](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+hi:आप [क्लिपबोर्ड से एक इमेज पेस्ट कर सकते हैं](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard)।
+hr:Možete [zalijepiti sliku iz međuspremnika](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+hu:[Beilleszthet képet a vágólapról](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+id:Anda dapat [menempelkan gambar dari clipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+it:Puoi [incollare un'immagine dagli appunti](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ja:[クリップボードから画像を貼り付ける](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard)ことができます。
+jv:Sampeyan bisa [nempel gambar saka clipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ka:შეგიძლიათ [გამოსახულების ჩასმა ბუფერიდან](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+kr:[클립보드에서 이미지를 붙여넣기](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard)할 수 있습니다.
+ku:دەتوانیت [وێنەیەک لە کلیپبۆردەوە بلکێنیت](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+kw:Ty a yll [pestya skeusenn dhyworth an govva-glyppya](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+lt:Galite [įkliuoti vaizdą iš mainų srities](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+lv:Jūs varat [ielīmēt attēlu no starpliktuves](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+mk:Можете да [залепите слика од таблата со исечоци](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ml:നിങ്ങൾക്ക് [ക്ലിപ്ബോർഡിൽ നിന്ന് ഒരു ചിത്രം ഒട്ടിക്കാം](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+mm:သင်သည် [clipboard မှ ပုံတစ်ပုံကို ကူးချနိုင်သည်](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard)။
+my:Anda boleh [tampal imej dari papan keratan](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ne:तपाईं [क्लिपबोर्डबाट छवि टाँस्न](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard) सक्नुहुन्छ।
+nl:U kunt [een afbeelding van het klembord plakken](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+nn:Du kan [lime inn eit bilete frå utklippstavla](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+no:Du kan [lime inn et bilde fra utklippstavlen](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+pa:ਤੁਸੀਂ [ਕਲਿੱਪਬੋਰਡ ਤੋਂ ਇੱਕ ਚਿੱਤਰ ਪੇਸਟ ਕਰ ਸਕਦੇ ਹੋ](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard)।
+pl:Możesz [wkleić obraz ze schowka](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+pt:Pode [colar uma imagem da área de transferência](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ro:Puteți [lipi o imagine din clipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ru:Вы можете [вставить изображение из буфера обмена](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+sat:ᱟᱢ [ᱠᱞᱤᱯᱽᱵᱚᱨᱰ ᱠᱷᱚᱱ ᱢᱤᱫ ᱪᱤᱛᱟᱹᱨ ᱯᱮᱥᱴ](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard) ᱫᱟᱲᱮᱭᱟᱜ-ᱟᱢ᱾
+si:ඔබට [clipboard එකෙන් පින්තූරයක් අලවන්න පුළුවන්](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+sk:Môžete [vložiť obrázok zo schránky](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+sl:Lahko [prilepite sliko z odložišča](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+sn:Unogona [kunamira mufananidzo kubva paclipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+sp-rs:Možete [nalepiti sliku iz clipboard-a](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+sq:Mund të [ngjitni një imazh nga clipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+sr-rs:Можете [налепити слику из клипборда](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+sv:Du kan [klistra in en bild från urklipp](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+ta:நீங்கள் [பிடிப்புப் பலகையிலிருந்து ஒரு படத்தை ஒட்டலாம்](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+th:คุณสามารถ[วางรูปภาพจากคลิปบอร์ด](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard)
+tl:Maaari kang [mag-paste ng larawan mula sa clipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+tr:[Panodan bir görüntü yapıştırabilirsiniz](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+tw:您可以[從剪貼簿貼上影像](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard)。
+uk:Ви можете [вставити зображення з буфера обміну](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+uz:Siz [bufer xotirasidan rasmni qo'yishingiz](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard) mumkin.
+vn:Bạn có thể [dán hình ảnh từ clipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
 :You can [present a PDF](Help/Present-a-PDF) full screen.
+af:Jy kan ['n PDF volskerm](Help/Present-a-PDF) aanbied.
+am:Դուք կարող եք [PDF-ը ներկայացնել](Help/Present-a-PDF) լիէկրան ռեժիմում:
+ar:يمكنك [عرض ملف PDF](Help/Present-a-PDF) بملء الشاشة.
+az:[PDF-i tam ekranda təqdim edə](Help/Present-a-PDF) bilərsiniz.
+bg:Можете да [представите PDF](Help/Present-a-PDF) на цял екран.
+bn:আপনি [একটি PDF উপস্থাপন করতে](Help/Present-a-PDF) পুরো স্ক্রীনে পারেন।
+br:Você pode [apresentar um PDF](Help/Present-a-PDF) em tela cheia.
+bs:Možete [prezentirati PDF](Help/Present-a-PDF) preko cijelog ekrana.
+by:Вы можаце [прэзентаваць PDF](Help/Present-a-PDF) на ўвесь экран.
+ca:Podeu [presentar un PDF](Help/Present-a-PDF) a pantalla completa.
+ca-xv:Podeu [presentar un PDF](Help/Present-a-PDF) a pantalla completa.
+cn:您可以[全屏演示PDF](Help/Present-a-PDF)。
+co:Si pò [affissà un PDF](Help/Present-a-PDF) nant’à u screnu sanu.
+cy:Gallwch [gyflwyno PDF](Help/Present-a-PDF) sgrin lawn.
+cz:Můžete [prezentovat PDF](Help/Present-a-PDF) na celou obrazovku.
 de:Eine PDF-Datei lässt sich [im Vollbild vorführen](Help/Present-a-PDF).
+dk:Du kan [præsentere en PDF](Help/Present-a-PDF) i fuld skærm.
+el:Μπορείτε να [παρουσιάσετε ένα PDF](Help/Present-a-PDF) σε πλήρη οθόνη.
+es:Puedes [presentar un PDF](Help/Present-a-PDF) en pantalla completa.
+et:Saate [PDF-i esitada](Help/Present-a-PDF) täisekraanil.
+eu:[PDF bat aurkeztu](Help/Present-a-PDF) dezakezu pantaila osoan.
+fa:می‌توانید [یک PDF را به صورت تمام صفحه نمایش دهید](Help/Present-a-PDF).
+fi:Voit [esittää PDF:n](Help/Present-a-PDF) koko näytön tilassa.
+fo:Tú kanst [vísa ein PDF](Help/Present-a-PDF) í fullum skíggja.
+fr:Vous pouvez [présenter un PDF](Help/Present-a-PDF) en plein écran.
+fy-nl:Jo kinne [in PDF presintearje](Help/Present-a-PDF) op folslein skerm.
+ga:Is féidir leat [PDF a chur i láthair](Help/Present-a-PDF) lánscáileán.
+gl:Podes [presentar un PDF](Help/Present-a-PDF) a pantalla completa.
+he:אתה יכול [להציג PDF](Help/Present-a-PDF) במסך מלא.
+hi:आप [PDF को पूर्ण स्क्रीन पर प्रस्तुत](Help/Present-a-PDF) कर सकते हैं।
+hr:Možete [prikazati PDF](Help/Present-a-PDF) preko cijelog zaslona.
+hu:[PDF-et teljes képernyőn mutathat be](Help/Present-a-PDF).
+id:Anda dapat [mempresentasikan PDF](Help/Present-a-PDF) dalam layar penuh.
+it:Puoi [presentare un PDF](Help/Present-a-PDF) a schermo intero.
+ja:[PDF をフルスクリーンでプレゼンテーション](Help/Present-a-PDF)することができます。
+jv:Sampeyan bisa [nampilake PDF](Help/Present-a-PDF) layar penuh.
+ka:შეგიძლიათ [PDF-ის სრულ ეკრანზე ჩვენება](Help/Present-a-PDF).
+kr:[PDF를 전체 화면으로 발표](Help/Present-a-PDF)할 수 있습니다.
+ku:دەتوانیت [PDFێک پێشکەش بکەیت](Help/Present-a-PDF) بە پڕ شاشە.
+kw:Ty a yll [presentya PDF](Help/Present-a-PDF) skern leun.
+lt:Galite [pristatyti PDF](Help/Present-a-PDF) per visą ekraną.
+lv:Jūs varat [prezentēt PDF](Help/Present-a-PDF) pilnekrāna režīmā.
+mk:Можете да [прикажувате PDF](Help/Present-a-PDF) на цел екран.
+ml:നിങ്ങൾക്ക് [ഒരു PDF പൂർണ്ണ സ്ക്രീനിൽ അവതരിപ്പിക്കാം](Help/Present-a-PDF).
+mm:သင်သည် [PDF ကို တင်ပြခြင်း](Help/Present-a-PDF) အပြည့်မျက်နှာပြင်ဖြင့် ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [membentangkan PDF](Help/Present-a-PDF) skrin penuh.
+ne:तपाईं [PDF लाई पूर्ण स्क्रिनमा प्रस्तुत गर्न](Help/Present-a-PDF) सक्नुहुन्छ।
+nl:U kunt [een PDF presenteren](Help/Present-a-PDF) op volledig scherm.
+nn:Du kan [presentere ein PDF](Help/Present-a-PDF) i fullskjerm.
+no:Du kan [presentere en PDF](Help/Present-a-PDF) i fullskjerm.
+pa:ਤੁਸੀਂ [PDF ਨੂੰ ਪੂਰੀ ਸਕਰੀਨ ਤੇ ਪੇਸ਼ ਕਰ ਸਕਦੇ ਹੋ](Help/Present-a-PDF)।
+pl:Możesz [wyświetlać PDF](Help/Present-a-PDF) na pełnym ekranie.
+pt:Pode [apresentar um PDF](Help/Present-a-PDF) em ecrã completo.
+ro:Puteți [prezenta un PDF](Help/Present-a-PDF) pe ecran complet.
+ru:Вы можете [презентовать PDF](Help/Present-a-PDF) в полноэкранном режиме.
+sat:ᱟᱢ [ᱢᱤᱫ PDF ᱩᱫᱩᱜ](Help/Present-a-PDF) ᱯᱩᱨᱟᱹ ᱯᱟᱨᱫᱟ ᱨᱮ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+si:ඔබට [PDF එකක් පූර්ණ තිරයේ ඉදිරිපත් කළ](Help/Present-a-PDF) හැකිය.
+sk:Môžete [prezentovať PDF](Help/Present-a-PDF) na celú obrazovku.
+sl:Lahko [predstavljate PDF](Help/Present-a-PDF) v celozaslonskem načinu.
+sn:Unogona [kuratidza PDF](Help/Present-a-PDF) pazvidziro zvizere.
+sp-rs:Možete [prikazati PDF](Help/Present-a-PDF) preko celog ekrana.
+sq:Mund të [prezantoni një PDF](Help/Present-a-PDF) në ekran të plotë.
+sr-rs:Можете [приказати PDF](Help/Present-a-PDF) преко целог екрана.
+sv:Du kan [presentera en PDF](Help/Present-a-PDF) i helskärmsläge.
+ta:நீங்கள் [PDF ஐ முழுத்திரையில் காட்சிப்படுத்தலாம்](Help/Present-a-PDF).
+th:คุณสามารถ[นำเสนอ PDF](Help/Present-a-PDF) แบบเต็มหน้าจอได้
+tl:Maaari mong [ipakita ang PDF](Help/Present-a-PDF) sa buong screen.
+tr:[Bir PDF'i tam ekran sunabilirsiniz](Help/Present-a-PDF).
+tw:您可以[全螢幕簡報 PDF](Help/Present-a-PDF)。
+uk:Ви можете [презентувати PDF](Help/Present-a-PDF) на весь екран.
+uz:Siz [PDF ni to'liq ekranda taqdim etish](Help/Present-a-PDF)ingiz mumkin.
+vn:Bạn có thể [trình chiếu PDF](Help/Present-a-PDF) toàn màn hình.
 :You can [print selected pages](Help/Print-selected-pages).
+af:Jy kan [geselekteerde bladsye druk](Help/Print-selected-pages).
+am:Դուք կարող եք [տպել ընտրված էջերը](Help/Print-selected-pages):
+ar:يمكنك [طباعة صفحات محددة](Help/Print-selected-pages).
+az:[Seçilmiş səhifələri çap edə](Help/Print-selected-pages) bilərsiniz.
+bg:Можете да [отпечатате избрани страници](Help/Print-selected-pages).
+bn:আপনি [নির্বাচিত পৃষ্ঠাগুলি মুদ্রণ করতে](Help/Print-selected-pages) পারেন।
+br:Você pode [imprimir páginas selecionadas](Help/Print-selected-pages).
+bs:Možete [štampati odabrane stranice](Help/Print-selected-pages).
+by:Вы можаце [друкаваць выбраныя старонкі](Help/Print-selected-pages).
+ca:Podeu [imprimir pàgines seleccionades](Help/Print-selected-pages).
+ca-xv:Podeu [imprimir pàgines seleccionades](Help/Print-selected-pages).
+cn:您可以[打印选定的页面](Help/Print-selected-pages)。
+co:Si pò [stampà e pagine selezziunate](Help/Print-selected-pages).
+cy:Gallwch [argraffu tudalennau dethol](Help/Print-selected-pages).
+cz:Můžete [tisknout vybrané stránky](Help/Print-selected-pages).
 de:Es lassen sich auch nur [ausgewählte Seiten drucken](Help/Print-selected-pages).
+dk:Du kan [udskrive valgte sider](Help/Print-selected-pages).
+el:Μπορείτε να [εκτυπώσετε επιλεγμένες σελίδες](Help/Print-selected-pages).
+es:Puedes [imprimir páginas seleccionadas](Help/Print-selected-pages).
+et:Saate [valitud lehekülgi printida](Help/Print-selected-pages).
+eu:[Hautatutako orriak inprimatu](Help/Print-selected-pages) ditzakezu.
+fa:می‌توانید [صفحات انتخاب شده را چاپ کنید](Help/Print-selected-pages).
+fi:Voit [tulostaa valittuja sivuja](Help/Print-selected-pages).
+fo:Tú kanst [prenta útvøldar síður](Help/Print-selected-pages).
+fr:Vous pouvez [imprimer des pages sélectionnées](Help/Print-selected-pages).
+fy-nl:Jo kinne [selektearre siden printsje](Help/Print-selected-pages).
+ga:Is féidir leat [leathanaigh roghnaithe a phriontáil](Help/Print-selected-pages).
+gl:Podes [imprimir páxinas seleccionadas](Help/Print-selected-pages).
+he:אתה יכול [להדפיס עמודים נבחרים](Help/Print-selected-pages).
+hi:आप [चयनित पृष्ठों को प्रिंट](Help/Print-selected-pages) कर सकते हैं।
+hr:Možete [ispisati odabrane stranice](Help/Print-selected-pages).
+hu:[Kiválasztott oldalakat nyomtathat](Help/Print-selected-pages).
+id:Anda dapat [mencetak halaman yang dipilih](Help/Print-selected-pages).
+it:Puoi [stampare pagine selezionate](Help/Print-selected-pages).
+ja:[選択したページを印刷](Help/Print-selected-pages)できます。
+jv:Sampeyan bisa [nyetak kaca sing dipilih](Help/Print-selected-pages).
+ka:შეგიძლიათ [არჩეული გვერდების დაბეჭდვა](Help/Print-selected-pages).
+kr:[선택한 페이지를 인쇄](Help/Print-selected-pages)할 수 있습니다.
+ku:دەتوانیت [پەڕە هەڵبژێردراوەکان چاپ بکەیت](Help/Print-selected-pages).
+kw:Ty a yll [pryntya folennow dewisyes](Help/Print-selected-pages).
+lt:Galite [spausdinti pasirinktus puslapius](Help/Print-selected-pages).
+lv:Jūs varat [drukāt izvēlētās lapas](Help/Print-selected-pages).
+mk:Можете да [печатите избрани страници](Help/Print-selected-pages).
+ml:നിങ്ങൾക്ക് [തിരഞ്ഞെടുത്ത പേജുകൾ പ്രിന്റ് ചെയ്യാം](Help/Print-selected-pages).
+mm:သင်သည် [ရွေးချယ်ထားသော စာမျက်နှာများကို ပုံနှိပ်ခြင်း](Help/Print-selected-pages) ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [mencetak halaman terpilih](Help/Print-selected-pages).
+ne:तपाईं [चयनित पृष्ठहरू प्रिन्ट गर्न](Help/Print-selected-pages) सक्नुहुन्छ।
+nl:U kunt [geselecteerde pagina's afdrukken](Help/Print-selected-pages).
+nn:Du kan [skrive ut valde sider](Help/Print-selected-pages).
+no:Du kan [skrive ut valgte sider](Help/Print-selected-pages).
+pa:ਤੁਸੀਂ [ਚੁਣੇ ਹੋਏ ਪੰਨਿਆਂ ਨੂੰ ਪ੍ਰਿੰਟ ਕਰ ਸਕਦੇ ਹੋ](Help/Print-selected-pages)।
+pl:Możesz [drukować wybrane strony](Help/Print-selected-pages).
+pt:Pode [imprimir páginas selecionadas](Help/Print-selected-pages).
+ro:Puteți [tipări pagini selectate](Help/Print-selected-pages).
+ru:Вы можете [печатать выбранные страницы](Help/Print-selected-pages).
+sat:ᱟᱢ [ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱ ᱥᱟᱦᱴᱟ ᱠᱚ ᱪᱷᱟᱯᱟ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Print-selected-pages)᱾
+si:ඔබට [තෝරාගත් පිටු මුද්‍රණය කළ](Help/Print-selected-pages) හැකිය.
+sk:Môžete [vytlačiť vybrané strany](Help/Print-selected-pages).
+sl:Lahko [natisnete izbrane strani](Help/Print-selected-pages).
+sn:Unogona [kudhindisa mapeji akasarudzwa](Help/Print-selected-pages).
+sp-rs:Možete [štampati izabrane stranice](Help/Print-selected-pages).
+sq:Mund të [printoni faqet e zgjedhura](Help/Print-selected-pages).
+sr-rs:Можете [штампати изабране странице](Help/Print-selected-pages).
+sv:Du kan [skriva ut valda sidor](Help/Print-selected-pages).
+ta:நீங்கள் [தேர்ந்தெடுக்கப்பட்ட பக்கங்களை அச்சிடலாம்](Help/Print-selected-pages).
+th:คุณสามารถ[พิมพ์หน้าที่เลือก](Help/Print-selected-pages)ได้
+tl:Maaari mong [i-print ang mga piniling pahina](Help/Print-selected-pages).
+tr:[Seçili sayfaları yazdırabilirsiniz](Help/Print-selected-pages).
+tw:您可以[列印選定的頁面](Help/Print-selected-pages)。
+uk:Ви можете [друкувати вибрані сторінки](Help/Print-selected-pages).
+uz:Siz [tanlangan sahifalarni chop etish](Help/Print-selected-pages)ingiz mumkin.
+vn:Bạn có thể [in các trang đã chọn](Help/Print-selected-pages).
 :You can [read comics and manga](Help/Comics-and-manga) right to left.
+af:Jy kan [strokiesverhale en manga](Help/Comics-and-manga) van regs na links lees.
+am:Դուք կարող եք [կարդալ կոմիքսներ և մանգա](Help/Comics-and-manga) աջից ձախ:
+ar:يمكنك [قراءة القصص المصورة والمانجا](Help/Comics-and-manga) من اليمين إلى اليسار.
+az:[Komiks və manqaları sağdan sola oxuya](Help/Comics-and-manga) bilərsiniz.
+bg:Можете да [четете комикси и манга](Help/Comics-and-manga) отдясно наляво.
+bn:আপনি [কমিক্স এবং মাঙ্গা পড়তে](Help/Comics-and-manga) ডান থেকে বামে পারেন।
+br:Você pode [ler quadrinhos e mangás](Help/Comics-and-manga) da direita para a esquerda.
+bs:Možete [čitati stripove i mange](Help/Comics-and-manga) s desna na lijevo.
+by:Вы можаце [чытаць коміксы і мангу](Help/Comics-and-manga) справа налева.
+ca:Podeu [llegir còmics i manga](Help/Comics-and-manga) de dreta a esquerra.
+ca-xv:Podeu [llegir còmics i manga](Help/Comics-and-manga) de dreta a esquerra.
+cn:您可以从右到左[阅读漫画](Help/Comics-and-manga)。
+co:Si pò [leghje i libri comichi è i manga](Help/Comics-and-manga) da a diritta versu a manca.
+cy:Gallwch [ddarllen comig a manga](Help/Comics-and-manga) o'r dde i'r chwith.
+cz:Můžete [číst komiksy a mangu](Help/Comics-and-manga) zprava doleva.
 de:[Comics und Manga](Help/Comics-and-manga) lassen sich von rechts nach links lesen.
+dk:Du kan [læse tegneserier og manga](Help/Comics-and-manga) fra højre mod venstre.
+el:Μπορείτε να [διαβάσετε κόμικς και μάνγκα](Help/Comics-and-manga) από δεξιά προς αριστερά.
+es:Puedes [leer cómics y manga](Help/Comics-and-manga) de derecha a izquierda.
+et:Saate [koomikse ja mangat lugeda](Help/Comics-and-manga) paremalt vasakule.
+eu:[Komikiak eta mangak irakurri](Help/Comics-and-manga) ditzakezu eskuinetik ezkerrera.
+fa:می‌توانید [کمیک‌ها و مانگاها را از راست به چپ بخوانید](Help/Comics-and-manga).
+fi:Voit [lukea sarjakuvia ja mangaa](Help/Comics-and-manga) oikealta vasemmalle.
+fo:Tú kanst [lesa teknisogu og manga](Help/Comics-and-manga) frá høgru til vinstru.
+fr:Vous pouvez [lire des bandes dessinées et des mangas](Help/Comics-and-manga) de droite à gauche.
+fy-nl:Jo kinne [strips en manga lêze](Help/Comics-and-manga) fan rjochts nei lofts.
+ga:Is féidir leat [greannáin agus manga a léamh](Help/Comics-and-manga) ó dheis go clé.
+gl:Podes [ler cómics e manga](Help/Comics-and-manga) de dereita a esquerda.
+he:אתה יכול [לקרוא קומיקס ומנגה](Help/Comics-and-manga) מימין לשמאל.
+hi:आप [कॉमिक्स और मंगा को दाएं से बाएं](Help/Comics-and-manga) पढ़ सकते हैं।
+hr:Možete [čitati stripove i mangu](Help/Comics-and-manga) s desna na lijevo.
+hu:[Képregényeket és mangát olvashat](Help/Comics-and-manga) jobbról balra.
+id:Anda dapat [membaca komik dan manga](Help/Comics-and-manga) dari kanan ke kiri.
+it:Puoi [leggere fumetti e manga](Help/Comics-and-manga) da destra a sinistra.
+ja:[コミックや漫画を右から左に読む](Help/Comics-and-manga)ことができます。
+jv:Sampeyan bisa [maca komik lan manga](Help/Comics-and-manga) saka tengen ngiwa.
+ka:შეგიძლიათ [კომიქსებისა და მანგის წაკითხვა](Help/Comics-and-manga) მარჯვნიდან მარცხნივ.
+kr:[만화와 망가를 오른쪽에서 왼쪽으로 읽을](Help/Comics-and-manga) 수 있습니다.
+ku:دەتوانیت [کۆمیک و مانگا بخوێنیتەوە](Help/Comics-and-manga) لە ڕاست بۆ چەپ.
+kw:Ty a yll [redya comics ha manga](Help/Comics-and-manga) dhyworth dyhow dhe gledhow.
+lt:Galite [skaityti komikus ir mangą](Help/Comics-and-manga) iš dešinės į kairę.
+lv:Jūs varat [lasīt komikus un mangu](Help/Comics-and-manga) no labās uz kreiso pusi.
+mk:Можете да [читате стрипови и манга](Help/Comics-and-manga) од десно кон лево.
+ml:നിങ്ങൾക്ക് [കോമിക്സുകളും മാംഗയും](Help/Comics-and-manga) വലത്തുനിന്ന് ഇടത്തേക്ക് വായിക്കാം.
+mm:သင်သည် [ကာတွန်းနှင့် မန်ဂါများကို ဖတ်ခြင်း](Help/Comics-and-manga) ညာမှဘယ်သို့ ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [membaca komik dan manga](Help/Comics-and-manga) dari kanan ke kiri.
+ne:तपाईं [कमिक्स र मङ्गा दायाँबाट बायाँ पढ्न](Help/Comics-and-manga) सक्नुहुन्छ।
+nl:U kunt [strips en manga lezen](Help/Comics-and-manga) van rechts naar links.
+nn:Du kan [lese teikneseriar og manga](Help/Comics-and-manga) frå høgre til venstre.
+no:Du kan [lese tegneserier og manga](Help/Comics-and-manga) fra høyre til venstre.
+pa:ਤੁਸੀਂ [ਕਾਮਿਕਸ ਅਤੇ ਮੰਗਾ ਨੂੰ ਸੱਜੇ ਤੋਂ ਖੱਬੇ ਪੜ੍ਹ ਸਕਦੇ ਹੋ](Help/Comics-and-manga)।
+pl:Możesz [czytać komiksy i mangę](Help/Comics-and-manga) od prawej do lewej.
+pt:Pode [ler banda desenhada e manga](Help/Comics-and-manga) da direita para a esquerda.
+ro:Puteți [citi benzi desenate și manga](Help/Comics-and-manga) de la dreapta la stânga.
+ru:Вы можете [читать комиксы и мангу](Help/Comics-and-manga) справа налево.
+sat:ᱟᱢ [ᱠᱚᱢᱤᱠᱥ ᱟᱨ ᱢᱟᱝᱜᱟ ᱠᱚ ᱯᱟᱲᱦᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Comics-and-manga) ᱡᱚᱡᱚᱢ ᱠᱷᱚᱱ ᱞᱮᱝᱜᱟ ᱥᱮᱫ᱾
+si:ඔබට [කොමික් සහ මංගා දකුණේ සිට වමට කියවිය](Help/Comics-and-manga) හැකිය.
+sk:Môžete [čítať komiksy a mangu](Help/Comics-and-manga) sprava doľava.
+sl:Lahko [berete stripe in mange](Help/Comics-and-manga) od desne proti levi.
+sn:Unogona [kuverenga makomiki nemanga](Help/Comics-and-manga) kubva kurudyi kuenda kuruboshwe.
+sp-rs:Možete [čitati stripove i mangu](Help/Comics-and-manga) zdesna nalevo.
+sq:Mund të [lexoni komikse dhe manga](Help/Comics-and-manga) nga e djathta në të majtë.
+sr-rs:Можете [читати стрипове и мангу](Help/Comics-and-manga) с десна на лево.
+sv:Du kan [läsa serier och manga](Help/Comics-and-manga) från höger till vänster.
+ta:நீங்கள் [காமிக்ஸ் மற்றும் மங்காவை வலமிருந்து இடமாக படிக்கலாம்](Help/Comics-and-manga).
+th:คุณสามารถ[อ่านการ์ตูนและมังงะ](Help/Comics-and-manga)จากขวาไปซ้ายได้
+tl:Maaari mong [magbasa ng comics at manga](Help/Comics-and-manga) mula kanan patungo sa kaliwa.
+tr:[Çizgi roman ve mangaları](Help/Comics-and-manga) sağdan sola okuyabilirsiniz.
+tw:您可以從右到左[閱讀漫畫](Help/Comics-and-manga)。
+uk:Ви можете [читати комікси та мангу](Help/Comics-and-manga) справа наліво.
+uz:Siz [komiks va mangalarni o'ngdan chapga o'qish](Help/Comics-and-manga)ingiz mumkin.
+vn:Bạn có thể [đọc truyện tranh và manga](Help/Comics-and-manga) từ phải sang trái.
 :You can [redact a PDF](Help/Redact-a-PDF).
+af:Jy kan ['n PDF redigeer](Help/Redact-a-PDF).
+am:Դուք կարող եք [խմբագրել PDF-ը](Help/Redact-a-PDF):
+ar:يمكنك [تنقيح ملف PDF](Help/Redact-a-PDF).
+az:[PDF-i redaktə edə](Help/Redact-a-PDF) bilərsiniz.
+bg:Можете да [редактирате PDF](Help/Redact-a-PDF).
+bn:আপনি [একটি PDF সম্পাদনা করতে](Help/Redact-a-PDF) পারেন।
+br:Você pode [redigir um PDF](Help/Redact-a-PDF).
+bs:Možete [redigirati PDF](Help/Redact-a-PDF).
+by:Вы можаце [рэдагаваць PDF](Help/Redact-a-PDF).
+ca:Podeu [censurar un PDF](Help/Redact-a-PDF).
+ca-xv:Podeu [redactar un PDF](Help/Redact-a-PDF).
+cn:您可以[编辑PDF](Help/Redact-a-PDF)。
+co:Si pò [cumpone un PDF](Help/Redact-a-PDF).
+cy:Gallwch [olygu PDF](Help/Redact-a-PDF).
+cz:Můžete [redigovat PDF](Help/Redact-a-PDF).
 de:In PDF-Dateien lassen sich [vertrauliche Inhalte schwärzen](Help/Redact-a-PDF).
+dk:Du kan [redigere en PDF](Help/Redact-a-PDF).
+el:Μπορείτε να [διαγράψετε περιεχόμενο από PDF](Help/Redact-a-PDF).
+es:Puedes [redactar un PDF](Help/Redact-a-PDF).
+et:Saate [PDF-i redigeerida](Help/Redact-a-PDF).
+eu:[PDF bat editatu](Help/Redact-a-PDF) dezakezu.
+fa:می‌توانید [یک PDF را محرمانه کنید](Help/Redact-a-PDF).
+fi:Voit [peitellä PDF:n](Help/Redact-a-PDF).
+fo:Tú kanst [anonymisera ein PDF](Help/Redact-a-PDF).
+fr:Vous pouvez [caviarder un PDF](Help/Redact-a-PDF).
+fy-nl:Jo kinne [in PDF redigearje](Help/Redact-a-PDF).
+ga:Is féidir leat [PDF a dhubhadh amach](Help/Redact-a-PDF).
+gl:Podes [redactar un PDF](Help/Redact-a-PDF).
+he:אתה יכול [לערוך PDF](Help/Redact-a-PDF).
+hi:आप [PDF को संपादित](Help/Redact-a-PDF) कर सकते हैं।
+hr:Možete [redigirati PDF](Help/Redact-a-PDF).
+hu:[PDF-et szerkeszthet ki](Help/Redact-a-PDF).
+id:Anda dapat [menyunting PDF](Help/Redact-a-PDF).
+it:Puoi [oscurare un PDF](Help/Redact-a-PDF).
+ja:[PDF の墨消し](Help/Redact-a-PDF)ができます。
+jv:Sampeyan bisa [nyunting PDF](Help/Redact-a-PDF).
+ka:შეგიძლიათ [PDF-ის რედაქტირება](Help/Redact-a-PDF).
+kr:[PDF를 편집](Help/Redact-a-PDF)할 수 있습니다.
+ku:دەتوانیت [PDFێک ڕەش بکەیتەوە](Help/Redact-a-PDF).
+kw:Ty a yll [redactya PDF](Help/Redact-a-PDF).
+lt:Galite [redaguoti PDF](Help/Redact-a-PDF).
+lv:Jūs varat [rediģēt PDF](Help/Redact-a-PDF).
+mk:Можете да [редактирате PDF](Help/Redact-a-PDF).
+ml:നിങ്ങൾക്ക് [ഒരു PDF റിഡാക്റ്റ് ചെയ്യാം](Help/Redact-a-PDF).
+mm:သင်သည် [PDF ကို ဖျက်ပစ်ခြင်း](Help/Redact-a-PDF) ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [menyunting semula PDF](Help/Redact-a-PDF).
+ne:तपाईं [PDF रिड्याक्ट गर्न](Help/Redact-a-PDF) सक्नुहुन्छ।
+nl:U kunt [een PDF redigeren](Help/Redact-a-PDF).
+nn:Du kan [redigere ein PDF](Help/Redact-a-PDF).
+no:Du kan [redigere en PDF](Help/Redact-a-PDF).
+pa:ਤੁਸੀਂ [PDF ਨੂੰ ਸੰਪਾਦਿਤ ਕਰ ਸਕਦੇ ਹੋ](Help/Redact-a-PDF)।
+pl:Możesz [redagować PDF](Help/Redact-a-PDF).
+pt:Pode [redigir um PDF](Help/Redact-a-PDF).
+ro:Puteți [redacta un PDF](Help/Redact-a-PDF).
+ru:Вы можете [редактировать PDF](Help/Redact-a-PDF).
+sat:ᱟᱢ [ᱢᱤᱫ PDF ᱨᱮᱰᱟᱠᱴ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Redact-a-PDF)᱾
+si:ඔබට [PDF එකක් සංස්කරණය කළ](Help/Redact-a-PDF) හැකිය.
+sk:Môžete [redigovať PDF](Help/Redact-a-PDF).
+sl:Lahko [redigirate PDF](Help/Redact-a-PDF).
+sn:Unogona [kufukidza PDF](Help/Redact-a-PDF).
+sp-rs:Možete [redigovati PDF](Help/Redact-a-PDF).
+sq:Mund të [redaktoni një PDF](Help/Redact-a-PDF).
+sr-rs:Можете [редиговати PDF](Help/Redact-a-PDF).
+sv:Du kan [redigera en PDF](Help/Redact-a-PDF).
+ta:நீங்கள் [PDF ஐ நீக்கம் செய்யலாம்](Help/Redact-a-PDF).
+th:คุณสามารถ[ลบข้อมูลใน PDF](Help/Redact-a-PDF)ได้
+tl:Maaari mong [mag-redact ng PDF](Help/Redact-a-PDF).
+tr:[Bir PDF'i karartabilirsiniz](Help/Redact-a-PDF).
+tw:您可以[編輯 PDF](Help/Redact-a-PDF)。
+uk:Ви можете [редагувати PDF](Help/Redact-a-PDF).
+uz:Siz [PDF ni tahrirlash](Help/Redact-a-PDF)ingiz mumkin.
+vn:Bạn có thể [biên tập lại PDF](Help/Redact-a-PDF).
 :You can [save a page region as an image](Help/Save-page-region-as-image).
+af:Jy kan ['n bladsygebied as 'n prent stoor](Help/Save-page-region-as-image).
+am:Դուք կարող եք [էջի տարածքը պահպանել որպես նկար](Help/Save-page-region-as-image):
+ar:يمكنك [حفظ منطقة من الصفحة كصورة](Help/Save-page-region-as-image).
+az:[Səhifə bölgəsini şəkil kimi saxlaya](Help/Save-page-region-as-image) bilərsiniz.
+bg:Можете да [запазите област от страница като изображение](Help/Save-page-region-as-image).
+bn:আপনি [একটি পৃষ্ঠা অঞ্চল ছবি হিসাবে সংরক্ষণ করতে](Help/Save-page-region-as-image) পারেন।
+br:Você pode [salvar uma região da página como imagem](Help/Save-page-region-as-image).
+bs:Možete [sačuvati oblast stranice kao sliku](Help/Save-page-region-as-image).
+by:Вы можаце [захаваць вобласць старонкі як выяву](Help/Save-page-region-as-image).
+ca:Podeu [desar una regió de pàgina com a imatge](Help/Save-page-region-as-image).
+ca-xv:Podeu [guardar una regió de pàgina com a imatge](Help/Save-page-region-as-image).
+cn:您可以[将页面区域保存为图像](Help/Save-page-region-as-image)。
+co:Si pò [arregistrà una regione di pagina cum’è una fiura](Help/Save-page-region-as-image).
+cy:Gallwch [gadw rhanbarth tudalen fel delwedd](Help/Save-page-region-as-image).
+cz:Můžete [uložit oblast stránky jako obrázek](Help/Save-page-region-as-image).
 de:Ein [Seitenausschnitt](Help/Save-page-region-as-image) lässt sich als Bild speichern.
+dk:Du kan [gemme et sideområde som et billede](Help/Save-page-region-as-image).
+el:Μπορείτε να [αποθηκεύσετε μια περιοχή σελίδας ως εικόνα](Help/Save-page-region-as-image).
+es:Puedes [guardar una región de página como imagen](Help/Save-page-region-as-image).
+et:Saate [lehekülje piirkonna salvestada pildina](Help/Save-page-region-as-image).
+eu:[Orrialde baten eremu bat irudi gisa gorde](Help/Save-page-region-as-image) dezakezu.
+fa:می‌توانید [ناحیه‌ای از صفحه را به عنوان تصویر ذخیره کنید](Help/Save-page-region-as-image).
+fi:Voit [tallentaa sivualueen kuvana](Help/Save-page-region-as-image).
+fo:Tú kanst [goyma eitt síðuøki sum mynd](Help/Save-page-region-as-image).
+fr:Vous pouvez [enregistrer une région de page comme image](Help/Save-page-region-as-image).
+fy-nl:Jo kinne [in side-gebiet as ôfbylding bewarje](Help/Save-page-region-as-image).
+ga:Is féidir leat [réigiún leathanaigh a shábháil mar íomhá](Help/Save-page-region-as-image).
+gl:Podes [gardar unha rexión da páxina como imaxe](Help/Save-page-region-as-image).
+he:אתה יכול [לשמור אזור מהעמוד כתמונה](Help/Save-page-region-as-image).
+hi:आप [पृष्ठ क्षेत्र को एक छवि के रूप में सहेज](Help/Save-page-region-as-image) सकते हैं।
+hr:Možete [spremiti područje stranice kao sliku](Help/Save-page-region-as-image).
+hu:[Oldalrégiót menthet képként](Help/Save-page-region-as-image).
+id:Anda dapat [menyimpan area halaman sebagai gambar](Help/Save-page-region-as-image).
+it:Puoi [salvare una regione della pagina come immagine](Help/Save-page-region-as-image).
+ja:[ページの領域を画像として保存](Help/Save-page-region-as-image)できます。
+jv:Sampeyan bisa [nyimpen wilayah kaca minangka gambar](Help/Save-page-region-as-image).
+ka:შეგიძლიათ [გვერდის რეგიონის სურათად შენახვა](Help/Save-page-region-as-image).
+kr:[페이지 영역을 이미지로 저장](Help/Save-page-region-as-image)할 수 있습니다.
+ku:دەتوانیت [ناوچەیەکی پەڕە وەک وێنە پاشەکەوت بکەیت](Help/Save-page-region-as-image).
+kw:Ty a yll [sawya ranndir folen vel skeusenn](Help/Save-page-region-as-image).
+lt:Galite [išsaugoti puslapio sritį kaip paveikslėlį](Help/Save-page-region-as-image).
+lv:Jūs varat [saglabāt lapas apgabalu kā attēlu](Help/Save-page-region-as-image).
+mk:Можете да [зачувате регион од страница како слика](Help/Save-page-region-as-image).
+ml:നിങ്ങൾക്ക് [ഒരു പേജ് മേഖലയെ ചിത്രമായി സംരക്ഷിക്കാം](Help/Save-page-region-as-image).
+mm:သင်သည် [စာမျက်နှာဒေသတစ်ခုကို ပုံအဖြစ်သိမ်းဆည်းခြင်း](Help/Save-page-region-as-image) ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [menyimpan kawasan halaman sebagai imej](Help/Save-page-region-as-image).
+ne:तपाईं [पृष्ठ क्षेत्रलाई छविको रूपमा बचत गर्न](Help/Save-page-region-as-image) सक्नुहुन्छ।
+nl:U kunt [een paginagedeelte opslaan als afbeelding](Help/Save-page-region-as-image).
+nn:Du kan [lagre eit sideområde som eit bilete](Help/Save-page-region-as-image).
+no:Du kan [lagre et sideområde som et bilde](Help/Save-page-region-as-image).
+pa:ਤੁਸੀਂ [ਪੰਨੇ ਦੇ ਖੇਤਰ ਨੂੰ ਚਿੱਤਰ ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕਰ ਸਕਦੇ ਹੋ](Help/Save-page-region-as-image)।
+pl:Możesz [zapisać fragment strony jako obraz](Help/Save-page-region-as-image).
+pt:Pode [guardar uma região da página como imagem](Help/Save-page-region-as-image).
+ro:Puteți [salva o regiune a paginii ca imagine](Help/Save-page-region-as-image).
+ru:Вы можете [сохранить область страницы как изображение](Help/Save-page-region-as-image).
+sat:ᱟᱢ [ᱢᱤᱫ ᱥᱟᱦᱴᱟ ᱡᱟᱜᱟ ᱪᱤᱛᱟᱹᱨ ᱞᱮᱠᱟᱛᱮ ᱥᱟᱧᱪᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Save-page-region-as-image)᱾
+si:ඔබට [පිටු කලාපයක් රූපයක් ලෙස සුරකිය](Help/Save-page-region-as-image) හැකිය.
+sk:Môžete [uložiť oblasť strany ako obrázok](Help/Save-page-region-as-image).
+sl:Lahko [shranite območje strani kot sliko](Help/Save-page-region-as-image).
+sn:Unogona [kuchengetedza chikamu chepeji semufananidzo](Help/Save-page-region-as-image).
+sp-rs:Možete [sačuvati region stranice kao sliku](Help/Save-page-region-as-image).
+sq:Mund të [ruani një rajon të faqes si imazh](Help/Save-page-region-as-image).
+sr-rs:Можете [сачувати област странице као слику](Help/Save-page-region-as-image).
+sv:Du kan [spara ett sidområde som en bild](Help/Save-page-region-as-image).
+ta:நீங்கள் [பக்கப் பகுதியை படமாக சேமிக்கலாம்](Help/Save-page-region-as-image).
+th:คุณสามารถ[บันทึกพื้นที่หน้าเป็นภาพ](Help/Save-page-region-as-image)ได้
+tl:Maaari mong [i-save ang bahagi ng pahina bilang larawan](Help/Save-page-region-as-image).
+tr:[Bir sayfa bölgesini görüntü olarak kaydedebilirsiniz](Help/Save-page-region-as-image).
+tw:您可以[將頁面區域儲存為圖片](Help/Save-page-region-as-image)。
+uk:Ви можете [зберегти область сторінки як зображення](Help/Save-page-region-as-image).
+uz:Siz [sahifa hududini rasm sifatida saqlash](Help/Save-page-region-as-image)ingiz mumkin.
+vn:Bạn có thể [lưu vùng trang thành hình ảnh](Help/Save-page-region-as-image).
 :You can [sign a PDF](Help/Sign-a-PDF).
+af:Jy kan ['n PDF onderteken](Help/Sign-a-PDF).
+am:Դուք կարող եք [ստորագրել PDF-ը](Help/Sign-a-PDF):
+ar:يمكنك [التوقيع على ملف PDF](Help/Sign-a-PDF).
+az:[PDF-i imzalaya](Help/Sign-a-PDF) bilərsiniz.
+bg:Можете да [подпишете PDF](Help/Sign-a-PDF).
+bn:আপনি [একটি PDF স্বাক্ষর করতে](Help/Sign-a-PDF) পারেন।
+br:Você pode [assinar um PDF](Help/Sign-a-PDF).
+bs:Možete [potpisati PDF](Help/Sign-a-PDF).
+by:Вы можаце [падпісаць PDF](Help/Sign-a-PDF).
+ca:Podeu [signar un PDF](Help/Sign-a-PDF).
+ca-xv:Podeu [signar un PDF](Help/Sign-a-PDF).
+cn:您可以[签署PDF](Help/Sign-a-PDF)。
+co:Si pò [firmà un PDF](Help/Sign-a-PDF).
+cy:Gallwch [lofnodi PDF](Help/Sign-a-PDF).
+cz:Můžete [podepsat PDF](Help/Sign-a-PDF).
 de:PDF-Dateien lassen sich [digital signieren](Help/Sign-a-PDF).
+dk:Du kan [underskrive en PDF](Help/Sign-a-PDF).
+el:Μπορείτε να [υπογράψετε ένα PDF](Help/Sign-a-PDF).
+es:Puedes [firmar un PDF](Help/Sign-a-PDF).
+et:Saate [PDF-i allkirjastada](Help/Sign-a-PDF).
+eu:[PDF bat sinatu](Help/Sign-a-PDF) dezakezu.
+fa:می‌توانید [یک PDF را امضا کنید](Help/Sign-a-PDF).
+fi:Voit [allekirjoittaa PDF:n](Help/Sign-a-PDF).
+fo:Tú kanst [undirskriva ein PDF](Help/Sign-a-PDF).
+fr:Vous pouvez [signer un PDF](Help/Sign-a-PDF).
+fy-nl:Jo kinne [in PDF ûndertekenje](Help/Sign-a-PDF).
+ga:Is féidir leat [PDF a shíniú](Help/Sign-a-PDF).
+gl:Podes [asinar un PDF](Help/Sign-a-PDF).
+he:אתה יכול [לחתום על PDF](Help/Sign-a-PDF).
+hi:आप [PDF पर हस्ताक्षर](Help/Sign-a-PDF) कर सकते हैं।
+hr:Možete [potpisati PDF](Help/Sign-a-PDF).
+hu:[PDF-et aláírhat](Help/Sign-a-PDF).
+id:Anda dapat [menandatangani PDF](Help/Sign-a-PDF).
+it:Puoi [firmare un PDF](Help/Sign-a-PDF).
+ja:[PDF の署名](Help/Sign-a-PDF)ができます。
+jv:Sampeyan bisa [menehi tandha tangan ing PDF](Help/Sign-a-PDF).
+ka:შეგიძლიათ [PDF-ის ხელმოწერა](Help/Sign-a-PDF).
+kr:[PDF에 서명](Help/Sign-a-PDF)할 수 있습니다.
+ku:دەتوانیت [واژوو لە PDFێک بکەیت](Help/Sign-a-PDF).
+kw:Ty a yll [synskrifa PDF](Help/Sign-a-PDF).
+lt:Galite [pasirašyti PDF](Help/Sign-a-PDF).
+lv:Jūs varat [parakstīt PDF](Help/Sign-a-PDF).
+mk:Можете да [потпишувате PDF](Help/Sign-a-PDF).
+ml:നിങ്ങൾക്ക് [ഒരു PDF ഒപ്പിടാം](Help/Sign-a-PDF).
+mm:သင်သည် [PDF ကို လက်မှတ်ထိုးခြင်း](Help/Sign-a-PDF) ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [menandatangani PDF](Help/Sign-a-PDF).
+ne:तपाईं [PDF मा हस्ताक्षर गर्न](Help/Sign-a-PDF) सक्नुहुन्छ।
+nl:U kunt [een PDF ondertekenen](Help/Sign-a-PDF).
+nn:Du kan [signere ein PDF](Help/Sign-a-PDF).
+no:Du kan [signere en PDF](Help/Sign-a-PDF).
+pa:ਤੁਸੀਂ [PDF 'ਤੇ ਦਸਤਖਤ ਕਰ ਸਕਦੇ ਹੋ](Help/Sign-a-PDF)।
+pl:Możesz [podpisać PDF](Help/Sign-a-PDF).
+pt:Pode [assinar um PDF](Help/Sign-a-PDF).
+ro:Puteți [semna un PDF](Help/Sign-a-PDF).
+ru:Вы можете [подписать PDF](Help/Sign-a-PDF).
+sat:ᱟᱢ [ᱢᱤᱫ PDF ᱨᱮ ᱥᱚᱦᱤ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Sign-a-PDF)᱾
+si:ඔබට [PDF එකක් අත්සන් කළ](Help/Sign-a-PDF) හැකිය.
+sk:Môžete [podpísať PDF](Help/Sign-a-PDF).
+sl:Lahko [podpišete PDF](Help/Sign-a-PDF).
+sn:Unogona [kusayina PDF](Help/Sign-a-PDF).
+sp-rs:Možete [potpisati PDF](Help/Sign-a-PDF).
+sq:Mund të [nënshkruani një PDF](Help/Sign-a-PDF).
+sr-rs:Можете [потписати PDF](Help/Sign-a-PDF).
+sv:Du kan [signera en PDF](Help/Sign-a-PDF).
+ta:நீங்கள் [PDF இல் கையெழுத்திடலாம்](Help/Sign-a-PDF).
+th:คุณสามารถ[เซ็นชื่อใน PDF](Help/Sign-a-PDF)ได้
+tl:Maaari mong [lagdaan ang PDF](Help/Sign-a-PDF).
+tr:[Bir PDF'i imzalayabilirsiniz](Help/Sign-a-PDF).
+tw:您可以[簽署 PDF](Help/Sign-a-PDF)。
+uk:Ви можете [підписати PDF](Help/Sign-a-PDF).
+uz:Siz [PDF ga imzo qo'yish](Help/Sign-a-PDF)ingiz mumkin.
+vn:Bạn có thể [ký tên vào PDF](Help/Sign-a-PDF).
 :You can [split a PDF](Help/Split-a-PDF).
+af:Jy kan ['n PDF verdeel](Help/Split-a-PDF).
+am:Դուք կարող եք [բաժանել PDF-ը](Help/Split-a-PDF):
+ar:يمكنك [تقسيم ملف PDF](Help/Split-a-PDF).
+az:[PDF-i bölə](Help/Split-a-PDF) bilərsiniz.
+bg:Можете да [разделите PDF](Help/Split-a-PDF).
+bn:আপনি [একটি PDF বিভক্ত করতে](Help/Split-a-PDF) পারেন।
+br:Você pode [dividir um PDF](Help/Split-a-PDF).
+bs:Možete [podijeliti PDF](Help/Split-a-PDF).
+by:Вы можаце [падзяліць PDF](Help/Split-a-PDF).
+ca:Podeu [dividir un PDF](Help/Split-a-PDF).
+ca-xv:Podeu [dividir un PDF](Help/Split-a-PDF).
+cn:您可以[拆分PDF](Help/Split-a-PDF)。
+co:Si pò [frazziunà un PDF](Help/Split-a-PDF).
+cy:Gallwch [hollti PDF](Help/Split-a-PDF).
+cz:Můžete [rozdělit PDF](Help/Split-a-PDF).
 de:Eine PDF-Datei lässt sich [aufteilen](Help/Split-a-PDF).
+dk:Du kan [opdele en PDF](Help/Split-a-PDF).
+el:Μπορείτε να [χωρίσετε ένα PDF](Help/Split-a-PDF).
+es:Puedes [dividir un PDF](Help/Split-a-PDF).
+et:Saate [PDF-i tükeldada](Help/Split-a-PDF).
+eu:[PDF bat zatitu](Help/Split-a-PDF) dezakezu.
+fa:می‌توانید [یک PDF را تقسیم کنید](Help/Split-a-PDF).
+fi:Voit [jakaa PDF:n](Help/Split-a-PDF).
+fo:Tú kanst [deila ein PDF](Help/Split-a-PDF).
+fr:Vous pouvez [diviser un PDF](Help/Split-a-PDF).
+fy-nl:Jo kinne [in PDF splitse](Help/Split-a-PDF).
+ga:Is féidir leat [PDF a scoilteadh](Help/Split-a-PDF).
+gl:Podes [dividir un PDF](Help/Split-a-PDF).
+he:אתה יכול [לפצל PDF](Help/Split-a-PDF).
+hi:आप [PDF को विभाजित](Help/Split-a-PDF) कर सकते हैं।
+hr:Možete [razdvojiti PDF](Help/Split-a-PDF).
+hu:[PDF-et feloszthat](Help/Split-a-PDF).
+id:Anda dapat [memisahkan PDF](Help/Split-a-PDF).
+it:Puoi [dividere un PDF](Help/Split-a-PDF).
+ja:[PDF の分割](Help/Split-a-PDF)ができます。
+jv:Sampeyan bisa [misahake PDF](Help/Split-a-PDF).
+ka:შეგიძლიათ [PDF-ის გაყოფა](Help/Split-a-PDF).
+kr:[PDF를 분할](Help/Split-a-PDF)할 수 있습니다.
+ku:دەتوانیت [PDFێک دابەش بکەیت](Help/Split-a-PDF).
+kw:Ty a yll [ranskorra PDF](Help/Split-a-PDF).
+lt:Galite [padalinti PDF](Help/Split-a-PDF).
+lv:Jūs varat [sadalīt PDF](Help/Split-a-PDF).
+mk:Можете да [разделувате PDF](Help/Split-a-PDF).
+ml:നിങ്ങൾക്ക് [ഒരു PDF വിഭജിക്കാം](Help/Split-a-PDF).
+mm:သင်သည် [PDF ကို ခွဲခြမ်းခြင်း](Help/Split-a-PDF) ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [memisahkan PDF](Help/Split-a-PDF).
+ne:तपाईं [PDF विभाजन गर्न](Help/Split-a-PDF) सक्नुहुन्छ।
+nl:U kunt [een PDF splitsen](Help/Split-a-PDF).
+nn:Du kan [dele opp ein PDF](Help/Split-a-PDF).
+no:Du kan [dele opp en PDF](Help/Split-a-PDF).
+pa:ਤੁਸੀਂ [PDF ਨੂੰ ਵੰਡ ਸਕਦੇ ਹੋ](Help/Split-a-PDF)।
+pl:Możesz [podzielić PDF](Help/Split-a-PDF).
+pt:Pode [dividir um PDF](Help/Split-a-PDF).
+ro:Puteți [împărți un PDF](Help/Split-a-PDF).
+ru:Вы можете [разделить PDF](Help/Split-a-PDF).
+sat:ᱟᱢ [ᱢᱤᱫ PDF ᱦᱟᱹᱴᱤᱧ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Split-a-PDF)᱾
+si:ඔබට [PDF එකක් බෙදිය](Help/Split-a-PDF) හැකිය.
+sk:Môžete [rozdeliť PDF](Help/Split-a-PDF).
+sl:Lahko [razdelite PDF](Help/Split-a-PDF).
+sn:Unogona [kuparadzanisa PDF](Help/Split-a-PDF).
+sp-rs:Možete [podeliti PDF](Help/Split-a-PDF).
+sq:Mund të [ndani një PDF](Help/Split-a-PDF).
+sr-rs:Можете [поделити PDF](Help/Split-a-PDF).
+sv:Du kan [dela upp en PDF](Help/Split-a-PDF).
+ta:நீங்கள் [PDF ஐ பிரிக்கலாம்](Help/Split-a-PDF).
+th:คุณสามารถ[แยก PDF](Help/Split-a-PDF)ได้
+tl:Maaari mong [hatiin ang PDF](Help/Split-a-PDF).
+tr:[Bir PDF'i bölebilirsiniz](Help/Split-a-PDF).
+tw:您可以[分割 PDF](Help/Split-a-PDF)。
+uk:Ви можете [розділити PDF](Help/Split-a-PDF).
+uz:Siz [PDF ni bo'lish](Help/Split-a-PDF)ingiz mumkin.
+vn:Bạn có thể [tách PDF](Help/Split-a-PDF).
 :You can [toggle menu bar](CmdToggleMenuBar) with (Kbd/(Key/CmdToggleMenuBar)).
+af:Jy kan [kieslysbalk wissel](CmdToggleMenuBar) met (Kbd/(Key/CmdToggleMenuBar)).
+am:Դուք կարող եք [փոխարկել ընտրացանկի գոտին](CmdToggleMenuBar) (Kbd/(Key/CmdToggleMenuBar))-ով:
+ar:يمكنك [إظهار/إخفاء شريط القوائم](CmdToggleMenuBar) باستخدام (Kbd/(Key/CmdToggleMenuBar)).
+az:[Menyu çubuğunu](CmdToggleMenuBar) (Kbd/(Key/CmdToggleMenuBar)) ilə aça/bağlaya bilərsiniz.
+bg:Можете да [превключите лентата с менюта](CmdToggleMenuBar) с (Kbd/(Key/CmdToggleMenuBar)).
+bn:আপনি [মেনু বার টগল করতে](CmdToggleMenuBar) পারেন (Kbd/(Key/CmdToggleMenuBar)) দিয়ে।
+br:Você pode [ativar/desativar a barra de menu](CmdToggleMenuBar) com (Kbd/(Key/CmdToggleMenuBar)).
+bs:Možete [uključiti/isključiti traku menija](CmdToggleMenuBar) pomoću (Kbd/(Key/CmdToggleMenuBar)).
+by:Вы можаце [пераключыць панэль меню](CmdToggleMenuBar) з дапамогай (Kbd/(Key/CmdToggleMenuBar)).
+ca:Podeu [activar/desactivar la barra de menú](CmdToggleMenuBar) amb (Kbd/(Key/CmdToggleMenuBar)).
+ca-xv:Podeu [alternar la barra de menú](CmdToggleMenuBar) amb (Kbd/(Key/CmdToggleMenuBar)).
+cn:您可以使用(Kbd/(Key/CmdToggleMenuBar))[切换菜单栏](CmdToggleMenuBar)。
+co:Si pò [attivà o disattivà a barra di listinu](CmdToggleMenuBar) via (Kbd/(Key/CmdToggleMenuBar)).
+cy:Gallwch [doglo'r bar dewislen](CmdToggleMenuBar) gyda (Kbd/(Key/CmdToggleMenuBar)).
+cz:Můžete [přepnout panel nabídek](CmdToggleMenuBar) pomocí (Kbd/(Key/CmdToggleMenuBar)).
 de:Die [Menüleiste](CmdToggleMenuBar) lässt sich mit (Kbd/(Key/CmdToggleMenuBar)) ein- und ausblenden.
+dk:Du kan [slå menulinjen til/fra](CmdToggleMenuBar) med (Kbd/(Key/CmdToggleMenuBar)).
+el:Μπορείτε να [εναλλάξετε τη γραμμή μενού](CmdToggleMenuBar) με (Kbd/(Key/CmdToggleMenuBar)).
+es:Puedes [alternar la barra de menú](CmdToggleMenuBar) con (Kbd/(Key/CmdToggleMenuBar)).
+et:Saate [menüüriba sisse/välja lülitada](CmdToggleMenuBar) klahvidega (Kbd/(Key/CmdToggleMenuBar)).
+eu:[Menu-barra txandakatu](CmdToggleMenuBar) dezakezu (Kbd/(Key/CmdToggleMenuBar)) erabiliz.
+fa:می‌توانید [نوار منو را تغییر وضعیت دهید](CmdToggleMenuBar) با (Kbd/(Key/CmdToggleMenuBar)).
+fi:Voit [vaihtaa valikkopalkin näkyvyyttä](CmdToggleMenuBar) painikkeella (Kbd/(Key/CmdToggleMenuBar)).
+fo:Tú kanst [vísa/fela menyslá](CmdToggleMenuBar) við (Kbd/(Key/CmdToggleMenuBar)).
+fr:Vous pouvez [basculer la barre de menus](CmdToggleMenuBar) avec (Kbd/(Key/CmdToggleMenuBar)).
+fy-nl:Jo kinne [menubalke wikselje](CmdToggleMenuBar) mei (Kbd/(Key/CmdToggleMenuBar)).
+ga:Is féidir leat an [barra roghchláir a scoránú](CmdToggleMenuBar) le (Kbd/(Key/CmdToggleMenuBar)).
+gl:Podes [alternar a barra de menú](CmdToggleMenuBar) con (Kbd/(Key/CmdToggleMenuBar)).
+he:אתה יכול [להחליף תצוגת שורת תפריטים](CmdToggleMenuBar) עם (Kbd/(Key/CmdToggleMenuBar)).
+hi:आप [मेनू बार टॉगल](CmdToggleMenuBar) कर सकते हैं (Kbd/(Key/CmdToggleMenuBar)) के साथ।
+hr:Možete [uključiti/isključiti traku izbornika](CmdToggleMenuBar) pomoću (Kbd/(Key/CmdToggleMenuBar)).
+hu:A [menüsáv](CmdToggleMenuBar) be- és kikapcsolása a (Kbd/(Key/CmdToggleMenuBar)) billentyűvel.
+id:Anda dapat [beralih bilah menu](CmdToggleMenuBar) dengan (Kbd/(Key/CmdToggleMenuBar)).
+it:Puoi [attivare/disattivare la barra dei menu](CmdToggleMenuBar) con (Kbd/(Key/CmdToggleMenuBar)).
+ja:(Kbd/(Key/CmdToggleMenuBar))で[メニューバーを切り替え](CmdToggleMenuBar)られます。
+jv:Sampeyan bisa [ngalih menu bar](CmdToggleMenuBar) nganggo (Kbd/(Key/CmdToggleMenuBar)).
+ka:შეგიძლიათ [მენიუს ზოლის გადართვა](CmdToggleMenuBar) (Kbd/(Key/CmdToggleMenuBar))-ით.
+kr:(Kbd/(Key/CmdToggleMenuBar))로 [메뉴 표시줄을 전환](CmdToggleMenuBar)할 수 있습니다.
+ku:دەتوانیت [شریتی لیستە بگۆڕیت](CmdToggleMenuBar) بە (Kbd/(Key/CmdToggleMenuBar)).
+kw:Ty a yll [togla barr dewislen](CmdToggleMenuBar) gans (Kbd/(Key/CmdToggleMenuBar)).
+lt:Galite [perjungti meniu juostą](CmdToggleMenuBar) su (Kbd/(Key/CmdToggleMenuBar)).
+lv:Jūs varat [pārslēgt izvēlnes joslu](CmdToggleMenuBar) ar (Kbd/(Key/CmdToggleMenuBar)).
+mk:Можете да [вклучите/исклучите мени лента](CmdToggleMenuBar) со (Kbd/(Key/CmdToggleMenuBar)).
+ml:നിങ്ങൾക്ക് (Kbd/(Key/CmdToggleMenuBar)) ഉപയോഗിച്ച് [മെനു ബാർ ടോഗിൾ ചെയ്യാം](CmdToggleMenuBar).
+mm:သင်သည် [မီနူးဘားကို ပြောင်းလဲခြင်း](CmdToggleMenuBar) ကို (Kbd/(Key/CmdToggleMenuBar)) ဖြင့် ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [togol bar menu](CmdToggleMenuBar) dengan (Kbd/(Key/CmdToggleMenuBar)).
+ne:तपाईं (Kbd/(Key/CmdToggleMenuBar)) को साथ [मेनु पट्टी टगल गर्न](CmdToggleMenuBar) सक्नुहुन्छ।
+nl:U kunt de [menubalk in-/uitschakelen](CmdToggleMenuBar) met (Kbd/(Key/CmdToggleMenuBar)).
+nn:Du kan [vise/gøyme menylinja](CmdToggleMenuBar) med (Kbd/(Key/CmdToggleMenuBar)).
+no:Du kan [vise/skjule menylinje](CmdToggleMenuBar) med (Kbd/(Key/CmdToggleMenuBar)).
+pa:ਤੁਸੀਂ (Kbd/(Key/CmdToggleMenuBar)) ਨਾਲ [ਮੀਨੂ ਬਾਰ ਨੂੰ ਟੌਗਲ ਕਰ ਸਕਦੇ ਹੋ](CmdToggleMenuBar)।
+pl:Możesz [przełączyć pasek menu](CmdToggleMenuBar) za pomocą (Kbd/(Key/CmdToggleMenuBar)).
+pt:Pode [alternar barra de menus](CmdToggleMenuBar) com (Kbd/(Key/CmdToggleMenuBar)).
+ro:Puteți [comuta bara de meniu](CmdToggleMenuBar) cu (Kbd/(Key/CmdToggleMenuBar)).
+ru:Вы можете [переключить строку меню](CmdToggleMenuBar) с помощью (Kbd/(Key/CmdToggleMenuBar)).
+sat:ᱟᱢ [ᱢᱮᱱᱩ ᱵᱟᱨ ᱵᱚᱫᱚᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](CmdToggleMenuBar) (Kbd/(Key/CmdToggleMenuBar)) ᱥᱟᱶ᱾
+si:ඔබට (Kbd/(Key/CmdToggleMenuBar)) භාවිතයෙන් [මෙනු තීරුව ටොගල් කළ](CmdToggleMenuBar) හැකිය.
+sk:Môžete [prepnúť panel ponuky](CmdToggleMenuBar) pomocou (Kbd/(Key/CmdToggleMenuBar)).
+sl:Lahko [preklopite menijsko vrstico](CmdToggleMenuBar) s (Kbd/(Key/CmdToggleMenuBar)).
+sn:Unogona [kushandura bha yemenu](CmdToggleMenuBar) ne(Kbd/(Key/CmdToggleMenuBar)).
+sp-rs:Možete [uključiti/isključiti traku menija](CmdToggleMenuBar) sa (Kbd/(Key/CmdToggleMenuBar)).
+sq:Mund të [aktivizoni/çaktivizoni shiritin e menusë](CmdToggleMenuBar) me (Kbd/(Key/CmdToggleMenuBar)).
+sr-rs:Можете [укључити/искључити траку менија](CmdToggleMenuBar) са (Kbd/(Key/CmdToggleMenuBar)).
+sv:Du kan [växla menyraden](CmdToggleMenuBar) med (Kbd/(Key/CmdToggleMenuBar)).
+ta:நீங்கள் [மெனு பட்டியை மாற்றலாம்](CmdToggleMenuBar) (Kbd/(Key/CmdToggleMenuBar)) மூலம்.
+th:คุณสามารถ[สลับแถบเมนู](CmdToggleMenuBar)ด้วย (Kbd/(Key/CmdToggleMenuBar)) ได้
+tl:Maaari mong [ipakita/itago ang menu bar](CmdToggleMenuBar) gamit ang (Kbd/(Key/CmdToggleMenuBar)).
+tr:(Kbd/(Key/CmdToggleMenuBar)) ile [menü çubuğunu açıp kapatabilirsiniz](CmdToggleMenuBar).
+tw:您可以使用 (Kbd/(Key/CmdToggleMenuBar)) [切換選單列](CmdToggleMenuBar)。
+uk:Ви можете [перемкнути панель меню](CmdToggleMenuBar) за допомогою (Kbd/(Key/CmdToggleMenuBar)).
+uz:Siz [menyu panelini yoqish/o'chirish](CmdToggleMenuBar)ingiz mumkin (Kbd/(Key/CmdToggleMenuBar)) yordamida.
+vn:Bạn có thể [bật/tắt thanh menu](CmdToggleMenuBar) bằng (Kbd/(Key/CmdToggleMenuBar)).
 :You can [toggle toolbar](CmdToggleToolbar) with (Kbd/(Key/CmdToggleToolbar)).
+af:Jy kan [nutsbalk wissel](CmdToggleToolbar) met (Kbd/(Key/CmdToggleToolbar)).
+am:Դուք կարող եք [փոխարկել գործիքագոտին](CmdToggleToolbar) (Kbd/(Key/CmdToggleToolbar))-ով:
+ar:يمكنك [إظهار/إخفاء شريط الأدوات](CmdToggleToolbar) باستخدام (Kbd/(Key/CmdToggleToolbar)).
+az:[Alətlər çubuğunu](CmdToggleToolbar) (Kbd/(Key/CmdToggleToolbar)) ilə aça/bağlaya bilərsiniz.
+bg:Можете да [превключите лентата с инструменти](CmdToggleToolbar) с (Kbd/(Key/CmdToggleToolbar)).
+bn:আপনি [টুলবার টগল করতে](CmdToggleToolbar) পারেন (Kbd/(Key/CmdToggleToolbar)) দিয়ে।
+br:Você pode [ativar/desativar a barra de ferramentas](CmdToggleToolbar) com (Kbd/(Key/CmdToggleToolbar)).
+bs:Možete [uključiti/isključiti alatnu traku](CmdToggleToolbar) pomoću (Kbd/(Key/CmdToggleToolbar)).
+by:Вы можаце [пераключыць панэль інструментаў](CmdToggleToolbar) з дапамогай (Kbd/(Key/CmdToggleToolbar)).
+ca:Podeu [activar/desactivar la barra d'eines](CmdToggleToolbar) amb (Kbd/(Key/CmdToggleToolbar)).
+ca-xv:Podeu [alternar la barra d'eines](CmdToggleToolbar) amb (Kbd/(Key/CmdToggleToolbar)).
+cn:您可以使用(Kbd/(Key/CmdToggleToolbar))[切换工具栏](CmdToggleToolbar)。
+co:Si pò [attivà o disattivà a barra d’attrezzi](CmdToggleToolbar) via (Kbd/(Key/CmdToggleToolbar)).
+cy:Gallwch [doglo'r bar offer](CmdToggleToolbar) gyda (Kbd/(Key/CmdToggleToolbar)).
+cz:Můžete [přepnout panel nástrojů](CmdToggleToolbar) pomocí (Kbd/(Key/CmdToggleToolbar)).
 de:Die [Symbolleiste](CmdToggleToolbar) lässt sich mit (Kbd/(Key/CmdToggleToolbar)) ein- und ausblenden.
+dk:Du kan [slå værktøjslinjen til/fra](CmdToggleToolbar) med (Kbd/(Key/CmdToggleToolbar)).
+el:Μπορείτε να [εναλλάξετε τη γραμμή εργαλείων](CmdToggleToolbar) με (Kbd/(Key/CmdToggleToolbar)).
+es:Puedes [alternar la barra de herramientas](CmdToggleToolbar) con (Kbd/(Key/CmdToggleToolbar)).
+et:Saate [tööriistariba sisse/välja lülitada](CmdToggleToolbar) klahvidega (Kbd/(Key/CmdToggleToolbar)).
+eu:[Tresna-barra txandakatu](CmdToggleToolbar) dezakezu (Kbd/(Key/CmdToggleToolbar)) erabiliz.
+fa:می‌توانید [نوار ابزار را تغییر وضعیت دهید](CmdToggleToolbar) با (Kbd/(Key/CmdToggleToolbar)).
+fi:Voit [vaihtaa työkalupalkin näkyvyyttä](CmdToggleToolbar) painikkeella (Kbd/(Key/CmdToggleToolbar)).
+fo:Tú kanst [vísa/fela tólslá](CmdToggleToolbar) við (Kbd/(Key/CmdToggleToolbar)).
+fr:Vous pouvez [basculer la barre d'outils](CmdToggleToolbar) avec (Kbd/(Key/CmdToggleToolbar)).
+fy-nl:Jo kinne [arkbalke wikselje](CmdToggleToolbar) mei (Kbd/(Key/CmdToggleToolbar)).
+ga:Is féidir leat an [barra uirlisí a scoránú](CmdToggleToolbar) le (Kbd/(Key/CmdToggleToolbar)).
+gl:Podes [alternar a barra de ferramentas](CmdToggleToolbar) con (Kbd/(Key/CmdToggleToolbar)).
+he:אתה יכול [להחליף תצוגת סרגל כלים](CmdToggleToolbar) עם (Kbd/(Key/CmdToggleToolbar)).
+hi:आप [टूलबार टॉगल](CmdToggleToolbar) कर सकते हैं (Kbd/(Key/CmdToggleToolbar)) के साथ।
+hr:Možete [uključiti/isključiti alatnu traku](CmdToggleToolbar) pomoću (Kbd/(Key/CmdToggleToolbar)).
+hu:Az [eszköztár](CmdToggleToolbar) be- és kikapcsolása a (Kbd/(Key/CmdToggleToolbar)) billentyűvel.
+id:Anda dapat [beralih bilah alat](CmdToggleToolbar) dengan (Kbd/(Key/CmdToggleToolbar)).
+it:Puoi [attivare/disattivare la barra degli strumenti](CmdToggleToolbar) con (Kbd/(Key/CmdToggleToolbar)).
+ja:(Kbd/(Key/CmdToggleToolbar))で[ツールバーを切り替え](CmdToggleToolbar)られます。
+jv:Sampeyan bisa [ngalih toolbar](CmdToggleToolbar) nganggo (Kbd/(Key/CmdToggleToolbar)).
+ka:შეგიძლიათ [ხელსაწყოთა ზოლის გადართვა](CmdToggleToolbar) (Kbd/(Key/CmdToggleToolbar))-ით.
+kr:(Kbd/(Key/CmdToggleToolbar))로 [도구 모음을 전환](CmdToggleToolbar)할 수 있습니다.
+ku:دەتوانیت [شریتی ئامێر بگۆڕیت](CmdToggleToolbar) بە (Kbd/(Key/CmdToggleToolbar)).
+kw:Ty a yll [togla barr toulys](CmdToggleToolbar) gans (Kbd/(Key/CmdToggleToolbar)).
+lt:Galite [perjungti įrankių juostą](CmdToggleToolbar) su (Kbd/(Key/CmdToggleToolbar)).
+lv:Jūs varat [pārslēgt rīkjoslu](CmdToggleToolbar) ar (Kbd/(Key/CmdToggleToolbar)).
+mk:Можете да [вклучите/исклучите лента со алатки](CmdToggleToolbar) со (Kbd/(Key/CmdToggleToolbar)).
+ml:നിങ്ങൾക്ക് (Kbd/(Key/CmdToggleToolbar)) ഉപയോഗിച്ച് [ടൂൾബാർ ടോഗിൾ ചെയ്യാം](CmdToggleToolbar).
+mm:သင်သည် [ကိရိယာတန်းကို ပြောင်းလဲခြင်း](CmdToggleToolbar) ကို (Kbd/(Key/CmdToggleToolbar)) ဖြင့် ပြုလုပ်နိုင်ပါသည်။
+my:Anda boleh [togol bar alatan](CmdToggleToolbar) dengan (Kbd/(Key/CmdToggleToolbar)).
+ne:तपाईं (Kbd/(Key/CmdToggleToolbar)) को साथ [टुलबार टगल गर्न](CmdToggleToolbar) सक्नुहुन्छ।
+nl:U kunt de [werkbalk in-/uitschakelen](CmdToggleToolbar) met (Kbd/(Key/CmdToggleToolbar)).
+nn:Du kan [vise/gøyme verktøylinja](CmdToggleToolbar) med (Kbd/(Key/CmdToggleToolbar)).
+no:Du kan [vise/skjule verktøylinje](CmdToggleToolbar) med (Kbd/(Key/CmdToggleToolbar)).
+pa:ਤੁਸੀਂ (Kbd/(Key/CmdToggleToolbar)) ਨਾਲ [ਟੂਲਬਾਰ ਨੂੰ ਟੌਗਲ ਕਰ ਸਕਦੇ ਹੋ](CmdToggleToolbar)।
+pl:Możesz [przełączyć pasek narzędzi](CmdToggleToolbar) za pomocą (Kbd/(Key/CmdToggleToolbar)).
+pt:Pode [alternar barra de ferramentas](CmdToggleToolbar) com (Kbd/(Key/CmdToggleToolbar)).
+ro:Puteți [comuta bara de instrumente](CmdToggleToolbar) cu (Kbd/(Key/CmdToggleToolbar)).
+ru:Вы можете [переключить панель инструментов](CmdToggleToolbar) с помощью (Kbd/(Key/CmdToggleToolbar)).
+sat:ᱟᱢ [ᱴᱩᱞᱵᱟᱨ ᱵᱚᱫᱚᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](CmdToggleToolbar) (Kbd/(Key/CmdToggleToolbar)) ᱥᱟᱶ᱾
+si:ඔබට (Kbd/(Key/CmdToggleToolbar)) භාවිතයෙන් [මෙවලම් තීරුව ටොගල් කළ](CmdToggleToolbar) හැකිය.
+sk:Môžete [prepnúť panel nástrojov](CmdToggleToolbar) pomocou (Kbd/(Key/CmdToggleToolbar)).
+sl:Lahko [preklopite orodno vrstico](CmdToggleToolbar) s (Kbd/(Key/CmdToggleToolbar)).
+sn:Unogona [kushandura bha yematurusi](CmdToggleToolbar) ne(Kbd/(Key/CmdToggleToolbar)).
+sp-rs:Možete [uključiti/isključiti traku sa alatkama](CmdToggleToolbar) sa (Kbd/(Key/CmdToggleToolbar)).
+sq:Mund të [aktivizoni/çaktivizoni shiritin e veglave](CmdToggleToolbar) me (Kbd/(Key/CmdToggleToolbar)).
+sr-rs:Можете [укључити/искључити траку са алаткама](CmdToggleToolbar) са (Kbd/(Key/CmdToggleToolbar)).
+sv:Du kan [växla verktygsfältet](CmdToggleToolbar) med (Kbd/(Key/CmdToggleToolbar)).
+ta:நீங்கள் [கருவிப்பட்டியை மாற்றலாம்](CmdToggleToolbar) (Kbd/(Key/CmdToggleToolbar)) மூலம்.
+th:คุณสามารถ[สลับแถบเครื่องมือ](CmdToggleToolbar)ด้วย (Kbd/(Key/CmdToggleToolbar)) ได้
+tl:Maaari mong [ipakita/itago ang toolbar](CmdToggleToolbar) gamit ang (Kbd/(Key/CmdToggleToolbar)).
+tr:(Kbd/(Key/CmdToggleToolbar)) ile [araç çubuğunu açıp kapatabilirsiniz](CmdToggleToolbar).
+tw:您可以使用 (Kbd/(Key/CmdToggleToolbar)) [切換工具列](CmdToggleToolbar)。
+uk:Ви можете [перемкнути панель інструментів](CmdToggleToolbar) за допомогою (Kbd/(Key/CmdToggleToolbar)).
+uz:Siz [asboblar panelini yoqish/o'chirish](CmdToggleToolbar)ingiz mumkin (Kbd/(Key/CmdToggleToolbar)) yordamida.
+vn:Bạn có thể [bật/tắt thanh công cụ](CmdToggleToolbar) bằng (Kbd/(Key/CmdToggleToolbar)).
 :You can [translate selected text](Help/Customize-search-translation-services#search-or-translate-the-selection).
+af:Jy kan [geselekteerde teks vertaal](Help/Customize-search-translation-services#search-or-translate-the-selection).
+am:Դուք կարող եք [թարգմանել ընտրված տեքստը](Help/Customize-search-translation-services#search-or-translate-the-selection):
+ar:يمكنك [ترجمة النص المحدد](Help/Customize-search-translation-services#search-or-translate-the-selection).
+az:Siz [seçilmiş mətni tərcümə edə bilərsiniz](Help/Customize-search-translation-services#search-or-translate-the-selection).
+bg:Можете да [преведете избрания текст](Help/Customize-search-translation-services#search-or-translate-the-selection).
+bn:আপনি [নির্বাচিত টেক্সট অনুবাদ করতে পারেন](Help/Customize-search-translation-services#search-or-translate-the-selection)।
+br:Você pode [traduzir o texto selecionado](Help/Customize-search-translation-services#search-or-translate-the-selection).
+bs:Možete [prevesti označeni tekst](Help/Customize-search-translation-services#search-or-translate-the-selection).
+by:Вы можаце [перакладаць вылучаны текст](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ca:Podeu [traduir el text seleccionat](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ca-xv:Podeu [traduir el text seleccionat](Help/Customize-search-translation-services#search-or-translate-the-selection).
+cn:您可以[翻译选定的文本](Help/Customize-search-translation-services#search-or-translate-the-selection)。
+co:Si pò [traduce u testu selezziunatu](Help/Customize-search-translation-services#search-or-translate-the-selection).
+cy:Gallwch [gyfieithu testun a ddewiswyd](Help/Customize-search-translation-services#search-or-translate-the-selection).
+cz:Můžete [překládat vybraný text](Help/Customize-search-translation-services#search-or-translate-the-selection).
 de:Ausgewählter Text lässt sich [übersetzen](Help/Customize-search-translation-services#search-or-translate-the-selection).
+dk:Du kan [oversætte markeret tekst](Help/Customize-search-translation-services#search-or-translate-the-selection).
+el:Μπορείτε να [μεταφράσετε επιλεγμένο κείμενο](Help/Customize-search-translation-services#search-or-translate-the-selection).
+es:Puedes [traducir el texto seleccionado](Help/Customize-search-translation-services#search-or-translate-the-selection).
+et:Saate [tõlkida valitud teksti](Help/Customize-search-translation-services#search-or-translate-the-selection).
+eu:[Hautatutako testua itzul](Help/Customize-search-translation-services#search-or-translate-the-selection) dezakezu.
+fa:می‌توانید [متن انتخاب‌شده را ترجمه کنید](Help/Customize-search-translation-services#search-or-translate-the-selection).
+fi:Voit [kääntää valitun tekstin](Help/Customize-search-translation-services#search-or-translate-the-selection).
+fo:Tú kanst [týða valdan tekst](Help/Customize-search-translation-services#search-or-translate-the-selection).
+fr:Vous pouvez [traduire le texte sélectionné](Help/Customize-search-translation-services#search-or-translate-the-selection).
+fy-nl:Jo kinne [selektearre tekst oersette](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ga:Is féidir leat [téacs roghnaithe a aistriú](Help/Customize-search-translation-services#search-or-translate-the-selection).
+gl:Podes [traducir o texto seleccionado](Help/Customize-search-translation-services#search-or-translate-the-selection).
+he:באפשרותך [לתרגם טקסט מסומן](Help/Customize-search-translation-services#search-or-translate-the-selection).
+hi:आप [चयनित पाठ का अनुवाद कर सकते हैं](Help/Customize-search-translation-services#search-or-translate-the-selection)।
+hr:Možete [prevoditi odabrani tekst](Help/Customize-search-translation-services#search-or-translate-the-selection).
+hu:[Lefordíthatja a kijelölt szöveget](Help/Customize-search-translation-services#search-or-translate-the-selection).
+id:Anda dapat [menerjemahkan teks yang dipilih](Help/Customize-search-translation-services#search-or-translate-the-selection).
+it:Puoi [tradurre il testo selezionato](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ja:[選択したテキストを翻訳](Help/Customize-search-translation-services#search-or-translate-the-selection)できます。
+jv:Sampeyan bisa [nerjemahake teks sing dipilih](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ka:შეგიძლიათ [მონიშნული ტექსტის თარგმნა](Help/Customize-search-translation-services#search-or-translate-the-selection).
+kr:[선택한 텍스트를 번역](Help/Customize-search-translation-services#search-or-translate-the-selection)할 수 있습니다.
+ku:دەتوانیت [دەقی هەڵبژێردراو وەربگەڕێنیت](Help/Customize-search-translation-services#search-or-translate-the-selection).
+kw:Ty a yll [treylya tekst dewisys](Help/Customize-search-translation-services#search-or-translate-the-selection).
+lt:Galite [versti pasirinktą tekstą](Help/Customize-search-translation-services#search-or-translate-the-selection).
+lv:Jūs varat [tulkot atlasīto tekstu](Help/Customize-search-translation-services#search-or-translate-the-selection).
+mk:Можете да [преведувате избран текст](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ml:നിങ്ങൾക്ക് [തിരഞ്ഞെടുത്ത വാചകം വിവർത്തനം ചെയ്യാൻ](Help/Customize-search-translation-services#search-or-translate-the-selection) കഴിയും.
+mm:သင်သည် [ရွေးချယ်ထားသော စာသားကို ဘာသာပြန်နိုင်ပါသည်](Help/Customize-search-translation-services#search-or-translate-the-selection)။
+my:Anda boleh [menterjemah teks yang dipilih](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ne:तपाईं [चयन गरिएको पाठ अनुवाद गर्न](Help/Customize-search-translation-services#search-or-translate-the-selection) सक्नुहुन्छ।
+nl:Je kunt [geselecteerde tekst vertalen](Help/Customize-search-translation-services#search-or-translate-the-selection).
+nn:Du kan [omsetja merka tekst](Help/Customize-search-translation-services#search-or-translate-the-selection).
+no:Du kan [oversette markert tekst](Help/Customize-search-translation-services#search-or-translate-the-selection).
+pa:ਤੁਸੀਂ [ਚੁਣੇ ਹੋਏ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰ ਸਕਦੇ ਹੋ](Help/Customize-search-translation-services#search-or-translate-the-selection)।
+pl:Możesz [tłumaczyć zaznaczony tekst](Help/Customize-search-translation-services#search-or-translate-the-selection).
+pt:Pode [traduzir texto selecionado](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ro:Poți [traduce textul selectat](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ru:Вы можете [переводить выделенный текст](Help/Customize-search-translation-services#search-or-translate-the-selection).
+sat:ᱟᱢ [ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱ ᱚᱞ ᱛᱚᱨᱡᱚᱢᱟ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Customize-search-translation-services#search-or-translate-the-selection)᱾
+si:ඔබට [තෝරාගත් පෙළ පරිවර්තනය කළ හැක](Help/Customize-search-translation-services#search-or-translate-the-selection).
+sk:Môžete [preložiť vybraný text](Help/Customize-search-translation-services#search-or-translate-the-selection).
+sl:Lahko [prevedete izbrano besedilo](Help/Customize-search-translation-services#search-or-translate-the-selection).
+sn:Unogona [kushandura zvinyorwa zvakasarudzwa](Help/Customize-search-translation-services#search-or-translate-the-selection).
+sp-rs:Možete [prevesti označeni tekst](Help/Customize-search-translation-services#search-or-translate-the-selection).
+sq:Mund të [përktheni tekstin e zgjedhur](Help/Customize-search-translation-services#search-or-translate-the-selection).
+sr-rs:Можете да [преведете изабрани текст](Help/Customize-search-translation-services#search-or-translate-the-selection).
+sv:Du kan [översätta markerad text](Help/Customize-search-translation-services#search-or-translate-the-selection).
+ta:நீங்கள் [தேர்ந்தெடுக்கப்பட்ட உரையை மொழிபெயர்க்கலாம்](Help/Customize-search-translation-services#search-or-translate-the-selection).
+th:คุณสามารถ[แปลข้อความที่เลือก](Help/Customize-search-translation-services#search-or-translate-the-selection)ได้
+tl:Maaari mong [isalin ang napiling teksto](Help/Customize-search-translation-services#search-or-translate-the-selection).
+tr:[Seçili metni çevirebilirsiniz](Help/Customize-search-translation-services#search-or-translate-the-selection).
+tw:您可以[翻譯選取的文字](Help/Customize-search-translation-services#search-or-translate-the-selection)。
+uk:Ви можете [перекласти виділений текст](Help/Customize-search-translation-services#search-or-translate-the-selection).
+uz:Siz [tanlangan matnni tarjima qilishingiz](Help/Customize-search-translation-services#search-or-translate-the-selection) mumkin.
+vn:Bạn có thể [dịch văn bản đã chọn](Help/Customize-search-translation-services#search-or-translate-the-selection).
 :You can [use SumatraPDF with LaTeX](Help/LaTeX-integration) for forward and inverse search.
 de:[SteadfastPDF und LaTeX](Help/LaTeX-integration) unterstützen die Vorwärts- und Rückwärtssuche.
 :You can [zoom to fit the page content](Help/Scrolling-and-zooming#fit-the-page-content).
+af:Jy kan [zoem om by die bladsy-inhoud te pas](Help/Scrolling-and-zooming#fit-the-page-content).
+am:Դուք կարող եք [մասշտաբավորել՝ էջի բովանդակությանը տեղավորելու համար](Help/Scrolling-and-zooming#fit-the-page-content):
+ar:يمكنك [التكبير لملاءمة محتوى الصفحة](Help/Scrolling-and-zooming#fit-the-page-content).
+az:Siz [səhifə məzmununa uyğunlaşdırmaq üçün yaxınlaşdıra bilərsiniz](Help/Scrolling-and-zooming#fit-the-page-content).
+bg:Можете да [мащабирате за да побере съдържанието на страницата](Help/Scrolling-and-zooming#fit-the-page-content).
+bn:আপনি [পৃষ্ঠার বিষয়বস্তু ফিট করতে জুম করতে পারেন](Help/Scrolling-and-zooming#fit-the-page-content)।
+br:Você pode [ajustar zoom pra ajustar o conteúdo da página](Help/Scrolling-and-zooming#fit-the-page-content).
+bs:Možete [zumirati da se uklopi sadržaj stranice](Help/Scrolling-and-zooming#fit-the-page-content).
+by:Вы можаце [маштабаваць па змесце старонкі](Help/Scrolling-and-zooming#fit-the-page-content).
+ca:Podeu [fer zoom per ajustar el contingut de la pàgina](Help/Scrolling-and-zooming#fit-the-page-content).
+ca-xv:Podeu [fer zoom per ajustar el contingut de la pàgina](Help/Scrolling-and-zooming#fit-the-page-content).
+cn:您可以[缩放以适应页面内容](Help/Scrolling-and-zooming#fit-the-page-content)。
+co:Si pò [ingrandà o riduce l’affissera per adattalla à u cuntenutu di a pagina](Help/Scrolling-and-zooming#fit-the-page-content).
+cy:Gallwch [chwyddo i ffitio cynnwys y dudalen](Help/Scrolling-and-zooming#fit-the-page-content).
+cz:Můžete [přizpůsobit zobrazení obsahu stránky](Help/Scrolling-and-zooming#fit-the-page-content).
 de:Die Ansicht lässt sich [an den Seiteninhalt anpassen](Help/Scrolling-and-zooming#fit-the-page-content).
+dk:Du kan [zoome til sideindholdet](Help/Scrolling-and-zooming#fit-the-page-content).
+el:Μπορείτε να [προσαρμόσετε το περιεχόμενο της σελίδας στο παράθυρο](Help/Scrolling-and-zooming#fit-the-page-content).
+es:Puedes [ajustar el zoom al contenido de la página](Help/Scrolling-and-zooming#fit-the-page-content).
+et:Saate [suumida lehe sisu mahutamiseks](Help/Scrolling-and-zooming#fit-the-page-content).
+eu:[Orriaren edukira doitu](Help/Scrolling-and-zooming#fit-the-page-content) dezakezu zooma.
+fa:می‌توانید [برای متناسب‌سازی با محتوای صفحه زوم کنید](Help/Scrolling-and-zooming#fit-the-page-content).
+fi:Voit [zoomata sisällön mukaan](Help/Scrolling-and-zooming#fit-the-page-content).
+fo:Tú kanst [zooma fyri at fáa síðuinnihaldið at passa](Help/Scrolling-and-zooming#fit-the-page-content).
+fr:Vous pouvez [zoomer pour adapter le contenu de la page](Help/Scrolling-and-zooming#fit-the-page-content).
+fy-nl:Jo kinne [ynzoome om de side-ynhâld passend te meitsjen](Help/Scrolling-and-zooming#fit-the-page-content).
+ga:Is féidir leat [zúmáil chun ábhar an leathanaigh a oiriúnú](Help/Scrolling-and-zooming#fit-the-page-content).
+gl:Podes [axustar o zoom ao contido da páxina](Help/Scrolling-and-zooming#fit-the-page-content).
+he:באפשרותך [להתאים את הזום לתוכן העמוד](Help/Scrolling-and-zooming#fit-the-page-content).
+hi:आप पृष्ठ सामग्री को फ़िट करने के लिए [ज़ूम कर सकते हैं](Help/Scrolling-and-zooming#fit-the-page-content)।
+hr:Možete [prilagoditi zumiranje sadržaju stranice](Help/Scrolling-and-zooming#fit-the-page-content).
+hu:[Nagyíthat az oldal tartalmához igazítva](Help/Scrolling-and-zooming#fit-the-page-content).
+id:Anda dapat [memperbesar agar sesuai dengan konten halaman](Help/Scrolling-and-zooming#fit-the-page-content).
+it:Puoi [adattare lo zoom al contenuto della pagina](Help/Scrolling-and-zooming#fit-the-page-content).
+ja:[ページコンテンツに合わせてズーム](Help/Scrolling-and-zooming#fit-the-page-content)できます。
+jv:Sampeyan bisa [nggedhekake supaya pas karo isi kaca](Help/Scrolling-and-zooming#fit-the-page-content).
+ka:შეგიძლიათ [გვერდის შინაარსზე მორგება](Help/Scrolling-and-zooming#fit-the-page-content).
+kr:[페이지 콘텐츠에 맞게 확대/축소](Help/Scrolling-and-zooming#fit-the-page-content)할 수 있습니다.
+ku:دەتوانیت [زووم بکەیت بۆ گونجاندن لەگەڵ ناوەڕۆکی پەڕە](Help/Scrolling-and-zooming#fit-the-page-content).
+kw:Ty a yll [hwitha dhe vyttya orth an dalhen](Help/Scrolling-and-zooming#fit-the-page-content).
+lt:Galite [priartinti, kad tilptų puslapio turinys](Help/Scrolling-and-zooming#fit-the-page-content).
+lv:Jūs varat [tālummainīt, lai ietilpinātu lapas saturu](Help/Scrolling-and-zooming#fit-the-page-content).
+mk:Можете да [зумирате за да го вклопите содржината на страницата](Help/Scrolling-and-zooming#fit-the-page-content).
+ml:നിങ്ങൾക്ക് [പേജ് ഉള്ളടക്കത്തിന് അനുയോജ്യമാക്കാൻ സൂം ചെയ്യാൻ](Help/Scrolling-and-zooming#fit-the-page-content) കഴിയും.
+mm:သင်သည် [စာမျက်နှာအကြောင်းအရာနှင့် ကိုက်ညီအောင် ချုံ့ချဲ့နိုင်ပါသည်](Help/Scrolling-and-zooming#fit-the-page-content)။
+my:Anda boleh [zum untuk muat kandungan halaman](Help/Scrolling-and-zooming#fit-the-page-content).
+ne:तपाईं [पृष्ठ सामग्री फिट गर्न जुम गर्न](Help/Scrolling-and-zooming#fit-the-page-content) सक्नुहुन्छ।
+nl:Je kunt [zoomen om de pagina-inhoud te passen](Help/Scrolling-and-zooming#fit-the-page-content).
+nn:Du kan [zooma for å tilpassa sideinnhaldet](Help/Scrolling-and-zooming#fit-the-page-content).
+no:Du kan [zoome for å tilpasse sideinnholdet](Help/Scrolling-and-zooming#fit-the-page-content).
+pa:ਤੁਸੀਂ [ਪੰਨੇ ਦੀ ਸਮੱਗਰੀ ਨੂੰ ਫਿੱਟ ਕਰਨ ਲਈ ਜ਼ੂਮ ਕਰ ਸਕਦੇ ਹੋ](Help/Scrolling-and-zooming#fit-the-page-content)।
+pl:Możesz [dopasować powiększenie do zawartości strony](Help/Scrolling-and-zooming#fit-the-page-content).
+pt:Pode [ampliar para ajustar o conteúdo da página](Help/Scrolling-and-zooming#fit-the-page-content).
+ro:Poți [mări pentru a se potrivi conținutul paginii](Help/Scrolling-and-zooming#fit-the-page-content).
+ru:Вы можете [масштабировать страницу по содержимому](Help/Scrolling-and-zooming#fit-the-page-content).
+sat:ᱟᱢ [ᱥᱟᱦᱴᱟ ᱡᱤᱱᱤᱥ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱡᱩᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/Scrolling-and-zooming#fit-the-page-content)᱾
+si:ඔබට [පිටු අන්තර්ගතයට ගැලපෙන පරිදි විශාලනය කළ හැක](Help/Scrolling-and-zooming#fit-the-page-content).
+sk:Môžete [priblížiť tak, aby sa obsah strany zmestil na obrazovku](Help/Scrolling-and-zooming#fit-the-page-content).
+sl:Lahko [povečate na vsebino strani](Help/Scrolling-and-zooming#fit-the-page-content).
+sn:Unogona [kuwedzera kuti zvikwane zviri mupeji](Help/Scrolling-and-zooming#fit-the-page-content).
+sp-rs:Možete [zumirati da pristaje sadržaj stranice](Help/Scrolling-and-zooming#fit-the-page-content).
+sq:Mund të [zmadhoni për të përshtatur përmbajtjen e faqes](Help/Scrolling-and-zooming#fit-the-page-content).
+sr-rs:Можете да [увећате тако да се уклопи садржај странице](Help/Scrolling-and-zooming#fit-the-page-content).
+sv:Du kan [zooma för att passa sidinnehållet](Help/Scrolling-and-zooming#fit-the-page-content).
+ta:நீங்கள் [பக்க உள்ளடக்கத்திற்கு ஏற்ப பெரிதாக்கலாம்](Help/Scrolling-and-zooming#fit-the-page-content).
+th:คุณสามารถ[ซูมให้พอดีกับเนื้อหาหน้า](Help/Scrolling-and-zooming#fit-the-page-content)ได้
+tl:Maaari mong [i-zoom upang umangkop sa nilalaman ng pahina](Help/Scrolling-and-zooming#fit-the-page-content).
+tr:[Sayfa içeriğine sığdırmak için yakınlaştırabilirsiniz](Help/Scrolling-and-zooming#fit-the-page-content).
+tw:您可以[縮放以符合頁面內容](Help/Scrolling-and-zooming#fit-the-page-content)。
+uk:Ви можете [масштабувати під вміст сторінки](Help/Scrolling-and-zooming#fit-the-page-content).
+uz:Siz [sahifa tarkibiga moslashtirish uchun kattalashtira olasiz](Help/Scrolling-and-zooming#fit-the-page-content).
+vn:Bạn có thể [thu phóng để vừa với nội dung trang](Help/Scrolling-and-zooming#fit-the-page-content).
 :You can enable [citation preview on hover](Help/Citation-hover-preview).
+af:Jy kan [aanhalingvoorskou by sweef](Help/Citation-hover-preview) aktiveer.
+am:Դուք կարող եք միացնել [մեջբերումների նախադիտումը հավելագրման ժամանակ](Help/Citation-hover-preview):
+ar:يمكنك تفعيل [معاينة الاقتباس عند التمرير](Help/Citation-hover-preview).
+az:Siz [istinadın üzərinə gəldikdə önizləməsini](Help/Citation-hover-preview) aktivləşdirə bilərsiniz.
+bg:Можете да активирате [преглед на цитати при посочване](Help/Citation-hover-preview).
+bn:আপনি [হোভারে উদ্ধৃতি প্রিভিউ সক্ষম](Help/Citation-hover-preview) করতে পারেন।
+br:Você pode ativar a [pré-visualização de citação ao passar o mouse](Help/Citation-hover-preview).
+bs:Možete omogućiti [pregled citata pri prelasku mišem](Help/Citation-hover-preview).
+by:Вы можаце ўключыць [папярэдні прагляд цытаты пры навядзенні](Help/Citation-hover-preview).
+ca:Podeu activar la [previsualització de cites en passar el cursor](Help/Citation-hover-preview).
+ca-xv:Podeu habilitar la [previsualització de cites en passar per damunt](Help/Citation-hover-preview).
+cn:您可以启用[悬停预览引用](Help/Citation-hover-preview)。
+co:Si pò attivà [a fighjulata di a citazione à u sopravolu di u puntatore](Help/Citation-hover-preview).
+cy:Gallwch alluogi [rhagolwg dyfyniad wrth hofran](Help/Citation-hover-preview).
+cz:Můžete povolit [náhled citace při najetí myší](Help/Citation-hover-preview).
 de:Die [Zitatvorschau beim Überfahren mit der Maus](Help/Citation-hover-preview) lässt sich einschalten.
+dk:Du kan aktivere [citatforhåndsvisning ved mouseover](Help/Citation-hover-preview).
+el:Μπορείτε να ενεργοποιήσετε την [προεπισκόπηση παραπομπής με το ποντίκι](Help/Citation-hover-preview).
+es:Puedes habilitar la [vista previa de citas al pasar el cursor](Help/Citation-hover-preview).
+et:Saad lubada [tsitaadi eelvaate hõljutamisel](Help/Citation-hover-preview).
+eu:[Aipamen-aurrebista pasatzean](Help/Citation-hover-preview) gaitu dezakezu.
+fa:می‌توانید [پیش‌نمایش ارجاع هنگام نگه داشتن نشانگر](Help/Citation-hover-preview) را فعال کنید.
+fi:Voit ottaa käyttöön [viitteiden esikatselun osoittamalla](Help/Citation-hover-preview).
+fo:Tú kanst virkja [sítatúrskyggjing við sveivu](Help/Citation-hover-preview).
+fr:Vous pouvez activer [l'aperçu des citations au survol](Help/Citation-hover-preview).
+fy-nl:Jo kinne [sitaatfoarbyld by sweve](Help/Citation-hover-preview) ynskeakelje.
+ga:Is féidir leat [réamhamharc tagairtí ar foluain](Help/Citation-hover-preview) a chumasú.
+gl:Podes activar a [vista previa de citas ao pasar o rato](Help/Citation-hover-preview).
+he:ניתן להפעיל [תצוגה מקדימה של ציטוט בריחוף](Help/Citation-hover-preview).
+hi:आप [होवर पर उद्धरण पूर्वावलोकन](Help/Citation-hover-preview) सक्षम कर सकते हैं।
+hr:Možete omogućiti [pregled citata pri pomicanju miša](Help/Citation-hover-preview).
+hu:Engedélyezheti a [hivatkozás előnézetét rámutatáskor](Help/Citation-hover-preview).
+id:Anda dapat mengaktifkan [pratinjau kutipan saat kursor diarahkan](Help/Citation-hover-preview).
+it:Puoi abilitare l'[anteprima delle citazioni al passaggio del mouse](Help/Citation-hover-preview).
+ja:[ホバー時の引用プレビュー](Help/Citation-hover-preview)を有効にできます。
+jv:Sampeyan bisa ngaktifake [pratuduh kutipan nalika hover](Help/Citation-hover-preview).
+ka:შეგიძლიათ ჩართოთ [ციტატის გადახედვა მაუსის მიტანისას](Help/Citation-hover-preview).
+kr:[호버 시 인용 미리보기](Help/Citation-hover-preview)를 활성화할 수 있습니다.
+ku:دەتوانیت [پێشبینینی سەرچاوە لەسەر هەڵواسین](Help/Citation-hover-preview) چالاک بکەیت.
+kw:Hwi a yll gallosegi [ragwel devynnans war gorwedh](Help/Citation-hover-preview).
+lt:Galite įjungti [citatos peržiūrą užvedus pelę](Help/Citation-hover-preview).
+lv:Jūs varat iespējot [citātu priekšskatījumu, turot peles kursoru virs tiem](Help/Citation-hover-preview).
+mk:Можете да овозможите [преглед на цитати при лебдење](Help/Citation-hover-preview).
+ml:നിങ്ങൾക്ക് [ഹോവറിൽ അവലംബ പ്രിവ്യൂ പ്രവർത്തനക്ഷമമാക്കാം](Help/Citation-hover-preview).
+mm:သင်သည် [ကိုးကားချက် အစမ်းမြင်ကွင်းကို hover တွင် ဖွင့်နိုင်သည်](Help/Citation-hover-preview)။
+my:Anda boleh dayakan [pratonton petikan apabila dihover](Help/Citation-hover-preview).
+ne:तपाईं [होभरमा उद्धरण पूर्वावलोकन सक्षम गर्न सक्नुहुन्छ](Help/Citation-hover-preview)।
+nl:Je kunt [citatievoorbeeld bij hover](Help/Citation-hover-preview) inschakelen.
+nn:Du kan slå på [førehandsvisning av sitat ved peikarhald](Help/Citation-hover-preview).
+no:Du kan aktivere [forhåndsvisning av sitat ved peking](Help/Citation-hover-preview).
+pa:ਤੁਸੀਂ [ਹੋਵਰ 'ਤੇ ਹਵਾਲਾ ਪੂਰਵਦਰਸ਼ਨ](Help/Citation-hover-preview) ਸਮਰੱਥ ਕਰ ਸਕਦੇ ਹੋ।
+pl:Możesz włączyć [podgląd cytatu po najechaniu](Help/Citation-hover-preview).
+pt:Pode ativar a [pré-visualização de citações ao passar o rato](Help/Citation-hover-preview).
+ro:Puteți activa [previzualizarea citărilor la trecerea cursorului](Help/Citation-hover-preview).
+ru:Вы можете включить [предварительный просмотр цитат при наведении](Help/Citation-hover-preview).
+sat:ᱟᱢ [ᱦᱚᱵᱚᱨ ᱧᱮᱞ ᱩᱫᱩᱜ ᱨᱮ](Help/Citation-hover-preview) ᱮᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾
+si:ඔබට [උපුටා දැක්වීම් පෙරදසුන් hover මත සක්‍රීය කළ හැක](Help/Citation-hover-preview).
+sk:Môžete zapnúť [ukážku citácie pri nabehnutí myšou](Help/Citation-hover-preview).
+sl:Lahko omogočite [predogled citata ob prehodu miške](Help/Citation-hover-preview).
+sn:Unogona kugonesa [citation preview on hover](Help/Citation-hover-preview).
+sp-rs:Možete omogućiti [pregled citata pri prelasku mišem](Help/Citation-hover-preview).
+sq:Mund të aktivizoni [pamjen paraprake të citimit me kalimin e kursorit](Help/Citation-hover-preview).
+sr-rs:Можете омогућити [приказ цитата при преласку мишем](Help/Citation-hover-preview).
+sv:Du kan aktivera [citatförhandsvisning vid hovring](Help/Citation-hover-preview).
+ta:நீங்கள் [மேற்கோள் முன்னோட்டத்தை சுட்டி வைத்தல் மூலம்](Help/Citation-hover-preview) செயல்படுத்தலாம்.
+th:คุณสามารถเปิดใช้งาน[แสดงตัวอย่างการอ้างอิงเมื่อชี้เมาส์](Help/Citation-hover-preview)ได้
+tl:Maaari mong paganahin ang [citation preview on hover](Help/Citation-hover-preview).
+tr:[Üzerine gelince alıntı önizlemesini](Help/Citation-hover-preview) etkinleştirebilirsiniz.
+tw:你可以啟用[懸停時的引用預覽](Help/Citation-hover-preview)。
+uk:Ви можете увімкнути [попередній перегляд цитат при наведенні](Help/Citation-hover-preview).
+uz:Siz [havolaga havom qilganda oldindan ko'rishni](Help/Citation-hover-preview) yoqishingiz mumkin.
+vn:Bạn có thể bật [xem trước trích dẫn khi di chuột](Help/Citation-hover-preview).
 :You can keep your place with the [reading bar](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+af:Jy kan jou plek behou met die [leesbalk](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+am:Դուք կարող եք պահպանել ձեր տեղը [ընթերցման գծի](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) միջոցով:
+ar:يمكنك الاحتفاظ بمكانك باستخدام [شريط القراءة](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+az:Siz [oxu çubuğu](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) ilə yerinizi saxlaya bilərsiniz.
+bg:Можете да запазите позицията си с [лента за четене](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+bn:আপনি [রিডিং বার](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) দিয়ে আপনার স্থান রাখতে পারেন।
+br:Você pode manter sua posição com a [barra de leitura](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+bs:Možete zadržati svoje mjesto sa [trakom za čitanje](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+by:Вы можаце захаваць месца з дапамогай [радка чытання](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ca:Podeu mantenir la vostra posició amb la [barra de lectura](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ca-xv:Podeu mantindre la vostra posició amb la [barra de lectura](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+cn:您可以使用[阅读栏](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar)来保持您的阅读位置。
+co:Si pò cunservà a so pusizione cù a [barra di lettura](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+cy:Gallwch gadw eich lle gyda'r [bar darllen](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+cz:Můžete si zachovat pozici pomocí [čtecí lišty](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
 de:Der [Lesebalken](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) hilft, die Zeile im Blick zu behalten.
+dk:Du kan holde styr på din placering med [læselinjen](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+el:Μπορείτε να διατηρήσετε τη θέση σας με τη [γραμμή ανάγνωσης](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+es:Puedes mantener tu lugar con la [barra de lectura](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+et:Saate oma kohta meeles pidada [lugemisribaga](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+eu:Zure lekua gorde dezakezu [irakurketa barrarekin](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+fa:می‌توانید با استفاده از [نوار خواندن](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) جای خود را حفظ کنید.
+fi:Voit pitää paikkasi [lukupalkin](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) avulla.
+fo:Tú kanst halda tín plass við [lesibólkinum](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+fr:Vous pouvez garder votre position avec la [barre de lecture](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+fy-nl:Jo kinne jo plak behâlde mei de [lêsbalk](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ga:Is féidir leat do áit a choimeád leis an [mbarra léitheoireachta](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+gl:Podes manter a túa posición coa [barra de lectura](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+he:באפשרותך לשמור על מקומך באמצעות [פס קריאה](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+hi:आप [रीडिंग बार](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) के साथ अपनी जगह बनाए रख सकते हैं।
+hr:Možete zadržati svoje mjesto pomoću [trake za čitanje](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+hu:Megtarthatja a helyét az [olvasósávval](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+id:Anda dapat menandai posisi Anda dengan [bilah baca](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+it:Puoi mantenere la tua posizione con la [barra di lettura](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ja:[リーディングバー](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar)で読んでいる位置を保持できます。
+jv:Sampeyan bisa njaga posisi sampeyan nganggo [garis wacan](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ka:შეგიძლიათ შეინარჩუნოთ თქვენი ადგილი [კითხვის ზოლით](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+kr:[읽기 표시줄](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar)로 읽는 위치를 유지할 수 있습니다.
+ku:دەتوانیت شوێنەکەت بپارێزیت بە [شریتی خوێندنەوە](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+kw:Ty a yll gwitha dha le gans an [barr redya](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+lt:Galite išlaikyti savo vietą su [skaitymo juosta](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+lv:Jūs varat saglabāt savu vietu ar [lasīšanas joslu](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+mk:Можете да ја задржите позицијата со [лента за читање](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ml:നിങ്ങൾക്ക് [വായനാ ബാർ](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) ഉപയോഗിച്ച് നിങ്ങളുടെ സ്ഥാനം നിലനിർത്താൻ കഴിയും.
+mm:သင်သည် [စာဖတ်ရာတန်း](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar)ဖြင့် သင့်နေရာကို သိမ်းဆည်းထားနိုင်ပါသည်။
+my:Anda boleh mengekalkan kedudukan anda dengan [bar bacaan](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ne:तपाईं [पढाइ पट्टी](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) संग आफ्नो स्थान राख्न सक्नुहुन्छ।
+nl:Je kunt je plaats bewaren met de [leesregel](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+nn:Du kan halda oversikta med [leselinja](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+no:Du kan holde oversikt med [leselinjen](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+pa:ਤੁਸੀਂ [ਰੀਡਿੰਗ ਬਾਰ](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) ਨਾਲ ਆਪਣੀ ਥਾਂ ਬਣਾਈ ਰੱਖ ਸਕਦੇ ਹੋ।
+pl:Możesz zaznaczyć swoje miejsce za pomocą [paska czytania](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+pt:Pode manter a sua posição com a [barra de leitura](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ro:Poți să-ți menții locul cu [bara de citire](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ru:Вы можете отслеживать место чтения с помощью [линейки для чтения](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+sat:ᱟᱢ [ᱯᱟᱲᱦᱟᱣ ᱵᱟᱨ](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) ᱥᱟᱶ ᱟᱢᱟᱜ ᱡᱟᱭᱜᱟ ᱫᱚᱦᱚ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+si:ඔබට [කියවීමේ තීරුව](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) සමඟ ඔබේ ස්ථානය තබා ගත හැක.
+sk:Môžete si zachovať prehľad pomocou [čítacej lišty](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+sl:Svoje mesto lahko obdržite z [bralno vrstico](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+sn:Unogona kuchengeta nzvimbo yako ne[bara rekuverenga](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+sp-rs:Možete zadržati svoje mesto pomoću [trake za čitanje](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+sq:Mund ta mbani vendin tuaj me [shiritin e leximit](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+sr-rs:Можете сачувати своје место помоћу [линије за читање](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+sv:Du kan hålla koll på var du är med [läslinjen](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+ta:நீங்கள் [வாசிப்பு பட்டையுடன்](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) உங்கள் இடத்தை வைத்திருக்கலாம்.
+th:คุณสามารถจดจำตำแหน่งของคุณด้วย[แถบอ่าน](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar)ได้
+tl:Maaari mong panatilihin ang iyong posisyon gamit ang [reading bar](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+tr:[Okuma çubuğu](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) ile yerinizi koruyabilirsiniz.
+tw:您可以使用[閱讀列](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar)來保持您的位置。
+uk:Ви можете позначити своє місце за допомогою [лінійки читання](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+uz:Siz [o'qish chizig'i](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) yordamida o'z joyingizni saqlab qolishingiz mumkin.
+vn:Bạn có thể giữ vị trí của mình bằng [thanh đọc](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
 :You can overlay a [page grid](Help/Scrolling-and-zooming#overlay-a-page-grid) for measurement and calligraphy.
+af:Jy kan 'n [bladsyrooster](Help/Scrolling-and-zooming#overlay-a-page-grid) oorlê vir meting en kalligrafie.
+am:Դուք կարող եք վրադնել [էջի ցանց](Help/Scrolling-and-zooming#overlay-a-page-grid)՝ չափման և գեղագրության համար:
+ar:يمكنك إظهار [شبكة الصفحة](Help/Scrolling-and-zooming#overlay-a-page-grid) للقياس والخط.
+az:Siz ölçmə və xəttatlıq üçün [səhifə şəbəkəsi](Help/Scrolling-and-zooming#overlay-a-page-grid) əlavə edə bilərsiniz.
+bg:Можете да наложите [решетка на страницата](Help/Scrolling-and-zooming#overlay-a-page-grid) за измерване и калиграфия.
+bn:আপনি পরিমাপ এবং ক্যালিগ্রাফির জন্য একটি [পৃষ্ঠা গ্রিড](Help/Scrolling-and-zooming#overlay-a-page-grid) ওভারলে করতে পারেন।
+br:Você pode sobrepor uma [grade de página](Help/Scrolling-and-zooming#overlay-a-page-grid) para medição e caligrafia.
+bs:Možete postaviti [mrežu stranice](Help/Scrolling-and-zooming#overlay-a-page-grid) preko sadržaja za mjerenje i kaligrafiju.
+by:Вы можаце накласці [сетку старонкі](Help/Scrolling-and-zooming#overlay-a-page-grid) для вымярэння і каліграфіі.
+ca:Podeu superposar una [graella de pàgina](Help/Scrolling-and-zooming#overlay-a-page-grid) per a mesurament i cal·ligrafia.
+ca-xv:Podeu superposar una [quadrícula de pàgina](Help/Scrolling-and-zooming#overlay-a-page-grid) per a mesurament i cal·ligrafia.
+cn:您可以叠加[页面网格](Help/Scrolling-and-zooming#overlay-a-page-grid)以进行测量和书法练习。
+co:Si pò fà incavalcà una [quadrittera nant’à a pagina](Help/Scrolling-and-zooming#overlay-a-page-grid) per misurà è calligrafà.
+cy:Gallwch osod [grid tudalen](Help/Scrolling-and-zooming#overlay-a-page-grid) ar ben ar gyfer mesur a chaligraffeg.
+cz:Můžete překrýt [mřížku stránky](Help/Scrolling-and-zooming#overlay-a-page-grid) pro měření a kaligrafii.
 de:Zum Messen und für Kalligrafie lässt sich ein [Seitenraster einblenden](Help/Scrolling-and-zooming#overlay-a-page-grid).
+dk:Du kan lægge et [sidegitter](Help/Scrolling-and-zooming#overlay-a-page-grid) over til måling og kalligrafi.
+el:Μπορείτε να εμφανίσετε ένα [πλέγμα σελίδας](Help/Scrolling-and-zooming#overlay-a-page-grid) για μέτρηση και καλλιγραφία.
+es:Puedes superponer una [cuadrícula de página](Help/Scrolling-and-zooming#overlay-a-page-grid) para medición y caligrafía.
+et:Saate kuvada [lehevõrgu](Help/Scrolling-and-zooming#overlay-a-page-grid) mõõtmiseks ja kalligraafiaks.
+eu:[Orriaren sareta](Help/Scrolling-and-zooming#overlay-a-page-grid) bat gainjarri dezakezu neurtze eta kaligrafiarako.
+fa:می‌توانید یک [شبکه صفحه](Help/Scrolling-and-zooming#overlay-a-page-grid) را برای اندازه‌گیری و خوشنویسی روی‌هم قرار دهید.
+fi:Voit asettaa [sivuruudukon](Help/Scrolling-and-zooming#overlay-a-page-grid) mittausta ja kaunokirjoitusta varten.
+fo:Tú kanst leggja eitt [síðunet](Help/Scrolling-and-zooming#overlay-a-page-grid) yvir fyri mátingar og kalligrafi.
+fr:Vous pouvez superposer une [grille de page](Help/Scrolling-and-zooming#overlay-a-page-grid) pour la mesure et la calligraphie.
+fy-nl:Jo kinne in [sideraster](Help/Scrolling-and-zooming#overlay-a-page-grid) oerlizze foar mjitten en kalligrafy.
+ga:Is féidir leat [greille leathanaigh](Help/Scrolling-and-zooming#overlay-a-page-grid) a fhorleagan le haghaidh tomhais agus peannaireachta.
+gl:Podes superpoñer unha [grella de páxina](Help/Scrolling-and-zooming#overlay-a-page-grid) para medir e caligrafía.
+he:באפשרותך להציג [רשת עמוד](Help/Scrolling-and-zooming#overlay-a-page-grid) למדידה ולקליגרפיה.
+hi:आप माप और सुलेख के लिए एक [पृष्ठ ग्रिड](Help/Scrolling-and-zooming#overlay-a-page-grid) ओवरले कर सकते हैं।
+hr:Možete prikazati [mrežu stranice](Help/Scrolling-and-zooming#overlay-a-page-grid) za mjerenje i kaligrafiju.
+hu:[Oldalhálót](Help/Scrolling-and-zooming#overlay-a-page-grid) helyezhet rá méréshez és kalligráfiához.
+id:Anda dapat melapisi [kisi halaman](Help/Scrolling-and-zooming#overlay-a-page-grid) untuk pengukuran dan kaligrafi.
+it:Puoi sovrapporre una [griglia della pagina](Help/Scrolling-and-zooming#overlay-a-page-grid) per misurazioni e calligrafia.
+ja:測定や書道のために[ページグリッド](Help/Scrolling-and-zooming#overlay-a-page-grid)を重ねて表示できます。
+jv:Sampeyan bisa nampilake [kothak kaca](Help/Scrolling-and-zooming#overlay-a-page-grid) kanggo pangukuran lan kaligrafi.
+ka:შეგიძლიათ გადააფაროთ [გვერდის ბადე](Help/Scrolling-and-zooming#overlay-a-page-grid) გაზომვისა და კალიგრაფიისთვის.
+kr:측정 및 캘리그라피를 위해 [페이지 격자](Help/Scrolling-and-zooming#overlay-a-page-grid)를 오버레이할 수 있습니다.
+ku:دەتوانیت [تۆڕی پەڕە](Help/Scrolling-and-zooming#overlay-a-page-grid) دابنێیت بۆ پێوانە و خوشنووسی.
+kw:Ty a yll gorra [grosweyth dalhen](Help/Scrolling-and-zooming#overlay-a-page-grid) a-ugh rag mesiryans ha kalligrafi.
+lt:Galite uždėti [puslapio tinklelį](Help/Scrolling-and-zooming#overlay-a-page-grid) matavimams ir kaligrafijai.
+lv:Jūs varat pārklāt ar [lapas režģi](Help/Scrolling-and-zooming#overlay-a-page-grid) mērīšanai un kaligrāfijai.
+mk:Можете да прикажете [мрежа на страницата](Help/Scrolling-and-zooming#overlay-a-page-grid) за мерење и калиграфија.
+ml:അളവെടുപ്പിനും കാലിഗ്രാഫിക്കും നിങ്ങൾക്ക് ഒരു [പേജ് ഗ്രിഡ്](Help/Scrolling-and-zooming#overlay-a-page-grid) ഓവർലേ ചെയ്യാൻ കഴിയും.
+mm:သင်သည် တိုင်းတာခြင်းနှင့် စာလှပညာအတွက် [စာမျက်နှာ ဂရစ်](Help/Scrolling-and-zooming#overlay-a-page-grid)ကို ထပ်ဆင့်ပြသနိုင်ပါသည်။
+my:Anda boleh melapisi [grid halaman](Help/Scrolling-and-zooming#overlay-a-page-grid) untuk pengukuran dan kaligrafi.
+ne:तपाईं मापन र सुलेखनका लागि [पृष्ठ ग्रिड](Help/Scrolling-and-zooming#overlay-a-page-grid) ओभरले गर्न सक्नुहुन्छ।
+nl:Je kunt een [paginagrid](Help/Scrolling-and-zooming#overlay-a-page-grid) overlappen voor meting en kalligrafie.
+nn:Du kan leggja over eit [siderutenett](Help/Scrolling-and-zooming#overlay-a-page-grid) for måling og kalligrafi.
+no:Du kan legge over et [siderutenett](Help/Scrolling-and-zooming#overlay-a-page-grid) for måling og kalligrafi.
+pa:ਤੁਸੀਂ ਮਾਪ ਅਤੇ ਕੈਲੀਗ੍ਰਾਫੀ ਲਈ [ਪੇਜ ਗ੍ਰਿੱਡ](Help/Scrolling-and-zooming#overlay-a-page-grid) ਓਵਰਲੇ ਕਰ ਸਕਦੇ ਹੋ।
+pl:Możesz nałożyć [siatkę strony](Help/Scrolling-and-zooming#overlay-a-page-grid) do pomiarów i kaligrafii.
+pt:Pode sobrepor uma [grelha de página](Help/Scrolling-and-zooming#overlay-a-page-grid) para medição e caligrafia.
+ro:Poți suprapune o [grilă de pagină](Help/Scrolling-and-zooming#overlay-a-page-grid) pentru măsurători și caligrafie.
+ru:Вы можете наложить [сетку страницы](Help/Scrolling-and-zooming#overlay-a-page-grid) для измерений и каллиграфии.
+sat:ᱟᱢ ᱢᱟᱯ ᱟᱨ ᱚᱞ ᱪᱤᱠᱤ ᱞᱟᱹᱜᱤᱫ [ᱥᱟᱦᱴᱟ ᱜᱽᱨᱤᱰ](Help/Scrolling-and-zooming#overlay-a-page-grid) ᱚᱵᱷᱟᱨᱞᱮ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+si:ඔබට මැනීම සහ අක්ෂර ශිල්පය සඳහා [පිටු ජාලකයක්](Help/Scrolling-and-zooming#overlay-a-page-grid) උඩින් තැබිය හැක.
+sk:Môžete prekryť stránku [mriežkou](Help/Scrolling-and-zooming#overlay-a-page-grid) na meranie a kaligrafia.
+sl:Lahko prekrijete s [stransko mrežo](Help/Scrolling-and-zooming#overlay-a-page-grid) za merjenje in kaligrafijo.
+sn:Unogona kuisa [giridi yepeji](Help/Scrolling-and-zooming#overlay-a-page-grid) pamusoro kuti uyere uye nyora.
+sp-rs:Možete prikazati [mrežu stranice](Help/Scrolling-and-zooming#overlay-a-page-grid) za merenje i kaligrafiju.
+sq:Mund të vendosni një [rrjetë faqeje](Help/Scrolling-and-zooming#overlay-a-page-grid) për matje dhe kaligraf.
+sr-rs:Можете да прекријете страницу [мрежом](Help/Scrolling-and-zooming#overlay-a-page-grid) за мерење и калиграфију.
+sv:Du kan lägga över ett [sidrutnät](Help/Scrolling-and-zooming#overlay-a-page-grid) för mätning och kalligrafi.
+ta:அளவீடு மற்றும் எழுத்துக்கலைக்காக [பக்க கட்டத்தை](Help/Scrolling-and-zooming#overlay-a-page-grid) மேலிடலாம்.
+th:คุณสามารถวาง[ตารางกริดบนหน้า](Help/Scrolling-and-zooming#overlay-a-page-grid)สำหรับการวัดและการเขียนตัวอักษรได้
+tl:Maaari kang maglagay ng [grid ng pahina](Help/Scrolling-and-zooming#overlay-a-page-grid) para sa pagsukat at kaligrapiya.
+tr:Ölçüm ve kaligrafi için [sayfa ızgarası](Help/Scrolling-and-zooming#overlay-a-page-grid) ekleyebilirsiniz.
+tw:您可以覆蓋[頁面格線](Help/Scrolling-and-zooming#overlay-a-page-grid)以進行測量和書法練習。
+uk:Ви можете накласти [сітку сторінки](Help/Scrolling-and-zooming#overlay-a-page-grid) для вимірювання та каліграфії.
+uz:Siz o'lchash va kaligrafiya uchun [sahifa to'rini](Help/Scrolling-and-zooming#overlay-a-page-grid) qo'shishingiz mumkin.
+vn:Bạn có thể hiển thị [lưới trang](Help/Scrolling-and-zooming#overlay-a-page-grid) để đo lường và viết thư pháp.
 :You have the latest version.
 af:Jy Het Die Nuutste Uitgawe.
 am:Սա վերջին տարբերակն է։
