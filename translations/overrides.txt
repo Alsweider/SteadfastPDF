@@ -1,5 +1,397 @@
 AppTranslator: SteadfastPDF
 0000000000000000000000000000000000000000
+:%d files
+de:%d Dateien
+:%d pages
+de:%d Seiten
+:%d pages, %d removed
+de:%d Seiten, %d entfernt
+:%d selected
+de:%d ausgewählt
+:%s, page %d
+de:%s, Seite %d
+:&After page
+de:&Nach Seite
+:&Apply Crop
+de:&Zuschnitt anwenden
+:&Apply Resize
+de:Größenänderung &anwenden
+:&Chapter:
+de:&Kapitel:
+:&Copy
+de:&Kopieren
+:&Crop
+de:&Zuschneiden
+:&Edit
+de:&Bearbeiten
+:&Keep the group in sync with this window's tabs
+de:Gruppe mit den Tabs dieses Fensters &synchron halten
+:&Manage Stamps...
+de:Stempel &verwalten...
+:&Name:
+de:&Name:
+:&Overwrite
+de:Ü&berschreiben
+:&Page:
+de:&Seite:
+:&Paste
+de:E&infügen
+:&Redo
+de:&Wiederholen
+:&Remove
+de:&Entfernen
+:&Resize
+de:Größe ä&ndern
+:&This file
+de:Diese &Datei
+:&Undo
+de:&Rückgängig
+:Abort installation
+de:Installation abbrechen
+:Add
+de:Hinzufügen
+:Add Chapter %d Page %d to Favorites...
+de:Kapitel %d, Seite %d zu Favoriten hinzufügen...
+:Add Comme&nt...
+de:Kommentar &hinzufügen...
+:Add PDF
+de:PDF hinzufügen
+:Add PDF...
+de:PDF hinzufügen...
+:Add Page %s to Favorites...
+de:Seite %s zu Favoriten hinzufügen...
+:Add Page Numbers
+de:Seitenzahlen hinzufügen
+:Add Separator
+de:Trennlinie hinzufügen
+:Add Tab to Group
+de:Tab zur Gruppe hinzufügen
+:Add Watermark
+de:Wasserzeichen hinzufügen
+:Adjust PDF Pages
+de:PDF-Seiten korrigieren
+:Adjust Selected Pages
+de:Ausgewählte Seiten korrigieren
+:Adjust Selected Pages...
+de:Ausgewählte Seiten korrigieren...
+:Administrator access is required.
+de:Administratorrechte sind erforderlich.
+:All
+de:Alle
+:Angle (°)
+de:Winkel (°)
+:At the &beginning
+de:Am &Anfang
+:At the &end
+de:Am &Ende
+:Available buttons:
+de:Verfügbare Schaltflächen:
+:Back
+de:Zurück
+:Brightness / Contrast
+de:Helligkeit / Kontrast
+:Browse...
+de:Durchsuchen...
+:C&opy
+de:&Kopieren
+:Cannot update %s
+de:%s kann nicht aktualisiert werden
+:Change Theme
+de:Farbschema wechseln
+:Chapter %d Page %d
+de:Kapitel %d, Seite %d
+:Choose OCR Engine
+de:Programm für Texterkennung auswählen
+:Click to edit the path
+de:Klicken, um den Pfad zu bearbeiten
+:Convert
+de:Umwandeln
+:Convert CAJ to PDF
+de:CAJ in PDF umwandeln
+:Convert EPUB to PDF
+de:EPUB in PDF umwandeln
+:Convert to Images
+de:In Bilder umwandeln
+:Convert to PDF
+de:In PDF umwandeln
+:Copied to clipboard
+de:In die Zwischenablage kopiert
+:Copy Link &Address
+de:&Linkadresse kopieren
+:Corners
+de:Ecken
+:Couldn't render page %d
+de:Seite %d konnte nicht angezeigt werden
+:Cu&t
+de:A&usschneiden
+:Current
+de:Aktuell
+:Current File
+de:Aktuelle Datei
+:Custom
+de:Benutzerdefiniert
+:Customize Toolbar
+de:Symbolleiste anpassen
+:Delete %d annotations
+de:%d Anmerkungen löschen
+:Detect Skew
+de:Schieflage erkennen
+:Discard changes
+de:Änderungen verwerfen
+:Document colors follow theme
+de:Dokumentfarben folgen dem Farbschema
+:Download
+de:Herunterladen
+:Edit Comme&nt...
+de:Kommentar &bearbeiten...
+:Enter the command line to invoke when you double-click on the PDF document:
+de:Geben Sie den Befehl ein, der beim Doppelklick auf das PDF-Dokument ausgeführt werden soll:
+:Error:
+de:Fehler:
+:Existing invisible OCR text will be replaced.
+de:Vorhandener unsichtbarer OCR-Text wird ersetzt.
+:Expand Group
+de:Gruppe aufklappen
+:Export
+de:Exportieren
+:Export as Markdown
+de:Als Markdown exportieren
+:Failed to bake PDF file.
+de:Die PDF-Datei konnte nicht mit eingebetteten Anmerkungen gespeichert werden.
+:Failed to compress PDF file.
+de:Die PDF-Datei konnte nicht komprimiert werden.
+:Failed to convert to images.
+de:Die Seiten konnten nicht in Bilder umgewandelt werden.
+:Failed to decompress PDF file.
+de:Die PDF-Datei konnte nicht dekomprimiert werden.
+:Failed to delete pages from PDF file.
+de:Die Seiten konnten nicht aus der PDF-Datei gelöscht werden.
+:Failed to extract pages from PDF file.
+de:Die Seiten konnten nicht aus der PDF-Datei extrahiert werden.
+:Failed to extract text.
+de:Der Text konnte nicht extrahiert werden.
+:Failed to save image
+de:Das Bild konnte nicht gespeichert werden
+:Failed to save the selection as an image.
+de:Die Auswahl konnte nicht als Bild gespeichert werden.
+:File %s already exists. Overwrite?
+de:Die Datei %s existiert bereits. Soll sie überschrieben werden?
+:Flip
+de:Spiegeln
+:Follow Windows
+de:Windows-Einstellung verwenden
+:Font size
+de:Schriftgröße
+:Forward
+de:Vorwärts
+:From
+de:Quelldatei
+:From:
+de:Von:
+:Group Color
+de:Gruppenfarbe
+:Help
+de:Hilfe
+:Insert '%s':
+de:„%s“ einfügen:
+:Insert Te&xt
+de:Te&xt einfügen
+:Install &desktop shortcut
+de:&Desktopverknüpfung erstellen
+:Install SteadfastPDF
+de:SteadfastPDF installieren
+:Install SteadfastPDF in &folder:
+de:SteadfastPDF in folgendem O&rdner installieren:
+:Installation aborted: could not update %s (file in use).
+de:Installation abgebrochen: %s wird verwendet und konnte nicht aktualisiert werden.
+:Installation could not be completed.
+de:Die Installation konnte nicht abgeschlossen werden.
+:Installing 32-bit SteadfastPDF on 64-bit OS
+de:32-Bit-Version von SteadfastPDF auf einem 64-Bit-System installieren
+:Invalid font size
+de:Ungültige Schriftgröße
+:Language setup...
+de:Sprachen einrichten...
+:Layers
+de:Ebenen
+:Locate File...
+de:Datei suchen...
+:Make Default
+de:Als Standard festlegen
+:Make Document Colors Follow Theme
+de:Dokumentfarben an das Farbschema anpassen
+:Manage Stamps
+de:Stempel verwalten
+:Match Case
+de:Groß- und Kleinschreibung beachten
+:Match Whole Word
+de:Nur ganze Wörter
+:Merge PDF
+de:PDF-Dateien zusammenführen
+:Move Down
+de:Nach unten verschieben
+:Move Up
+de:Nach oben verschieben
+:Navigate Files in Folder
+de:Dateien im Ordner durchsuchen
+:None
+de:Keine
+:OCR Language Setup
+de:OCR-Sprachen einrichten
+:OCR Results
+de:OCR-Ergebnisse
+:Open Using macOS File Picker...
+de:Mit dem macOS-Dateidialog öffnen...
+:Open from URL
+de:Über URL öffnen
+:Page %d of %d
+de:Seite %d von %d
+:Page size
+de:Seitengröße
+:Pages
+de:Seiten
+:Password
+de:Passwort
+:Pause
+de:Pause
+:Pictures
+de:Bilder
+:Position
+de:Position
+:R&estore
+de:&Wiederherstellen
+:Recognize Text
+de:Text erkennen
+:Recognize Text on Pages
+de:Text auf Seiten erkennen
+:Recognize scanned text (OCR)
+de:Gescannten Text erkennen (OCR)
+:Redo
+de:Wiederholen
+:Redo OCR on Selected Pages
+de:Texterkennung auf ausgewählten Seiten wiederholen
+:Remove Chapter %d Page %d from Favorites
+de:Kapitel %d, Seite %d aus Favoriten entfernen
+:Remove Page %s from Favorites
+de:Seite %s aus Favoriten entfernen
+:Remove page
+de:Seite entfernen
+:Rendering page %d...
+de:Seite %d wird aufgebaut...
+:Replace existing OCR text
+de:Vorhandenen OCR-Text ersetzen
+:Reset to Default
+de:Auf Standard zurücksetzen
+:Resolution (DPI)
+de:Auflösung (DPI)
+:Restore page
+de:Seite wiederherstellen
+:Resume
+de:Fortsetzen
+:Retry OCR
+de:Texterkennung wiederholen
+:Retry pages
+de:Seiten erneut erkennen
+:Reverse
+de:Umkehren
+:Save Selected As...
+de:Auswahl speichern unter...
+:Save Selection As Image
+de:Auswahl als Bild speichern
+:Save downloaded files to
+de:Heruntergeladene Dateien speichern in
+:Save to
+de:Speichern in
+:Saving image...
+de:Bild wird gespeichert...
+:Scanned areas are recognized. Existing text is preserved.
+de:Text in gescannten Bereichen wird erkannt. Vorhandener Text bleibt erhalten.
+:Scroll to the annotations of the current page
+de:Zu den Anmerkungen der aktuellen Seite springen
+:Search syntax
+de:Suchsyntax
+:Select
+de:Auswählen
+:Select all
+de:Alles auswählen
+:Select by Range
+de:Nach Bereich auswählen
+:Select by Range...
+de:Nach Bereich auswählen...
+:Select the folder where SteadfastPDF should be installed:
+de:Wählen Sie den Ordner aus, in dem SteadfastPDF installiert werden soll:
+:Set inverse search command line
+de:Befehlszeile für die Rückwärtssuche festlegen
+:Sho&w Comment
+de:Kommentar &anzeigen
+:Show Errors...
+de:Fehler anzeigen...
+:Show author, date and the whole comment
+de:Autor, Datum und vollständigen Kommentar anzeigen
+:Show in Finder
+de:Im Finder anzeigen
+:Show the selected annotation's note
+de:Notiz zur ausgewählten Anmerkung anzeigen
+:Signatures
+de:Signaturen
+:Sta&mps
+de:&Stempel
+:Start SteadfastPDF
+de:SteadfastPDF starten
+:SteadfastPDF %s Installer
+de:SteadfastPDF %s installieren
+:SteadfastPDF installation log
+de:Installationsprotokoll von SteadfastPDF
+:Stop
+de:Anhalten
+:Text
+de:Text
+:Text:
+de:Text:
+:Thank you for choosing SteadfastPDF!
+de:Vielen Dank, dass Sie sich für SteadfastPDF entschieden haben!
+:Thank you! SteadfastPDF has been installed.
+de:Vielen Dank! SteadfastPDF wurde installiert.
+:The installer has been corrupted. Please download it again.
+de:Die Installationsdatei ist beschädigt. Bitte laden Sie sie erneut herunter.
+:Thumbnail positions (1-%d)
+de:Positionen der Miniaturansichten (1-%d)
+:Thumbnails
+de:Miniaturansichten
+:To:
+de:Nach:
+:Too large for this DPI
+de:Für diese Auflösung zu groß
+:Toolbar buttons:
+de:Schaltflächen der Symbolleiste:
+:Translate
+de:Übersetzen
+:Translate with
+de:Übersetzen mit
+:Translating...
+de:Wird übersetzt...
+:Translation failed.
+de:Die Übersetzung ist fehlgeschlagen.
+:Translation:
+de:Übersetzung:
+:URL of a document to download and open:
+de:URL des Dokuments, das heruntergeladen und geöffnet werden soll:
+:Undo
+de:Rückgängig
+:Unknown signer
+de:Unbekannter Unterzeichner
+:Unsupported image format.
+de:Nicht unterstütztes Bildformat.
+:Up
+de:Eine Ebene höher
+:Use <N> for the page number
+de:<N> steht für die Seitenzahl
+:Use New Names
+de:Neue Namen verwenden
+:filter %d annotations
+de:%d Anmerkungen filtern
+:{n} is the page number, {total} the last one
+de:{n}: Seitenzahl; {total}: letzte Seite
 :Advanced Options...
 ar:خيارات متقدمة
 az:Əlavə seçimlər...
