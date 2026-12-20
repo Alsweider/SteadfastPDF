@@ -39,6 +39,7 @@ import { join, extname } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { commands, commandAltDescs } from "./gen-commands";
+import { extractTranslationLiterals } from "./helper/translation-literals";
 import {
   APP_NAME,
   DEFAULT_SERVER,
@@ -54,8 +55,6 @@ const translationBlacklist: string[] = ["Toggle Windows Previewer", "Toggle Wind
 
 const workDir = ".work";
 const translationsTxtPath = join(workDir, "translations.txt");
-
-const translationPattern = /\b(?:TrN|Tr)\("(.*?)"\)/g;
 
 type AiProvider = "claude" | "grok" | "none";
 
@@ -132,17 +131,6 @@ function parseAi(s: string): AiProvider {
   throw new Error(`--ai must be claude|grok|none, got '${s}'`);
 }
 
-function extractTranslations(s: string): string[] {
-  const res: string[] = [];
-  for (const match of s.matchAll(translationPattern)) {
-    res.push(match[1]);
-  }
-  for (const match of s.matchAll(/\bHostTr\((?:StrL\()?"(.*?)"\)/g)) {
-    res.push(match[1]);
-  }
-  return res;
-}
-
 function getFilesToProcess(): string[] {
   const res: string[] = [];
   const walk = (dir: string) => {
@@ -165,7 +153,7 @@ function extractStringsFromCFilesNoPaths(): string[] {
   const allStrs: string[] = [];
   for (const path of files) {
     const content = readFileSync(path, "utf-8");
-    allStrs.push(...extractTranslations(content));
+    allStrs.push(...extractTranslationLiterals(content));
   }
   const unique = [...new Set(allStrs)];
   console.log(`${unique.length} strings to translate`);

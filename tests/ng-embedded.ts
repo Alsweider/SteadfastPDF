@@ -64,8 +64,28 @@ export async function testit(): Promise<void> {
         put(`ext/mupdf/resources/fonts/${forge}/${pattern.replace("*", "Regular")}`, "font");
     }
     const output = join(fixture, "out");
+    const catalogPath = "translations/catalog.txt";
+    const originalCatalog = "AppTranslator: Fixture\n" + "0".repeat(40) + "\n:sample\nde:Beispiel\n";
+    const assertInvalidCatalogRejected = async () => {
+      try {
+        await packEmbedded(tc, packer, output, fixture);
+      } catch (error) {
+        if (error instanceof Error && error.message === "SteadfastPDF offline translation catalog missing or empty") {
+          return;
+        }
+        throw error;
+      }
+      fail("missing or empty offline catalog was accepted");
+    };
+    await assertInvalidCatalogRejected();
+    put(catalogPath, "");
+    await assertInvalidCatalogRejected();
+    put(catalogPath, originalCatalog);
+    put(".work/translations.txt", "legacy catalog must not be used\n");
     let archive = await packEmbedded(tc, packer, output, fixture);
-    if (statSync(join(fixture, ".work/translations.txt")).size !== 0) fail("missing translations did not become empty");
+    if (readFileSync(join(output, "embedded/translations.txt"), "utf8") !== originalCatalog) {
+      fail("wrong translations were staged");
+    }
     if (names(archive).some((name) => name.endsWith(".md"))) fail("missing manual was packed");
     if (names(archive).includes("scripts.js")) fail("missing website scripts were packed");
     run([packer, archive]);
@@ -84,7 +104,6 @@ export async function testit(): Promise<void> {
     }
 
     put(".work/docs/nested/index.md", "manual");
-    put(".work/translations.txt", ":test\nde:Test\n");
     archive = await packEmbedded(tc, packer, output, fixture);
     if (!names(archive).includes("nested\\index.md")) fail("manual was not packed at the archive root");
     if (!names(archive).includes("fonts\\NimbusSans-Regular.cff")) fail("fonts were not packed");
@@ -96,9 +115,9 @@ export async function testit(): Promise<void> {
     rmSync(join(fixture, ".work/docs/nested/index.md"));
     await packEmbedded(tc, packer, output, fixture);
     if (names(archive).includes("nested\\index.md")) fail("removed manual file remains in the archive");
-    const translationPath = join(fixture, ".work/translations.txt");
+    const translationPath = join(fixture, catalogPath);
     const timestamp = statSync(translationPath);
-    put(".work/translations.txt", ":changed\n");
+    put(catalogPath, originalCatalog.replace("Beispiel", "Geändert"));
     utimesSync(translationPath, timestamp.atime, timestamp.mtime);
     const old = readFileSync(archive);
     await packEmbedded(tc, packer, output, fixture);
@@ -108,7 +127,7 @@ export async function testit(): Promise<void> {
     // what the wasm build asks for: no manual, no fonts, files stored as is
     const marker = "compressible ".repeat(64);
     put(".work/docs/nested/index.md", "manual");
-    put(".work/translations.txt", marker);
+    put(catalogPath, marker);
     const forWeb = { manual: false, compress: false, fonts: false };
     archive = await packEmbedded(tc, packer, output, fixture, forWeb);
     if (names(archive).some((name) => name.endsWith(".md"))) fail("manual was packed without being asked for");
