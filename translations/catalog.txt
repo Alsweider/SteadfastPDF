@@ -116197,7 +116197,7 @@ eu:{n} orriaren zenbakia da, {total} azkenekoa
 fa:{n} شمارهٔ صفحه و {total} شمارهٔ آخرین صفحه است
 fi:{n} on sivunumero, {total} viimeinen sivu
 fo:{n} er síðutalið, {total} er síðsta síðan
-fr:{n} est le numéro de la page, {total} celui de la dernière
+fr:{n} : n° de page ; {total} : dernière page
 fy-nl:{n} is it sidenûmer, {total} de lêste
 ga:Is é {n} uimhir an leathanaigh, agus is é {total} an leathanach deiridh
 gl:{n} é o número da páxina, {total} é a última
