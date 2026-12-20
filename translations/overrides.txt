@@ -1244,3 +1244,437 @@ de:SumatraPDF-Handbuch im Web
 de:Fehler melden
 :Request Feature
 de:Funktion vorschlagen
+:&Brightness:
+de:&Helligkeit:
+:&Browse...
+de:D&urchsuchen …
+:&Certificate:
+de:&Zertifikat:
+:&Contrast:
+de:&Kontrast:
+:&Custom CSS
+de:Eigenes &CSS
+:&DeepL...
+de:&DeepL …
+:&Google...
+de:&Google …
+:&Ignore the document's own styling
+de:Dokumentformatierung &ignorieren
+:&Image (optional):
+de:&Bild (optional):
+:&Location (optional):
+de:&Ort (optional):
+:&Page
+de:&Seite
+:&Reason (optional):
+de:&Grund (optional):
+:&Redact
+de:&Schwärzen
+:&Reset
+de:&Zurücksetzen
+:&Rotate printout:
+de:Ausdruck &drehen:
+:&Selection as Image
+de:&Auswahl als Bild
+:&Show Grid
+de:&Raster anzeigen
+:&Shrink pages to printable area
+de:Seiten auf Druckbereich &verkleinern
+:&Snap to lines in the drawing
+de:An Linien der Zeichnung &einrasten
+:&Where to sign:
+de:P&latzierung:
+:**Arrows**: extend selection * **V**: cursor mode * **Esc**: exit keyboard selection
+de:**Pfeiltasten**: Auswahl erweitern * **V**: Cursormodus * **Esc**: Tastaturauswahl beenden
+:**Arrows**: move the caret * **Shift+Arrows**: select * **V**: selection mode * **Esc**: exit keyboard selection
+de:**Pfeiltasten**: Cursor bewegen * **Umschalt+Pfeiltasten**: auswählen * **V**: Auswahlmodus * **Esc**: Tastaturauswahl beenden
+:A&ctual size (1:1)
+de:&Originalgröße (1:1)
+:A&ntigravity...
+de:A&ntigravity …
+:AI C&hat
+de:KI-C&hat
+:Add Page Numbers To PDF...
+de:Seitenzahlen zur PDF-Datei hinzufügen …
+:Add Watermark To PDF...
+de:Wasserzeichen zur PDF-Datei hinzufügen …
+:Antigravity CLI is not signed in. Open a terminal, run \"antigravity auth login\", then try again.
+de:Antigravity CLI ist nicht angemeldet. In einem Terminal \"antigravity auth login\" ausführen und es erneut versuchen.
+:Antigravity chat...
+de:Antigravity-Chat …
+:Are you sure you want to uninstall SteadfastPDF?
+de:SteadfastPDF wirklich deinstallieren?
+:Border Color and Width
+de:Rahmenfarbe und -stärke
+:C&hoose...
+de:Aus&wählen …
+:Center page hori&zontally on the paper
+de:Seite auf dem Blatt waagerecht &zentrieren
+:Choose &paper source by document page size
+de:&Papierzufuhr nach Seitengröße wählen
+:Claude C&ode...
+de:Claude C&ode …
+:Claude Code is not signed in. Open a terminal, run \"claude auth login\", then try again.
+de:Claude Code ist nicht angemeldet. In einem Terminal \"claude auth login\" ausführen und es erneut versuchen.
+:Claude chat...
+de:Claude-Chat …
+:Codex chat...
+de:Codex-Chat …
+:Contacting SumatraPDF Web...
+de:Verbindung mit SumatraPDF Web wird hergestellt …
+:Convert Image To PDF...
+de:Bild in PDF umwandeln …
+:Convert To PDF...
+de:In PDF umwandeln …
+:Copy Location To Clipboard
+de:Aktuelle Leseposition in die Zwischenablage kopieren
+:Copy Selection As Image
+de:Auswahl als Bild kopieren
+:Could not reach SumatraPDF Web.
+de:SumatraPDF Web ist nicht erreichbar.
+:Could not update %s (access denied).\n\nNo program is listed as using this file, but Windows still denied renaming it. This installer is already running as administrator, so the usual cause is antivirus, Controlled Folder Access, a restrictive file ACL, or a leftover lock that only a reboot clears.\n\nWhat to try:\n• Temporarily exclude the install folder from antivirus / Controlled Folder Access\n• Reboot, then run the installer again before opening SteadfastPDF\n• Or install to a folder your account can write to (Options)\n\nThe installer keeps retrying every few seconds. Click Abort to cancel.\n\nMore help: <a href=\"%s\">Installation documentation</a>
+de:%s konnte nicht aktualisiert werden. Der Zugriff wurde verweigert.\n\nWindows meldet kein Programm, das die Datei verwendet, verweigert aber das Umbenennen. Das Installationsprogramm läuft bereits mit Administratorrechten. Mögliche Ursachen sind der Virenschutz, der überwachte Ordnerzugriff, eingeschränkte Dateiberechtigungen oder eine Sperre, die erst nach einem Neustart aufgehoben wird.\n\nAbhilfe:\n• Den Installationsordner vorübergehend vom Virenschutz oder vom überwachten Ordnerzugriff ausnehmen\n• Den Rechner neu starten und die Installation vor dem Öffnen von SteadfastPDF wiederholen\n• Oder unter „Optionen“ einen Ordner mit Schreibzugriff wählen\n\nDas Installationsprogramm versucht es alle paar Sekunden erneut. Mit „Abbrechen“ wird die Installation beendet.\n\nWeitere Hilfe: <a href=\"%s\">Installationsanleitung</a>
+:Could not update %s because another program still has the file open.\n\nCommon causes:\n• Windows Search Indexer (loads PdfFilter.dll for PDF search)\n• File Explorer PDF preview (loads PdfPreview.dll / libsumatrapdf.dll)\n• Another SteadfastPDF window or PDF application\n\nWhat to try:\n• Close Explorer windows that show a PDF preview pane\n• Stop the \"Windows Search\" service temporarily (services.msc)\n• Close all SteadfastPDF and other PDF apps\n\nThe installer keeps retrying every few seconds. Click Abort to cancel.\n\nMore help: <a href=\"%s\">Installation documentation</a>
+de:%s konnte nicht aktualisiert werden, weil die Datei noch geöffnet ist.\n\nHäufige Ursachen:\n• Die Windows-Suche lädt PdfFilter.dll für die PDF-Suche\n• Die PDF-Vorschau im Explorer lädt PdfPreview.dll oder libsumatrapdf.dll\n• Ein weiteres SteadfastPDF-Fenster oder ein anderes PDF-Programm ist geöffnet\n\nAbhilfe:\n• Explorer-Fenster mit PDF-Vorschau schließen\n• Den Dienst \"Windows Search\" vorübergehend anhalten (services.msc)\n• Alle SteadfastPDF-Fenster und anderen PDF-Programme schließen\n\nDas Installationsprogramm versucht es alle paar Sekunden erneut. Mit „Abbrechen“ wird die Installation beendet.\n\nWeitere Hilfe: <a href=\"%s\">Installationsanleitung</a>
+:Could not update %s because another program still has the file open.\n\nPrograms currently using this file:\n%s\n\nWhat to try:\n• Close the programs listed above\n• Close Explorer windows that show a PDF preview pane\n• Stop the \"Windows Search\" service temporarily (services.msc)\n\nThe installer keeps retrying every few seconds. Click Abort to cancel.\n\nMore help: <a href=\"%s\">Installation documentation</a>
+de:%s konnte nicht aktualisiert werden, weil die Datei noch geöffnet ist.\n\nDiese Programme verwenden die Datei:\n%s\n\nAbhilfe:\n• Die genannten Programme schließen\n• Explorer-Fenster mit PDF-Vorschau schließen\n• Den Dienst \"Windows Search\" vorübergehend anhalten (services.msc)\n\nDas Installationsprogramm versucht es alle paar Sekunden erneut. Mit „Abbrechen“ wird die Installation beendet.\n\nWeitere Hilfe: <a href=\"%s\">Installationsanleitung</a>
+:Could not update %s because it is in use by another program. Stop Windows Search / close Explorer previews and try again. See https://github.com/Alsweider/SteadfastPDF
+de:%s konnte nicht aktualisiert werden, weil ein anderes Programm die Datei verwendet. Die Windows-Suche anhalten oder die PDF-Vorschau im Explorer schließen und es erneut versuchen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
+:Could not update %s due to insufficient permissions.\n\nThe install folder is protected (for example Program Files) or access was denied.\n\nWhat to try:\n• Run the installer again and accept the administrator (UAC) prompt\n• Temporarily exclude the install folder from antivirus / Controlled Folder Access\n• Or install to a folder your account can write to (Options)\n• If it still fails when elevated: reboot, then install before opening SteadfastPDF\n\nThe installer keeps retrying every few seconds. Click Abort to cancel.\n\nMore help: <a href=\"%s\">Installation documentation</a>
+de:%s konnte wegen fehlender Berechtigungen nicht aktualisiert werden.\n\nDer Installationsordner ist geschützt (z. B. „Programme“) oder der Zugriff wurde verweigert.\n\nAbhilfe:\n• Das Installationsprogramm erneut starten und die Abfrage der Benutzerkontensteuerung bestätigen\n• Den Installationsordner vorübergehend vom Virenschutz oder vom überwachten Ordnerzugriff ausnehmen\n• Oder unter „Optionen“ einen Ordner mit Schreibzugriff wählen\n• Falls der Fehler auch mit Administratorrechten auftritt, den Rechner neu starten und die Installation vor dem Öffnen von SteadfastPDF wiederholen\n\nDas Installationsprogramm versucht es alle paar Sekunden erneut. Mit „Abbrechen“ wird die Installation beendet.\n\nWeitere Hilfe: <a href=\"%s\">Installationsanleitung</a>
+:Could not update %s: access denied (antivirus, Controlled Folder Access, or file ACL). Exclude the install folder, reboot and retry, or choose a different folder. See https://github.com/Alsweider/SteadfastPDF
+de:%s konnte nicht aktualisiert werden. Der Virenschutz, der überwachte Ordnerzugriff oder die Dateiberechtigungen verhindern den Zugriff. Den Installationsordner als Ausnahme festlegen, den Rechner neu starten und es erneut versuchen oder einen anderen Ordner wählen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
+:Could not update %s: access denied. Run the installer as administrator, or choose a folder you can write to. See https://github.com/Alsweider/SteadfastPDF
+de:%s konnte nicht aktualisiert werden. Der Zugriff wurde verweigert. Das Installationsprogramm als Administrator ausführen oder einen Ordner mit Schreibzugriff wählen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
+:Couldn't copy SteadfastPDF.exe to the installation directory
+de:SteadfastPDF.exe konnte nicht in den Installationsordner kopiert werden.
+:Couldn't copy SteadfastPDF.exe to the installation directory (access denied). Temporarily disable antivirus or Controlled Folder Access for this folder, run the installer as administrator, or choose a different install folder. See https://github.com/Alsweider/SteadfastPDF
+de:SteadfastPDF.exe konnte nicht in den Installationsordner kopiert werden. Der Zugriff wurde verweigert. Den Virenschutz oder den überwachten Ordnerzugriff für diesen Ordner vorübergehend deaktivieren, die Installation als Administrator ausführen oder einen anderen Ordner wählen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
+:Couldn't copy SteadfastPDF.exe to the installation directory (file in use). Close all SteadfastPDF windows and Explorer PDF previews, then try again. See https://github.com/Alsweider/SteadfastPDF
+de:SteadfastPDF.exe konnte nicht in den Installationsordner kopiert werden, weil die Datei verwendet wird. Alle SteadfastPDF-Fenster und PDF-Vorschauen im Explorer schließen und es erneut versuchen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
+:Couldn't uninstall SteadfastPDF search filter
+de:Der Suchfilter von SteadfastPDF konnte nicht deinstalliert werden.
+:Create &Under Cursor
+de:&Unter dem Mauszeiger erstellen
+:Create Image Annotation From Clipboard
+de:Bild aus der Zwischenablage als Anmerkung einfügen
+:Custom AI chat...
+de:Benutzerdefinierter KI-Chat …
+:Delete %d files from SumatraPDF Web?
+de:%d Dateien von SumatraPDF Web löschen?
+:Delete %s from SumatraPDF Web?
+de:%s von SumatraPDF Web löschen?
+:Delete File And Open Next
+de:Datei löschen und nächste öffnen
+:Delete Pages From PDF...
+de:Seiten aus PDF löschen …
+:Delete sumatrapdfrestrict.ini?
+de:sumatrapdfrestrict.ini löschen?
+:Enter
+de:Eingabe
+:Enter a http:// or https:// URL
+de:Eine Adresse mit http:// oder https:// eingeben
+:Extract Text From Document...
+de:Text aus Dokument extrahieren …
+:Failed to delete sumatrapdfrestrict.ini.
+de:sumatrapdfrestrict.ini konnte nicht gelöscht werden.
+:Failed to save sumatrapdfrestrict.ini.
+de:sumatrapdfrestrict.ini konnte nicht gespeichert werden.
+:Fix Default App For Extension
+de:Dateizuordnung wiederherstellen
+:Follow Link With Keyboard
+de:Link mit der Tastatur öffnen
+:Font \"%s\" not found, using the default font
+de:Schriftart \"%s\" nicht gefunden. Die Standardschrift wird verwendet.
+:For all &PDF, DjVu and XPS files
+de:Für alle &PDF-, DjVu- und XPS-Dateien
+:For all &comic books
+de:Für alle &Comics
+:For all &ebooks
+de:Für alle &E-Books
+:For all &images
+de:Für alle &Bilder
+:Frame %d / %d
+de:Bild %d / %d
+:G&rok Build...
+de:G&rok Build …
+:Generate Table Of Contents
+de:Inhaltsverzeichnis erstellen
+:Go To Home Page
+de:Zur Startseite
+:Grok chat...
+de:Grok-Chat …
+:Install Pre-release Update
+de:Update für die Vorabversion installieren
+:Installation aborted: could not update %s (access denied; antivirus, Controlled Folder Access, or file ACL — already running as administrator).
+de:Installation abgebrochen. Der Zugriff auf %s wurde trotz Administratorrechten verweigert. Mögliche Ursachen sind der Virenschutz, der überwachte Ordnerzugriff oder die Dateiberechtigungen.
+:Installation aborted: could not update %s (access denied; try running as administrator).
+de:Installation abgebrochen. Der Zugriff auf %s wurde verweigert. Bitte das Installationsprogramm als Administrator ausführen.
+:Lin&k SumatraPDF Web...
+de:Mit SumatraPDF Web ver&knüpfen …
+:Link
+de:Verknüpfung
+:Link SumatraPDF Web
+de:Mit SumatraPDF Web verknüpfen
+:Lock form &fields after signing
+de:Formular&felder nach dem Signieren sperren
+:Make PDF From Images...
+de:PDF aus Bildern erstellen …
+:Make SumatraPDF default app for:
+de:SteadfastPDF als Standardprogramm festlegen für:
+:Move Caret To Document End
+de:Cursor an das Dokumentende setzen
+:Move Caret To Document Start
+de:Cursor an den Dokumentanfang setzen
+:Move Caret To Line End
+de:Cursor an das Zeilenende setzen
+:Move Caret To Line Start
+de:Cursor an den Zeilenanfang setzen
+:Navigate Table Of Contents
+de:Im Inhaltsverzeichnis navigieren
+:Not enough free disk space to copy SteadfastPDF.exe to the installation directory.\n\nFree up space on this drive and try again.
+de:Nicht genügend Speicherplatz, um SteadfastPDF.exe in den Installationsordner zu kopieren.\n\nBitte Speicherplatz auf diesem Laufwerk freigeben und erneut versuchen.
+:Not enough free disk space to install SteadfastPDF.\n\nRequired: about %d MB free\nAvailable: %d MB\n\nFree up space on this drive and try again.
+de:Nicht genügend Speicherplatz für die Installation von SteadfastPDF.\n\nErforderlich: etwa %d MB\nVerfügbar: %d MB\n\nBitte Speicherplatz auf diesem Laufwerk freigeben und erneut versuchen.
+:Not enough free disk space to write %s.\n\nFree up space on this drive and try again.
+de:Nicht genügend Speicherplatz zum Schreiben von %s.\n\nBitte Speicherplatz auf diesem Laufwerk freigeben und erneut versuchen.
+:On SumatraPDF Web as %s
+de:Bei SumatraPDF Web angemeldet als %s
+:Open File With SumatraPDF File Picker...
+de:Datei mit dem SteadfastPDF-Dateidialog öffnen …
+:Open File With Windows File Picker...
+de:Datei mit dem Windows-Dateidialog öffnen …
+:Open Time & language in Windows Settings to add a language.
+de:Zum Hinzufügen einer Sprache in den Windows-Einstellungen „Zeit & Sprache“ öffnen.
+:Open Using &SumatraPDF File Picker...
+de:Mit dem &SteadfastPDF-Dateidialog öffnen …
+:OpenAI Code&x...
+de:OpenAI Code&x …
+:Paused \xC2\xB7 %s \xC2\xB7 %s
+de:Pause \xC2\xB7 %s \xC2\xB7 %s
+:Paused \xC2\xB7 %s \xC2\xB7 page %d of %d \xC2\xB7 %s
+de:Pause \xC2\xB7 %s \xC2\xB7 Seite %d von %d \xC2\xB7 %s
+:Place polyline annotation. **Double-click**, **right-click**, **Space**, or **Enter** to finish, **Ctrl+click** to close it. **Shift** to snap to multiples of 45 degrees. **Esc** to cancel.
+de:Linienzug zeichnen. Mit **Doppelklick**, **Rechtsklick**, **Leertaste** oder **Eingabetaste** beenden, mit **Strg+Klick** schließen. Mit **Umschalt** in 45-Grad-Schritten einrasten. **Esc** bricht ab.
+:Place rectangle annotation. Drag or click twice. **Shift** for a square. **Esc** to cancel.
+de:Rechteck durch Ziehen oder zwei Klicks zeichnen. **Umschalt** für ein Quadrat. **Esc** bricht ab.
+:Popup:
+de:Einblendfenster:
+:Press (Kbd/&) to navigate via thumbnails.
+de:Mit (Kbd/&) lässt sich über die Miniaturansichten blättern.
+:Press (Kbd/(Key/CmdCommandPalette)) to open [command palette](CmdCommandPalette).
+de:Mit (Kbd/(Key/CmdCommandPalette)) öffnet sich die [Befehlspalette](CmdCommandPalette).
+:Press (Kbd/(Key/CmdToggleAutomaticallyScroll)) to [scroll automatically](Help/Scrolling-and-zooming#scroll-automatically).
+de:Mit (Kbd/(Key/CmdToggleAutomaticallyScroll)) beginnt der [automatische Bildlauf](Help/Scrolling-and-zooming#scroll-automatically).
+:Press (Kbd/=) to [change a setting](CmdQuickEditSettings) without opening Advanced Settings.
+de:Mit (Kbd/=) lässt sich [eine Einstellung ändern](CmdQuickEditSettings), ohne die erweiterten Einstellungen zu öffnen.
+:Print each page at its &document page size (mixed sizes)
+de:Jede Seite im eigenen Format drucken (&Mischformate)
+:Quit SumatraPDF
+de:SteadfastPDF beenden
+:Read Aloud: Show In Toolbar
+de:Vorlesen in der Symbolleiste anzeigen
+:Reading \xC2\xB7 %s \xC2\xB7 %s
+de:Vorlesen \xC2\xB7 %s \xC2\xB7 %s
+:Reading \xC2\xB7 %s \xC2\xB7 page %d of %d \xC2\xB7 %s
+de:Vorlesen \xC2\xB7 %s \xC2\xB7 Seite %d von %d \xC2\xB7 %s
+:Remove Deleted Files From History
+de:Gelöschte Dateien aus dem Verlauf entfernen
+:Replace %s on SumatraPDF Web?
+de:%s auf SumatraPDF Web ersetzen?
+:Restart SumatraPDF after changing TESSDATA_PREFIX.
+de:Nach einer Änderung von TESSDATA_PREFIX SteadfastPDF neu starten.
+:Restart SumatraPDF after changing the Python installation.
+de:Nach einer Änderung der Python-Installation SteadfastPDF neu starten.
+:RichMedia
+de:Multimedia
+:Rotate &wide pages to fit the paper
+de:Seiten im &Querformat passend zum Papier drehen
+:Rotated %d\xC2\xB0
+de:Um %d\xC2\xB0 gedreht
+:S&tretch pages to fill paper
+de:Seiten auf Blattgröße &strecken
+:Save Annotations to a new PDF...
+de:Anmerkungen in neuer PDF-Datei speichern …
+:Save As Image...
+de:Als Bild speichern …
+:Select Text With Keyboard
+de:Text mit der Tastatur auswählen
+:Sending selection failed: the server doesn't accept requests from web pages (CORS). Use Method = POST-VIA-BROWSER
+de:Die Auswahl konnte nicht gesendet werden. Der Server lehnt Anfragen von Webseiten ab (CORS). Bitte Method = POST-VIA-BROWSER verwenden.
+:Show &DN
+de:&DN anzeigen
+:Show &labels
+de:B&eschriftungen anzeigen
+:Show &name
+de:&Namen anzeigen
+:Show da&te
+de:D&atum anzeigen
+:Show name as &graphic
+de:Namen als Graf&ik anzeigen
+:Si&gn with Image
+de:Mit Bild si&gnieren
+:Sign With Image
+de:Mit Bild signieren
+:Signature &type:
+de:Signatur&typ:
+:Sort Favorites By Name
+de:Favoriten nach Namen sortieren
+:Sound
+de:Ton
+:Start Reading From Cursor Position
+de:Ab Cursorposition vorlesen
+:Start Reading From Top
+de:Von oben vorlesen
+:SteadfastPDF %s Uninstaller
+de:SteadfastPDF %s deinstallieren
+:SteadfastPDF cannot create files in its installation folder.
+de:SteadfastPDF kann im Installationsordner keine Dateien anlegen.
+:SteadfastPDF crashed
+de:SteadfastPDF ist abgestürzt
+:SteadfastPDF crashed.\n\nPress 'Cancel' to see how to report the crash.
+de:SteadfastPDF ist abgestürzt.\n\n„Abbrechen“ zeigt Hinweise zum Melden des Absturzes an.
+:SteadfastPDF has been uninstalled.
+de:SteadfastPDF wurde deinstalliert.
+:SteadfastPDF installation not found.
+de:Keine Installation von SteadfastPDF gefunden.
+:SumatraPDF - Show Printers
+de:SteadfastPDF – Drucker anzeigen
+:SumatraPDF File Picker
+de:SteadfastPDF-Dateidialog
+:SumatraPDF Web...
+de:SumatraPDF Web …
+:SumatraPDF is already the default for its registered file types.
+de:SteadfastPDF ist bereits das Standardprogramm für alle zugeordneten Dateitypen.
+:SumatraPDF may have crashed while processing one of these files. If you send the file to the SumatraPDF developer, we might be able to fix the crash. Only the SumatraPDF developer can access the files.
+de:SteadfastPDF ist möglicherweise beim Verarbeiten einer dieser Dateien abgestürzt. Die Datei kann dem Entwickler von SteadfastPDF helfen, die Ursache zu finden und den Fehler zu beheben. Nur der Entwickler hat Zugriff auf die übermittelten Dateien.
+:That is not a SumatraPDF Web API key.
+de:Dies ist kein API-Schlüssel für SumatraPDF Web.
+:This file is over 50 MiB. SumatraPDF will not download it.
+de:Die Datei ist größer als 50 MiB. SteadfastPDF lädt sie nicht herunter.
+:This file is over 50 MiB. SumatraPDF will not upload it. The website still accepts files up to 200 MiB.
+de:Die Datei ist größer als 50 MiB. SteadfastPDF lädt sie nicht hoch. Auf der Website sind Dateien bis 200 MiB zulässig.
+:This is a copy. Edits stay on this computer until you upload again. Save does not update SumatraPDF Web.
+de:Dies ist eine Kopie. Änderungen bleiben bis zum erneuten Hochladen auf diesem Rechner. Beim Speichern wird die Datei auf SumatraPDF Web nicht aktualisiert.
+:Toggle Sidebar Auto-hide
+de:Automatisches Ausblenden der Seitenleiste umschalten
+:Trim Pages To Selection
+de:Ansicht auf Auswahl zuschneiden
+:Uninstall SteadfastPDF
+de:SteadfastPDF deinstallieren
+:Upload %d files to SumatraPDF Web? Existing files with the same name will be replaced.
+de:%d Dateien auf SumatraPDF Web hochladen? Vorhandene Dateien gleichen Namens werden ersetzt.
+:Use SumatraPDF File Picker
+de:SteadfastPDF-Dateidialog verwenden
+:View As Hex
+de:Als Hexdump anzeigen
+:Visual Search with Google &Lens
+de:Bildersuche mit Google &Lens
+:Widget
+de:Formularfeld
+:You can [bookmark pages as favorites](Help/Managing-favorites).
+de:Einzelne Seiten lassen sich [als Favoriten speichern](Help/Managing-favorites).
+:You can [browse files in the current folder](CmdNavigateFilesInFolder). [Learn more](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+de:Die [Dateien im aktuellen Ordner](CmdNavigateFilesInFolder) lassen sich durchblättern. [Mehr erfahren](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+:You can [chat with AI about a document](Help/AI-Chat-with-document).
+de:Im [KI-Chat](Help/AI-Chat-with-document) lassen sich Fragen zum Dokument stellen.
+:You can [customize keyboard shortcuts](Help/Customize-keyboard-shortcuts).
+de:Die [Tastenkürzel lassen sich anpassen](Help/Customize-keyboard-shortcuts).
+:You can [customize scrollbar](CmdChangeScrollbar).
+de:Die [Bildlaufleiste lässt sich anpassen](CmdChangeScrollbar).
+:You can [customize theme colors](Help/Customize-theme-colors).
+de:Das [Farbschema lässt sich anpassen](Help/Customize-theme-colors).
+:You can [customize toolbar](Help/Customize-toolbar).
+de:Die [Symbolleiste lässt sich anpassen](Help/Customize-toolbar).
+:You can [edit PDF annotations](Help/Editing-annotations).
+de:[Anmerkungen in PDF-Dateien](Help/Editing-annotations) lassen sich bearbeiten.
+:You can [extract text from PDF file](Help/Tool-x-extract-text-from-pdf).
+de:Aus einer PDF-Datei lässt sich [Text extrahieren](Help/Tool-x-extract-text-from-pdf).
+:You can [fill PDF forms](Help/Fill-PDF-forms).
+de:[PDF-Formulare](Help/Fill-PDF-forms) lassen sich direkt ausfüllen.
+:You can [have documents read aloud](Help/Read-Aloud).
+de:SteadfastPDF kann [Dokumente vorlesen](Help/Read-Aloud).
+:You can [merge PDFs](Help/Merge-PDFs) and [reorder pages](Help/Reorder-PDF-pages).
+de:Es lassen sich [PDF-Dateien zusammenführen](Help/Merge-PDFs) und [Seiten neu anordnen](Help/Reorder-PDF-pages).
+:You can [paste an image from the clipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+de:Ein [Bild aus der Zwischenablage](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard) lässt sich direkt einfügen.
+:You can [present a PDF](Help/Present-a-PDF) full screen.
+de:Eine PDF-Datei lässt sich [im Vollbild vorführen](Help/Present-a-PDF).
+:You can [print selected pages](Help/Print-selected-pages).
+de:Es lassen sich auch nur [ausgewählte Seiten drucken](Help/Print-selected-pages).
+:You can [read comics and manga](Help/Comics-and-manga) right to left.
+de:[Comics und Manga](Help/Comics-and-manga) lassen sich von rechts nach links lesen.
+:You can [redact a PDF](Help/Redact-a-PDF).
+de:In PDF-Dateien lassen sich [vertrauliche Inhalte schwärzen](Help/Redact-a-PDF).
+:You can [save a page region as an image](Help/Save-page-region-as-image).
+de:Ein [Seitenausschnitt](Help/Save-page-region-as-image) lässt sich als Bild speichern.
+:You can [sign a PDF](Help/Sign-a-PDF).
+de:PDF-Dateien lassen sich [digital signieren](Help/Sign-a-PDF).
+:You can [split a PDF](Help/Split-a-PDF).
+de:Eine PDF-Datei lässt sich [aufteilen](Help/Split-a-PDF).
+:You can [toggle menu bar](CmdToggleMenuBar) with (Kbd/(Key/CmdToggleMenuBar)).
+de:Die [Menüleiste](CmdToggleMenuBar) lässt sich mit (Kbd/(Key/CmdToggleMenuBar)) ein- und ausblenden.
+:You can [toggle toolbar](CmdToggleToolbar) with (Kbd/(Key/CmdToggleToolbar)).
+de:Die [Symbolleiste](CmdToggleToolbar) lässt sich mit (Kbd/(Key/CmdToggleToolbar)) ein- und ausblenden.
+:You can [translate selected text](Help/Customize-search-translation-services#search-or-translate-the-selection).
+de:Ausgewählter Text lässt sich [übersetzen](Help/Customize-search-translation-services#search-or-translate-the-selection).
+:You can [use SumatraPDF with LaTeX](Help/LaTeX-integration) for forward and inverse search.
+de:[SteadfastPDF und LaTeX](Help/LaTeX-integration) unterstützen die Vorwärts- und Rückwärtssuche.
+:You can [zoom to fit the page content](Help/Scrolling-and-zooming#fit-the-page-content).
+de:Die Ansicht lässt sich [an den Seiteninhalt anpassen](Help/Scrolling-and-zooming#fit-the-page-content).
+:You can enable [citation preview on hover](Help/Citation-hover-preview).
+de:Die [Zitatvorschau beim Überfahren mit der Maus](Help/Citation-hover-preview) lässt sich einschalten.
+:You can keep your place with the [reading bar](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+de:Der [Lesebalken](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) hilft, die Zeile im Blick zu behalten.
+:You can overlay a [page grid](Help/Scrolling-and-zooming#overlay-a-page-grid) for measurement and calligraphy.
+de:Zum Messen und für Kalligrafie lässt sich ein [Seitenraster einblenden](Help/Scrolling-and-zooming#overlay-a-page-grid).
+:You're installing 32-bit SteadfastPDF on 64-bit OS.\nWould you like to download\n64-bit version?
+de:Installation der 32-Bit-Ausgabe von SteadfastPDF auf einem 64-Bit-System.\nStattdessen die 64-Bit-Ausgabe\nherunterladen?
+:\xE2\x86\x91\xE2\x86\x93 speed \xC2\xB7 0-9 \xC2\xB7 \xE2\x88\x92 reverse \xC2\xB7 Space pause \xC2\xB7 Esc stop
+de:\xE2\x86\x91\xE2\x86\x93 Tempo \xC2\xB7 0–9 \xC2\xB7 \xE2\x88\x92 umkehren \xC2\xB7 Leertaste Pause \xC2\xB7 Esc Ende
+:&Bing
+de:&Bing
+:&Google
+de:&Google
+:&Wikipedia
+de:&Wikipedia
+:3D
+de:3D
+:Antigravity
+de:Antigravity
+:Argument %d
+de:Argument %d
+:Claude Code
+de:Claude Code
+:Cyan
+de:Cyan
+:Google Sc&holar
+de:Google Sc&holar
+:Grok Build
+de:Grok Build
+:Horizontal
+de:Horizontal
+:Horizontal:
+de:Horizontal:
+:Indigo
+de:Indigo
+:Name
+de:Name
+:Name:
+de:Name:
+:OpenAI Codex
+de:OpenAI Codex
+:Orange
+de:Orange
+:RGB:
+de:RGB:
+:Radius
+de:Radius
+:SHA-1:
+de:SHA-1:
+:Server
+de:Server
+:Server ≠
+de:Server ≠
+:US Letter
+de:US Letter
