@@ -4445,22 +4445,61 @@ uz:Qo'shimcha
 vn:Nâng cao
 :Advanced Options...
 am:Ընդլայնված ընտրանքներ...
+ar:خيارات متقدمة
+az:Əlavə seçimlər...
 br:Opções Avançadas...
+bs:Napredne opcije...
+by:Пашыраныя налады
+ca:Opcions avançades...
+ca-xv:Opcions avançades...
 cn:高级选项…
 co:Ozzioni d’espertu…
+cy:Dewisiadau Uwch...
+cz:Pokročilé možnosti...
 de:Erweiterte Optionen…
+dk:Avancerede muligheder
 el:Προηγμένες επιλογές...
+es:Opciones avanzadas...
+et:Rohkem sätteid...
+eu:Aukera aurreratuak...
+fi:Lisäasetukset...
+fo:Framkomin Eykaval
+fr:Options avancées…
+ga:Ardroghanna...
+gl:Opcións avanzadas...
 hi:उन्नत विकल्प
+hr:Napredne mogućnosti
+id:Opsi Lanjutan...
 it:Opzioni avanzate...
 ja:詳細オプション...
+jv:Pilihan Terusan...
+ka:გაფართოებული გაწყობები...
+kw:Settyansow avonsys...
+lt:Išplėstiniai nustatymai...
+lv:Papildu opcijas...
+mk:Напредни oпции...
 ml:വിപുലമായ ഓപ്ഷനുകൾ...
+my:Tetapan terperinci...
+ne:उन्नत विकल्प
 nl:Geavanceerde Opties...
+nn:Avanserte innstillingar
+no:Avanserte innstillinger
+pa:ਉੱਨਤ ਵਿਕਲਪ
 pl:Opcje zaawansowane...
+pt:Opções Avançadas...
+ro:Opțiuni avansate...
 ru:Дополнительные параметры...
 sat:ᱞᱟᱦᱟᱱᱛᱤ ᱢᱚᱱᱮ ᱛᱮᱭᱟᱜ ...
 sk:Pokročilé možnosti
+sl:Napredne možnosti …
+sq:Opsionet e avancuara...
 sr-rs:Напредне опције...
+sv:Avancerade inställningar...
+th:การตั้งค่าขั้นสูง
+tr:Gelişmiş Ayarlar...
 tw:進階選項…
+uk:Розширені налаштування...
+uz:Qo'shimcha parametrlar...
 :Advanced Settings
 de:Erweiterte Einstellungen
 :Advanced Settings...
@@ -7680,19 +7719,59 @@ uz:&Izohni nusxa olish
 vn:Chép chú thích
 :Copy Comment
 am:Պատճենել մեկնաբանությունը
+ar:نسخ التعليق
+az:Şərhi kopyala
+bg:Копиране на коментара
 br:Copiar Comentário
+bs:Kopiraj komentar
+by:Капіяваць Каментар
+ca:Copia el comentari
+ca-xv:Copia el comentari
 cn:复制注释
 co:Cupià u cummentu
+cy:Copïo Sylw
+cz:Kopírovat komentář
 de:Kommentar kopieren
+dk:Kopier kommentar
 el:Αντιγραφή σχολίου
+es:Copiar comentario
+et:Kopeeri kommentaar
+eu:Kopiatu Iradokizuna
+fa:رونوشت از توضیح
+fo:Kopiera Viðmerking
+fr:Copier le commentaire
+hi:टिप्पणी नक़ल करें
+hr:Kopiraj komentar
+hu:Megjegyzés másolása
+id:Salin Komentar
 it:Copia commento
 ja:コメントをコピー
+ka:კომენტარის კოპირება
+ku:لەبەرگرتنەوەی لێدوانەکان
+kw:Kopia Kampol
+lt:Kopijuoti komentarą
+lv:Kopēt komentāru
+ml:അഭിപ്രായം പകർത്തുക
+my:Salin Komen
+ne:टिप्पणीको प्रतिलिपि बनाउनुहोस्
 nl:Kopieer Commentaar
+nn:Kopier kommentar
+no:Kopier kommentar
+pa:ਟਿੱਪਣੀ ਕਾਪੀ ਕਰੋ
 pl:Kopiuj komentarz
+pt:Copiar comentário
+ro:Copiază comentariul
 ru:Скопировать Комментарий
+si:අදහස පිටපත් කරන්න
 sk:Kopírovať komentár
+sl:Kopiraj komentar
+sq:Kopjoj komentin
 sr-rs:Копирај коментар
+ta:கருத்துரையைப் படியெடுத்திடுக
+th:คัดลอก ความเห็น
+tr:Açıklamayı Kopyala
 tw:複製留言
+uz:Izohni nusxa olish
 :Copy File Path
 am:Պատճենել ֆայլի ուղին
 ar:نسخ مسار الملف
@@ -7773,19 +7852,63 @@ sk:Kopírovať adresu odkazu
 tw:複製連結目標
 :Copy Selection
 am:Պատճենել ընտրվածքը
+az:Seçilmiş sahəni kopyala
+bg:Копиране на избраното
+bn:নির্বাচিত অংশ কপি করুন
 br:Copiar Seleção
+bs:Kopiraj označeno
+by:Капіяваць выбранае
+ca:Copia la selecció
+ca-xv:Copia la selecció
 cn:复制所选内容
 co:Cupià a selezzione
+cy:Copïo Dewis
+cz:Kopírovat výběr
 de:Auswahl kopieren
+dk:Kopier markering
 el:Αντιγραφή επιλογής
+es:Copiar selección
+et:Kopeeri valik
+eu:Kopiatu Hautapena
+fa:رونوشت از قسمت انتخاب شده
+fi:Kopioi valinta
+fo:Kopiera Valda
+fr:Copier la sélection
+ga:Macasamhlaigh an Roghnúchán
+gl:Copiar a selección
+hi:चयनित का नक़ल करें
+hr:Kopiraj obilježeno
+hu:Kijelölés másolása
+id:Salin Seleksi
 it:Copia selezione
 ja:選択範囲をコピー
+ka:მონიშნულის კოპირება
+kw:Kopia Dewis
+lt:Kopijuoti pažymėtą sritį
+lv:Kopēt atlasi
+mk:Копирај селекција
+ml:സെലെക്ഷൻ പകർത്തുക
+my:Salin Pilihan
+ne:चयनको प्रतिलिपि बनाउनुहोस्
 nl:Kopieer Selectie
+nn:Kopier utval
+no:Kopier valgt område
+pa:ਚੋਣ ਦੀ ਕਾਪੀ ਕਰੋ
 pl:Kopiuj zaznaczenie
+pt:Copiar Seleção
+ro:Copiază selecția
 ru:Скопировать Выделение
 sk:Kopírovať výber
+sl:Kopiraj izbor
+sq:Kopjoj materialin
 sr-rs:Ископирај изабрано
+sv:Kopiera markering
+ta:தேர்ந்தெடுத்ததைப் படியெடுத்திடுக
+th:คัดลอกตำแหน่งที่เลือก
+tr:Seçimi Kopyala
 tw:複製選取内容
+uz:Tanlanganni nusxa olish
+vn:Chép phần đã chọn
 :Copy Text from Scanned Region
 de:Text aus gescanntem Bereich kopieren
 :Copy To Clipboard
@@ -12670,18 +12793,47 @@ sk:Hľadať: Prepnúť Rozlišovanie veľkých/malých písmen
 tw:尋找：切換區分大小寫
 :First Page
 am:Առաջին էջ
+ar:أول صفحة
+az:Birinci səhifə
+bg:Първа страница
 br:Primeira Página
+by:Першая старонка
+ca:Primera pàgina
 cn:第一页
 co:Prima pagina
+cy:Tudalen Gyntaf
+cz:První strana
 de:Erste Seite
+dk:Første side
 el:Πρώτη σελίδα
+es:Primera página
+eu:Lehen orrialdea
+fa:صفحه اول
+fi:Ensimmäinen sivu
+fo:Fyrstu Síðu
+fr:Première page
+ga:An Chéad Leathanach
+gl:Primeira páxina
+hi:पहला पृष्ठ
+hr:Prva stranica
+hu:Első oldal
+id:Halaman Pertama
 it:Prima pagina
+lv:Pirmo lappusi
+my:Halaman Pertama
 nl:Eerste Pagina
+no:Første side
 pl:Pierwsza strona
+pt:Primeira página
+ro:Prima pagină
 ru:Первая страница
+sat:ᱯᱩᱭᱞᱩ ᱥᱟᱦᱴᱟ
 sk:Prvá strana
 sr-rs:Прва страна
+ta:முதல் பக்கம்
+tl:Unang pahina
 tw:第一頁
+vn:Trang Đầu
 :Fit &Content
 am:Հարմարեցնել &բովանդակությունը
 ar:لائم ال&محتوى
@@ -14833,18 +14985,46 @@ sk:Kľúčové slová:
 de:Sprache:
 :Last Page
 am:Վերջին էջ
+ar:آخر صفحة
+az:Sonuncu səhifə
+bg:Последна страница
 br:Última Página
+by:Апошняя старонка
+ca:Última pàgina
 cn:最后一页
 co:Ultima pagina
+cy:Tudalen Olaf
+cz:Poslední strana
 de:Letzte Seite
+dk:Sidste side
 el:Τελευταία σελίδα
+eu:Azken orrialdea
+fa:آخرین صفحه
+fi:Viimeinen sivu
+fo:Seinastu Síðu
+fr:Dernière page
+ga:An leathanach deireanach
+gl:Última páxina
+hi:आखरी पृष्ठ
+hr:Zadnja stranica
+hu:Utolsó oldal
 it:Ultima pagina
+lv:Pēdējā lappuse
+my:Halaman Terakhir
 nl:Laatste Pagina
+no:Siste side
 pl:Ostatnia strona
+pt:Última página
+ro:Ultima pagină
 ru:Последняя страница
+sat:ᱢᱩᱪᱟᱹᱫ ᱥᱟᱦᱴᱟ
 sk:Posledná strana
 sr-rs:Последња страна
+sv:Sista sidan
+ta:கடைசி பக்கம்
+tl:Huling pahina
 tw:最後一頁
+vn:Trang Cuối
 :Launch a browser or run command with selection
 am:Գործարկեք դիտարկիչը կամ գործարկեք հրամանը ընտրության միջոցով
 br:Executar um navegador ou executar comando com seleção
@@ -20439,34 +20619,92 @@ uz:O‘ngga burish
 vn:Quay &Phải
 :Rotate Left
 am:Պտտել ձախ
+ar:دوّر يسارا
+az:Sola çevir
+bg:Завърти наляво
 br:Girar pra Esquerda
+by:Павярнуць улева
+ca:Gira a l'esquerra
 cn:逆时针旋转
 co:Girà à manca
+cy:Troi i'r Chwith
+cz:Otočit vlevo
 de:Nach links drehen
+dk:Rotér Venstre
 el:Περιστροφή αριστερά
+es:Girar a la izquierda
+eu:Itzulikatu ezkerrera
+fa:چرخاندن به چپ
+fi:Kierrä Vasemmalle
+fo:Snara til Vinstru
+fr:Rotation vers la gauche
+gl:Rotar esquerda
+hr:Rotiraj lijevo
+hu:Forgatás balra
 it:Ruota a sinistra
+lv:Pagriezt pa kreisi
+my:Putar Ke Kiri
 nl:Roteer naar Links
+nn:Roter Venstre
+no:Roter til venstre
 pl:Obróć w lewo
+pt:Rodar à esquerda
+ro:Rotește spre stânga
 ru:Повернуть влево
+sat:ᱞᱮᱝᱜᱟᱛᱮ ᱟᱹᱪᱩᱨ
 sk:Otočiť doľava
+sl:Zasukaj v levo
+sr-rs:Ротирај лево
+sv:Rotera åt vänster
+ta:இடப்புறம் சுழற்று
 tw:向左旋轉
+vn:Quay Trái
 :Rotate Page Left in PDF
 de:PDF-Seite nach links drehen
 :Rotate Page Right in PDF
 de:PDF-Seite nach rechts drehen
 :Rotate Right
 am:Պտտել աջ
+ar:دوّر يمينا
+az:Sağa çevir
+bg:Завърти надясно
 br:Girar pra Direita
+by:Павярнуць управа
+ca:Gira a la dreta
 cn:顺时针旋转
 co:Girà à diritta
+cy:Troi i'r Dde
+cz:Otočit vpravo
 de:Nach rechts drehen
+dk:Rotér Højre
 el:Περιστροφή δεξιά
+es:Girar a la derecha
+eu:Itzulikatu eskuinera
+fa:چرخاندن به راست
+fi:Kierrä oikealle
+fo:Snara til Høgru
+fr:Rotation vers la droite
+gl:Rotar dereita
+hr:Rotiraj desno
+hu:Forgatás jobbra
 it:Ruota a destra
+lv:Pagriezt pa labi
+my:Putar Ke Kanan
 nl:Roteer naar Rechts
+nn:Roter Høgre
+no:Roter til høyre
 pl:Obróć w prawo
+pt:Rodar à direita
+ro:Rotește spre dreapta
 ru:Поворот вправо
+sat:ᱡᱚᱡᱚᱢᱛᱮ ᱟᱹᱪᱩᱨ
 sk:Otočiť doprava
+sl:Zasukaj v desno
+sr-rs:Ротирај десно
+sv:Rotera åt höger
+ta:வலப்புறம் சுழற்று
 tw:向右旋轉
+vn:Quay Phải
 :S&earch With
 de:Su&chen mit
 :S&election
@@ -21803,17 +22041,57 @@ uz:&Hammasini tanlash
 vn:Chọn hết
 :Select All
 am:Ընտրել բոլորը
+ar:حدد الكل
+az:Hamısını seç
 br:Selecionar Tudo
+bs:Označi sve
+by:Выбраць усё
+ca:Selecciona-ho tot
+ca-xv:Selecciona-ho tot
 cn:全选
 co:Tuttu selezziunà
+cy:Dewis Popeth
+cz:Vybrat vše
 de:Alles auswählen
+dk:Marker alt
 el:Επιλογή όλων
+es:Seleccionar todo
+et:Vali kõik
+eu:Hautatu Guztiak
+fa:انتخاب همه
+fi:Valitse kaikki
+fo:Vel Alt
+fr:Tout sélectionner
+gl:Seleccionar todo
+hi:सब चुनें
+hr:Obilježi sve
+hu:Összes kijelölése
+id:Pilih Semua
 it:Seleziona tutto
+ka:ყველას მონიშვნა
+ku:دیاریکردنی هەمووی
+kw:Dewis Oll
+lt:Pažymėti viską
+lv:Atlasīt visu
+my:Pilih Semua
+ne:सबै चयन गर्नुहोस्
 nl:Selecteer Alle
+nn:Vel alle
+no:Merk alt
 pl:Zaznacz wszystko
+pt:Selecionar tudo
+ro:Selectează Tot
 ru:Выбрать всё
+sat:ᱡᱷᱚᱛᱚ ᱵᱟᱪᱷᱟᱣ ᱢᱮ
+si:සියල්ල තෝරන්න
 sk:Vybrať všetko
+sq:Seleksionoj të gjithë
+sr-rs:Изабери све
+sv:Markera allt
+th:เลือก ทั้งหมด
+tr:Tümünü Seç
 tw:選取全部
+uz:Hammasini tanlash
 :Select C&urrent Page
 de:Akt&uelle Seite auswählen
 :Select content with Ctrl+left mouse button
@@ -26104,6 +26382,7 @@ uk:Ви встановлюєте 32-розрядну версію SumatraPDF н�
 uz:64-bitli operatsion tizimga SumatraPDF’ning 32-bitli versiyasini o‘rnatyapsiz.\n 64-bitli versiyasini yuklab olishni xohlaysizmi?
 vn:Bạn đang cài đặt SumatraPDF 32-bit trên hệ điều hành 64-bit.\nBạn có muốn tả \nphiên bản 64-bit?
 :Zoom
+af:Zoem
 am:Դիտափոխել
 ar:تكبير/تصغير
 az:Miqyas
@@ -26158,6 +26437,7 @@ sat:ᱦᱩᱰᱤᱧᱢᱟᱨᱟᱝ
 si:විශාලනය (Z)
 sk:Zmeniť veľkosť
 sl:Povečava
+sn:Zuma
 sp-rs:Uvećaj
 sq:Përshtat
 sr-rs:Увећај

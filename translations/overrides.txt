@@ -1,5 +1,294 @@
 AppTranslator: SteadfastPDF
 0000000000000000000000000000000000000000
+:Advanced Options...
+ar:خيارات متقدمة
+az:Əlavə seçimlər...
+bs:Napredne opcije...
+by:Пашыраныя налады
+ca:Opcions avançades...
+ca-xv:Opcions avançades...
+cy:Dewisiadau Uwch...
+cz:Pokročilé možnosti...
+dk:Avancerede muligheder
+es:Opciones avanzadas...
+et:Rohkem sätteid...
+eu:Aukera aurreratuak...
+fi:Lisäasetukset...
+fo:Framkomin Eykaval
+fr:Options avancées…
+ga:Ardroghanna...
+gl:Opcións avanzadas...
+hr:Napredne mogućnosti
+id:Opsi Lanjutan...
+jv:Pilihan Terusan...
+ka:გაფართოებული გაწყობები...
+kw:Settyansow avonsys...
+lt:Išplėstiniai nustatymai...
+lv:Papildu opcijas...
+mk:Напредни oпции...
+my:Tetapan terperinci...
+ne:उन्नत विकल्प
+nn:Avanserte innstillingar
+no:Avanserte innstillinger
+pa:ਉੱਨਤ ਵਿਕਲਪ
+pt:Opções Avançadas...
+ro:Opțiuni avansate...
+sl:Napredne možnosti …
+sq:Opsionet e avancuara...
+sv:Avancerade inställningar...
+th:การตั้งค่าขั้นสูง
+tr:Gelişmiş Ayarlar...
+uk:Розширені налаштування...
+uz:Qo'shimcha parametrlar...
+:Copy Comment
+ar:نسخ التعليق
+az:Şərhi kopyala
+bg:Копиране на коментара
+bs:Kopiraj komentar
+by:Капіяваць Каментар
+ca:Copia el comentari
+ca-xv:Copia el comentari
+cy:Copïo Sylw
+cz:Kopírovat komentář
+dk:Kopier kommentar
+es:Copiar comentario
+et:Kopeeri kommentaar
+eu:Kopiatu Iradokizuna
+fa:رونوشت از توضیح
+fo:Kopiera Viðmerking
+fr:Copier le commentaire
+hi:टिप्पणी नक़ल करें
+hr:Kopiraj komentar
+hu:Megjegyzés másolása
+id:Salin Komentar
+ka:კომენტარის კოპირება
+ku:لەبەرگرتنەوەی لێدوانەکان
+kw:Kopia Kampol
+lt:Kopijuoti komentarą
+lv:Kopēt komentāru
+ml:അഭിപ്രായം പകർത്തുക
+my:Salin Komen
+ne:टिप्पणीको प्रतिलिपि बनाउनुहोस्
+nn:Kopier kommentar
+no:Kopier kommentar
+pa:ਟਿੱਪਣੀ ਕਾਪੀ ਕਰੋ
+pt:Copiar comentário
+ro:Copiază comentariul
+si:අදහස පිටපත් කරන්න
+sl:Kopiraj komentar
+sq:Kopjoj komentin
+ta:கருத்துரையைப் படியெடுத்திடுக
+th:คัดลอก ความเห็น
+tr:Açıklamayı Kopyala
+uz:Izohni nusxa olish
+:Copy Selection
+az:Seçilmiş sahəni kopyala
+bg:Копиране на избраното
+bn:নির্বাচিত অংশ কপি করুন
+bs:Kopiraj označeno
+by:Капіяваць выбранае
+ca:Copia la selecció
+ca-xv:Copia la selecció
+cy:Copïo Dewis
+cz:Kopírovat výběr
+dk:Kopier markering
+es:Copiar selección
+et:Kopeeri valik
+eu:Kopiatu Hautapena
+fa:رونوشت از قسمت انتخاب شده
+fi:Kopioi valinta
+fo:Kopiera Valda
+fr:Copier la sélection
+ga:Macasamhlaigh an Roghnúchán
+gl:Copiar a selección
+hi:चयनित का नक़ल करें
+hr:Kopiraj obilježeno
+hu:Kijelölés másolása
+id:Salin Seleksi
+ka:მონიშნულის კოპირება
+kw:Kopia Dewis
+lt:Kopijuoti pažymėtą sritį
+lv:Kopēt atlasi
+mk:Копирај селекција
+ml:സെലെക്ഷൻ പകർത്തുക
+my:Salin Pilihan
+ne:चयनको प्रतिलिपि बनाउनुहोस्
+nn:Kopier utval
+no:Kopier valgt område
+pa:ਚੋਣ ਦੀ ਕਾਪੀ ਕਰੋ
+pt:Copiar Seleção
+ro:Copiază selecția
+sl:Kopiraj izbor
+sq:Kopjoj materialin
+sv:Kopiera markering
+ta:தேர்ந்தெடுத்ததைப் படியெடுத்திடுக
+th:คัดลอกตำแหน่งที่เลือก
+tr:Seçimi Kopyala
+uz:Tanlanganni nusxa olish
+vn:Chép phần đã chọn
+:First Page
+ar:أول صفحة
+az:Birinci səhifə
+bg:Първа страница
+by:Першая старонка
+ca:Primera pàgina
+cy:Tudalen Gyntaf
+cz:První strana
+dk:Første side
+es:Primera página
+eu:Lehen orrialdea
+fa:صفحه اول
+fi:Ensimmäinen sivu
+fo:Fyrstu Síðu
+fr:Première page
+ga:An Chéad Leathanach
+gl:Primeira páxina
+hi:पहला पृष्ठ
+hr:Prva stranica
+hu:Első oldal
+id:Halaman Pertama
+lv:Pirmo lappusi
+my:Halaman Pertama
+no:Første side
+pt:Primeira página
+ro:Prima pagină
+sat:ᱯᱩᱭᱞᱩ ᱥᱟᱦᱴᱟ
+ta:முதல் பக்கம்
+tl:Unang pahina
+vn:Trang Đầu
+:Last Page
+ar:آخر صفحة
+az:Sonuncu səhifə
+bg:Последна страница
+by:Апошняя старонка
+ca:Última pàgina
+cy:Tudalen Olaf
+cz:Poslední strana
+dk:Sidste side
+eu:Azken orrialdea
+fa:آخرین صفحه
+fi:Viimeinen sivu
+fo:Seinastu Síðu
+fr:Dernière page
+ga:An leathanach deireanach
+gl:Última páxina
+hi:आखरी पृष्ठ
+hr:Zadnja stranica
+hu:Utolsó oldal
+lv:Pēdējā lappuse
+my:Halaman Terakhir
+no:Siste side
+pt:Última página
+ro:Ultima pagină
+sat:ᱢᱩᱪᱟᱹᱫ ᱥᱟᱦᱴᱟ
+sv:Sista sidan
+ta:கடைசி பக்கம்
+tl:Huling pahina
+vn:Trang Cuối
+:Rotate Left
+ar:دوّر يسارا
+az:Sola çevir
+bg:Завърти наляво
+by:Павярнуць улева
+ca:Gira a l'esquerra
+cy:Troi i'r Chwith
+cz:Otočit vlevo
+dk:Rotér Venstre
+es:Girar a la izquierda
+eu:Itzulikatu ezkerrera
+fa:چرخاندن به چپ
+fi:Kierrä Vasemmalle
+fo:Snara til Vinstru
+fr:Rotation vers la gauche
+gl:Rotar esquerda
+hr:Rotiraj lijevo
+hu:Forgatás balra
+lv:Pagriezt pa kreisi
+my:Putar Ke Kiri
+nn:Roter Venstre
+no:Roter til venstre
+pt:Rodar à esquerda
+ro:Rotește spre stânga
+sat:ᱞᱮᱝᱜᱟᱛᱮ ᱟᱹᱪᱩᱨ
+sl:Zasukaj v levo
+sr-rs:Ротирај лево
+sv:Rotera åt vänster
+ta:இடப்புறம் சுழற்று
+vn:Quay Trái
+:Rotate Right
+ar:دوّر يمينا
+az:Sağa çevir
+bg:Завърти надясно
+by:Павярнуць управа
+ca:Gira a la dreta
+cy:Troi i'r Dde
+cz:Otočit vpravo
+dk:Rotér Højre
+es:Girar a la derecha
+eu:Itzulikatu eskuinera
+fa:چرخاندن به راست
+fi:Kierrä oikealle
+fo:Snara til Høgru
+fr:Rotation vers la droite
+gl:Rotar dereita
+hr:Rotiraj desno
+hu:Forgatás jobbra
+lv:Pagriezt pa labi
+my:Putar Ke Kanan
+nn:Roter Høgre
+no:Roter til høyre
+pt:Rodar à direita
+ro:Rotește spre dreapta
+sat:ᱡᱚᱡᱚᱢᱛᱮ ᱟᱹᱪᱩᱨ
+sl:Zasukaj v desno
+sr-rs:Ротирај десно
+sv:Rotera åt höger
+ta:வலப்புறம் சுழற்று
+vn:Quay Phải
+:Select All
+ar:حدد الكل
+az:Hamısını seç
+bs:Označi sve
+by:Выбраць усё
+ca:Selecciona-ho tot
+ca-xv:Selecciona-ho tot
+cy:Dewis Popeth
+cz:Vybrat vše
+dk:Marker alt
+es:Seleccionar todo
+et:Vali kõik
+eu:Hautatu Guztiak
+fa:انتخاب همه
+fi:Valitse kaikki
+fo:Vel Alt
+fr:Tout sélectionner
+gl:Seleccionar todo
+hi:सब चुनें
+hr:Obilježi sve
+hu:Összes kijelölése
+id:Pilih Semua
+ka:ყველას მონიშვნა
+ku:دیاریکردنی هەمووی
+kw:Dewis Oll
+lt:Pažymėti viską
+lv:Atlasīt visu
+my:Pilih Semua
+ne:सबै चयन गर्नुहोस्
+nn:Vel alle
+no:Merk alt
+pt:Selecionar tudo
+ro:Selectează Tot
+sat:ᱡᱷᱚᱛᱚ ᱵᱟᱪᱷᱟᱣ ᱢᱮ
+si:සියල්ල තෝරන්න
+sq:Seleksionoj të gjithë
+sr-rs:Изабери све
+sv:Markera allt
+th:เลือก ทั้งหมด
+tr:Tümünü Seç
+uz:Hammasini tanlash
+:Zoom
+af:Zoem
+sn:Zuma
 :What's new
 de:Was ist neu?
 :Unpin
