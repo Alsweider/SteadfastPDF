@@ -28,8 +28,8 @@ jobs:
           New-Item -ItemType Directory -Force artifacts | Out-Null
           $build = $null
           for ($attempt=0; $attempt -lt 75; $attempt++) {
-            $runs = gh run list --repo Alsweider/SteadfastPDF --workflow build.yml --branch work/localize-goto-menu-access-keys --event pull_request --commit 34621fef539b38f831a47eb2a3425ee1eee1b99a --limit 5 --json databaseId,headSha | ConvertFrom-Json
-            if ($LASTEXITCODE -eq 0) { $build = $runs | Where-Object { $_.headSha -eq '34621fef539b38f831a47eb2a3425ee1eee1b99a' } | Select-Object -First 1 }
+            $runs = gh run list --repo Alsweider/SteadfastPDF --workflow build.yml --branch work/localize-goto-menu-access-keys --event pull_request --commit c4f389b30022bc35ee27b0791ec7aa2c5922b1c7 --limit 5 --json databaseId,headSha | ConvertFrom-Json
+            if ($LASTEXITCODE -eq 0) { $build = $runs | Where-Object { $_.headSha -eq 'c4f389b30022bc35ee27b0791ec7aa2c5922b1c7' } | Select-Object -First 1 }
             if ($build) {
               gh run download $build.databaseId --repo Alsweider/SteadfastPDF --name "SteadfastPDF-${env:EDITION}-64" --dir artifacts
               if ($LASTEXITCODE -eq 0) { break }
