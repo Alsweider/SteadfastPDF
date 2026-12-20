@@ -19,8 +19,7 @@ License: GPLv3 */
 // The installer and uninstaller do not load theme settings.
 static bool HasCurrentTheme();
 
-/*
-preserve those translations:
+/* i18n-keys:
 TrN("Dark")
 TrN("Light")
 TrN("Charcoal")
