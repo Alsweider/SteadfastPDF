@@ -2011,6 +2011,7 @@ uk:Назад
 uz:Orqaga
 vn:Quay Lại
 :&Bing
+de:&Bing
 ja:Bing(&B)
 tw:Bing(&B)
 :&Book View
@@ -2072,6 +2073,7 @@ de:&Lesezeichen
 :&Brightness:
 br:&Brilho:
 co:&Lucidezza :
+de:&Helligkeit:
 ja:明るさ(&B):
 tw:亮度：(&B)
 :&Browse Documents...
@@ -2089,6 +2091,7 @@ tw:瀏覽資料夾中的檔案...(&B)
 br:&Procurar...
 cn:浏览...(&B)
 co:&Navigà…
+de:D&urchsuchen …
 ja:参照(&B)...
 tw:瀏覽...(&B)
 :&Cancel
@@ -2216,6 +2219,7 @@ vn:&Bổ Sung
 br:&Certificado:
 cn:证书：(&C)
 co:&Certificatu :
+de:&Zertifikat:
 ja:証明書(&C):
 tw:憑證:(&C)
 :&Chapter:
@@ -2341,6 +2345,7 @@ vn:&Tiếp tục cài đặt bản 32-bit
 :&Contrast:
 br:&Contraste:
 co:&Cunstrastu :
+de:&Kontrast:
 ja:コントラスト(&C):
 tw:對比度：(&C)
 :&Copy
@@ -2492,12 +2497,14 @@ tw:裁切(&C)
 :&Custom CSS
 br:&CSS personalizado
 co:&CSS persunalizatu
+de:Eigenes &CSS
 ja:カスタム CSS(&C)
 tw:自訂 CSS(&C)
 :&Customize Toolbar...
 de:Symbolleiste &anpassen...
 :&DeepL...
 co:&DeepL…
+de:&DeepL …
 ja:DeepL(&D)...
 tw:DeepL(&D)...
 :&Discard Changes
@@ -3199,10 +3206,12 @@ uk:Перейти на сторінку:
 uz:&Betga o'tish:
 vn:Nhảy đến trang:
 :&Google
+de:&Google
 ja:Google(&G)
 tw:Google(&G)
 :&Google...
 co:&Google…
+de:&Google …
 ja:Google(&G)...
 tw:Google(&G)...
 :&Help
@@ -3346,6 +3355,7 @@ tw:螢光筆(&H)
 br:&Ignorar o estilo próprio do documento
 cn:忽略文档自身样式(&I)
 co:&Ignurà u stilu propiu di u ducumentu
+de:Dokumentformatierung &ignorieren
 ja:ドキュメント独自のスタイルを無視する(&I)
 tw:忽略文件本身的樣式(&I)
 :&Image
@@ -3361,6 +3371,7 @@ sk:O&brázok
 br:&Imagem (opcional):
 cn:图像（可选）：(&I)
 co:&Fiura (ozzionale) :
+de:&Bild (optional):
 ja:画像 (オプション) (&I):
 tw:圖片 (選填): (&I)
 :&Image from Clipboard
@@ -3472,6 +3483,7 @@ vn:&Trang Cuối
 :&Location (optional):
 br:&Local (opcional):
 co:&Pusizione (ozzionale)
+de:&Ort (optional):
 ja:場所 (オプション) (&L):
 tw:位置 (選填): (&L)
 :&Magnification:
@@ -4085,6 +4097,7 @@ tw:覆寫(&O)
 :&Page
 br:&Página
 co:&Pagina
+de:&Seite
 ja:ページ(&P)
 tw:頁面(&P)
 :&Page:
@@ -4497,11 +4510,13 @@ vn:&In... (bị từ chối)
 :&Reason (optional):
 br:&Motivo (opcional):
 co:&Ragione (ozzionale)
+de:&Grund (optional):
 ja:理由 (オプション) (&R):
 tw:原因 (選填): (&R)
 :&Redact
 br:&Redigir
 co:&Redattà
+de:&Schwärzen
 ja:墨消し(&R)
 tw:編輯(&R)
 :&Redo
@@ -4754,6 +4769,7 @@ vn:&Xoá khỏi lịch sử
 :&Reset
 br:&Resetar
 co:&Reinizià
+de:&Zurücksetzen
 ja:リセット(&R)
 tw:重設(&R)
 :&Resize
@@ -4767,6 +4783,7 @@ tw:調整大小(&R)
 de:&Drehen
 :&Rotate printout:
 br:&Girar impressão:
+de:Ausdruck &drehen:
 ja:印刷出力を回転(&R):
 tw:旋轉列印輸出：(&R)
 :&Save
@@ -4983,6 +5000,7 @@ vn:&Tìm Kiếm Với Google
 :&Selection as Image
 br:&Seleção como imagem
 co:&Selezzione cum’è una fiura
+de:&Auswahl als Bild
 ja:選択範囲を画像として(&S)
 tw:選取範圍另存為圖片(&S)
 :&Settings
@@ -5062,6 +5080,7 @@ tw:設定...(&S)
 :&Show Grid
 br:&Mostrar Grade
 co:&Affissà a quadrittera
+de:&Raster anzeigen
 ja:グリッドを表示(&S)
 tw:顯示格線(&S)
 :&Show password
@@ -5087,6 +5106,7 @@ sk:Prispôsobiť &veľkosť
 :&Shrink pages to printable area
 br:&Encolher as páginas pra área imprimível
 co:&Strittisce e pagine à l’aghja di stampa
+de:Seiten auf Druckbereich &verkleinern
 ja:印刷可能領域に合わせてページを縮小(&S)
 tw:縮小頁面至可列印區域(&S)
 :&Shrink pages to printable area (if necessary)
@@ -5221,6 +5241,7 @@ vn:&Trang Đơn
 :&Snap to lines in the drawing
 br:&Ajustar às linhas no desenho
 co:&Fissà à e linee nant’à u disegnu
+de:An Linien der Zeichnung &einrasten
 :&Stamp
 am:&Կնիք
 ar:خ&تم
@@ -5739,10 +5760,12 @@ vn:Hiển thị
 :&Where to sign:
 br:&Aonde assinar:
 co:&Induve firmà :
+de:P&latzierung:
 ja:署名する場所(&W):
 tw:簽署位置: (&W)
 :&Wikipedia
 br:&Wikipédia
+de:&Wikipedia
 ja:Wikipedia(&W)
 tw:維基百科(&W)
 :&Window
@@ -6324,6 +6347,10 @@ tw:* 註解
 uk:* Анотації
 uz:* Izohlar
 vn:* Chú thích
+:**Arrows**: extend selection * **V**: cursor mode * **Esc**: exit keyboard selection
+de:**Pfeiltasten**: Auswahl erweitern * **V**: Cursormodus * **Esc**: Tastaturauswahl beenden
+:**Arrows**: move the caret * **Shift+Arrows**: select * **V**: selection mode * **Esc**: exit keyboard selection
+de:**Pfeiltasten**: Cursor bewegen * **Umschalt+Pfeiltasten**: auswählen * **V**: Auswahlmodus * **Esc**: Tastaturauswahl beenden
 :1 file already exists
 af:1 lêer bestaan reeds
 am:1 ֆայլ արդեն գոյություն ունի
@@ -6472,6 +6499,7 @@ vn:1 trang
 :3D
 am:3ዲ
 ar:ثلاثي الأبعاد
+de:3D
 fa:سه‌بعدی
 ga:3T
 he:תלת-ממד
@@ -6757,10 +6785,12 @@ br:T&amanho real (1:1)
 ca:Mida &real (1:1)
 ca-xv:Mida &real (1:1)
 co:&Dimensione attuale (1:1)
+de:&Originalgröße (1:1)
 ja:実際のサイズ (1:1) (&C)
 tw:實際大小 (1:1，&C)
 :A&ntigravity...
 co:A&ntigravity…
+de:A&ntigravity …
 ja:Antigravity(&N)...
 tw:Antigravity(&N)...
 :AI Antigravity chat with document
@@ -6838,6 +6868,7 @@ uz:Hujjat bilan AI Antigravity suhbati
 vn:Trò chuyện AI Antigravity với tài liệu
 :AI C&hat
 br:Chat da I&A
+de:KI-C&hat
 :AI Chat
 af:KI-klets
 am:Արհեստական բանականությամբ զրույց
@@ -8659,6 +8690,8 @@ tw:新增頁碼
 uk:Додати номери сторінок
 uz:Sahifa raqamlarini qo'shish
 vn:Thêm số trang
+:Add Page Numbers To PDF...
+de:Seitenzahlen zur PDF-Datei hinzufügen …
 :Add Page Numbers...
 af:Voeg bladsynommers by...
 am:Ավելացնել էջերի համարներ...
@@ -9024,6 +9057,8 @@ tw:新增浮水印
 uk:Додати водяний знак
 uz:Suv belgisini qo'shish
 vn:Thêm hình mờ
+:Add Watermark To PDF...
+de:Wasserzeichen zur PDF-Datei hinzufügen …
 :Add Watermark...
 af:Voeg watermerk by...
 am:Ավելացնել ջրանշան...
@@ -11132,12 +11167,15 @@ uz:Izohlar
 vn:Ghi chú
 :Antigravity
 af:Antiswaartekrag
+de:Antigravity
 kw:Antigravita
 lv:Antigravitācija
 pa:ਐਂਟੀਗ੍ਰੈਵਿਟੀ
 sat:ᱟᱱᱴᱤᱜᱽᱨᱟᱵᱷᱤᱴᱤ
 sr-rs:Антигравитација
 ta:ஆன்டிகிராவிட்டி
+:Antigravity CLI is not signed in. Open a terminal, run \"antigravity auth login\", then try again.
+de:Antigravity CLI ist nicht angemeldet. In einem Terminal \"antigravity auth login\" ausführen und es erneut versuchen.
 :Antigravity chat
 af:Antiswaartekrag klets
 am:Antigravity զրույց
@@ -11204,6 +11242,8 @@ tw:Antigravity 對話
 uk:Antigravity чат
 uz:Antigravity suhbati
 vn:Trò chuyện Antigravity
+:Antigravity chat...
+de:Antigravity-Chat …
 :Appearance:
 af:Voorkoms:
 am:Արտաքին տեսք:
@@ -11735,6 +11775,8 @@ tw:核准簽章
 uk:Підпис затвердження
 uz:Tasdiqlash imzosi
 vn:Chữ ký phê duyệt
+:Are you sure you want to uninstall SteadfastPDF?
+de:SteadfastPDF wirklich deinstallieren?
 :Are you sure you want to uninstall SumatraPDF?
 af:Is jy seker jy wil SumatraPDF oninstalleer?
 am:Համոզվա՞ծ եք, որ ցանկանում եք ջնջել SumatraPDF-ը:
@@ -11817,6 +11859,7 @@ by:Аргумент %d
 cn:参数 %d
 co:Parametru %d
 cy:Ymresymiad %d
+de:Argument %d
 el:Όρισμα %d
 es:Argumento %d
 eu:%d. argumentua
@@ -14794,6 +14837,7 @@ cn:边框颜色和宽度
 co:Culore è larghezza di u bordu
 cy:Lliw a Lled Border
 cz:Barva a šířka ohraničení
+de:Rahmenfarbe und -stärke
 el:Χρώμα και Πλάτος Περιγράμματος
 es:Color y ancho de borde
 et:Äärise värv ja laius
@@ -15707,6 +15751,7 @@ vn:Bytes
 br:E&scolher...
 cn:选择...(&H)
 co:Sc&eglie…
+de:Aus&wählen …
 ja:選択(&H)...
 tw:選擇...(&H)
 :C&opy
@@ -16984,6 +17029,7 @@ vn:Bổ Sung
 br:Centralizar a página hori&zontalmente no papel
 cn:使页面在纸张上水平居中(&Z)
 co:Centrà a pagina &orizuntalmente nant’à a carta
+de:Seite auf dem Blatt waagerecht &zentrieren
 ja:ページを用紙の中央に水平配置(&Z)
 tw:將頁面在紙張上水平置中(&Z)
 :Certificate file %s doesn't exist.
@@ -18899,6 +18945,7 @@ vn:Kiểm tra bản cập nhật mới...
 br:Escolher a &origem do papel pelo tamanho da página do documento
 cn:根据文档页面大小选择纸张来源(&P)
 co:Sceglie a &fonte di carta secondu à a dimensione di a pagina di u documentu
+de:&Papierzufuhr nach Seitengröße wählen
 ja:ドキュメントのページサイズに応じて給紙方法を選択(&P)
 tw:根據文件頁面大小選擇紙張來源(&P)
 :Choose OCR Engine
@@ -19339,6 +19386,7 @@ vn:Di chuột để xem trích dẫn
 :Claude C&ode...
 br:Código do C&laude...
 co:C&odice Claude…
+de:Claude C&ode …
 ja:Claude Code(&O)...
 tw:Claude 程式碼(&O)...
 :Claude Code
@@ -19349,6 +19397,7 @@ br:Código do Claude
 cn:Claude代码
 co:Codice di Claude
 cy:Cod Claude
+de:Claude Code
 fo:Claude kota
 ga:Cód Claude
 hi:क्लॉड कोड
@@ -19360,6 +19409,8 @@ lt:Claude kodas
 sat:ᱠᱞᱳᱰ ᱠᱳᱰ
 sq:Kodi Claude
 tw:Claude 程式碼
+:Claude Code is not signed in. Open a terminal, run \"claude auth login\", then try again.
+de:Claude Code ist nicht angemeldet. In einem Terminal \"claude auth login\" ausführen und es erneut versuchen.
 :Claude chat
 af:Claude klets
 am:ክላውድ ውይይት
@@ -19426,6 +19477,8 @@ tw:Claude 對話
 uk:Чат Claude
 uz:Claude suhbat
 vn:Trò chuyện Claude
+:Claude chat...
+de:Claude-Chat …
 :Clear
 af:Maak skoon
 am:Մաքրել
@@ -21194,6 +21247,8 @@ tw:Codex 對話
 uk:Чат Codex
 uz:Codex suhbati
 vn:Trò chuyện Codex
+:Codex chat...
+de:Codex-Chat …
 :Collapse / Expand Group
 af:Vou groep in / uit
 am:Ծալել / Ընդլայնել խումբը
@@ -22652,6 +22707,8 @@ tw:設定使用限制...
 uk:Налаштувати обмежене використання...
 uz:Cheklangan foydalanishni sozlash...
 vn:Cấu hình Sử dụng Hạn chế...
+:Contacting SumatraPDF Web...
+de:Verbindung mit SumatraPDF Web wird hergestellt …
 :Contents:
 af:Inhoud:
 am:Բովանդակությունը՝
@@ -23455,6 +23512,8 @@ tw:將 EPUB 轉換為 PDF...
 uk:Конвертувати EPUB у PDF...
 uz:EPUB ni PDF ga o'girish...
 vn:Chuyển đổi EPUB sang PDF...
+:Convert Image To PDF...
+de:Bild in PDF umwandeln …
 :Convert Page to &PDF...
 br:Converter a Página em &PDF...
 cn:将页面转换为 PDF(&P)...
@@ -23462,6 +23521,8 @@ co:Convertisce a pagina in &PDF…
 de:Seite in &PDF umwandeln …
 ja:ページを PDF に変換(&P)...
 tw:將頁面轉換為 PDF(&P)...
+:Convert To PDF...
+de:In PDF umwandeln …
 :Convert to Images
 af:Skakel om na Beelde
 am:Փոխարկել պատկերների
@@ -24458,6 +24519,8 @@ tw:複製連結目標
 uk:Копіювати адресу посилання
 uz:Havola manzilini nusxalash
 vn:Sao chép Đích Liên kết
+:Copy Location To Clipboard
+de:Aktuelle Leseposition in die Zwischenablage kopieren
 :Copy Selection
 af:Kopieer Keuse
 am:Պատճենել ընտրվածքը
@@ -24531,6 +24594,8 @@ tw:複製選取内容
 uk:Скопіювати вибране
 uz:Tanlanganni nusxa olish
 vn:Chép phần đã chọn
+:Copy Selection As Image
+de:Auswahl als Bild kopieren
 :Copy Temporary File to Permanent Folder
 af:Kopieer Tydelike Lêer na Permanente Vouer
 am:Պատճենել ժամանակավոր ֆայլը մշտական ​​թղթապանակ
@@ -25845,6 +25910,8 @@ tw:無法在網頁瀏覽器中開啟 Google Lens。
 uk:Не вдалося відкрити Google Lens у веб-браузері.
 uz:Google Lens-ni veb-brauzerda ochib bo'lmadi.
 vn:Không thể mở Google Lens trong trình duyệt web.
+:Could not reach SumatraPDF Web.
+de:SumatraPDF Web ist nicht erreichbar.
 :Could not read attachment: %s
 af:Kon nie aanhangsel lees nie: %s
 am:Չհաջողվեց կարդալ հավելվածը՝ %s
@@ -26502,6 +26569,20 @@ tw:無法開始上傳。
 uk:Не вдалося розпочати вивантаження.
 uz:Yuklashni boshlab bo'lmadi.
 vn:Không thể bắt đầu tải lên.
+:Could not update %s (access denied).\n\nNo program is listed as using this file, but Windows still denied renaming it. This installer is already running as administrator, so the usual cause is antivirus, Controlled Folder Access, a restrictive file ACL, or a leftover lock that only a reboot clears.\n\nWhat to try:\n• Temporarily exclude the install folder from antivirus / Controlled Folder Access\n• Reboot, then run the installer again before opening SteadfastPDF\n• Or install to a folder your account can write to (Options)\n\nThe installer keeps retrying every few seconds. Click Abort to cancel.\n\nMore help: <a href=\"%s\">Installation documentation</a>
+de:%s konnte nicht aktualisiert werden. Der Zugriff wurde verweigert.\n\nWindows meldet kein Programm, das die Datei verwendet, verweigert aber das Umbenennen. Das Installationsprogramm läuft bereits mit Administratorrechten. Mögliche Ursachen sind der Virenschutz, der überwachte Ordnerzugriff, eingeschränkte Dateiberechtigungen oder eine Sperre, die erst nach einem Neustart aufgehoben wird.\n\nAbhilfe:\n• Den Installationsordner vorübergehend vom Virenschutz oder vom überwachten Ordnerzugriff ausnehmen\n• Den Rechner neu starten und die Installation vor dem Öffnen von SteadfastPDF wiederholen\n• Oder unter „Optionen“ einen Ordner mit Schreibzugriff wählen\n\nDas Installationsprogramm versucht es alle paar Sekunden erneut. Mit „Abbrechen“ wird die Installation beendet.\n\nWeitere Hilfe: <a href=\"%s\">Installationsanleitung</a>
+:Could not update %s because another program still has the file open.\n\nCommon causes:\n• Windows Search Indexer (loads PdfFilter.dll for PDF search)\n• File Explorer PDF preview (loads PdfPreview.dll / libsumatrapdf.dll)\n• Another SteadfastPDF window or PDF application\n\nWhat to try:\n• Close Explorer windows that show a PDF preview pane\n• Stop the \"Windows Search\" service temporarily (services.msc)\n• Close all SteadfastPDF and other PDF apps\n\nThe installer keeps retrying every few seconds. Click Abort to cancel.\n\nMore help: <a href=\"%s\">Installation documentation</a>
+de:%s konnte nicht aktualisiert werden, weil die Datei noch geöffnet ist.\n\nHäufige Ursachen:\n• Die Windows-Suche lädt PdfFilter.dll für die PDF-Suche\n• Die PDF-Vorschau im Explorer lädt PdfPreview.dll oder libsumatrapdf.dll\n• Ein weiteres SteadfastPDF-Fenster oder ein anderes PDF-Programm ist geöffnet\n\nAbhilfe:\n• Explorer-Fenster mit PDF-Vorschau schließen\n• Den Dienst \"Windows Search\" vorübergehend anhalten (services.msc)\n• Alle SteadfastPDF-Fenster und anderen PDF-Programme schließen\n\nDas Installationsprogramm versucht es alle paar Sekunden erneut. Mit „Abbrechen“ wird die Installation beendet.\n\nWeitere Hilfe: <a href=\"%s\">Installationsanleitung</a>
+:Could not update %s because another program still has the file open.\n\nPrograms currently using this file:\n%s\n\nWhat to try:\n• Close the programs listed above\n• Close Explorer windows that show a PDF preview pane\n• Stop the \"Windows Search\" service temporarily (services.msc)\n\nThe installer keeps retrying every few seconds. Click Abort to cancel.\n\nMore help: <a href=\"%s\">Installation documentation</a>
+de:%s konnte nicht aktualisiert werden, weil die Datei noch geöffnet ist.\n\nDiese Programme verwenden die Datei:\n%s\n\nAbhilfe:\n• Die genannten Programme schließen\n• Explorer-Fenster mit PDF-Vorschau schließen\n• Den Dienst \"Windows Search\" vorübergehend anhalten (services.msc)\n\nDas Installationsprogramm versucht es alle paar Sekunden erneut. Mit „Abbrechen“ wird die Installation beendet.\n\nWeitere Hilfe: <a href=\"%s\">Installationsanleitung</a>
+:Could not update %s because it is in use by another program. Stop Windows Search / close Explorer previews and try again. See https://github.com/Alsweider/SteadfastPDF
+de:%s konnte nicht aktualisiert werden, weil ein anderes Programm die Datei verwendet. Die Windows-Suche anhalten oder die PDF-Vorschau im Explorer schließen und es erneut versuchen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
+:Could not update %s due to insufficient permissions.\n\nThe install folder is protected (for example Program Files) or access was denied.\n\nWhat to try:\n• Run the installer again and accept the administrator (UAC) prompt\n• Temporarily exclude the install folder from antivirus / Controlled Folder Access\n• Or install to a folder your account can write to (Options)\n• If it still fails when elevated: reboot, then install before opening SteadfastPDF\n\nThe installer keeps retrying every few seconds. Click Abort to cancel.\n\nMore help: <a href=\"%s\">Installation documentation</a>
+de:%s konnte wegen fehlender Berechtigungen nicht aktualisiert werden.\n\nDer Installationsordner ist geschützt (z. B. „Programme“) oder der Zugriff wurde verweigert.\n\nAbhilfe:\n• Das Installationsprogramm erneut starten und die Abfrage der Benutzerkontensteuerung bestätigen\n• Den Installationsordner vorübergehend vom Virenschutz oder vom überwachten Ordnerzugriff ausnehmen\n• Oder unter „Optionen“ einen Ordner mit Schreibzugriff wählen\n• Falls der Fehler auch mit Administratorrechten auftritt, den Rechner neu starten und die Installation vor dem Öffnen von SteadfastPDF wiederholen\n\nDas Installationsprogramm versucht es alle paar Sekunden erneut. Mit „Abbrechen“ wird die Installation beendet.\n\nWeitere Hilfe: <a href=\"%s\">Installationsanleitung</a>
+:Could not update %s: access denied (antivirus, Controlled Folder Access, or file ACL). Exclude the install folder, reboot and retry, or choose a different folder. See https://github.com/Alsweider/SteadfastPDF
+de:%s konnte nicht aktualisiert werden. Der Virenschutz, der überwachte Ordnerzugriff oder die Dateiberechtigungen verhindern den Zugriff. Den Installationsordner als Ausnahme festlegen, den Rechner neu starten und es erneut versuchen oder einen anderen Ordner wählen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
+:Could not update %s: access denied. Run the installer as administrator, or choose a folder you can write to. See https://github.com/Alsweider/SteadfastPDF
+de:%s konnte nicht aktualisiert werden. Der Zugriff wurde verweigert. Das Installationsprogramm als Administrator ausführen oder einen Ordner mit Schreibzugriff wählen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
 :Could not upload %s. Check your connection and try again.
 af:Kon %s nie oplaai nie. Gaan jou verbinding na en probeer weer.
 am:Չհաջողվեց վերբեռնել %s-ը։ Ստուգեք ձեր կապը և նորից փորձեք։
@@ -26794,6 +26875,12 @@ tw:無法檢查更新
 uk:Не вдалося перевірити наявність оновлень
 uz:Yangilanishlarni tekshirib bo'lmadi
 vn:Không thể kiểm tra cập nhật
+:Couldn't copy SteadfastPDF.exe to the installation directory
+de:SteadfastPDF.exe konnte nicht in den Installationsordner kopiert werden.
+:Couldn't copy SteadfastPDF.exe to the installation directory (access denied). Temporarily disable antivirus or Controlled Folder Access for this folder, run the installer as administrator, or choose a different install folder. See https://github.com/Alsweider/SteadfastPDF
+de:SteadfastPDF.exe konnte nicht in den Installationsordner kopiert werden. Der Zugriff wurde verweigert. Den Virenschutz oder den überwachten Ordnerzugriff für diesen Ordner vorübergehend deaktivieren, die Installation als Administrator ausführen oder einen anderen Ordner wählen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
+:Couldn't copy SteadfastPDF.exe to the installation directory (file in use). Close all SteadfastPDF windows and Explorer PDF previews, then try again. See https://github.com/Alsweider/SteadfastPDF
+de:SteadfastPDF.exe konnte nicht in den Installationsordner kopiert werden, weil die Datei verwendet wird. Alle SteadfastPDF-Fenster und PDF-Vorschauen im Explorer schließen und es erneut versuchen. Hilfe unter https://github.com/Alsweider/SteadfastPDF
 :Couldn't copy the recognized text.
 af:Kon nie die herkende teks kopieer nie.
 am:Չհաջողվեց պատճենել ճանաչված տեքստը։
@@ -28614,6 +28701,8 @@ tw:無法移除 PDF 預覽器
 uk:Не вдалося видалити програму попереднього перегляду PDF
 uz:PDF ko'rish vositasini o'chirib bo'lmadi
 vn:Không thể gỡ cài đặt bộ xem truớc PDF
+:Couldn't uninstall SteadfastPDF search filter
+de:Der Suchfilter von SteadfastPDF konnte nicht deinstalliert werden.
 :Couldn't uninstall Sumatra search filter
 am:Հնարավոր չեղավ ապատեղադրել Sumatra որոնման զտիչը
 ar:إزالة معيار سومرا للبحث غير ممكن
@@ -29039,6 +29128,7 @@ vn:Đang đếm từ: trang %d / %d...
 br:Criar &Sob o Cursor
 cn:在光标下创建(&U)
 co:Creà sott&u à u cursore
+de:&Unter dem Mauszeiger erstellen
 ja:カーソル位置に作成(&U)
 tw:在游標處建立(&U)
 :Create .lnk Shortcut
@@ -29595,6 +29685,8 @@ tw:建立螢光標示註解
 uk:Створити анотацію виділення
 uz:Ta'kidlash izohi yaratish
 vn:Tạo chú thích đánh dấu
+:Create Image Annotation From Clipboard
+de:Bild aus der Zwischenablage als Anmerkung einfügen
 :Create Ink Annotation
 af:Skep Ink-annotasie
 am:Ստեղծել թանաքային նշում
@@ -31881,6 +31973,8 @@ tw:自訂 AI
 uk:Власний ШІ
 uz:Maxsus AI
 vn:AI Tùy chỉnh
+:Custom AI chat...
+de:Benutzerdefinierter KI-Chat …
 :Custom Zoom
 af:Aangepaste Zoem
 am:Հարմարեցված դիտափոխում
@@ -32188,6 +32282,7 @@ ca-xv:Cian
 cn:青色
 co:Cianu
 cz:Azurová
+de:Cyan
 el:Κυανό
 es:Cian
 et:Tsüaan
@@ -34686,6 +34781,10 @@ tw:刪除 %d 個註解
 uk:Видалити %d анотацій
 uz:%d ta izohni o'chirish
 vn:Xóa %d chú thích
+:Delete %d files from SumatraPDF Web?
+de:%d Dateien von SumatraPDF Web löschen?
+:Delete %s from SumatraPDF Web?
+de:%s von SumatraPDF Web löschen?
 :Delete Annotation
 af:Skrap Annotasie
 am:Ջնջել մեկնաբանությունը
@@ -35051,6 +35150,8 @@ tw:刪除檔案
 uk:Видалити файл
 uz:Faylni o'chirish
 vn:Xóa Tệp
+:Delete File And Open Next
+de:Datei löschen und nächste öffnen
 :Delete Local
 af:Vee plaaslik uit
 am:Ջնջել տեղականը
@@ -35270,6 +35371,8 @@ tw:從 PDF 刪除頁面
 uk:Видалити сторінки з PDF
 uz:PDF dan sahifalarni o'chirish
 vn:Xóa Trang Khỏi PDF
+:Delete Pages From PDF...
+de:Seiten aus PDF löschen …
 :Delete Pages from PDF...
 af:Skrap bladsye uit PDF...
 am:ከፒዲኤፍ ገጾችን ሰርዝ...
@@ -35489,6 +35592,8 @@ tw:從伺服器刪除
 uk:Видалити із сервера
 uz:Serverdan o'chirish
 vn:Xóa khỏi máy chủ
+:Delete sumatrapdfrestrict.ini?
+de:sumatrapdfrestrict.ini löschen?
 :Deleted %d cached comic book files, %d failed.
 af:Het %d kasgebergde strokiesboeklêers uitgevee, %d het misluk.
 am:%d የተከማቹ የኮሚክ መጽሃፍ ፋይሎች ተሰርዘዋል፣ %d አልተሳኩም።
@@ -39682,11 +39787,14 @@ vn:Kết thúc tài liệu
 ca:Retorn
 ca-xv:Retorn
 co:Entrée
+de:Eingabe
 es:Intro
 eu:Sartu
 fr:Entrée
 gl:Intro
 it:Invio
+:Enter a http:// or https:// URL
+de:Eine Adresse mit http:// oder https:// eingeben
 :Enter a positive length and a unit name.
 af:Voer 'n positiewe lengte en 'n eenheidnaam in.
 am:Մուտքագրեք դրական երկարություն և չափման միավորի անվանումը:
@@ -43639,6 +43747,8 @@ tw:從文件擷取文字
 uk:Витягти текст з документа
 uz:Hujjatdan matnni ajratib olish
 vn:Trích xuất văn bản từ tài liệu
+:Extract Text From Document...
+de:Text aus Dokument extrahieren …
 :Extract Text from Document...
 af:Onttrek teks uit dokument...
 am:ከሰነድ ጽሁፍ አውጣ...
@@ -44754,6 +44864,8 @@ tw:無法從 PDF 檔案中刪除頁面。
 uk:Не вдалося видалити сторінки з PDF-файлу.
 uz:PDF fayldan sahifalarni o'chirib bo'lmadi.
 vn:Không thể xóa trang khỏi tệp PDF.
+:Failed to delete sumatrapdfrestrict.ini.
+de:sumatrapdfrestrict.ini konnte nicht gelöscht werden.
 :Failed to delete uninstaller registry keys
 af:Kon nie deïnstalleerder registersleutels uitvee nie
 am:Հնարավոր չեղավ ջնջել Գրանցատեղիի բանալիները
@@ -45630,6 +45742,8 @@ tw:儲存圖片失敗
 uk:Не вдалося зберегти зображення
 uz:Rasmni saqlashda xatolik yuz berdi
 vn:Không thể lưu hình ảnh
+:Failed to save sumatrapdfrestrict.ini.
+de:sumatrapdfrestrict.ini konnte nicht gespeichert werden.
 :Failed to save the screenshot
 af:Kon nie die skermskoot stoor nie
 am:Չհաջողվեց պահպանել էկրանի պատկերը
@@ -49065,6 +49179,8 @@ tw:符合視窗大小
 uk:Підігнати до вікна
 uz:Oynaga moslashtirish
 vn:Vừa với cửa sổ
+:Fix Default App For Extension
+de:Dateizuordnung wiederherstellen
 :Flash:
 af:Flits:
 am:ፍላሽ:
@@ -49549,6 +49665,8 @@ tw:資料夾
 uk:Тека
 uz:Jild
 vn:Thư Mục
+:Follow Link With Keyboard
+de:Link mit der Tastatur öffnen
 :Follow Windows
 af:Volg Windows
 am:Հետևել Windows-ին
@@ -49692,6 +49810,7 @@ af:Font \"%s\" nie gevind nie, gebruik die verstekkfont
 am:Տառատեսակ \"%s\" չի գտնվել, օգտագործվում է լռելյայն տառատեսակը
 bn:ফন্ট \"%s\" পাওয়া যায়নি, ডিফল্ট ফন্ট ব্যবহার করা হচ্ছে
 cz:Písmo \"%s\" nebylo nalezeno, použije se výchozí písmo
+de:Schriftart \"%s\" nicht gefunden. Die Standardschrift wird verwendet.
 et:Fonti \"%s\" ei leitud, kasutatakse vaikimisi fonti
 fi:Fonttia \"%s\" ei löytynyt, käytetään oletusfonttia
 fo:Skrift \"%s\" ikki funnin, brúkar vanligu skriftina
@@ -49910,22 +50029,27 @@ tw:字型:
 uk:Шрифти
 uz:Shriftlar:
 vn:Font chữ
+:For all &PDF, DjVu and XPS files
+de:Für alle &PDF-, DjVu- und XPS-Dateien
 :For all &comic books
 br:Pra todas as &histórias em quadrinhos
 cn:适用于所有漫画书(&C)
 co:Per tutti i libri &comichi
+de:Für alle &Comics
 ja:すべてのコミック(&C)
 tw:適用於所有漫畫書(&C)
 :For all &ebooks
 br:Pra todos os &ebooks
 cn:适用于所有电子书(&E)
 co:Per tutti l’&ebooksPer tutti l'ebooks
+de:Für alle &E-Books
 ja:すべての電子書籍(&E)
 tw:適用於所有電子書(&E)
 :For all &images
 br:Pra todas as &imagens
 cn:适用于所有图像(&I)
 co:Per tutte e &fiure
+de:Für alle &Bilder
 ja:すべての画像(&I)
 tw:適用於所有圖片(&I)
 :Forget key
@@ -50294,6 +50418,7 @@ cn:第 %d / %d 帧
 co:Sequenza %d / %d
 cy:Ffrâm %d / %d
 cz:Snímek %d / %d
+de:Bild %d / %d
 dk:Ramme %d / %d
 el:Καρέ %d / %d
 es:Fotograma %d / %d
@@ -50898,6 +51023,7 @@ tl:I-F&ullscreen
 tw:全螢幕模式(&F)
 :G&rok Build...
 co:G&rok Build…
+de:G&rok Build …
 ja:Grok Build(&R)...
 tw:Grok Build(&R)...
 :GB
@@ -50973,6 +51099,8 @@ tw:GB
 uk:GB
 uz:GB
 vn:GB
+:Generate Table Of Contents
+de:Inhaltsverzeichnis erstellen
 :Getting font information...
 af:Kry lettertipe-inligting...
 am:የፊደል አይነት መረጃ በማግኘት ላይ...
@@ -51055,6 +51183,8 @@ it:Recupero info caratteri...
 nl:Lettertypen info opvragen...
 pl:Pobieranie informacji o czcionkach...
 sk:Získavajú sa informácie o písmach…
+:Go To Home Page
+de:Zur Startseite
 :Go to Favorite
 af:Gaan na Gunsteling
 am:Անցնել ընտրվածին
@@ -51494,6 +51624,7 @@ uk:Google Lens доступний лише для сторінок докуме�
 uz:Google Lens faqat hujjat sahifalari uchun mavjud.
 vn:Google Lens chỉ khả dụng cho các trang tài liệu.
 :Google Sc&holar
+de:Google Sc&holar
 ja:Google Scholar(&H)
 tw:Google 學術搜尋(&H)
 :Green
@@ -51790,6 +51921,7 @@ az:Grok Qurulması
 bn:গ্রক বিল্ড
 br:Build do Grok
 ca-xv:Compilació Grok
+de:Grok Build
 ga:Tógáil Grok
 hi:ग्रोक बिल्ड
 it:Compilazione Grok
@@ -51935,6 +52067,8 @@ tr:Grok sohbet
 tw:Grok 聊天
 uk:Grok чат
 vn:Trò chuyện Grok
+:Grok chat...
+de:Grok-Chat …
 :Group Color
 af:Groepkleur
 am:Խմբի գույն
@@ -53283,6 +53417,7 @@ cn:水平
 co:Orizontale
 cy:Llorweddol
 cz:Vodorovně
+de:Horizontal
 dk:Vandret
 el:Οριζόντια
 et:Horisontaalselt
@@ -53350,6 +53485,7 @@ cn:水平：
 co:Orizuntale :
 cy:Llorweddol:
 cz:Vodorovně:
+de:Horizontal:
 dk:Vandret:
 el:Οριζόντια:
 et:Horisontaalne:
@@ -54512,6 +54648,7 @@ ca-xv:Indi
 cn:靛蓝色
 co:Indacu
 cz:Indigová
+de:Indigo
 el:Ίντιγκο
 es:Índigo
 fa:نیلی
@@ -55284,6 +55421,8 @@ tw:請安裝 Grok Build 以使用此功能。
 uk:Встановіть Grok Build, щоб використовувати цю функцію.
 uz:Ushbu xususiyatdan foydalanish uchun Grok Build-ni o'rnating.
 vn:Cài đặt Grok Build để sử dụng tính năng này.
+:Install Pre-release Update
+de:Update für die Vorabversion installieren
 :Install SteadfastPDF
 de:SteadfastPDF installieren
 :Install SteadfastPDF in &folder:
@@ -55787,6 +55926,10 @@ tw:安裝...
 uk:Установити...
 uz:O‘rnatish...
 vn:Cài đặt...
+:Installation aborted: could not update %s (access denied; antivirus, Controlled Folder Access, or file ACL — already running as administrator).
+de:Installation abgebrochen. Der Zugriff auf %s wurde trotz Administratorrechten verweigert. Mögliche Ursachen sind der Virenschutz, der überwachte Ordnerzugriff oder die Dateiberechtigungen.
+:Installation aborted: could not update %s (access denied; try running as administrator).
+de:Installation abgebrochen. Der Zugriff auf %s wurde verweigert. Bitte das Installationsprogramm als Administrator ausführen.
 :Installation aborted: could not update %s (file in use).
 af:Installasie afgebreek: kon nie %s opdateer nie (lêer in gebruik).
 am:ጭነት ተቋርጧል፡ %s ማዘመን አልተቻለም (ፋይል በአጠቃቀም ላይ ነው)።
@@ -58387,6 +58530,8 @@ tw:限制為第 1-%d 頁：
 uk:Обмежити сторінками 1-%d:
 uz:1-%d sahifalargacha cheklash:
 vn:Giới hạn đến trang 1-%d:
+:Lin&k SumatraPDF Web...
+de:Mit SumatraPDF Web ver&knüpfen …
 :Line
 af:Lyn
 am:Գիծ
@@ -58837,6 +58982,7 @@ cn:链接
 co:Liame
 cy:Dolen
 cz:Odkaz
+de:Verknüpfung
 el:Σύνδεσμος
 es:Enlace
 eu:Esteka
@@ -58887,6 +59033,8 @@ tw:連結
 uk:Посилання
 uz:Havola
 vn:Liên kết
+:Link SumatraPDF Web
+de:Mit SumatraPDF Web verknüpfen
 :List Printers
 br:Listar Impressoras
 cn:列出打印机
@@ -59410,6 +59558,7 @@ vn:Khóa tài liệu sau khi ký (người ký cuối cùng)
 :Lock form &fields after signing
 br:Trancar os campos do &formulário após assinar
 co:Ammarchjunà i &campi di u furmulariu dopu a segnatura
+de:Formular&felder nach dem Signieren sperren
 ja:署名後にフォームフィールドをロック(&F)
 tw:簽署後鎖定表單欄位(&F)
 :Log in in the browser, then paste the API key here.
@@ -59850,6 +59999,8 @@ tw:使文件顏色跟隨主題...
 uk:Підлаштувати кольори документа під тему...
 uz:Hujjat ranglarini mavzuga moslashtirish...
 vn:Làm Màu Tài Liệu Theo Chủ Đề...
+:Make PDF From Images...
+de:PDF aus Bildern erstellen …
 :Make PDF from Images...
 af:Maak PDF van beelde...
 am:Ստեղծել PDF պատկերներից...
@@ -59925,6 +60076,8 @@ uz:Rasmlardan PDF yaratish...
 vn:Tạo PDF từ hình ảnh...
 :Make SteadfastPDF default app for:
 de:SteadfastPDF als Standard-App festlegen für:
+:Make SumatraPDF default app for:
+de:SteadfastPDF als Standardprogramm festlegen für:
 :Man&ga Mode
 am:Man&ga եղանակ
 ar:نمط Man&ga
@@ -61986,6 +62139,14 @@ tw:向右移動插入點
 uk:Перемістити курсор вправо
 uz:Kursorni o'ngga siljitish
 vn:Di chuyển con trỏ sang phải
+:Move Caret To Document End
+de:Cursor an das Dokumentende setzen
+:Move Caret To Document Start
+de:Cursor an den Dokumentanfang setzen
+:Move Caret To Line End
+de:Cursor an das Zeilenende setzen
+:Move Caret To Line Start
+de:Cursor an den Zeilenanfang setzen
 :Move Caret Up
 af:Skuif invoegmerker op
 am:Տեղափոխել կուրսորը վերև
@@ -62513,6 +62674,7 @@ cn:名称
 co:Nome
 cy:Enw
 cz:Název
+de:Name
 dk:Navn
 el:Όνομα
 es:Nombre
@@ -62731,6 +62893,7 @@ cn:名称：
 co:Nome :
 cy:Enw:
 cz:Název:
+de:Name:
 dk:Navn:
 el:Όνομα:
 es:Nombre:
@@ -63298,6 +63461,8 @@ tw:導航歷史記錄
 uk:Навігація історії
 uz:Tarixni ko'rib chiqish
 vn:Điều hướng Lịch sử
+:Navigate Table Of Contents
+de:Im Inhaltsverzeichnis navigieren
 :Navigate Tabs
 af:Navigeer Oortjies
 am:Նավարկել ներդիրները
@@ -65387,6 +65552,12 @@ tw:不是有效的安裝程式
 uk:Не є дійсним інсталятором
 uz:Yaroqli o'rnatuvchi emas
 vn:Không phải trình cài đặt hợp lệ
+:Not enough free disk space to copy SteadfastPDF.exe to the installation directory.\n\nFree up space on this drive and try again.
+de:Nicht genügend Speicherplatz, um SteadfastPDF.exe in den Installationsordner zu kopieren.\n\nBitte Speicherplatz auf diesem Laufwerk freigeben und erneut versuchen.
+:Not enough free disk space to install SteadfastPDF.\n\nRequired: about %d MB free\nAvailable: %d MB\n\nFree up space on this drive and try again.
+de:Nicht genügend Speicherplatz für die Installation von SteadfastPDF.\n\nErforderlich: etwa %d MB\nVerfügbar: %d MB\n\nBitte Speicherplatz auf diesem Laufwerk freigeben und erneut versuchen.
+:Not enough free disk space to write %s.\n\nFree up space on this drive and try again.
+de:Nicht genügend Speicherplatz zum Schreiben von %s.\n\nBitte Speicherplatz auf diesem Laufwerk freigeben und erneut versuchen.
 :Not processed
 af:Nie verwerk nie
 am:Չի մշակվել
@@ -66554,6 +66725,8 @@ tw:Office 文件
 uk:Офісні документи
 uz:Ofis hujjatlari
 vn:Tài liệu văn phòng
+:On SumatraPDF Web as %s
+de:Bei SumatraPDF Web angemeldet als %s
 :Opacity
 af:Deursigtigheid
 am:Անթափանցություն
@@ -67417,6 +67590,10 @@ tw:開啟內嵌的 PDF
 uk:Відкрити вкладений PDF
 uz:Ichki PDF faylini ochish
 vn:Mở PDF Đã Nhúng
+:Open File With SumatraPDF File Picker...
+de:Datei mit dem SteadfastPDF-Dateidialog öffnen …
+:Open File With Windows File Picker...
+de:Datei mit dem Windows-Dateidialog öffnen …
 :Open File Without History...
 af:Maak Lêer Oop Sonder Geskiedenis...
 am:Բացել ֆայլը առանց պատմության...
@@ -67919,11 +68096,14 @@ uk:Відкрити файл налаштувань
 uz:Sozlamalar Faylini Ochish
 vn:Mở Tệp Cài đặt
 :Open Time & language in Windows Settings to add a language.
+de:Zum Hinzufügen einer Sprache in den Windows-Einstellungen „Zeit & Sprache“ öffnen.
 id:Buka pengaturan Waktu & bahasa di Pengaturan Windows untuk menambahkan bahasa.
 my:Buka tetapan Masa & bahasa dalam Tetapan Windows untuk menambah bahasa.
 sq:Hap cilësimet e «Time & language» në Windows për të shtuar një gjuhë.
 ta:மொழியைச் சேர்க்க Windows அமைப்புகளில் நேரம் &amp; மொழி என்பதைத் திறக்கவும்.
 vn:Mở cài đặt Time & language trong Windows Settings để thêm ngôn ngữ.
+:Open Using &SumatraPDF File Picker...
+de:Mit dem &SteadfastPDF-Dateidialog öffnen …
 :Open Using &Windows File Picker...
 br:Abrir &usando o Seletor de Arquivos do Windows...
 co:Apre cù u selettore di schedariu di &Windows…
@@ -69215,10 +69395,12 @@ vn:Mở...
 :OpenAI Code&x...
 br:Códice do OpenA&I...
 co:OpenAI Code&x…
+de:OpenAI Code&x …
 ja:OpenAI Codex(&X)...
 tw:OpenAI Codex(&X)...
 :OpenAI Codex
 br:Códice do OpenAI
+de:OpenAI Codex
 :OpenAI Codex CLI must be installed for this functionality
 af:OpenAI Codex CLI moet geïnstalleer wees vir hierdie funksionaliteit
 am:ይህ ተግባር እንዲሰራ OpenAI Codex CLI መጫን አለበት
@@ -69467,6 +69649,7 @@ cn:橙色
 co:Aranciu
 cy:Oren
 cz:Oranžová
+de:Orange
 el:Πορτοκαλί
 es:Naranja
 et:Oranž
@@ -72122,8 +72305,10 @@ uz:Pauza qilingan
 vn:Đã tạm dừng
 :Paused \xC2\xB7 %s \xC2\xB7 %s
 br:Pausado \xC2\xB7 %s \xC2\xB7 %s
+de:Pause \xC2\xB7 %s \xC2\xB7 %s
 :Paused \xC2\xB7 %s \xC2\xB7 page %d of %d \xC2\xB7 %s
 br:Pausado \xC2\xB7 %s \xC2\xB7 página %d de %d \xC2\xB7 %s
+de:Pause \xC2\xB7 %s \xC2\xB7 Seite %d von %d \xC2\xB7 %s
 :Pictures
 af:Prente
 am:Պատկերներ
@@ -72926,6 +73111,10 @@ tw:放置線條註解。**Shift** 貼齊 45 度的倍數。**Esc** 取消。
 uk:Розміщення лінійної анотації. **Shift** для прив'язки до кратних 45 градусів. **Esc** для скасування.
 uz:Chiziq izohi qo'yish. 45 daraja ko'paytmalariga moslashtirish uchun **Shift**. Bekor qilish uchun **Esc**.
 vn:Đặt chú thích đường kẻ. **Shift** để bám vào bội số của 45 độ. **Esc** để hủy.
+:Place polyline annotation. **Double-click**, **right-click**, **Space**, or **Enter** to finish, **Ctrl+click** to close it. **Shift** to snap to multiples of 45 degrees. **Esc** to cancel.
+de:Linienzug zeichnen. Mit **Doppelklick**, **Rechtsklick**, **Leertaste** oder **Eingabetaste** beenden, mit **Strg+Klick** schließen. Mit **Umschalt** in 45-Grad-Schritten einrasten. **Esc** bricht ab.
+:Place rectangle annotation. Drag or click twice. **Shift** for a square. **Esc** to cancel.
+de:Rechteck durch Ziehen oder zwei Klicks zeichnen. **Umschalt** für ein Quadrat. **Esc** bricht ab.
 :Place stamp annotation. **Esc** to cancel.
 af:Plaas stempel-annotasie. **Esc** om te kanselleer.
 am:Տեղադրել կնիքի ծանոթագրություն: **Esc**՝ չեղարկելու համար:
@@ -73599,6 +73788,7 @@ ca-xv:Emergent:
 cn:弹出窗口：
 co:Finestrinu :
 cy:Llamlen:
+de:Einblendfenster:
 dk:Pop-up:
 el:Αναδυόμενο:
 es:Emergente:
@@ -74465,7 +74655,14 @@ uz:Mundarija orqali harakatlanish uchun (Kbd/%) bosing.
 vn:Nhấn (Kbd/%) để điều hướng qua mục lục.
 :Press (Kbd/&) to navigate via thumbnails.
 co:Appughjà nant’à (Kbd/&) per navigà trà e vignette.
+de:Mit (Kbd/&) lässt sich über die Miniaturansichten blättern.
 tw:按 (Kbd/&) 透過縮圖進行瀏覽。
+:Press (Kbd/(Key/CmdCommandPalette)) to open [command palette](CmdCommandPalette).
+de:Mit (Kbd/(Key/CmdCommandPalette)) öffnet sich die [Befehlspalette](CmdCommandPalette).
+:Press (Kbd/(Key/CmdToggleAutomaticallyScroll)) to [scroll automatically](Help/Scrolling-and-zooming#scroll-automatically).
+de:Mit (Kbd/(Key/CmdToggleAutomaticallyScroll)) beginnt der [automatische Bildlauf](Help/Scrolling-and-zooming#scroll-automatically).
+:Press (Kbd/=) to [change a setting](CmdQuickEditSettings) without opening Advanced Settings.
+de:Mit (Kbd/=) lässt sich [eine Einstellung ändern](CmdQuickEditSettings), ohne die erweiterten Einstellungen zu öffnen.
 :Press (Kbd/@) to quickly switch between tabs.
 af:Druk (Kbd/@) om vinnig tussen oortjies te wissel.
 am:Սեղմեք (Kbd/@)՝ ներդիրների միջև արագ անցնելու համար:
@@ -75127,6 +75324,7 @@ uk:Друкувати виділене...
 uz:Tanlanganni chop etish...
 vn:In vùng chọn...
 :Print each page at its &document page size (mixed sizes)
+de:Jede Seite im eigenen Format drucken (&Mischformate)
 ja:各ページを文書のページサイズで印刷 (混在サイズ) (&D)
 tw:以文件頁面大小列印每一頁（混合大小）(&D)
 :Print range
@@ -76200,6 +76398,8 @@ tw:快速編輯設定
 uk:Налаштування швидкого редагування
 uz:Tezkor tahrirlash sozlamalari
 vn:Cài đặt Chỉnh sửa Nhanh
+:Quit SumatraPDF
+de:SteadfastPDF beenden
 :R&esize
 br:R&edimensionar
 cn:调整尺寸(&E)
@@ -76224,6 +76424,7 @@ ja:復元(&E)
 :RGB:
 cn:RGB：
 co:RGB :
+de:RGB:
 eu:GBU:
 fr:RVB :
 tw:RGB：
@@ -76241,6 +76442,7 @@ cn:半径
 co:Ragiu
 cy:Radiws
 cz:Poloměr
+de:Radius
 el:Ακτίνα
 es:Radio
 et:Raadius
@@ -76418,6 +76620,8 @@ tw:朗讀
 uk:Читати вголос
 uz:Ovoz chiqarib o'qish
 vn:Đọc To
+:Read Aloud: Show In Toolbar
+de:Vorlesen in der Symbolleiste anzeigen
 :Read Columns
 af:Lees Kolomme
 am:Կարդալ սյունակները
@@ -76867,8 +77071,10 @@ uz:O'qish yo'nalishi:
 vn:Hướng đọc:
 :Reading \xC2\xB7 %s \xC2\xB7 %s
 br:Lendo \xC2\xB7 %s \xC2\xB7 %s
+de:Vorlesen \xC2\xB7 %s \xC2\xB7 %s
 :Reading \xC2\xB7 %s \xC2\xB7 page %d of %d \xC2\xB7 %s
 br:Lendo \xC2\xB7 %s \xC2\xB7 página %d de %d \xC2\xB7 %s
+de:Vorlesen \xC2\xB7 %s \xC2\xB7 Seite %d von %d \xC2\xB7 %s
 :Reading stopped
 af:Lees gestop
 am:Ընթերցումը կանգնեցված է
@@ -79182,6 +79388,8 @@ tw:從我的最愛中移除第 %d 章第 %d 頁
 uk:Видалити розділ %d сторінку %d з улюблених
 uz:%d-bob %d-sahifani sevimlilardan olib tashlash
 vn:Xóa chương %d trang %d khỏi mục yêu thích
+:Remove Deleted Files From History
+de:Gelöschte Dateien aus dem Verlauf entfernen
 :Remove Page %s from Favorites
 af:Verwyder bladsy %s uit gunstelinge
 am:Հեռացնել %s  էջը ընտրյալներից
@@ -80421,6 +80629,8 @@ tw:重新開啟上次關閉的內容
 uk:Відкрити останній закритий
 uz:Oxirgi yopilganni qayta ochish
 vn:Mở lại Lần Đóng Cuối
+:Replace %s on SumatraPDF Web?
+de:%s auf SumatraPDF Web ersetzen?
 :Replace %s with...
 af:Vervang %s met...
 am:Փոխարինել %s-ը...
@@ -81596,6 +81806,10 @@ tw:解析度單位：
 uk:Одиниця роздільної здатності:
 uz:O'lchov birligi:
 vn:Đơn vị độ phân giải:
+:Restart SumatraPDF after changing TESSDATA_PREFIX.
+de:Nach einer Änderung von TESSDATA_PREFIX SteadfastPDF neu starten.
+:Restart SumatraPDF after changing the Python installation.
+de:Nach einer Änderung der Python-Installation SteadfastPDF neu starten.
 :Restore
 af:Herstel
 am:መልስ
@@ -82265,6 +82479,7 @@ ca-xv:Multimèdia enriquit
 cn:富媒体
 cy:Cyfryngau Cyfoethog
 cz:Multimédia
+de:Multimedia
 el:Εμπλουτισμένα μέσα
 eu:Multimedia Aberatsa
 fa:رسانه غنی
@@ -82469,6 +82684,8 @@ tw:順時鐘旋轉(&R)
 uk:Повернути за годинниковою стрілкою
 uz:O‘ngga burish
 vn:Quay &Phải
+:Rotate &wide pages to fit the paper
+de:Seiten im &Querformat passend zum Papier drehen
 :Rotate Left
 af:Roteer Links
 am:Պտտել ձախ
@@ -82766,6 +82983,7 @@ bn:ঘোরানো হয়েছে %d\xC2\xB0
 br:Rotacionado %d\xC2\xB0
 co:Giratu da %d\xC2\xB0
 cz:Otočeno %d\xC2\xB0
+de:Um %d\xC2\xB0 gedreht
 es:Rotado %d\xC2\xB0
 et:Pööratud %d\xC2\xB0
 fa:چرخانده شده %d\xC2\xB0
@@ -83191,10 +83409,12 @@ vn:Lệch
 :S&tretch pages to fill paper
 br:E&sticar as páginas pra preencher o papel
 co:Stin&zà e pagine per riempie a carta
+de:Seiten auf Blattgröße &strecken
 ja:用紙に合わせてページを拡大(&T)
 tw:延展頁面以填滿紙張(&T)
 :SHA-1:
 co:SHA-1 :
+de:SHA-1:
 fr:SHA-1 :
 :SVG documents
 af:SVG-dokumente
@@ -83500,6 +83720,8 @@ nl:Sla Notaties op in nieuwe PDF
 pl:Zapisz adnotacje w nowym pliku PDF
 sk:Uložiť anotácie do nového súboru PDF
 tw:將註解儲存至新的 PDF 檔案
+:Save Annotations to a new PDF...
+de:Anmerkungen in neuer PDF-Datei speichern …
 :Save Annotations to existing PDF
 am:Պահել ծանոթագրությունը առկա PDF-ում
 ar:حفظ التوضيحات في ملف PDF الحالي
@@ -83626,6 +83848,8 @@ tw:另存為
 uk:Зберегти як
 uz:Quyidagicha saqlash
 vn:Lưu thành
+:Save As Image...
+de:Als Bild speichern …
 :Save As...
 af:Stoor As...
 am:Պահել որպես
@@ -88449,6 +88673,8 @@ tw:選擇目前頁面
 uk:Вибрати поточну сторінку
 uz:Joriy sahifani tanlash
 vn:Chọn trang hiện tại
+:Select Text With Keyboard
+de:Text mit der Tastatur auswählen
 :Select all
 af:Kies alles
 am:Ընտրել բոլորը
@@ -89621,6 +89847,8 @@ tw:傳送選取範圍失敗 (錯誤 %d)
 uk:Помилка надсилання виділення (помилка %d)
 uz:Tanlovni yuborish muvaffaqiyatsiz tugadi (xato %d)
 vn:Gửi lựa chọn thất bại (lỗi %d)
+:Sending selection failed: the server doesn't accept requests from web pages (CORS). Use Method = POST-VIA-BROWSER
+de:Die Auswahl konnte nicht gesendet werden. Der Server lehnt Anfragen von Webseiten ab (CORS). Bitte Method = POST-VIA-BROWSER verwenden.
 :Sent selection (HTTP %d)
 af:Seleksie gestuur (HTTP %d)
 am:Ընտրությունը ուղարկված է (HTTP %d)
@@ -89849,6 +90077,7 @@ ca-xv:Servidor
 cn:服务器
 co:Servitore
 cy:Gweinydd
+de:Server
 el:Διακομιστής
 es:Servidor
 eu:Zerbitzaria
@@ -89902,6 +90131,7 @@ ca-xv:Servidor ≠
 cn:服务器 ≠
 co:Servitore ≠
 cy:Gweinydd ≠
+de:Server ≠
 el:Διακομιστής ≠
 es:Servidor ≠
 eu:Zerbitzaria ≠
@@ -90707,6 +90937,7 @@ vn:Hiện chỉ dấu sách
 :Show &DN
 br:Mostrar &DN
 co:Affissà &DN
+de:&DN anzeigen
 ja:DN を表示(&D)
 tw:顯示 DN(&D)
 :Show &Favorites
@@ -90917,11 +91148,13 @@ vn:Hiện thanh công cụ
 :Show &labels
 br:Mostrar &rótulos
 co:Affissà l’&etichette
+de:B&eschriftungen anzeigen
 ja:ラベルを表示(&L)
 tw:顯示標籤(&L)
 :Show &name
 br:Mostrar &nome
 co:Affissà u &nome
+de:&Namen anzeigen
 ja:名前を表示(&N)
 tw:顯示名稱(&N)
 :Show Annotations
@@ -92430,6 +92663,7 @@ vn:Hiển thị tác giả, ngày và toàn bộ nhận xét
 :Show da&te
 br:Mostrar da&ta
 co:Affissà a da&ta
+de:D&atum anzeigen
 ja:日付を表示(&T)
 tw:顯示日期(&T)
 :Show frequently read
@@ -92891,6 +93125,7 @@ uz:Papkada ko‘rsatish
 :Show name as &graphic
 br:Mostrar o nome como &gráfico
 co:Affissà u nome tale un &graficu
+de:Namen als Graf&ik anzeigen
 ja:名前をグラフィックとして表示(&G)
 tw:以圖形顯示名稱(&G)
 :Show the &bookmarks sidebar when available
@@ -93044,6 +93279,7 @@ sk:Prispôsobiť veľkosť
 :Si&gn with Image
 br:Lo&gar com imagem
 co:&Firmà cù ua fiura
+de:Mit Bild si&gnieren
 ja:画像で署名(&G)
 tw:使用圖片簽名(&G)
 :Sign
@@ -93265,6 +93501,8 @@ tw:簽署文件...
 uk:Підписати документ...
 uz:Hujjatni imzolash...
 vn:Ký Tài liệu...
+:Sign With Image
+de:Mit Bild signieren
 :Sign with Image
 af:Teken met beeld
 am:Ստորագրել պատկերով
@@ -93413,6 +93651,7 @@ vn:Chữ ký
 :Signature &type:
 br:Tipo de &assinatura:
 co:&Tipu di segnatura :
+de:Signatur&typ:
 ja:署名の種類(&T):
 tw:簽名類型：(&T)
 :Signature Panel
@@ -94919,6 +95158,8 @@ tw:抱歉，這不應該發生的！\n\n如果您想要協助我們修正這個�
 uk:Вибачте, але це не мало статись!\n\nНатисніть "Скасувати", якщо ви бажаєте допомогти нам виправити причину збою.
 uz:Kutilmagan voqea sodir bo'ldi.\n\nUshbu nosozlikni tuzatish uchun bizga yordam bermoqchi bo'lsaniz 'Bekor qilish' tugmasini bosing.
 vn:Xin lỗi, điều đó không nên xảy ra!\n\nVui lòng bấm 'Cancel', nếu bạn muốn giúp chúng tôi sửa chữa lý do của trường hợp lỗi này.
+:Sort Favorites By Name
+de:Favoriten nach Namen sortieren
 :Sort by Name
 af:Sorteer volgens naam
 am:በስም ደርድር
@@ -95008,6 +95249,7 @@ cn:声音
 co:Sonu
 cy:Sain
 cz:Zvuk
+de:Ton
 dk:Lyd
 el:Ήχος
 es:Sonido
@@ -95719,6 +95961,10 @@ tw:開始自動捲動
 uk:Почати автопрокручування
 uz:Avto-aylantrishni boshlash
 vn:Bắt đầu tự động cuộn
+:Start Reading From Cursor Position
+de:Ab Cursorposition vorlesen
+:Start Reading From Top
+de:Von oben vorlesen
 :Start Reading Selection
 af:Begin lees seleksie
 am:የተመረጠውን ማንበብ ጀምር
@@ -96007,12 +96253,24 @@ uz:SumatraPDF ishga tushirish
 vn:Mở SumatraPDF
 :SteadfastPDF %s Installer
 de:SteadfastPDF %s installieren
+:SteadfastPDF %s Uninstaller
+de:SteadfastPDF %s deinstallieren
 :SteadfastPDF &website
 de:SteadfastPDF-&Website
 :SteadfastPDF Update
 de:SteadfastPDF-Update
+:SteadfastPDF cannot create files in its installation folder.
+de:SteadfastPDF kann im Installationsordner keine Dateien anlegen.
+:SteadfastPDF crashed
+de:SteadfastPDF ist abgestürzt
+:SteadfastPDF crashed.\n\nPress 'Cancel' to see how to report the crash.
+de:SteadfastPDF ist abgestürzt.\n\n„Abbrechen“ zeigt Hinweise zum Melden des Absturzes an.
+:SteadfastPDF has been uninstalled.
+de:SteadfastPDF wurde deinstalliert.
 :SteadfastPDF installation log
 de:Installationsprotokoll von SteadfastPDF
+:SteadfastPDF installation not found.
+de:Keine Installation von SteadfastPDF gefunden.
 :SteadfastPDF is already the default for its registered file types.
 de:SteadfastPDF ist bereits die Standard-App für seine registrierten Dateitypen.
 :SteadfastPDF on GitHub
@@ -96650,6 +96908,10 @@ tw:SumatraPDF %s 解除安裝程式
 uk:Деінсталятор SumatraPDF %s
 uz:SumatraPDF %s o'chirish dasturi
 vn:Bộ gỡ cài đặt %s SumatraPDF
+:SumatraPDF - Show Printers
+de:SteadfastPDF – Drucker anzeigen
+:SumatraPDF File Picker
+de:SteadfastPDF-Dateidialog
 :SumatraPDF Options
 am:Ընտրանքներ
 ar:خيارات SumatraPDF
@@ -96782,6 +97044,8 @@ tw:SumatraPDF 更新
 uk:Оновлення SumatraPDF
 uz:SumatraPDF yangilash
 vn:Cập nhật SumatraPDF
+:SumatraPDF Web...
+de:SumatraPDF Web …
 :SumatraPDF contributors
 de:Mitwirkende an SumatraPDF
 :SumatraPDF crashed
@@ -96980,10 +97244,14 @@ tw:未找到 SumatraPDF 安裝。
 uk:Встановлений SumatraPDF не було знайдено.
 uz:SumatraPDF o'rnatilganligi topilmadi.
 vn:Không tìm thấy gói cài đặt SumatraPDF.
+:SumatraPDF is already the default for its registered file types.
+de:SteadfastPDF ist bereits das Standardprogramm für alle zugeordneten Dateitypen.
 :SumatraPDF manual
 de:SumatraPDF-Handbuch
 :SumatraPDF manual on website
 de:SumatraPDF-Handbuch im Web
+:SumatraPDF may have crashed while processing one of these files. If you send the file to the SumatraPDF developer, we might be able to fix the crash. Only the SumatraPDF developer can access the files.
+de:SteadfastPDF ist möglicherweise beim Verarbeiten einer dieser Dateien abgestürzt. Die Datei kann dem Entwickler von SteadfastPDF helfen, die Ursache zu finden und den Fehler zu beheben. Nur der Entwickler hat Zugriff auf die übermittelten Dateien.
 :SumatraPDF project
 de:SumatraPDF-Projekt
 :Support
@@ -98709,6 +98977,8 @@ tw:該檔案名稱無法上傳。
 uk:Цей файл не може бути вивантажений.
 uz:Ushbu fayl nomini yuklash mumkin emas.
 vn:Tên tệp đó không thể tải lên.
+:That is not a SumatraPDF Web API key.
+de:Dies ist kein API-Schlüssel für SumatraPDF Web.
 :That key was rejected. Create a new key on the website and paste it again.
 af:Daardie sleutel is verwerp. Skep 'n nuwe sleutel op die webwerf en plak dit weer.
 am:Այդ բանալին մերժվեց: Կայքում ստեղծեք նոր բանալի և նորից տեղադրեք այն:
@@ -101109,6 +101379,12 @@ tw:此文件想要傳送電子郵件:\n%s\n\n是否開啟您的電子郵件程�
 uk:Цей документ хоче надіслати електронний лист:\n%s\n\nВідкрити вашу поштову програму?
 uz:Bu hujjat elektron xat yubormoqchi:\n%s\n\nElektron pochta dasturingiz ochilsinmi?
 vn:Tài liệu này muốn gửi một e-mail:\n%s\n\nMở chương trình e-mail của bạn?
+:This file is over 50 MiB. SumatraPDF will not download it.
+de:Die Datei ist größer als 50 MiB. SteadfastPDF lädt sie nicht herunter.
+:This file is over 50 MiB. SumatraPDF will not upload it. The website still accepts files up to 200 MiB.
+de:Die Datei ist größer als 50 MiB. SteadfastPDF lädt sie nicht hoch. Auf der Website sind Dateien bis 200 MiB zulässig.
+:This is a copy. Edits stay on this computer until you upload again. Save does not update SumatraPDF Web.
+de:Dies ist eine Kopie. Änderungen bleiben bis zum erneuten Hochladen auf diesem Rechner. Beim Speichern wird die Datei auf SumatraPDF Web nicht aktualisiert.
 :This page already has selectable text.
 af:Hierdie bladsy het reeds kiesbare teks.
 am:Այս էջն արդեն ունի ընտրելի տեքստ։
@@ -104304,6 +104580,8 @@ tw:切換側邊欄
 uk:Показати/приховати бічну панель
 uz:Yon panelni almashtirish
 vn:Bật/tắt thanh bên
+:Toggle Sidebar Auto-hide
+de:Automatisches Ausblenden der Seitenleiste umschalten
 :Toggle Smooth Scroll
 br:Ativar/Desativar a Rolagem Suave
 cn:开启/关闭平滑滚动
@@ -106596,6 +106874,8 @@ tw:陷阱網
 vn:Lưới Bẫy
 :Tri&m
 de:&Zuschneiden
+:Trim Pages To Selection
+de:Ansicht auf Auswahl zuschneiden
 :Trim Pages to Selection
 af:Snoei bladsye tot keuse
 am:Կտրել էջերը ընտրությանը
@@ -106894,6 +107174,7 @@ br:Carta dos EUA
 ca:Carta (EUA)
 ca-xv:Carta dels EUA
 cn:美国信纸
+de:US Letter
 fa:لتر آمریکا (US Letter)
 gl:Carta (EUA)
 hi:US लेटर
@@ -107216,6 +107497,8 @@ tw:取消分頁群組
 uk:Розгрупувати вкладки
 uz:Varaqlar guruhini bekor qilish
 vn:Bỏ nhóm các tab
+:Uninstall SteadfastPDF
+de:SteadfastPDF deinstallieren
 :Uninstall SumatraPDF
 am:Ջնջել SumatraPDF-ը
 ar:إزالة SumatraPDF
@@ -108856,6 +109139,8 @@ tw:上傳
 uk:Завантажити
 uz:Yuklash
 vn:Tải lên
+:Upload %d files to SumatraPDF Web? Existing files with the same name will be replaced.
+de:%d Dateien auf SumatraPDF Web hochladen? Vorhandene Dateien gleichen Namens werden ersetzt.
 :Upload %s? If that name already exists on the server, it is replaced.
 af:Laai %s op? As daardie naam reeds op die bediener bestaan, word dit vervang.
 am:Վերբեռնե՞լ %s: Եթե այդ անունը արդեն գոյություն ունի սերվերում, այն կփոխարինվի:
@@ -109653,6 +109938,8 @@ tw:使用新名稱
 uk:Використовувати нові назви
 uz:Yangi nomlardan foydalanish
 vn:Sử dụng tên mới
+:Use SumatraPDF File Picker
+de:SteadfastPDF-Dateidialog verwenden
 :Use Tesseract for additional languages.
 af:Gebruik Tesseract vir bykomende tale.
 am:Լրացուցիչ լեզուների համար օգտագործեք Tesseract-ը։
@@ -110443,6 +110730,8 @@ tw:檢視
 uk:Вигляд
 uz:Ko'rish
 vn:Hiển thị
+:View As Hex
+de:Als Hexdump anzeigen
 :View Certificate...
 af:Bekyk Sertifikaat...
 am:Դիտել վկայականը...
@@ -110900,6 +111189,7 @@ vn:Trang chủ
 :Visual Search with Google &Lens
 br:&Busca Visual com o Google Lens
 co:Ricerca visuale cù Google &Lens
+de:Bildersuche mit Google &Lens
 ja:Google Lens でビジュアル検索(&L)
 tw:使用 Google Lens 進行視覺搜尋(&L)
 :Voice
@@ -111278,6 +111568,7 @@ ca:Giny
 ca-xv:Giny
 cn:小部件
 cy:Teclyn
+de:Formularfeld
 el:Γραφικό Στοιχείο
 et:Vidin
 eu:Trepeta
@@ -112111,6 +112402,62 @@ tw:是
 uk:Так
 uz:Ha
 vn:Có
+:You can [bookmark pages as favorites](Help/Managing-favorites).
+de:Einzelne Seiten lassen sich [als Favoriten speichern](Help/Managing-favorites).
+:You can [browse files in the current folder](CmdNavigateFilesInFolder). [Learn more](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+de:Die [Dateien im aktuellen Ordner](CmdNavigateFilesInFolder) lassen sich durchblättern. [Mehr erfahren](Help/Scrolling-and-zooming#browse-files-in-the-folder)
+:You can [chat with AI about a document](Help/AI-Chat-with-document).
+de:Im [KI-Chat](Help/AI-Chat-with-document) lassen sich Fragen zum Dokument stellen.
+:You can [customize keyboard shortcuts](Help/Customize-keyboard-shortcuts).
+de:Die [Tastenkürzel lassen sich anpassen](Help/Customize-keyboard-shortcuts).
+:You can [customize scrollbar](CmdChangeScrollbar).
+de:Die [Bildlaufleiste lässt sich anpassen](CmdChangeScrollbar).
+:You can [customize theme colors](Help/Customize-theme-colors).
+de:Das [Farbschema lässt sich anpassen](Help/Customize-theme-colors).
+:You can [customize toolbar](Help/Customize-toolbar).
+de:Die [Symbolleiste lässt sich anpassen](Help/Customize-toolbar).
+:You can [edit PDF annotations](Help/Editing-annotations).
+de:[Anmerkungen in PDF-Dateien](Help/Editing-annotations) lassen sich bearbeiten.
+:You can [extract text from PDF file](Help/Tool-x-extract-text-from-pdf).
+de:Aus einer PDF-Datei lässt sich [Text extrahieren](Help/Tool-x-extract-text-from-pdf).
+:You can [fill PDF forms](Help/Fill-PDF-forms).
+de:[PDF-Formulare](Help/Fill-PDF-forms) lassen sich direkt ausfüllen.
+:You can [have documents read aloud](Help/Read-Aloud).
+de:SteadfastPDF kann [Dokumente vorlesen](Help/Read-Aloud).
+:You can [merge PDFs](Help/Merge-PDFs) and [reorder pages](Help/Reorder-PDF-pages).
+de:Es lassen sich [PDF-Dateien zusammenführen](Help/Merge-PDFs) und [Seiten neu anordnen](Help/Reorder-PDF-pages).
+:You can [paste an image from the clipboard](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard).
+de:Ein [Bild aus der Zwischenablage](Help/Add-an-image-to-a-PDF#insert-an-image-from-the-clipboard) lässt sich direkt einfügen.
+:You can [present a PDF](Help/Present-a-PDF) full screen.
+de:Eine PDF-Datei lässt sich [im Vollbild vorführen](Help/Present-a-PDF).
+:You can [print selected pages](Help/Print-selected-pages).
+de:Es lassen sich auch nur [ausgewählte Seiten drucken](Help/Print-selected-pages).
+:You can [read comics and manga](Help/Comics-and-manga) right to left.
+de:[Comics und Manga](Help/Comics-and-manga) lassen sich von rechts nach links lesen.
+:You can [redact a PDF](Help/Redact-a-PDF).
+de:In PDF-Dateien lassen sich [vertrauliche Inhalte schwärzen](Help/Redact-a-PDF).
+:You can [save a page region as an image](Help/Save-page-region-as-image).
+de:Ein [Seitenausschnitt](Help/Save-page-region-as-image) lässt sich als Bild speichern.
+:You can [sign a PDF](Help/Sign-a-PDF).
+de:PDF-Dateien lassen sich [digital signieren](Help/Sign-a-PDF).
+:You can [split a PDF](Help/Split-a-PDF).
+de:Eine PDF-Datei lässt sich [aufteilen](Help/Split-a-PDF).
+:You can [toggle menu bar](CmdToggleMenuBar) with (Kbd/(Key/CmdToggleMenuBar)).
+de:Die [Menüleiste](CmdToggleMenuBar) lässt sich mit (Kbd/(Key/CmdToggleMenuBar)) ein- und ausblenden.
+:You can [toggle toolbar](CmdToggleToolbar) with (Kbd/(Key/CmdToggleToolbar)).
+de:Die [Symbolleiste](CmdToggleToolbar) lässt sich mit (Kbd/(Key/CmdToggleToolbar)) ein- und ausblenden.
+:You can [translate selected text](Help/Customize-search-translation-services#search-or-translate-the-selection).
+de:Ausgewählter Text lässt sich [übersetzen](Help/Customize-search-translation-services#search-or-translate-the-selection).
+:You can [use SumatraPDF with LaTeX](Help/LaTeX-integration) for forward and inverse search.
+de:[SteadfastPDF und LaTeX](Help/LaTeX-integration) unterstützen die Vorwärts- und Rückwärtssuche.
+:You can [zoom to fit the page content](Help/Scrolling-and-zooming#fit-the-page-content).
+de:Die Ansicht lässt sich [an den Seiteninhalt anpassen](Help/Scrolling-and-zooming#fit-the-page-content).
+:You can enable [citation preview on hover](Help/Citation-hover-preview).
+de:Die [Zitatvorschau beim Überfahren mit der Maus](Help/Citation-hover-preview) lässt sich einschalten.
+:You can keep your place with the [reading bar](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar).
+de:Der [Lesebalken](Help/Scrolling-and-zooming#keep-your-place-with-a-reading-bar) hilft, die Zeile im Blick zu behalten.
+:You can overlay a [page grid](Help/Scrolling-and-zooming#overlay-a-page-grid) for measurement and calligraphy.
+de:Zum Messen und für Kalligrafie lässt sich ein [Seitenraster einblenden](Help/Scrolling-and-zooming#overlay-a-page-grid).
 :You have the latest version.
 af:Jy Het Die Nuutste Uitgawe.
 am:Սա վերջին տարբերակն է։
@@ -112314,6 +112661,8 @@ tw:您目前的版本是 '%s'，可用版本為 '%s'。\n您要安裝新版本�
 uk:У вас встановлено версію '%s', а доступна версія '%s'.\nБажаєте встановити нову версію?
 uz:Sizda '%s' versiyasi mavjud va '%s' versiyasi yuklab olish uchun tayyor.\nYangi versiyani o'rnatmoqchimisiz?
 vn:Bạn đang có phiên bản '%s' và phiên bản '%s' đã có sẵn.\nBạn có muốn cài đặt phiên bản mới không?
+:You're installing 32-bit SteadfastPDF on 64-bit OS.\nWould you like to download\n64-bit version?
+de:Installation der 32-Bit-Ausgabe von SteadfastPDF auf einem 64-Bit-System.\nStattdessen die 64-Bit-Ausgabe\nherunterladen?
 :You're installing 32-bit SumatraPDF on 64-bit OS.\nWould you like to download\n64-bit version?
 am:Դուք տեադրում եք SumatraPDF-ի 32 բիթային տարբերակը 64 բիթային OS-ում:\nՑանկանո՞ւմ եք ներբեռնել\n64 բիթային տարբերակը:
 ar:أنت تثبّت القارئ SumatraPDF‏ 32-بت على نظام تشغيلي 64-بت.\nأتودّ تحميل\nإصدار 64-بت؟
@@ -114341,6 +114690,8 @@ tw:\\n 會換行。${date}、${time} 和 ${user} 會在蓋上印章時填入。
 uk:\\n починає новий рядок. ${date}, ${time} і ${user} підставляються під час розміщення штампа.
 uz:\\n yangi qatorni boshlaydi. ${date}, ${time} va ${user} shtamp qo'yilganda to'ldiriladi.
 vn:\\n bắt đầu một dòng mới. ${date}, ${time} và ${user} sẽ được điền khi con dấu được đặt.
+:\xE2\x86\x91\xE2\x86\x93 speed \xC2\xB7 0-9 \xC2\xB7 \xE2\x88\x92 reverse \xC2\xB7 Space pause \xC2\xB7 Esc stop
+de:\xE2\x86\x91\xE2\x86\x93 Tempo \xC2\xB7 0–9 \xC2\xB7 \xE2\x88\x92 umkehren \xC2\xB7 Leertaste Pause \xC2\xB7 Esc Ende
 :\xe2\x86\x90 Remove
 af:\xe2\x86\x90 Verwyder
 am:\xe2\x86\x90 Հեռացնել
