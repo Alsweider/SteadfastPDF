@@ -14,7 +14,7 @@ import { killAndWait, launchControlled, sendCommand } from "./win-automation.ts"
 async function testHomeTitle(): Promise<void> {
   const pdf = tmpPath("issue-6367.pdf");
   writeFileSync(pdf, makeTextPdf("issue 6367"));
-  const { proc, client, frame } = await launchControlled([pdf]);
+  const { proc, client, frame } = await launchControlled(["-lang", "en", pdf]);
   try {
     await client.waitForRenderIdle();
     await pollUntil(
@@ -23,7 +23,7 @@ async function testHomeTitle(): Promise<void> {
       { error: (t) => `issue-6367: document title missing: '${t}'` },
     );
     sendCommand(frame, cmdId("CmdGoToHomePage"));
-    const want = "Home - SumatraPDF";
+    const want = "Home - SteadfastPDF";
     await pollUntil(
       () => getWindowText(frame),
       (t) => t === want,
