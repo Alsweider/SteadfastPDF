@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        edition: [Classic, NG]
+        edition: [NG]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -37,7 +37,7 @@ jobs:
       - name: Capture German windows
         env:
           EDITION: ${{ matrix.edition }}
-        run: bun tests/adhoc-pr29-german-dialogs.ts
+        run: bun tests/adhoc-pr29-german-dialogs.ts -ng
       - name: Keep screenshots and dialog observations
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

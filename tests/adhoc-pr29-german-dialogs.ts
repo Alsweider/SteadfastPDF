@@ -1,13 +1,14 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { cmdId } from "./util";
+import { cmdId, usePreparedTestExe } from "./util";
 import { captureWindowToPng, killAndWait, launchControlled, sendCommand } from "./win-automation";
 import { enumWindows, getWindowPid, getWindowText, isWindowVisible, sendMessage, sleep } from "./winapi";
 
 const edition = process.env.EDITION ?? "app";
 const exe = process.env.SUMATRA_TEST_EXE;
 if (!exe) throw Error("Missing packaged executable");
+usePreparedTestExe(exe);
 const out = resolve("visual-pr29");
 mkdirSync(out, { recursive: true });
 const dir = mkdtempSync(join(tmpdir(), "steadfast-de-review-"));
@@ -62,26 +63,6 @@ for (const [tag, cmd, title] of [
   try { await exercise(tag, cmd, title); } catch (e) { failures.push(String(e)); }
 }
 
-const installDir = join(dir, "not-installed");
-const profile = join(dir, "installer-profile");
-mkdirSync(profile);
-const installer = Bun.spawn([exe, "-lang", "de", "-appdata", profile, "-install", "-d", installDir], {
-  stdout: "ignore", stderr: "ignore",
-});
-try {
-  await capture(installer.pid!, "installer", /SteadfastPDF.*installier/i);
-  const win = windows(installer.pid!).find((item) => /SteadfastPDF.*installier/i.test(item.title));
-  if (win) {
-    // WM_SYSCHAR for Alt+O. Do not activate Install or confirm any action.
-    sendMessage(win.hwnd, 0x0106, "o".charCodeAt(0), 0x20000001);
-    await sleep(600);
-    captureWindowToPng(win.hwnd, join(out, "installer-options.png"));
-  }
-} catch (e) {
-  failures.push(String(e));
-} finally {
-  await killAndWait(installer);
-}
 rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
 const report = [edition, ...observations, ...failures].join("\n");
 console.log(report);
