@@ -62,14 +62,20 @@ async function openAtZoom(
   pdf: string,
   zoomLevels: string,
   zoom: string,
-  nZoomIn = 0,
-  needPixels = false,
+  { nZoomIn = 0, needPixels = false, fixedLevels = false } = {},
 ): Promise<Result> {
   const appdata = tmpPath("issue-1195-appdata");
   rmSync(appdata, { recursive: true, force: true });
   mkdirSync(appdata, { recursive: true });
   const settingsPath = join(appdata, "SumatraPDF-settings.txt");
-  const settings = ["RestoreSession = false", "ReuseInstance = false", "CheckForUpdates = false", zoomLevels, ""];
+  const settings = [
+    "RestoreSession = false",
+    "ReuseInstance = false",
+    "CheckForUpdates = false",
+    ...(fixedLevels ? ["ZoomIncrement = 0"] : []),
+    zoomLevels,
+    "",
+  ];
   writeFileSync(settingsPath, settings.join("\n"));
 
   // no -for-testing: this test reads the zoom the app writes into settings.
@@ -135,15 +141,21 @@ export async function testit(): Promise<void> {
   writeFileSync(longDoc, makePdf(400, 0.5), "latin1");
 
   // without custom zoom levels, 6400% is still the limit
-  const std = await openAtZoom(onePage, "", "25600", 0, true);
+  const std = await openAtZoom(onePage, "", "25600", { needPixels: true });
   if (Math.round(std.zoom) !== 6400) {
     throw new Error(`expected the zoom to be capped at 6400% by default, got ${std.zoom}%`);
   }
 
-  // the levels documented as "the built-in ones, written out" must really be them:
-  // zooming in from 3200% has to land on the same level either way
-  const builtinStep = await openAtZoom(onePage, "", "3200", 1);
-  const documentedStep = await openAtZoom(onePage, DEFAULT_LEVELS, "3200", 1);
+  // SteadfastPDF defaults to relative 10% zoom steps.
+  const defaultStep = await openAtZoom(onePage, "", "3200", { nZoomIn: 1 });
+  if (Math.round(defaultStep.zoom) !== 3520) {
+    throw new Error(`expected the default 10% zoom step to take 3200% to 3520%, got ${defaultStep.zoom}%`);
+  }
+
+  // With relative steps disabled, the documented levels must match the built-in ones.
+  const fixedStep = { nZoomIn: 1, fixedLevels: true };
+  const builtinStep = await openAtZoom(onePage, "", "3200", fixedStep);
+  const documentedStep = await openAtZoom(onePage, DEFAULT_LEVELS, "3200", fixedStep);
   if (Math.round(builtinStep.zoom) !== 4800 || documentedStep.zoom !== builtinStep.zoom) {
     throw new Error(
       `the documented default ZoomLevels don't reproduce the built-in ones: zooming in from ` +
@@ -152,7 +164,7 @@ export async function testit(): Promise<void> {
   }
 
   // listing higher levels raises it - and the page really is four times as large
-  const raised = await openAtZoom(onePage, LEVELS_50000, "25600", 0, true);
+  const raised = await openAtZoom(onePage, LEVELS_50000, "25600", { needPixels: true });
   if (Math.round(raised.zoom) !== 25600) {
     throw new Error(`expected ZoomLevels up to 50000 to allow 25600%, got ${raised.zoom}%`);
   }
@@ -165,7 +177,7 @@ export async function testit(): Promise<void> {
   }
 
   // zooming in steps through the levels above 6400% like any other
-  const steps = await openAtZoom(onePage, LEVELS_50000, "6400", 2);
+  const steps = await openAtZoom(onePage, LEVELS_50000, "6400", { nZoomIn: 2, fixedLevels: true });
   if (Math.round(steps.zoom) !== 25600) {
     throw new Error(`expected two zoom-in steps from 6400% to reach 25600%, got ${steps.zoom}%`);
   }
@@ -187,6 +199,7 @@ export async function testit(): Promise<void> {
   console.log(
     `  default limit ${std.zoom}%, with custom ZoomLevels ${raised.zoom}% (${ratio.toFixed(1)}x the pixels) ✓`,
   );
+  console.log(`  the default 10% step takes 3200% to ${defaultStep.zoom}% ✓`);
   console.log(`  the documented default ZoomLevels step like the built-in ones (3200% -> ${documentedStep.zoom}%) ✓`);
   console.log(`  zoom in steps to ${steps.zoom}%, the ceiling holds at ${ceiling.zoom}% ✓`);
   console.log(`  a 400 page document stops at ${long.zoom}%, as much as its canvas can hold ✓`);
