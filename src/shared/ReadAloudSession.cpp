@@ -2,6 +2,7 @@
    License: GPLv3 */
 
 #include "base/Base.h"
+#include <cstdio>
 #include "base/GuessFileType.h"
 #if OS_WIN && !defined(SUMATRA_NG)
 #include "base/Win.h"
@@ -922,6 +923,7 @@ static bool OpenNarrationClip(EpubNarrationSession& session, int index, Str fail
         if (!str::Eq(clip.audio, oldAudio)) {
             Str data = EngineMupdfNarrationAudio(session.tab->GetEngine(), clip.audio);
             bool opened = NarrationAudioOpen(data);
+            std::fprintf(stderr, "[narration probe] clip=%d audioBytes=%d opened=%d\n", i, (int)len(data), (int)opened);
             str::Free(data);
             if (!opened) {
                 failedAudio = clip.audio;
@@ -946,6 +948,8 @@ struct NarrationOrigin {
 };
 
 static bool StartNarration(WindowTab* tab, const NarrationOrigin* origin) {
+    std::fprintf(stderr, "[narration probe] option=%d epub=%d\n", (int)gSettings->readAloudUseEpubNarration,
+                 (int)EngineMupdfIsEpub(tab->GetEngine()));
     if (!gSettings->readAloudUseEpubNarration || !EngineMupdfIsEpub(tab->GetEngine())) {
         return false;
     }
@@ -956,6 +960,7 @@ static bool StartNarration(WindowTab* tab, const NarrationOrigin* origin) {
     auto* session = new EpubNarrationSession;
     session->tab = tab;
     EngineMupdfLoadNarration(dm->GetEngine(), session->arena, session->clips);
+    std::fprintf(stderr, "[narration probe] clips=%d\n", (int)len(session->clips));
     if (len(session->clips) == 0) {
         delete session;
         return false;
@@ -968,6 +973,7 @@ static bool StartNarration(WindowTab* tab, const NarrationOrigin* origin) {
         y = origin->y;
     }
     int clip = EngineMupdfFindNarration(dm->GetEngine(), session->clips, dm->LocationFromPageNo(page), y);
+    std::fprintf(stderr, "[narration probe] firstClip=%d page=%d\n", clip, page);
     if (clip < 0) {
         delete session;
         return false;
@@ -1356,6 +1362,9 @@ bool ReadAloudNarrationTick(MainWindow* win) {
     }
     double position = 0;
     NarrationAudioState state = NarrationAudioTick(position);
+    if (state == NarrationAudioState::Failed) {
+        std::fprintf(stderr, "[narration probe] audio tick failed clip=%d played=%d\n", session->clip, (int)session->played);
+    }
     if (state == NarrationAudioState::Loading) {
         return true;
     }

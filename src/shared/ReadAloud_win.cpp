@@ -2,6 +2,7 @@
    License: GPLv3 */
 
 #include "base/Base.h"
+#include <cstdio>
 #include "base/Win.h"
 #include "base/WinDynCalls.h"
 
@@ -86,7 +87,9 @@ static bool StartNarrationMf() {
     }
     auto startup = (decltype(&MFStartup))GetProcAddress(mfplat, "MFStartup");
     gNarrationMfShutdown = (decltype(&MFShutdown))GetProcAddress(mfplat, "MFShutdown");
-    if (startup && gNarrationMfShutdown && SUCCEEDED(startup(MF_VERSION, MFSTARTUP_FULL))) {
+    HRESULT startHr = startup && gNarrationMfShutdown ? startup(MF_VERSION, MFSTARTUP_FULL) : E_FAIL;
+    std::fprintf(stderr, "[narration probe] MFStartup=0x%08lx\n", (unsigned long)startHr);
+    if (SUCCEEDED(startHr)) {
         return true;
     }
     gNarrationMfShutdown = nullptr;
@@ -141,6 +144,7 @@ static bool OpenNarrationAudio(Str data, const WCHAR* hint) {
     IMFMediaEngineClassFactory* factory = nullptr;
     HRESULT hr =
         CoCreateInstance(CLSID_MFMediaEngineClassFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&factory));
+    std::fprintf(stderr, "[narration probe] MediaEngine factory=0x%08lx\n", (unsigned long)hr);
     if (FAILED(hr)) {
         return false;
     }
@@ -182,6 +186,7 @@ static bool OpenNarrationAudio(Str data, const WCHAR* hint) {
     }
     gNarrationAudio->SetPreload(MF_MEDIA_ENGINE_PRELOAD_AUTOMATIC);
     hr = engine->SetSourceFromByteStream(bytes, url);
+    std::fprintf(stderr, "[narration probe] SetSourceFromByteStream=0x%08lx\n", (unsigned long)hr);
     SysFreeString(url);
     return SUCCEEDED(hr);
 }
@@ -230,6 +235,8 @@ NarrationAudioState NarrationAudioTick(double& position) {
     IMFMediaError* error = nullptr;
     gNarrationAudio->GetError(&error);
     if (error) {
+        std::fprintf(stderr, "[narration probe] media error=%u extended=0x%08lx\n", (unsigned)error->GetErrorCode(),
+                     (unsigned long)error->GetExtendedErrorCode());
         error->Release();
         return NarrationAudioState::Failed;
     }
