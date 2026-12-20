@@ -1956,6 +1956,7 @@ de:&Automatisch scrollen
 ja:自動スクロール(&A)
 tw:自動捲動(&U)
 :&Back
+af:&Terug
 am:&Վերադառնալ
 ar:&عودة
 az:&Geri
@@ -2892,6 +2893,7 @@ uk:Що шукати:
 uz:&Qidirish:
 vn:Tìm (các) từ sau:
 :&First Page
+af:&Eerste Bladsy
 am:&Առաջին էջ
 ar:أ&ول صفحة
 az:&Birinci səhifə
@@ -3430,6 +3432,7 @@ tr:&Klavye Kısayolları
 tw:鍵盤快速鍵(&K)
 uz:Klaviatura qisqa yo‘llari
 :&Last Page
+af:L&aaste Bladsy
 am:&Վերջին էջ
 ar:آ&خر صفحة
 az:&Sonuncu səhifə
@@ -3706,6 +3709,7 @@ de:&Nächste Datei im Ordner
 ja:フォルダ内の次のファイル(&N)
 tw:資料夾中的下一個檔案(&N)
 :&Next Page
+af:Volge&nde Bladsy
 am:&Հաջորդ էջ
 ar:الصفحة ال&تالية
 az:&Növbəti səhifə
@@ -4258,6 +4262,7 @@ de:&Vorherige Datei im Ordner
 ja:フォルダ内の前のファイル(&P)
 tw:資料夾中的上一個檔案(&P)
 :&Previous Page
+af:Vorige &Bladsy
 am:&Նախորդ էջ
 ar:الصفحة ال&سابقة
 az:Ə&vvəlki səhifə
@@ -43889,6 +43894,7 @@ uk:Закладки
 uz:&Tanlanganlar
 vn:Ưa thích
 :F&orward
+af:V&orentoe
 am:Ա&ռաջ
 ar:للأ&مام
 az:İ&rəli
@@ -47204,6 +47210,7 @@ uk:Налаштування фільтрів
 uz:Filtr sozlamalari
 vn:Cài đặt bộ lọc
 :Fin&d...
+af:Vin&d...
 am:Գտն&ել...
 ar:ال&بحث...
 az:A&xtar...
@@ -63957,9 +63964,12 @@ uk:Доступна нова версія
 uz:Yangi versiya mavjud
 vn:Phiên bản mới sẵn sàng
 :Next &Chapter
+af:&Volgende Hoofstuk
 br:Próximo &Capítulo
 co:Cap&itulu seguente
 de:Nächstes &Kapitel
+fr:&Chapitre suivant
+it:Capitolo &successivo
 :Next Chapter
 af:Volgende Hoofstuk
 am:Հաջորդ գլուխ
@@ -70544,6 +70554,7 @@ uk:Документи PDF
 uz:PDF hujjatlari
 vn:Tập tin PDF
 :Pa&ge...
+af:B&ladsy...
 am:Է&ջ...
 ar:ال&صفحة...
 az:Sə&hifə
@@ -74883,8 +74894,11 @@ uk:Попередній перегляд обрізання
 uz:Qirqishlarni ko'rib chiqish
 vn:Xem trước vùng cắt
 :Previous C&hapter
+af:Vorige &Hoofstuk
 co:Capi&tulu precedente
 de:Vor&heriges Kapitel
+fr:C&hapitre précédent
+it:Capi&tolo precedente
 :Previous Chapter
 af:Vorige Hoofstuk
 am:Նախորդ գլուխ
