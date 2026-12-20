@@ -8,6 +8,8 @@
 
 To reproduce the release import from the verified extracted text, run `bun cmd/steadfast-import-26076.ts path/to/translations.txt` on this revision and regenerate the runtime catalog. The normal build never needs the upstream executable or extracted snapshot.
 
+The 30 linked home page tips in `overrides.txt` with translations in all 72 locales include 2,130 additional entries from the same SumatraPDF 26076 catalog. The existing German text was retained. The other 71 locales were checked against the English command names, help targets and keyboard tokens. Of these entries, 2,127 match the upstream text exactly. Only link brackets were repaired in the Corsican merge/reorder tip and the Basque folder navigation and paste-image tips. These contributions are credited to the SumatraPDF translators under the same license notices as the import above.
+
 After editing overrides or regenerating the import layer, run `bun cmd/steadfast-translations.ts --write`. Run `bun cmd/steadfast-translations.ts --audit` for current German source coverage and remaining keys. Both Classic and NG package the checked-in `catalog.txt`; builds do not call translators, require an API key, or perform a translation download. The existing upstream maintenance tool is not used by this pipeline.
 
 Thanks to [@ufobugs](https://github.com/ufobugs) for the catalog-reuse idea in [SumatraPDF PR #6515](https://github.com/sumatrapdfreader/sumatrapdf/pull/6515).
