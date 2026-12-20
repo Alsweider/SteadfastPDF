@@ -35,6 +35,8 @@ jobs:
           if (!$exe) { throw 'Package executable missing' }
           "SUMATRA_TEST_EXE=$($exe.FullName)" >> $env:GITHUB_ENV
       - name: Capture German windows
+        env:
+          EDITION: ${{ matrix.edition }}
         run: bun tests/adhoc-pr29-german-dialogs.ts
       - name: Keep screenshots and dialog observations
         if: always()

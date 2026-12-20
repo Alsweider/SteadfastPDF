@@ -1,11 +1,10 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { cmdId, prepareTestEnvironment } from "./util";
+import { cmdId } from "./util";
 import { captureWindowToPng, killAndWait, launchControlled, sendCommand } from "./win-automation";
-import { enumWindows, getWindowPid, getWindowText, isWindowVisible, sleep } from "./winapi";
+import { enumWindows, getWindowPid, getWindowText, isWindowVisible, sendMessage, sleep } from "./winapi";
 
-prepareTestEnvironment();
 const edition = process.env.EDITION ?? "app";
 const exe = process.env.SUMATRA_TEST_EXE;
 if (!exe) throw Error("Missing packaged executable");
@@ -71,6 +70,13 @@ const installer = Bun.spawn([exe, "-lang", "de", "-appdata", profile, "-install"
 });
 try {
   await capture(installer.pid!, "installer", /SteadfastPDF.*installier/i);
+  const win = windows(installer.pid!).find((item) => /SteadfastPDF.*installier/i.test(item.title));
+  if (win) {
+    // WM_SYSCHAR for Alt+O. Do not activate Install or confirm any action.
+    sendMessage(win.hwnd, 0x0106, "o".charCodeAt(0), 0x20000001);
+    await sleep(600);
+    captureWindowToPng(win.hwnd, join(out, "installer-options.png"));
+  }
 } catch (e) {
   failures.push(String(e));
 } finally {
