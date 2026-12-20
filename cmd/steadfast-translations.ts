@@ -4,7 +4,7 @@ import { compileCatalog, readCatalog } from "./helper/steadfast-catalog.mjs";
 
 const root = join(import.meta.dir, "..");
 const read = (file: string) => readFileSync(join(root, "translations", file), "utf8").replace(/\r\n/g, "\n");
-const { text, skipped } = compileCatalog(read("upstream.txt"), read("overrides.txt"));
+const { text, skipped } = compileCatalog(read("upstream.txt"), read("overrides.txt"), read("upstream-26076-additions.txt"));
 const target = join(root, "translations", "catalog.txt");
 const mode = process.argv[2] ?? "--check";
 if (mode === "--write") {

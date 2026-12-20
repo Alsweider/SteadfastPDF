@@ -391,6 +391,7 @@ de:Neue Namen verwenden
 :filter %d annotations
 de:%d Anmerkungen filtern
 :{n} is the page number, {total} the last one
+fr:{n} : n° de page ; {total} : dernière page
 de:{n}: Seitenzahl; {total}: letzte Seite
 :Advanced Options...
 ar:خيارات متقدمة
