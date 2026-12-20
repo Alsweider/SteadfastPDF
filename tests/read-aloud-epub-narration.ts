@@ -2,6 +2,7 @@
 // Run: bun tests/read-aloud-epub-narration.ts [--no-build] [-exe <exe>]
 
 import { writeFileSync } from "node:fs";
+import { dlopen, FFIType } from "bun:ffi";
 import { ControlClient, ControlCommand, withControlledSumatra } from "./control.ts";
 import { IS_WIN } from "./host.ts";
 import { EXE, makeZip, runStandalone, SLOW_BUILD_FACTOR, tmpPath, writeAppdata } from "./util.ts";
@@ -71,6 +72,24 @@ function makeNarratedEpub(): Buffer {
   ]);
 }
 
+function windowsPlaybackDeviceCount(): number {
+  const winmm = dlopen("winmm.dll", { waveOutGetNumDevs: { args: [], returns: FFIType.u32 } });
+  try {
+    return winmm.symbols.waveOutGetNumDevs();
+  } finally {
+    winmm.close();
+  }
+}
+
+async function checkEpubClips(client: ControlClient): Promise<void> {
+  const [code, out] = await client.request(ControlCommand.TestReadAloudPlaybackBar, ["epub-clips"]);
+  const want = "OK clips=2\nchapter=1 beginMs=2000 endMs=5000\nchapter=2 beginMs=8000 endMs=13000";
+  if (code !== 0 || String(out).trim() !== want) {
+    throw new Error(`Unexpected EPUB narration clips:\n${out}`);
+  }
+  console.log("EPUB narration metadata passed: two local clips in spine order, at 2–5s and 8–13s");
+}
+
 async function barState(client: ControlClient): Promise<string> {
   const [, out] = await client.request(ControlCommand.TestReadAloudPlaybackBar, []);
   return String(out);
@@ -101,6 +120,7 @@ export async function testit(): Promise<void> {
   if (!IS_WIN) {
     return;
   }
+  const playbackDevices = windowsPlaybackDeviceCount();
   const epub = tmpPath("read-aloud-epub-narration.epub");
   writeFileSync(epub, makeNarratedEpub());
   const appdata = writeAppdata(
@@ -111,6 +131,11 @@ export async function testit(): Promise<void> {
     EXE,
     async (client) => {
       await client.waitForRenderIdle();
+      await checkEpubClips(client);
+      if (playbackDevices === 0) {
+        console.log("SKIP recorded EPUB playback: Windows reports no audio output devices");
+        return;
+      }
       await invoke(client, "CmdReadAloudFromTopPage");
       await waitForState(client, "the first clip to start near two seconds", (state) =>
         /narration=2 clip=0 positionMs=[23]\d{3} chapter=1 rects=[1-9]/.test(state),
@@ -136,6 +161,7 @@ export async function testit(): Promise<void> {
         "the narration to stop",
         (state) => /speaking=0/.test(state) && /narration=0/.test(state) && /NOTREADY no-bar/.test(state),
       );
+      console.log("Recorded EPUB playback passed: start, pause, second clip, and stop");
     },
     ["-appdata", appdata, "-view", "single page", epub],
   );
@@ -154,6 +180,7 @@ export async function testit(): Promise<void> {
         "text-to-speech when recorded narration is disabled",
         (state) => /narration=0/.test(state) && /map start=1:1 end=2:1/.test(state),
       );
+      console.log("EPUB text-to-speech fallback passed with recorded narration disabled");
     },
     ["-appdata", speechAppdata, "-view", "single page", epub],
   );

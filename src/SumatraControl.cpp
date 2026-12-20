@@ -1558,6 +1558,12 @@ static void ExecuteControlRequest(ControlRequest* req) {
 
         case ControlCmd::TestReadAloudPlaybackBar: {
             int exitCode = 0;
+            if (str::Eq(StringArg(req, 0), StrL("epub-clips"))) {
+                MainWindow* win = len(gWindows) > 0 ? gWindows[0] : nullptr;
+                Str res = ReadAloudInspectEpubClipsTemp(win ? win->CurrentTab() : nullptr, &exitCode);
+                AppendTestResult(req, exitCode, res);
+                break;
+            }
             Str res = ReadAloudPlaybackBarStateTemp(&exitCode);
             AppendTestResult(req, exitCode, res);
             break;
