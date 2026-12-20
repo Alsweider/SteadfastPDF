@@ -19,6 +19,7 @@ import { assemblePdf, cmdId, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG }
 import {
   captureWindowToPng,
   getWorkArea,
+  getClientRect,
   clientToScreen,
   findTopWindow,
   getWindowRect,
@@ -93,7 +94,13 @@ const CUSTOM_ZOOM_ROWS = [4, 3];
 
 // a window away from the edges of the screen: a drop-down that would hang off
 // the monitor is slid back on, which is right but takes it off centre
-const WINDOW_POS = "1100x900@40x40";
+function testWindowPosition(): string {
+  const work = getWorkArea();
+  const margin = 32;
+  const width = Math.min(1100, work.right - work.left - 2 * margin);
+  const height = Math.min(900, work.bottom - work.top - 2 * margin);
+  return `${width}x${height}@${work.left + margin}x${work.top + margin}`;
+}
 
 type Btn = { cmd: number; hidden: boolean; x: number; y: number; dx: number; dy: number };
 
@@ -330,6 +337,10 @@ async function rightClickToolbar(client: ControlClient, toolbar: number, x: numb
   }
   const s = clientToScreen(toolbar, x, y);
   setCursorPos(s.x, s.y);
+  const bounds = getClientRect(toolbar);
+  if (x < bounds.left || x >= bounds.right || y < bounds.top || y >= bounds.bottom) {
+    throw new Error(`toolbar-hover-dropdown: right-click target ${x},${y} is outside toolbar ${JSON.stringify(bounds)}`);
+  }
   const lp = packCoords(x, y);
   sendMessage(toolbar, WM_RBUTTONDOWN, MK_RBUTTON, lp);
   sendMessage(toolbar, WM_RBUTTONUP, 0, lp);
@@ -751,7 +762,7 @@ async function checkCustomZoomLevels(dir: string, pdf: string): Promise<void> {
     "-appdata",
     appdata,
     "-window-pos",
-    WINDOW_POS,
+    testWindowPosition(),
     "-zoom",
     "100",
     pdf,
@@ -807,14 +818,14 @@ export async function testit(): Promise<void> {
   mkdirSync(appdata);
   writeFileSync(
     join(appdata, "SumatraPDF-settings.txt"),
-    "UiLanguage = en\nRestoreSession = false\nShowStartPage = false\nCheckForUpdates = false\n",
+    "UiLanguage = en\nRestoreSession = false\nShowStartPage = false\nCheckForUpdates = false\nZoomIncrement = 0\n",
   );
 
   const { proc, client, frame } = await launchControlled([
     "-appdata",
     appdata,
     "-window-pos",
-    WINDOW_POS,
+    testWindowPosition(),
     "-view",
     "single page",
     "-zoom",

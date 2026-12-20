@@ -8,10 +8,10 @@ import { join } from "node:path";
 import { type ControlClient, ControlCommand } from "./control.ts";
 import { ROOT, runStandalone, tmpPath } from "./util.ts";
 import { killAndWait, launchControlled } from "./win-automation.ts";
-import { captureWindowToPng, findChildWindow, sleep } from "./winapi.ts";
+import { captureWindowToPng, findChildWindow, getWindowRect, getWorkArea, sleep } from "./winapi.ts";
 
 // wide enough for one row, and too narrow for it
-const kWideDx = 1400;
+const kMaxWideDx = 1400;
 const kNarrowDx = 420;
 
 async function toolbarDy(client: ControlClient): Promise<number> {
@@ -26,10 +26,19 @@ async function toolbarDy(client: ControlClient): Promise<number> {
 // toolbar height with and without the Edit PDF row
 async function measure(dx: number, png: string): Promise<{ dy: number; editDy: number }> {
   const pdf = join(ROOT, "ext", "a-zlib", "zlib.3.pdf");
-  const { proc, client, frame } = await launchControlled(["-window-pos", `${dx}x700@0x0`, pdf]);
+  const work = getWorkArea();
+  const margin = 16;
+  const height = Math.min(700, work.bottom - work.top - 2 * margin);
+  const position = `${dx}x${height}@${work.left + margin}x${work.top + margin}`;
+  const { proc, client, frame } = await launchControlled(["-window-pos", position, pdf]);
   try {
     await client.waitForRenderIdle();
     await sleep(200);
+    const rect = getWindowRect(frame);
+    const actualDx = rect.right - rect.left;
+    if (Math.abs(actualDx - dx) > 24) {
+      throw new Error(`toolbar-wrap: requested a ${dx}px frame, got ${actualDx}px`);
+    }
     const dy = await toolbarDy(client);
     const hwnd = findChildWindow(frame, "SUMATRA_VIRT_TOOLBAR");
     if (hwnd) {
@@ -47,9 +56,11 @@ async function measure(dx: number, png: string): Promise<{ dy: number; editDy: n
 }
 
 export async function testit(): Promise<void> {
-  const wide = await measure(kWideDx, "toolbar-wrap-wide.png");
+  const work = getWorkArea();
+  const wideDx = Math.min(kMaxWideDx, work.right - work.left - 32);
+  const wide = await measure(wideDx, "toolbar-wrap-wide.png");
   const narrow = await measure(kNarrowDx, "toolbar-wrap-narrow.png");
-  console.log(`  toolbar height: ${JSON.stringify(wide)} at ${kWideDx}px, ${JSON.stringify(narrow)} at ${kNarrowDx}px`);
+  console.log(`  toolbar height: ${JSON.stringify(wide)} at ${wideDx}px, ${JSON.stringify(narrow)} at ${kNarrowDx}px`);
   const row = wide.dy;
   if (narrow.dy < row * 2) {
     throw new Error(`toolbar-wrap: a narrow window should wrap the toolbar onto more rows (${row} -> ${narrow.dy})`);
