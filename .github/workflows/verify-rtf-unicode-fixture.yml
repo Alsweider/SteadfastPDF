@@ -1,0 +1,22 @@
+name: Windows ASan RTF verification
+on:
+  push:
+    branches: [verify/rtf-unicode-fixture]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 904bdf636c581559957b1bf5c6ff7895d62ef723
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build exact test PR with AddressSanitizer
+        run: bun cmd/build.ts -asan -dbg
+      - name: Run just rtf with the nightly harness
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts rtf
