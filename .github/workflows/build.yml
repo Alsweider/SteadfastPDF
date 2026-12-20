@@ -35,7 +35,7 @@ jobs:
           bun cmd/check-clean.ts -gen
 
       - name: Test release versions and translation key extraction
-        run: bun test cmd/helper/steadfast-version.test.ts cmd/helper/translation-literals.test.ts
+        run: bun test cmd/helper/steadfast-version.test.ts cmd/helper/translation-literals.test.ts cmd/helper/steadfast-catalog.test.ts
       - name: Build
         run: bun .\cmd\build.ts -ci
 

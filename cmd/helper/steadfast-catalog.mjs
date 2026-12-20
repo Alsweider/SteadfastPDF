@@ -38,7 +38,7 @@ function compatible(key, value) {
     JSON.stringify(links(key)) === JSON.stringify(links(value));
 }
 
-export function compileCatalog(snapshot, overrides) {
+export function compileCatalog(snapshot, overrides, additions) {
   const upstream = readCatalog(snapshot);
   const local = readCatalog(overrides);
   const entries = new Map();
@@ -58,6 +58,17 @@ export function compileCatalog(snapshot, overrides) {
       target.set(lang, value);
     }
     entries.set(key, target);
+  }
+  // A published upstream import fills holes only. Historical and fork entries keep priority.
+  if (additions !== undefined) {
+    for (const [key, langs] of readCatalog(additions).entries) {
+      const target = entries.get(key) ?? new Map();
+      for (const [lang, value] of langs) {
+        if (!compatible(key, value)) throw new Error("Invalid placeholders or links in " + lang + " import: " + key);
+        if (!target.has(lang)) target.set(lang, value);
+      }
+      entries.set(key, target);
+    }
   }
   const lines = [...upstream.header];
   for (const key of [...entries.keys()].sort()) {
