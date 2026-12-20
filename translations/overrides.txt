@@ -1,5 +1,21 @@
 AppTranslator: SteadfastPDF
 0000000000000000000000000000000000000000
+:&Back
+af:&Terug
+:&First Page
+af:&Eerste Bladsy
+:&Last Page
+af:L&aaste Bladsy
+:&Next Page
+af:Volge&nde Bladsy
+:&Previous Page
+af:Vorige &Bladsy
+:F&orward
+af:V&orentoe
+:Fin&d...
+af:Vin&d...
+:Pa&ge...
+af:B&ladsy...
 :%d files
 de:%d Dateien
 :%d pages
@@ -833,8 +849,14 @@ de:&Lesebalken
 :Navigate Thumbnails
 de:In Miniaturansichten navigieren
 :Next &Chapter
+af:&Volgende Hoofstuk
+fr:&Chapitre suivant
+it:Capitolo &successivo
 de:Nächstes &Kapitel
 :Previous C&hapter
+af:Vorige &Hoofstuk
+fr:C&hapitre précédent
+it:Capi&tolo precedente
 de:Vor&heriges Kapitel
 :Auto OCR
 de:Automatische Texterkennung
