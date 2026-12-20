@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        edition: [NG]
+        edition: [Classic, NG]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -26,7 +26,13 @@ jobs:
           EDITION: ${{ matrix.edition }}
         run: |
           New-Item -ItemType Directory -Force artifacts | Out-Null
-          gh run download 50563276564 --repo Alsweider/SteadfastPDF --name "SteadfastPDF-${env:EDITION}-64" --dir artifacts
+          $i = gh run view 50565997515 --repo Alsweider/SteadfastPDF --json headSha | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $i.headSha -ne "8d57583e06320972283b7c8e7bb9f3243f6b4e83") { throw 'Unexpected build commit' }
+          for ($attempt=0; $attempt -lt 24; $attempt++) {
+            gh run download 50565997515 --repo Alsweider/SteadfastPDF --name "SteadfastPDF-${env:EDITION}-64" --dir artifacts
+            if ($LASTEXITCODE -eq 0) { break }
+            Start-Sleep -Seconds 15
+          }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $zip = Get-ChildItem artifacts -File -Filter '*.zip' | Select-Object -First 1
           if (!$zip) { throw 'Windows package missing' }
@@ -37,7 +43,11 @@ jobs:
       - name: Capture German windows
         env:
           EDITION: ${{ matrix.edition }}
-        run: bun tests/adhoc-pr29-german-dialogs.ts -ng
+        shell: pwsh
+        run: |
+          if ($env:EDITION -eq "NG") { bun tests/adhoc-pr29-german-dialogs.ts -ng }
+          else { bun tests/adhoc-pr29-german-dialogs.ts }
+          exit $LASTEXITCODE
       - name: Keep screenshots and dialog observations
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
