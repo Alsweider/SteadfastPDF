@@ -14,6 +14,8 @@ The same 26076 catalog supplied another 11,848 missing entries under 254 English
 
 These adaptations include corrections to mixed scripts, language assignments and product names. In particular, SteadfastPDF uses `am` for Armenian, `my` for Malay, `mm` for Burmese, `ku` for Central Kurdish and separate `sp-rs` and `sr-rs` entries for Latin and Cyrillic Serbian. Follow [the project language table](../cmd/regenerate-translation-languages.ts) when interpreting identifiers. The source credit and license notices above also apply to these entries. The checks do not replace native-language review.
 
+The overrides also correct 907 existing translations under 446 English keys from the 26076 import. They replace 261 Ethiopic-script entries with Armenian and 391 Burmese-script entries with Malay. For Latin Serbian, 243 entries were transliterated from Cyrillic and 12 also received wording corrections. The original import is retained for comparison. Run `bun test cmd/helper/steadfast-catalog.test.ts` to check the packaged catalog for these three script mix-ups.
+
 After editing overrides or regenerating the import layer, run `bun cmd/steadfast-translations.ts --write`. Run `bun cmd/steadfast-translations.ts --audit` for current German source coverage and remaining keys. Both Classic and NG package the checked-in `catalog.txt`; builds do not call translators, require an API key, or perform a translation download. The existing upstream maintenance tool is not used by this pipeline.
 
 Thanks to [@ufobugs](https://github.com/ufobugs) for the catalog-reuse idea in [SumatraPDF PR #6515](https://github.com/sumatrapdfreader/sumatrapdf/pull/6515).
