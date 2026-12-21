@@ -18,6 +18,8 @@ import {
   ensureModifierKeysUp,
   enumWindows,
   getClassName,
+  getFocusedHwnd,
+  getForegroundWindow,
   getWindowPid,
   getWindowText,
   isWindowVisible,
@@ -199,13 +201,26 @@ export async function testit(): Promise<void> {
       throw new Error(`issue-4788: CmdAdjustBrightness did not open the "${DIALOG_TITLE}" dialog`);
     }
     // the slider reads the live key state: a Ctrl stuck down mid-run (RDP) makes an arrow a big step
+    const trace = async (label: string) => {
+      if (IS_MAC || process.env.STEADFAST_TRACE_SLIDERS !== "1") return;
+      // PostMessage is asynchronous. Let the input queue settle before sampling
+      // the dialog's virtual slider values and its real Windows focus.
+      await sleep(120);
+      const focus = getFocusedHwnd(kbdDlg);
+      console.log(`issue-4788 trace ${label}: dialog=${kbdDlg} focus=${focus} foreground=${getForegroundWindow()} ${await readAdjust(client)}`);
+    };
     await ensureModifierKeysUp();
+    await trace("before B");
     await pressLetter(client, kbdDlg, "b");
+    await trace("after B");
     for (let i = 0; i < 3; i++) {
       await dlgInput(client, kbdDlg, WM_KEYDOWN, VK_RIGHT);
     }
+    await trace("after three Right presses");
     await pressLetter(client, kbdDlg, "c");
+    await trace("after C");
     await dlgInput(client, kbdDlg, WM_KEYDOWN, VK_END);
+    await trace("after End");
     await sleep(300);
     const kbd = await readAdjust(client);
     console.log(`issue-4788: keyboard ${kbd}`);
