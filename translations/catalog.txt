@@ -627,6 +627,7 @@ eu:%d orrialde
 fa:%d صفحه
 fi:%d sivua
 fo:%d síður
+fr:%d pages
 fy-nl:%d side's
 ga:%d leathanach
 gl:%d páxinas
@@ -1949,10 +1950,12 @@ ja:リサイズを適用(&A)
 :&Auto-Hide Sidebar
 br:Auto-&Esconder a Barra Lateral
 de:Seitenleiste &automatisch ausblenden
+fr:Masquer &automatiquement le volet latéral
 :&Automatically Scroll
 br:R&olar Automaticamente
 co:&Sfilà autumaticamente
 de:&Automatisch scrollen
+fr:&Défilement automatique
 ja:自動スクロール(&A)
 tw:自動捲動(&U)
 :&Back
@@ -2071,6 +2074,7 @@ uz:Kitob ko‘rinishi
 vn:Đọc Sách
 :&Bookmarks
 de:&Lesezeichen
+fr:&Signets
 :&Brightness:
 br:&Brilho:
 co:&Lucidezza :
@@ -2081,11 +2085,13 @@ tw:亮度：(&B)
 br:Pr&ocurar Documentos...
 co:Navigà &trà i ducumenti…
 de:Dokumente &durchsuchen …
+fr:Parcourir les &documents...
 tw:瀏覽文件...(&D)
 :&Browse Files in Folder...
 br:&Procurar Arquivos na Pasta...
 co:&Navigà trà i schedarii in u cartulare…
 de:Dateien im Ordner &durchsuchen …
+fr:&Parcourir les fichiers du dossier...
 ja:フォルダ内のファイルを参照(&B)...
 tw:瀏覽資料夾中的檔案...(&B)
 :&Browse...
@@ -2158,6 +2164,7 @@ vn:&Hủy
 :&Caption
 br:&Legenda
 de:&Titelleiste
+fr:Barre de &titre
 :&Caret
 am:&Ստեղն
 ar:&إقحام
@@ -3344,6 +3351,7 @@ br:&Destacar Campos de Formulário
 cn:高亮表单域(&H)
 co:&Mette in evidenza i campi di furmulariu
 de:Formularfelder &hervorheben
+fr:Surligner les &champs de formulaire
 ja:フォームフィールドをハイライト(&H)
 tw:突顯表單欄位(&H)
 :&Highlighter
@@ -3695,17 +3703,20 @@ uz:&Registrni hisobga olish
 vn:Phân biệt &HOA-thường
 :&Menu Bar
 de:&Menüleiste
+fr:Barre de me&nus
 :&Name:
 de:&Name:
 :&Next Document
 br:P&róximo Documento
 co:&Ducumentu seguente
 de:&Nächstes Dokument
+fr:Document sui&vant
 tw:下一個文件(&E)
 :&Next File in Folder
 br:Próximo arquivo &na pasta
 co:Schedariu &seguente in u cartulare
 de:&Nächste Datei im Ordner
+fr:&Fichier suivant du dossier
 ja:フォルダ内の次のファイル(&N)
 tw:資料夾中的下一個檔案(&N)
 :&Next Page
@@ -4254,11 +4265,13 @@ vn:Ghim tập tin
 br:&Documento Anterior
 co:D&ucumentu precedente
 de:&Vorheriges Dokument
+fr:Docu&ment précédent
 tw:上一個文件(&R)
 :&Previous File in Folder
 br:&Arquivo anterior na pasta
 co:Schedariu &precedente in u cartulare
 de:&Vorherige Datei im Ordner
+fr:Fichier p&récédent du dossier
 ja:フォルダ内の前のファイル(&P)
 tw:資料夾中的上一個檔案(&P)
 :&Previous Page
@@ -4786,6 +4799,7 @@ pl:Zmień &rozmiar
 tw:調整大小(&R)
 :&Rotate
 de:&Drehen
+fr:&Rotation
 :&Rotate printout:
 br:&Girar impressão:
 de:Ausdruck &drehen:
@@ -5184,6 +5198,7 @@ br:&Encolher pra ajustar
 cn:缩小至合适尺寸(&S)
 co:&Strittisce per adattassi
 de:Zum &Einpassen verkleinern
+fr:&Réduire pour ajuster
 it:&Riduci per adattare
 ja:フィットするように縮小(&S)
 nl:&Verklein tot passend
@@ -5192,6 +5207,7 @@ sk:Prispôsobiť &veľkosť
 tw:縮小至符合大小(&S)
 :&Sidebar
 de:&Seitenleiste
+fr:Volet &latéral
 :&Single Page
 am:&Մեկ էջ
 ar:صفحة م&فردة
@@ -5487,10 +5503,12 @@ tw:此檔案(&T)
 :&Thumbnails
 br:&Miniaturas
 de:Miniat&uransichten
+fr:&Miniatures
 :&To Selection
 br:&Para a Seleção
 co:À a s&elezzione
 de:An Aus&wahl anpassen
+fr:Ajuster à la &sélection
 ja:選択範囲へ(&T)
 tw:至選取範圍(&T)
 :&Translate With
@@ -5623,6 +5641,7 @@ de:&Rückgängig
 br:&Largura Uniforme da Página
 co:Larghezza &uniforma di pagina
 de:&Einheitliche Seitenbreite
+fr:&Largeur de page uniforme
 ja:ページ幅を統一(&U)
 tw:統一頁面寬度(&U)
 :&Use original page sizes
@@ -6454,6 +6473,7 @@ eu:Orrialde 1
 fa:۱ صفحه
 fi:1 sivu
 fo:1 síða
+fr:1 page
 fy-nl:1 side
 ga:1 leathanach
 gl:1 páxina
@@ -6888,6 +6908,7 @@ ca-xv:Xat d'IA
 cn:AI 聊天
 co:Chat IA
 cy:Sgwrs AI
+cz:AI chat
 de:KI-Chat
 dk:AI-chat
 el:Συνομιλία με AI
@@ -6903,6 +6924,7 @@ ga:Comhrá AI
 gl:Chat de IA
 he:צ'אט AI
 hi:AI चैट
+hr:AI chat
 hu:AI-csevegés
 id:Obrolan AI
 it:Chat IA
@@ -6929,6 +6951,7 @@ ro:Chat AI
 ru:Чат с ИИ
 sat:AI ᱜᱟᱯᱟᱜᱟᱯ
 si:AI කතාබහ
+sk:AI chat
 sl:Klepet z umetno inteligenco
 sn:Hurukuro ne AI
 sp-rs:AI ćaskanje
@@ -7111,6 +7134,7 @@ es:Chat IA Claude con documento
 et:AI Claude vestlus dokumendiga
 eu:AI Claude txata dokumentuarekin
 fa:گفتگوی هوش مصنوعی Claude با سند
+fi:Tekoäly Claude -chatti dokumentin kanssa
 fo:AI Claude spjall við skjali
 fr:Chat IA Claude avec le document
 fy-nl:AI Claude-chat mei dokumint
@@ -7183,6 +7207,7 @@ es:Chat IA Codex con documento
 et:AI Codex vestlus dokumendiga
 eu:AI Codex txata dokumentuarekin
 fa:گفتگوی هوش مصنوعی Codex با سند
+fi:Tekoäly Codex -chatti dokumentin kanssa
 fo:AI Codex spjall við skjali
 fr:Chat IA Codex avec le document
 fy-nl:AI Codex-chat mei dokumint
@@ -7255,6 +7280,7 @@ es:Chat IA Grok con documento
 et:AI Grok vestlus dokumendiga
 eu:AI Grok txata dokumentuarekin
 fa:گفتگوی هوش مصنوعی Grok با سند
+fi:AI Grok -keskustelu asiakirjan kanssa
 fo:AI Grok kjat við skjali
 fr:Chat IA Grok avec document
 fy-nl:AI Grok-chat mei dokumint
@@ -7451,7 +7477,72 @@ uk:Перервати встановлення
 uz:O'rnatishni bekor qilish
 vn:Hủy bỏ cài đặt
 :About SteadfastPDF
+af:Omtrent SteadfastPDF
+am:SteadfastPDF-ի մասին
+ar:حول SteadfastPDF
+az:SteadfastPDF haqqında
+bg:За SteadfastPDF
+br:Sobre o SteadfastPDF
+bs:O SteadfastPDF
+by:Аб SteadfastPDF
+ca:Quant al SteadfastPDF
+ca-xv:Quant al SteadfastPDF
+cn:关于 SteadfastPDF
+co:Apprupositu di SteadfastPDF
+cy:Ynghylch SteadfastPDF
+cz:O programu SteadfastPDF
 de:Über SteadfastPDF
+dk:Om SteadfastPDF
+el:Σχετικά με το SteadfastPDF
+es:Acerca de SteadfastPDF
+et:Info SteadfastPDF kohta
+eu:SteadfastPDF-ri buruz
+fa:درباره‌ی برنامه‌ی SteadfastPDF
+fi:Tietoja SteadfastPDF:stä
+fo:Um SteadfastPDF
+fr:À propos de SteadfastPDF
+fy-nl:Oer SteadfastPDF
+ga:Maidir le SteadfastPDF
+gl:Acerca do SteadfastPDF
+he:SteadfastPDF אודות
+hu:A SteadfastPDF névjegye
+id:Tentang SteadfastPDF
+it:Informazioni su SteadfastPDF
+ja:SteadfastPDF のバージョン情報
+jv:Babagan SteadfastPDF
+ka:SteadfastPDF-ის შესახებ
+kr:SteadfastPDF 정보
+ku:SteadfastPDF دەربارەی
+kw:A-dro dhe SteadfastPDF
+lt:Apie „SteadfastPDF“
+lv:Par SteadfastPDF
+mk:За SteadfastPDF
+my:Tentang SteadfastPDF
+ne:SteadfastPDF बारेमा
+nl:Over SteadfastPDF
+nn:Om SteadfastPDF
+no:Om SteadfastPDF
+pa:SteadfastPDF ਬਾਰੇ
+pl:O programie SteadfastPDF
+pt:Acerca de SteadfastPDF
+ro:Despre SteadfastPDF
+ru:О программе SteadfastPDF
+sat:SteadfastPDF ᱵᱟᱵᱚᱛ
+si:SteadfastPDF පිළිබඳව
+sk:O programe SteadfastPDF
+sl:O programu SteadfastPDF
+sn:NezveSteadfastPDF
+sp-rs:O programu SteadfastPDF
+sq:Për SteadfastPDF
+sr-rs:О програму SteadfastPDF
+sv:Om SteadfastPDF
+th:เกี่ยวกับ SteadfastPDF
+tl:Tungkol sa SteadfastPDF
+tr:SteadfastPDF Hakkında
+tw:關於 SteadfastPDF
+uk:Про програму SteadfastPDF
+uz:SteadfastPDF haqida
+vn:Giới thiệu SteadfastPDF
 :About SumatraPDF
 af:Omtrent SumatraPDF
 am:SumatraPDF-ի մասին
@@ -13760,6 +13851,7 @@ fa:بیت در هر نمونه:
 fi:Bittiä näytettä kohden:
 fo:Bitar Pr. Sýni:
 fr:Bits par échantillon :
+fy-nl:Bits per sample:
 ga:Giotáin In Aghaidh an Sampla:
 gl:Bits por mostra:
 he:ביטים לדוגמה:
@@ -13783,6 +13875,7 @@ my:နမူနာတစ်ခုအတွက် ဘစ်များ:
 ne:प्रति नमूना बिटहरू:
 nl:Bits per monster:
 nn:Bitar per prøve:
+no:Bits per sample:
 pa:ਬਿੱਟ ਪ੍ਰਤੀ ਸੈਂਪਲ:
 pl:Bity na próbkę:
 pt:Bits Por Amostra:
@@ -14843,11 +14936,13 @@ co:Culore è larghezza di u bordu
 cy:Lliw a Lled Border
 cz:Barva a šířka ohraničení
 de:Rahmenfarbe und -stärke
+dk:Kantfarve og -bredde
 el:Χρώμα και Πλάτος Περιγράμματος
 es:Color y ancho de borde
 et:Äärise värv ja laius
 eu:Ertzaren Kolorea eta Zabalera
 fa:رنگ و عرض حاشیه
+fi:Reunaväri ja -leveys
 fo:Borðlitur og breidd
 fr:Couleur et largeur de bordure
 fy-nl:Râne Kleur en Breedte
@@ -14872,6 +14967,9 @@ ml:ബോർഡർ നിറവും വീതിയും
 mm:အနားသတ် အရောင်နှင့် အကျယ်
 my:Warna dan Lebar Sempadan
 ne:बोर्डर रङ र चौडाइ
+nl:Randkleur en -breedte
+nn:Kantfarge og -breidd
+no:Rammefarge og -bredde
 pa:ਬਾਰਡਰ ਰੰਗ ਅਤੇ ਚੌੜਾਈ
 pl:Kolor i szerokość obramowania
 pt:Cor e Largura do Contorno
@@ -47353,6 +47451,7 @@ co:Truvà l’annutazione
 cy:Dod o Hyd i Anodiad
 cz:Najít anotaci
 de:Anmerkung suchen
+dk:Find annotation
 el:Εύρεση σχολιασμού
 es:Buscar anotación
 et:Leia annotatsioon
@@ -48412,6 +48511,7 @@ br:Ajustar a &Altura
 cn:适合高度(&H)
 co:A&dattà à l’altezza
 de:An &Höhe anpassen
+fr:Pleine &hauteur
 ja:高さに合わせる(&H)
 tw:符合高度(&H)
 :Fit &Page
@@ -48469,6 +48569,7 @@ vn:Vừa &Trang
 br:Ajustar ao &Visível
 co:&Videvule
 de:Sichtbaren Be&reich einpassen
+fr:Ajuster à la zone &visible
 ja:表示領域に合わせる(&V)
 tw:符合可見範圍(&V)
 :Fit &Width
@@ -49038,6 +49139,7 @@ br:Ajustar pela &Orientação
 cn:适合旋转方向(&O)
 co:Adattà à l’&orientazione
 de:An &Ausrichtung anpassen
+fr:Ajuster selon l’&orientation
 ja:向きに合わせる(&O)
 tw:依方向調整(&O)
 :Fit by Orientation
@@ -52245,6 +52347,7 @@ es:Documentos de Hancom Word
 et:Hancom Wordi dokumendid
 eu:Hancom Word dokumentuak
 fa:اسناد Hancom Word
+fi:Hancom Word -asiakirjat
 fo:Hancom Word skjøl
 fr:Documents Hancom Word
 fy-nl:Hancom Word-dokuminten
@@ -55431,7 +55534,74 @@ vn:Cài đặt Grok Build để sử dụng tính năng này.
 :Install Pre-release Update
 de:Update für die Vorabversion installieren
 :Install SteadfastPDF
+af:Installeer SteadfastPDF
+am:Տեղադրել SteadfastPDF-ը
+ar:تثبيت SteadfastPDF
+az:SteadfastPDF-i quraşdır
+bg:Инсталиране на SteadfastPDF
+br:Instalar SteadfastPDF
+bs:Instaliraj SteadfastPDF
+by:Усталяваць SteadfastPDF
+ca:Instal·la el SteadfastPDF
+ca-xv:Instal·la el SteadfastPDF
+cn:安装 SteadfastPDF
+co:Installà SteadfastPDF
+cy:Gosod SteadfastPDF
+cz:Nainstalovat SteadfastPDF
 de:SteadfastPDF installieren
+dk:Installer SteadfastPDF
+el:Εγκατάσταση SteadfastPDF
+es:Instalar SteadfastPDF
+et:Paigalda SteadfastPDF
+eu:Ezarri SteadfastPDF
+fa:نصب کردن SteadfastPDF
+fi:Asenna SteadfastPDF
+fo:Innstallera SteadfastPDF
+fr:Installer SteadfastPDF
+fy-nl:Ynstallearje SteadfastPDF
+ga:Suiteáil SteadfastPDF
+gl:Instalar SteadfastPDF
+he:התקן את SteadfastPDF
+hi:SteadfastPDF स्थापित करें
+hr:Instaliraj SteadfastPDF
+hu:SteadfastPDF telepítése
+id:Install SteadfastPDF
+it:Installa SteadfastPDF
+ja:SteadfastPDF をインストール
+jv:Install SteadfastPDF
+ka:SteadfastPDF-ის ინსტალაცია
+kr:SteadfastPDF 설치
+ku:دابەزاندنی SteadfastPDF
+kw:Lea SteadfastPDF
+lt:Įdiegti SteadfastPDF
+lv:Instalēt SteadfastPDF
+mk:Инсталирај SteadfastPDF
+ml:SteadfastPDF ഇൻസ്റ്റാൾ ചെയ്യുക
+mm:SteadfastPDF ကို ထည့်သွင်းရန်
+my:Pasang SteadfastPDF
+ne:SteadfastPDF स्थापना गर्नुहोस
+nl:Installeer SteadfastPDF
+nn:Installer SteadfastPDF
+no:Installer SteadfastPDF
+pa:SteadfastPDF ਇੰਸਟਾਲ ਕਰੋ
+pl:Zainstaluj SteadfastPDF
+pt:Instalar SteadfastPDF
+ro:Instalare SteadfastPDF
+sat:SteadfastPDF ᱵᱚᱦᱟᱞ ᱢᱮ
+si:SteadfastPDF සථාපනය කරන්න
+sk:Inštaluj SteadfastPDF
+sl:Namesti SteadfastPDF
+sn:Isa SteadfastPDF
+sp-rs:Instaliraj SteadfastPDF
+sq:Instaloj SteadfastPDF
+sv:Installera SteadfastPDF
+th:ติดตั้ง SteadfastPDF
+tl:I-install ang SteadfastPDF
+tr:SteadfastPDF'yi Kur
+tw:安裝 SteadfastPDF
+uk:Встановити SteadfastPDF
+uz:SteadfastPDF o'rnatish
+vn:Cài đặt SteadfastPDF
 :Install SteadfastPDF in &folder:
 de:SteadfastPDF in folgendem O&rdner installieren:
 :Install SumatraPDF
@@ -68118,6 +68288,7 @@ de:Mit dem &SteadfastPDF-Dateidialog öffnen …
 br:Abrir &usando o Seletor de Arquivos do Windows...
 co:Apre cù u selettore di schedariu di &Windows…
 de:Mit dem &Windows-Dateidialog öffnen …
+fr:Ouvrir avec le sélecteur &Windows...
 ja:Windows ファイルピッカーを使用して開く(&W)...
 tw:使用 Windows 檔案選擇器開啟...(&W)
 :Open Using macOS File Picker...
@@ -68277,6 +68448,7 @@ de:Downloadseite öffnen
 :Open from &URL...
 co:Apre da un &indirizzu web…
 de:Über &URL öffnen …
+fr:Ouvrir depuis une &URL...
 tw:從網址開啟...(&U)
 :Open from URL
 af:Open vanaf URL
@@ -68976,6 +69148,7 @@ es:Abrir en Microsoft HTML Help
 et:Ava Microsoft HTML Help'is
 eu:Ireki Microsoft HTML Help-en
 fa:باز کردن در Microsoft HTML Help
+fi:Avaa Microsoft HTML Help -ohjelmassa
 fo:Opna við Microsoft HTML Hjálp
 fr:Ouvrir dans HTML Help
 fy-nl:Iepenje yn Microsoft HTML Help
@@ -70632,6 +70805,7 @@ eu:%d / %d orrialdea
 fa:صفحه %d / %d
 fi:Sivu %d / %d
 fo:Síða %d / %d
+fr:Page %d / %d
 fy-nl:Side %d / %d
 ga:Leathanach %d / %d
 gl:Páxina %d / %d
@@ -70704,6 +70878,7 @@ eu:%d / %d orrialdea (%d%%)
 fa:صفحه %d / %d (%d%%)
 fi:Sivu %d / %d (%d%%)
 fo:Síða %d / %d (%d%%)
+fr:Page %d / %d (%d%%)
 fy-nl:Side %d / %d (%d%%)
 ga:Leathanach %d / %d (%d%%)
 gl:Páxina %d / %d (%d%%)
@@ -70922,6 +71097,7 @@ eu:%s orria (%d / %d, %d%%)
 fa:صفحه %s (%d / %d، %d%%)
 fi:Sivu %s (%d / %d, %d%%)
 fo:Síða %s (%d / %d, %d%%)
+fr:Page %s (%d / %d, %d%%)
 fy-nl:Side %s (%d / %d, %d%%)
 ga:Leathanach %s (%d / %d, %d%%)
 gl:Páxina %s (%d / %d, %d%%)
@@ -71044,6 +71220,7 @@ uz:%u sahifa mavjud emas
 vn:Trang %u không tồn tại
 :Page &Display
 de:&Seitenanzeige
+fr:&Affichage des pages
 :Page Aspect
 af:Bladsy-aspek
 am:Էջի հարաբերակցություն
@@ -76774,6 +76951,7 @@ de:Bild &ersetzen …
 br:Ler &Colunas
 co:Leghje e &culonne
 de:Spalten &lesen
+fr:Lire par c&olonnes
 :Read Aloud
 af:Lees Hardop
 am:ጮክ ብለህ አንብብ
@@ -76926,6 +77104,7 @@ vn:Đọc Cột
 br:Ler Colunas: Mostrar &Página Inteira
 co:Leghje e culonne : affissà a pagina &sana
 de:Spalten lesen: &Ganze Seite anzeigen
+fr:Lecture par colonnes : afficher la &page entière
 :Read Columns: Show Whole Page
 af:Lees Kolomme: Wys Hele Bladsy
 am:Կարդալ սյուները՝ ցույց տալ ամբողջ էջը
@@ -77076,6 +77255,7 @@ vn:Giọng đọc to bị lỗi và đã bị tắt
 br:Bar&ra de Leitura
 co:Barra di l&ettura
 de:&Lesebalken
+fr:&Barre de lecture
 ja:読み取りバー(&I)
 tw:閱讀列(&I)
 :Reading Bar
@@ -82646,6 +82826,7 @@ es:Documentos de texto enriquecido
 et:Rikasteksti dokumendid
 eu:Testu aberastuko dokumentuak
 fa:اسناد متن غنی
+fi:Rich Text -asiakirjat
 fo:Rich Text skjøl
 fr:Documents Rich Text
 fy-nl:Rich Text-dokuminten
@@ -87669,6 +87850,7 @@ es:Buscar página con Google Lens
 et:Otsi lehekülge Google Lensiga
 eu:Bilatu orria Google Lens-ekin
 fa:جستجوی صفحه با Google Lens
+fi:Etsi sivulta Google Lens -haulla
 fo:Leita á síðu við Google Lens
 fr:Rechercher la page avec Google Lens
 fy-nl:Side sykje mei Google Lens
@@ -89353,7 +89535,73 @@ uk:Виділіть текст, щоб підсвітити його. **Esc** а
 uz:Ajratib ko'rsatish uchun matnni tanlang. Tugatish uchun **Esc** yoki **Enter**.
 vn:Chọn văn bản để làm nổi bật. **Esc** hoặc **Enter** để hoàn tất.
 :Select the folder where SteadfastPDF should be installed:
+af:Kies die vouer waar SteadfastPDF geïnstalleer moet word:
+am:Ընտրեք պանակ, որտեղ պետք է տեղադրվի SteadfastPDF-ը՝
+ar:حدد المجلد الذي يجب أن يثبت فيه SteadfastPDF:
+az:SteadfastPDF-in quraşdırılacağı qovluğu seçin:
+bg:Изберете папката, в която да се инсталира SteadfastPDF:
+bn:SteadfastPDF যে ফোল্ডারে ইনস্টল করা হবে তা নির্বাচন করুন:
+br:Selecione a pasta aonde o SteadfastPDF deve ser instalado:
+bs:Izaberite direktorij gdje bi SteadfastPDF trebao biti instaliran:
+by:Абярыце каталог, куды ўсталяваць SteadfastPDF:
+ca:Seleccioneu la carpeta on voleu instal·lar el SteadfastPDF:
+ca-xv:Seleccioneu la carpeta on voleu instal·lar el SteadfastPDF:
+cn:选择 SteadfastPDF 安装目录：
+co:Selezziunà u cartulare induve SteadfastPDF serà installatu :
+cy:Dewis y ffolder lle ddylai SteadfastPDF gael ei gosod:
+cz:Vyberte adresář, do kterého chcete nainstalovat SteadfastPDF:
 de:Wählen Sie den Ordner aus, in dem SteadfastPDF installiert werden soll:
+dk:Vælg mappen hvor SteadfastPDF skal installeres:
+el:Επιλέξτε το φάκελο που θα εγκατασταθεί SteadfastPDF:
+es:Seleccione la carpeta de instalación de SteadfastPDF:
+et:Vali kataloog, mille seest SteadfastPDF paigaldatakse.
+eu:Hautatu SteadfastPDF ezarri behar den agiritegia:
+fi:Valitse kansio, johon SteadfastPDF asennetaan:
+fo:Vel mappuna har SteadfastPDF skuldi vera innstallerað:
+fr:Sélectionner le répertoire d'installation de SteadfastPDF :
+fy-nl:Selektearje de map wêr't SteadfastPDF ynstallearre wurde moat:
+ga:Roghnaigh an fillteán inar chóir SteadfastPDF a shuiteáil:
+gl:Escolla o cartafol onde quere instalar SteadfastPDF
+he:בחר את תיקיית ההתקנה של SteadfastPDF:
+hr:Odaberite mapu gdje bi trebalo instalirati SteadfastPDF:
+hu:Válassza ki a SteadfastPDF telepítési könyvtárát:
+id:Pilih folder instalasi SteadfastPDF:
+it:Selezionare la cartella nella quale installare SteadfastPDF:
+jv:Pilih folder ing ngendi SteadfastPDF arep diinstal:
+ka:აირჩიეთ საკეცი სადაც SteadfastPDF უნდა დაინსტალირდეს:
+kr:SteadfastPDF를 설치할 폴더 선택:
+ku::SteadfastPDF فۆڵدەرێک دیاریبکە بۆ دابەزاندنی
+kw:Dewis an restren le may fynnydh lea SteadfastPDF:
+lt:Pasirinkite kur diegti SteadfastPDF:
+lv:Atlasiet mapi, kurā ir jāinstalē SteadfastPDF
+mk:Изберете ја папката каде што треба да се инсталира SteadfastPDF:
+ml:SteadfastPDF ഇൻസ്റ്റാൾ ചെയ്യേണ്ട ഫോൾഡർ തിരഞ്ഞെടുക്കുക:
+mm:SteadfastPDF ကို ထည့်သွင်းမည့် ဖိုင်တွဲကို ရွေးချယ်ပါ:
+my:Pilih folder di mana SteadfastPDF harus dipasang:
+ne:SteadfastPDF स्थापना गर्ने फोल्डर चयन गर्नुहोस्:
+nl:Kies de folder waar SteadfastPDF geinstalleerd moet worden:
+nn:Vel mappa der SteadfastPDF skal bli installert:
+no:Velg mappe der SteadfastPDF skal installeres:
+pa:ਫੋਲਡਰ ਚੁਣੋ ਜਿੱਥੇ SteadfastPDF ਇੰਸਟਾਲ ਕੀਤਾ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ:
+pl:Wybierz folder, w którym należy zainstalować program SteadfastPDF:
+pt:Selecione a pasta de instalação para o SteadfastPDF:
+ro:Alegeţi folderul in care să se instaleze SteadfastPDF:
+ru:Укажите папку установки SteadfastPDF:
+sat:SteadfastPDF ᱵᱚᱦᱟᱞ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫ ᱯᱚᱴᱚᱢ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱺ
+si:SteadfastPDF ස්ථාපනය විය යුතු ෆෝල්ඩරය තෝරන්න:
+sk:Vyberte adresár, kde sa má SteadfastPDF nainštalovať:
+sl:Izberite mapo, kjer naj se namesti SteadfastPDF:
+sn:Sarudza folda iyo SteadfastPDF inofanira kuiswa:
+sp-rs:Odaberite folder gde želite da instalirate SteadfastPDF:
+sq:Seleksiononi dosjen ku do të instalohet SteadfastPDF:
+sv:Välj en katalog där SteadfastPDF ska installeras:
+th:เลือกโฟลเดอร์ที่ควรติดตั้ง SteadfastPDF:
+tl:Piliin ang folder kung saan dapat i-install ang SteadfastPDF:
+tr:SteadfastPDF'nin kurulacağı klasörün yerini seç:
+tw:選擇 SteadfastPDF 應安裝的資料夾:
+uk:Виберіть папку, в яку буде встановлено SteadfastPDF
+uz:SteadfastPDF o'rnatish uchun jildni tanlang:
+vn:Chọn thư mục nơi mà SteadfastPDF sẽ được cài đặt:
 :Select the folder where SumatraPDF should be installed:
 am:Ընտրեք պանակ, որտեղ պետք է տեղադրվի SumatraPDF-ը՝
 ar:حدد المجلد الذي يجب أن يثبت فيه SumatraPDF:
@@ -91093,6 +91341,7 @@ uz:Sozlamalar...
 vn:Cài Đặt...
 :Sh&ow
 de:Anzei&gen
+fr:A&fficher
 :Sho&w Comment
 co:A&ffissà u cummentu
 de:Kommentar &anzeigen
@@ -96412,7 +96661,74 @@ uk:Почати читання з початку
 uz:Yuqoridan o'qishni boshlash
 vn:Bắt đầu đọc từ đầu
 :Start SteadfastPDF
+af:Begin SteadfastPDF
+am:Բացել SteadfastPDF-ը
+ar:بدء SteadfastPDF
+az:SteadfastPDF-i işə sal
+bg:Стартираи SteadfastPDF
+bn:SteadfastPDF শুরু করুন
+br:Iniciar SteadfastPDF
+bs:Pokreni SteadfastPDF
+by:Запуск SteadfastPDF
+ca:Inicia el SteadfastPDF
+ca-xv:Inicia el SteadfastPDF
+cn:启动 SteadfastPDF
+co:Lancià SteadfastPDF
+cy:Cychwyn SteadfastPDF
+cz:Spustit SteadfastPDF
 de:SteadfastPDF starten
+dk:Start SteadfastPDF
+el:Έναρξη SteadfastPDF
+es:Iniciar SteadfastPDF
+et:Käivita SteadfastPDF
+eu:Abiarazi SteadfastPDF
+fi:Avaa SteadfastPDF
+fo:Byrja SteadfastPDF
+fr:Lancer SteadfastPDF
+fy-nl:SteadfastPDF Starte
+ga:Tosaigh SteadfastPDF
+gl:Iniciar SteadfastPDF
+he:הפעל את SteadfastPDF
+hi:SteadfastPDF शुरू
+hr:Pokreni SteadfastPDF
+hu:SteadfastPDF indítása
+id:Jalankan SteadfastPDF
+it:Avvia SteadfastPDF
+ja:SteadfastPDF を実行
+jv:Miwiti SteadfastPDF
+ka:SteadfastPDF-ის გაშვება
+kr:SteadfastPDF 시작
+ku:SteadfastPDF دەستپێکردنی
+kw:Dalleth SteadfastPDF
+lt:Paleisti SteadfastPDF
+lv:Palaist SteadfastPDF
+mk:Стартувај SteadfastPDF
+ml:SteadfastPDF ആരംഭിക്കുക
+mm:SteadfastPDF စတင်ရန်
+my:Mula SteadfastPDF
+ne:SteadfastPDF सुरुवात गर्नुहोस
+nl:Start SteadfastPDF
+nn:Start SteadfastPDF
+no:Start SteadfastPDF
+pa:SteadfastPDF ਸ਼ੁਰੂ ਕਰੋ
+pl:Uruchom SteadfastPDF
+pt:Iniciar SteadfastPDF
+ro:Pornire SteadfastPDF
+ru:Пуск SteadfastPDF
+sat:SteadfastPDF ᱮᱛᱦᱚᱵ ᱢᱮ
+si:SteadfastPDF ආරම්භ කරන්න
+sk:Spustiť SteadfastPDF
+sl:Zaženi SteadfastPDF
+sn:Tanga SteadfastPDF
+sq:Nis SteadfastPDF
+sv:Starta SteadfastPDF
+th:เริ่มต้น SteadfastPDF
+tl:Simulan ang SteadfastPDF
+tr:SteadfastPDF'yi başlat
+tw:啟動 SteadfastPDF
+uk:Запустити SteadfastPDF
+uz:SteadfastPDF ishga tushirish
+vn:Mở SteadfastPDF
 :Start SumatraPDF
 am:Բացել SumatraPDF-ը
 ar:بدء SumatraPDF
@@ -96485,7 +96801,74 @@ de:SteadfastPDF %s deinstallieren
 :SteadfastPDF &website
 de:SteadfastPDF-&Website
 :SteadfastPDF Update
+af:SteadfastPDF Opdatering
+am:SteadfastPDF-ի թարմացումներ
+az:SteadfastPDF yeniləməsi
+bg:Обновяване на SteadfastPDF
+bn:SteadfastPDF হালনাগাদ করুন
+br:Atualização do SteadfastPDF
+bs:SteadfastPDF nadogradnja
+by:Абнаўленне SteadfastPDF
+ca:Actualització del SteadfastPDF
+ca-xv:Actualització del SteadfastPDF
+cn:升级 SteadfastPDF
+co:Messa à livellu di SteadfastPDF
+cy:Diweddaru SteadfastPDF
+cz:SteadfastPDF - Aktualizace
 de:SteadfastPDF-Update
+dk:SteadfastPDF-opdatering
+el:Ενημέρωση SteadfastPDF
+es:Actualizar SteadfastPDF
+et:SteadfastPDF-i uuendamine
+eu:SteadfastPDF Eguneratu
+fa:به‌روز رسانی SteadfastPDF
+fi:SteadfastPDF:n päivitys
+fo:SteadfastPDF Dagføring
+fr:Mise à jour de SteadfastPDF
+fy-nl:SteadfastPDF Fernijing
+gl:Actualización de SteadfastPDF
+he:SteadfastPDF עדכון
+hr:SteadfastPDF ažuriranje
+hu:SteadfastPDF frissítés
+id:Pembaruan SteadfastPDF
+it:Aggiornamento SteadfastPDF
+ja:SteadfastPDF の更新
+jv:Nganyari SteadfastPDF
+ka:SteadfastPDF-ის განახლება
+kr:SteadfastPDF 업데이트
+ku:نوێکردنەوەی SteadfastPDF
+kw:Nowedhi SteadfastPDF
+lt:„SteadfastPDF“ naujinimas
+lv:SteadfastPDF atjaunināšana
+mk:Надградување на SteadfastPDF
+ml:SteadfastPDF അപ്ഡേറ്റ്
+mm:SteadfastPDF အပ်ဒိတ်
+my:Kemaskini SteadfastPDF
+ne:SteadfastPDF अद्यावधिक
+nl:SteadfastPDF Update
+nn:SteadfastPDF Oppdatering
+no:SteadfastPDF-oppdatering
+pa:SteadfastPDF ਅੱਪਡੇਟ
+pl:Aktualizacja SteadfastPDF
+pt:Atualização do SteadfastPDF
+ro:Versiune nouă SteadfastPDF
+ru:Обновление SteadfastPDF
+sat:SteadfastPDF ᱦᱟᱹᱞᱤᱭᱟᱹᱠ
+si:SteadfastPDF යාවත්කාලීන කිරීම
+sk:Aktualizácia SteadfastPDF
+sl:Posodobitev SteadfastPDF
+sn:SteadfastPDF Kuvandudza
+sp-rs:Ažuriranje SteadfastPDF
+sq:SteadfastPDF azhurnimi
+sr-rs:Ажурирање SteadfastPDF
+sv:SteadfastPDF Uppdatering
+th:อัพเดต SteadfastPDF
+tl:Update sa SteadfastPDF
+tr:SteadfastPDF Güncelleme
+tw:SteadfastPDF 更新
+uk:Оновлення SteadfastPDF
+uz:SteadfastPDF yangilash
+vn:Cập nhật SteadfastPDF
 :SteadfastPDF cannot create files in its installation folder.
 de:SteadfastPDF kann im Installationsordner keine Dateien anlegen.
 :SteadfastPDF crashed
@@ -97632,6 +98015,7 @@ vn:Mặc định hệ thống
 :T&oolbar
 br:Ba&rra de Ferramentas
 de:&Werkzeugleiste
+fr:Barre d’&outils
 :Tab Groups
 af:Oortjiegroepe
 am:የትር ቡድኖች
@@ -98924,7 +99308,75 @@ uk:Текст:
 uz:Matn:
 vn:Văn bản:
 :Thank you for choosing SteadfastPDF!
+af:Dankie dat u SteadfastPDF gekies het!
+am:Շնորհակալություն SteadfastPDF-ը նախընտրելու համար:
+ar:نشكركم لاختياركم SteadfastPDF
+az:SteadfastPDF-i seçdiyiniz üçün təşəkkür edirik!
+bg:Благодаря че избрахте SteadfastPDF!
+bn:SteadfastPDF কে বেছে নেয়ার জন্য ধন্যবাদ!
+br:Obrigado por escolher o SteadfastPDF!
+bs:Hvala Vam što ste izabrali SteadfastPDF!
+by:Дзакуй за тое, што выбралі SteadfastPDF!
+ca:Gràcies per triar el SteadfastPDF!
+ca-xv:Gràcies per triar el SteadfastPDF!
+cn:感谢您选用 SteadfastPDF！
+co:Vi ringraziemu d’avè sceltu SteadfastPDF !
+cy:Diolch am ddefnyddio SteadfastPDF!
+cz:Děkujeme, že jste si vybrali SteadfastPDF!
 de:Vielen Dank, dass Sie sich für SteadfastPDF entschieden haben!
+dk:Tak fordi du valgte SteadfastPDF!
+el:Ευχαριστούμε που διαλέξατε το SteadfastPDF!
+es:¡Gracias por elegir a SteadfastPDF!
+et:Täname, et valisid SteadfastPDF'i!
+eu:Mila esker SteadfastPDF hautatzeagaitik!
+fa:به خاطر انتخاب SteadfastPDF از شما متشکریم!
+fi:Kiitos, että valitsit SteadfastPDF:n!
+fo:Takk fyri at tú valdi SteadfastPDF!
+fr:Merci d'avoir choisi SteadfastPDF !
+fy-nl:Tank foar it kiezen fan SteadfastPDF!
+ga:Go raibh maith agat as ucht SteadfastPDF a roghnú!
+gl:Graciñas por escoller SteadfastPDF!
+he:תודה על בחירתך ב- SteadfastPDF.
+hr:Hvala Vam na odabiru SteadfastPDF!
+hu:Köszönjük, hogy a SteadfastPDF-et választotta!
+id:Terima kasih telah memilih SteadfastPDF!
+it:Grazie per aver scelto SteadfastPDF!
+ja:SteadfastPDF を選んで頂きありがとうございます！
+jv:Matur nuwun sampun milih SteadfastPDF!
+ka:გმადლობთ, რომ აირჩიეთ SteadfastPDF!
+kr:SteadfastPDF를 선택해 주셔서 고마워요!
+ku:سوپاس بۆ هەڵبژاردنی !SteadfastPDF
+kw:Meur ras a dhewis SteadfastPDF!
+lt:Ačiū, kad pasirinkote SteadfastPDF!
+lv:Pateicamies par SteadfastPDF izvēlēšanos!
+mk:Ви благодарам што го одбравте SteadfastPDF!
+ml:SteadfastPDF തിരഞ്ഞെടുത്തതിന് നന്ദി!
+mm:SteadfastPDF ကို ရွေးချယ်သုံးစွဲမှုအတွက် ကျေးဇူးတင်ပါသည်!
+my:Terima kasih kerana memilih SteadfastPDF!
+ne:SteadfastPDF चयन गर्नुभएकोमा धन्यवाद !
+nl:Bedankt voor het kiezen van SteadfastPDF!
+nn:Takk for at du valde SteadfastPDF!
+no:Takk for at du valgte SteadfastPDF!
+pa:SteadfastPDF ਚੁਣਨ ਲਈ ਤੁਹਾਡਾ ਧੰਨਵਾਦ!
+pl:Dziękujemy za wybór SteadfastPDF!
+pt:Obrigado por escolher SteadfastPDF!
+ro:Vă mulţumim pentru că aţi ales SteadfastPDF!
+ru:Благодарим за выбор SteadfastPDF!
+sat:SteadfastPDF ᱵᱟᱪᱷᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ ᱟᱭᱢᱟ ᱥᱟᱨᱦᱟᱣ!
+si:SteadfastPDF තෝරගැනීම පිලිබදව ස්තූතියි!
+sk:Dakujeme, že ste sa rozhodli pre SteadfastPDF!
+sl:Hvala, ker ste izbrali SteadfastPDF!
+sn:Tinotenda nekusarudza SteadfastPDF!
+sp-rs:Hvala Vam što ste izabrali SteadfastPDF!
+sq:Faleminderit që zgjodhët SteadfastPDF!
+sv:Tack för att du väljer SteadfastPDF!
+th:ขอขอบคุณที่เลือกใช้ SteadfastPDF!
+tl:Salamat sa pagpili sa SteadfastPDF
+tr:SteadfastPDF'yi seçtiğiniz için teşekkürler!
+tw:感謝選擇 SteadfastPDF!
+uk:Дякуємо, що вибрали SteadfastPDF!
+uz:SteadfastPDF tanlaganingiz uchun tashakkur!
+vn:Cảm ơn vì đã chọn SteadfastPDF!
 :Thank you for choosing SumatraPDF!
 am:Շնորհակալություն SumatraPDF-ը նախընտրելու համար:
 ar:نشكركم لاختياركم SumatraPDF
@@ -98992,7 +99444,74 @@ uk:Дякуємо, що вибрали SumatraPDF!
 uz:SumatraPDF tanlaganingiz uchun tashakkur!
 vn:Cảm ơn vì đã chọn SumatraPDF!
 :Thank you! SteadfastPDF has been installed.
+af:Dankie! SteadfastPDF is geïnstalleer.
+am:Շնորհակալություն: SteadfastPDF-ը տեղադրվել է:
+az:Təşəkkürlər! SteadfastPDF quraşdırıldı.
+bg:Благодаря ви! SteadfastPDF вече е инсталиран.
+bn:ধন্যবাদ! SteadfastPDF ইনস্টল করা হয়েছে।
+br:Obrigado! O SteadfastPDF foi instalado.
+bs:Hvala Vam! SteadfastPDF je instaliran.
+by:Дзякуй! SteadfastPDF усталяваны.
+ca:Gràcies! S'ha instal·lat el SteadfastPDF.
+ca-xv:Gràcies! S'ha instal·lat el SteadfastPDF.
+cn:非常感谢，SteadfastPDF 已安装完成。
+co:Vi ringraziemu ! SteadfastPDF hè statu installatu.
+cy:Diolch yn fawr! Mae SteadfastPDF wedi ei gosod
+cz:Děkujeme! Program SteadfastPDF byl nainstalován.
 de:Vielen Dank! SteadfastPDF wurde installiert.
+dk:Tak! SteadfastPDF er installeret.
+el:Ευχαριστούμε! Το SteadfastPDF εγκαταστάθηκε.
+es:¡Gracias! Se ha instalado SteadfastPDF.
+et:Täname! SteadfastPDF on paigaldatud.
+eu:Mila esker! SteadfastPDF ezarri da.
+fa:با تشکر! SteadfastPDF نصب شد.
+fi:Kiitos! SteadfastPDF asennettiin.
+fo:Takk fyri! SteadfastPDF er innstallerað.
+fr:Merci ! SteadfastPDF a été installé.
+fy-nl:Tanke! SteadfastPDF is ynstalleare.
+ga:Go raibh maith agat! Suiteáladh SteadfastPDF.
+gl:Parabéns! Xa tes SteadfastPDF instalado.
+he:התקנת SteadfastPDF הושלמה.
+hi:धन्यवाद! SteadfastPDF डल गया है
+hr:Hvala Vam! SteadfastPDF je instaliran.
+hu:Köszönjük! A SteadfastPDF telepítése befejeződött.
+id:Terima kasih. SteadfastPDF telah berhasil terinstal.
+it:Grazie! SteadfastPDF è stato installato.
+ja:ありがとう！SteadfastPDF はインストールされました。
+jv:Matur nuwun! SteadfastPDF sampun dipun install.
+ka:გმადლობთ! SteadfastPDF დაინსტალირდა.
+kr:야호! SteadfastPDF가 설치됐습니다.
+ku:سوپاس! SteadfastPDF دابەزێنرا.
+kw:Meur ras! SteadfastPDF a veu leys.
+lt:Ačiū! SteadfastPDF buvo įdiegta.
+lv:Paldies! SteadfastPDF ir instalēta.
+mk:Ви благодарам! SteadfastPDF е успешно инсталиран.
+ml:നന്ദി! SteadfastPDF ഇൻസ്റ്റാൾ ചെയ്തിരിക്കുന്നു.
+mm:ကျေးဇူးတင်ပါသည်! SteadfastPDF ကို တပ်ဆင်ပြီးပါပြီ။
+my:Terima kasih! SteadfastPDF sudah dipasang pada komputer anda.
+ne:धन्यबाद! SteadfastPDF इन्सटल गरिएको छ
+nl:Bedankt! SteadfastPDF is geïnstalleerd.
+nn:Tusen takk! SteadfastPDF har blitt installert.
+no:Takk! SteadfastPDF har blitt installert.
+pa:ਤੁਹਾਡਾ ਧੰਨਵਾਦ! SteadfastPDF ਇੰਸਟਾਲ ਹੋ ਗਿਆ ਹੈ।
+pl:Program SteadfastPDF został zainstalowany.
+pt:Obrigado! O SteadfastPDF foi instalado.
+ro:Mulţumim! SteadfastPDF a fost instalat.
+ru:Спасибо! Программа SteadfastPDF установлена.
+sat:ᱟᱢᱟᱜ ᱥᱟᱨᱦᱟᱣ! SteadfastPDF ᱫᱚ ᱵᱚᱦᱟᱞ ᱮᱱᱟ ᱾
+sk:Ďakujeme! SteadfastPDF bol nainštalovaný.
+sl:Hvala! SteadfastPDF je bil nameščen.
+sn:Tinotenda! SteadfastPDF yaiswa.
+sp-rs:Hvala Vam! SteadfastPDF je uspešno instaliran.
+sq:Faleminderit! SteadfastPDF u instalua.
+sv:Tack! SteadfastPDF är nu installerat.
+th:ขอบคุณ! ติดตั้ง SteadfastPDF แล้ว
+tl:Salamat! Na-install na ang SteadfastPDF.
+tr:Teşekkürler! SteadfastPDF bilgisayarınıza kuruldu.
+tw:謝謝！ SteadfastPDF 已安裝。
+uk:Дякуємо! SteadfastPDF було успішно встановлено.
+uz:Tashakkur! SteadfastPDF o'rnatildi.
+vn:Cảm ơn bạn! SteadfastPDF đã được cài đặt.
 :Thank you! SumatraPDF has been installed.
 am:Շնորհակալություն: SumatraPDF-ը տեղադրվել է:
 ar:شكرا! تم تثبيت  مستندات Sumatra المحمولة
@@ -107048,6 +107567,7 @@ br:Grade de Transparênci&a
 cn:透明网格(&D)
 co:&Quadrittera trasparente
 de:Transparenz&raster
+fr:&Grille de transparence
 ja:透明グリッド(&D)
 :Trap Net
 af:Vangnet
@@ -107101,6 +107621,7 @@ tw:陷阱網
 vn:Lưới Bẫy
 :Tri&m
 de:&Zuschneiden
+fr:Ro&gner
 :Trim Pages To Selection
 de:Ansicht auf Auswahl zuschneiden
 :Trim Pages to Selection
@@ -107725,7 +108246,74 @@ uk:Розгрупувати вкладки
 uz:Varaqlar guruhini bekor qilish
 vn:Bỏ nhóm các tab
 :Uninstall SteadfastPDF
+af:Deïnstalleer SteadfastPDF
+am:Ջնջել SteadfastPDF-ը
+ar:إزالة SteadfastPDF
+az:SteadfastPDF-i sil
+bg:Деинсталиране на SteadfastPDF
+bn:SteadfastPDF আনইনস্টল করুন
+br:Desinstalar o SteadfastPDF
+bs:Deinstaliraj SteadfastPDF
+by:Знішчыць SteadfastPDF
+ca:Desinstal·la el SteadfastPDF
+ca-xv:Desinstal·la el SteadfastPDF
+cn:卸载 SteadfastPDF
+co:Disinstallà SteadfastPDF
+cy:Dadosod SteadfastPDF
+cz:Odinstalovat SteadfastPDF
 de:SteadfastPDF deinstallieren
+dk:Afinstaller SteadfastPDF
+el:Απεγκατάσταση SteadfastPDF
+es:Desinstalar SteadfastPDF
+et:Eemalda SteadfastPDF
+eu:Kendu SteadfastPDF
+fa:پاک کردن SteadfastPDF
+fi:Poista SteadfastPDF
+fo:Avinnstallera SteadfastPDF
+fr:Désinstaller SteadfastPDF
+fy-nl:SteadfastPDF deïnstalleare
+ga:Déan SteadfastPDF a dhíshuiteáil
+gl:Desinstalar SteadfastPDF
+he:הסר את SteadfastPDF
+hr:Deinstaliraj SteadfastPDF
+hu:SteadfastPDF eltávolítása
+id:Uninstall SteadfastPDF
+it:Rimuovi SteadfastPDF
+ja:SteadfastPDF をアンインストール
+jv:Copot SteadfastPDF
+ka:SteadfastPDF-ის დეინსტალაცია
+kr:SteadfastPDF 제거
+ku:سڕینەوەی SteadfastPDF
+kw:Anlea SteadfastPDF
+lt:Pašalinti SteadfastPDF
+lv:Atinstalēt SteadfastPDF
+mk:Избриши SteadfastPDF
+mm:SteadfastPDF ကို ဖယ်ရှားရန်
+my:Membuang SteadfastPDF
+ne:SteadfastPDF अनस्थापना गर्नुहोस
+nl:Verwijder SteadfastPDF
+nn:Avinstaller SteadfastPDF
+no:Avinstaller SteadfastPDF
+pa:SteadfastPDF ਅਣ-ਇੰਸਟਾਲ ਕਰੋ
+pl:Usuń SteadfastPDF
+pt:Desinstalar SteadfastPDF
+ro:Dezinstalare SteadfastPDF
+ru:Удалить SteadfastPDF
+sat:SteadfastPDF ᱚᱪᱚᱜᱽ ᱢᱮ
+si:SteadfastPDF ඉවත්කරන්න
+sk:Odinštalovanie SteadfastPDF
+sl:Odstrani SteadfastPDF
+sn:Bvisa SteadfastPDF
+sp-rs:Ukloni SteadfastPDF
+sq:Çinstaloj SteadfastPDF
+sv:Avinstallera SteadfastPDF
+th:ถอนการติดตั้ง SteadfastPDF
+tl:I-uninstall ang SteadfastPDF
+tr:SteadfastPDF'i kaldır
+tw:解除安裝 SteadfastPDF
+uk:Видалити SteadfastPDF
+uz:SteadfastPDFni o'chirish
+vn:Gỡ bỏ SteadfastPDF
 :Uninstall SumatraPDF
 am:Ջնջել SumatraPDF-ը
 ar:إزالة SumatraPDF
@@ -110043,6 +110631,7 @@ es:Use Elegir idioma de OCR para seleccionar un idioma para este motor.
 et:Selle mootori keele valimiseks kasutage käsku Vali OCR-i keel.
 eu:Erabili "Aukeratu OCR hizkuntza" motor honetarako hizkuntza bat hautatzeko.
 fa:برای انتخاب زبان این موتور، از «انتخاب زبان OCR» استفاده کنید.
+fi:Valitse tämän moottorin kieli käyttämällä Valitse tekstintunnistuksen kieli -toimintoa.
 fo:Brúka Vel OCR-mál fyri at velja eitt mál til hesa Maskinuna.
 fr:Utilisez Choisir la langue OCR pour sélectionner une langue pour ce moteur.
 fy-nl:Brûk OCR-taal kieze om in taal foar dizze motor te selektearjen.
@@ -111195,6 +111784,7 @@ tw:以自訂外部檢視器檢視
 br:Visualizar como &Hexadecimal
 co:Affissà in &esadecimale
 de:Als &Hexdump anzeigen
+fr:Affichage &hexadécimal
 :View results
 af:Bekyk resultate
 am:Դիտել արդյունքները
