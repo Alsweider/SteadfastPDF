@@ -1403,6 +1403,27 @@ bool ReadAloudNarrationTick(MainWindow* win) {
 #endif
 }
 
+// Debug-control probe: inspect the same clip metadata as playback, without opening audio.
+TempStr ReadAloudInspectEpubClipsTemp(WindowTab* tab, int* exitCode) {
+    EngineBase* engine = tab ? tab->GetEngine() : nullptr;
+    if (!engine || !EngineMupdfIsEpub(engine)) {
+        *exitCode = 2;
+        return StrL("NOTREADY no EPUB");
+    }
+    Arena* arena = ArenaNew();
+    Vec<EpubNarrationClip> clips;
+    EngineMupdfLoadNarration(engine, arena, clips);
+    str::Builder out;
+    out.Append(fmt("OK clips=%d\n", len(clips)));
+    for (int i = 0; i < len(clips) && i < 8; i++) {
+        const auto& clip = clips[i];
+        out.Append(fmt("chapter=%d beginMs=%.0f endMs=%.0f\n", clip.chapter, clip.begin * 1000, clip.end * 1000));
+    }
+    ArenaDelete(arena);
+    *exitCode = 0;
+    return str::DupTemp(ToStr(out));
+}
+
 TempStr ReadAloudNarrationStateTemp() {
 #if OS_WIN
     if (gNarration) {
