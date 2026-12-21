@@ -36,3 +36,28 @@ test("the packaged catalog keeps the three previously confused language variants
     expect(errors.length, `${locale}: ${errors.slice(0, 5).join(", ")}`).toBe(0);
   }
 });
+
+test("translated installer help and login instructions preserve their actionable text", async () => {
+  const file = Bun.file(new URL("../../translations/catalog.txt", import.meta.url));
+  const { entries } = readCatalog(await file.text());
+  const required = [
+    '\\"antigravity auth login\\"',
+    '\\"claude auth login\\"',
+    "Method = POST-VIA-BROWSER",
+    '<a href=\\"%s\\">',
+  ];
+  for (const token of required) {
+    const matches = [...entries].filter(([key]) => key.includes(token));
+    expect(matches.length, token).toBeGreaterThan(0);
+    for (const [key, translations] of matches) {
+      for (const [locale, text] of translations) {
+        const label = `${locale}: ${key.slice(0, 60)}`;
+        expect(text, label).toContain(token);
+        if (token.startsWith("<a ")) {
+          expect(text, label).toMatch(/<a href=\\"%s\\">[^<>]+<\/a>/);
+          expect(text.split("\\n").length, label).toBe(key.split("\\n").length);
+        }
+      }
+    }
+  }
+});
