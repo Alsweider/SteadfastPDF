@@ -18,3 +18,21 @@ test("incompatible new rows fail generation instead of being silently dropped", 
     expect(() => compileCatalog(catalog(), catalog(), catalog(bad))).toThrow();
   }
 });
+
+test("the packaged catalog keeps the three previously confused language variants separate", async () => {
+  const file = Bun.file(new URL("../../translations/catalog.txt", import.meta.url));
+  const { entries } = readCatalog(await file.text());
+  // These are project identifiers. Check the effective text after applying overrides.
+  const unexpected = [
+    ["am", /\p{Script=Ethiopic}/u], // Armenian
+    ["my", /\p{Script=Myanmar}/u], // Malay
+    ["sp-rs", /\p{Script=Cyrillic}/u], // Serbian (Latin)
+  ] as const;
+  for (const [locale, script] of unexpected) {
+    const errors: string[] = [];
+    for (const [key, translations] of entries) {
+      if (script.test(translations.get(locale) ?? "")) errors.push(key);
+    }
+    expect(errors.length, `${locale}: ${errors.slice(0, 5).join(", ")}`).toBe(0);
+  }
+});

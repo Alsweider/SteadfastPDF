@@ -1451,7 +1451,10 @@ uk:Скасувати (&U)
 uz:&Bekor qilish
 vn:&Hoàn tác
 :Abort installation
+am:Ընդհատել տեղադրումը
 de:Installation abbrechen
+my:Batalkan pemasangan
+sp-rs:Prekini instalaciju
 :Add
 de:Hinzufügen
 :Add Chapter %d Page %d to Favorites...
@@ -1697,6 +1700,7 @@ vn:Ở &cuối
 de:Verfügbare Schaltflächen:
 :Back
 de:Zurück
+sp-rs:Nazad
 :Brightness / Contrast
 de:Helligkeit / Kontrast
 :Browse...
@@ -1771,9 +1775,14 @@ uk:Копіювати (&O)
 uz:&Nusxa olish
 vn:&Sao chép
 :Cannot update %s
+am:Հնարավոր չէ թարմացնել %s
 de:%s kann nicht aktualisiert werden
+my:Tidak dapat mengemas kini %s
 :Change Theme
+am:Փոխել թեման
 de:Farbschema wechseln
+my:Tukar tema
+sp-rs:Promeni temu
 :Chapter %d Page %d
 de:Kapitel %d, Seite %d
 :Choose OCR Engine
@@ -1790,6 +1799,7 @@ de:EPUB in PDF umwandeln
 de:In Bilder umwandeln
 :Convert to PDF
 de:In PDF umwandeln
+my:Tukar kepada PDF
 :Copied to clipboard
 de:In die Zwischenablage kopiert
 :Copy Link &Address
@@ -1813,7 +1823,9 @@ vn:&Chép địa chỉ liên kết
 :Corners
 de:Ecken
 :Couldn't render page %d
+am:Չհաջողվեց ցուցադրել էջ %d-ը
 de:Seite %d konnte nicht angezeigt werden
+my:Tidak dapat memaparkan halaman %d
 :Cu&t
 af:K&nip
 am:Կտրել (&T)
@@ -1897,8 +1909,12 @@ de:%d Anmerkungen löschen
 de:Schieflage erkennen
 :Discard changes
 de:Änderungen verwerfen
+sp-rs:Odbaci izmene
 :Document colors follow theme
+am:Փաստաթղթի գույները համապատասխանում են թեմային
 de:Dokumentfarben folgen dem Farbschema
+my:Warna dokumen mengikut tema
+sp-rs:Boje dokumenta prate temu
 :Download
 de:Herunterladen
 sv:Hämta
@@ -1976,9 +1992,14 @@ uk:Редагувати коментар (&N)...
 uz:Izoh&ni tahrirlash...
 vn:Chỉ&nh sửa chú thích...
 :Enter the command line to invoke when you double-click on the PDF document:
+am:Մուտքագրեք PDF փաստաթղթի վրա կրկնակի սեղմելիս կատարվող հրամանի տողը՝
 de:Geben Sie den Befehl ein, der beim Doppelklick auf das PDF-Dokument ausgeführt werden soll:
+my:Masukkan baris perintah yang akan dijalankan apabila anda mengklik dua kali pada dokumen PDF:
+sp-rs:Unesite komandnu liniju koja će se pokrenuti kada dvostruko kliknete na PDF dokument:
 :Error:
+am:Սխալ՝
 de:Fehler:
+my:Ralat:
 :Existing invisible OCR text will be replaced.
 de:Vorhandener unsichtbarer OCR-Text wird ersetzt.
 :Expand Group
@@ -2018,7 +2039,9 @@ de:Vorwärts
 :From
 de:Quelldatei
 :From:
+am:Որ լեզվից՝
 de:Von:
+my:Daripada bahasa:
 :Group Color
 de:Gruppenfarbe
 :Help
@@ -2238,9 +2261,15 @@ cy:Gosod SteadfastPDF
 :Install SteadfastPDF in &folder:
 de:SteadfastPDF in folgendem O&rdner installieren:
 :Installation aborted: could not update %s (file in use).
+am:Տեղադրումն ընդհատվեց. չհաջողվեց թարմացնել %s (ֆայլն օգտագործվում է)։
 de:Installation abgebrochen: %s wird verwendet und konnte nicht aktualisiert werden.
+my:Pemasangan dibatalkan: %s tidak dapat dikemas kini (fail sedang digunakan).
+sp-rs:Instalacija prekinuta: nije moguće ažurirati %s (datoteka se koristi).
 :Installation could not be completed.
+am:Չհաջողվեց ավարտել տեղադրումը։
 de:Die Installation konnte nicht abgeschlossen werden.
+my:Pemasangan tidak dapat diselesaikan.
+sp-rs:Instalacija nije mogla biti završena.
 :Installing 32-bit SteadfastPDF on 64-bit OS
 de:32-Bit-Version von SteadfastPDF auf einem 64-Bit-System installieren
 :Invalid font size
@@ -2254,13 +2283,19 @@ de:Datei suchen...
 :Make Default
 de:Als Standard festlegen
 :Make Document Colors Follow Theme
+am:Փաստաթղթի գույները հարմարեցնել թեմային
 de:Dokumentfarben an das Farbschema anpassen
+my:Padankan warna dokumen dengan tema
+sp-rs:Neka boje dokumenta prate temu
 :Manage Stamps
 de:Stempel verwalten
 :Match Case
 de:Groß- und Kleinschreibung beachten
 :Match Whole Word
+am:Որոնել ամբողջական բառը
 de:Nur ganze Wörter
+my:Padankan seluruh perkataan
+sp-rs:Podudaranje cele reči
 :Merge PDF
 de:PDF-Dateien zusammenführen
 :Move Down
@@ -2268,9 +2303,13 @@ de:Nach unten verschieben
 :Move Up
 de:Nach oben verschieben
 :Navigate Files in Folder
+am:Դիտել պանակի ֆայլերը
 de:Dateien im Ordner durchsuchen
+my:Semak imbas fail dalam folder
 :None
+am:Չկա
 de:Keine
+my:Tiada
 :OCR Language Setup
 de:OCR-Sprachen einrichten
 :OCR Results
@@ -2288,7 +2327,10 @@ de:Seiten
 :Password
 de:Passwort
 :Pause
+am:Դադար
 de:Pause
+my:Jeda
+sp-rs:Pauza
 :Pictures
 de:Bilder
 :Position
@@ -2380,7 +2422,9 @@ de:Seite %s aus Favoriten entfernen
 :Remove page
 de:Seite entfernen
 :Rendering page %d...
+am:Արտապատկերվում է էջ %d-ը...
 de:Seite %d wird aufgebaut...
+my:Memaparkan halaman %d...
 :Replace existing OCR text
 de:Vorhandenen OCR-Text ersetzen
 :Reset to Default
@@ -2390,7 +2434,10 @@ de:Auflösung (DPI)
 :Restore page
 de:Seite wiederherstellen
 :Resume
+am:Շարունակել
 de:Fortsetzen
+my:Sambung semula
+sp-rs:Nastavi
 :Retry OCR
 de:Texterkennung wiederholen
 :Retry pages
@@ -2490,7 +2537,9 @@ uz:SteadfastPDF o'rnatish uchun jildni tanlang:
 vn:Chọn thư mục nơi mà SteadfastPDF sẽ được cài đặt:
 cy:Dewis y ffolder lle ddylai SteadfastPDF gael ei gosod:
 :Set inverse search command line
+am:Սահմանել հակադարձ որոնման հրամանի տողը
 de:Befehlszeile für die Rückwärtssuche festlegen
+my:Tetapkan baris perintah carian songsang
 :Sho&w Comment
 af:&Wys opmerking
 am:Ցույց տալ մեկնաբանությունը (&W)
@@ -2562,7 +2611,10 @@ uk:Показати коментар (&W)
 uz:Izohni ko'&rsatish
 vn:Hiển thị &bình luận
 :Show Errors...
+am:Ցուցադրել սխալները...
 de:Fehler anzeigen...
+my:Tunjukkan ralat...
+sp-rs:Prikaži greške...
 :Show author, date and the whole comment
 de:Autor, Datum und vollständigen Kommentar anzeigen
 :Show in Finder
@@ -2718,9 +2770,13 @@ de:SteadfastPDF %s installieren
 :SteadfastPDF installation log
 de:Installationsprotokoll von SteadfastPDF
 :Stop
+am:Կանգնեցնել
 de:Anhalten
+my:Hentikan
+sp-rs:Zaustavi
 :Text
 de:Text
+sp-rs:Tekst
 :Text:
 de:Text:
 :Thank you for choosing SteadfastPDF!
@@ -2869,21 +2925,39 @@ de:Positionen der Miniaturansichten (1-%d)
 :Thumbnails
 de:Miniaturansichten
 :To:
+am:Որ լեզվով՝
 de:Nach:
+my:Kepada bahasa:
+sp-rs:Na:
 :Too large for this DPI
 de:Für diese Auflösung zu groß
 :Toolbar buttons:
 de:Schaltflächen der Symbolleiste:
 :Translate
+am:Թարգմանել
 de:Übersetzen
+my:Terjemah
+sp-rs:Prevedi
 :Translate with
+am:Թարգմանել հետևյալով
 de:Übersetzen mit
+my:Terjemah dengan
+sp-rs:Prevedi sa
 :Translating...
+am:Թարգմանվում է...
 de:Wird übersetzt...
+my:Sedang menterjemah...
+sp-rs:Prevođenje...
 :Translation failed.
+am:Թարգմանությունը չհաջողվեց։
 de:Die Übersetzung ist fehlgeschlagen.
+my:Terjemahan gagal.
+sp-rs:Prevođenje nije uspelo.
 :Translation:
+am:Թարգմանություն՝
 de:Übersetzung:
+my:Terjemahan:
+sp-rs:Prevod:
 :URL of a document to download and open:
 de:URL des Dokuments, das heruntergeladen und geöffnet werden soll:
 :Undo
@@ -3056,6 +3130,7 @@ no:Første side
 pt:Primeira página
 ro:Prima pagină
 sat:ᱯᱩᱭᱞᱩ ᱥᱟᱦᱴᱟ
+sp-rs:Prva stranica
 ta:முதல் பக்கம்
 tl:Unang pahina
 vn:Trang Đầu
@@ -3114,6 +3189,7 @@ pt:Rodar à esquerda
 ro:Rotește spre stânga
 sat:ᱞᱮᱝᱜᱟᱛᱮ ᱟᱹᱪᱩᱨ
 sl:Zasukaj v levo
+sp-rs:Rotiraj levo
 sr-rs:Ротирај лево
 sv:Rotera åt vänster
 ta:இடப்புறம் சுழற்று
@@ -3144,6 +3220,7 @@ pt:Rodar à direita
 ro:Rotește spre dreapta
 sat:ᱡᱚᱡᱚᱢᱛᱮ ᱟᱹᱪᱩᱨ
 sl:Zasukaj v desno
+sp-rs:Rotiraj desno
 sr-rs:Ротирај десно
 sv:Rotera åt höger
 ta:வலப்புறம் சுழற்று
@@ -3195,15 +3272,29 @@ sn:Zuma
 :What's new
 de:Was ist neu?
 :Unpin
+am:Հանել ամրացումը
 de:Anheftung lösen
+my:Nyahsemat
+sp-rs:Otkači
 :Pin
+am:Ամրացնել
 de:Anheften
+my:Sematkan
+sp-rs:Zakači
 :Remove from Frequently Read
+am:Հեռացնել հաճախ կարդացվողների ցանկից
 de:Aus „Häufig gelesen“ entfernen
+my:Alih keluar daripada Bacaan Kerap
 :Show as thumbnails
+am:Ցուցադրել մանրապատկերներով
 de:Als Miniaturansichten anzeigen
+my:Tunjukkan sebagai imej kecil
+sp-rs:Prikaži kao sličice
 :Show as list
+am:Ցուցադրել ցուցակով
 de:Als Liste anzeigen
+my:Tunjukkan sebagai senarai
+sp-rs:Prikaži kao listu
 :Measure
 de:Messen
 :Fit &Height
@@ -3688,7 +3779,10 @@ uk:Показати (&O)
 uz:&Ko'rsatish
 vn:H&iển thị
 :Read Aloud
+am:Կարդալ բարձրաձայն
 de:Vorlesen
+my:Baca dengan kuat
+sp-rs:Čitaj naglas
 :&Remove from History
 af:&Verwyder uit geskiedenis
 ar:إزالة من التاريخ (&R)
@@ -3716,9 +3810,15 @@ uz:&Tarixdan o‘chirish
 :Page Grid
 de:Seitenraster
 :Stop Reading
+am:Կանգնեցնել ընթերցումը
 de:Vorlesen beenden
+my:Hentikan bacaan
+sp-rs:Zaustavi čitanje
 :Start Reading from Top
+am:Սկսել կարդալ սկզբից
 de:Von oben vorlesen
+my:Mula membaca dari awal
+sp-rs:Počni čitanje od vrha
 :&Download caj2pdf
 af:Laai caj2p&df af
 am:Ներբեռնել caj2p&df
@@ -3866,17 +3966,24 @@ uk:Більше не запитувати (&N)
 uz:&Boshqa so'ralmasin
 vn:&Không hỏi lại
 :Discard Changes
+am:Չեղարկել փոփոխությունները
 de:Änderungen verwerfen
+my:Buang perubahan
 :Version %s from %s available. %s
 de:Version %s vom %s ist verfügbar. %s
 :Version %s available. %s
+am:Հասանելի է %s տարբերակը։ %s
 de:Version %s ist verfügbar. %s
+my:Versi %s tersedia. %s
 :Locate File
 de:Datei suchen
 :Download from website
 de:Von der Website herunterladen
 :Polyline
+am:Բեկյալ գիծ
 de:Linienzug
+my:Garis bersambung
+sp-rs:Polilinija
 :Open Using &Windows File Picker...
 af:Open met &Windows Lêerkieser...
 am:Բացել՝ օգտագործելով &Windows ֆայլերի ընտրիչը...
@@ -4530,6 +4637,7 @@ ta:கோப்பகத்தில் காண்பி (&L)
 uz:&Papkada ko‘rsatish
 :Convert to PDF...
 de:In PDF umwandeln …
+my:Tukar kepada PDF...
 :Save Shortc&ut...
 af:Stoo&r Kortpad...
 bn:শর্টকাট সংরক্ষণ করুন (&U)...
@@ -6150,13 +6258,19 @@ uk:Установити (&I)...
 uz:O'rnat&ish...
 vn:Cà&i đặt...
 :Restore Tab Group...
+am:Վերականգնել ներդիրների խումբը...
 de:Tab-Gruppe wiederherstellen …
+my:Pulihkan kumpulan tab...
+sp-rs:Vrati grupu kartica...
 :Add to Favorites...
 de:Zu Favoriten hinzufügen …
 :Remove from Favorites
 de:Aus Favoriten entfernen
 :Show Favorites in Tab
+am:Ցուցադրել ընտրյալները ներդիրում
 de:Favoriten in einem Tab anzeigen
+my:Tunjukkan kegemaran dalam tab
+sp-rs:Prikaži omiljene na kartici
 :Edit Favorites...
 de:Favoriten bearbeiten …
 :&Copy to Clipboard
@@ -7204,27 +7318,42 @@ uk:Конвертувати сторінку в P&DF...
 uz:Sahifani &PDF formatiga o'tkazish...
 vn:Chuyển đổi trang sang &PDF...
 :Show PDF Info...
+am:Ցուցադրել PDF-ի տվյալները...
 de:PDF-Informationen anzeigen …
+my:Tunjukkan maklumat PDF...
+sp-rs:Prikaži PDF informacije...
 :Show Document Table of Contents...
+am:Ցուցադրել փաստաթղթի բովանդակության ցանկը...
 de:Inhaltsverzeichnis des Dokuments anzeigen …
+my:Tunjukkan isi kandungan dokumen...
+sp-rs:Prikaži sadržaj dokumenta...
 :Extract Pages...
 de:Seiten extrahieren …
 :Delete Pages from PDF...
+am:Ջնջել էջերը PDF-ից...
 de:Seiten aus PDF löschen …
+my:Padam halaman daripada PDF...
 :Merge PDF...
 de:PDFs zusammenführen …
 :Make PDF from Images...
 de:PDF aus Bildern erstellen …
 :Extract Text from Document...
+am:Արտահանել տեքստը փաստաթղթից...
 de:Text aus Dokument extrahieren …
+my:Ekstrak teks daripada dokumen...
 :Export as Markdown...
 de:Als Markdown exportieren …
 :Export Annotations...
 de:Anmerkungen exportieren …
 :Compress PDF...
+am:Սեղմել PDF-ը...
 de:PDF komprimieren …
+my:Mampatkan PDF...
+sp-rs:Kompresuj PDF...
 :Decompress PDF...
+am:Ապասեղմել PDF-ը...
 de:PDF dekomprimieren …
+my:Nyahmampatkan PDF...
 :Add Watermark...
 de:Wasserzeichen hinzufügen …
 :Add Page Numbers...
@@ -7249,6 +7378,7 @@ de:EPUB in PDF umwandeln …
 de:CAJ in PDF umwandeln …
 :Show in Folder
 de:Im Ordner anzeigen
+sp-rs:Prikaži u folderu
 :In New Window
 de:In neuem Fenster
 :In New Tab
@@ -7328,10 +7458,14 @@ uz:O'&zgarishlarni bekor qilish
 vn:&Hủy Thay Đổi
 :Document Properties...
 de:Dokumenteigenschaften …
+my:Sifat dokumen...
 :Duplicate
 de:Duplizieren
 :Change Tab Color...
+am:Փոխել ներդիրի գույնը...
 de:Tabfarbe ändern …
+my:Ubah warna tab...
+sp-rs:Promeni boju kartice...
 :Close Tabs to the Right
 de:Tabs rechts schließen
 :Close Tabs to the Left
@@ -7347,19 +7481,30 @@ de:Gruppe auflösen
 :Close Group
 de:Gruppe schließen
 :Expand to Level 1
+am:Բացել մինչև 1-ին մակարդակը
 de:Bis Ebene 1 ausklappen
+my:Kembangkan hingga aras 1
 :Expand to Level 2
+am:Բացել մինչև 2-րդ մակարդակը
 de:Bis Ebene 2 ausklappen
+my:Kembangkan hingga aras 2
 :Expand to Level 3
+am:Բացել մինչև 3-րդ մակարդակը
 de:Bis Ebene 3 ausklappen
+my:Kembangkan hingga aras 3
 :Collapse Same Level
+am:Ծալել նույն մակարդակը
 de:Gleiche Ebene einklappen
+my:Runtuhkan aras yang sama
+sp-rs:Skupi isti nivo
 :Expand Chapter
 de:Kapitel ausklappen
 :Collapse Chapter
 de:Kapitel einklappen
 :Expand to Current Page
+am:Բացել մինչև ընթացիկ էջը
 de:Bis zur aktuellen Seite ausklappen
+my:Kembangkan hingga halaman semasa
 :Add PDF Bookmark...
 de:PDF-Lesezeichen hinzufügen …
 :Add Child Bookmark...
@@ -7379,7 +7524,9 @@ de:Lesezeichen eine Ebene höher setzen
 :Delete Bookmark
 de:Lesezeichen löschen …
 :Sort by Name
+am:Դասավորել ըստ անվան
 de:Nach Namen sortieren
+my:Isih mengikut nama
 :&Highlighter
 af:&Aanwyser
 am:Մարկեր (&H)
@@ -7659,11 +7806,16 @@ uk:Підпис (&C)
 uz:&Sarlavha
 vn:&Chú thích
 :You have version '%s' and version '%s' is available.\nDo you want to install the new version?
+am:Տեղադրված է «%s» տարբերակը, հասանելի է «%s» տարբերակը։\nՑանկանո՞ւմ եք տեղադրել նոր տարբերակը։
 de:Du hast Version „%s“. Version „%s“ ist verfügbar.\nMöchtest du die neue Version installieren?
+my:Anda menggunakan versi '%s' dan versi '%s' tersedia.\nAdakah anda mahu memasang versi baharu?
 :Open...
 de:Öffnen...
+sp-rs:Otvori...
 :Search %d files (Ctrl + F)
+am:Որոնել %d ֆայլում (Ctrl + F)
 de:%d Dateien suchen (Strg + F)
+my:Cari dalam %d fail (Ctrl + F)
 :Settings
 de:Einstellungen
 :&Settings...
@@ -7738,7 +7890,10 @@ vn:Cài Đặ&t...
 :Settings...
 de:Einstellungen...
 :Advanced Settings
+am:Ընդլայնված կարգավորումներ
 de:Erweiterte Einstellungen
+my:Tetapan lanjutan
+sp-rs:Napredna podešavanja
 :&Advanced Settings...
 af:&Gevorderde Instellings...
 am:Ընդլայնված կարգավորումներ (&A)...
@@ -7811,7 +7966,10 @@ vn:Cài đặt nâng c&ao...
 :Filter settings
 de:Einstellungen filtern
 :Open Settings File
+am:Բացել կարգավորումների ֆայլը
 de:Einstellungsdatei öffnen
+my:Buka fail tetapan
+sp-rs:Otvori datoteku sa podešavanjima
 :&Open Advanced Settings File
 af:&Open Gevorderde Instellings Lêer
 am:Բացել ընդլայնված կարգավորումների ֆայլը (&O)
@@ -8153,13 +8311,20 @@ de:Du hast Version „%s“. Version „%s“ ist verfügbar.
 :Downloading update: %s
 de:Update wird heruntergeladen: %s
 :Downloading update...
+am:Թարմացումը ներբեռնվում է...
 de:Update wird heruntergeladen ...
+my:Memuat turun kemas kini...
+sp-rs:Preuzimanje ažuriranja...
 :Installing update...
 de:Update wird installiert ...
 :Couldn't check for updates
+am:Չհաջողվեց ստուգել թարմացումների առկայությունը
 de:Die Suche nach Updates ist fehlgeschlagen
+my:Tidak dapat menyemak kemas kini
 :Couldn't download update information (error %#x).
+am:Չհաջողվեց ներբեռնել թարմացման տվյալները (սխալ՝ %#x)։
 de:Die Updateinformationen konnten nicht heruntergeladen werden (Fehler %#x).
+my:Tidak dapat memuat turun maklumat kemas kini (ralat %#x).
 :&Open
 af:&Maak Oop
 am:Բացել (&P)
@@ -8302,13 +8467,21 @@ de:PDF speichern
 :Save Changes
 de:Änderungen speichern
 :Save changes?
+am:Պահե՞լ փոփոխությունները։
 de:Änderungen speichern?
+my:Simpan perubahan?
 :Unsaved changes
+am:Չպահված փոփոխություններ
 de:Nicht gespeicherte Änderungen
+my:Perubahan belum disimpan
+sp-rs:Nesačuvane promene
 :Unsaved changes: %d
 de:Nicht gespeicherte Änderungen: %d
 :Unsaved changes in '%s'
+am:Չպահված փոփոխություններ «%s» ֆայլում
 de:Nicht gespeicherte Änderungen in „%s“
+my:Perubahan belum disimpan dalam '%s'
+sp-rs:Nesačuvane promene u '%s'
 :Save Changes to Existing PDF
 de:Änderungen in der vorhandenen PDF speichern
 :&Save Changes to Existing PDF
@@ -8454,7 +8627,9 @@ vn:Lưu &thay đổi vào PDF mới...
 :Save to New File...
 de:In neuer Datei speichern...
 :Save Changes to %s
+am:Պահել փոփոխությունները %s ֆայլում
 de:Änderungen in %s speichern
+my:Simpan perubahan pada %s
 :&Print Selection...
 af:&Druk Seleksie...
 am:Տպել ընտրությունը (&P)...
@@ -8530,8 +8705,11 @@ de:Auswahl drucken...
 de:Suchen
 :Find...
 de:Suchen...
+sp-rs:Pronađi...
 :Search Favorites
+am:Որոնել ընտրյալներում
 de:Favoriten durchsuchen
+my:Cari dalam kegemaran
 :Recently Closed
 de:Kürzlich geschlossen
 :&Bookmarks
@@ -8609,6 +8787,7 @@ uz:&Xatcho'plar
 vn:Chỉ &dấu sách
 :Custom Zoom
 de:Benutzerdefinierter Zoom
+sp-rs:Prilagođeno uveličanje
 :&Zoom to Selection
 af:&Zoem na seleksie
 am:Մեծացնել ընտրությանը (&Z)
@@ -8710,7 +8889,9 @@ de:Gruppe umbenennen
 :Rename Group...
 de:Gruppe umbenennen...
 :Save Tab Group...
+am:Պահել ներդիրների խումբը...
 de:Tab-Gruppe speichern...
+my:Simpan kumpulan tab...
 :Configure &Restricted Use...
 af:&Konfigureer Beperkte Gebruik...
 am:Կարգավորել սահմանափակ օգտագործումը (&R)...
@@ -8935,7 +9116,10 @@ de:in neuem Tab öffnen
 :delete file
 de:Datei löschen
 :Open in a window
+am:Բացել պատուհանում
 de:In einem Fenster öffnen
+my:Buka dalam tetingkap
+sp-rs:Otvori u prozoru
 :Review your report on GitHub before posting it publicly.
 de:Prüfe deinen Bericht auf GitHub, bevor du ihn veröffentlichst.
 :About SteadfastPDF
@@ -11586,7 +11770,9 @@ de:Installation abgebrochen. Der Zugriff auf %s wurde verweigert. Bitte das Inst
 :Lin&k SumatraPDF Web...
 de:Mit SumatraPDF Web ver&knüpfen …
 :Link
+am:Հղում
 de:Verknüpfung
+my:Pautan
 :Link SumatraPDF Web
 de:Mit SumatraPDF Web verknüpfen
 :Lock form &fields after signing
@@ -12211,7 +12397,10 @@ de:Nach einer Änderung von TESSDATA_PREFIX SteadfastPDF neu starten.
 :Restart SumatraPDF after changing the Python installation.
 de:Nach einer Änderung der Python-Installation SteadfastPDF neu starten.
 :RichMedia
+am:RichMedia
 de:Multimedia
+my:RichMedia
+sp-rs:Multimedija
 :Rotate &wide pages to fit the paper
 af:Draa&i breë bladsye om by die papier te pas
 am:Պտտել լայն էջերը՝ տեղավորելու համար թղթին (&W)
@@ -12852,7 +13041,9 @@ vn:L&oại chữ ký:
 :Sort Favorites By Name
 de:Favoriten nach Namen sortieren
 :Sound
+am:Ձայն
 de:Ton
+my:Bunyi
 :Start Reading From Cursor Position
 de:Ab Cursorposition vorlesen
 :Start Reading From Top
@@ -13036,7 +13227,10 @@ uk:Візуальний пошук за допомогою Google &Lens
 uz:Google &Lens bilan vizual qidiruv
 vn:Tìm kiếm hình ảnh với Google &Lens
 :Widget
+am:Վիջեթ
 de:Formularfeld
+my:Widget
+sp-rs:Vidžet
 :You can [bookmark pages as favorites](Help/Managing-favorites).
 af:Jy kan [bladsye as gunstelinge boekmerk](Help/Managing-favorites).
 am:Դուք կարող եք [էջերը որպես ընտրյալներ նշանակել](Help/Managing-favorites)։
@@ -15223,12 +15417,14 @@ uk:Вікіпедія (&W)
 uz:&Wikipedia
 vn:&Wikipedia
 :3D
+am:3D
 de:3D
 :Antigravity
 de:Antigravity
 :Argument %d
 de:Argument %d
 :Claude Code
+am:Claude Code
 de:Claude Code
 :Cyan
 de:Cyan
@@ -15344,20 +15540,32 @@ fi:Valitse tämän moottorin kieli käyttämällä Valitse tekstintunnistuksen k
 :Rich Text documents
 fi:Rich Text -asiakirjat
 :Bits Per Sample:
+am:Բիթերի քանակը մեկ նմուշում՝
 fy-nl:Bits per sample:
+my:Bit setiap sampel:
 no:Bits per sample:
 :AI Chat
 hr:AI chat
 cz:AI chat
 sk:AI chat
 :AI Claude chat with document
+am:Զրույց փաստաթղթի հետ Claude-ի միջոցով
 fi:Tekoäly Claude -chatti dokumentin kanssa
+my:Sembang AI dengan dokumen menggunakan Claude
+sp-rs:Ćaskanje sa dokumentom pomoću alata Claude
 :AI Grok chat with document
+am:Զրույց փաստաթղթի հետ Grok-ի միջոցով
 fi:AI Grok -keskustelu asiakirjan kanssa
+my:Sembang AI dengan dokumen menggunakan Grok
+sp-rs:Ćaskanje sa dokumentom pomoću alata Grok
 :AI Codex chat with document
+am:Զրույց փաստաթղթի հետ Codex-ի միջոցով
 fi:Tekoäly Codex -chatti dokumentin kanssa
+my:Sembang AI dengan dokumen menggunakan Codex
+sp-rs:Ćaskanje sa dokumentom pomoću alata Codex
 :Open in Microsoft HTML Help
 fi:Avaa Microsoft HTML Help -ohjelmassa
+sp-rs:Otvori u Microsoft HTML Help
 :Search Page with Google Lens
 fi:Etsi sivulta Google Lens -haulla
 :&About...
@@ -16002,7 +16210,9 @@ af:&Kontroleer outomaties vir opdaterings
 mm:အပ်ဒိတ်များကို အလိုအလျောက် စစ်ဆေးရန် (&U)
 sn:&Tarisa zvigadziriso zvitsva zviri zvoga
 :Change Scrollbar...
+am:Փոխել ոլորման գոտին...
 co:Cambià a barra di sfilarata…
+my:Ubah bar skrol...
 :Check for &Updates
 jv:Priksa &nganyari
 :Copy Co&mment
@@ -16540,3 +16750,1055 @@ pa:ਟੈਬ ਵਰਤੋ (&T)
 sn:&Shandisa matabhisi
 :Visit &Website
 jv:Bukak Situs &Web
+:$ Favorites
+am:$ Ընտրյալներ
+my:$ Kegemaran
+sp-rs:$ Omiljeno
+:%s not supported
+am:%s չի աջակցվում
+my:%s tidak disokong
+sp-rs:%s nije podržano
+:(unsaved annotations)
+am:(չպահված ծանոթագրություններ)
+my:(anotasi belum disimpan)
+:> Commands
+my:> Perintah
+:@ Tabs
+my:@ Tab
+sp-rs:@ Kartice
+:AI Antigravity chat with document
+my:Sembang AI dengan dokumen menggunakan Antigravity
+:AI Chat documentation
+am:ԱԲ զրույցի ուղեցույց
+my:Dokumentasi sembang AI
+sp-rs:AI Chat dokumentacija
+:AI Chat with Document Using
+am:ԱԲ զրույց փաստաթղթի հետ՝ օգտագործելով
+my:Sembang AI dengan dokumen menggunakan
+sp-rs:AI ćaskanje sa dokumentom pomoću
+:Access denied
+my:Capaian ditolak
+:Advanced Settings...
+my:Tetapan lanjutan...
+sp-rs:Napredna podešavanja...
+:Annotations
+sp-rs:Napomene
+:Antigravity chat
+my:Sembang Antigravity
+:Bake PDF
+am:Ամրագրել PDF-ի տարրերը
+my:Ratakan PDF
+:Bake PDF File...
+am:Ամրագրել PDF ֆայլի տարրերը...
+my:Ratakan fail PDF...
+:Bake PDF...
+am:Ամրագրել PDF-ի տարրերը...
+my:Ratakan PDF...
+:Bookmarks: Collapse Same Level
+am:Էջանիշներ. ծալել նույն մակարդակը
+my:Penanda buku: Runtuhkan aras yang sama
+:Bookmarks: Expand to Level 1
+am:Էջանիշներ. բացել մինչև 1-ին մակարդակը
+my:Penanda buku: Kembangkan hingga aras 1
+:Bookmarks: Expand to Level 2
+am:Էջանիշներ. բացել մինչև 2-րդ մակարդակը
+my:Penanda buku: Kembangkan hingga aras 2
+:Bookmarks: Expand to Level 3
+am:Էջանիշներ. բացել մինչև 3-րդ մակարդակը
+my:Penanda buku: Kembangkan hingga aras 3
+:Camera Make:
+am:Տեսախցիկի արտադրողը՝
+my:Pengeluar kamera:
+:Camera Model:
+am:Տեսախցիկի մոդելը՝
+my:Model kamera:
+:Change
+am:Փոխել
+my:Ubah
+:Change Background Color
+am:Փոխել ֆոնի գույնը
+my:Ubah warna latar belakang
+:Change Background Color...
+am:Փոխել ֆոնի գույնը...
+my:Ubah warna latar belakang...
+:Change Language...
+my:Tukar bahasa...
+:Change Scrollbar
+am:Փոխել ոլորման գոտին
+my:Ubah bar skrol
+:Change Tab Color
+am:Փոխել ներդիրի գույնը
+my:Ubah warna tab
+sp-rs:Promeni boju kartice
+:Change Theme...
+am:Փոխել թեման...
+my:Tukar tema...
+sp-rs:Promeni temu...
+:Charcoal
+am:Ածխագույն
+my:Kelabu arang
+sp-rs:Ćumur
+:Checking for update...
+sp-rs:Proveravanje ažuriranja...
+:Circle
+sp-rs:Krug
+:Claude chat
+am:Զրույց Claude-ի հետ
+sp-rs:Claude ćaskanje
+:Clear History
+my:Kosongkan sejarah
+:Close Current Document
+my:Tutup dokumen semasa
+:Close Document
+my:Tutup dokumen
+:Codex chat
+am:Զրույց Codex-ի հետ
+my:Sembang Codex
+:Collapse All
+sp-rs:Skupi sve
+:Collecting list of printers
+am:Կազմվում է տպիչների ցանկը
+my:Mengumpulkan senarai pencetak
+sp-rs:Prikupljanje liste štampača
+:Color Space:
+am:Գունային տարածություն՝
+my:Ruang warna:
+sp-rs:Prostor boja:
+:Color:
+sp-rs:Boja:
+:Command Palette
+sp-rs:Paleta komandi
+:Comment:
+am:Մեկնաբանություն՝
+my:Komen:
+sp-rs:Komentar:
+:Components Configuration:
+am:Բաղադրիչների կազմաձևում՝
+my:Konfigurasi komponen:
+sp-rs:Konfiguracija komponenti:
+:Compress PDF
+am:Սեղմել PDF-ը
+my:Mampatkan PDF
+sp-rs:Kompresuj PDF
+:Compressed Bits/Pixel:
+am:Սեղմված բիթեր մեկ պիքսելի համար՝
+my:Bit termampat setiap piksel:
+:Continue Reading
+am:Շարունակել ընթերցումը
+my:Teruskan membaca
+:Copy Image
+my:Salin imej
+:Copy Link Target
+my:Salin destinasi pautan
+:Copying %s: %s
+am:Պատճենվում է %s՝ %s
+my:Menyalin %s: %s
+:Copying %s: %s / %s
+am:Պատճենվում է %s՝ %s / %s
+my:Menyalin %s: %s / %s
+:Couldn't create a temporary file
+my:Tidak dapat mencipta fail sementara
+:Couldn't delete %s
+am:Չհաջողվեց ջնջել %s
+my:Tidak dapat memadamkan %s
+:Create .lnk Shortcut
+my:Cipta pintasan .lnk
+:Create Caret Annotation
+my:Cipta anotasi tanda sisipan
+:Create Circle Annotation
+my:Cipta anotasi bulatan
+:Create File Attachment Annotation
+my:Cipta anotasi lampiran fail
+:Create Free Text Annotation
+my:Cipta anotasi teks bebas
+:Create Highlight Annotation
+my:Cipta anotasi serlahan
+:Create Ink Annotation
+my:Cipta anotasi dakwat
+sp-rs:Napravi napomenu mastilom
+:Create Line Annotation
+my:Cipta anotasi garisan
+sp-rs:Napravi napomenu linijom
+:Create Link Annotation
+my:Cipta anotasi pautan
+sp-rs:Napravi napomenu vezom
+:Create Polygon Annotation
+my:Cipta anotasi poligon
+sp-rs:Napravi napomenu poligonom
+:Create Polyline Annotation
+am:Ստեղծել բեկյալ գծի ծանոթագրություն
+my:Cipta anotasi garis bersambung
+sp-rs:Napravi polilinijsku napomenu
+:Create Popup Annotation
+my:Cipta anotasi timbul
+sp-rs:Napravi iskačuću napomenu
+:Create Redact Annotation
+my:Cipta anotasi pemadaman maklumat
+sp-rs:Napravi napomenu za zacrnjivanje
+:Create Square Annotation
+my:Cipta anotasi segi empat sama
+sp-rs:Napravi napomenu kvadratom
+:Create Squiggly Annotation
+my:Cipta anotasi garis beralun
+sp-rs:Napravi talasastu napomenu
+:Create Stamp Annotation
+my:Cipta anotasi cap
+sp-rs:Napravi napomenu žigom
+:Create Strike Out Annotation
+my:Cipta anotasi garis batal
+sp-rs:Napravi napomenu precrtavanjem
+:Create Text Annotation
+my:Cipta anotasi teks
+sp-rs:Napravi tekstualnu napomenu
+:Create Underline Annotation
+my:Cipta anotasi garis bawah
+sp-rs:Napravi podvučenu napomenu
+:Crop Image
+am:Կտրել պատկերը
+my:Pangkas imej
+sp-rs:Iseci sliku
+:Crop Image...
+am:Կտրել պատկերը...
+my:Pangkas imej...
+sp-rs:Iseci sliku...
+:Current Image (%d):
+am:Ընթացիկ պատկերը (%d)՝
+my:Imej semasa (%d):
+sp-rs:Trenutna slika (%d):
+:Current Page (%d) Size:
+am:Ընթացիկ էջի (%d) չափը՝
+my:Saiz halaman semasa (%d):
+sp-rs:Veličina trenutne stranice (%d):
+:Date Original:
+am:Բնօրինակի ամսաթիվը՝
+my:Tarikh asal:
+sp-rs:Originalni datum:
+:Date/Time Digitized:
+am:Թվայնացման ամսաթիվը և ժամը՝
+my:Tarikh dan masa pendigitan:
+sp-rs:Datum/vreme digitalizacije:
+:Date/Time:
+am:Ամսաթիվ և ժամ՝
+my:Tarikh dan masa:
+sp-rs:Datum/vreme:
+:Date:
+sp-rs:Datum:
+:Debug: Corrupt Memory
+my:Nyahpepijat: Rosakkan memori
+:Debug: Crash Me
+my:Nyahpepijat: Paksa aplikasi terhenti
+:Debug: Show Fit Content Area
+my:Nyahpepijat: Tunjukkan kawasan muat kandungan
+:Debug: Show Notification
+my:Nyahpepijat: Tunjukkan pemberitahuan
+:Debug: Start Stress Test
+my:Nyahpepijat: Mulakan ujian tekanan
+:Debug: Toggle Cache Info
+am:Վրիպազերծում. ցուցադրել կամ թաքցնել պահոցի տվյալները
+my:Nyahpepijat: Tunjukkan atau sembunyikan maklumat cache
+:Debug: Toggle DPI Override
+my:Nyahpepijat: Aktifkan atau nyahaktifkan penggantian DPI
+:Debug: Toggle Predictive Rendering
+my:Nyahpepijat: Aktifkan atau nyahaktifkan pemaparan ramalan
+:Debug: Toggle Render Queue Info
+am:Վրիպազերծում. ցուցադրել կամ թաքցնել արտապատկերման հերթի տվյալները
+my:Nyahpepijat: Tunjukkan atau sembunyikan maklumat baris gilir pemaparan
+:Decompress PDF
+am:Ապասեղմել PDF-ը
+my:Nyahmampatkan PDF
+:Decrypt PDF
+am:Վերծանել PDF-ը
+my:Nyahsulitkan PDF
+:Decrypt PDF...
+am:Վերծանել PDF-ը...
+my:Nyahsulitkan PDF...
+:Delete Cached Files
+am:Ջնջել պահոցում եղած ֆայլերը
+my:Padam fail cache
+:Delete Favorite
+my:Padam kegemaran
+:Delete File
+my:Padam fail
+:Delete Pages
+am:Ջնջել էջերը
+my:Padam halaman
+:Delete Pages From PDF
+am:Ջնջել էջերը PDF-ից
+my:Padam halaman daripada PDF
+:Deleted %d cached comic book files, %d failed.
+am:Պահոցից ջնջվել է կոմիքսների %d ֆայլ, չի հաջողվել ջնջել %d-ը։
+my:%d fail komik dalam cache dipadamkan, %d gagal dipadamkan.
+:Deleted %d cached comic book files.
+am:Ջնջվել է կոմիքսների %d ֆայլ պահոցից։
+my:%d fail komik dalam cache dipadamkan.
+:Deleted files removed from history: %d
+am:Պատմությունից հեռացված ջնջված ֆայլերի քանակը՝ %d
+my:Fail terpadam yang dialih keluar daripada sejarah: %d
+:Dock to toolbar
+am:Ամրացնել գործիքագոտուն
+my:Labuhkan pada bar alat
+sp-rs:Usidri u traku sa alatkama
+:Document
+am:Փաստաթուղթ
+my:Dokumen
+sp-rs:Dokument
+:Don't install
+sp-rs:Ne instaliraj
+:Download 64-bit version
+sp-rs:Preuzmi 64-bitnu verziju
+:Encrypt PDF
+am:Գաղտնագրել PDF-ը
+my:Sulitkan PDF
+:Encrypt PDF...
+am:Գաղտնագրել PDF-ը...
+my:Sulitkan PDF...
+:Encryption:
+am:Գաղտնագրում՝
+my:Penyulitan:
+:Errors
+am:Սխալներ
+my:Ralat
+:Exif Version:
+am:Exif-ի տարբերակը՝
+my:Versi Exif:
+:Exit Application
+my:Keluar daripada aplikasi
+:Expand TOC to Current Page
+am:Բացել բովանդակության ցանկը մինչև ընթացիկ էջը
+my:Kembangkan isi kandungan hingga halaman semasa
+:Exposure Bias:
+am:Լուսակայման շտկում՝
+:Exposure Program:
+am:Լուսակայման ծրագիր՝
+:Exposure Time:
+am:Լուսակայման տևողություն՝
+:Extend Selection One Character Left
+my:Luaskan pilihan satu aksara ke kiri
+:Extend Selection One Character Right
+my:Luaskan pilihan satu aksara ke kanan
+:Extend Selection One Word Left
+my:Luaskan pilihan satu perkataan ke kiri
+:Extend Selection One Word Right
+my:Luaskan pilihan satu perkataan ke kanan
+:Extract Pages
+am:Արտահանել էջերը
+my:Ekstrak halaman
+:Extract Pages From PDF
+am:Արտահանել էջերը PDF-ից
+my:Ekstrak halaman daripada PDF
+:Extract Text
+am:Արտահանել տեքստը
+my:Ekstrak teks
+:Extract Text From Document
+am:Արտահանել տեքստը փաստաթղթից
+my:Ekstrak teks daripada dokumen
+:F-Number:
+am:Դիաֆրագմայի թիվը՝
+my:Nombor F:
+:Facing View
+my:Paparan halaman berhadapan
+:Failed to launch the AI CLI.
+am:Չհաջողվեց գործարկել ԱԲ-ի հրամանային միջերեսը։
+my:Gagal melancarkan antara muka baris perintah AI.
+sp-rs:Neuspelo pokretanje AI CLI-ja.
+:Failed to save '%s': %s
+am:Չհաջողվեց պահել «%s» ֆայլը. %s
+my:Gagal menyimpan '%s': %s
+sp-rs:Neuspelo čuvanje '%s': %s
+:File Attachment
+sp-rs:Prilog datoteke
+:File Source:
+am:Ֆայլի աղբյուրը՝
+my:Sumber fail:
+sp-rs:Izvor fajla:
+:File Type:
+my:Jenis fail:
+:File path not available
+am:Ֆայլի ուղին հասանելի չէ
+my:Laluan fail tidak tersedia
+sp-rs:Putanja fajla nije dostupna
+:Files:
+am:Ֆայլեր՝
+my:Fail:
+sp-rs:Fajlovi:
+:Find Next Selection
+my:Cari kemunculan seterusnya bagi teks yang dipilih
+sp-rs:Pronađi sledeći izbor
+:Find Previous Selection
+my:Cari kemunculan sebelumnya bagi teks yang dipilih
+sp-rs:Pronađi prethodni izbor
+:Find: Toggle Match Case
+my:Cari: Aktifkan atau nyahaktifkan padanan huruf besar dan kecil
+sp-rs:Pronađi: Uključi/isključi podudaranje veličine slova
+:Find: Toggle Match Whole Word
+am:Որոնում. միացնել կամ անջատել ամբողջական բառի որոնումը
+my:Cari: Aktifkan atau nyahaktifkan padanan seluruh perkataan
+sp-rs:Pronađi: Uključi/isključi podudaranje cele reči
+:First file in folder.
+am:Պանակի առաջին ֆայլը։
+my:Fail pertama dalam folder.
+:Fit Height
+am:Հարմարեցնել ըստ բարձրության
+my:Muat ikut tinggi
+sp-rs:Prilagodi visini
+:Fit by Orientation
+am:Հարմարեցնել ըստ կողմնորոշման
+my:Muat ikut orientasi
+sp-rs:Prilagodi po orijentaciji
+:Flash:
+am:Լուսաբռնկիչ՝
+sp-rs:Blic:
+:Flashpix Version:
+am:Flashpix-ի տարբերակը՝
+my:Versi Flashpix:
+sp-rs:Flashpix verzija:
+:Focal Length (35mm):
+am:Կիզակետային հեռավորություն (35 մմ)՝
+sp-rs:Žižna daljina (35mm):
+:Focal Length:
+am:Կիզակետային հեռավորություն՝
+:From cursor
+am:Կուրսորից սկսած
+my:Dari kursor
+:Getting font information...
+am:Ստացվում են տառատեսակի տվյալները...
+my:Mendapatkan maklumat fon...
+sp-rs:Preuzimanje informacija o fontu...
+:Go to Next Favorite
+am:Անցնել հաջորդ ընտրյալին
+my:Pergi ke kegemaran seterusnya
+:Go to Page...
+my:Pergi ke halaman...
+:Go to Previous Favorite
+am:Անցնել նախորդ ընտրյալին
+my:Pergi ke kegemaran sebelumnya
+:Grok chat
+am:Զրույց Grok-ի հետ
+:Help: Keyboard Shortcuts
+my:Bantuan: Pintasan papan kekunci
+:Help: Manual
+my:Bantuan: Manual
+:Hide Annotations
+my:Sembunyikan anotasi
+:Home
+my:Laman utama
+:ISO Speed:
+am:ISO զգայունություն՝
+:Icon:
+sp-rs:Ikona:
+:Image File Size:
+am:Պատկերի ֆայլի չափը՝
+my:Saiz fail imej:
+sp-rs:Veličina datoteke slike:
+:Image Size:
+am:Պատկերի չափը՝
+my:Saiz imej:
+sp-rs:Veličina slike:
+:Images
+sp-rs:Slike
+:Ink
+sp-rs:Mastilo
+:Install Antigravity CLI to use this feature.
+my:Pasang Antigravity CLI untuk menggunakan ciri ini.
+:Install Claude Code to use this feature.
+am:Այս գործառույթից օգտվելու համար տեղադրեք Claude Code-ը։
+my:Pasang Claude Code untuk menggunakan ciri ini.
+sp-rs:Instalirajte Claude Code da biste koristili ovu funkciju.
+:Install Grok Build to use this feature.
+am:Այս գործառույթից օգտվելու համար տեղադրեք Grok Build-ը։
+my:Pasang Grok Build untuk menggunakan ciri ini.
+sp-rs:Instalirajte Grok Build da biste koristili ovu funkciju.
+:Install and relaunch
+sp-rs:Instaliraj i ponovo pokreni
+:Install for all users
+sp-rs:Instaliraj za sve korisnike
+:Invert Colors
+my:Songsangkan warna
+:Invoke Inverse Search
+my:Jalankan carian songsang
+:Keywords:
+am:Հիմնաբառեր՝
+my:Kata kunci:
+:Last file in folder.
+am:Պանակի վերջին ֆայլը։
+my:Fail terakhir dalam folder.
+:Learn more
+am:Իմանալ ավելին
+my:Ketahui lebih lanjut
+:Light Source:
+am:Լույսի աղբյուրը՝
+my:Sumber cahaya:
+:List Printers...
+am:Ցուցադրել տպիչների ցանկը...
+my:Senaraikan pencetak...
+sp-rs:Lista štampača...
+:Loading %s ...
+sp-rs:Učitavanje %s ...
+:Make Document Colors Follow Theme...
+am:Փաստաթղթի գույները հարմարեցնել թեմային...
+my:Padankan warna dokumen dengan tema...
+sp-rs:Neka boje dokumenta prate temu...
+:Markdown documents
+am:Markdown փաստաթղթեր
+my:Dokumen Markdown
+sp-rs:Markdown dokumenti
+:Max Aperture:
+am:Դիաֆրագմայի առավելագույն բացվածքը՝
+my:Bukaan maksimum:
+sp-rs:Maks. blenda:
+:Menu
+am:Ցանկ
+my:Menu
+sp-rs:Meni
+:Metering Mode:
+am:Լուսաչափման եղանակ՝
+sp-rs:Režim merenja:
+:Move Frame Focus
+my:Alihkan fokus bingkai
+sp-rs:Premesti fokus okvira
+:Move Tab Left
+my:Alihkan tab ke kiri
+sp-rs:Premesti karticu levo
+:Move Tab Right
+my:Alihkan tab ke kanan
+sp-rs:Premesti karticu desno
+:Movie
+am:Տեսանյութ
+my:Video
+sp-rs:Film
+:Navigate
+am:Նավարկում
+my:Navigasi
+:Navigate Back
+my:Kembali
+sp-rs:Nazad
+:Navigate Files in Folder...
+am:Դիտել պանակի ֆայլերը...
+my:Semak imbas fail dalam folder...
+sp-rs:Navigacija kroz fajlove u folderu...
+:Navigate Forward
+my:Maju
+sp-rs:Napred
+:New Window
+my:Tetingkap baharu
+:New version available
+sp-rs:Nova verzija dostupna
+:Next Tab
+my:Tab seterusnya
+sp-rs:Sledeća kartica
+:No
+sp-rs:Ne
+:No cached comic book files.
+am:Պահոցում կոմիքսների ֆայլեր չկան։
+my:Tiada fail komik dalam cache.
+:No image in the clipboard
+am:Սեղմատախտակում պատկեր չկա
+my:Tiada imej dalam papan klip
+sp-rs:Nema slike u klipbordu
+:No links on this page
+am:Այս էջում հղումներ չկան
+my:Tiada pautan pada halaman ini
+:No text available to read aloud
+am:Բարձրաձայն կարդալու տեքստ չկա
+my:Tiada teks untuk dibaca dengan kuat
+sp-rs:Nema dostupnog teksta za čitanje
+:No text on this page
+my:Tiada teks pada halaman ini
+:Not a valid installer
+am:Տեղադրման անվավեր ծրագիր
+my:Pemasang tidak sah
+:Number of Images:
+am:Պատկերների քանակը՝
+my:Bilangan imej:
+:Open Embedded PDF
+sp-rs:Otvori ugrađeni PDF
+:Open File...
+my:Buka fail...
+sp-rs:Otvori datoteku...
+:Open Selected Document
+my:Buka dokumen yang dipilih
+sp-rs:Otvori izabrani dokument
+:Open in Adobe Acrobat
+my:Buka dalam Adobe Acrobat
+sp-rs:Otvori u Adobe Acrobat
+:Open in Foxit PhantomPDF
+my:Buka dalam Foxit PhantomPDF
+sp-rs:Otvori u Foxit PhantomPDF
+:Open in Microsoft XPS Viewer
+am:Բացել Microsoft XPS Viewer-ում
+my:Buka dalam Microsoft XPS Viewer
+sp-rs:Otvori u Microsoft XPS pregledaču
+:OpenAI Codex CLI must be installed for this functionality
+am:Այս գործառույթի համար հարկավոր է տեղադրել OpenAI Codex CLI-ը
+my:OpenAI Codex CLI mesti dipasang untuk menggunakan fungsi ini
+sp-rs:OpenAI Codex CLI mora biti instaliran za ovu funkcionalnost
+:Orientation:
+am:Կողմնորոշում՝
+my:Orientasi:
+sp-rs:Orijentacija:
+:Overwrite
+am:Վերագրել
+my:Tulis ganti
+sp-rs:Prepiši
+:Page %u does not exist
+am:%u էջը գոյություն չունի
+my:Halaman %u tidak wujud
+sp-rs:Stranica %u ne postoji
+:Path:
+am:Ուղի՝
+my:Laluan:
+sp-rs:Putanja:
+:Pause Reading
+am:Ժամանակավորապես դադարեցնել ընթերցումը
+my:Jedakan bacaan
+sp-rs:Pauziraj čitanje
+:Pin Selected Document
+my:Sematkan dokumen yang dipilih
+sp-rs:Zakači izabrani dokument
+:Pixel X Dimension:
+am:Լայնությունը պիքսելներով՝
+my:Dimensi X dalam piksel:
+sp-rs:Piksel X dimenzija:
+:Pixel Y Dimension:
+am:Բարձրությունը պիքսելներով՝
+my:Dimensi Y dalam piksel:
+sp-rs:Piksel Y dimenzija:
+:Polygon
+sp-rs:Poligon
+:Popup
+am:Բացվող պատուհան
+my:Tetingkap timbul
+sp-rs:Iskačući prozor
+:PostScript documents
+am:PostScript փաստաթղթեր
+my:Dokumen PostScript
+sp-rs:PostScript dokumenti
+:Presentation Black Background
+my:Latar belakang hitam untuk pembentangan
+sp-rs:Prezentacija sa crnom pozadinom
+:Presentation White Background
+my:Latar belakang putih untuk pembentangan
+sp-rs:Prezentacija sa belom pozadinom
+:Press a key combination:
+am:Սեղմեք ստեղների համակցությունը՝
+my:Tekan gabungan kekunci:
+sp-rs:Pritisnite kombinaciju tastera:
+:Previous Tab
+my:Tab sebelumnya
+sp-rs:Prethodna kartica
+:Print Document...
+my:Cetak dokumen...
+sp-rs:Štampaj dokument...
+:Printer '%s' doesn't exist
+am:«%s» տպիչը գոյություն չունի
+my:Pencetak '%s' tidak wujud
+sp-rs:Štampač '%s' ne postoji
+:Printer Mark
+am:Տպագրական նշան
+my:Tanda cetakan
+sp-rs:Oznaka štampača
+:Projection
+am:Պրոյեկցիա
+my:Unjuran
+sp-rs:Projekcija
+:Recently Opened
+my:Baru dibuka
+sp-rs:Nedavno otvoreno
+:Redact
+sp-rs:Zacrni
+:Register Windows Previewer
+am:Գրանցել Windows-ի նախադիտման բաղադրիչը
+my:Daftarkan pengendali pratonton Windows
+:Register Windows Search Filter
+am:Գրանցել Windows-ի որոնման զտիչը
+my:Daftarkan penapis Windows Search
+:Reload Document
+my:Muat semula dokumen
+:Remove
+am:Հեռացնել
+my:Alih keluar
+:Rename File...
+my:Namakan semula fail...
+:Reopen Last Closed
+my:Buka semula yang terakhir ditutup
+:Resize Image
+am:Փոխել պատկերի չափը
+my:Ubah saiz imej
+:Resize Image...
+am:Փոխել պատկերի չափը...
+my:Ubah saiz imej...
+sp-rs:Promeni veličinu slike...
+:Resolution Unit:
+am:Կետայնության չափման միավորը՝
+my:Unit resolusi:
+sp-rs:Jedinica rezolucije:
+:Restore
+am:Վերականգնել
+my:Pulihkan
+sp-rs:Vrati
+:Restore Tab Group
+am:Վերականգնել ներդիրների խումբը
+my:Pulihkan kumpulan tab
+sp-rs:Vrati grupu kartica
+:SVG documents
+sp-rs:SVG dokumenti
+:Save
+am:Պահել
+my:Simpan
+sp-rs:Sačuvaj
+:Save Attachment...
+sp-rs:Sačuvaj prilog...
+:Save Embedded File...
+sp-rs:Sačuvaj ugrađenu datoteku...
+:Save File As...
+my:Simpan fail sebagai...
+sp-rs:Sačuvaj datoteku kao...
+:Save Image...
+am:Պահել պատկերը...
+my:Simpan imej...
+sp-rs:Sačuvaj sliku...
+:Save Tab Group
+am:Պահել ներդիրների խումբը
+my:Simpan kumpulan tab
+:Save changes to %s
+am:Պահել փոփոխությունները %s ֆայլում
+my:Simpan perubahan pada %s
+:Scene Type:
+am:Տեսարանի տեսակը՝
+my:Jenis pemandangan:
+:Screen
+am:Էկրան
+my:Skrin
+sp-rs:Ekran
+:Scroll Down
+my:Skrol ke bawah
+sp-rs:Pomeri nadole
+:Scroll Left
+my:Skrol ke kiri
+sp-rs:Pomeri levo
+:Scroll Right
+my:Skrol ke kanan
+sp-rs:Pomeri desno
+:Scroll Up
+my:Skrol ke atas
+sp-rs:Pomeri nagore
+:Search Bookmarks
+am:Որոնել էջանիշներում
+my:Cari dalam penanda buku
+sp-rs:Pretraži obeleživače
+:Search Selection with Bing
+my:Cari teks yang dipilih dengan Bing
+:Search Selection with Google
+my:Cari teks yang dipilih dengan Google
+:Search Selection with Google Scholar
+my:Cari teks yang dipilih dengan Google Scholar
+:Search Selection with Wikipedia
+my:Cari teks yang dipilih dengan Wikipedia
+:Sending selection failed (HTTP %d)
+my:Gagal menghantar pilihan (HTTP %d)
+:Sending selection failed (error %d)
+my:Gagal menghantar pilihan (ralat %d)
+:Sent selection (HTTP %d)
+my:Pilihan dihantar (HTTP %d)
+:Set
+am:Սահմանել
+my:Tetapkan
+sp-rs:Postavi
+:Set Inverse Search Command Line...
+am:Սահմանել հակադարձ որոնման հրամանի տողը...
+my:Tetapkan baris perintah carian songsang...
+sp-rs:Postavi komandu za inverznu pretragu...
+:Set Screenshot Hotkey
+am:Սահմանել էկրանի լուսանկարի ստեղները
+my:Tetapkan kekunci pintas tangkapan skrin
+sp-rs:Postavi prečicu za snimak ekrana
+:Set Screenshot Hotkey...
+am:Սահմանել էկրանի լուսանկարի ստեղները...
+my:Tetapkan kekunci pintas tangkapan skrin...
+sp-rs:Postavi prečicu za snimak ekrana...
+:Show Annotations
+my:Tunjukkan anotasi
+sp-rs:Prikaži napomene
+:Show Document Bookmarks...
+am:Ցուցադրել փաստաթղթի էջանիշները...
+my:Tunjukkan penanda buku dokumen...
+sp-rs:Prikaži obeleživače dokumenta...
+:Show Generated HTML
+am:Ցուցադրել ստեղծված HTML-ը
+my:Tunjukkan HTML yang dijana
+:Show Keyboard Shortcuts
+my:Tunjukkan pintasan papan kekunci
+:Show Logs
+my:Tunjukkan log
+sp-rs:Prikaži logove
+:Show in Toolbar
+my:Tunjukkan pada bar alat
+:Single Page View
+my:Paparan satu halaman
+:Smart Previous Tab
+am:Խելացի անցում նախորդ ներդիրին
+my:Tukar ke tab sebelumnya secara pintar
+:Smart start
+am:Խելացի մեկնարկ
+my:Mula pintar
+:Software:
+am:Ծրագրակազմ՝
+my:Perisian:
+:Space for sticky mode
+am:Բացատ ռեժիմն ամրացնելու համար
+my:Space untuk mod kekal
+:Speed
+am:Արագություն
+my:Kelajuan
+:Stamp
+sp-rs:Pečat
+:Start Auto-Scroll
+am:Սկսել ինքնաշխատ ոլորումը
+my:Mulakan skrol automatik
+sp-rs:Pokreni automatsko pomeranje
+:Start Reading Selection
+am:Սկսել կարդալ ընտրված հատվածը
+my:Mula membaca bahagian yang dipilih
+sp-rs:Počni čitanje izbora
+:Start Reading from Cursor Position
+am:Սկսել կարդալ կուրսորի դիրքից
+my:Mula membaca dari kedudukan kursor
+sp-rs:Počni čitanje od pozicije kursora
+:Strike Out
+sp-rs:Precrtano
+:Tab Groups
+am:Ներդիրների խմբեր
+my:Kumpulan tab
+sp-rs:Grupe kartica
+:Take Screenshot...
+am:Լուսանկարել էկրանը...
+my:Ambil tangkapan skrin...
+sp-rs:Napravi snimak ekrana...
+:Text Alignment:
+sp-rs:Poravnanje teksta:
+:Text Color:
+sp-rs:Boja teksta:
+:Text Font:
+my:Fon teks:
+sp-rs:Font teksta:
+:Text Size:
+sp-rs:Veličina teksta:
+:The configured AI model is not available for your account.
+am:Կարգավորված ԱԲ մոդելը հասանելի չէ ձեր հաշվին։
+my:Model AI yang dikonfigurasikan tidak tersedia untuk akaun anda.
+sp-rs:Konfigurisani AI model nije dostupan za vaš nalog.
+:The file does not exist
+my:Fail tidak wujud
+:The file format is not supported or the file is damaged
+my:Format fail tidak disokong atau fail rosak
+:The file is in use by another program
+my:Fail sedang digunakan oleh program lain
+:The selected AI CLI is not installed.
+am:Ընտրված ԱԲ-ի հրամանային միջերեսը տեղադրված չէ։
+my:Antara muka baris perintah AI yang dipilih tidak dipasang.
+sp-rs:Izabrani AI CLI nije instaliran.
+:Toggle Bookmarks
+my:Tunjukkan atau sembunyikan penanda buku
+sp-rs:Prikaži/sakrij obeleživače
+:Toggle Boolean Setting
+my:Tukar nilai tetapan benar atau palsu
+:Toggle Cache Info
+am:Ցուցադրել կամ թաքցնել պահոցի տվյալները
+my:Tunjukkan atau sembunyikan maklumat cache
+sp-rs:Prikaži/sakrij informacije o kešu
+:Toggle Continuous View
+my:Togol paparan berterusan
+sp-rs:Prikaži/sakrij kontinualni pregled
+:Toggle Cursor Position
+my:Tunjukkan atau sembunyikan kedudukan kursor
+sp-rs:Uključi/isključi poziciju kursora
+:Toggle Engineering Drawing Enhancement
+am:Միացնել կամ անջատել տեխնիկական գծագրերի պատկերի բարելավումը
+my:Togol penambahbaikan lukisan kejuruteraan
+sp-rs:Uključi/isključi poboljšanje inženjerskih crteža
+:Toggle Favorites
+my:Tunjukkan atau sembunyikan kegemaran
+sp-rs:Uključi/isključi omiljene
+:Toggle Fullscreen
+my:Togol skrin penuh
+sp-rs:Uključi/isključi ceo ekran
+:Toggle Inverse Search
+my:Togol carian songsang
+sp-rs:Uključi/isključi obrnutu pretragu
+:Toggle Laser Pointer
+my:Togol penuding laser
+:Toggle Light/Dark Theme
+am:Փոխել բաց կամ մուգ թեման
+my:Tukar antara tema cerah dan gelap
+sp-rs:Uključi/isključi svetlu/tamnu temu
+:Toggle Manga Mode
+my:Togol mod manga
+sp-rs:Uključi/isključi manga režim
+:Toggle Menu Bar
+my:Tunjukkan atau sembunyikan bar menu
+sp-rs:Uključi/isključi meni traku
+:Toggle PDF Preview Logging
+am:Միացնել կամ անջատել PDF-ի նախադիտման գրանցամատյանը
+my:Togol pengelogan pratonton PDF
+sp-rs:Uključi/isključi PDF evidenciju pregleda
+:Toggle Page Info
+my:Tunjukkan atau sembunyikan maklumat halaman
+sp-rs:Uključi/isključi informacije o stranici
+:Toggle Preserve PDF Image Colors in Dark Mode
+am:Միացնել կամ անջատել մուգ ռեժիմում PDF-ի պատկերների գույների պահպանումը
+my:Togol pengekalan warna imej PDF dalam mod gelap
+sp-rs:Uključi/isključi očuvanje boja PDF slike u tamnom režimu
+:Toggle Render Queue Info
+am:Ցուցադրել կամ թաքցնել արտապատկերման հերթի տվյալները
+my:Tunjukkan atau sembunyikan maklumat baris gilir pemaparan
+sp-rs:Uključi/isključi informacije o redu renderovanja
+:Toggle Show Annotations
+my:Tunjukkan atau sembunyikan anotasi
+sp-rs:Prikaži/sakrij napomene
+:Toggle Show Images
+my:Tunjukkan atau sembunyikan imej
+:Toggle Show Links
+my:Tunjukkan atau sembunyikan pautan
+sp-rs:Prikaži/sakrij veze
+:Toggle Toolbar
+my:Tunjukkan atau sembunyikan bar alat
+sp-rs:Prikaži/sakrij traku sa alatkama
+:Toggle Zoom
+my:Togol zum
+sp-rs:Promeni uvećanje
+:Translate Selection with Antigravity...
+my:Terjemah pilihan dengan Antigravity...
+:Translate Selection with Claude Code...
+am:Թարգմանել ընտրված հատվածը Claude Code-ի միջոցով...
+my:Terjemah pilihan dengan Claude Code...
+sp-rs:Prevedi izbor pomoću Claude Code...
+:Translate Selection with Google
+my:Terjemah pilihan dengan Google
+sp-rs:Prevedi izbor pomoću Google
+:Translate Selection with Grok Build...
+am:Թարգմանել ընտրված հատվածը Grok Build-ի միջոցով...
+my:Terjemah pilihan dengan Grok Build...
+sp-rs:Prevedi izbor pomoću Grok Build...
+:Translate Selection with OpenAI Codex...
+am:Թարգմանել ընտրված հատվածը OpenAI Codex-ի միջոցով...
+my:Terjemah pilihan dengan OpenAI Codex...
+sp-rs:Prevedi izbor pomoću OpenAI Codex...
+:Translate Selection...
+am:Թարգմանել ընտրված հատվածը...
+my:Terjemah pilihan...
+sp-rs:Prevedi izbor...
+:Translation response did not contain text.
+am:Թարգմանության պատասխանը տեքստ չէր պարունակում։
+my:Jawapan terjemahan tidak mengandungi teks.
+sp-rs:Odgovor prevoda nije sadržao tekst.
+:Translation timed out.
+am:Թարգմանությանը հատկացված ժամանակը սպառվեց։
+my:Masa untuk terjemahan telah tamat.
+sp-rs:Prevođenje je isteklo.
+:Trap Net
+am:Տպագրական համադրման ցանց
+:Underline
+sp-rs:Podvučeno
+:Unknown
+am:Անհայտ
+my:Tidak diketahui
+sp-rs:Nepoznato
+:Unregister Windows Previewer
+am:Չեղարկել Windows-ի նախադիտման բաղադրիչի գրանցումը
+my:Nyahdaftar pengendali pratonton Windows
+:Unregister Windows Search Filter
+am:Չեղարկել Windows-ի որոնման զտիչի գրանցումը
+my:Nyahdaftar penapis Windows Search
+:User Comment:
+am:Օգտվողի մեկնաբանությունը՝
+my:Komen pengguna:
+sp-rs:Korisnički komentar:
+:View: Presentation Mode
+my:Paparan: Mod pembentangan
+sp-rs:Prikaz: Režim prezentacije
+:Voice
+am:Ընթերցողի ձայն
+my:Suara
+sp-rs:Glas
+:Watermark
+am:Ջրանիշ
+my:Tera air
+sp-rs:Vodeni žig
+:White Balance:
+am:Սպիտակի հավասարակշռություն՝
+my:Imbangan putih:
+sp-rs:Balans bele:
+:YCbCr Positioning:
+am:YCbCr-ի դիրքավորում՝
+my:Kedudukan YCbCr:
+sp-rs:YCbCr pozicioniranje:
+:Yes
+sp-rs:Da
+:Zoom: 100%
+my:Zum: 100%
+sp-rs:Zum: 100%
+:Zoom: 12.5%
+my:Zum: 12.5%
+sp-rs:Zum: 12,5%
+:Zoom: 125%
+my:Zum: 125%
+sp-rs:Zum: 125%
+:Zoom: 150%
+my:Zum: 150%
+sp-rs:Zum: 150%
+:Zoom: 1600%
+my:Zum: 1600%
+sp-rs:Zum: 1600%
+:Zoom: 200%
+my:Zum: 200%
+:Zoom: 25%
+my:Zum: 25%
+:Zoom: 3200%
+my:Zum: 3200%
+:Zoom: 400%
+my:Zum: 400%
+:Zoom: 50%
+my:Zum: 50%
+:Zoom: 6400%
+my:Zum: 6400%
+:Zoom: 8.33%
+my:Zum: 8.33%
+:Zoom: 800%
+my:Zum: 800%
+:Zoom: Actual Size
+my:Zum: Saiz sebenar
+:Zoom: Custom...
+my:Zum: Tersuai...
+:Zoom: Fit Content
+my:Zum: Muat ikut kandungan
+:Zoom: Fit Height
+am:Մասշտաբ. հարմարեցնել ըստ բարձրության
+my:Zum: Muat ikut tinggi
+:Zoom: Fit Page
+my:Zum: Muat halaman
+sp-rs:Zum: Prilagodi stranicu
+:Zoom: Fit Page and Single Page
+my:Zum: Muat halaman dan papar satu halaman
+sp-rs:Zum: Prilagodi stranicu i pojedinačna stranica
+:Zoom: Fit Page or Width by Orientation
+am:Մասշտաբ. հարմարեցնել ըստ էջի կամ լայնության՝ կախված կողմնորոշումից
+my:Zum: Muat halaman atau lebar mengikut orientasi
+sp-rs:Zum: Prilagodi stranicu ili širinu po orijentaciji
+:Zoom: Fit Width
+my:Zum: Muat ikut lebar
+sp-rs:Zum: Prilagodi širinu
+:Zoom: To Selection
+my:Zum: Zum ke pilihan
+:browse
+my:semak imbas
+:document
+am:փաստաթուղթ
+my:dokumen
+sp-rs:dokument
+:in document
+am:փաստաթղթում
+my:dalam dokumen
+sp-rs:u dokumentu
+:open
+am:բացել
+my:buka
