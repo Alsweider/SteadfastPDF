@@ -15,30 +15,27 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
       - name: Download the exact PR packages
+        id: packages
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          $deadline = (Get-Date).AddMinutes(9)
-          do {
-            $run = gh api repos/Alsweider/SteadfastPDF/actions/runs/50690791814 | ConvertFrom-Json
-            if ($LASTEXITCODE -ne 0 -or $run.head_sha -ne "75ef4fa436b77d24addfadc331da9865d89d7223") { throw "Unexpected source run" }
-            if ($run.status -eq "completed") {
-              if ($run.conclusion -ne "success") { throw "Source build did not pass" }
-              break
-            }
-            Start-Sleep -Seconds 20
-          } while ((Get-Date) -lt $deadline)
-          if ($run.status -ne "completed") { throw "Source build still running" }
+          $run = gh api repos/Alsweider/SteadfastPDF/actions/runs/50690791814 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $run.head_sha -ne "75ef4fa436b77d24addfadc331da9865d89d7223" -or $run.conclusion -ne "success") { throw "Unexpected source run" }
           foreach ($kind in @("Classic", "NG")) {
             gh run download 50690791814 --repo Alsweider/SteadfastPDF --name "SteadfastPDF-$kind-64" --dir "verified/$kind"
             if ($LASTEXITCODE -ne 0) { throw "Missing $kind package" }
             Expand-Archive -LiteralPath "verified/$kind/SteadfastPDF-$kind-64.zip" -DestinationPath "verified/$kind"
+            $exe = "verified/$kind/SteadfastPDF/SteadfastPDF.exe"
+            if ((Get-Item -LiteralPath $exe).VersionInfo.ProductName -ne "SteadfastPDF") { throw "Unexpected product in $kind package" }
           }
-      - name: Read labels from the running menus
-        shell: pwsh
-        run: |
-          bun tests/verify-fr-menu-catalog.ts -exe verified/Classic/SteadfastPDF/SteadfastPDF.exe
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          bun tests/verify-fr-menu-catalog.ts -ng -exe verified/NG/SteadfastPDF/SteadfastPDF.exe
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Read Classic menu labels
+        if: ${{ !cancelled() && steps.packages.outcome == 'success' }}
+        env:
+          STEADFAST_MENU_TEST_EXE: verified/Classic/SteadfastPDF/SteadfastPDF.exe
+        run: bun tests/verify-fr-menu-catalog.ts
+      - name: Read NG menu labels
+        if: ${{ !cancelled() && steps.packages.outcome == 'success' }}
+        env:
+          STEADFAST_MENU_TEST_EXE: verified/NG/SteadfastPDF/SteadfastPDF.exe
+        run: bun tests/verify-fr-menu-catalog.ts -ng
