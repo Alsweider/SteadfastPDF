@@ -1454,6 +1454,14 @@ de:„%s“ konnte nicht geöffnet werden
 de:„%s“ konnte nicht gespeichert werden
 :The update is installed. Restart SteadfastPDF to use it.
 de:Das Update ist installiert. Starte SteadfastPDF neu, um es zu verwenden.
+fr:La mise à jour est installée. Redémarrez SteadfastPDF pour utiliser la nouvelle version.
+es:Se instaló la actualización. Reinicia SteadfastPDF para usar la nueva versión.
+it:L’aggiornamento è installato. Riavvia SteadfastPDF per usare la nuova versione.
+nl:De update is geïnstalleerd. Start SteadfastPDF opnieuw om de nieuwe versie te gebruiken.
+pt:A atualização foi instalada. Reinicie o SteadfastPDF para utilizar a nova versão.
+br:A atualização foi instalada. Reinicie o SteadfastPDF para usar a nova versão.
+pl:Aktualizacja została zainstalowana. Uruchom ponownie SteadfastPDF, aby użyć nowej wersji.
+ja:更新をインストールしました。新しいバージョンを使うには SteadfastPDF を再起動してください。
 :SteadfastPDF Update
 de:SteadfastPDF-Update
 af:SteadfastPDF Opdatering
@@ -1527,6 +1535,14 @@ cy:Diweddaru SteadfastPDF
 de:Aktualisieren
 :Open download page
 de:Downloadseite öffnen
+fr:Ouvrir la page de téléchargement
+es:Abrir la página de descarga
+it:Apri la pagina di download
+nl:Downloadpagina openen
+pt:Abrir a página de transferência
+br:Abrir a página de download
+pl:Otwórz stronę pobierania
+ja:ダウンロードページを開く
 :You have version '%s' and version '%s' is available.
 de:Du hast Version „%s“. Version „%s“ ist verfügbar.
 :Downloading update: %s
@@ -1739,22 +1755,94 @@ de:SumatraPDF-Projekt
 de:Mitwirkende an SumatraPDF
 :Download and install update
 de:Update herunterladen und installieren
+fr:Télécharger et installer la mise à jour
+es:Descargar e instalar la actualización
+it:Scarica e installa l’aggiornamento
+nl:Update downloaden en installeren
+pt:Transferir e instalar a atualização
+br:Baixar e instalar a atualização
+pl:Pobierz i zainstaluj aktualizację
+ja:更新をダウンロードしてインストール
 :Update Existing Installation...
 de:Bestehende Installation aktualisieren …
+fr:Mettre à jour l’installation existante...
+es:Actualizar la instalación existente...
+it:Aggiorna l’installazione esistente...
+nl:Bestaande installatie bijwerken...
+pt:Atualizar a instalação existente...
+br:Atualizar a instalação existente...
+pl:Zaktualizuj istniejącą instalację...
+ja:既存のインストールを更新...
 :The update could not be started.
 de:Das Update konnte nicht gestartet werden.
+fr:Impossible de lancer la mise à jour.
+es:No se pudo iniciar la actualización.
+it:Impossibile avviare l’aggiornamento.
+nl:De update kon niet worden gestart.
+pt:Não foi possível iniciar a atualização.
+br:Não foi possível iniciar a atualização.
+pl:Nie udało się rozpocząć aktualizacji.
+ja:更新を開始できませんでした。
 :No matching older SteadfastPDF installation was found.
 de:Es wurde keine passende ältere SteadfastPDF-Installation gefunden.
+fr:Aucune installation antérieure compatible de SteadfastPDF n’a été trouvée.
+es:No se encontró una instalación anterior compatible de SteadfastPDF.
+it:Non è stata trovata un’installazione precedente compatibile di SteadfastPDF.
+nl:Er is geen passende oudere installatie van SteadfastPDF gevonden.
+pt:Não foi encontrada uma instalação anterior compatível do SteadfastPDF.
+br:Não foi encontrada uma instalação anterior compatível do SteadfastPDF.
+pl:Nie znaleziono pasującej starszej instalacji programu SteadfastPDF.
+ja:対応する旧バージョンの SteadfastPDF が見つかりませんでした。
 :Update the existing SteadfastPDF installation in:\n%s\n\nSave your work and close the installed copy before continuing.
 de:Die bestehende SteadfastPDF-Installation in diesem Ordner aktualisieren?\n%s\n\nSpeichere deine Änderungen und schließe die installierte Version, bevor du fortfährst.
+fr:Mettre à jour l’installation de SteadfastPDF dans :\n%s\n\nEnregistrez votre travail et fermez la version installée avant de continuer.
+es:Actualizar la instalación de SteadfastPDF en:\n%s\n\nGuarda tu trabajo y cierra la versión instalada antes de continuar.
+it:Aggiorna l’installazione di SteadfastPDF in:\n%s\n\nSalva il lavoro e chiudi la versione installata prima di continuare.
+nl:De bestaande installatie van SteadfastPDF bijwerken in:\n%s\n\nSla uw werk op en sluit de geïnstalleerde versie voordat u verdergaat.
+pt:Atualizar a instalação do SteadfastPDF em:\n%s\n\nGuarde o seu trabalho e feche a versão instalada antes de continuar.
+br:Atualizar a instalação do SteadfastPDF em:\n%s\n\nSalve seu trabalho e feche a versão instalada antes de continuar.
+pl:Zaktualizuj istniejącą instalację programu SteadfastPDF w folderze:\n%s\n\nPrzed kontynuowaniem zapisz swoją pracę i zamknij zainstalowaną wersję programu.
+ja:次の場所にインストールされている SteadfastPDF を更新します。\n%s\n\n続行する前に、作業内容を保存し、インストール済みの SteadfastPDF を閉じてください。
 :Close the installed SteadfastPDF and try again.
 de:Schließe das installierte SteadfastPDF und versuche es erneut.
+fr:Fermez la version installée de SteadfastPDF, puis réessayez.
+es:Cierra la versión instalada de SteadfastPDF y vuelve a intentarlo.
+it:Chiudi la versione installata di SteadfastPDF e riprova.
+nl:Sluit de geïnstalleerde versie van SteadfastPDF en probeer het opnieuw.
+pt:Feche a versão instalada do SteadfastPDF e tente novamente.
+br:Feche a versão instalada do SteadfastPDF e tente novamente.
+pl:Zamknij zainstalowaną wersję programu SteadfastPDF i spróbuj ponownie.
+ja:インストール済みの SteadfastPDF を閉じてから、もう一度お試しください。
 :The installation folder is not writable or another update is running.
 de:Der Installationsordner ist nicht beschreibbar oder ein anderes Update läuft bereits.
+fr:Le dossier d’installation n’est pas accessible en écriture ou une autre mise à jour est en cours.
+es:No se puede escribir en la carpeta de instalación o hay otra actualización en curso.
+it:Non è possibile scrivere nella cartella di installazione oppure è in corso un altro aggiornamento.
+nl:Er kan niet naar de installatiemap worden geschreven of er wordt al een andere update uitgevoerd.
+pt:Não é possível escrever na pasta de instalação ou está em curso outra atualização.
+br:Não é possível gravar na pasta de instalação ou há outra atualização em andamento.
+pl:Nie można zapisać danych w folderze instalacji lub trwa inna aktualizacja.
+ja:インストール先のフォルダーに書き込めないか、別の更新が実行中です。
 :The update could not be rolled back completely. Backups were kept in the installation folder.
 de:Das Update konnte nicht vollständig rückgängig gemacht werden. Die Sicherungskopien sind im Installationsordner geblieben.
+fr:Impossible d’annuler complètement la mise à jour. Les sauvegardes ont été conservées dans le dossier d’installation.
+es:No se pudo revertir completamente la actualización. Las copias de seguridad se conservaron en la carpeta de instalación.
+it:Impossibile annullare completamente l’aggiornamento. Le copie di backup sono state conservate nella cartella di installazione.
+nl:De update kon niet volledig ongedaan worden gemaakt. De back-ups staan nog in de installatiemap.
+pt:Não foi possível reverter completamente a atualização. As cópias de segurança foram mantidas na pasta de instalação.
+br:Não foi possível reverter a atualização por completo. As cópias de segurança foram mantidas na pasta de instalação.
+pl:Nie udało się całkowicie cofnąć aktualizacji. Kopie zapasowe zachowano w folderze instalacji.
+ja:更新を完全に元に戻せませんでした。バックアップはインストール先のフォルダーに残されています。
 :The program files could not be updated. Close any PDF previews and try again.
 de:Die Programmdateien konnten nicht aktualisiert werden. Schließe offene PDF-Vorschauen und versuche es erneut.
+fr:Impossible de mettre à jour les fichiers du programme. Fermez les aperçus PDF, puis réessayez.
+es:No se pudieron actualizar los archivos del programa. Cierra las vistas previas de PDF y vuelve a intentarlo.
+it:Impossibile aggiornare i file del programma. Chiudi le anteprime dei PDF e riprova.
+nl:De programmabestanden konden niet worden bijgewerkt. Sluit eventuele pdf-voorbeelden en probeer het opnieuw.
+pt:Não foi possível atualizar os ficheiros do programa. Feche as pré-visualizações de PDF e tente novamente.
+br:Não foi possível atualizar os arquivos do programa. Feche as visualizações de PDF e tente novamente.
+pl:Nie udało się zaktualizować plików programu. Zamknij podglądy plików PDF i spróbuj ponownie.
+ja:プログラムファイルを更新できませんでした。PDF のプレビューを閉じてから、もう一度お試しください。
 :Help: SteadfastPDF Website
 de:Hilfe: SteadfastPDF-Website
 :Help: SumatraPDF Manual on Website
