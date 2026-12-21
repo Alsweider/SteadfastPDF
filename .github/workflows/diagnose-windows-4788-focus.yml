@@ -1,0 +1,26 @@
+name: Trace Windows brightness and contrast keys
+on:
+  push:
+    branches: [verify/windows-4788-keyboard-focus]
+    paths: [.github/workflows/diagnose-windows-4788-focus.yml]
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: cb12e27cdee61d37e31d7561cd43c68a444bee64
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build Classic under ASan
+        run: |
+          if ((git rev-parse HEAD) -ne 'cb12e27cdee61d37e31d7561cd43c68a444bee64') { throw 'Unexpected revision' }
+          bun cmd/build.ts -asan -dbg
+      - name: Trace keyboard routing without changing assertions
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+          STEADFAST_TRACE_SLIDERS: '1'
+        run: bun tests/run-github-ci.ts issue-4788
