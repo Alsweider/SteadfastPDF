@@ -1,0 +1,26 @@
+name: Diagnose Windows 6597 and 4788
+on:
+  push:
+    branches: [verify/windows-6597-4788-isolated]
+    paths: [.github/workflows/diagnose-windows-6597-4788.yml]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    name: Two isolated Classic ASan tests
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 1a04f1892816098620e452fbb3f7430b2f398dea
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build original tested revision
+        run: |
+          if ((git rev-parse HEAD) -ne '1a04f1892816098620e452fbb3f7430b2f398dea') { throw 'Unexpected revision' }
+          bun cmd/build.ts -asan -dbg
+      - name: Run both scenarios without changing assertions
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts issue-6597,issue-4788
