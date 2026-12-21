@@ -4,16 +4,18 @@ import { join } from "node:path";
 import { ControlCommand, waitForHome, withControlledSumatra } from "./control.ts";
 import { IS_WIN } from "./host.ts";
 import { EXE, makeBlankPdf, runStandalone, tmpPath, USE_NG } from "./util.ts";
-import { findCanvas, waitForFrame } from "./win-automation.ts";
+import { findCanvas, pressKey, waitForFrame } from "./win-automation.ts";
 import {
+  clientToScreen,
+  getCursorPos,
   MK_CONTROL,
   MK_LBUTTON,
   packCoords,
   sendMessage,
+  setCursorPos,
   VK_ESCAPE,
   VK_LEFT,
   VK_RIGHT,
-  WM_KEYDOWN,
   WM_LBUTTONDOWN,
   WM_LBUTTONUP,
   WM_MOUSEMOVE,
@@ -45,6 +47,7 @@ function center(rect: number[]): Pt {
 export async function testit(): Promise<void> {
   if (!IS_WIN && !USE_NG) return;
   const dir = mkdtempSync(tmpPath("issue-6597-"));
+  const priorCursor = USE_NG ? null : getCursorPos();
   try {
     const appdata = join(dir, "appdata");
     const remaining = seedHome(dir, appdata);
@@ -60,7 +63,7 @@ export async function testit(): Promise<void> {
         };
         const key = async (vk: number) => {
           if (USE_NG) await input("key", vk, 0, 0, 0);
-          else sendMessage(canvas, WM_KEYDOWN, vk, 0);
+          else await pressKey(canvas, vk);
         };
         const ctrlClick = async (pt: Pt) => {
           if (USE_NG) {
@@ -94,8 +97,21 @@ export async function testit(): Promise<void> {
           return String(raw);
         };
 
-        // Home selects the thumbnail under the mouse pointer, which can sit over
-        // the window when it opens; step back to the first one
+        // Keep the actual pointer off the thumbnails during keyboard navigation.
+        // On Classic a hover can legitimately select a different thumbnail.
+        if (!USE_NG) {
+          const layout = await waitForHome(client, (h) => h.entries === 3 && h.thumbsArea[1]! > 2,
+            "issue-6597: Home thumbnail layout not ready");
+          const point = clientToScreen(canvas, 2, 2);
+          if (!setCursorPos(point.x, point.y)) throw new Error("issue-6597: could not park pointer above thumbnails");
+          const cursor = getCursorPos();
+          if (cursor.x !== point.x || cursor.y !== point.y) {
+            throw new Error("issue-6597: pointer did not move above thumbnails");
+          }
+          console.log(`issue-6597: pointer parked above thumbnail area starting at y=${layout.thumbsArea[1]}`);
+          const home = await waitForHome(client, (h) => h.entries === 3, "issue-6597: Home not ready");
+          if (home.sel < 0) await key(VK_RIGHT);
+        }
         const opened = await waitForHome(
           client,
           (h) => h.entries === 3 && h.sel >= 0 && h.outline[2]! > 0,
@@ -105,6 +121,12 @@ export async function testit(): Promise<void> {
         const first = await outlineAt(0);
         await key(VK_RIGHT);
         const second = await outlineAt(1);
+        if (!USE_NG) {
+          await key(VK_LEFT);
+          await outlineAt(0);
+          await key(VK_RIGHT);
+          await outlineAt(1);
+        }
         await key(VK_RIGHT);
         const third = await outlineAt(2);
         await ctrlClick(center(first));
@@ -164,6 +186,7 @@ export async function testit(): Promise<void> {
       ["-appdata", appdata, "-window-pos", "1060x720@20x20"],
     );
   } finally {
+    if (priorCursor) setCursorPos(priorCursor.x, priorCursor.y);
     rmSync(dir, { recursive: true, force: true });
   }
 }
