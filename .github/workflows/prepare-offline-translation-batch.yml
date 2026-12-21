@@ -1,0 +1,40 @@
+name: Prepare verified offline translation catalog
+on:
+  push:
+    branches: [verify/offline-install-update-locales-2]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 0fc3d5d244c8d526e48a1455c8c642c069a5fb9b
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Generate the catalog and verify the locally reviewed bytes
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'ddb995acf862c3e212a12892be06e13dfe89ef89'
+          test "$(git hash-object translations/overrides.txt)" = 'c73a232fdb9935963af23bee1f2dca4c741b54d3'
+          bun cmd/steadfast-translations.ts --write
+          bun cmd/steadfast-translations.ts --check
+          test "$(git hash-object translations/catalog.txt)" = 'c5870757630c9dacb13b35073d9ca2192dc2ad52'
+          bun test cmd/helper/steadfast-catalog.test.ts cmd/helper/translation-literals.test.ts
+          git reset --soft 'ddb995acf862c3e212a12892be06e13dfe89ef89'
+          git add translations/catalog.txt translations/overrides.txt
+          test "$(git diff --cached --name-only)" = "$(printf '%s\n' translations/catalog.txt translations/overrides.txt)"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Extend update translation coverage by eight locales'
+      - name: Publish only the dedicated review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          ref=refs/heads/i18n/offline-install-update-locales-2
+          test "$(git -c "http.extraheader=Authorization: Basic $auth" ls-remote origin "$ref" | cut -f1)" = 'ddb995acf862c3e212a12892be06e13dfe89ef89'
+          git -c "http.extraheader=Authorization: Basic $auth" push origin "HEAD:$ref"

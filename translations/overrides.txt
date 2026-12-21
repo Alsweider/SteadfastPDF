@@ -1462,14 +1462,6 @@ pt:A atualização foi instalada. Reinicie o SteadfastPDF para utilizar a nova v
 br:A atualização foi instalada. Reinicie o SteadfastPDF para usar a nova versão.
 pl:Aktualizacja została zainstalowana. Uruchom ponownie SteadfastPDF, aby użyć nowej wersji.
 ja:更新をインストールしました。新しいバージョンを使うには SteadfastPDF を再起動してください。
-ru:Обновление установлено. Перезапустите SteadfastPDF, чтобы использовать новую версию.
-uk:Оновлення встановлено. Перезапустіть SteadfastPDF, щоб користуватися новою версією.
-sv:Uppdateringen är installerad. Starta om SteadfastPDF för att använda den nya versionen.
-ro:Actualizarea a fost instalată. Reporniți SteadfastPDF pentru a folosi noua versiune.
-cn:更新已安装。请重新启动 SteadfastPDF 以使用新版本。
-tw:更新已安裝。請重新啟動 SteadfastPDF 以使用新版本。
-cz:Aktualizace je nainstalována. Chcete-li použít novou verzi, spusťte SteadfastPDF znovu.
-hu:A frissítés telepítve van. Az új verzió használatához indítsa újra a SteadfastPDF-et.
 :SteadfastPDF Update
 de:SteadfastPDF-Update
 af:SteadfastPDF Opdatering
@@ -1551,14 +1543,6 @@ pt:Abrir a página de transferência
 br:Abrir a página de download
 pl:Otwórz stronę pobierania
 ja:ダウンロードページを開く
-ru:Открыть страницу загрузки
-uk:Відкрити сторінку завантаження
-sv:Öppna nedladdningssidan
-ro:Deschide pagina de descărcare
-cn:打开下载页面
-tw:開啟下載頁面
-cz:Otevřít stránku ke stažení
-hu:Letöltési oldal megnyitása
 :You have version '%s' and version '%s' is available.
 de:Du hast Version „%s“. Version „%s“ ist verfügbar.
 :Downloading update: %s
@@ -1779,14 +1763,6 @@ pt:Transferir e instalar a atualização
 br:Baixar e instalar a atualização
 pl:Pobierz i zainstaluj aktualizację
 ja:更新をダウンロードしてインストール
-ru:Скачать и установить обновление
-uk:Завантажити й установити оновлення
-sv:Ladda ner och installera uppdateringen
-ro:Descarcă și instalează actualizarea
-cn:下载并安装更新
-tw:下載並安裝更新
-cz:Stáhnout a nainstalovat aktualizaci
-hu:Frissítés letöltése és telepítése
 :Update Existing Installation...
 de:Bestehende Installation aktualisieren …
 fr:Mettre à jour l’installation existante...
@@ -1797,14 +1773,6 @@ pt:Atualizar a instalação existente...
 br:Atualizar a instalação existente...
 pl:Zaktualizuj istniejącą instalację...
 ja:既存のインストールを更新...
-ru:Обновить существующую установку...
-uk:Оновити наявну інсталяцію...
-sv:Uppdatera befintlig installation...
-ro:Actualizează instalarea existentă...
-cn:更新现有安装...
-tw:更新現有安裝...
-cz:Aktualizovat existující instalaci...
-hu:Meglévő telepítés frissítése...
 :The update could not be started.
 de:Das Update konnte nicht gestartet werden.
 fr:Impossible de lancer la mise à jour.
@@ -1815,14 +1783,6 @@ pt:Não foi possível iniciar a atualização.
 br:Não foi possível iniciar a atualização.
 pl:Nie udało się rozpocząć aktualizacji.
 ja:更新を開始できませんでした。
-ru:Не удалось запустить обновление.
-uk:Не вдалося запустити оновлення.
-sv:Det gick inte att starta uppdateringen.
-ro:Actualizarea nu a putut fi pornită.
-cn:无法启动更新。
-tw:無法啟動更新。
-cz:Aktualizaci se nepodařilo spustit.
-hu:Nem sikerült elindítani a frissítést.
 :No matching older SteadfastPDF installation was found.
 de:Es wurde keine passende ältere SteadfastPDF-Installation gefunden.
 fr:Aucune installation antérieure compatible de SteadfastPDF n’a été trouvée.
@@ -1833,14 +1793,6 @@ pt:Não foi encontrada uma instalação anterior compatível do SteadfastPDF.
 br:Não foi encontrada uma instalação anterior compatível do SteadfastPDF.
 pl:Nie znaleziono pasującej starszej instalacji programu SteadfastPDF.
 ja:対応する旧バージョンの SteadfastPDF が見つかりませんでした。
-ru:Не найдена подходящая предыдущая установка SteadfastPDF.
-uk:Не знайдено відповідної попередньої інсталяції SteadfastPDF.
-sv:Ingen kompatibel äldre installation av SteadfastPDF hittades.
-ro:Nu a fost găsită nicio instalare anterioară compatibilă a SteadfastPDF.
-cn:未找到符合条件的旧版 SteadfastPDF 安装。
-tw:找不到符合條件的舊版 SteadfastPDF 安裝。
-cz:Nebyla nalezena odpovídající starší instalace aplikace SteadfastPDF.
-hu:Nem található megfelelő korábbi SteadfastPDF-telepítés.
 :Update the existing SteadfastPDF installation in:\n%s\n\nSave your work and close the installed copy before continuing.
 de:Die bestehende SteadfastPDF-Installation in diesem Ordner aktualisieren?\n%s\n\nSpeichere deine Änderungen und schließe die installierte Version, bevor du fortfährst.
 fr:Mettre à jour l’installation de SteadfastPDF dans :\n%s\n\nEnregistrez votre travail et fermez la version installée avant de continuer.
@@ -1851,14 +1803,6 @@ pt:Atualizar a instalação do SteadfastPDF em:\n%s\n\nGuarde o seu trabalho e f
 br:Atualizar a instalação do SteadfastPDF em:\n%s\n\nSalve seu trabalho e feche a versão instalada antes de continuar.
 pl:Zaktualizuj istniejącą instalację programu SteadfastPDF w folderze:\n%s\n\nPrzed kontynuowaniem zapisz swoją pracę i zamknij zainstalowaną wersję programu.
 ja:次の場所にインストールされている SteadfastPDF を更新します。\n%s\n\n続行する前に、作業内容を保存し、インストール済みの SteadfastPDF を閉じてください。
-ru:Обновить существующую установку SteadfastPDF в папке:\n%s\n\nПеред продолжением сохраните свою работу и закройте установленную копию.
-uk:Оновити наявну інсталяцію SteadfastPDF у папці:\n%s\n\nПерш ніж продовжити, збережіть свою роботу й закрийте встановлену копію.
-sv:Uppdatera den befintliga installationen av SteadfastPDF i:\n%s\n\nSpara ditt arbete och stäng den installerade versionen innan du fortsätter.
-ro:Actualizați instalarea SteadfastPDF din folderul:\n%s\n\nSalvați lucrul și închideți versiunea instalată înainte de a continua.
-cn:更新位于以下位置的 SteadfastPDF：\n%s\n\n继续前，请保存您的工作并关闭已安装的副本。
-tw:更新位於下列位置的 SteadfastPDF：\n%s\n\n繼續之前，請儲存您的工作並關閉已安裝的程式。
-cz:Aktualizovat existující instalaci aplikace SteadfastPDF ve složce:\n%s\n\nNež budete pokračovat, uložte svou práci a ukončete nainstalovanou verzi.
-hu:A SteadfastPDF meglévő telepítésének frissítése itt:\n%s\n\nA folytatás előtt mentse munkáját, és zárja be a telepített példányt.
 :Close the installed SteadfastPDF and try again.
 de:Schließe das installierte SteadfastPDF und versuche es erneut.
 fr:Fermez la version installée de SteadfastPDF, puis réessayez.
@@ -1869,14 +1813,6 @@ pt:Feche a versão instalada do SteadfastPDF e tente novamente.
 br:Feche a versão instalada do SteadfastPDF e tente novamente.
 pl:Zamknij zainstalowaną wersję programu SteadfastPDF i spróbuj ponownie.
 ja:インストール済みの SteadfastPDF を閉じてから、もう一度お試しください。
-ru:Закройте установленную копию SteadfastPDF и повторите попытку.
-uk:Закрийте встановлену копію SteadfastPDF і повторіть спробу.
-sv:Stäng den installerade versionen av SteadfastPDF och försök igen.
-ro:Închideți versiunea instalată a SteadfastPDF și încercați din nou.
-cn:请关闭已安装的 SteadfastPDF，然后重试。
-tw:請關閉已安裝的 SteadfastPDF，然後再試一次。
-cz:Ukončete nainstalovanou verzi aplikace SteadfastPDF a zkuste to znovu.
-hu:Zárja be a telepített SteadfastPDF-et, és próbálja újra.
 :The installation folder is not writable or another update is running.
 de:Der Installationsordner ist nicht beschreibbar oder ein anderes Update läuft bereits.
 fr:Le dossier d’installation n’est pas accessible en écriture ou une autre mise à jour est en cours.
@@ -1887,14 +1823,6 @@ pt:Não é possível escrever na pasta de instalação ou está em curso outra a
 br:Não é possível gravar na pasta de instalação ou há outra atualização em andamento.
 pl:Nie można zapisać danych w folderze instalacji lub trwa inna aktualizacja.
 ja:インストール先のフォルダーに書き込めないか、別の更新が実行中です。
-ru:Нет доступа на запись в папку установки или уже выполняется другое обновление.
-uk:Немає доступу на запис до папки встановлення або вже триває інше оновлення.
-sv:Det går inte att skriva till installationsmappen eller så pågår en annan uppdatering.
-ro:Nu se poate scrie în folderul de instalare sau este în curs o altă actualizare.
-cn:无法写入安装文件夹，或有其他更新正在运行。
-tw:無法寫入安裝資料夾，或有其他更新正在進行。
-cz:Do instalační složky nelze zapisovat nebo právě probíhá jiná aktualizace.
-hu:A telepítési mappa nem írható, vagy már fut egy másik frissítés.
 :The update could not be rolled back completely. Backups were kept in the installation folder.
 de:Das Update konnte nicht vollständig rückgängig gemacht werden. Die Sicherungskopien sind im Installationsordner geblieben.
 fr:Impossible d’annuler complètement la mise à jour. Les sauvegardes ont été conservées dans le dossier d’installation.
@@ -1905,14 +1833,6 @@ pt:Não foi possível reverter completamente a atualização. As cópias de segu
 br:Não foi possível reverter a atualização por completo. As cópias de segurança foram mantidas na pasta de instalação.
 pl:Nie udało się całkowicie cofnąć aktualizacji. Kopie zapasowe zachowano w folderze instalacji.
 ja:更新を完全に元に戻せませんでした。バックアップはインストール先のフォルダーに残されています。
-ru:Не удалось полностью отменить обновление. Резервные копии сохранены в папке установки.
-uk:Не вдалося повністю скасувати оновлення. Резервні копії збережено в папці встановлення.
-sv:Det gick inte att helt ångra uppdateringen. Säkerhetskopiorna finns kvar i installationsmappen.
-ro:Actualizarea nu a putut fi anulată complet. Copiile de rezervă au fost păstrate în folderul de instalare.
-cn:无法完全撤销此次更新。备份已保留在安装文件夹中。
-tw:無法完全復原此次更新。備份已保留在安裝資料夾中。
-cz:Aktualizaci se nepodařilo zcela vrátit. Zálohy zůstaly v instalační složce.
-hu:Nem sikerült teljesen visszavonni a frissítést. A biztonsági másolatok a telepítési mappában maradtak.
 :The program files could not be updated. Close any PDF previews and try again.
 de:Die Programmdateien konnten nicht aktualisiert werden. Schließe offene PDF-Vorschauen und versuche es erneut.
 fr:Impossible de mettre à jour les fichiers du programme. Fermez les aperçus PDF, puis réessayez.
@@ -1923,14 +1843,6 @@ pt:Não foi possível atualizar os ficheiros do programa. Feche as pré-visualiz
 br:Não foi possível atualizar os arquivos do programa. Feche as visualizações de PDF e tente novamente.
 pl:Nie udało się zaktualizować plików programu. Zamknij podglądy plików PDF i spróbuj ponownie.
 ja:プログラムファイルを更新できませんでした。PDF のプレビューを閉じてから、もう一度お試しください。
-ru:Не удалось обновить файлы программы. Закройте окна предварительного просмотра PDF и повторите попытку.
-uk:Не вдалося оновити файли програми. Закрийте вікна попереднього перегляду PDF і повторіть спробу.
-sv:Det gick inte att uppdatera programfilerna. Stäng eventuella PDF-förhandsvisningar och försök igen.
-ro:Fișierele programului nu au putut fi actualizate. Închideți previzualizările PDF și încercați din nou.
-cn:无法更新程序文件。请关闭所有 PDF 预览，然后重试。
-tw:無法更新程式檔案。請關閉所有 PDF 預覽，然後再試一次。
-cz:Soubory programu se nepodařilo aktualizovat. Zavřete náhledy PDF a zkuste to znovu.
-hu:A programfájlok frissítése nem sikerült. Zárja be a PDF-előnézeteket, és próbálja újra.
 :Help: SteadfastPDF Website
 de:Hilfe: SteadfastPDF-Website
 :Help: SumatraPDF Manual on Website
