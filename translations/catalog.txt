@@ -21209,7 +21209,15 @@ uk:Закрити вікно
 uz:Oynani yopish
 vn:Đóng cửa sổ
 :Close the installed SteadfastPDF and try again.
+br:Feche a versão instalada do SteadfastPDF e tente novamente.
 de:Schließe das installierte SteadfastPDF und versuche es erneut.
+es:Cierra la versión instalada de SteadfastPDF y vuelve a intentarlo.
+fr:Fermez la version installée de SteadfastPDF, puis réessayez.
+it:Chiudi la versione installata di SteadfastPDF e riprova.
+ja:インストール済みの SteadfastPDF を閉じてから、もう一度お試しください。
+nl:Sluit de geïnstalleerde versie van SteadfastPDF en probeer het opnieuw.
+pl:Zamknij zainstalowaną wersję programu SteadfastPDF i spróbuj ponownie.
+pt:Feche a versão instalada do SteadfastPDF e tente novamente.
 :Cmd+Backspace restore default
 af:Cmd+Backspace herstel verstek
 am:Cmd+Backspace վերականգնել լռելյայնը
@@ -37389,7 +37397,15 @@ uk:Завантажити 64-bit версію
 uz:64-bit versiyasini yuklab olish
 vn:Tải phiên bản 64-bit
 :Download and install update
+br:Baixar e instalar a atualização
 de:Update herunterladen und installieren
+es:Descargar e instalar la actualización
+fr:Télécharger et installer la mise à jour
+it:Scarica e installa l’aggiornamento
+ja:更新をダウンロードしてインストール
+nl:Update downloaden en installeren
+pl:Pobierz i zainstaluj aktualizację
+pt:Transferir e instalar a atualização
 :Download caj2pdf
 af:Laai caj2pdf af
 am:Ներբեռնել caj2pdf
@@ -64793,7 +64809,15 @@ uk:Співпадінь не виявлено
 uz:Mos keladigan topilmadi
 vn:Không tìm thấy
 :No matching older SteadfastPDF installation was found.
+br:Não foi encontrada uma instalação anterior compatível do SteadfastPDF.
 de:Es wurde keine passende ältere SteadfastPDF-Installation gefunden.
+es:No se encontró una instalación anterior compatible de SteadfastPDF.
+fr:Aucune installation antérieure compatible de SteadfastPDF n’a été trouvée.
+it:Non è stata trovata un’installazione precedente compatibile di SteadfastPDF.
+ja:対応する旧バージョンの SteadfastPDF が見つかりませんでした。
+nl:Er is geen passende oudere installatie van SteadfastPDF gevonden.
+pl:Nie znaleziono pasującej starszej instalacji programu SteadfastPDF.
+pt:Não foi encontrada uma instalação anterior compatível do SteadfastPDF.
 :No new text was recognized on the selected pages.
 af:Geen nuwe teks is op die gekose bladsye herken nie.
 am:Ընտրված էջերում նոր տեքստ չի ճանաչվել։
@@ -68444,7 +68468,15 @@ uk:Відкрити документ...
 uz:Hujjatni ochish...
 vn:Mở một tập tin...
 :Open download page
+br:Abrir a página de download
 de:Downloadseite öffnen
+es:Abrir la página de descarga
+fr:Ouvrir la page de téléchargement
+it:Apri la pagina di download
+ja:ダウンロードページを開く
+nl:Downloadpagina openen
+pl:Otwórz stronę pobierania
+pt:Abrir a página de transferência
 :Open from &URL...
 co:Apre da un &indirizzu web…
 de:Über &URL öffnen …
@@ -100602,7 +100634,15 @@ uk:Папка не існує
 uz:Papka mavjud emas
 vn:Thư mục không tồn tại
 :The installation folder is not writable or another update is running.
+br:Não é possível gravar na pasta de instalação ou há outra atualização em andamento.
 de:Der Installationsordner ist nicht beschreibbar oder ein anderes Update läuft bereits.
+es:No se puede escribir en la carpeta de instalación o hay otra actualización en curso.
+fr:Le dossier d’installation n’est pas accessible en écriture ou une autre mise à jour est en cours.
+it:Non è possibile scrivere nella cartella di installazione oppure è in corso un altro aggiornamento.
+ja:インストール先のフォルダーに書き込めないか、別の更新が実行中です。
+nl:Er kan niet naar de installatiemap worden geschreven of er wordt al een andere update uitgevoerd.
+pl:Nie można zapisać danych w folderze instalacji lub trwa inna aktualizacja.
+pt:Não é possível escrever na pasta de instalação ou está em curso outra atualização.
 :The installer could not be started.
 af:Die installeerder kon nie begin word nie.
 am:Տեղադրիչը չհաջողվեց գործարկել։
@@ -100888,7 +100928,15 @@ uk:Ключ є паролем для файлів у цьому обліково
 uz:Kalit hisobdagi fayllar uchun parol hisoblanadi.
 vn:Khóa này là mật khẩu cho các tệp trên tài khoản.
 :The program files could not be updated. Close any PDF previews and try again.
+br:Não foi possível atualizar os arquivos do programa. Feche as visualizações de PDF e tente novamente.
 de:Die Programmdateien konnten nicht aktualisiert werden. Schließe offene PDF-Vorschauen und versuche es erneut.
+es:No se pudieron actualizar los archivos del programa. Cierra las vistas previas de PDF y vuelve a intentarlo.
+fr:Impossible de mettre à jour les fichiers du programme. Fermez les aperçus PDF, puis réessayez.
+it:Impossibile aggiornare i file del programma. Chiudi le anteprime dei PDF e riprova.
+ja:プログラムファイルを更新できませんでした。PDF のプレビューを閉じてから、もう一度お試しください。
+nl:De programmabestanden konden niet worden bijgewerkt. Sluit eventuele pdf-voorbeelden en probeer het opnieuw.
+pl:Nie udało się zaktualizować plików programu. Zamknij podglądy plików PDF i spróbuj ponownie.
+pt:Não foi possível atualizar os ficheiros do programa. Feche as pré-visualizações de PDF e tente novamente.
 :The report is too long to open in GitHub. Shorten the subject or description.
 af:Die verslag is te lank om in GitHub oop te maak. Korter die onderwerp of beskrywing.
 am:Զեկույցը չափազանց երկար է GitHub-ում բացելու համար։ Կրճատեք վերնագիրը կամ նկարագրությունը։
@@ -101547,11 +101595,35 @@ uk:Сервер відхилив збережений ключ API. Можлив
 uz:Server saqlangan API kalitni rad etdi. U bekor qilingan bo'lishi mumkin.
 vn:Máy chủ đã từ chối khóa API đã lưu. Có thể khóa đã bị thu hồi.
 :The update could not be rolled back completely. Backups were kept in the installation folder.
+br:Não foi possível reverter a atualização por completo. As cópias de segurança foram mantidas na pasta de instalação.
 de:Das Update konnte nicht vollständig rückgängig gemacht werden. Die Sicherungskopien sind im Installationsordner geblieben.
+es:No se pudo revertir completamente la actualización. Las copias de seguridad se conservaron en la carpeta de instalación.
+fr:Impossible d’annuler complètement la mise à jour. Les sauvegardes ont été conservées dans le dossier d’installation.
+it:Impossibile annullare completamente l’aggiornamento. Le copie di backup sono state conservate nella cartella di installazione.
+ja:更新を完全に元に戻せませんでした。バックアップはインストール先のフォルダーに残されています。
+nl:De update kon niet volledig ongedaan worden gemaakt. De back-ups staan nog in de installatiemap.
+pl:Nie udało się całkowicie cofnąć aktualizacji. Kopie zapasowe zachowano w folderze instalacji.
+pt:Não foi possível reverter completamente a atualização. As cópias de segurança foram mantidas na pasta de instalação.
 :The update could not be started.
+br:Não foi possível iniciar a atualização.
 de:Das Update konnte nicht gestartet werden.
+es:No se pudo iniciar la actualización.
+fr:Impossible de lancer la mise à jour.
+it:Impossibile avviare l’aggiornamento.
+ja:更新を開始できませんでした。
+nl:De update kon niet worden gestart.
+pl:Nie udało się rozpocząć aktualizacji.
+pt:Não foi possível iniciar a atualização.
 :The update is installed. Restart SteadfastPDF to use it.
+br:A atualização foi instalada. Reinicie o SteadfastPDF para usar a nova versão.
 de:Das Update ist installiert. Starte SteadfastPDF neu, um es zu verwenden.
+es:Se instaló la actualización. Reinicia SteadfastPDF para usar la nueva versión.
+fr:La mise à jour est installée. Redémarrez SteadfastPDF pour utiliser la nouvelle version.
+it:L’aggiornamento è installato. Riavvia SteadfastPDF per usare la nuova versione.
+ja:更新をインストールしました。新しいバージョンを使うには SteadfastPDF を再起動してください。
+nl:De update is geïnstalleerd. Start SteadfastPDF opnieuw om de nieuwe versie te gebruiken.
+pl:Aktualizacja została zainstalowana. Uruchom ponownie SteadfastPDF, aby użyć nowej wersji.
+pt:A atualização foi instalada. Reinicie o SteadfastPDF para utilizar a nova versão.
 :The upload server returned an invalid response.
 af:Die oplaaibediener het 'n ongeldige antwoord teruggestuur.
 am:Վերբեռնման սերվերը վերադարձրեց անվավեր պատասխան։
@@ -109806,9 +109878,25 @@ uk:Оновити довірений список ЄС
 uz:Yevropa Ittifoqi ishonchli ro'yxatini yangilash
 vn:Cập nhật Danh sách Tin cậy EU
 :Update Existing Installation...
+br:Atualizar a instalação existente...
 de:Bestehende Installation aktualisieren …
+es:Actualizar la instalación existente...
+fr:Mettre à jour l’installation existante...
+it:Aggiorna l’installazione esistente...
+ja:既存のインストールを更新...
+nl:Bestaande installatie bijwerken...
+pl:Zaktualizuj istniejącą instalację...
+pt:Atualizar a instalação existente...
 :Update the existing SteadfastPDF installation in:\n%s\n\nSave your work and close the installed copy before continuing.
+br:Atualizar a instalação do SteadfastPDF em:\n%s\n\nSalve seu trabalho e feche a versão instalada antes de continuar.
 de:Die bestehende SteadfastPDF-Installation in diesem Ordner aktualisieren?\n%s\n\nSpeichere deine Änderungen und schließe die installierte Version, bevor du fortfährst.
+es:Actualizar la instalación de SteadfastPDF en:\n%s\n\nGuarda tu trabajo y cierra la versión instalada antes de continuar.
+fr:Mettre à jour l’installation de SteadfastPDF dans :\n%s\n\nEnregistrez votre travail et fermez la version installée avant de continuer.
+it:Aggiorna l’installazione di SteadfastPDF in:\n%s\n\nSalva il lavoro e chiudi la versione installata prima di continuare.
+ja:次の場所にインストールされている SteadfastPDF を更新します。\n%s\n\n続行する前に、作業内容を保存し、インストール済みの SteadfastPDF を閉じてください。
+nl:De bestaande installatie van SteadfastPDF bijwerken in:\n%s\n\nSla uw werk op en sluit de geïnstalleerde versie voordat u verdergaat.
+pl:Zaktualizuj istniejącą instalację programu SteadfastPDF w folderze:\n%s\n\nPrzed kontynuowaniem zapisz swoją pracę i zamknij zainstalowaną wersję programu.
+pt:Atualizar a instalação do SteadfastPDF em:\n%s\n\nGuarde o seu trabalho e feche a versão instalada antes de continuar.
 :Updating...
 af:Besig om op te dateer...
 am:Թարմացվում է...
