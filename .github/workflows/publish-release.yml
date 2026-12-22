@@ -7,6 +7,11 @@ on:
         description: Existing version tag, e.g. v0.1.0
         required: true
         type: string
+      defer_arm64:
+        description: Allow Apple Silicon deferral while awaiting a runner or after acquisition cancellation
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -24,6 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
+          DEFER_ARM64: ${{ inputs.defer_arm64 }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -64,8 +70,8 @@ jobs:
           done
 
           MAC_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/mac-release.yml/runs?event=push&head_sha=$TAG_COMMIT&per_page=100")"
-          MAC_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and .status == "completed" and .conclusion == "success")][0].id // empty' <<<"$MAC_RUNS")" || {
-            echo "No successful macOS build run matched tag '$TAG' at commit $TAG_COMMIT."
+          MAC_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" --arg defer "$DEFER_ARM64" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and ((.status == "completed" and .conclusion == "success") or ($defer == "true" and (.status == "in_progress" or .status == "queued" or (.status == "completed" and (.conclusion == "failure" or .conclusion == "cancelled"))))))][0].id // empty' <<<"$MAC_RUNS")" || {
+            echo "No eligible macOS build run matched tag '$TAG' at commit $TAG_COMMIT."
             echo "Available push runs for this commit (id, head_branch, status, conclusion):"
             jq -r '.workflow_runs[] | [.id, (.head_branch // "<null>"), .status, (.conclusion // "<none>")] | @tsv' <<<"$MAC_RUNS"
             exit 1
@@ -73,7 +79,16 @@ jobs:
 
           JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID/jobs")"
           jq -e '.jobs[] | select(.name == "macOS NG x64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
-          jq -e '.jobs[] | select(.name == "macOS NG arm64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
+          ARM_JOB="$(jq -ec '[.jobs[] | select(.name == "macOS NG arm64 release")] | if length == 1 then .[0] else error("Expected exactly one ARM64 job") end' <<<"$JOBS")"
+          ARM_READY=true
+          if [[ "$(jq -r .conclusion <<<"$ARM_JOB")" != "success" ]]; then
+            # A compiler/test/package failure must not be hidden by deferral.
+            test "$DEFER_ARM64" = true
+            jq -e '((.status == "queued" and .conclusion == null) or (.status == "completed" and .conclusion == "cancelled")) and ((.steps // []) | length == 0)' <<<"$ARM_JOB" >/dev/null
+            ARM_READY=false
+            echo "Apple Silicon deferred: no ARM64 build steps have been executed."
+          fi
+          echo "arm_ready=$ARM_READY" >> "$GITHUB_OUTPUT"
 
           echo "build_run_id=$BUILD_RUN_ID" >> "$GITHUB_OUTPUT"
           echo "mac_run_id=$MAC_RUN_ID" >> "$GITHUB_OUTPUT"
@@ -96,13 +111,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ steps.validate.outputs.mac_run_id }}
+          ARM_READY: ${{ steps.validate.outputs.arm_ready }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-x64 --dir release-assets/macOS-x64
-          gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-arm64 --dir release-assets/macOS-arm64
+          if [[ "$ARM_READY" == true ]]; then
+            gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-arm64 --dir release-assets/macOS-arm64
+          fi
 
       - name: Verify release assets
+        env:
+          ARM_READY: ${{ steps.validate.outputs.arm_ready }}
         run: |
           set -euo pipefail
           required=(
@@ -110,8 +130,10 @@ jobs:
             release-assets/SteadfastPDF-NG-64/SteadfastPDF-NG-64.zip
             release-assets/SteadfastPDF-NG-Linux-x64/SteadfastPDF-NG-Linux-x64.tar.xz
             release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip
-            release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip
           )
+          if [[ "$ARM_READY" == true ]]; then
+            required+=(release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip)
+          fi
           for file in "${required[@]}"; do
             test -s "$file" || { echo "Missing required release asset: $file"; exit 1; }
             sha256sum "$file"
@@ -121,12 +143,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
+          ARM_READY: ${{ steps.validate.outputs.arm_ready }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
-          args=(--repo "$REPOSITORY" --verify-tag --draft --title "SteadfastPDF ${TAG#v}" --notes "Add the final release notes before publishing.")
+          notes="Add the final release notes before publishing."
+          if [[ "$ARM_READY" != true ]]; then
+            notes+=$'\n\n**Apple Silicon:** The native ARM64 package is unavailable in this release due to hosted runner capacity. We plan to resume native Apple Silicon builds when capacity allows.'
+          fi
+          args=(--repo "$REPOSITORY" --verify-tag --draft --title "SteadfastPDF ${TAG#v}" --notes "$notes")
           if [[ "$TAG" == *-alpha.* ]]; then
             args+=(--prerelease)
           fi
-          mapfile -t files < <(find release-assets -type f \( -name '*.zip' -o -name '*.tar.xz' \) -print | sort)
+          files=(
+            release-assets/SteadfastPDF-Classic-64/SteadfastPDF-Classic-64.zip
+            release-assets/SteadfastPDF-NG-64/SteadfastPDF-NG-64.zip
+            release-assets/SteadfastPDF-NG-Linux-x64/SteadfastPDF-NG-Linux-x64.tar.xz
+            release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip
+          )
+          if [[ "$ARM_READY" == true ]]; then
+            files+=(release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip)
+          fi
           gh release create "$TAG" "${files[@]}" "${args[@]}"
