@@ -1293,6 +1293,7 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, ctrlTabSimple), SettingType::Bool, false},
     {offsetof(Settings, zoomLevels), SettingType::FloatArray, (intptr_t)""},
     {offsetof(Settings, zoomIncrement), SettingType::Float, (intptr_t)"10"},
+    {offsetof(Settings, zoomWheelIncrement), SettingType::Float, (intptr_t)"0"},
     {offsetof(Settings, fitWidthPercent), SettingType::Int, 100},
     {(size_t)-1, SettingType::Comment, 0},
     {offsetof(Settings, fixedPageUI), SettingType::Struct, (intptr_t)&gFixedPageUIInfo},
@@ -1405,7 +1406,8 @@ const StructInfo gSettingsInfo = {
     "eventSleepInFullscreen\0TabWidth\0TabsEqualWidth\0Theme\0HelpTheme\0LastLightTheme\0LastDarkTheme\0DocumentColorsF"
     "ollowTheme\0TocDy\0SidebarMiddleDy\0ToolbarCustomLayout\0ToolbarShowReadAloud\0ToolbarSize\0TreeFontName\0TreeFont"
     "Size\0UIFontSize\0DisableAntiAlias\0EngineeringDrawingEnhance\0ShowLineWeights\0DisableAutoLinks\0UseSysColors\0Us"
-    "eTabs\0ShowCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimple\0ZoomLevels\0ZoomIncrement\0F"
+    "eTabs\0ShowCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimple\0ZoomLevels\0ZoomIncrement\0"
+    "ZoomWheelIncrement\0F"
     "itWidthPercent\0\0FixedPageUI\0\0EBookUI\0\0ComicBookUI\0\0ImageUI\0\0ChmUI\0\0MarkdownUI\0\0HtmlUI\0\0ClaudeCode"
     "\0\0GrokBuild\0\0CodexBuild\0\0AntiGravity\0\0CustomAI\0\0AIChat\0\0AIChatSidebarDx\0\0TranslateToLang\0TranslateF"
     "romLang\0TranslateEngine\0TranslateClaudeModel\0\0Annotations\0\0ExternalViewers\0\0ForwardSearch\0\0PrinterDefaul"
@@ -1594,7 +1596,10 @@ const StructInfo gSettingsInfo = {
     "tab-strip order (the behavior before version 3.6) instead of showing the tab switcher\0sequence of zoom levels "
     "when zooming in/out; values must lie between 8.33 and 1000000 (the largest one becomes the maximum zoom, which is "
     "6400 by default)\0how much a single zoom in / zoom out step changes the zoom, as a percentage of the current zoom "
-    "level. If 0 or negative, zooming steps through ZoomLevels instead\0Fit Width (and Fit Visible) fit the pages to "
+    "level. If 0 or negative, zooming steps through ZoomLevels instead\0"
+    "percentage per Ctrl+wheel or right-button+wheel notch, e.g. 5 or 2.5. If 0 or negative, the wheel uses "
+    "ZoomLevels when ZoomIncrement is 0 or negative, and 10% otherwise\0"
+    "Fit Width (and Fit Visible) fit the pages to "
     "this percentage of the window's width, centered: e.g. 40 to read in the middle of a wide screen. 20 to "
     "100\0\0customization options for PDF, XPS, DjVu and PostScript UI\0\0customization options for the ebook UI "
     "(EPUB, MOBI, FB2, PDB and plain text). text and page colors are FixedPageUI.TextColor and "
@@ -1640,7 +1645,7 @@ const StructInfo gSettingsInfo = {
     "File / Link SumatraPDF Web. Do not share the settings file.\0an empty value means the public SumatraPDF Web site. "
     "The dialog does not edit it.\0\0Settings below are not recognized by the current version",
     false};
-static_assert(dimof(gSettingsFields) == 221);
+static_assert(dimof(gSettingsFields) == 222);
 static const FieldInfo gTheme_1_Fields[] = {
     {offsetof(Theme, name), SettingType::String, (intptr_t)""},
     {offsetof(Theme, textColor), SettingType::Color, (intptr_t)""},
