@@ -544,6 +544,7 @@ import { testit as tabWidthMeasure } from "./tab-width-measure.ts";
 import { testit as tocLayoutCache } from "./toc-layout-cache.ts";
 import { testit as tabTooltipSize } from "./tab-tooltip-size.ts";
 import { testit as endSessionSaves } from "./end-session-saves.ts";
+import { testit as settingsBackupRecovery } from "./settings-backup-recovery.ts";
 import { testit as quicklookForward } from "./quicklook-forward.ts";
 import { testit as ddeGetMousePos } from "./dde-get-mouse-pos.ts";
 import { testit as ddeNotify } from "./dde-notify.ts";
@@ -1305,6 +1306,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["toc-layout-cache", tocLayoutCache],
   ["tab-tooltip-size", tabTooltipSize],
   ["end-session-saves", endSessionSaves],
+  ["settings-backup-recovery", settingsBackupRecovery],
   ["quicklook-forward", quicklookForward],
   ["dde-get-mouse-pos", ddeGetMousePos],
   ["dde-notify", ddeNotify],

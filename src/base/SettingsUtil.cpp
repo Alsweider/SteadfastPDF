@@ -644,12 +644,13 @@ static void* DeserializeStructRec(const StructInfo* info, SquareTreeNode* node, 
     return base;
 }
 
-Str SerializeStruct(const StructInfo* info, const void* strct, Str prevData, SerializeOpt opt) {
+Str SerializeStruct(const StructInfo* info, const void* strct, Str prevData, SerializeOpt opt,
+                    bool* hasUnclosedBlock) {
     str::Builder out;
     // UTF-8 BOM and CRLF. Windows 7 Notepad only breaks lines on CRLF and
     // only treats the file as UTF-8 when a BOM is present (issue #6264).
     out.Append(StrL(kUtf8Bom));
-    SquareTreeNode* root = ParseSquareTree(prevData);
+    SquareTreeNode* root = ParseSquareTree(prevData, hasUnclosedBlock);
     SerializeStructRec(out, info, strct, root, opt);
     delete root;
     return out.TakeStr();

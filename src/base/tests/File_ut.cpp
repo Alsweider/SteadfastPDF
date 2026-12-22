@@ -18,8 +18,27 @@ static void HomeDirTest() {
 #endif
 }
 
+// Recovery publication cannot overwrite an existing recovery file.
+static void AtomicNoReplaceTest() {
+#if !OS_WASM
+    TempStr path = GetTempFilePathTemp(StrL("baktest"));
+    utassert(file::Delete(path));
+    utassert(file::WriteFileAtomic(path, StrL("original"), false));
+    utassert(!file::WriteFileAtomic(path, StrL("replacement"), false));
+    Str got = file::ReadFile(path);
+    utassert(str::Eq(got, StrL("original")));
+    str::Free(got);
+    utassert(file::WriteFileAtomic(path, StrL("replacement")));
+    got = file::ReadFile(path);
+    utassert(str::Eq(got, StrL("replacement")));
+    str::Free(got);
+    utassert(file::Delete(path));
+#endif
+}
+
 void FileUtilTest() {
     HomeDirTest();
+    AtomicNoReplaceTest();
     FILETIME epoch = FileTimeFromU64(kFileTimeUnixEpoch);
     FILETIME oneSecond = FileTimeFromU64(kFileTimeUnixEpoch + kFileTimeTicksPerSec);
     utassert(FileTimeToU64(epoch) == kFileTimeUnixEpoch);

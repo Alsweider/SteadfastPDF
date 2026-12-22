@@ -1801,7 +1801,7 @@ bool RenameReplace(Str newPath, Str oldPath) {
     return MoveFileExW(CWStrTemp(oldPath), CWStrTemp(newPath), flags) != 0;
 }
 
-bool WriteFileAtomic(Str path, Str data) {
+bool WriteFileAtomic(Str path, Str data, bool replaceExisting) {
     if (len(path) == 0) {
         return false;
     }
@@ -1820,8 +1820,13 @@ bool WriteFileAtomic(Str path, Str data) {
             ok = CloseHandle(h) && ok;
         }
     }
-    if (ok && RenameReplace(path, tempPath)) {
-        return true;
+    if (ok) {
+        if (replaceExisting && RenameReplace(path, tempPath)) {
+            return true;
+        }
+        if (!replaceExisting && MoveFileExW(tempPathW, CWStrTemp(path), MOVEFILE_WRITE_THROUGH)) {
+            return true;
+        }
     }
     Delete(tempPath);
     return false;

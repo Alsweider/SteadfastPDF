@@ -97,7 +97,7 @@ void DeleteFavorite(Favorite* fav);
 
 Settings* NewSettings(Str);
 enum class SerializeOpt;
-Str SerializeSettings(Settings* prefs, Str prevData, SerializeOpt opt);
+Str SerializeSettings(Settings* prefs, Str prevData, SerializeOpt opt, bool* hasUnclosedBlock = nullptr);
 void DeleteSettings(Settings*);
 
 SessionData* NewSessionData();

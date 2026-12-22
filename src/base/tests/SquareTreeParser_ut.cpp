@@ -7,7 +7,31 @@
 // must be last due to assert() over-write
 #include "base/tests/UtAssert.h"
 
+// Reporting a truncated explicit block must not make the tolerant parser
+// reject the partial data it has always accepted.
+static void UnclosedBlockDiagnosticTest() {
+    bool unclosed = false;
+    SquareTreeNode* root = ParseSquareTree(StrL("FileStates [\n  [\n    FilePath = truncated.pdf\n"), &unclosed);
+    utassert(root && unclosed);
+    SquareTreeNode* states = root->GetChild(StrL("FileStates"));
+    utassert(states);
+    delete root;
+
+    root = ParseSquareTree(StrL("FileStates [\n  [\n    FilePath = a [b].pdf\n  ]\n]"), &unclosed);
+    utassert(root && !unclosed);
+    delete root;
+
+    root = ParseSquareTree(StrL("[legacy]\nkey = a [b].pdf\n"), &unclosed);
+    utassert(root && !unclosed);
+    delete root;
+
+    root = ParseSquareTree(StrL("node [ # comment\nkey = value\n] # closing comment"), &unclosed);
+    utassert(root && !unclosed);
+    delete root;
+}
+
 void SquareTreeTest() {
+    UnclosedBlockDiagnosticTest();
     static Str keyValueData[] = {
         Str(kUtf8Bom "key = value"),  Str(kUtf8Bom "key = value"),    Str(kUtf8Bom "key=value"),
         Str(kUtf8Bom " key =value "), Str(kUtf8Bom "  key= value  "), Str(kUtf8Bom "key: value"),

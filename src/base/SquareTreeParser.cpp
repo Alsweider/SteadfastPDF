@@ -280,15 +280,17 @@ static LineScan ScanLine(Str data, int off) {
     return line;
 }
 
-static SquareTreeNode* ParseSquareTreeRec(Str data, int& off, bool isTopLevel, int depth);
+static SquareTreeNode* ParseSquareTreeRec(Str data, int& off, bool isTopLevel, int depth,
+                                          bool bracketDelimited, bool* hasUnclosedBlock);
 
 // Appends one or more child nodes under keyView. off is the first char after '['.
-static void AppendChildNodes(SquareTreeNode* node, Str data, Str keyView, int& off, int depth) {
-    VecAppend(node->data, AllocDataItem(keyView, {}, ParseSquareTreeRec(data, off, false, depth + 1)));
+static void AppendChildNodes(SquareTreeNode* node, Str data, Str keyView, int& off, int depth,
+                             bool* hasUnclosedBlock) {
+    VecAppend(node->data, AllocDataItem(keyView, {}, ParseSquareTreeRec(data, off, false, depth + 1, true, hasUnclosedBlock)));
     // arrays: reuse key for more children, or concatenate ("[ \n ] [ \n ]")
     while (IsBracketLine(data, (off = SkipWsAndComments(data, off)))) {
         off++;
-        VecAppend(node->data, AllocDataItem(keyView, {}, ParseSquareTreeRec(data, off, false, depth + 1)));
+        VecAppend(node->data, AllocDataItem(keyView, {}, ParseSquareTreeRec(data, off, false, depth + 1, true, hasUnclosedBlock)));
     }
 }
 
@@ -299,17 +301,19 @@ static void AppendKeyValue(SquareTreeNode* node, Str data, const LineScan& line)
 }
 
 // [Section] at top level becomes Section [ ... ] until the next section or EOF.
-static void AppendIniSection(SquareTreeNode* node, Str data, const LineScan& line, int& off, int depth) {
+static void AppendIniSection(SquareTreeNode* node, Str data, const LineScan& line, int& off, int depth,
+                             bool* hasUnclosedBlock) {
     int closeOff = SkipWsRev(data, line.valOff, line.lineEnd) - 1;
     int nameStart = SkipWs(data, line.keyOff + 1);
     int nameEnd = SkipWsRev(data, nameStart, closeOff);
     Str sectionKey = Str(data.s + nameStart, nameEnd - nameStart);
     int sectionChildOff = line.lineEnd;
-    VecAppend(node->data, AllocDataItem(sectionKey, {}, ParseSquareTreeRec(data, sectionChildOff, false, depth + 1)));
+    VecAppend(node->data, AllocDataItem(sectionKey, {}, ParseSquareTreeRec(data, sectionChildOff, false, depth + 1, false, hasUnclosedBlock)));
     off = sectionChildOff;
 }
 
-static SquareTreeNode* ParseSquareTreeRec(Str data, int& off, bool isTopLevel, int depth) {
+static SquareTreeNode* ParseSquareTreeRec(Str data, int& off, bool isTopLevel, int depth,
+                                          bool bracketDelimited, bool* hasUnclosedBlock) {
     SquareTreeNode* node = new SquareTreeNode();
     if (depth >= 64) {
         off = data.len;
@@ -327,7 +331,7 @@ static SquareTreeNode* ParseSquareTreeRec(Str data, int& off, bool isTopLevel, i
             case LineKind::NodeOpen: {
                 int childOff = SkipWsAndComments(data, line.sepOff) + 1;
                 Str keyView = ExtractTrimmed(data, line.keyOff, line.sepOff);
-                AppendChildNodes(node, data, keyView, childOff, depth);
+                AppendChildNodes(node, data, keyView, childOff, depth, hasUnclosedBlock);
                 off = childOff;
                 break;
             }
@@ -344,7 +348,7 @@ static SquareTreeNode* ParseSquareTreeRec(Str data, int& off, bool isTopLevel, i
                     off = line.keyOff;
                     return node;
                 }
-                AppendIniSection(node, data, line, off, depth);
+                AppendIniSection(node, data, line, off, depth, hasUnclosedBlock);
                 break;
             case LineKind::Invalid:
                 // leave off at lineEnd; next SkipWsAndComments advances past the newline
@@ -360,6 +364,9 @@ static SquareTreeNode* ParseSquareTreeRec(Str data, int& off, bool isTopLevel, i
         }
     }
 
+    if (bracketDelimited && hasUnclosedBlock) {
+        *hasUnclosedBlock = true;
+    }
     return node;
 }
 
@@ -404,7 +411,10 @@ TempStr SerializeSquareTreeNodeTemp(SquareTreeNode* node) {
     return ToStrTemp(s);
 }
 
-SquareTreeNode* ParseSquareTree(Str s) {
+SquareTreeNode* ParseSquareTree(Str s, bool* hasUnclosedBlock) {
+    if (hasUnclosedBlock) {
+        *hasUnclosedBlock = false;
+    }
     if (str::IsNull(s)) {
         return nullptr;
     }
@@ -416,5 +426,5 @@ SquareTreeNode* ParseSquareTree(Str s) {
     // on disk the file is CRLF; older builds wrote LF, and a hand edit can be CR
     str::NormalizeNewlinesToLFInPlace(data);
     int off = 0;
-    return ParseSquareTreeRec(data, off, true, 0);
+    return ParseSquareTreeRec(data, off, true, 0, false, hasUnclosedBlock);
 }

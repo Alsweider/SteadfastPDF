@@ -22,6 +22,8 @@ struct SquareTreeNode {
     SquareTreeNode* GetChild(Str key, int* startIdx = nullptr) const;
 };
 
-SquareTreeNode* ParseSquareTree(Str s);
+// Optional diagnostic only: report an explicit '[' block cut off at EOF.
+// Parsing remains tolerant, including legacy INI sections and hand-edited files.
+SquareTreeNode* ParseSquareTree(Str s, bool* hasUnclosedBlock = nullptr);
 void SerializeSquareTreeNode(str::Builder& out, SquareTreeNode* node, Str indentUnit, Str lineEnd, int depth = 0);
 TempStr SerializeSquareTreeNodeTemp(SquareTreeNode*);
