@@ -19,16 +19,16 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | Upstream commit | Summary | Disposition | Evidence / review note |
 | --- | --- | --- | --- |
 | [`45c2bb8a`](https://github.com/sumatrapdfreader/sumatrapdf/commit/45c2bb8ab335b9e168c0bf06a533c35da5857a04) | Fix ng Windows build: use TtsSuppressIdle from ReadAloud_win.cpp | review |  |
-| [`fb019398`](https://github.com/sumatrapdfreader/sumatrapdf/commit/fb019398bb9f5b403dcd9ae611fd4dc7258c2d3f) | Create Advanced Settings editors hidden (fixes #6695) | review |  |
+| [`fb019398`](https://github.com/sumatrapdfreader/sumatrapdf/commit/fb019398bb9f5b403dcd9ae611fd4dc7258c2d3f) | Create Advanced Settings editors hidden (fixes #6695) | ported | [#59](https://github.com/Alsweider/SteadfastPDF/pull/59) — original source hunks; all seven standard checks and eight targeted Classic/NG tests passed, including visibility unit regression. |
 | [`91ea6f82`](https://github.com/sumatrapdfreader/sumatrapdf/commit/91ea6f8241881eb89d92589fac55b9ef9d89c5a8) | List the displays in bug report machine information | review | Review optional monitor info separately; retain the local, attachment-free report flow. |
 | [`fe087cd3`](https://github.com/sumatrapdfreader/sumatrapdf/commit/fe087cd329f84ebb43fb42466156db83a4719183) | Place the Home search box after showing it (fixes #6694) | ported | [#16](https://github.com/Alsweider/SteadfastPDF/pull/16) |
 | [`edde6fb8`](https://github.com/sumatrapdfreader/sumatrapdf/commit/edde6fb893a6ec12987f587117e15dc3839bf178) | Update gpui to gpui-kit-cpp-dist 7dfffab | review |  |
-| [`5b057b22`](https://github.com/sumatrapdfreader/sumatrapdf/commit/5b057b225946621a0aa38d3427a921cbe148f3c5) | Stop re-sizing an ng dialog window to a size it was refused | review |  |
+| [`5b057b22`](https://github.com/sumatrapdfreader/sumatrapdf/commit/5b057b225946621a0aa38d3427a921cbe148f3c5) | Stop re-sizing an ng dialog window to a size it was refused | ported | [#59](https://github.com/Alsweider/SteadfastPDF/pull/59) — original source hunks; all seven standard checks and eight targeted Classic/NG tests passed, including visibility unit regression. |
 | [`550c2989`](https://github.com/sumatrapdfreader/sumatrapdf/commit/550c2989fe1cfa3fbefc2c1cacaa39781a4b68e1) | Update gpui to gpui-kit-cpp-dist 42d653e | review |  |
 | [`8aaaf2c4`](https://github.com/sumatrapdfreader/sumatrapdf/commit/8aaaf2c4ab77f48129200915a30b9abcc16147f7) | Remember the main window's position on macOS and Linux (ng) | review |  |
 | [`0933fb87`](https://github.com/sumatrapdfreader/sumatrapdf/commit/0933fb8738d746e52ce0cb418a18fae3ddd9e9a9) | Add MouseMode setting and CmdSetMouseMode command (fixes #6697) | review |  |
 | [`a88bbc00`](https://github.com/sumatrapdfreader/sumatrapdf/commit/a88bbc00d7f447a959e165368e569cd895e9bc17) | Show whole theorem statements in link hover popups (fixes #6693) | review |  |
-| [`12a025b4`](https://github.com/sumatrapdfreader/sumatrapdf/commit/12a025b4c7ca511040cb286b507463c6fb60ea29) | Don't use a startup window closed while it was being shown | review |  |
+| [`12a025b4`](https://github.com/sumatrapdfreader/sumatrapdf/commit/12a025b4c7ca511040cb286b507463c6fb60ea29) | Don't use a startup window closed while it was being shown | ported | [#59](https://github.com/Alsweider/SteadfastPDF/pull/59) — original source hunks; all seven standard checks and eight targeted Classic/NG tests passed, including visibility unit regression. |
 | [`1e154ae1`](https://github.com/sumatrapdfreader/sumatrapdf/commit/1e154ae163263749d5e64459ed61ccfff8ff5961) | Make ng follow UIFontSize and TreeFontSize (#6699) | review |  |
 | [`757b229b`](https://github.com/sumatrapdfreader/sumatrapdf/commit/757b229b4985ef57b737e23a8862ec26ff56c556) | Show every wrapped ng toolbar row (#6699) | review |  |
 | [`7583057a`](https://github.com/sumatrapdfreader/sumatrapdf/commit/7583057a20e9436735e0847be7f7fc032105396d) | Update gpui to gpui-kit-cpp-dist 3217a1b | review |  |
@@ -77,7 +77,7 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`182505f3`](https://github.com/sumatrapdfreader/sumatrapdf/commit/182505f396c5bafcb50ded4a45f232327c675297) | Add a Cloudy Border button for revision clouds (#6701) | review |  |
 | [`3b1fe3c1`](https://github.com/sumatrapdfreader/sumatrapdf/commit/3b1fe3c1f4151f4107ed38c0d6906feb477312a3) | Add an Edit menu to the menu bar for PDFs | review |  |
 | [`f1aabe56`](https://github.com/sumatrapdfreader/sumatrapdf/commit/f1aabe560f4f19591ba0f93441d8cd5933f2e48b) | Open PDFs whose xref doesn't hold the catalog | review |  |
-| [`85804aae`](https://github.com/sumatrapdfreader/sumatrapdf/commit/85804aae5511cc761cfcb4ab2b9924adbee04705) | Let HwndSetVisible hide a window while its parent is hidden | review |  |
+| [`85804aae`](https://github.com/sumatrapdfreader/sumatrapdf/commit/85804aae5511cc761cfcb4ab2b9924adbee04705) | Let HwndSetVisible hide a window while its parent is hidden | ported | [#59](https://github.com/Alsweider/SteadfastPDF/pull/59) — original source hunks; all seven standard checks and eight targeted Classic/NG tests passed, including visibility unit regression. |
 | [`423252f1`](https://github.com/sumatrapdfreader/sumatrapdf/commit/423252f1489f35ebccd570a3d74acca502584843) | Snap an ink stroke to a shape when the pen is held still | review |  |
 | [`a16f36cb`](https://github.com/sumatrapdfreader/sumatrapdf/commit/a16f36cbaf27c1ca9aa9fe3ef763b7e351190106) | Don't count white or invisible paint as page content | review |  |
 | [`36e65a7c`](https://github.com/sumatrapdfreader/sumatrapdf/commit/36e65a7c672d220b8c1ebc615de98891b878e153) | Add Night Light and Open Another Copy | review |  |
