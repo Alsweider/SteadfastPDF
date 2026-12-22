@@ -187,6 +187,7 @@ de:%d Seiten, %d entfernt
 de:%d ausgewählt
 :%s, page %d
 de:%s, Seite %d
+fr:%s, page %d
 :&After page
 af:&Na bladsy
 am:Էջից հետո (&A)
@@ -1557,7 +1558,10 @@ de:Administratorrechte sind erforderlich.
 :All
 de:Alle
 :Angle (°)
+ca:Angle (°)
+ca-xv:Angle (°)
 de:Winkel (°)
+fr:Angle (°)
 :At the &beginning
 af:Aan die &begin
 am:Սկզբում (&B)
@@ -1901,6 +1905,7 @@ de:Aktuell
 de:Aktuelle Datei
 :Custom
 de:Benutzerdefiniert
+tl:Pasadya
 :Customize Toolbar
 de:Symbolleiste anpassen
 :Delete %d annotations
@@ -1998,8 +2003,12 @@ my:Masukkan baris perintah yang akan dijalankan apabila anda mengklik dua kali p
 sp-rs:Unesite komandnu liniju koja će se pokrenuti kada dvostruko kliknete na PDF dokument:
 :Error:
 am:Սխալ՝
+ca:Error:
+ca-xv:Error:
 de:Fehler:
+es:Error:
 my:Ralat:
+tl:Kamalian:
 :Existing invisible OCR text will be replaced.
 de:Vorhandener unsichtbarer OCR-Text wird ersetzt.
 :Expand Group
@@ -2046,6 +2055,8 @@ my:Daripada bahasa:
 de:Gruppenfarbe
 :Help
 de:Hilfe
+fy-nl:Help
+nl:Help
 :Insert '%s':
 de:„%s“ einfügen:
 :Insert Te&xt
@@ -2470,17 +2481,28 @@ de:Seite %d von %d
 de:Seitengröße
 :Pages
 de:Seiten
+fr:Pages
 :Password
 de:Passwort
+it:Password
+sn:Pasiwedhi
+tl:Kontrasenya
 :Pause
 am:Դադար
 de:Pause
+dk:Pause
+fr:Pause
 my:Jeda
+nn:Pause
+no:Pause
 sp-rs:Pauza
 :Pictures
 de:Bilder
 :Position
 de:Position
+dk:Position
+fr:Position
+sv:Position
 :R&estore
 af:&Herstel
 am:Վերականգնել (&E)
@@ -2577,6 +2599,7 @@ de:Vorhandenen OCR-Text ersetzen
 de:Auf Standard zurücksetzen
 :Resolution (DPI)
 de:Auflösung (DPI)
+sn:Kunyatsooneka kwemufananidzo (DPI)
 :Restore page
 de:Seite wiederherstellen
 :Resume
@@ -2773,7 +2796,10 @@ de:Im Finder anzeigen
 :Show the selected annotation's note
 de:Notiz zur ausgewählten Anmerkung anzeigen
 :Signatures
+ca:Signatures
+ca-xv:Signatures
 de:Signaturen
+fr:Signatures
 :Sta&mps
 af:Ste&mpels
 am:Կնիքներ (&M)
@@ -3067,15 +3093,33 @@ uk:Журнал встановлення SteadfastPDF
 uz:SteadfastPDF o'rnatish jurnali
 vn:Nhật ký cài đặt SteadfastPDF
 :Stop
+af:Stop
 am:Կանգնեցնել
 de:Anhalten
+dk:Stop
+ga:Stop
 my:Hentikan
+nl:Stop
+ro:Oprește
 sp-rs:Zaustavi
 :Text
+ca:Text
+ca-xv:Text
+cz:Text
 de:Text
+ro:Text
+sk:Text
 sp-rs:Tekst
+sv:Text
+tl:Teksto
 :Text:
+ca:Text:
+ca-xv:Text:
+cz:Text:
 de:Text:
+ro:Text:
+sk:Text:
+sv:Text:
 :Thank you for choosing SteadfastPDF!
 de:Vielen Dank, dass Sie sich für SteadfastPDF entschieden haben!
 af:Dankie dat u SteadfastPDF gekies het!
@@ -3273,7 +3317,78 @@ de:Nicht unterstütztes Bildformat.
 :Up
 de:Eine Ebene höher
 :Use <N> for the page number
+af:Gebruik <N> vir die bladsynommer
+am:Էջի համարը նշելու համար օգտագործեք <N>
+ar:استخدم <N> لرقم الصفحة
+az:Səhifə nömrəsi üçün <N> işarəsindən istifadə edin
+bg:Използвайте <N> за номер на страница
+bn:পৃষ্ঠা নম্বরের জন্য <N> ব্যবহার করুন
+br:Use <N> para indicar o número da página
+bs:Koristi <N> za broj stranice
+by:Выкарыстоўвайце <N> для нумара старонкі
+ca:Utilitzeu <N> per al número de pàgina
+ca-xv:Utilitzeu <N> per al número de pàgina
+cn:使用 <N> 表示页码
+co:Impiegà <N> per u numeru di pagina
+cy:Defnyddiwch <N> ar gyfer rhif y dudalen
+cz:Použijte <N> pro číslo stránky
 de:<N> steht für die Seitenzahl
+dk:Brug <N> til sidenummeret
+el:Χρησιμοποιήστε <N> για τον αριθμό σελίδας
+es:Use <N> para el número de página
+et:Kasuta leheküljenumbri jaoks tähist <N>
+eu:Erabili <N> orrialde-zenbakia adierazteko
+fa:از <N> برای شماره صفحه استفاده کنید
+fi:Merkitse sivunumero tunnuksella <N>
+fo:Nýt <N> fyri síðutalið
+fr:Utilisez <N> pour le numéro de page
+fy-nl:Brûk <N> foar it sidenûmer
+ga:Úsáid <N> le haghaidh uimhir an leathanaigh
+gl:Use <N> para o número de páxina
+he:השתמש ב-<N> עבור מספר העמוד
+hi:पृष्ठ संख्या के लिए <N> का उपयोग करें
+hr:Koristi <N> za broj stranice
+hu:Használja az <N> szimbólumot az oldalszámhoz
+id:Gunakan <N> untuk nomor halaman
+it:Usa <N> per il numero di pagina
+ja:ページ番号には <N> を使用
+jv:Gunakake <N> kanggo nomer kaca
+ka:გამოიყენეთ <N> გვერდის ნომრისთვის
+kr:페이지 번호에 <N> 사용
+ku:<N> بەکاربهێنە بۆ ژمارەی لاپەڕە
+kw:Usya <N> rag niver an folen
+lt:Naudokite <N> puslapio numeriui
+lv:Lappuses numuram izmantojiet <N>
+mk:Користи <N> за број на страница
+ml:പേജ് നമ്പറിനായി <N> ഉപയോഗിക്കുക
+mm:စာမျက်နှာနံပါတ်အတွက် <N> ကို အသုံးပြုပါ
+my:Gunakan <N> untuk nombor halaman
+ne:पृष्ठ नम्बरको लागि <N> प्रयोग गर्नुहोस्
+nl:Gebruik <N> voor het paginanummer
+nn:Bruk <N> for sidenummeret
+no:Bruk <N> for sidetallet
+pa:ਪੰਨਾ ਨੰਬਰ ਲਈ <N> ਵਰਤੋ
+pl:Użyj <N> dla numeru strony
+pt:Use <N> para o número de página
+ro:Utilizează <N> pentru numărul paginii
+ru:Использовать <N> для номера страницы
+sat:ᱥᱟᱦᱴᱟ ᱮᱞ ᱞᱟᱹᱜᱤᱫ <N> ᱵᱮᱵᱷᱟᱨ ᱢᱮ
+si:පිටු අංකය සඳහා <N> භාවිතා කරන්න
+sk:Použite <N> pre číslo strany
+sl:Uporabi <N> za številko strani
+sn:Shandisa <N> kumirira nhamba yepeji
+sp-rs:Koristi <N> za broj stranice
+sq:Përdor <N> për numrin e faqes
+sr-rs:Користи <N> за број странице
+sv:Använd <N> för sidnumret
+ta:பக்க எண்ணுக்கு <N> பயன்படுத்தவும்
+th:ใช้ <N> สำหรับหมายเลขหน้า
+tl:Gumamit ng <N> para sa numero ng pahina
+tr:Sayfa numarası için <N> kullanın
+tw:使用 <N> 表示頁碼
+uk:Використовуйте <N> для номера сторінки
+uz:Sahifa raqami uchun <N> dan foydalaning
+vn:Sử dụng <N> cho số trang
 :Use New Names
 de:Neue Namen verwenden
 :filter %d annotations
@@ -3654,6 +3769,7 @@ sp-rs:Otkači
 :Pin
 am:Ամրացնել
 de:Anheften
+jv:Sematake
 my:Sematkan
 sp-rs:Zakači
 :Remove from Frequently Read
@@ -4267,6 +4383,9 @@ uz:caj2p&df yuklab olish
 vn:Tải xuống caj2p&df
 :Download caj2pdf
 de:caj2pdf herunterladen
+dk:Download caj2pdf
+fy-nl:caj2pdf downloade
+nl:caj2pdf downloaden
 :Opening CAJ files needs the caj2pdf converter
 de:Zum Öffnen von CAJ-Dateien wird der Konverter caj2pdf benötigt
 :Do&n't ask again
@@ -4357,8 +4476,14 @@ de:Von der Website herunterladen
 :Polyline
 am:Բեկյալ գիծ
 de:Linienzug
+fy-nl:Brutsen line
+id:Garis bersambung
+jv:Garis sambung
+mm:ဆက်စပ်မျဉ်းဖြောင့်များ
 my:Garis bersambung
+sn:Mitsetse yakabatana
 sp-rs:Polilinija
+tl:Dugtong-dugtong na linya
 :Open Using &Windows File Picker...
 af:Open met &Windows Lêerkieser...
 am:Բացել՝ օգտագործելով &Windows ֆայլերի ընտրիչը...
@@ -5105,6 +5230,7 @@ he:מאפיינים (&R)...
 jv:P&roperti...
 ml:പ്രോപ്പർട്ടീസ് (&R)...
 mm:ဂုဏ်သတ္တိများ (&R)...
+my:Sifat (&R)...
 pa:ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ (&R)...
 sl:&Lastnosti...
 sn:&Zvimiro...
@@ -6685,6 +6811,7 @@ uz:&Oldingi bob
 vn:C&hương Trước
 :Auto OCR
 de:Automatische Texterkennung
+tl:Awtomatikong OCR
 :Copy Text from Scanned Region
 de:Text aus gescanntem Bereich kopieren
 :Recognize Text on This Page
@@ -8469,6 +8596,7 @@ am:Տեղադրված է «%s» տարբերակը, հասանելի է «%s» �
 de:Du hast Version „%s“. Version „%s“ ist verfügbar.\nMöchtest du die neue Version installieren?
 my:Anda menggunakan versi '%s' dan versi '%s' tersedia.\nAdakah anda mahu memasang versi baharu?
 :Open...
+af:Maak oop...
 de:Öffnen...
 sp-rs:Otvori...
 :Search %d files (Ctrl + F)
@@ -9691,6 +9819,7 @@ de:Auswahl drucken...
 de:Suchen
 :Find...
 de:Suchen...
+dk:Find...
 sp-rs:Pronađi...
 :Search Favorites
 am:Որոնել ընտրյալներում
@@ -12504,6 +12633,7 @@ ar:&DeepL...
 az:&DeepL...
 bg:&DeepL...
 bn:&DeepL...
+br:&DeepL...
 bs:&DeepL...
 by:&DeepL...
 ca:&DeepL...
@@ -12573,6 +12703,7 @@ ar:&Google...
 az:&Google...
 bg:&Google...
 bn:&Google...
+br:&Google...
 bs:&Google...
 by:&Google...
 ca:&Google...
@@ -13753,8 +13884,11 @@ ar:A&ntigravity...
 az:A&ntigravity...
 bg:A&ntigravity...
 bn:A&ntigravity...
+br:A&ntigravity...
 bs:A&ntigravity...
 by:A&ntigravity...
+ca:A&ntigravity...
+ca-xv:A&ntigravity...
 cn:A&ntigravity...
 cy:A&ntigravity...
 cz:A&ntigravity...
@@ -14750,7 +14884,78 @@ uk:Чат Codex...
 uz:Codex suhbati...
 vn:Trò chuyện Codex...
 :Contacting SumatraPDF Web...
+af:Maak verbinding met SumatraPDF Web...
+am:Կապ է հաստատվում SumatraPDF Web-ի հետ...
+ar:جارٍ الاتصال بـ SumatraPDF Web...
+az:SumatraPDF Web ilə əlaqə qurulur...
+bg:Свързване със SumatraPDF Web...
+bn:SumatraPDF Web-এর সঙ্গে যোগাযোগ করা হচ্ছে...
+br:Conectando ao SumatraPDF Web...
+bs:Povezivanje s uslugom SumatraPDF Web...
+by:Злучэнне з SumatraPDF Web...
+ca:Contactant amb SumatraPDF Web...
+ca-xv:Contactant amb SumatraPDF Web...
+cn:正在连接 SumatraPDF Web...
+co:Cuntattà SumatraPDF Web…
+cy:Yn cysylltu â SumatraPDF Web...
+cz:Připojování k SumatraPDF Web...
 de:Verbindung mit SumatraPDF Web wird hergestellt …
+dk:Kontakter SumatraPDF Web...
+el:Σύνδεση με το SumatraPDF Web...
+es:Contactando con SumatraPDF Web...
+et:Ühenduse loomine teenusega SumatraPDF Web...
+eu:SumatraPDF Web zerbitzuarekin konektatzen...
+fa:در حال اتصال به SumatraPDF Web...
+fi:Muodostetaan yhteyttä SumatraPDF Web -palveluun...
+fo:Setur seg í samband við SumatraPDF Web...
+fr:Connexion à SumatraPDF Web...
+fy-nl:Kontakt meitsje mei SumatraPDF Web...
+ga:Ag déanamh teagmhála le SumatraPDF Web...
+gl:Contactando con SumatraPDF Web...
+he:מתחבר אל SumatraPDF Web...
+hi:SumatraPDF Web से संपर्क किया जा रहा है...
+hr:Povezivanje s uslugom SumatraPDF Web...
+hu:Kapcsolódás a SumatraPDF Web szolgáltatáshoz...
+id:Menghubungi SumatraPDF Web...
+it:Connessione a SumatraPDF Web...
+ja:SumatraPDF Web に接続中...
+jv:Nyambung menyang SumatraPDF Web...
+ka:მიმდინარეობს SumatraPDF Web-თან დაკავშირება...
+kr:SumatraPDF Web에 연결하는 중...
+ku:پەیوەندی بە SumatraPDF Web دەکرێت...
+kw:Ow junya orth SumatraPDF Web...
+lt:Jungiamasi prie „SumatraPDF Web“...
+lv:Veido savienojumu ar SumatraPDF Web...
+mk:Поврзување со SumatraPDF Web...
+ml:SumatraPDF Web സേവനവുമായി ബന്ധപ്പെടുന്നു...
+mm:SumatraPDF Web သို့ ဆက်သွယ်နေသည်...
+my:Menghubungi SumatraPDF Web...
+ne:SumatraPDF Web सँग सम्पर्क गर्दै...
+nl:Contact maken met SumatraPDF Web...
+nn:Kontaktar SumatraPDF Web...
+no:Kontakter SumatraPDF Web...
+pa:SumatraPDF Web ਨਾਲ ਸੰਪਰਕ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...
+pl:Łączenie z SumatraPDF Web...
+pt:A contactar SumatraPDF Web...
+ro:Se contactează SumatraPDF Web...
+ru:Подключение к SumatraPDF Web...
+sat:SumatraPDF Web ᱥᱟᱶ ᱡᱚᱲᱟᱣ ᱦᱩᱭ ᱠᱟᱱᱟ...
+si:SumatraPDF Web වෙත සම්බන්ධ වෙමින්...
+sk:Pripájanie k službe SumatraPDF Web...
+sl:Vzpostavljanje stika s SumatraPDF Web...
+sn:Kubatanidza neSumatraPDF Web...
+sp-rs:Povezivanje sa servisom SumatraPDF Web...
+sq:Duke kontaktuar SumatraPDF Web...
+sr-rs:Повезивање са сервисом SumatraPDF Web...
+sv:Kontaktar SumatraPDF Web...
+ta:SumatraPDF Web-ஐத் தொடர்புகொள்கிறது...
+th:กำลังติดต่อ SumatraPDF Web...
+tl:Kumukonekta sa SumatraPDF Web...
+tr:SumatraPDF Web'e bağlanılıyor...
+tw:正在連線至 SumatraPDF Web...
+uk:З'єднання з SumatraPDF Web...
+uz:SumatraPDF Web bilan bog‘lanilmoqda...
+vn:Đang kết nối với SumatraPDF Web...
 :Convert Image To PDF...
 af:Skakel beeld om na PDF...
 am:Փոխարկել պատկերը PDF-ի...
@@ -15044,7 +15249,78 @@ uk:Копіювати виділене як зображення
 uz:Tanlovni rasm sifatida nusxalash
 vn:Sao chép vùng chọn dưới dạng hình ảnh
 :Could not reach SumatraPDF Web.
+af:Kon nie SumatraPDF Web bereik nie.
+am:Չհաջողվեց կապ հաստատել SumatraPDF Web-ի հետ:
+ar:تعذر الوصول إلى SumatraPDF Web.
+az:SumatraPDF Web ilə əlaqə yaratmaq mümkün olmadı.
+bg:Неуспешно свързване със SumatraPDF Web.
+bn:SumatraPDF Web-এর সঙ্গে যোগাযোগ করা যায়নি।
+br:Não foi possível conectar ao SumatraPDF Web.
+bs:Nije se moguće povezati s uslugom SumatraPDF Web.
+by:Не ўдалося звязацца з SumatraPDF Web.
+ca:No s'ha pogut contactar amb SumatraPDF Web.
+ca-xv:No s'ha pogut connectar amb SumatraPDF Web.
+cn:无法连接到 SumatraPDF Web。
+co:Ùn si pò stabilisce una cunnessione à SumatraPDF Web.
+cy:Methu cysylltu â SumatraPDF Web.
+cz:Nelze se připojit k SumatraPDF Web.
 de:SumatraPDF Web ist nicht erreichbar.
+dk:Kunne ikke nå SumatraPDF Web.
+el:Δεν ήταν δυνατή η πρόσβαση στο SumatraPDF Web.
+es:No se pudo conectar con SumatraPDF Web.
+et:Teenusega SumatraPDF Web ei saadud ühendust.
+eu:Ezin izan da SumatraPDF Web zerbitzuarekin konektatu.
+fa:دسترسی به SumatraPDF Web ممکن نشد.
+fi:SumatraPDF Web -palveluun ei saatu yhteyttä.
+fo:Fekk ikki samband við SumatraPDF Web.
+fr:Impossible de joindre SumatraPDF Web.
+fy-nl:Koe SumatraPDF Web net berikke.
+ga:Níorbh fhéidir teagmháil a dhéanamh le SumatraPDF Web.
+gl:Non se puido conectar con SumatraPDF Web.
+he:לא ניתן להגיע אל SumatraPDF Web.
+hi:SumatraPDF Web से संपर्क नहीं हो सका।
+hr:Nije se moguće povezati s uslugom SumatraPDF Web.
+hu:Nem sikerült elérni a SumatraPDF Web szolgáltatást.
+id:Tidak dapat menjangkau SumatraPDF Web.
+it:Impossibile raggiungere SumatraPDF Web.
+ja:SumatraPDF Web に接続できませんでした。
+jv:Ora bisa nyambung menyang SumatraPDF Web.
+ka:SumatraPDF Web-თან დაკავშირება ვერ მოხერხდა.
+kr:SumatraPDF Web에 연결할 수 없습니다.
+ku:نەتوانرا پەیوەندی بە SumatraPDF Web بکرێت.
+kw:Ny yllir junya orth SumatraPDF Web.
+lt:Nepavyko pasiekti „SumatraPDF Web“.
+lv:Neizdevās izveidot savienojumu ar SumatraPDF Web.
+mk:Не може да се воспостави врска со SumatraPDF Web.
+ml:SumatraPDF Web സേവനവുമായി ബന്ധപ്പെടാനായില്ല.
+mm:SumatraPDF Web သို့ ဆက်သွယ်၍ မရပါ။
+my:Tidak dapat menghubungi SumatraPDF Web.
+ne:SumatraPDF Web सँग सम्पर्क गर्न सकिएन।
+nl:Kon SumatraPDF Web niet bereiken.
+nn:Kunne ikkje nå SumatraPDF Web.
+no:Kunne ikke nå SumatraPDF Web.
+pa:SumatraPDF Web ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ।
+pl:Nie można połączyć się z SumatraPDF Web.
+pt:Não foi possível contactar SumatraPDF Web.
+ro:Nu s-a putut accesa SumatraPDF Web.
+ru:Не удалось связаться с SumatraPDF Web.
+sat:SumatraPDF Web ᱥᱟᱶ ᱡᱚᱲᱟᱣ ᱵᱟᱭ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ᱾
+si:SumatraPDF Web වෙත සම්බන්ධ විය නොහැකි විය.
+sk:Nepodarilo sa pripojiť k službe SumatraPDF Web.
+sl:Ni mogoče doseči SumatraPDF Web.
+sn:Hazvina kukwanisika kubatana neSumatraPDF Web.
+sp-rs:Nije moguće povezati se sa servisom SumatraPDF Web.
+sq:Nuk u vendos dot lidhja me SumatraPDF Web.
+sr-rs:Није могуће повезати се са сервисом SumatraPDF Web.
+sv:Kunde inte nå SumatraPDF Web.
+ta:SumatraPDF Web-ஐத் தொடர்புகொள்ள முடியவில்லை.
+th:ไม่สามารถเข้าถึง SumatraPDF Web ได้
+tl:Hindi maabot ang SumatraPDF Web.
+tr:SumatraPDF Web'e ulaşılamadı.
+tw:無法連線至 SumatraPDF Web。
+uk:Не вдалося з'єднатися з SumatraPDF Web.
+uz:SumatraPDF Web xizmatiga ulanib bo‘lmadi.
+vn:Không thể kết nối với SumatraPDF Web.
 :Could not update %s (access denied).\n\nNo program is listed as using this file, but Windows still denied renaming it. This installer is already running as administrator, so the usual cause is antivirus, Controlled Folder Access, a restrictive file ACL, or a leftover lock that only a reboot clears.\n\nWhat to try:\n• Temporarily exclude the install folder from antivirus / Controlled Folder Access\n• Reboot, then run the installer again before opening SteadfastPDF\n• Or install to a folder your account can write to (Options)\n\nThe installer keeps retrying every few seconds. Click Abort to cancel.\n\nMore help: <a href=\"%s\">Installation documentation</a>
 af:Kan nie %s bywerk nie (toegang geweier).\n\nWindows laat nie toe dat die lêer hernoem word nie, al word geen program aangedui wat dit gebruik nie. Die installeerder het reeds administrateurregte. Gewoonlik is die oorsaak antivirussagteware, beheerde vouertoegang, ’n beperkende ACL of ’n grendel wat eers verdwyn wanneer die rekenaar herbegin word.\n\nProbeer die volgende:\n• Sluit die installasiegids tydelik uit van virusskandering of beheerde vouertoegang\n• Herbegin die rekenaar en laat loop die installeerder voordat jy SteadfastPDF oopmaak\n• Of kies ’n gids waarin jou rekening kan skryf (Opsies)\n\nDie installeerder probeer elke paar sekondes weer. Klik op Staak om te kanselleer.\n\nMeer hulp: <a href=\"%s\">Installasiegids vir gebruikers</a>
 am:Չհաջողվեց թարմացնել %s-ը։ Մուտքն արգելված է։\n\nՑուցակում ֆայլն օգտագործող ծրագիր չկա, բայց Windows-ը թույլ չի տալիս վերանվանել այն։ Տեղադրիչն արդեն գործում է վարիչի իրավունքներով։ Պատճառը սովորաբար հակավիրուսն է, պանակների վերահսկվող հասանելիությունը, ֆայլի խիստ սահմանափակ թույլտվությունները (ACL) կամ արգելափակումը, որը վերանում է միայն վերագործարկումից հետո։\n\nՓորձեք հետևյալը․\n• Ժամանակավորապես բացառեք տեղադրման պանակը հակավիրուսի կամ պանակների վերահսկվող հասանելիության ստուգումից\n• Վերագործարկեք համակարգիչը և SteadfastPDF-ը բացելուց առաջ գործարկեք տեղադրիչը\n• Կամ «Ընտրանքներ» բաժնում ընտրեք պանակ, որտեղ ձեր հաշիվը գրելու իրավունք ունի\n\nՏեղադրիչը փորձում է կրկին ամեն մի քանի վայրկյանը մեկ։ Չեղարկելու համար սեղմեք «Ընդհատել»։\n\nԼրացուցիչ օգնություն․ <a href=\"%s\">Տեղադրման ձեռնարկ</a>
@@ -16063,9 +16339,151 @@ uk:Чат з власним ШІ...
 uz:Maxsus AI suhbati...
 vn:Trò chuyện AI tùy chỉnh...
 :Delete %d files from SumatraPDF Web?
+af:Vee %d lêers van SumatraPDF Web uit?
+am:Ջնջե՞լ %d ֆայլ SumatraPDF Web-ից։
+ar:هل تريد حذف الملفات المحددة (%d) من SumatraPDF Web؟
+az:%d fayl SumatraPDF Web-dən silinsin?
+bg:Да се изтрият ли %d файла от SumatraPDF Web?
+bn:SumatraPDF Web থেকে %dটি ফাইল মুছে ফেলবেন?
+br:Excluir %d arquivos do SumatraPDF Web?
+bs:Izbrisati datoteke (%d) s usluge SumatraPDF Web?
+by:Выдаліць файлы (%d) з SumatraPDF Web?
+ca:Voleu suprimir %d fitxers de SumatraPDF Web?
+ca-xv:Voleu eliminar %d fitxers de SumatraPDF Web?
+cn:要从 SumatraPDF Web 删除 %d 个文件吗？
+co:Squassà %d fugliali da SumatraPDF Web ?
+cy:Dileu %d ffeil o SumatraPDF Web?
+cz:Smazat soubory (%d) ze služby SumatraPDF Web?
 de:%d Dateien von SumatraPDF Web löschen?
+dk:Slet %d filer fra SumatraPDF Web?
+el:Διαγραφή αρχείων (%d) από το SumatraPDF Web;
+es:¿Eliminar %d archivos de SumatraPDF Web?
+et:Kas kustutada %d faili teenusest SumatraPDF Web?
+eu:%d fitxategi ezabatu SumatraPDF Web zerbitzutik?
+fa:%d فایل از SumatraPDF Web حذف شوند؟
+fi:Poistetaanko %d tiedostoa SumatraPDF Web -palvelusta?
+fo:Strika %d fílur frá SumatraPDF Web?
+fr:Supprimer %d fichiers de SumatraPDF Web ?
+fy-nl:%d bestannen fan SumatraPDF Web wiskje?
+ga:An bhfuil fonn ort %d comhad a scriosadh ó SumatraPDF Web?
+gl:Eliminar %d ficheiros de SumatraPDF Web?
+he:למחוק %d קבצים מ-SumatraPDF Web?
+hi:SumatraPDF Web से %d फ़ाइलें हटाएं?
+hr:Izbrisati datoteke (%d) s usluge SumatraPDF Web?
+hu:Töröl %d fájlt a SumatraPDF Web szolgáltatásból?
+id:Hapus %d berkas dari SumatraPDF Web?
+it:Eliminare %d file da SumatraPDF Web?
+ja:SumatraPDF Web から %d 個のファイルを削除しますか？
+jv:Mbusak %d berkas saka SumatraPDF Web?
+ka:წაიშალოს %d ფაილი SumatraPDF Web-იდან?
+kr:SumatraPDF Web에서 파일 %d개를 삭제하시겠습니까?
+ku:دەتەوێت %d پەڕگە لە SumatraPDF Web بسڕیتەوە؟
+kw:Dilea %d restren dhyworth SumatraPDF Web?
+lt:Ištrinti failus (%d) iš „SumatraPDF Web“?
+lv:Vai dzēst failus (%d) no SumatraPDF Web?
+mk:Да се избришат датотеките (%d) од SumatraPDF Web?
+ml:SumatraPDF Web-ൽ നിന്ന് %d ഫയലുകൾ ഇല്ലാതാക്കണോ?
+mm:SumatraPDF Web မှ ဖိုင် %d ဖိုင်ကို ဖျက်မလား။
+my:Padam %d fail daripada SumatraPDF Web?
+ne:SumatraPDF Web बाट %d फाइलहरू मेटाउने?
+nl:%d bestanden verwijderen uit SumatraPDF Web?
+nn:Vil du slette %d filer frå SumatraPDF Web?
+no:Slette %d filer fra SumatraPDF Web?
+pa:SumatraPDF Web ਤੋਂ %d ਫ਼ਾਈਲਾਂ ਮਿਟਾਉਣੀਆਂ ਹਨ?
+pl:Usunąć pliki (%d) z SumatraPDF Web?
+pt:Eliminar %d ficheiros do SumatraPDF Web?
+ro:Ștergeți fișierele (%d) din SumatraPDF Web?
+ru:Удалить файлы (%d) из SumatraPDF Web?
+sat:SumatraPDF Web ᱠᱷᱚᱱ %d ᱨᱮᱫ ᱢᱮᱴᱟᱣ ᱥᱮ?
+si:SumatraPDF Web වෙතින් ගොනු %d ක් මකන්නද?
+sk:Odstrániť súbory (%d) zo služby SumatraPDF Web?
+sl:Ali želite izbrisati datoteke (%d) iz storitve SumatraPDF Web?
+sn:Dzima mafaira aya (%d) paSumatraPDF Web here?
+sp-rs:Obrisati datoteke (%d) sa servisa SumatraPDF Web?
+sq:Të fshihen %d skedarë nga SumatraPDF Web?
+sr-rs:Обрисати датотеке (%d) са сервиса SumatraPDF Web?
+sv:Ta bort %d filer från SumatraPDF Web?
+ta:SumatraPDF Web இலிருந்து %d கோப்புகளை நீக்கவா?
+th:ลบไฟล์ %d ไฟล์จาก SumatraPDF Web หรือไม่?
+tl:Burahin ang %d file mula sa SumatraPDF Web?
+tr:%d dosya SumatraPDF Web'den silinsin mi?
+tw:要從 SumatraPDF Web 刪除 %d 個檔案嗎？
+uk:Видалити файли (%d) із SumatraPDF Web?
+uz:SumatraPDF Web xizmatidan %d ta fayl o‘chirilsinmi?
+vn:Xóa %d tệp khỏi SumatraPDF Web?
 :Delete %s from SumatraPDF Web?
+af:Vee %s van SumatraPDF Web uit?
+am:Ջնջե՞լ %s-ը SumatraPDF Web-ից:
+ar:هل تريد حذف %s من SumatraPDF Web؟
+az:%s SumatraPDF Web-dən silinsin?
+bg:Да се изтрие ли %s от SumatraPDF Web?
+bn:SumatraPDF Web থেকে %s মুছে ফেলবেন?
+br:Excluir %s do SumatraPDF Web?
+bs:Izbrisati %s s usluge SumatraPDF Web?
+by:Выдаліць %s з SumatraPDF Web?
+ca:Voleu suprimir %s de SumatraPDF Web?
+ca-xv:Voleu eliminar %s de SumatraPDF Web?
+cn:要从 SumatraPDF Web 删除 %s 吗？
+co:Squassà %s da SumatraPDF Web ?
+cy:Dileu %s o SumatraPDF Web?
+cz:Smazat %s ze služby SumatraPDF Web?
 de:%s von SumatraPDF Web löschen?
+dk:Slet %s fra SumatraPDF Web?
+el:Διαγραφή του %s από το SumatraPDF Web;
+es:¿Eliminar %s de SumatraPDF Web?
+et:Kas kustutada %s teenusest SumatraPDF Web?
+eu:%s ezabatu SumatraPDF Web zerbitzutik?
+fa:%s از SumatraPDF Web حذف شود؟
+fi:Poistetaanko %s SumatraPDF Web -palvelusta?
+fo:Strika %s frá SumatraPDF Web?
+fr:Supprimer %s de SumatraPDF Web ?
+fy-nl:%s fan SumatraPDF Web wiskje?
+ga:An bhfuil fonn ort %s a scriosadh ó SumatraPDF Web?
+gl:Eliminar %s de SumatraPDF Web?
+he:למחוק את %s מ-SumatraPDF Web?
+hi:SumatraPDF Web से %s हटाएँ?
+hr:Izbrisati %s s usluge SumatraPDF Web?
+hu:Törli a(z) %s fájlt a SumatraPDF Web szolgáltatásból?
+id:Hapus %s dari SumatraPDF Web?
+it:Eliminare %s da SumatraPDF Web?
+ja:SumatraPDF Web から %s を削除しますか？
+jv:Mbusak %s saka SumatraPDF Web?
+ka:წაიშალოს %s SumatraPDF Web-იდან?
+kr:SumatraPDF Web에서 %s을(를) 삭제하시겠습니까?
+ku:%s لە SumatraPDF Web بسڕدرێتەوە؟
+kw:Dilea %s dhyworth SumatraPDF Web?
+lt:Ištrinti %s iš „SumatraPDF Web“?
+lv:Vai dzēst %s no SumatraPDF Web?
+mk:Да се избрише %s од SumatraPDF Web?
+ml:SumatraPDF Web-ൽ നിന്ന് %s ഇല്ലാതാക്കണോ?
+mm:SumatraPDF Web မှ %s ကို ဖျက်မလား။
+my:Padam %s daripada SumatraPDF Web?
+ne:SumatraPDF Web बाट %s मेटाउने?
+nl:%s verwijderen van SumatraPDF Web?
+nn:Slette %s frå SumatraPDF Web?
+no:Slette %s fra SumatraPDF Web?
+pa:ਕੀ %s ਨੂੰ SumatraPDF Web ਤੋਂ ਮਿਟਾਉਣਾ ਹੈ?
+pl:Usunąć %s z SumatraPDF Web?
+pt:Eliminar %s do SumatraPDF Web?
+ro:Ștergeți %s din SumatraPDF Web?
+ru:Удалить %s из SumatraPDF Web?
+sat:SumatraPDF Web ᱠᱷᱚᱱ %s ᱢᱮᱴᱟᱣ ᱥᱮ?
+si:SumatraPDF Web වෙතින් %s මකා දමන්නද?
+sk:Odstrániť %s zo služby SumatraPDF Web?
+sl:Izbrisati %s iz storitve SumatraPDF Web?
+sn:Dzima %s paSumatraPDF Web here?
+sp-rs:Obrisati %s sa servisa SumatraPDF Web?
+sq:Të fshihet %s nga SumatraPDF Web?
+sr-rs:Обрисати %s са сервиса SumatraPDF Web?
+sv:Ta bort %s från SumatraPDF Web?
+ta:SumatraPDF Web இலிருந்து %s ஐ நீக்கவா?
+th:ลบ %s ออกจาก SumatraPDF Web หรือไม่?
+tl:Burahin ang %s mula sa SumatraPDF Web?
+tr:%s, SumatraPDF Web'den silinsin mi?
+tw:要從 SumatraPDF Web 刪除 %s 嗎？
+uk:Видалити %s із SumatraPDF Web?
+uz:%s SumatraPDF Web xizmatidan o‘chirilsinmi?
+vn:Xóa %s khỏi SumatraPDF Web?
 :Delete File And Open Next
 af:Vee lêer uit en maak volgende oop
 am:Ջնջել ֆայլը և բացել հաջորդը
@@ -16213,11 +16631,216 @@ uk:Видалити сторінки з PDF...
 uz:PDF dan sahifalarni o'chirish...
 vn:Xóa trang khỏi PDF...
 :Delete sumatrapdfrestrict.ini?
+af:Vee sumatrapdfrestrict.ini uit?
+am:Ջնջե՞լ sumatrapdfrestrict.ini-ն:
+ar:حذف sumatrapdfrestrict.ini؟
+az:sumatrapdfrestrict.ini silinsin?
+bg:Изтриване на sumatrapdfrestrict.ini?
+bn:sumatrapdfrestrict.ini মুছে ফেলবেন?
+br:Excluir sumatrapdfrestrict.ini?
+bs:Obrisati sumatrapdfrestrict.ini?
+by:Выдаліць sumatrapdfrestrict.ini?
+ca:Voleu suprimir sumatrapdfrestrict.ini?
+ca-xv:Voleu eliminar sumatrapdfrestrict.ini?
+cn:删除 sumatrapdfrestrict.ini？
+co:Squassà sumatrapdfrestrict.ini ?
+cy:Dileu sumatrapdfrestrict.ini?
+cz:Smazat sumatrapdfrestrict.ini?
 de:sumatrapdfrestrict.ini löschen?
+dk:Slet sumatrapdfrestrict.ini?
+el:Διαγραφή του sumatrapdfrestrict.ini;
+es:¿Eliminar sumatrapdfrestrict.ini?
+et:Kustuta sumatrapdfrestrict.ini?
+eu:Ezabatu sumatrapdfrestrict.ini?
+fa:حذف sumatrapdfrestrict.ini؟
+fi:Poistetaanko sumatrapdfrestrict.ini?
+fo:Strika sumatrapdfrestrict.ini?
+fr:Supprimer sumatrapdfrestrict.ini ?
+fy-nl:sumatrapdfrestrict.ini wiskje?
+ga:An bhfuil fonn ort sumatrapdfrestrict.ini a scriosadh?
+gl:Eliminar sumatrapdfrestrict.ini?
+he:למחוק את sumatrapdfrestrict.ini?
+hi:sumatrapdfrestrict.ini को हटाएं?
+hr:Izbrisati sumatrapdfrestrict.ini?
+hu:Törli a sumatrapdfrestrict.ini fájlt?
+id:Hapus sumatrapdfrestrict.ini?
+it:Eliminare sumatrapdfrestrict.ini?
+ja:sumatrapdfrestrict.ini を削除しますか？
+jv:Mbusak sumatrapdfrestrict.ini?
+ka:წაიშალოს sumatrapdfrestrict.ini?
+kr:sumatrapdfrestrict.ini를 삭제하시겠습니까?
+ku:sumatrapdfrestrict.ini بسڕدرێتەوە؟
+kw:Dilea sumatrapdfrestrict.ini?
+lt:Ištrinti sumatrapdfrestrict.ini?
+lv:Dzēst sumatrapdfrestrict.ini?
+mk:Избриши sumatrapdfrestrict.ini?
+ml:sumatrapdfrestrict.ini ഇല്ലാതാക്കണോ?
+mm:sumatrapdfrestrict.ini ကို ဖျက်မလား?
+my:Padam sumatrapdfrestrict.ini?
+ne:sumatrapdfrestrict.ini मेटाउने?
+nl:sumatrapdfrestrict.ini verwijderen?
+nn:Slette sumatrapdfrestrict.ini?
+no:Slette sumatrapdfrestrict.ini?
+pa:sumatrapdfrestrict.ini ਮਿਟਾਉਣੀ ਹੈ?
+pl:Usunąć sumatrapdfrestrict.ini?
+pt:Eliminar sumatrapdfrestrict.ini?
+ro:Ștergeți sumatrapdfrestrict.ini?
+ru:Удалить sumatrapdfrestrict.ini?
+sat:sumatrapdfrestrict.ini ᱢᱮᱴᱟᱣ ᱥᱮ?
+si:sumatrapdfrestrict.ini මකා දමන්න ද?
+sk:Odstrániť sumatrapdfrestrict.ini?
+sl:Izbriši sumatrapdfrestrict.ini?
+sn:Dzima sumatrapdfrestrict.ini here?
+sp-rs:Obrisati sumatrapdfrestrict.ini?
+sq:Fshi sumatrapdfrestrict.ini?
+sr-rs:Обрисати sumatrapdfrestrict.ini?
+sv:Ta bort sumatrapdfrestrict.ini?
+ta:sumatrapdfrestrict.ini ஐ நீக்கவா?
+th:ลบ sumatrapdfrestrict.ini หรือไม่?
+tl:Tanggalin ang sumatrapdfrestrict.ini?
+tr:sumatrapdfrestrict.ini silinsin mi?
+tw:刪除 sumatrapdfrestrict.ini？
+uk:Видалити sumatrapdfrestrict.ini?
+uz:sumatrapdfrestrict.ini faylini o'chirish kerakmi?
+vn:Xóa sumatrapdfrestrict.ini?
 :Enter
+af:Enter
+am:Enter
+ar:Enter
+az:Enter
+bg:Enter
+bn:Enter
+br:Enter
+bs:Enter
+by:Enter
+cn:Enter
+cy:Enter
+cz:Enter
 de:Eingabe
+dk:Enter
+el:Enter
+et:Enter
+fa:Enter
+fi:Enter
+fo:Enter
+fy-nl:Enter
+ga:Enter
+he:Enter
+hi:Enter
+hr:Enter
+hu:Enter
+id:Enter
+ja:Enter
+jv:Enter
+ka:Enter
+kr:Enter
+ku:Enter
+kw:Enter
+lt:Enter
+lv:Enter
+mk:Enter
+ml:Enter
+mm:Enter
+my:Enter
+ne:Enter
+nl:Enter
+nn:Enter
+no:Enter
+pa:Enter
+pl:Enter
+pt:Enter
+ro:Enter
+ru:Enter
+sat:Enter
+si:Enter
+sk:Enter
+sl:Enter
+sn:Enter
+sp-rs:Enter
+sq:Enter
+sr-rs:Enter
+sv:Enter
+ta:Enter
+th:Enter
+tl:Enter
+tr:Enter
+tw:Enter
+uk:Enter
+uz:Enter
+vn:Enter
 :Enter a http:// or https:// URL
+af:Voer ’n URL in wat met http:// of https:// begin
+am:Մուտքագրեք http:// կամ https:// նախածանցով հասցե
+ar:أدخل عنوان URL بصيغة http:// أو https://
+az:http:// və ya https:// ilə başlayan ünvan daxil edin
+bg:Въведете http:// или https:// URL адрес
+bn:একটি http:// বা https:// URL লিখুন
+br:Insira uma URL http:// ou https://
+bs:Unesite adresu koja počinje s http:// ili https://
+by:Увядзіце адрас, які пачынаецца з http:// або https://
+ca:Introduïu un URL http:// o https://
+ca-xv:Introduïu un URL http:// o https://
+cn:请输入 http:// 或 https:// 网址
+co:Scrive un indirizzu web chì principia cù http:// o https://
+cy:Rhowch URL http:// neu https://
+cz:Zadejte adresu začínající na http:// nebo https://
 de:Eine Adresse mit http:// oder https:// eingeben
+dk:Indtast en URL, der begynder med http:// eller https://
+el:Εισαγάγετε μια διεύθυνση URL http:// ή https://
+es:Introduzca una URL que empiece por http:// o https://
+et:Sisesta aadress algusega http:// või https://
+eu:Sartu http:// edo https:// URL bat
+fa:یک آدرس http:// یا https:// وارد کنید
+fi:Anna osoite, jonka alussa on http:// tai https://
+fo:Skriva eina netadressu, sum byrjar við http:// ella https://
+fr:Entrez une URL http:// ou https://
+fy-nl:Fier in URL yn dy't mei http:// of https:// begjint
+ga:Cuir isteach URL http:// nó https://
+gl:Introduza un URL que comece por http:// ou https://
+he:הזן כתובת URL מסוג http:// או https://
+hi:एक http:// या https:// URL दर्ज करें
+hr:Unesite adresu koja počinje s http:// ili https://
+hu:Adjon meg egy http:// vagy https:// kezdetű URL-címet
+id:Masukkan URL http:// atau https://
+it:Inserisci un URL http:// o https://
+ja:http:// または https:// の URL を入力してください
+jv:Lebokna URL http:// utawa https://
+ka:შეიყვანეთ http:// ან https:// URL
+kr:http:// 또는 https:// URL을 입력하세요
+ku:بەستەرێکی http:// یان https:// داخڵ بکە
+kw:Skrifewgh URL ow talleth gans http:// po https://
+lt:Įveskite adresą, prasidedantį http:// arba https://
+lv:Ievadiet adresi, kas sākas ar http:// vai https://
+mk:Внесете адреса што почнува со http:// или https://
+ml:ഒരു http:// അല്ലെങ്കിൽ https:// URL നൽകുക
+mm:http:// သို့မဟုတ် https:// URL ထည့်ပါ
+my:Masukkan URL http:// atau https://
+ne:http:// वा https:// URL प्रविष्ट गर्नुहोस्
+nl:Voer een URL in die begint met http:// of https://
+nn:Skriv inn ei nettadresse som byrjar med http:// eller https://
+no:Skriv inn en nettadresse som begynner med http:// eller https://
+pa:http:// ਜਾਂ https:// URL ਦਾਖਲ ਕਰੋ
+pl:Wprowadź adres zaczynający się od http:// lub https://
+pt:Introduza um URL http:// ou https://
+ro:Introduceți o adresă care începe cu http:// sau https://
+ru:Введите адрес, начинающийся с http:// или https://
+sat:http:// ᱥᱮ https:// URL ᱟᱫᱮᱨ ᱢᱮ
+si:http:// හෝ https:// URL එකක් ඇතුළත් කරන්න
+sk:Zadajte adresu začínajúcu na http:// alebo https://
+sl:Vnesite naslov, ki se začne s http:// ali https://
+sn:Isa URL inotanga na http:// kana https://
+sp-rs:Unesite adresu koja počinje s http:// ili https://
+sq:Vendosni një adresë që fillon me http:// ose https://
+sr-rs:Унесите адресу која почиње са http:// или https://
+sv:Ange en webbadress som börjar med http:// eller https://
+ta:http:// அல்லது https:// URL ஐ உள்ளிடவும்
+th:ป้อน URL ที่เป็น http:// หรือ https://
+tl:Maglagay ng URL na nagsisimula sa http:// o https://
+tr:http:// veya https:// ile başlayan bir adres girin
+tw:輸入 http:// 或 https:// 網址
+uk:Введіть адресу, що починається з http:// або https://
+uz:http:// yoki https:// bilan boshlanadigan manzilni kiriting
+vn:Nhập URL http:// hoặc https://
 :Extract Text From Document...
 af:Onttrek teks uit dokument...
 am:Արտահանել տեքստը փաստաթղթից...
@@ -16292,9 +16915,151 @@ uk:Витягти текст з документа...
 uz:Hujjatdan matnni ajratib olish...
 vn:Trích xuất văn bản từ tài liệu...
 :Failed to delete sumatrapdfrestrict.ini.
+af:Kon nie sumatrapdfrestrict.ini uitvee nie.
+am:Չհաջողվեց ջնջել sumatrapdfrestrict.ini ֆայլը:
+ar:فشل حذف sumatrapdfrestrict.ini.
+az:sumatrapdfrestrict.ini silinə bilmədi.
+bg:Неуспешно изтриване на sumatrapdfrestrict.ini.
+bn:sumatrapdfrestrict.ini মুছে ফেলতে ব্যর্থ।
+br:Não foi possível excluir sumatrapdfrestrict.ini.
+bs:Neuspjelo brisanje sumatrapdfrestrict.ini.
+by:Не атрымалася выдаліць sumatrapdfrestrict.ini.
+ca:No s'ha pogut suprimir sumatrapdfrestrict.ini.
+ca-xv:Error en eliminar sumatrapdfrestrict.ini.
+cn:删除 sumatrapdfrestrict.ini 失败。
+co:Fiascu per squassà sumatrapdfrestrict.ini.
+cy:Methwyd â dileu sumatrapdfrestrict.ini.
+cz:Nepodařilo se smazat sumatrapdfrestrict.ini.
 de:sumatrapdfrestrict.ini konnte nicht gelöscht werden.
+dk:Kunne ikke slette sumatrapdfrestrict.ini.
+el:Αποτυχία διαγραφής του sumatrapdfrestrict.ini.
+es:Error al eliminar sumatrapdfrestrict.ini.
+et:Faili sumatrapdfrestrict.ini kustutamine ebaõnnestus.
+eu:Ezin izan da sumatrapdfrestrict.ini ezabatu.
+fa:حذف sumatrapdfrestrict.ini با شکست مواجه شد.
+fi:Tiedoston sumatrapdfrestrict.ini poistaminen epäonnistui.
+fo:Miseydnaðist at strika sumatrapdfrestrict.ini.
+fr:Échec de la suppression de sumatrapdfrestrict.ini.
+fy-nl:Mislearre om sumatrapdfrestrict.ini te wiskjen.
+ga:Theip ar scriosadh sumatrapdfrestrict.ini.
+gl:Produciuse un erro ao eliminar sumatrapdfrestrict.ini.
+he:מחיקת sumatrapdfrestrict.ini נכשלה.
+hi:sumatrapdfrestrict.ini को हटाने में विफल।
+hr:Neuspjelo brisanje datoteke sumatrapdfrestrict.ini.
+hu:A sumatrapdfrestrict.ini törlése sikertelen.
+id:Gagal menghapus sumatrapdfrestrict.ini.
+it:Impossibile eliminare sumatrapdfrestrict.ini.
+ja:sumatrapdfrestrict.ini の削除に失敗しました。
+jv:Gagal mbusak sumatrapdfrestrict.ini.
+ka:sumatrapdfrestrict.ini-ის წაშლა ვერ მოხერხდა.
+kr:sumatrapdfrestrict.ini 삭제에 실패했습니다.
+ku:سڕینەوەی sumatrapdfrestrict.ini سەرکەوتوو نەبوو.
+kw:Fyllys yw dilea sumatrapdfrestrict.ini.
+lt:Nepavyko ištrinti sumatrapdfrestrict.ini.
+lv:Neizdevās dzēst sumatrapdfrestrict.ini.
+mk:Неуспешно бришење на sumatrapdfrestrict.ini.
+ml:sumatrapdfrestrict.ini ഇല്ലാതാക്കുന്നത് പരാജയപ്പെട്ടു.
+mm:sumatrapdfrestrict.ini ကို မဖျက်နိုင်ပါ။
+my:Gagal memadam sumatrapdfrestrict.ini.
+ne:sumatrapdfrestrict.ini मेट्न असफल भयो।
+nl:Kan sumatrapdfrestrict.ini niet verwijderen.
+nn:Klarte ikkje å slette sumatrapdfrestrict.ini.
+no:Kunne ikke slette sumatrapdfrestrict.ini.
+pa:sumatrapdfrestrict.ini ਨੂੰ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ।
+pl:Nie udało się usunąć sumatrapdfrestrict.ini.
+pt:Falha ao eliminar sumatrapdfrestrict.ini.
+ro:Nu s-a putut șterge sumatrapdfrestrict.ini.
+ru:Не удалось удалить sumatrapdfrestrict.ini.
+sat:sumatrapdfrestrict.ini ᱢᱮᱴᱟᱣ ᱨᱮ ᱵᱟᱹᱲᱤᱡ ᱮᱱᱟ ᱾
+si:sumatrapdfrestrict.ini මකා දැමීමට අසමත් විය.
+sk:Nepodarilo sa odstrániť sumatrapdfrestrict.ini.
+sl:Brisanje datoteke sumatrapdfrestrict.ini ni uspelo.
+sn:Kudzima sumatrapdfrestrict.ini kwakundikana.
+sp-rs:Neuspelo brisanje sumatrapdfrestrict.ini.
+sq:Dështoi fshirja e sumatrapdfrestrict.ini.
+sr-rs:Није успело брисање sumatrapdfrestrict.ini.
+sv:Misslyckades att ta bort sumatrapdfrestrict.ini.
+ta:sumatrapdfrestrict.ini ஐ நீக்குவதில் தோல்வி.
+th:ไม่สามารถลบ sumatrapdfrestrict.ini ได้
+tl:Nabigong tanggalin ang sumatrapdfrestrict.ini.
+tr:sumatrapdfrestrict.ini silinemedi.
+tw:刪除 sumatrapdfrestrict.ini 失敗。
+uk:Не вдалося видалити sumatrapdfrestrict.ini.
+uz:sumatrapdfrestrict.ini faylini o'chirib bo'lmadi.
+vn:Không thể xóa sumatrapdfrestrict.ini.
 :Failed to save sumatrapdfrestrict.ini.
+af:Kon nie sumatrapdfrestrict.ini stoor nie.
+am:Չհաջողվեց պահպանել sumatrapdfrestrict.ini ֆայլը:
+ar:فشل حفظ sumatrapdfrestrict.ini.
+az:sumatrapdfrestrict.ini saxlanıla bilmədi.
+bg:Неуспешно запазване на sumatrapdfrestrict.ini.
+bn:sumatrapdfrestrict.ini সংরক্ষণ করতে ব্যর্থ।
+br:Não foi possível salvar sumatrapdfrestrict.ini.
+bs:Neuspjelo spremanje sumatrapdfrestrict.ini.
+by:Не атрымалася захаваць sumatrapdfrestrict.ini.
+ca:No s'ha pogut desar sumatrapdfrestrict.ini.
+ca-xv:Error en guardar sumatrapdfrestrict.ini.
+cn:保存 sumatrapdfrestrict.ini 失败。
+co:Fiascu per arregistrà sumatrapdfrestrict.ini.
+cy:Methwyd â chadw sumatrapdfrestrict.ini.
+cz:Nepodařilo se uložit sumatrapdfrestrict.ini.
 de:sumatrapdfrestrict.ini konnte nicht gespeichert werden.
+dk:Kunne ikke gemme sumatrapdfrestrict.ini.
+el:Αποτυχία αποθήκευσης του sumatrapdfrestrict.ini.
+es:Error al guardar sumatrapdfrestrict.ini.
+et:Faili sumatrapdfrestrict.ini salvestamine ebaõnnestus.
+eu:Ezin izan da sumatrapdfrestrict.ini gorde.
+fa:ذخیره sumatrapdfrestrict.ini با شکست مواجه شد.
+fi:Tiedoston sumatrapdfrestrict.ini tallentaminen epäonnistui.
+fo:Miseydnaðist at goyma sumatrapdfrestrict.ini.
+fr:Échec de l'enregistrement de sumatrapdfrestrict.ini.
+fy-nl:Mislearre om sumatrapdfrestrict.ini te bewarjen.
+ga:Theip ar shábháil sumatrapdfrestrict.ini.
+gl:Produciuse un erro ao gardar sumatrapdfrestrict.ini.
+he:שמירת sumatrapdfrestrict.ini נכשלה.
+hi:sumatrapdfrestrict.ini को सहेजने में विफल।
+hr:Neuspjelo spremanje datoteke sumatrapdfrestrict.ini.
+hu:A sumatrapdfrestrict.ini mentése sikertelen.
+id:Gagal menyimpan sumatrapdfrestrict.ini.
+it:Impossibile salvare sumatrapdfrestrict.ini.
+ja:sumatrapdfrestrict.ini の保存に失敗しました。
+jv:Gagal nyimpen sumatrapdfrestrict.ini.
+ka:sumatrapdfrestrict.ini-ის შენახვა ვერ მოხერხდა.
+kr:sumatrapdfrestrict.ini 저장에 실패했습니다.
+ku:پاشەکەوتکردنی sumatrapdfrestrict.ini سەرکەوتوو نەبوو.
+kw:Fyllys yw gwitha sumatrapdfrestrict.ini.
+lt:Nepavyko išsaugoti sumatrapdfrestrict.ini.
+lv:Neizdevās saglabāt sumatrapdfrestrict.ini.
+mk:Неуспешно зачувување на sumatrapdfrestrict.ini.
+ml:sumatrapdfrestrict.ini സംരക്ഷിക്കുന്നത് പരാജയപ്പെട്ടു.
+mm:sumatrapdfrestrict.ini ကို မသိမ်းဆည်းနိုင်ပါ။
+my:Gagal menyimpan sumatrapdfrestrict.ini.
+ne:sumatrapdfrestrict.ini बचत गर्न असफल भयो।
+nl:Kan sumatrapdfrestrict.ini niet opslaan.
+nn:Klarte ikkje å lagre sumatrapdfrestrict.ini.
+no:Kunne ikke lagre sumatrapdfrestrict.ini.
+pa:sumatrapdfrestrict.ini ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ।
+pl:Nie udało się zapisać sumatrapdfrestrict.ini.
+pt:Falha ao guardar sumatrapdfrestrict.ini.
+ro:Nu s-a putut salva sumatrapdfrestrict.ini.
+ru:Не удалось сохранить sumatrapdfrestrict.ini.
+sat:sumatrapdfrestrict.ini ᱥᱟᱺᱪᱟᱣ ᱨᱮ ᱵᱟᱹᱲᱤᱡ ᱮᱱᱟ ᱾
+si:sumatrapdfrestrict.ini සුරැකීමට අසමත් විය.
+sk:Nepodarilo sa uložiť sumatrapdfrestrict.ini.
+sl:Shranjevanje datoteke sumatrapdfrestrict.ini ni uspelo.
+sn:Kuchengeta sumatrapdfrestrict.ini kwakundikana.
+sp-rs:Neuspelo čuvanje sumatrapdfrestrict.ini.
+sq:Dështoi ruajtja e sumatrapdfrestrict.ini.
+sr-rs:Није успело чување sumatrapdfrestrict.ini.
+sv:Misslyckades att spara sumatrapdfrestrict.ini.
+ta:sumatrapdfrestrict.ini ஐ சேமிப்பதில் தோல்வி.
+th:ไม่สามารถบันทึก sumatrapdfrestrict.ini ได้
+tl:Nabigong i-save ang sumatrapdfrestrict.ini.
+tr:sumatrapdfrestrict.ini kaydedilemedi.
+tw:儲存 sumatrapdfrestrict.ini 失敗。
+uk:Не вдалося зберегти sumatrapdfrestrict.ini.
+uz:sumatrapdfrestrict.ini faylini saqlab bo'lmadi.
+vn:Không thể lưu sumatrapdfrestrict.ini.
 :Fix Default App For Extension
 af:Stel verstek App vir uitbreiding
 am:Ուղղել լռելյայն հավելվածը ընդլայնման համար
@@ -16442,7 +17207,63 @@ uk:Перейти за посиланням за допомогою клавіа
 uz:Havolani klaviatura bilan kuzatish
 vn:Theo liên kết bằng bàn phím
 :Font \"%s\" not found, using the default font
+ar:الخط \"%s\" غير موجود، سيتم استخدام الخط الافتراضي
+az:\"%s\" şrifti tapılmadı. Standart şriftdən istifadə olunur
+bg:Шрифтът \"%s\" не е намерен, използва се шрифтът по подразбиране
+br:Fonte \"%s\" não encontrada, usando a fonte padrão
+bs:Font \"%s\" nije pronađen, koristi se zadani font
+by:Шрыфт \"%s\" не знойдзены, выкарыстоўваецца стандартны шрыфт
+ca:No s'ha trobat el tipus de lletra \"%s\". S'utilitzarà el tipus de lletra predeterminat.
+ca-xv:No s'ha trobat el tipus de lletra \"%s\". S'utilitzarà el tipus de lletra predeterminat.
+cn:未找到字体 \"%s\"，使用默认字体
+co:Grafia \"%s\" intruvevule, impiegà a grafia predefinita
+cy:Ni chanfuwyd y ffont \"%s\". Defnyddir y ffont rhagosodedig.
 de:Schriftart \"%s\" nicht gefunden. Die Standardschrift wird verwendet.
+dk:Skrifttypen \"%s\" blev ikke fundet. Standardskrifttypen bruges i stedet.
+el:Η γραμματοσειρά \"%s\" δεν βρέθηκε. Θα χρησιμοποιηθεί η προεπιλεγμένη γραμματοσειρά
+es:No se encontró la fuente \"%s\". Se usará la fuente predeterminada.
+eu:Ez da \"%s\" letra-tipoa aurkitu. Letra-tipo lehenetsia erabiliko da.
+fa:فونت \"%s\" پیدا نشد، از فونت پیش‌فرض استفاده می‌شود
+fr:Police \"%s\" introuvable, utilisation de la police par défaut
+fy-nl:Lettertype \"%s\" net fûn. It standertlettertype wurdt brûkt.
+ga:Níor aimsíodh an cló \"%s\". Úsáidfear an cló réamhshocraithe.
+gl:Non se atopou o tipo de letra \"%s\". Usarase o tipo de letra predeterminado.
+he:הגופן \"%s\" לא נמצא. ייעשה שימוש בגופן ברירת המחדל
+hi:फ़ॉन्ट \"%s\" नहीं मिला, डिफ़ॉल्ट फ़ॉन्ट का उपयोग किया जा रहा है
+hr:Font \"%s\" nije pronađen, koristi se zadani font
+hu:A(z) \"%s\" betűtípus nem található. A program az alapértelmezett betűtípust használja
+id:Jenis huruf \"%s\" tidak ditemukan. Jenis huruf bawaan digunakan
+it:Il carattere \"%s\" non è stato trovato. Verrà usato quello predefinito.
+jv:Aksara \"%s\" ora ketemu. Aksara gawan digunakake
+kr:폰트 \"%s\"를 찾을 수 없습니다. 기본 폰트를 사용합니다
+ku:جۆرەپیتی \"%s\" نەدۆزرایەوە، جۆرەپیتی بنەڕەت بەکاردێت
+kw:Ny veu kevys an font \"%s\". An font dre dhefowt a vydh devnydhys.
+lt:Šriftas \"%s\" nerastas. Naudojamas numatytasis šriftas
+lv:Fonts \"%s\" nav atrasts, tiek izmantots noklusējuma fonts
+mk:Фонтот \"%s\" не е пронајден. Се користи стандардниот фонт
+mm:ဖောင့် \"%s\" ကို ရှာမတွေ့ပါ၊ မူလသတ်မှတ်ဖောင့်ကို အသုံးပြုပါမည်
+my:Fon \"%s\" tidak dijumpai, menggunakan fon lalai
+ne:फन्ट \"%s\" फेला परेन, पूर्वनिर्धारित फन्ट प्रयोग गरिँदैछ
+nl:Lettertype \"%s\" niet gevonden. Het standaardlettertype wordt gebruikt.
+nn:Fann ikkje skrifttypen \"%s\". Brukar standardskrifttypen.
+no:Fant ikke skrifttypen \"%s\". Bruker standardskrifttypen.
+pl:Czcionka \"%s\" nie została znaleziona, używana jest czcionka domyślna
+pt:Não foi encontrado o tipo de letra \"%s\". Será utilizado o tipo de letra predefinido.
+ro:Fontul \"%s\" nu a fost găsit. Se utilizează fontul implicit
+ru:Шрифт \"%s\" не найден, используется шрифт по умолчанию
+sat:ᱪᱤᱠᱤ \"%s\" ᱵᱟᱭ ᱧᱟᱢ ᱞᱮᱱᱟ, ᱰᱤᱯᱷᱚᱞᱴ ᱪᱤᱠᱤ ᱵᱮᱵᱷᱟᱨᱚᱜ ᱠᱟᱱᱟ
+si:\"%s\" අකුරු වර්ගය හමු නොවීය. පෙරනිමි අකුරු වර්ගය භාවිතා කෙරේ
+sk:Písmo \"%s\" nebolo nájdené, použije sa predvolené písmo
+sl:Pisave \"%s\" ni mogoče najti, uporablja se privzeta pisava
+sn:Mhando yemavara \"%s\" haina kuwanikwa. Pachashandiswa yakagara yasarudzwa
+sp-rs:Font \"%s\" nije pronađen, koristi se podrazumevani font
+sr-rs:Фонт \"%s\" није пронађен. Користи се подразумевани фонт
+th:ไม่พบฟอนต์ \"%s\" จะใช้ฟอนต์เริ่มต้นแทน
+tr:\"%s\" yazı tipi bulunamadı, varsayılan yazı tipi kullanılıyor
+tw:找不到字型 \"%s\"，使用預設字型
+uk:Шрифт \"%s\" не знайдено, використовується типовий шрифт
+uz:\"%s\" shrifti topilmadi, standart shrift ishlatilmoqda
+vn:Không tìm thấy phông chữ \"%s\", sử dụng phông chữ mặc định
 :For all &PDF, DjVu and XPS files
 af:Vir alle &PDF-, DjVu- en XPS-lêers
 am:Բոլոր &PDF, DjVu և XPS ֆայլերի համար
@@ -16721,7 +17542,12 @@ uk:Для всіх зображень (&I)
 uz:&Barcha rasmlar uchun
 vn:Cho tất cả &hình ảnh
 :Frame %d / %d
+br:Quadro %d / %d
 de:Bild %d / %d
+fy-nl:Byld %d / %d
+id:Bingkai %d / %d
+nl:Beeld %d / %d
+tl:Kuwadro %d / %d
 :G&rok Build...
 af:G&rok Build...
 am:G&rok Build...
@@ -17231,13 +18057,163 @@ uk:Інсталяцію перервано. Не вдалося оновити %
 uz:O‘rnatish bekor qilindi. %s faylini yangilab bo‘lmadi: ruxsat berilmadi. Administrator sifatida urinib ko‘ring.
 vn:Đã hủy cài đặt. Không thể cập nhật %s (truy cập bị từ chối, hãy thử với quyền quản trị).
 :Lin&k SumatraPDF Web...
+af:&Koppel aan SumatraPDF Web...
+am:Կապել SumatraPDF Web-ի հաշիվը (&K)...
+ar:ربط حساب SumatraPDF Web (&K)...
+az:SumatraPDF Web he&sabını əlaqələndir...
+bg:Свързване с профил в SumatraPDF Web (&K)...
+bn:SumatraPDF Web অ্যাকাউন্ট যুক্ত করুন (&K)...
+br:&Vincular ao SumatraPDF Web...
+bs:Poveži s računo&m na usluzi SumatraPDF Web...
+by:Звязаць з уліковым запісам SumatraPDF Web (&K)...
+ca:Vinc&ula amb SumatraPDF Web...
+ca-xv:Vinc&ula amb SumatraPDF Web...
+cn:关联 SumatraPDF Web(&K)...
+co:Culle&gà à SumatraPDF Web…
+cy:C&ysylltu â SumatraPDF Web...
+cz:P&ropojit s účtem SumatraPDF Web...
 de:Mit SumatraPDF Web ver&knüpfen …
+dk:O&pret forbindelse til SumatraPDF Web...
+el:Σύνδεση με λογαριασμό SumatraPDF Web (&K)...
+es:Vincu&lar con SumatraPDF Web...
+et:Seo teenuse SumatraPDF Web konto&ga...
+eu:Lotu SumatraPDF Web &zerbitzuarekin...
+fa:اتصال حساب SumatraPDF Web (&K)...
+fi:&Yhdistä SumatraPDF Web -tiliin...
+fo:Knýt at SumatraPDF Web (&C)...
+fr:A&ssocier le compte SumatraPDF Web...
+fy-nl:&Keppelje oan SumatraPDF Web...
+ga:Nasc &le SumatraPDF Web...
+gl:&Vincular con SumatraPDF Web...
+he:קישור חשבון SumatraPDF Web (&K)...
+hi:SumatraPDF Web खाता जोड़ें (&K)...
+hr:Poveži s računom na us&luzi SumatraPDF Web...
+hu:Ö&sszekapcsolás a SumatraPDF Web-fiókkal...
+id:Hubungkan &ke SumatraPDF Web...
+it:Colle&ga a SumatraPDF Web...
+ja:SumatraPDF Web と連携(&K)...
+jv:Sambunga&ke menyang SumatraPDF Web...
+ka:SumatraPDF Web-ის ანგარიშის დაკავშირება (&K)...
+kr:SumatraPDF Web 계정 연결(&K)...
+ku:بەستنەوەی هەژماری SumatraPDF Web (&K)...
+kw:&Junya orth SumatraPDF Web...
+lt:Susieti su „SumatraPDF Web“ pas&kyra...
+lv:Saistīt ar SumatraPDF Web &kontu...
+mk:Поврзи со сметката на SumatraPDF Web (&K)...
+ml:SumatraPDF Web അക്കൗണ്ട് ബന്ധിപ്പിക്കുക (&K)...
+mm:SumatraPDF Web အကောင့်နှင့် ချိတ်ဆက်ရန် (&K)...
+my:Pautkan &ke SumatraPDF Web...
+ne:SumatraPDF Web खाता जोड्नुहोस् (&K)...
+nl:&Koppelen aan SumatraPDF Web...
+nn:&Knyt til SumatraPDF Web...
+no:&Koble til SumatraPDF Web...
+pa:SumatraPDF Web ਖਾਤਾ ਜੋੜੋ (&K)...
+pl:Połą&cz z kontem SumatraPDF Web...
+pt:&Ligar ao SumatraPDF Web...
+ro:Conectare &la contul SumatraPDF Web...
+ru:Связать с учётной записью SumatraPDF Web (&K)...
+sat:SumatraPDF Web ᱠᱷᱟᱛᱟ ᱡᱚᱲᱟᱣ ᱢᱮ (&K)...
+si:SumatraPDF Web ගිණුම සම්බන්ධ කරන්න (&K)...
+sk:Prepo&jiť s účtom SumatraPDF Web...
+sl:Poveži z &računom SumatraPDF Web...
+sn:Batanidza neSumatraPDF Web (&K)...
+sp-rs:Po&veži sa nalogom na servisu SumatraPDF Web...
+sq:Lidh llo&garinë e SumatraPDF Web...
+sr-rs:Повежи са налогом на сервису SumatraPDF Web (&K)...
+sv:Ans&lut till SumatraPDF Web...
+ta:SumatraPDF Web கணக்கை இணை (&K)...
+th:เชื่อมโยงบัญชี SumatraPDF Web (&K)...
+tl:I-lin&k ang SumatraPDF Web...
+tr:SumatraPDF Web hesabını &bağla...
+tw:連結至 SumatraPDF Web(&K)...
+uk:Пов’язати з обліковим записом SumatraPDF Web (&K)...
+uz:SumatraPDF Web hisobini &ulash...
+vn:Liên &kết SumatraPDF Web...
 :Link
 am:Հղում
+br:Link
+bs:Link
 de:Verknüpfung
+dk:Link
+et:Link
+jv:Pranala
 my:Pautan
+nl:Link
+ro:Link
+tl:Kawing
 :Link SumatraPDF Web
+af:Koppel aan SumatraPDF Web
+am:Կապել SumatraPDF Web-ի հաշիվը
+ar:ربط حساب SumatraPDF Web
+az:SumatraPDF Web hesabını əlaqələndir
+bg:Свързване с профил в SumatraPDF Web
+bn:SumatraPDF Web অ্যাকাউন্ট যুক্ত করুন
+br:Vincular ao SumatraPDF Web
+bs:Poveži s računom na usluzi SumatraPDF Web
+by:Звязаць з уліковым запісам SumatraPDF Web
+ca:Vincula amb SumatraPDF Web
+ca-xv:Vincula amb SumatraPDF Web
+cn:关联 SumatraPDF Web
+co:Cullegà à SumatraPDF Web
+cy:Cysylltu â SumatraPDF Web
+cz:Propojit s účtem SumatraPDF Web
 de:Mit SumatraPDF Web verknüpfen
+dk:Opret forbindelse til SumatraPDF Web
+el:Σύνδεση με λογαριασμό SumatraPDF Web
+es:Vincular con SumatraPDF Web
+et:Seo teenuse SumatraPDF Web kontoga
+eu:Lotu SumatraPDF Web zerbitzuarekin
+fa:اتصال حساب SumatraPDF Web
+fi:Yhdistä SumatraPDF Web -tiliin
+fo:Knýt at SumatraPDF Web
+fr:Associer le compte SumatraPDF Web
+fy-nl:Keppelje oan SumatraPDF Web
+ga:Nasc le SumatraPDF Web
+gl:Vincular con SumatraPDF Web
+he:קישור חשבון SumatraPDF Web
+hi:SumatraPDF Web खाता जोड़ें
+hr:Poveži s računom na usluzi SumatraPDF Web
+hu:Összekapcsolás a SumatraPDF Web-fiókkal
+id:Hubungkan ke SumatraPDF Web
+it:Collega a SumatraPDF Web
+ja:SumatraPDF Web と連携
+jv:Sambungake menyang SumatraPDF Web
+ka:SumatraPDF Web-ის ანგარიშის დაკავშირება
+kr:SumatraPDF Web 계정 연결
+ku:بەستنەوەی هەژماری SumatraPDF Web
+kw:Junya orth SumatraPDF Web
+lt:Susieti su „SumatraPDF Web“ paskyra
+lv:Saistīt ar SumatraPDF Web kontu
+mk:Поврзи со сметката на SumatraPDF Web
+ml:SumatraPDF Web അക്കൗണ്ട് ബന്ധിപ്പിക്കുക
+mm:SumatraPDF Web အကောင့်နှင့် ချိတ်ဆက်ရန်
+my:Pautkan ke SumatraPDF Web
+ne:SumatraPDF Web खाता जोड्नुहोस्
+nl:Koppelen aan SumatraPDF Web
+nn:Knyt til SumatraPDF Web
+no:Koble til SumatraPDF Web
+pa:SumatraPDF Web ਖਾਤਾ ਜੋੜੋ
+pl:Połącz z kontem SumatraPDF Web
+pt:Ligar ao SumatraPDF Web
+ro:Conectare la contul SumatraPDF Web
+ru:Связать с учётной записью SumatraPDF Web
+sat:SumatraPDF Web ᱠᱷᱟᱛᱟ ᱡᱚᱲᱟᱣ ᱢᱮ
+si:SumatraPDF Web ගිණුම සම්බන්ධ කරන්න
+sk:Prepojiť s účtom SumatraPDF Web
+sl:Poveži z računom SumatraPDF Web
+sn:Batanidza neSumatraPDF Web
+sp-rs:Poveži sa nalogom na servisu SumatraPDF Web
+sq:Lidh llogarinë e SumatraPDF Web
+sr-rs:Повежи са налогом на сервису SumatraPDF Web
+sv:Anslut till SumatraPDF Web
+ta:SumatraPDF Web கணக்கை இணை
+th:เชื่อมโยงบัญชี SumatraPDF Web
+tl:I-link ang SumatraPDF Web
+tr:SumatraPDF Web hesabını bağla
+tw:連結至 SumatraPDF Web
+uk:Пов’язати з обліковим записом SumatraPDF Web
+uz:SumatraPDF Web hisobini ulash
+vn:Liên kết SumatraPDF Web
 :Lock form &fields after signing
 af:Sluit &vormvelde na ondertekening
 am:Կողպել ձևի դաշտերը ստորագրումից հետո (&F)
@@ -17381,7 +18357,78 @@ uk:Створити PDF із зображень...
 uz:Rasmlardan PDF yaratish...
 vn:Tạo PDF từ hình ảnh...
 :Make SumatraPDF default app for:
+af:Maak SteadfastPDF die verstektoepassing vir:
+am:Սահմանել SteadfastPDF-ը որպես լռելյայն հավելված՝
+ar:جعل SteadfastPDF التطبيق الافتراضي لـ:
+az:Bu fayl növləri üçün SteadfastPDF-i standart tətbiq kimi təyin et:
+bg:Направи SteadfastPDF приложение по подразбиране за:
+bn:SteadfastPDF-কে ডিফল্ট অ্যাপ হিসেবে সেট করুন:
+br:Tornar o SteadfastPDF o aplicativo padrão para:
+bs:Postavi SteadfastPDF kao zadanu aplikaciju za:
+by:Зрабіць SteadfastPDF праграмай па змаўчанні для:
+ca:Estableix SteadfastPDF com a aplicació predeterminada per a:
+ca-xv:Estableix SteadfastPDF com a aplicació predeterminada per a:
+cn:将 SteadfastPDF 设为以下类型的默认应用:
+co:Fà di SteadfastPDF l'appiecazione predefinita per:
+cy:Gwneud SteadfastPDF yn ap rhagosodedig ar gyfer:
+cz:Nastavit SteadfastPDF jako výchozí aplikaci pro:
 de:SteadfastPDF als Standardprogramm festlegen für:
+dk:Gør SteadfastPDF til standardprogram for:
+el:Ορισμός του SteadfastPDF ως προεπιλεγμένης εφαρμογής για:
+es:Establecer SteadfastPDF como aplicación predeterminada para:
+et:Määra SteadfastPDF vaikerakenduseks:
+eu:Ezarri SteadfastPDF aplikazio lehenetsi gisa hauetarako:
+fa:تبدیل SteadfastPDF به برنامه پیش‌فرض برای:
+fi:Määritä SteadfastPDF oletussovellukseksi seuraaville:
+fo:Ger SteadfastPDF til sjálvvalt forrit fyri:
+fr:Définir SteadfastPDF comme application par défaut pour :
+fy-nl:SteadfastPDF standertapp meitsje foar:
+ga:Socraigh SteadfastPDF mar an aip réamhshocraithe le haghaidh:
+gl:Facer que SteadfastPDF sexa a aplicación predeterminada para:
+he:הגדר את SteadfastPDF כאפליקציית ברירת המחדל עבור:
+hi:SteadfastPDF को इनके लिए डिफ़ॉल्ट ऐप बनाएँ:
+hr:Postavi SteadfastPDF kao zadanu aplikaciju za:
+hu:A SteadfastPDF legyen az alapértelmezett alkalmazás ehhez:
+id:Jadikan SteadfastPDF aplikasi bawaan untuk:
+it:Imposta SteadfastPDF come app predefinita per:
+ja:SteadfastPDF を次の既定のアプリにする:
+jv:Dadekna SteadfastPDF aplikasi baku kanggo:
+ka:SteadfastPDF-ის ნაგულისხმევ აპლიკაციად დაყენება:
+kr:SteadfastPDF를 기본 앱으로 설정할 형식:
+ku:SteadfastPDF بکە بەرنامەی بنەڕەتی بۆ:
+kw:Settya SteadfastPDF avel an towlen dre dhefowt rag:
+lt:Nustatyti „SteadfastPDF“ kaip numatytąją programą šiems failų tipams:
+lv:Iestatīt SteadfastPDF par noklusējuma lietotni šiem failu tipiem:
+mk:Постави го SteadfastPDF како стандардна апликација за:
+ml:SteadfastPDF ഇവയ്ക്കുള്ള ഡിഫോൾട്ട് ആപ്പ് ആക്കുക:
+mm:SteadfastPDF ကို အောက်ပါအတွက် မူလအက်ပ်အဖြစ် သတ်မှတ်ရန်-
+my:Jadikan SteadfastPDF aplikasi lalai untuk:
+ne:SteadfastPDF लाई यसका लागि पूर्वनिर्धारित एप बनाउनुहोस्:
+nl:SteadfastPDF als standaardapp instellen voor:
+nn:Gjer SteadfastPDF til standardprogram for:
+no:Gjør SteadfastPDF til standardapp for:
+pa:SteadfastPDF ਨੂੰ ਇਹਨਾਂ ਲਈ ਡਿਫ਼ਾਲਟ ਐਪ ਬਣਾਓ:
+pl:Ustaw SteadfastPDF jako domyślną aplikację dla:
+pt:Definir o SteadfastPDF como aplicação predefinida para:
+ro:Setează SteadfastPDF ca aplicație implicită pentru:
+ru:Сделать SteadfastPDF приложением по умолчанию для:
+sat:SteadfastPDF ᱫᱚ ᱱᱚᱶᱟ ᱞᱟᱹᱜᱤᱫ ᱰᱤᱯᱷᱚᱞᱴ ᱮᱯ ᱢᱮᱱᱛᱮ ᱥᱮᱞᱮᱫ ᱢᱮ:
+si:SteadfastPDF පහත සඳහා පෙරනිමි යෙදුම බවට පත් කරන්න:
+sk:Nastaviť SteadfastPDF ako predvolenú aplikáciu pre:
+sl:Nastavi SteadfastPDF kot privzeto aplikacijo za:
+sn:Sarudza SteadfastPDF sechirongwa chekushandisa pakuvhura:
+sp-rs:Postavi SteadfastPDF kao podrazumevanu aplikaciju za:
+sq:Bëje SteadfastPDF aplikacionin e parazgjedhur për:
+sr-rs:Постави SteadfastPDF као подразумевану апликацију за:
+sv:Gör SteadfastPDF till standardprogram för:
+ta:SteadfastPDF-ஐ இவற்றுக்கான இயல்புநிலை பயன்பாடாக அமை:
+th:ตั้ง SteadfastPDF เป็นแอปเริ่มต้นสำหรับ:
+tl:Gawing default na app ang SteadfastPDF para sa:
+tr:SteadfastPDF'yi şu dosya türleri için varsayılan uygulama yap:
+tw:將 SteadfastPDF 設為以下項目的預設應用程式:
+uk:Зробити SteadfastPDF програмою за замовчуванням для:
+uz:Quyidagi fayl turlari uchun SteadfastPDF dasturini asosiy dastur sifatida belgilash:
+vn:Đặt SteadfastPDF làm ứng dụng mặc định cho:
 :Move Caret To Document End
 af:Skuif invoegmerker na einde van dokument
 am:Տեղափոխել կուրսորը փաստաթղթի վերջ
@@ -17967,7 +19014,78 @@ uk:Недостатньо місця на диску для запису %s.\n\n
 uz:%s faylini yozish uchun diskda bo‘sh joy yetarli emas.\n\nBu diskda joy bo‘shating va qayta urinib ko‘ring.
 vn:Không đủ dung lượng đĩa để ghi %s.\n\nGiải phóng dung lượng trên ổ đĩa này rồi thử lại.
 :On SumatraPDF Web as %s
-de:Bei SumatraPDF Web angemeldet als %s
+af:Op SumatraPDF Web onder die naam %s
+am:SumatraPDF Web-ում՝ %s անունով
+ar:على SumatraPDF Web باسم %s
+az:SumatraPDF Web-də faylın adı: %s
+bg:Име на файла в SumatraPDF Web: %s
+bn:SumatraPDF Web-এ ফাইলটির নাম %s
+br:No SumatraPDF Web com o nome %s
+bs:Naziv datoteke na usluzi SumatraPDF Web: %s
+by:Назва файла на SumatraPDF Web: %s
+ca:A SumatraPDF Web amb el nom %s
+ca-xv:En SumatraPDF Web amb el nom %s
+cn:在 SumatraPDF Web 上的文件名为 %s
+co:Nant’à SumatraPDF Web cù u nome %s
+cy:Ar SumatraPDF Web dan yr enw %s
+cz:Název souboru ve službě SumatraPDF Web: %s
+de:Auf SumatraPDF Web gespeichert als %s
+dk:På SumatraPDF Web under navnet %s
+el:Όνομα αρχείου στο SumatraPDF Web: %s
+es:En SumatraPDF Web con el nombre %s
+et:Faili nimi teenuses SumatraPDF Web: %s
+eu:SumatraPDF Web zerbitzuan %s izenarekin
+fa:در SumatraPDF Web با نام %s
+fi:Tiedoston nimi SumatraPDF Web -palvelussa: %s
+fo:Á SumatraPDF Web við navninum %s
+fr:Sur SumatraPDF Web sous le nom de %s
+fy-nl:Op SumatraPDF Web ûnder de namme %s
+ga:Ar SumatraPDF Web faoin ainm %s
+gl:En SumatraPDF Web co nome %s
+he:שם הקובץ ב-SumatraPDF Web הוא %s
+hi:SumatraPDF Web पर फ़ाइल का नाम %s है
+hr:Naziv datoteke na usluzi SumatraPDF Web: %s
+hu:Fájlnév a SumatraPDF Web szolgáltatásban: %s
+id:Nama berkas di SumatraPDF Web: %s
+it:Su SumatraPDF Web con il nome %s
+ja:SumatraPDF Web 上のファイル名：%s
+jv:Jeneng file ing SumatraPDF Web: %s
+ka:SumatraPDF Web-ზე ფაილის სახელია %s
+kr:SumatraPDF Web에 저장된 파일 이름: %s
+ku:لە SumatraPDF Web بە ناوی %s
+kw:War SumatraPDF Web gans an hanow %s
+lt:Failo pavadinimas „SumatraPDF Web“ paslaugoje: %s
+lv:Faila nosaukums pakalpojumā SumatraPDF Web: %s
+mk:Име на датотеката на SumatraPDF Web: %s
+ml:SumatraPDF Web-ലെ ഫയലിന്റെ പേര് %s ആണ്
+mm:SumatraPDF Web တွင် ဖိုင်အမည်မှာ %s ဖြစ်သည်
+my:Nama fail di SumatraPDF Web: %s
+ne:SumatraPDF Web मा फाइलको नाम %s हो
+nl:Op SumatraPDF Web onder de naam %s
+nn:På SumatraPDF Web med namnet %s
+no:På SumatraPDF Web med navnet %s
+pa:SumatraPDF Web ਉੱਤੇ ਫ਼ਾਈਲ ਦਾ ਨਾਂ %s ਹੈ
+pl:Nazwa pliku w SumatraPDF Web: %s
+pt:No SumatraPDF Web com o nome %s
+ro:Numele fișierului pe SumatraPDF Web: %s
+ru:Имя файла на SumatraPDF Web: %s
+sat:SumatraPDF Web ᱨᱮ ᱨᱮᱫ ᱨᱮᱱᱟᱜ ᱧᱩᱛᱩᱢ %s
+si:SumatraPDF Web හි ගොනුවේ නම %s වේ
+sk:Názov súboru v službe SumatraPDF Web: %s
+sl:Ime datoteke v storitvi SumatraPDF Web: %s
+sn:Zita refaira paSumatraPDF Web: %s
+sp-rs:Ime datoteke na servisu SumatraPDF Web: %s
+sq:Emri i skedarit në SumatraPDF Web: %s
+sr-rs:Име датотеке на сервису SumatraPDF Web: %s
+sv:På SumatraPDF Web med namnet %s
+ta:SumatraPDF Web இல் கோப்பின் பெயர் %s
+th:ชื่อไฟล์บน SumatraPDF Web คือ %s
+tl:Pangalan ng file sa SumatraPDF Web: %s
+tr:SumatraPDF Web'deki dosya adı: %s
+tw:在 SumatraPDF Web 上另存為 %s
+uk:Назва файлу на SumatraPDF Web: %s
+uz:SumatraPDF Web xizmatidagi fayl nomi: %s
+vn:Tên tập tin trên SumatraPDF Web: %s
 :Open File With SumatraPDF File Picker...
 af:Open lêer met SteadfastPDF lêerkieser...
 am:Բացել ֆայլը SteadfastPDF ֆայլերի ընտրիչով...
@@ -18183,7 +19301,78 @@ tw:在 Windows 設定中開啟「時間與語言」以新增語言。
 uk:Відкрийте параметри «Час і мова» у налаштуваннях Windows, щоб додати мову.
 uz:Til qo'shish uchun Windows sozlamalaridagi Vaqt va til bo'limini oching.
 :Open Using &SumatraPDF File Picker...
+af:Maak oop met die &SteadfastPDF-lêerkieser...
+am:Բացել &SteadfastPDF-ի ֆայլերի ընտրիչով...
+ar:فتح باستخدام منتقي ملفات &SteadfastPDF...
+az:&SteadfastPDF fayl seçicisi ilə aç...
+bg:Отваряне чрез прозореца за избор на файлове на &SteadfastPDF...
+bn:&SteadfastPDF ফাইল পিকার ব্যবহার করে খুলুন...
+br:Abrir usando o &Seletor de Arquivos do SteadfastPDF...
+bs:Otvori pomoću birača datoteka programa &SteadfastPDF...
+by:Адкрыць праз акно выбару файлаў &SteadfastPDF...
+ca:Obre amb el &selector de fitxers de SteadfastPDF...
+ca-xv:Obri amb el &selector de fitxers de SteadfastPDF...
+cn:使用 SteadfastPDF 文件选择器打开(&S)...
+co:Apre &cù u selettore di fugliali di SteadfastPDF…
+cy:Agor gan ddefnyddio Dewisydd Ffeiliau &SteadfastPDF...
+cz:Otevřít pomocí výběru &souborů SteadfastPDF...
 de:Mit dem &SteadfastPDF-Dateidialog öffnen …
+dk:Åbn med &SteadfastPDF-filvælgeren...
+el:Άνοιγμα χρησιμοποιώντας τον επιλογέα αρχείων &SteadfastPDF...
+es:Abrir con el &selector de archivos de SteadfastPDF...
+et:Ava programmi &SteadfastPDF failivalija abil...
+eu:Ireki &SteadfastPDF-ren fitxategi-hautatzailearekin...
+fa:باز کردن با استفاده از انتخابگر فایل &SteadfastPDF...
+fi:Avaa käyttäen &SteadfastPDF:n tiedostovalitsinta...
+fo:Lat upp við fíluveljaranum í &SteadfastPDF...
+fr:Ouvrir avec le &sélecteur de fichiers SteadfastPDF...
+fy-nl:Iepenje mei &SteadfastPDF-bestânskiezer...
+ga:Oscail le Roghnóir Comhad &SteadfastPDF...
+gl:Abrir co &selector de ficheiros de SteadfastPDF...
+he:פתח באמצעות בורר הקבצים של &SteadfastPDF...
+hi:&SteadfastPDF फ़ाइल पिकर का उपयोग करके खोलें...
+hr:Otvori pomoću birača datoteka programa &SteadfastPDF...
+hu:Megnyitás &SteadfastPDF fájlválasztóval...
+id:Buka dengan pemilih berkas &SteadfastPDF...
+it:Apri con il &selettore di file di SteadfastPDF...
+ja:SteadfastPDF ファイルピッカーを使用して開く(&S)...
+jv:Bukak nganggo pamilih file &SteadfastPDF...
+ka:გახსნა &SteadfastPDF-ის ფაილის ამრჩევით...
+kr:SteadfastPDF 파일 선택기로 열기(&S)...
+ku:کردنەوە بە بەکارهێنانی هەڵبژاردەری پەڕگەی &SteadfastPDF...
+kw:Ygeri gans Dewiser Restrennow &SteadfastPDF...
+lt:Atidaryti naudojant &SteadfastPDF failų parinkiklį...
+lv:Atvērt, izmantojot &SteadfastPDF failu atlasītāju...
+mk:Отвори преку избирачот на датотеки на &SteadfastPDF...
+ml:&SteadfastPDF ഫയൽ പിക്കർ ഉപയോഗിച്ച് തുറക്കുക...
+mm:&SteadfastPDF ဖိုင်ရွေးချယ်ကိရိယာဖြင့် ဖွင့်...
+my:Buka dengan pemilih fail &SteadfastPDF...
+ne:&SteadfastPDF फाइल पिकर प्रयोग गरेर खोल्नुहोस्...
+nl:Openen met de &SteadfastPDF-bestandskiezer...
+nn:Opne med filveljaren i &SteadfastPDF...
+no:Åpne med filvelgeren i &SteadfastPDF...
+pa:&SteadfastPDF ਦਾ ਫ਼ਾਈਲ ਚੋਣਕਾਰ ਵਰਤ ਕੇ ਖੋਲ੍ਹੋ...
+pl:Otwórz za pomocą okna wyboru plików &SteadfastPDF...
+pt:Abrir com o &seletor de ficheiros do SteadfastPDF...
+ro:Deschide folosind &selectorul de fișiere SteadfastPDF...
+ru:Открыть через окно выбора файлов &SteadfastPDF...
+sat:&SteadfastPDF ᱨᱮᱫ ᱵᱟᱪᱷᱚᱱᱤᱭᱟᱹ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ ᱡᱷᱤᱡᱽ ᱢᱮ...
+si:&SteadfastPDF ගොනු තෝරකය භාවිතයෙන් විවෘත කරන්න...
+sk:Otvoriť pomocou výberu &súborov SteadfastPDF...
+sl:Odpri z izbirnikom datotek programa &SteadfastPDF...
+sn:Vhura uchi&shandisa musarudzi wemafaira weSteadfastPDF...
+sp-rs:Otvori pomoću birača datoteka programa &SteadfastPDF...
+sq:Hap me zgjedhësin e &skedarëve të SteadfastPDF...
+sr-rs:Отвори помоћу бирача датотека програма &SteadfastPDF...
+sv:Öppna med filväljaren i &SteadfastPDF...
+ta:&SteadfastPDF கோப்புத் தேர்வியைப் பயன்படுத்தித் திற...
+th:เปิดโดยใช้ตัวเลือกไฟล์ของ SteadfastPDF (&S)...
+tl:Buksan gamit ang tagapili ng file ng &SteadfastPDF...
+tr:&SteadfastPDF dosya seçicisiyle aç...
+tw:使用 SteadfastPDF 檔案選擇器開啟(&S)...
+uk:Відкрити через вікно вибору файлів &SteadfastPDF...
+uz:&SteadfastPDF fayl tanlagichi orqali ochish...
+vn:Mở bằng trình chọn tệp &SteadfastPDF...
 :OpenAI Code&x...
 af:OpenAI Code&x...
 am:OpenAI Code&x...
@@ -18254,9 +19443,149 @@ uk:OpenAI Code&x...
 uz:OpenAI Code&x...
 vn:OpenAI Code&x...
 :Paused \xC2\xB7 %s \xC2\xB7 %s
+af:Gepouseer \xC2\xB7 %s \xC2\xB7 %s
+am:Դադարեցված \xC2\xB7 %s \xC2\xB7 %s
+ar:متوقف مؤقتاً \xC2\xB7 %s \xC2\xB7 %s
+az:Dayandırılıb \xC2\xB7 %s \xC2\xB7 %s
+bg:На пауза \xC2\xB7 %s \xC2\xB7 %s
+bn:বিরতিতে \xC2\xB7 %s \xC2\xB7 %s
+bs:Pauzirano \xC2\xB7 %s \xC2\xB7 %s
+by:Прыпынена \xC2\xB7 %s \xC2\xB7 %s
+ca:En pausa \xC2\xB7 %s \xC2\xB7 %s
+ca-xv:En pausa \xC2\xB7 %s \xC2\xB7 %s
+cn:已暂停 \xC2\xB7 %s \xC2\xB7 %s
+co:Interruzzione \xC2\xB7 %s \xC2\xB7 %s
+cy:Wedi'i oedi \xC2\xB7 %s \xC2\xB7 %s
+cz:Pozastaveno \xC2\xB7 %s \xC2\xB7 %s
 de:Pause \xC2\xB7 %s \xC2\xB7 %s
+dk:Sat på pause \xC2\xB7 %s \xC2\xB7 %s
+el:Σε παύση \xC2\xB7 %s \xC2\xB7 %s
+es:Pausado \xC2\xB7 %s \xC2\xB7 %s
+et:Peatatud \xC2\xB7 %s \xC2\xB7 %s
+eu:Pausatuta \xC2\xB7 %s \xC2\xB7 %s
+fa:مکث \xC2\xB7 %s \xC2\xB7 %s
+fi:Keskeytetty \xC2\xB7 %s \xC2\xB7 %s
+fo:Steðgað \xC2\xB7 %s \xC2\xB7 %s
+fr:En pause \xC2\xB7 %s \xC2\xB7 %s
+fy-nl:Pausearre \xC2\xB7 %s \xC2\xB7 %s
+ga:Curtha ar sos \xC2\xB7 %s \xC2\xB7 %s
+gl:En pausa \xC2\xB7 %s \xC2\xB7 %s
+he:מושהה \xC2\xB7 %s \xC2\xB7 %s
+hi:रोका गया \xC2\xB7 %s \xC2\xB7 %s
+hr:Pauzirano \xC2\xB7 %s \xC2\xB7 %s
+hu:Szüneteltetve \xC2\xB7 %s \xC2\xB7 %s
+id:Dijeda \xC2\xB7 %s \xC2\xB7 %s
+it:In pausa \xC2\xB7 %s \xC2\xB7 %s
+ja:一時停止中 \xC2\xB7 %s \xC2\xB7 %s
+jv:Ngaso \xC2\xB7 %s \xC2\xB7 %s
+ka:შეჩერებულია \xC2\xB7 %s \xC2\xB7 %s
+kr:일시정지됨 \xC2\xB7 %s \xC2\xB7 %s
+ku:وەستاوە \xC2\xB7 %s \xC2\xB7 %s
+kw:Pawsys \xC2\xB7 %s \xC2\xB7 %s
+lt:Pristabdyta \xC2\xB7 %s \xC2\xB7 %s
+lv:Pauzēts \xC2\xB7 %s \xC2\xB7 %s
+mk:Паузирано \xC2\xB7 %s \xC2\xB7 %s
+ml:താൽക്കാലികമായി നിർത്തി \xC2\xB7 %s \xC2\xB7 %s
+mm:ခေတ္တရပ်ထားသည် \xC2\xB7 %s \xC2\xB7 %s
+my:Dijeda \xC2\xB7 %s \xC2\xB7 %s
+ne:रोकिएको \xC2\xB7 %s \xC2\xB7 %s
+nl:Gepauzeerd \xC2\xB7 %s \xC2\xB7 %s
+nn:Pausa \xC2\xB7 %s \xC2\xB7 %s
+no:Pauset \xC2\xB7 %s \xC2\xB7 %s
+pa:ਰੋਕਿਆ ਗਿਆ \xC2\xB7 %s \xC2\xB7 %s
+pl:Wstrzymano \xC2\xB7 %s \xC2\xB7 %s
+pt:Em pausa \xC2\xB7 %s \xC2\xB7 %s
+ro:În pauză \xC2\xB7 %s \xC2\xB7 %s
+ru:Приостановлено \xC2\xB7 %s \xC2\xB7 %s
+sat:ᱛᱤᱸᱜᱩ ᱠᱟᱱᱟ \xC2\xB7 %s \xC2\xB7 %s
+si:විරාම කළා \xC2\xB7 %s \xC2\xB7 %s
+sk:Pozastavené \xC2\xB7 %s \xC2\xB7 %s
+sl:Začasno ustavljeno \xC2\xB7 %s \xC2\xB7 %s
+sn:Yambomira \xC2\xB7 %s \xC2\xB7 %s
+sp-rs:Pauzirano \xC2\xB7 %s \xC2\xB7 %s
+sq:Në pauzë \xC2\xB7 %s \xC2\xB7 %s
+sr-rs:Паузирано \xC2\xB7 %s \xC2\xB7 %s
+sv:Pausad \xC2\xB7 %s \xC2\xB7 %s
+ta:இடைநிறுத்தப்பட்டது \xC2\xB7 %s \xC2\xB7 %s
+th:หยุดชั่วคราว \xC2\xB7 %s \xC2\xB7 %s
+tl:Naka-pause \xC2\xB7 %s \xC2\xB7 %s
+tr:Duraklatıldı \xC2\xB7 %s \xC2\xB7 %s
+tw:已暫停 \xC2\xB7 %s \xC2\xB7 %s
+uk:Призупинено \xC2\xB7 %s \xC2\xB7 %s
+uz:To'xtatilgan \xC2\xB7 %s \xC2\xB7 %s
+vn:Tạm dừng \xC2\xB7 %s \xC2\xB7 %s
 :Paused \xC2\xB7 %s \xC2\xB7 page %d of %d \xC2\xB7 %s
+af:Gepouseer \xC2\xB7 %s \xC2\xB7 bladsy %d van %d \xC2\xB7 %s
+am:Դադարեցված \xC2\xB7 %s \xC2\xB7 էջ %d՝ %d-ից \xC2\xB7 %s
+ar:متوقف مؤقتاً \xC2\xB7 %s \xC2\xB7 صفحة %d من %d \xC2\xB7 %s
+az:Dayandırılıb \xC2\xB7 %s \xC2\xB7 səhifə %d/%d \xC2\xB7 %s
+bg:На пауза \xC2\xB7 %s \xC2\xB7 страница %d от %d \xC2\xB7 %s
+bn:বিরতিতে \xC2\xB7 %s \xC2\xB7 পৃষ্ঠা %d / %d \xC2\xB7 %s
+bs:Pauzirano \xC2\xB7 %s \xC2\xB7 stranica %d od %d \xC2\xB7 %s
+by:Прыпынена \xC2\xB7 %s \xC2\xB7 старонка %d з %d \xC2\xB7 %s
+ca:En pausa \xC2\xB7 %s \xC2\xB7 pàgina %d de %d \xC2\xB7 %s
+ca-xv:En pausa \xC2\xB7 %s \xC2\xB7 pàgina %d de %d \xC2\xB7 %s
+cn:已暂停 \xC2\xB7 %s \xC2\xB7 第 %d 页，共 %d 页 \xC2\xB7 %s
+co:Interruzzione \xC2\xB7 %s \xC2\xB7 pagina %d nant’à %d \xC2\xB7 %s
+cy:Wedi'i oedi \xC2\xB7 %s \xC2\xB7 tudalen %d o %d \xC2\xB7 %s
+cz:Pozastaveno \xC2\xB7 %s \xC2\xB7 strana %d z %d \xC2\xB7 %s
 de:Pause \xC2\xB7 %s \xC2\xB7 Seite %d von %d \xC2\xB7 %s
+dk:Sat på pause \xC2\xB7 %s \xC2\xB7 side %d af %d \xC2\xB7 %s
+el:Σε παύση \xC2\xB7 %s \xC2\xB7 σελίδα %d από %d \xC2\xB7 %s
+es:Pausado \xC2\xB7 %s \xC2\xB7 página %d de %d \xC2\xB7 %s
+et:Peatatud \xC2\xB7 %s \xC2\xB7 lehekülg %d/%d \xC2\xB7 %s
+eu:Pausatuta \xC2\xB7 %s \xC2\xB7 %d/%d orrialdea \xC2\xB7 %s
+fa:مکث \xC2\xB7 %s \xC2\xB7 صفحهٔ %d از %d \xC2\xB7 %s
+fi:Keskeytetty \xC2\xB7 %s \xC2\xB7 sivu %d / %d \xC2\xB7 %s
+fo:Steðgað \xC2\xB7 %s \xC2\xB7 síða %d av %d \xC2\xB7 %s
+fr:En pause \xC2\xB7 %s \xC2\xB7 page %d sur %d \xC2\xB7 %s
+fy-nl:Pausearre \xC2\xB7 %s \xC2\xB7 side %d fan %d \xC2\xB7 %s
+ga:Curtha ar sos \xC2\xB7 %s \xC2\xB7 leathanach %d as %d \xC2\xB7 %s
+gl:En pausa \xC2\xB7 %s \xC2\xB7 páxina %d de %d \xC2\xB7 %s
+he:מושהה \xC2\xB7 %s \xC2\xB7 עמוד %d מתוך %d \xC2\xB7 %s
+hi:रोका गया \xC2\xB7 %s \xC2\xB7 पृष्ठ %d / %d \xC2\xB7 %s
+hr:Pauzirano \xC2\xB7 %s \xC2\xB7 stranica %d od %d \xC2\xB7 %s
+hu:Szüneteltetve \xC2\xB7 %s \xC2\xB7 %d/%d. oldal \xC2\xB7 %s
+id:Dijeda \xC2\xB7 %s \xC2\xB7 halaman %d dari %d \xC2\xB7 %s
+it:In pausa \xC2\xB7 %s \xC2\xB7 pagina %d di %d \xC2\xB7 %s
+ja:一時停止中 \xC2\xB7 %s \xC2\xB7 %d / %d ページ \xC2\xB7 %s
+jv:Ngaso \xC2\xB7 %s \xC2\xB7 kaca %d saka %d \xC2\xB7 %s
+ka:შეჩერებულია \xC2\xB7 %s \xC2\xB7 გვერდი %d / %d \xC2\xB7 %s
+kr:일시정지됨 \xC2\xB7 %s \xC2\xB7 %d/%d 페이지 \xC2\xB7 %s
+ku:وەستاوە \xC2\xB7 %s \xC2\xB7 لاپەڕەی %d لە %d \xC2\xB7 %s
+kw:Pawsys \xC2\xB7 %s \xC2\xB7 folen %d a %d \xC2\xB7 %s
+lt:Pristabdyta \xC2\xB7 %s \xC2\xB7 %d puslapis iš %d \xC2\xB7 %s
+lv:Pauzēts \xC2\xB7 %s \xC2\xB7 lappuse %d no %d \xC2\xB7 %s
+mk:Паузирано \xC2\xB7 %s \xC2\xB7 страница %d од %d \xC2\xB7 %s
+ml:താൽക്കാലികമായി നിർത്തി \xC2\xB7 %s \xC2\xB7 പേജ് %d / %d \xC2\xB7 %s
+mm:ခေတ္တရပ်ထားသည် \xC2\xB7 %s \xC2\xB7 စာမျက်နှာ %d / %d \xC2\xB7 %s
+my:Dijeda \xC2\xB7 %s \xC2\xB7 halaman %d daripada %d \xC2\xB7 %s
+ne:रोकिएको \xC2\xB7 %s \xC2\xB7 पृष्ठ %d / %d \xC2\xB7 %s
+nl:Gepauzeerd \xC2\xB7 %s \xC2\xB7 pagina %d van %d \xC2\xB7 %s
+nn:Pausa \xC2\xB7 %s \xC2\xB7 side %d av %d \xC2\xB7 %s
+no:Pauset \xC2\xB7 %s \xC2\xB7 side %d av %d \xC2\xB7 %s
+pa:ਰੋਕਿਆ ਗਿਆ \xC2\xB7 %s \xC2\xB7 ਪੰਨਾ %d / %d \xC2\xB7 %s
+pl:Wstrzymano \xC2\xB7 %s \xC2\xB7 strona %d z %d \xC2\xB7 %s
+pt:Em pausa \xC2\xB7 %s \xC2\xB7 página %d de %d \xC2\xB7 %s
+ro:În pauză \xC2\xB7 %s \xC2\xB7 pagina %d din %d \xC2\xB7 %s
+ru:Приостановлено \xC2\xB7 %s \xC2\xB7 страница %d из %d \xC2\xB7 %s
+sat:ᱛᱤᱸᱜᱩ ᱠᱟᱱᱟ \xC2\xB7 %s \xC2\xB7 ᱥᱟᱦᱴᱟ %d / %d \xC2\xB7 %s
+si:විරාම කළා \xC2\xB7 %s \xC2\xB7 පිටුව %d / %d \xC2\xB7 %s
+sk:Pozastavené \xC2\xB7 %s \xC2\xB7 strana %d z %d \xC2\xB7 %s
+sl:Začasno ustavljeno \xC2\xB7 %s \xC2\xB7 stran %d od %d \xC2\xB7 %s
+sn:Yambomira \xC2\xB7 %s \xC2\xB7 peji %d pa%d \xC2\xB7 %s
+sp-rs:Pauzirano \xC2\xB7 %s \xC2\xB7 stranica %d od %d \xC2\xB7 %s
+sq:Në pauzë \xC2\xB7 %s \xC2\xB7 faqja %d nga %d \xC2\xB7 %s
+sr-rs:Паузирано \xC2\xB7 %s \xC2\xB7 страница %d од %d \xC2\xB7 %s
+sv:Pausad \xC2\xB7 %s \xC2\xB7 sida %d av %d \xC2\xB7 %s
+ta:இடைநிறுத்தப்பட்டது \xC2\xB7 %s \xC2\xB7 பக்கம் %d / %d \xC2\xB7 %s
+th:หยุดชั่วคราว \xC2\xB7 %s \xC2\xB7 หน้า %d จาก %d \xC2\xB7 %s
+tl:Naka-pause \xC2\xB7 %s \xC2\xB7 pahina %d ng %d \xC2\xB7 %s
+tr:Duraklatıldı \xC2\xB7 %s \xC2\xB7 sayfa %d / %d \xC2\xB7 %s
+tw:已暫停 \xC2\xB7 %s \xC2\xB7 第 %d 頁，共 %d 頁 \xC2\xB7 %s
+uk:Призупинено \xC2\xB7 %s \xC2\xB7 сторінка %d з %d \xC2\xB7 %s
+uz:To‘xtatilgan \xC2\xB7 %s \xC2\xB7 sahifa %d/%d \xC2\xB7 %s
+vn:Tạm dừng \xC2\xB7 %s \xC2\xB7 trang %d / %d \xC2\xB7 %s
 :Place polyline annotation. **Double-click**, **right-click**, **Space**, or **Enter** to finish, **Ctrl+click** to close it. **Shift** to snap to multiples of 45 degrees. **Esc** to cancel.
 af:Teken ’n gebroke lyn. Gebruik **dubbelklik**, **regsklik**, **spasiebalk** of **Enter** om klaar te maak en **Ctrl+klik** om die lyn te sluit. Hou **Shift** in vir hoeke in stappe van 45 grade. Druk **Esc** om te kanselleer.
 am:Նշում ավելացրեք բեկյալի տեսքով։ Ավարտելու համար օգտագործեք **կրկնակի կտտոց**, **աջ կտտոց**, **բացատ** կամ **Enter**, իսկ ծայրերը միացնելու համար՝ **Ctrl+կտտոց**։ Անկյունը 45 աստիճանի բազմապատիկ դարձնելու համար սեղմեք **Shift**։ Չեղարկելու համար սեղմեք **Esc**։
@@ -18404,7 +19733,19 @@ uk:Накресліть прямокутник, перетягнувши вка�
 uz:Sudrab yoki ikki marta bosib to‘g‘ri to‘rtburchak chizing. Kvadrat uchun **Shift**, bekor qilish uchun **Esc** tugmasini bosing.
 vn:Vẽ chú thích hình chữ nhật. Kéo chuột hoặc nhấp vào hai điểm. Giữ **Shift** để vẽ hình vuông. Nhấn **Esc** để hủy.
 :Popup:
+az:Açılan pəncərə:
+cz:Vyskakovací okno:
 de:Einblendfenster:
+fy-nl:Pop-up:
+id:Jendela sembul:
+it:Popup:
+jv:Jendhela sembul:
+no:Sprettoppvindu:
+ro:Fereastră pop-up:
+sn:Hwindo rinobuda:
+sq:Dritare kërcyese:
+sv:Popupfönster:
+tl:Lumulutang na window:
 :Press (Kbd/&) to navigate via thumbnails.
 af:Druk (Kbd/&) om via duimnaels te navigeer.
 am:Սեղմեք (Kbd/&)՝ մանրապատկերների միջով շարժվելու համար:
@@ -18767,7 +20108,78 @@ uk:Друкувати кожну сторінку в розмірі сторін
 uz:Har bir sahifani o'z hujjat sahifa o'lchami&da chop etish (aralash o'lchamlar)
 vn:&In mỗi trang theo kích thước trang tài liệu (kích thước hỗn hợp)
 :Quit SumatraPDF
+af:Sluit SteadfastPDF af
+am:Փակել SteadfastPDF-ը
+ar:إنهاء SteadfastPDF
+az:SteadfastPDF-dən çıx
+bg:Изход от SteadfastPDF
+bn:SteadfastPDF থেকে বের হন
+br:Sair do SteadfastPDF
+bs:Zatvori SteadfastPDF
+by:Выйсці з SteadfastPDF
+ca:Surt del SteadfastPDF
+ca-xv:Ix del SteadfastPDF
+cn:退出 SteadfastPDF
+co:Chjode SteadfastPDF
+cy:Gadael SteadfastPDF
+cz:Ukončit SteadfastPDF
 de:SteadfastPDF beenden
+dk:Afslut SteadfastPDF
+el:Έξοδος από το SteadfastPDF
+es:Salir de SteadfastPDF
+et:Sulge SteadfastPDF
+eu:Irten SteadfastPDF-tik
+fa:خروج از SteadfastPDF
+fi:Sulje SteadfastPDF
+fo:Lat SteadfastPDF aftur
+fr:Quitter SteadfastPDF
+fy-nl:SteadfastPDF ôfslute
+ga:Scoir de SteadfastPDF
+gl:Saír de SteadfastPDF
+he:יציאה מ-SteadfastPDF
+hi:SteadfastPDF बंद करें
+hr:Zatvori SteadfastPDF
+hu:Kilépés a SteadfastPDF-ből
+id:Keluar dari SteadfastPDF
+it:Esci da SteadfastPDF
+ja:SteadfastPDF を終了
+jv:Metu saka SteadfastPDF
+ka:SteadfastPDF-დან გასვლა
+kr:SteadfastPDF 종료
+ku:چوونەدەرەوە لە SteadfastPDF
+kw:Kwytya SteadfastPDF
+lt:Uždaryti „SteadfastPDF“
+lv:Aizvērt SteadfastPDF
+mk:Излези од SteadfastPDF
+ml:SteadfastPDF അടയ്ക്കുക
+mm:SteadfastPDF မှ ထွက်မည်
+my:Keluar daripada SteadfastPDF
+ne:SteadfastPDF बन्द गर्नुहोस्
+nl:SteadfastPDF afsluiten
+nn:Avslutt SteadfastPDF
+no:Avslutt SteadfastPDF
+pa:SteadfastPDF ਤੋਂ ਬਾਹਰ ਜਾਓ
+pl:Zamknij SteadfastPDF
+pt:Sair do SteadfastPDF
+ro:Ieșire din SteadfastPDF
+ru:Выйти из SteadfastPDF
+sat:SteadfastPDF ᱵᱚᱸᱫᱚᱭ ᱢᱮ
+si:SteadfastPDF වසන්න
+sk:Ukončiť SteadfastPDF
+sl:Zapri SteadfastPDF
+sn:Buda muSteadfastPDF
+sp-rs:Zatvori SteadfastPDF
+sq:Mbyll SteadfastPDF
+sr-rs:Затвори SteadfastPDF
+sv:Avsluta SteadfastPDF
+ta:SteadfastPDF-ஐ மூடு
+th:ออกจาก SteadfastPDF
+tl:Lumabas sa SteadfastPDF
+tr:SteadfastPDF'den Çık
+tw:結束 SteadfastPDF
+uk:Вийти з SteadfastPDF
+uz:SteadfastPDF dasturidan chiqish
+vn:Thoát SteadfastPDF
 :Read Aloud: Show In Toolbar
 af:Lees hardop: wys in nutsbalk
 am:Կարդալ բարձրաձայն՝ ցույց տալ գործիքների վահանակում
@@ -18842,9 +20254,149 @@ uk:Читання вголос: показати на панелі інстру�
 uz:Ovozli o'qish: asboblar panelida ko'rsatish
 vn:Đọc to: hiển thị trong thanh công cụ
 :Reading \xC2\xB7 %s \xC2\xB7 %s
+af:Lees \xC2\xB7 %s \xC2\xB7 %s
+am:Բարձրաձայն ընթերցում \xC2\xB7 %s \xC2\xB7 %s
+ar:القراءة بصوت عالٍ \xC2\xB7 %s \xC2\xB7 %s
+az:Səsli oxunur \xC2\xB7 %s \xC2\xB7 %s
+bg:Четене \xC2\xB7 %s \xC2\xB7 %s
+bn:জোরে পড়া হচ্ছে \xC2\xB7 %s \xC2\xB7 %s
+bs:Čitanje \xC2\xB7 %s \xC2\xB7 %s
+by:Чытанне \xC2\xB7 %s \xC2\xB7 %s
+ca:Llegint \xC2\xB7 %s \xC2\xB7 %s
+ca-xv:Lectura \xC2\xB7 %s \xC2\xB7 %s
+cn:阅读 \xC2\xB7 %s \xC2\xB7 %s
+co:Lettura \xC2\xB7 %s \xC2\xB7 %s
+cy:Darllen \xC2\xB7 %s \xC2\xB7 %s
+cz:Čtení \xC2\xB7 %s \xC2\xB7 %s
 de:Vorlesen \xC2\xB7 %s \xC2\xB7 %s
+dk:Læser \xC2\xB7 %s \xC2\xB7 %s
+el:Ανάγνωση \xC2\xB7 %s \xC2\xB7 %s
+es:Leyendo \xC2\xB7 %s \xC2\xB7 %s
+et:Ettelugemine \xC2\xB7 %s \xC2\xB7 %s
+eu:Irakurtzen \xC2\xB7 %s \xC2\xB7 %s
+fa:در حال خواندن با صدای بلند \xC2\xB7 %s \xC2\xB7 %s
+fi:Lukeminen \xC2\xB7 %s \xC2\xB7 %s
+fo:Lesi \xC2\xB7 %s \xC2\xB7 %s
+fr:Lecture \xC2\xB7 %s \xC2\xB7 %s
+fy-nl:Lêze \xC2\xB7 %s \xC2\xB7 %s
+ga:Ag léamh \xC2\xB7 %s \xC2\xB7 %s
+gl:Lectura \xC2\xB7 %s \xC2\xB7 %s
+he:הקראה \xC2\xB7 %s \xC2\xB7 %s
+hi:पढ़ा जा रहा है \xC2\xB7 %s \xC2\xB7 %s
+hr:Čitanje \xC2\xB7 %s \xC2\xB7 %s
+hu:Felolvasás \xC2\xB7 %s \xC2\xB7 %s
+id:Membaca \xC2\xB7 %s \xC2\xB7 %s
+it:Lettura \xC2\xB7 %s \xC2\xB7 %s
+ja:読み上げ中 \xC2\xB7 %s \xC2\xB7 %s
+jv:Maca \xC2\xB7 %s \xC2\xB7 %s
+ka:ხმამაღლა კითხვა \xC2\xB7 %s \xC2\xB7 %s
+kr:읽는 중 \xC2\xB7 %s \xC2\xB7 %s
+ku:خوێندنەوە \xC2\xB7 %s \xC2\xB7 %s
+kw:Ow redya \xC2\xB7 %s \xC2\xB7 %s
+lt:Skaitoma \xC2\xB7 %s \xC2\xB7 %s
+lv:Lasīšana \xC2\xB7 %s \xC2\xB7 %s
+mk:Читање \xC2\xB7 %s \xC2\xB7 %s
+ml:വായിക്കുന്നു \xC2\xB7 %s \xC2\xB7 %s
+mm:ဖတ်နေသည် \xC2\xB7 %s \xC2\xB7 %s
+my:Sedang membaca \xC2\xB7 %s \xC2\xB7 %s
+ne:पढ्दै \xC2\xB7 %s \xC2\xB7 %s
+nl:Lezen \xC2\xB7 %s \xC2\xB7 %s
+nn:Lesing \xC2\xB7 %s \xC2\xB7 %s
+no:Leser \xC2\xB7 %s \xC2\xB7 %s
+pa:ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ \xC2\xB7 %s \xC2\xB7 %s
+pl:Czytanie \xC2\xB7 %s \xC2\xB7 %s
+pt:Leitura \xC2\xB7 %s \xC2\xB7 %s
+ro:Lectură \xC2\xB7 %s \xC2\xB7 %s
+ru:Чтение \xC2\xB7 %s \xC2\xB7 %s
+sat:ᱯᱟᱲᱦᱟᱣ \xC2\xB7 %s \xC2\xB7 %s
+si:කියවමින් \xC2\xB7 %s \xC2\xB7 %s
+sk:Čítanie \xC2\xB7 %s \xC2\xB7 %s
+sl:Branje \xC2\xB7 %s \xC2\xB7 %s
+sn:Kuverenga \xC2\xB7 %s \xC2\xB7 %s
+sp-rs:Čitanje \xC2\xB7 %s \xC2\xB7 %s
+sq:Duke lexuar \xC2\xB7 %s \xC2\xB7 %s
+sr-rs:Читање \xC2\xB7 %s \xC2\xB7 %s
+sv:Läser \xC2\xB7 %s \xC2\xB7 %s
+ta:படிக்கிறது \xC2\xB7 %s \xC2\xB7 %s
+th:กำลังอ่าน \xC2\xB7 %s \xC2\xB7 %s
+tl:Pagbabasa \xC2\xB7 %s \xC2\xB7 %s
+tr:Okunuyor \xC2\xB7 %s \xC2\xB7 %s
+tw:閱讀 \xC2\xB7 %s \xC2\xB7 %s
+uk:Читання \xC2\xB7 %s \xC2\xB7 %s
+uz:O‘qilmoqda \xC2\xB7 %s \xC2\xB7 %s
+vn:Đang đọc \xC2\xB7 %s \xC2\xB7 %s
 :Reading \xC2\xB7 %s \xC2\xB7 page %d of %d \xC2\xB7 %s
+af:Lees \xC2\xB7 %s \xC2\xB7 bladsy %d van %d \xC2\xB7 %s
+am:Բարձրաձայն ընթերցում \xC2\xB7 %s \xC2\xB7 էջ %d՝ %d-ից \xC2\xB7 %s
+ar:القراءة بصوت عالٍ \xC2\xB7 %s \xC2\xB7 صفحة %d من %d \xC2\xB7 %s
+az:Səsli oxunur \xC2\xB7 %s \xC2\xB7 səhifə %d/%d \xC2\xB7 %s
+bg:Четене \xC2\xB7 %s \xC2\xB7 страница %d от %d \xC2\xB7 %s
+bn:জোরে পড়া হচ্ছে \xC2\xB7 %s \xC2\xB7 পৃষ্ঠা %d / %d \xC2\xB7 %s
+bs:Čitanje \xC2\xB7 %s \xC2\xB7 stranica %d od %d \xC2\xB7 %s
+by:Чытанне \xC2\xB7 %s \xC2\xB7 старонка %d з %d \xC2\xB7 %s
+ca:Llegint \xC2\xB7 %s \xC2\xB7 pàgina %d de %d \xC2\xB7 %s
+ca-xv:Lectura \xC2\xB7 %s \xC2\xB7 pàgina %d de %d \xC2\xB7 %s
+cn:阅读 \xC2\xB7 %s \xC2\xB7 第 %d 页，共 %d 页 \xC2\xB7 %s
+co:Lettura \xC2\xB7 %s \xC2\xB7 pagina %d nant’à %d \xC2\xB7 %s
+cy:Darllen \xC2\xB7 %s \xC2\xB7 tudalen %d o %d \xC2\xB7 %s
+cz:Čtení \xC2\xB7 %s \xC2\xB7 strana %d z %d \xC2\xB7 %s
 de:Vorlesen \xC2\xB7 %s \xC2\xB7 Seite %d von %d \xC2\xB7 %s
+dk:Læser \xC2\xB7 %s \xC2\xB7 side %d af %d \xC2\xB7 %s
+el:Ανάγνωση \xC2\xB7 %s \xC2\xB7 σελίδα %d από %d \xC2\xB7 %s
+es:Leyendo \xC2\xB7 %s \xC2\xB7 página %d de %d \xC2\xB7 %s
+et:Ettelugemine \xC2\xB7 %s \xC2\xB7 lehekülg %d/%d \xC2\xB7 %s
+eu:Irakurtzen \xC2\xB7 %s \xC2\xB7 %d/%d orrialdea \xC2\xB7 %s
+fa:در حال خواندن با صدای بلند \xC2\xB7 %s \xC2\xB7 صفحهٔ %d از %d \xC2\xB7 %s
+fi:Lukeminen \xC2\xB7 %s \xC2\xB7 sivu %d / %d \xC2\xB7 %s
+fo:Lesi \xC2\xB7 %s \xC2\xB7 síða %d av %d \xC2\xB7 %s
+fr:Lecture \xC2\xB7 %s \xC2\xB7 page %d sur %d \xC2\xB7 %s
+fy-nl:Lêze \xC2\xB7 %s \xC2\xB7 side %d fan %d \xC2\xB7 %s
+ga:Ag léamh \xC2\xB7 %s \xC2\xB7 leathanach %d as %d \xC2\xB7 %s
+gl:Lectura \xC2\xB7 %s \xC2\xB7 páxina %d de %d \xC2\xB7 %s
+he:הקראה \xC2\xB7 %s \xC2\xB7 עמוד %d מתוך %d \xC2\xB7 %s
+hi:पढ़ा जा रहा है \xC2\xB7 %s \xC2\xB7 पृष्ठ %d / %d \xC2\xB7 %s
+hr:Čitanje \xC2\xB7 %s \xC2\xB7 stranica %d od %d \xC2\xB7 %s
+hu:Felolvasás \xC2\xB7 %s \xC2\xB7 %d/%d. oldal \xC2\xB7 %s
+id:Membaca \xC2\xB7 %s \xC2\xB7 halaman %d dari %d \xC2\xB7 %s
+it:Lettura \xC2\xB7 %s \xC2\xB7 pagina %d di %d \xC2\xB7 %s
+ja:読み上げ中 \xC2\xB7 %s \xC2\xB7 ページ %d / %d \xC2\xB7 %s
+jv:Maca \xC2\xB7 %s \xC2\xB7 kaca %d saka %d \xC2\xB7 %s
+ka:ხმამაღლა კითხვა \xC2\xB7 %s \xC2\xB7 გვერდი %d / %d \xC2\xB7 %s
+kr:읽는 중 \xC2\xB7 %s \xC2\xB7 %d/%d 페이지 \xC2\xB7 %s
+ku:خوێندنەوە \xC2\xB7 %s \xC2\xB7 لاپەڕەی %d لە %d \xC2\xB7 %s
+kw:Ow redya \xC2\xB7 %s \xC2\xB7 folen %d a %d \xC2\xB7 %s
+lt:Skaitoma \xC2\xB7 %s \xC2\xB7 %d puslapis iš %d \xC2\xB7 %s
+lv:Lasīšana \xC2\xB7 %s \xC2\xB7 %d. lappuse no %d \xC2\xB7 %s
+mk:Читање \xC2\xB7 %s \xC2\xB7 страница %d од %d \xC2\xB7 %s
+ml:വായിക്കുന്നു \xC2\xB7 %s \xC2\xB7 പേജ് %d / %d \xC2\xB7 %s
+mm:ဖတ်နေသည် \xC2\xB7 %s \xC2\xB7 စာမျက်နှာ %d / %d \xC2\xB7 %s
+my:Sedang membaca \xC2\xB7 %s \xC2\xB7 halaman %d daripada %d \xC2\xB7 %s
+ne:पढ्दै \xC2\xB7 %s \xC2\xB7 पृष्ठ %d / %d \xC2\xB7 %s
+nl:Lezen \xC2\xB7 %s \xC2\xB7 pagina %d van %d \xC2\xB7 %s
+nn:Lesing \xC2\xB7 %s \xC2\xB7 side %d av %d \xC2\xB7 %s
+no:Leser \xC2\xB7 %s \xC2\xB7 side %d av %d \xC2\xB7 %s
+pa:ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ \xC2\xB7 %s \xC2\xB7 ਪੰਨਾ %d / %d \xC2\xB7 %s
+pl:Czytanie \xC2\xB7 %s \xC2\xB7 strona %d z %d \xC2\xB7 %s
+pt:Leitura \xC2\xB7 %s \xC2\xB7 página %d de %d \xC2\xB7 %s
+ro:Lectură \xC2\xB7 %s \xC2\xB7 pagina %d din %d \xC2\xB7 %s
+ru:Чтение \xC2\xB7 %s \xC2\xB7 страница %d из %d \xC2\xB7 %s
+sat:ᱯᱟᱲᱦᱟᱣ \xC2\xB7 %s \xC2\xB7 ᱥᱟᱦᱴᱟ %d / %d \xC2\xB7 %s
+si:කියවමින් \xC2\xB7 %s \xC2\xB7 පිටුව %d / %d \xC2\xB7 %s
+sk:Čítanie \xC2\xB7 %s \xC2\xB7 strana %d z %d \xC2\xB7 %s
+sl:Branje \xC2\xB7 %s \xC2\xB7 stran %d od %d \xC2\xB7 %s
+sn:Kuverenga \xC2\xB7 %s \xC2\xB7 peji %d pa%d \xC2\xB7 %s
+sp-rs:Čitanje \xC2\xB7 %s \xC2\xB7 stranica %d od %d \xC2\xB7 %s
+sq:Duke lexuar \xC2\xB7 %s \xC2\xB7 faqja %d nga %d \xC2\xB7 %s
+sr-rs:Читање \xC2\xB7 %s \xC2\xB7 страница %d од %d \xC2\xB7 %s
+sv:Läser \xC2\xB7 %s \xC2\xB7 sida %d av %d \xC2\xB7 %s
+ta:படிக்கிறது \xC2\xB7 %s \xC2\xB7 பக்கம் %d / %d \xC2\xB7 %s
+th:กำลังอ่าน \xC2\xB7 %s \xC2\xB7 หน้า %d จาก %d \xC2\xB7 %s
+tl:Pagbabasa \xC2\xB7 %s \xC2\xB7 pahina %d ng %d \xC2\xB7 %s
+tr:Okunuyor \xC2\xB7 %s \xC2\xB7 sayfa %d / %d \xC2\xB7 %s
+tw:閱讀 \xC2\xB7 %s \xC2\xB7 第 %d 頁，共 %d 頁 \xC2\xB7 %s
+uk:Читання \xC2\xB7 %s \xC2\xB7 сторінка %d з %d \xC2\xB7 %s
+uz:O‘qilmoqda \xC2\xB7 %s \xC2\xB7 sahifa %d/%d \xC2\xB7 %s
+vn:Đang đọc \xC2\xB7 %s \xC2\xB7 trang %d / %d \xC2\xB7 %s
 :Remove Deleted Files From History
 af:Verwyder uitgevee lêers uit geskiedenis
 am:Հեռացնել ջնջված ֆայլերը պատմությունից
@@ -18919,16 +20471,263 @@ uk:Видалити видалені файли з історії
 uz:O'chirilgan fayllarni tarixdan olib tashlash
 vn:Xóa tệp đã xóa khỏi lịch sử
 :Replace %s on SumatraPDF Web?
+af:Vervang %s op SumatraPDF Web?
+am:Փոխարինե՞լ %s-ը SumatraPDF Web-ում։
+ar:استبدال %s على SumatraPDF Web؟
+az:SumatraPDF Web-də %s əvəz edilsin?
+bg:Замяна на %s в SumatraPDF Web?
+bn:SumatraPDF Web-এ %s প্রতিস্থাপন করবেন?
+br:Substituir %s no SumatraPDF Web?
+bs:Zamijeniti %s na usluzi SumatraPDF Web?
+by:Замяніць %s на SumatraPDF Web?
+ca:Voleu substituir %s a SumatraPDF Web?
+ca-xv:Voleu substituir %s en SumatraPDF Web?
+cn:要替换 SumatraPDF Web 上的 %s 吗？
+co:Rimpiazzà %s nant’à SumatraPDF Web ?
+cy:Disodli %s ar SumatraPDF Web?
+cz:Nahradit %s ve službě SumatraPDF Web?
 de:%s auf SumatraPDF Web ersetzen?
+dk:Erstat %s på SumatraPDF Web?
+el:Αντικατάσταση %s στο SumatraPDF Web;
+es:¿Reemplazar %s en SumatraPDF Web?
+et:Kas asendada %s teenuses SumatraPDF Web?
+eu:%s ordeztu SumatraPDF Web zerbitzuan?
+fa:جایگزینی %s در SumatraPDF Web؟
+fi:Korvataanko %s SumatraPDF Web -palvelussa?
+fo:Skift %s út á SumatraPDF Web?
+fr:Remplacer %s sur SumatraPDF Web ?
+fy-nl:%s ferfange op SumatraPDF Web?
+ga:An bhfuil fonn ort %s a athsholáthar ar SumatraPDF Web?
+gl:Substituír %s en SumatraPDF Web?
+he:להחליף את %s ב-SumatraPDF Web?
+hi:SumatraPDF Web पर %s को बदलें?
+hr:Zamijeniti %s na usluzi SumatraPDF Web?
+hu:Lecseréli a(z) %s fájlt a SumatraPDF Web szolgáltatásban?
+id:Ganti %s di SumatraPDF Web?
+it:Sostituire %s su SumatraPDF Web?
+ja:SumatraPDF Web 上の %s を置き換えますか？
+jv:Ganti %s ing SumatraPDF Web?
+ka:ჩანაცვლდეს %s SumatraPDF Web-ზე?
+kr:SumatraPDF Web에서 %s을(를) 교체하시겠습니까?
+ku:%s لە SumatraPDF Web بگۆڕدرێت؟
+kw:Dasplasya %s war SumatraPDF Web?
+lt:Pakeisti %s „SumatraPDF Web“ paslaugoje?
+lv:Aizstāt %s vietnē SumatraPDF Web?
+mk:Да се замени %s на SumatraPDF Web?
+ml:SumatraPDF Web-ൽ %s മാറ്റിസ്ഥാപിക്കണോ?
+mm:SumatraPDF Web တွင် %s ကို အစားထိုးမလား?
+my:Gantikan %s pada SumatraPDF Web?
+ne:SumatraPDF Web मा %s बदल्ने?
+nl:%s vervangen op SumatraPDF Web?
+nn:Vil du erstatte %s på SumatraPDF Web?
+no:Vil du erstatte %s på SumatraPDF Web?
+pa:ਕੀ SumatraPDF Web ਉੱਤੇ %s ਨੂੰ ਬਦਲਣਾ ਹੈ?
+pl:Zastąpić %s w SumatraPDF Web?
+pt:Substituir %s no SumatraPDF Web?
+ro:Înlocuiți %s pe SumatraPDF Web?
+ru:Заменить %s на SumatraPDF Web?
+sat:SumatraPDF Web ᱨᱮ %s ᱵᱚᱫᱚᱞ ᱥᱮ?
+si:SumatraPDF Web හි %s ප්‍රතිස්ථාපනය කරන්නද?
+sk:Nahradiť %s v službe SumatraPDF Web?
+sl:Zamenjati %s v storitvi SumatraPDF Web?
+sn:Tsiva %s paSumatraPDF Web here?
+sp-rs:Zameniti %s na servisu SumatraPDF Web?
+sq:Zëvendëso %s në SumatraPDF Web?
+sr-rs:Заменити %s на сервису SumatraPDF Web?
+sv:Ersätt %s på SumatraPDF Web?
+ta:SumatraPDF Web இல் %s ஐ மாற்றவா?
+th:แทนที่ %s บน SumatraPDF Web หรือไม่?
+tl:Palitan ang %s sa SumatraPDF Web?
+tr:SumatraPDF Web'de %s değiştirilsin mi?
+tw:要取代 SumatraPDF Web 上的 %s 嗎？
+uk:Замінити %s на SumatraPDF Web?
+uz:SumatraPDF Web xizmatidagi %s fayli almashtirilsinmi?
+vn:Thay thế %s trên SumatraPDF Web?
 :Restart SumatraPDF after changing TESSDATA_PREFIX.
+af:Herbegin SteadfastPDF nadat TESSDATA_PREFIX verander is.
+am:TESSDATA_PREFIX-ը փոխելուց հետո վերագործարկեք SteadfastPDF-ը։
+ar:أعد تشغيل SteadfastPDF بعد تغيير TESSDATA_PREFIX.
+az:TESSDATA_PREFIX dəyişdirildikdən sonra SteadfastPDF-i yenidən başladın.
+bg:Рестартирайте SteadfastPDF след промяна на TESSDATA_PREFIX.
+bn:TESSDATA_PREFIX পরিবর্তন করার পর SteadfastPDF পুনরায় চালু করুন।
+br:Reinicie o SteadfastPDF após alterar TESSDATA_PREFIX.
+bs:Ponovo pokrenite SteadfastPDF nakon promjene TESSDATA_PREFIX.
+by:Перазапусціце SteadfastPDF пасля змены TESSDATA_PREFIX.
+ca:Reinicieu SteadfastPDF després de canviar TESSDATA_PREFIX.
+ca-xv:Reinicieu el SteadfastPDF després de canviar TESSDATA_PREFIX.
+cn:更改 TESSDATA_PREFIX 后请重启 SteadfastPDF。
+co:Riavviate SteadfastPDF dopu avè cambiatu TESSDATA_PREFIX.
+cy:Ailgychwynnwch SteadfastPDF ar ôl newid TESSDATA_PREFIX.
+cz:Po změně TESSDATA_PREFIX restartujte SteadfastPDF.
 de:Nach einer Änderung von TESSDATA_PREFIX SteadfastPDF neu starten.
+dk:Genstart SteadfastPDF, når du har ændret TESSDATA_PREFIX.
+el:Επανεκκινήστε το SteadfastPDF μετά την αλλαγή του TESSDATA_PREFIX.
+es:Reinicie SteadfastPDF después de cambiar TESSDATA_PREFIX.
+et:Pärast muutuja TESSDATA_PREFIX muutmist taaskäivita SteadfastPDF.
+eu:Berrabiarazi SteadfastPDF TESSDATA_PREFIX aldatu ondoren.
+fa:پس از تغییر TESSDATA_PREFIX، SteadfastPDF را دوباره راه‌اندازی کنید.
+fi:Käynnistä SteadfastPDF uudelleen, kun olet muuttanut TESSDATA_PREFIX-arvoa.
+fo:Endurbyrja SteadfastPDF, tá ið tú hevur broytt TESSDATA_PREFIX.
+fr:Redémarrez SteadfastPDF après avoir modifié TESSDATA_PREFIX.
+fy-nl:Start SteadfastPDF opnij nei it wizigjen fan TESSDATA_PREFIX.
+ga:Atosaigh SteadfastPDF tar éis TESSDATA_PREFIX a athrú.
+gl:Reinicie SteadfastPDF despois de cambiar TESSDATA_PREFIX.
+he:הפעל מחדש את SteadfastPDF לאחר שינוי TESSDATA_PREFIX.
+hi:TESSDATA_PREFIX बदलने के बाद SteadfastPDF को पुनः आरंभ करें।
+hr:Ponovno pokrenite SteadfastPDF nakon promjene varijable TESSDATA_PREFIX.
+hu:A TESSDATA_PREFIX módosítása után indítsa újra a SteadfastPDF-et.
+id:Mulai ulang SteadfastPDF setelah mengubah TESSDATA_PREFIX.
+it:Riavvia SteadfastPDF dopo aver modificato TESSDATA_PREFIX.
+ja:TESSDATA_PREFIX を変更した後は SteadfastPDF を再起動してください。
+jv:Wiwiti maneh SteadfastPDF sawise ngowahi TESSDATA_PREFIX.
+ka:TESSDATA_PREFIX-ის შეცვლის შემდეგ გადატვირთეთ SteadfastPDF.
+kr:TESSDATA_PREFIX를 변경한 후에는 SteadfastPDF를 다시 시작하세요.
+ku:دوای گۆڕینی TESSDATA_PREFIX، SteadfastPDF دووبارە بکەرەوە.
+kw:Dastallewgh SteadfastPDF wosa chanjya TESSDATA_PREFIX.
+lt:Pakeitę TESSDATA_PREFIX, iš naujo paleiskite SteadfastPDF.
+lv:Pēc TESSDATA_PREFIX maiņas restartējiet SteadfastPDF.
+mk:Откако ќе ја промените променливата TESSDATA_PREFIX, повторно стартувајте го SteadfastPDF.
+ml:TESSDATA_PREFIX മാറ്റിയ ശേഷം SteadfastPDF പുനരാരംഭിക്കുക.
+mm:TESSDATA_PREFIX ကို ပြောင်းပြီးနောက် SteadfastPDF ကို ပြန်စတင်ပါ။
+my:Mulakan semula SteadfastPDF selepas menukar TESSDATA_PREFIX.
+ne:TESSDATA_PREFIX परिवर्तन गरेपछि SteadfastPDF पुनः सुरु गर्नुहोस्।
+nl:Start SteadfastPDF opnieuw na het wijzigen van TESSDATA_PREFIX.
+nn:Start SteadfastPDF på nytt etter at du har endra TESSDATA_PREFIX.
+no:Start SteadfastPDF på nytt etter at du har endret TESSDATA_PREFIX.
+pa:TESSDATA_PREFIX ਬਦਲਣ ਤੋਂ ਬਾਅਦ SteadfastPDF ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ।
+pl:Uruchom ponownie SteadfastPDF po zmianie TESSDATA_PREFIX.
+pt:Reinicie o SteadfastPDF após alterar TESSDATA_PREFIX.
+ro:Reporniți SteadfastPDF după modificarea TESSDATA_PREFIX.
+ru:Перезапустите SteadfastPDF после изменения TESSDATA_PREFIX.
+sat:TESSDATA_PREFIX ᱵᱚᱫᱚᱞ ᱠᱟᱛᱮ SteadfastPDF ᱫᱚᱦᱲᱟ ᱪᱟᱹᱞᱩᱭ ᱢᱮ᱾
+si:TESSDATA_PREFIX වෙනස් කළ පසු SteadfastPDF නැවත ආරම්භ කරන්න.
+sk:Po zmene TESSDATA_PREFIX reštartujte SteadfastPDF.
+sl:Po spremembi TESSDATA_PREFIX znova zaženite SteadfastPDF.
+sn:Tangazve SteadfastPDF mushure mekushandura TESSDATA_PREFIX.
+sp-rs:Ponovo pokrenite SteadfastPDF nakon promene promenljive TESSDATA_PREFIX.
+sq:Rinisni SteadfastPDF pasi të ndryshoni TESSDATA_PREFIX.
+sr-rs:Поново покрените SteadfastPDF након промене променљиве TESSDATA_PREFIX.
+sv:Starta om SteadfastPDF efter att du har ändrat TESSDATA_PREFIX.
+ta:TESSDATA_PREFIX ஐ மாற்றிய பிறகு SteadfastPDF ஐ மீண்டும் தொடங்கவும்.
+th:เริ่ม SteadfastPDF ใหม่หลังจากเปลี่ยน TESSDATA_PREFIX
+tl:I-restart ang SteadfastPDF pagkatapos baguhin ang TESSDATA_PREFIX.
+tr:TESSDATA_PREFIX değiştirildikten sonra SteadfastPDF'yi yeniden başlatın.
+tw:變更 TESSDATA_PREFIX 後,請重新啟動 SteadfastPDF。
+uk:Перезапустіть SteadfastPDF після зміни TESSDATA_PREFIX.
+uz:TESSDATA_PREFIX o'zgartirilgandan so'ng SteadfastPDF'ni qayta ishga tushiring.
+vn:Khởi động lại SteadfastPDF sau khi thay đổi TESSDATA_PREFIX.
 :Restart SumatraPDF after changing the Python installation.
+af:Herbegin SteadfastPDF nadat die Python-installasie verander is.
+am:Python-ի տեղադրումը փոխելուց հետո վերագործարկեք SteadfastPDF-ը։
+ar:أعد تشغيل SteadfastPDF بعد تغيير تثبيت Python.
+az:Python quraşdırması dəyişdirildikdən sonra SteadfastPDF-i yenidən başladın.
+bg:Рестартирайте SteadfastPDF след промяна на инсталацията на Python.
+bn:Python ইনস্টলেশন পরিবর্তন করার পর SteadfastPDF পুনরায় চালু করুন।
+br:Reinicie o SteadfastPDF após alterar a instalação do Python.
+bs:Ponovo pokrenite SteadfastPDF nakon promjene instalacije Pythona.
+by:Перазапусціце SteadfastPDF пасля змены ўсталёўкі Python.
+ca:Reinicieu SteadfastPDF després de canviar la instal·lació de Python.
+ca-xv:Reinicieu el SteadfastPDF després de canviar la instal·lació de Python.
+cn:更改 Python 安装后请重启 SteadfastPDF。
+co:Riavviate SteadfastPDF dopu avè cambiatu l'installazione di Python.
+cy:Ailgychwynnwch SteadfastPDF ar ôl newid y gosodiad Python.
+cz:Po změně instalace Pythonu restartujte SteadfastPDF.
 de:Nach einer Änderung der Python-Installation SteadfastPDF neu starten.
+dk:Genstart SteadfastPDF, når du har ændret Python-installationen.
+el:Επανεκκινήστε το SteadfastPDF μετά την αλλαγή της εγκατάστασης της Python.
+es:Reinicie SteadfastPDF después de cambiar la instalación de Python.
+et:Pärast Pythoni paigalduse muutmist taaskäivita SteadfastPDF.
+eu:Berrabiarazi SteadfastPDF Python-en instalazioa aldatu ondoren.
+fa:پس از تغییر نصب Python، SteadfastPDF را دوباره راه‌اندازی کنید.
+fi:Käynnistä SteadfastPDF uudelleen, kun olet muuttanut Python-asennusta.
+fo:Endurbyrja SteadfastPDF, tá ið tú hevur broytt uppsetingina av Python.
+fr:Redémarrez SteadfastPDF après avoir modifié l'installation de Python.
+fy-nl:Start SteadfastPDF opnij nei it wizigjen fan de Python-ynstallaasje.
+ga:Atosaigh SteadfastPDF tar éis suiteáil Python a athrú.
+gl:Reinicie SteadfastPDF despois de cambiar a instalación de Python.
+he:הפעל מחדש את SteadfastPDF לאחר שינוי התקנת Python.
+hi:Python इंस्टॉलेशन बदलने के बाद SteadfastPDF को पुनः आरंभ करें।
+hr:Ponovno pokrenite SteadfastPDF nakon promjene instalacije Pythona.
+hu:A Python-telepítés módosítása után indítsa újra a SteadfastPDF-et.
+id:Mulai ulang SteadfastPDF setelah mengubah instalasi Python.
+it:Riavvia SteadfastPDF dopo aver modificato l'installazione di Python.
+ja:Python のインストールを変更した後は SteadfastPDF を再起動してください。
+jv:Wiwiti maneh SteadfastPDF sawise ngowahi instalasi Python.
+ka:Python-ის ინსტალაციის შეცვლის შემდეგ გადატვირთეთ SteadfastPDF.
+kr:Python 설치를 변경한 후에는 SteadfastPDF를 다시 시작하세요.
+ku:دوای گۆڕینی دامەزراندنی Python، SteadfastPDF دووبارە بکەرەوە.
+kw:Dastallewgh SteadfastPDF wosa chanjya leans Python.
+lt:Pakeitę Python diegimą, iš naujo paleiskite SteadfastPDF.
+lv:Pēc Python instalācijas maiņas restartējiet SteadfastPDF.
+mk:Рестартирајте го SteadfastPDF откако ќе ја промените инсталацијата на Python.
+ml:Python ഇൻസ്റ്റലേഷൻ മാറ്റിയ ശേഷം SteadfastPDF പുനരാരംഭിക്കുക.
+mm:Python ထည့်သွင်းမှုကို ပြောင်းပြီးနောက် SteadfastPDF ကို ပြန်စတင်ပါ။
+my:Mulakan semula SteadfastPDF selepas menukar pemasangan Python.
+ne:Python स्थापना परिवर्तन गरेपछि SteadfastPDF पुनः सुरु गर्नुहोस्।
+nl:Start SteadfastPDF opnieuw na het wijzigen van de Python-installatie.
+nn:Start SteadfastPDF på nytt etter at du har endra Python-installasjonen.
+no:Start SteadfastPDF på nytt etter at du har endret Python-installasjonen.
+pa:Python ਇੰਸਟਾਲੇਸ਼ਨ ਬਦਲਣ ਤੋਂ ਬਾਅਦ SteadfastPDF ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ।
+pl:Uruchom ponownie SteadfastPDF po zmianie instalacji Pythona.
+pt:Reinicie o SteadfastPDF após alterar a instalação do Python.
+ro:Reporniți SteadfastPDF după schimbarea instalării Python.
+ru:Перезапустите SteadfastPDF после изменения установки Python.
+sat:Python ᱵᱚᱦᱟᱞ ᱵᱚᱫᱚᱞ ᱠᱟᱛᱮ SteadfastPDF ᱫᱚᱦᱲᱟ ᱪᱟᱹᱞᱩᱭ ᱢᱮ᱾
+si:Python ස්ථාපනය වෙනස් කළ පසු SteadfastPDF නැවත ආරම්භ කරන්න.
+sk:Po zmene inštalácie Pythonu reštartujte SteadfastPDF.
+sl:Po spremembi namestitve Pythona znova zaženite SteadfastPDF.
+sn:Tangazve SteadfastPDF mushure mekushandura kuiswa kwePython.
+sp-rs:Ponovo pokrenite SteadfastPDF nakon promene instalacije Pythona.
+sq:Rinisni SteadfastPDF pasi të ndryshoni instalimin e Python.
+sr-rs:Поново покрените SteadfastPDF након промене инсталације Python-а.
+sv:Starta om SteadfastPDF efter att du har ändrat Python-installationen.
+ta:Python நிறுவலை மாற்றிய பிறகு SteadfastPDF ஐ மீண்டும் தொடங்கவும்.
+th:เริ่ม SteadfastPDF ใหม่หลังจากเปลี่ยนการติดตั้ง Python
+tl:I-restart ang SteadfastPDF pagkatapos baguhin ang pag-install ng Python.
+tr:Python kurulumu değiştirildikten sonra SteadfastPDF'yi yeniden başlatın.
+tw:變更 Python 安裝後,請重新啟動 SteadfastPDF。
+uk:Після змін в інсталяції Python перезапустіть SteadfastPDF.
+uz:Python o'rnatilishi o'zgartirilgandan so'ng SteadfastPDF'ni qayta ishga tushiring.
+vn:Khởi động lại SteadfastPDF sau khi thay đổi bản cài đặt Python.
 :RichMedia
 am:RichMedia
+az:Multimedia
+br:Multimídia
+bs:Multimedija
+by:Мультымедыя
+co:Multimedia
 de:Multimedia
+dk:Multimedier
+es:Multimedia
+et:Multimeedia
+fi:Multimedia
+fo:Margmiðlar
+fr:Multimédia
+fy-nl:Multymedia
+gl:Multimedia
+hr:Multimedija
+id:Media interaktif
+it:Multimedia
+jv:Media interaktif
+ka:მულტიმედია
+ku:فرەمیدیا
+kw:Multimedia
+lv:Multivide
+mm:မာလ်တီမီဒီယာ
 my:RichMedia
+nl:Multimedia
+nn:Multimedia
+pt:Multimédia
+ro:Multimedia
+sk:Multimédiá
+sl:Večpredstavnost
+sn:Midhiya inodyidzana nemushandisi
 sp-rs:Multimedija
+sq:Multimedie
+sr-rs:Мултимедија
+sv:Multimedia
+tl:Interaktibong media
+uk:Мультимедіа
 :Rotate &wide pages to fit the paper
 af:Draa&i breë bladsye om by die papier te pas
 am:Պտտել լայն էջերը՝ տեղավորելու համար թղթին (&W)
@@ -19003,7 +20802,59 @@ uk:Повертати широкі сторінки для відповідно�
 uz:&Keng sahifalarni qog'ozga moslashtirish uchun burish
 vn:&Xoay các trang rộng để vừa với khổ giấy
 :Rotated %d\xC2\xB0
+af:Geroteer %d\xC2\xB0
+am:Պտտված է %d\xC2\xB0-ով
+ar:تم التدوير بمقدار %d\xC2\xB0
+az:%d\xC2\xB0 fırladılıb
+bg:Завъртане на %d\xC2\xB0
+bs:Rotirano za %d\xC2\xB0
+by:Павернута на %d\xC2\xB0
+ca:Girat %d\xC2\xB0
+ca-xv:Rotat %d\xC2\xB0
+cn:旋转 %d\xC2\xB0
+cy:Wedi troi %d\xC2\xB0
 de:Um %d\xC2\xB0 gedreht
+dk:Roteret %d\xC2\xB0
+el:Περιστροφή %d\xC2\xB0
+eu:%d\xC2\xB0 biratuta
+fi:Käännetty %d\xC2\xB0
+fo:Snarað %d\xC2\xB0
+fr:Rotation de %d\xC2\xB0
+gl:Rotado %d\xC2\xB0
+he:סיבוב של %d\xC2\xB0
+hi:%d\xC2\xB0 घुमाया गया
+hr:Rotirano za %d\xC2\xB0
+hu:Elforgatva %d\xC2\xB0
+id:Diputar %d\xC2\xB0
+it:Ruotato di %d\xC2\xB0
+ja:%d\xC2\xB0 回転
+jv:Diputer %d\xC2\xB0
+ka:შემობრუნებულია %d\xC2\xB0-ით
+kr:%d\xC2\xB0 회전됨
+ku:بە ڕادەی %d\xC2\xB0 سووڕاوەتەوە
+lv:Pagriezts %d\xC2\xB0
+mk:Ротирано за %d\xC2\xB0
+mm:%d\xC2\xB0 လှည့်ထားသည်
+my:Diputar %d\xC2\xB0
+nn:Rotert %d\xC2\xB0
+no:Rotert %d\xC2\xB0
+pa:%d\xC2\xB0 ਘੁੰਮਾਇਆ ਗਿਆ
+pl:Obrócono o %d\xC2\xB0
+ro:Rotire cu %d\xC2\xB0
+ru:Повернуто на %d\xC2\xB0
+si:%d\xC2\xB0 කින් කරකවා ඇත
+sk:Otočené o %d\xC2\xB0
+sn:Yakatenderedzwa %d\xC2\xB0
+sp-rs:Rotirano za %d\xC2\xB0
+sq:Rrotulluar me %d\xC2\xB0
+sr-rs:Ротирано за %d\xC2\xB0
+sv:Roterad %d\xC2\xB0
+ta:%d\xC2\xB0 சுழற்றப்பட்டது
+th:หมุน %d\xC2\xB0
+tw:旋轉 %d\xC2\xB0
+uk:Повернуто на %d\xC2\xB0
+uz:%d\xC2\xB0 burildi
+vn:Đã xoay %d\xC2\xB0
 :S&tretch pages to fill paper
 af:S&trek bladsye om papier te vul
 am:Ձգել էջերը՝ թուղթը լրացնելու համար (&T)
@@ -20583,13 +22434,297 @@ uk:Встановлений SteadfastPDF не було знайдено.
 uz:SteadfastPDF o'rnatilganligi topilmadi.
 vn:Không tìm thấy gói cài đặt SteadfastPDF.
 :SumatraPDF - Show Printers
+af:SteadfastPDF - Wys Drukkers
+am:SteadfastPDF - Ցուցադրել տպիչները
+ar:SteadfastPDF - إظهار الطابعات
+az:SteadfastPDF - Printerləri Göstər
+bg:SteadfastPDF - Показване на принтери
+bn:SteadfastPDF - প্রিন্টার দেখান
+br:SteadfastPDF - Mostrar Impressoras
+bs:SteadfastPDF - Prikaži štampače
+by:SteadfastPDF - Паказаць прынтары
+ca:SteadfastPDF - Mostra les impressores
+ca-xv:SteadfastPDF - Mostra impressores
+cn:SteadfastPDF - 显示打印机
+co:SteadfastPDF - Affissà e stampette
+cy:SteadfastPDF - Dangos Argraffyddion
+cz:SteadfastPDF - Zobrazit tiskárny
 de:SteadfastPDF – Drucker anzeigen
+dk:SteadfastPDF - Vis printere
+el:SteadfastPDF - Εμφάνιση Εκτυπωτών
+es:SteadfastPDF - Mostrar impresoras
+et:SteadfastPDF - Kuva printerid
+eu:SteadfastPDF - Erakutsi inprimagailuak
+fa:SteadfastPDF - نمایش چاپگرها
+fi:SteadfastPDF - Näytä tulostimet
+fo:SteadfastPDF - Vís prentarar
+fr:SteadfastPDF - Afficher les imprimantes
+fy-nl:SteadfastPDF - Printers toane
+ga:SteadfastPDF - Taispeáin Printéirí
+gl:SteadfastPDF - Mostrar impresoras
+he:SteadfastPDF - הצג מדפסות
+hi:SteadfastPDF - प्रिंटर दिखाएं
+hr:SteadfastPDF - Prikaži pisače
+hu:SteadfastPDF - Nyomtatók megjelenítése
+id:SteadfastPDF - Tampilkan Printer
+it:SteadfastPDF - Mostra stampanti
+ja:SteadfastPDF - プリンターを表示
+jv:SteadfastPDF - Tuduhake Printer
+ka:SteadfastPDF - პრინტერების ჩვენება
+kr:SteadfastPDF - 프린터 표시
+ku:SteadfastPDF - پیشاندانی چاپکەرەکان
+kw:SteadfastPDF - Diskwedhes Pryntoryon
+lt:SteadfastPDF - Rodyti spausdintuvus
+lv:SteadfastPDF - Rādīt printerus
+mk:SteadfastPDF - Прикажи печатачи
+ml:SteadfastPDF - പ്രിന്ററുകൾ കാണിക്കുക
+mm:SteadfastPDF - ပရင်တာများ ပြရန်
+my:SteadfastPDF – Tunjukkan pencetak
+ne:SteadfastPDF - प्रिन्टरहरू देखाउनुहोस्
+nl:SteadfastPDF - Toon printers
+nn:SteadfastPDF - Vis skrivarar
+no:SteadfastPDF - Vis skrivere
+pa:SteadfastPDF - ਪ੍ਰਿੰਟਰ ਦਿਖਾਓ
+pl:SteadfastPDF - Pokaż drukarki
+pt:SteadfastPDF - Mostrar Impressoras
+ro:SteadfastPDF - Afișează imprimantele
+ru:SteadfastPDF - Показать принтеры
+sat:SteadfastPDF - ᱪᱷᱟᱯᱟᱣᱤᱡ ᱠᱚ ᱩᱫᱩᱜᱽ ᱢᱮ
+si:SteadfastPDF - මුද්‍රණ යන්ත්‍ර පෙන්වන්න
+sk:SteadfastPDF - Zobraziť tlačiarne
+sl:SteadfastPDF - Prikaži tiskalnike
+sn:SteadfastPDF – Ratidza mapurinda
+sp-rs:SteadfastPDF - Prikaži štampače
+sq:SteadfastPDF - Shfaq printerët
+sr-rs:SteadfastPDF - Прикажи штампаче
+sv:SteadfastPDF - Visa skrivare
+ta:SteadfastPDF - அச்சுப்பொறிகளைக் காட்டு
+th:SteadfastPDF - แสดงเครื่องพิมพ์
+tl:SteadfastPDF - Ipakita ang mga Printer
+tr:SteadfastPDF - Yazıcıları Göster
+tw:SteadfastPDF - 顯示印表機
+uk:SteadfastPDF - Показати принтери
+uz:SteadfastPDF - Printerlarni ko‘rsatish
+vn:SteadfastPDF – Hiển thị máy in
 :SumatraPDF File Picker
+af:SteadfastPDF-lêerkieser
+am:SteadfastPDF-ի ֆայլերի ընտրիչ
+ar:منتقي ملفات SteadfastPDF
+az:SteadfastPDF fayl seçicisi
+bg:Прозорец за избор на файлове на SteadfastPDF
+bn:SteadfastPDF ফাইল পিকার
+br:Seletor de Arquivos do SteadfastPDF
+bs:Birač datoteka programa SteadfastPDF
+by:Акно выбару файлаў SteadfastPDF
+ca:Selector de fitxers del SteadfastPDF
+ca-xv:Selector de fitxers de SteadfastPDF
+cn:SteadfastPDF 文件选择器
+co:Selettore di fugliali di SteadfastPDF
+cy:Dewisydd Ffeiliau SteadfastPDF
+cz:Výběr souborů SteadfastPDF
 de:SteadfastPDF-Dateidialog
+dk:SteadfastPDF-filvælger
+el:Επιλογέας αρχείων SteadfastPDF
+es:Selector de archivos de SteadfastPDF
+et:Programmi SteadfastPDF failivalija
+eu:SteadfastPDF-ren fitxategi-hautatzailea
+fa:انتخابگر فایل SteadfastPDF
+fi:SteadfastPDF-tiedostonvalitsin
+fo:Fíluveljari í SteadfastPDF
+fr:Sélecteur de fichiers SteadfastPDF
+fy-nl:SteadfastPDF-bestânskiezer
+ga:Roghnóir Comhad SteadfastPDF
+gl:Selector de ficheiros de SteadfastPDF
+he:בורר הקבצים של SteadfastPDF
+hi:SteadfastPDF फ़ाइल पिकर
+hr:Birač datoteka programa SteadfastPDF
+hu:SteadfastPDF fájlválasztó
+id:Pemilih berkas SteadfastPDF
+it:Selettore di file di SteadfastPDF
+ja:SteadfastPDF ファイルピッカー
+jv:Pamilih file SteadfastPDF
+ka:SteadfastPDF-ის ფაილის ამრჩევი
+kr:SteadfastPDF 파일 선택기
+ku:هەڵبژاردەری پەڕگەی SteadfastPDF
+kw:Dewiser Restrennow SteadfastPDF
+lt:SteadfastPDF failų parinkiklis
+lv:SteadfastPDF failu atlasītājs
+mk:Избирач на датотеки на SteadfastPDF
+ml:SteadfastPDF ഫയൽ പിക്കർ
+mm:SteadfastPDF ဖိုင်ရွေးချယ်ကိရိယာ
+my:Pemilih fail SteadfastPDF
+ne:SteadfastPDF फाइल पिकर
+nl:SteadfastPDF-bestandskiezer
+nn:Filveljar i SteadfastPDF
+no:Filvelger i SteadfastPDF
+pa:SteadfastPDF ਦਾ ਫ਼ਾਈਲ ਚੋਣਕਾਰ
+pl:Okno wyboru plików SteadfastPDF
+pt:Seletor de ficheiros do SteadfastPDF
+ro:Selector de fișiere SteadfastPDF
+ru:Окно выбора файлов SteadfastPDF
+sat:SteadfastPDF ᱨᱮᱫ ᱵᱟᱪᱷᱚᱱᱤᱭᱟᱹ
+si:SteadfastPDF ගොනු තෝරකය
+sk:Výber súborov SteadfastPDF
+sl:Izbirnik datotek programa SteadfastPDF
+sn:Musarudzi wemafaira weSteadfastPDF
+sp-rs:Birač datoteka programa SteadfastPDF
+sq:Zgjedhësi i skedarëve të SteadfastPDF
+sr-rs:Бирач датотека програма SteadfastPDF
+sv:Filväljare i SteadfastPDF
+ta:SteadfastPDF கோப்புத் தேர்வி
+th:ตัวเลือกไฟล์ของ SteadfastPDF
+tl:Tagapili ng file ng SteadfastPDF
+tr:SteadfastPDF dosya seçicisi
+tw:SteadfastPDF 檔案選擇器
+uk:Вікно вибору файлів SteadfastPDF
+uz:SteadfastPDF fayl tanlagichi
+vn:Trình chọn tệp SteadfastPDF
 :SumatraPDF Web...
+af:SumatraPDF Web...
+am:SumatraPDF Web...
+ar:SumatraPDF Web...
+az:SumatraPDF Web...
+bg:SumatraPDF Web...
+bn:SumatraPDF Web...
+br:SumatraPDF Web...
+bs:SumatraPDF Web...
+by:SumatraPDF Web...
+ca:SumatraPDF Web...
+ca-xv:SumatraPDF Web...
+cn:SumatraPDF Web...
+co:SumatraPDF Web...
+cy:SumatraPDF Web...
+cz:SumatraPDF Web...
 de:SumatraPDF Web …
+dk:SumatraPDF Web...
+el:SumatraPDF Web...
+es:SumatraPDF Web...
+et:SumatraPDF Web...
+eu:SumatraPDF Web...
+fa:SumatraPDF Web...
+fi:SumatraPDF Web...
+fo:SumatraPDF Web...
+fr:SumatraPDF Web...
+fy-nl:SumatraPDF Web...
+ga:SumatraPDF Web...
+gl:SumatraPDF Web...
+he:SumatraPDF Web...
+hi:SumatraPDF Web...
+hr:SumatraPDF Web...
+hu:SumatraPDF Web...
+id:SumatraPDF Web...
+it:SumatraPDF Web...
+ja:SumatraPDF Web...
+jv:SumatraPDF Web...
+ka:SumatraPDF Web...
+kr:SumatraPDF Web...
+ku:SumatraPDF Web...
+kw:SumatraPDF Web...
+lt:SumatraPDF Web...
+lv:SumatraPDF Web...
+mk:SumatraPDF Web...
+ml:SumatraPDF Web...
+mm:SumatraPDF Web...
+my:SumatraPDF Web...
+ne:SumatraPDF Web...
+nl:SumatraPDF Web...
+nn:SumatraPDF Web...
+no:SumatraPDF Web...
+pa:SumatraPDF Web...
+pl:SumatraPDF Web...
+pt:SumatraPDF Web...
+ro:SumatraPDF Web...
+ru:SumatraPDF Web...
+sat:SumatraPDF Web...
+si:SumatraPDF Web...
+sk:SumatraPDF Web...
+sl:SumatraPDF Web...
+sn:SumatraPDF Web...
+sp-rs:SumatraPDF Web...
+sq:SumatraPDF Web...
+sr-rs:SumatraPDF Web...
+sv:SumatraPDF Web...
+ta:SumatraPDF Web...
+th:SumatraPDF Web...
+tl:SumatraPDF Web...
+tr:SumatraPDF Web...
+tw:SumatraPDF Web...
+uk:SumatraPDF Web...
+uz:SumatraPDF Web...
+vn:SumatraPDF Web...
 :SumatraPDF is already the default for its registered file types.
+af:SteadfastPDF is reeds die verstek vir sy geregistreerde lêertipes.
+am:SteadfastPDF-ն արդեն լռելյայն ծրագիրն է իր գրանցած ֆայլերի տեսակների համար։
+ar:SteadfastPDF هو بالفعل البرنامج الافتراضي لأنواع الملفات المسجلة له.
+az:SteadfastPDF artıq qeydiyyatdan keçmiş fayl növləri üçün standart proqramdır.
+bg:SteadfastPDF вече е програмата по подразбиране за регистрираните си типове файлове.
+bn:SteadfastPDF ইতিমধ্যেই এর নিবন্ধিত ফাইলের ধরনগুলোর জন্য ডিফল্ট অ্যাপ।
+br:O SteadfastPDF já é o padrão para seus tipos de arquivo registrados.
+bs:SteadfastPDF je već zadani program za svoje registrirane vrste datoteka.
+by:SteadfastPDF ужо з’яўляецца праграмай па змаўчанні для сваіх зарэгістраваных тыпаў файлаў.
+ca:SteadfastPDF ja és l'aplicació predeterminada per als seus tipus de fitxer registrats.
+ca-xv:SteadfastPDF ja és l'aplicació predeterminada per als seus tipus de fitxer registrats.
+cn:SteadfastPDF 已是其已注册文件类型的默认程序。
+co:SteadfastPDF hè digià u prugramma predefinitu per i so tipi di fugliale arregistrati.
+cy:SteadfastPDF yw'r rhagosodiad eisoes ar gyfer ei fathau o ffeiliau cofrestredig.
+cz:SteadfastPDF je již výchozí aplikací pro své registrované typy souborů.
 de:SteadfastPDF ist bereits das Standardprogramm für alle zugeordneten Dateitypen.
+dk:SteadfastPDF er allerede standardprogrammet for sine registrerede filtyper.
+el:Το SteadfastPDF είναι ήδη η προεπιλογή για τους καταχωρισμένους τύπους αρχείων του.
+es:SteadfastPDF ya es la aplicación predeterminada para sus tipos de archivo registrados.
+et:SteadfastPDF on juba oma registreeritud failitüüpide vaikerakendus.
+eu:SteadfastPDF dagoeneko bere erregistratutako fitxategi motetarako lehenetsia da.
+fa:SteadfastPDF هم‌اکنون برنامهٔ پیش‌فرض برای انواع فایل‌هایی است که به نام آن ثبت شده‌اند.
+fi:SteadfastPDF on jo oletussovellus rekisteröidyille tiedostotyypeilleen.
+fo:SteadfastPDF er longu sjálvvalda forritið fyri tey fílusløg, sum eru skrásett til tað.
+fr:SteadfastPDF est déjà l'application par défaut pour ses types de fichiers enregistrés.
+fy-nl:SteadfastPDF is al de standert foar syn registrearre bestânstypen.
+ga:Is é SteadfastPDF an réamhshocrú cheana féin dá chineálacha comhaid cláraithe.
+gl:SteadfastPDF xa é o programa predeterminado para os seus tipos de ficheiro rexistrados.
+he:SteadfastPDF כבר מוגדר כברירת המחדל לסוגי הקבצים הרשומים שלו.
+hi:SteadfastPDF अपने पंजीकृत फ़ाइल प्रकारों के लिए पहले से ही डिफ़ॉल्ट ऐप है।
+hr:SteadfastPDF je već zadani program za svoje registrirane vrste datoteka.
+hu:A SteadfastPDF már az alapértelmezett alkalmazás a hozzá regisztrált fájltípusokhoz.
+id:SteadfastPDF sudah menjadi aplikasi bawaan untuk jenis berkas yang didaftarkannya.
+it:SteadfastPDF è già il programma predefinito per i tipi di file che ha registrato.
+ja:SteadfastPDF は、登録されているファイル形式の既定のアプリにすでに設定されています。
+jv:SteadfastPDF wis dadi standar kanggo jinis berkas sing didaftarake.
+ka:SteadfastPDF უკვე ნაგულისხმევი პროგრამაა მისთვის რეგისტრირებული ფაილების ტიპებისთვის.
+kr:SteadfastPDF는 이미 등록된 파일 형식의 기본 프로그램입니다.
+ku:SteadfastPDF پێشتر کراوەتە بەرنامەی بنەڕەتی بۆ جۆرە پەڕگە تۆمارکراوەکانی.
+kw:SteadfastPDF yw an towlen dre dhefowt seulabrys rag y eghennow restren kovskrivys.
+lt:„SteadfastPDF“ jau yra numatytoji programa visiems jai priskirtiems failų tipams.
+lv:SteadfastPDF jau ir noklusējuma programma visiem tai piesaistītajiem failu tipiem.
+mk:SteadfastPDF е веќе стандардна програма за своите регистрирани типови датотеки.
+ml:SteadfastPDF ഇതിനകം തന്നെ അതിന്റെ രജിസ്റ്റർ ചെയ്ത ഫയൽ തരങ്ങൾക്കുള്ള ഡിഫോൾട്ട് ആണ്.
+mm:SteadfastPDF သည် မှတ်ပုံတင်ထားသော ဖိုင်အမျိုးအစားများအတွက် မူလပရိုဂရမ် ဖြစ်နေပြီးဖြစ်သည်။
+my:SteadfastPDF sudah menjadi aplikasi lalai untuk jenis fail yang didaftarkannya.
+ne:SteadfastPDF पहिले नै यसका दर्ता गरिएका फाइल प्रकारहरूका लागि पूर्वनिर्धारित हो।
+nl:SteadfastPDF is al de standaardapplicatie voor de geregistreerde bestandstypen.
+nn:SteadfastPDF er allereie standardprogrammet for dei registrerte filtypane sine.
+no:SteadfastPDF er allerede standardprogrammet for sine registrerte filtyper.
+pa:SteadfastPDF ਪਹਿਲਾਂ ਹੀ ਆਪਣੀਆਂ ਰਜਿਸਟਰ ਕੀਤੀਆਂ ਫਾਈਲ ਕਿਸਮਾਂ ਲਈ ਡਿਫਾਲਟ ਹੈ।
+pl:SteadfastPDF jest już domyślną aplikacją dla swoich zarejestrowanych typów plików.
+pt:O SteadfastPDF já é a aplicação predefinida para os seus tipos de ficheiro registados.
+ro:SteadfastPDF este deja aplicația implicită pentru tipurile de fișiere pe care le gestionează.
+ru:SteadfastPDF уже используется по умолчанию для своих зарегистрированных типов файлов.
+sat:SteadfastPDF ᱫᱚ ᱟᱡᱟᱜ ᱨᱮᱡᱤᱥᱴᱟᱨ ᱟᱠᱟᱱ ᱨᱮᱫ ᱞᱮᱠᱟᱱ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱜᱮ ᱰᱤᱯᱷᱚᱞᱴ ᱮᱯ ᱠᱟᱱᱟ᱾
+si:SteadfastPDF දැනටමත් එහි ලියාපදිංචි ගොනු වර්ග සඳහා පෙරනිමිය වේ.
+sk:SteadfastPDF je už predvolenou aplikáciou pre svoje registrované typy súborov.
+sl:SteadfastPDF je že privzeti program za svoje registrirane vrste datotek.
+sn:SteadfastPDF ndiyo yatova purogiramu inoshandiswa pamhando dzemafaira dzayakanyoresa.
+sp-rs:SteadfastPDF je već podrazumevana aplikacija za svoje registrovane tipove datoteka.
+sq:SteadfastPDF është tashmë programi i parazgjedhur për llojet e skedarëve të regjistruar për të.
+sr-rs:SteadfastPDF је већ подразумевани програм за своје регистроване типове датотека.
+sv:SteadfastPDF är redan standardprogram för sina registrerade filtyper.
+ta:SteadfastPDF ஏற்கனவே அதன் பதிவு செய்யப்பட்ட கோப்பு வகைகளுக்கு இயல்புநிலையாக உள்ளது.
+th:SteadfastPDF เป็นโปรแกรมเริ่มต้นสำหรับชนิดไฟล์ที่ลงทะเบียนไว้อยู่แล้ว
+tl:Ang SteadfastPDF na ang default para sa mga nakarehistro nitong uri ng file.
+tr:SteadfastPDF, kayıtlı dosya türleri için zaten varsayılan uygulamadır.
+tw:SteadfastPDF 已是其已登錄檔案類型的預設程式。
+uk:SteadfastPDF уже є програмою за замовчуванням для своїх зареєстрованих типів файлів.
+uz:SteadfastPDF unga biriktirilgan fayl turlari uchun allaqachon asosiy dastur sifatida belgilangan.
+vn:SteadfastPDF đã là ứng dụng mặc định cho các loại tệp mà nó đã đăng ký.
 :SumatraPDF may have crashed while processing one of these files. If you send the file to the SumatraPDF developer, we might be able to fix the crash. Only the SumatraPDF developer can access the files.
 af:SteadfastPDF het dalk onverwags gesluit terwyl dit een van hierdie lêers verwerk het. As jy die lêer aan die ontwikkelaar van SteadfastPDF stuur, kan ons die fout dalk regstel. Slegs die ontwikkelaar het toegang tot die lêers.
 am:Հնարավոր է՝ այս ֆայլերից մեկը մշակելիս SteadfastPDF-ի աշխատանքը վթարային ընդհատվել է։ Եթե ֆայլն ուղարկեք SteadfastPDF-ի մշակողին, գուցե կարողանանք շտկել խնդիրը։ Ֆայլերը հասանելի են միայն մշակողին։
@@ -20664,9 +22799,151 @@ uk:Можливо, збій SteadfastPDF стався під час обробк
 uz:SteadfastPDF ushbu fayllardan birini qayta ishlashda kutilmaganda yopilgan bo‘lishi mumkin. Faylni SteadfastPDF dasturini ishlab chiquvchiga yuborsangiz, xatoni tuzatishimiz mumkin. Yuborilgan fayllardan faqat dastur ishlab chiquvchisi foydalana oladi.
 vn:SteadfastPDF có thể đã gặp sự cố khi xử lý một trong các tập tin này. Nếu bạn gửi tập tin đó cho nhà phát triển SteadfastPDF, chúng tôi có thể tìm ra cách khắc phục. Chỉ nhà phát triển SteadfastPDF mới có thể truy cập các tập tin này.
 :That is not a SumatraPDF Web API key.
+af:Dit is nie ’n API-sleutel vir SumatraPDF Web nie.
+am:Սա SumatraPDF Web-ի API բանալի չէ։
+ar:هذا ليس مفتاح API لـ SumatraPDF Web.
+az:Bu, SumatraPDF Web API açarı deyil.
+bg:Това не е API ключ за SumatraPDF Web.
+bn:এটি SumatraPDF Web-এর API কী নয়।
+br:Esta não é uma chave de API do SumatraPDF Web.
+bs:To nije SumatraPDF Web API ključ.
+by:Гэта не ключ API для SumatraPDF Web.
+ca:Aquesta no és una clau API de SumatraPDF Web.
+ca-xv:Això no és una clau d'API de SumatraPDF Web.
+cn:这不是有效的 SumatraPDF Web API 密钥。
+co:Què ùn hè micca una chjave API per SumatraPDF Web.
+cy:Nid allwedd API ar gyfer SumatraPDF Web yw hon.
+cz:Toto není klíč API pro SumatraPDF Web.
 de:Dies ist kein API-Schlüssel für SumatraPDF Web.
+dk:Det er ikke en API-nøgle til SumatraPDF Web.
+el:Αυτό δεν είναι κλειδί API του SumatraPDF Web.
+es:Esa no es una clave API de SumatraPDF Web.
+et:See ei ole teenuse SumatraPDF Web API võti.
+eu:Hori ez da SumatraPDF Web zerbitzuaren API-gakoa.
+fa:این یک کلید API معتبر برای SumatraPDF Web نیست.
+fi:Tämä ei ole SumatraPDF Web -palvelun API-avain.
+fo:Hetta er ikki ein API-lykill til SumatraPDF Web.
+fr:Ce n’est pas une clé d’API pour SumatraPDF Web.
+fy-nl:Dat is gjin API-kaai foar SumatraPDF Web.
+ga:Ní eochair API do SumatraPDF Web é sin.
+gl:Iso non é unha clave da API de SumatraPDF Web.
+he:זה אינו מפתח API של SumatraPDF Web.
+hi:यह SumatraPDF Web API कुंजी नहीं है।
+hr:To nije SumatraPDF Web API ključ.
+hu:Ez nem a SumatraPDF Web szolgáltatáshoz tartozó API-kulcs.
+id:Itu bukan kunci API SumatraPDF Web.
+it:Questa non è una chiave API di SumatraPDF Web.
+ja:これは SumatraPDF Web の API キーではありません。
+jv:Iku dudu kunci API SumatraPDF Web.
+ka:ეს არ არის SumatraPDF Web-ის API გასაღები.
+kr:올바른 SumatraPDF Web API 키가 아닙니다.
+ku:ئەمە کلیلی API ـی SumatraPDF Web نییە.
+kw:Ny yw hemma alhwedh API rag SumatraPDF Web.
+lt:Tai nėra SumatraPDF Web API raktas.
+lv:Šī nav SumatraPDF Web API atslēga.
+mk:Тоа не е API клуч за SumatraPDF Web.
+ml:ഇത് SumatraPDF Web-നുള്ള API കീ അല്ല.
+mm:၎င်းသည် SumatraPDF Web API ကီးမဟုတ်ပါ။
+my:Itu bukan kunci API SumatraPDF Web.
+ne:यो SumatraPDF Web API कुञ्जी होइन।
+nl:Dit is geen API-sleutel voor SumatraPDF Web.
+nn:Dette er ikkje ein API-nøkkel for SumatraPDF Web.
+no:Dette er ikke en API-nøkkel for SumatraPDF Web.
+pa:ਇਹ SumatraPDF Web ਦੀ API ਕੁੰਜੀ ਨਹੀਂ ਹੈ।
+pl:To nie jest klucz API SumatraPDF Web.
+pt:Esta não é uma chave de API do SumatraPDF Web.
+ro:Aceasta nu este o cheie API SumatraPDF Web.
+ru:Это не ключ API SumatraPDF Web.
+sat:ᱱᱚᱶᱟ SumatraPDF Web ᱨᱮᱱᱟᱜ API ᱠᱩᱸᱡᱤ ᱫᱚ ᱵᱟᱝ ᱠᱟᱱᱟ᱾
+si:මෙය SumatraPDF Web සඳහා වන API යතුරක් නොවේ.
+sk:Toto nie je kľúč API pre SumatraPDF Web.
+sl:To ni ključ API za SumatraPDF Web.
+sn:Iyo haisi kiyi yeSumatraPDF Web API.
+sp-rs:To nije API ključ za SumatraPDF Web.
+sq:Ky nuk është një çelës API i SumatraPDF Web.
+sr-rs:То није API кључ за SumatraPDF Web.
+sv:Detta är inte en API-nyckel för SumatraPDF Web.
+ta:இது SumatraPDF Web-க்கான API விசை அல்ல.
+th:นี่ไม่ใช่คีย์ API ของ SumatraPDF Web
+tl:Hindi iyan isang SumatraPDF Web API key.
+tr:Bu bir SumatraPDF Web API anahtarı değil.
+tw:這不是 SumatraPDF Web API 金鑰。
+uk:Це не ключ API для SumatraPDF Web.
+uz:Bu SumatraPDF Web API kaliti emas.
+vn:Đây không phải là khóa API của SumatraPDF Web.
 :This file is over 50 MiB. SumatraPDF will not download it.
+af:Hierdie lêer is groter as 50 MiB. SteadfastPDF sal dit nie aflaai nie.
+am:Այս ֆայլի չափը գերազանցում է 50 MiB-ը։ SteadfastPDF-ը չի ներբեռնի այն։
+ar:يتجاوز حجم هذا الملف 50 MiB. لن ينزّله SteadfastPDF.
+az:Faylın ölçüsü 50 MiB-dan çoxdur. SteadfastPDF onu endirməyəcək.
+bg:Този файл е над 50 MiB. SteadfastPDF няма да го изтегли.
+bn:এই ফাইলটি 50 MiB-এর বেশি। SteadfastPDF এটি ডাউনলোড করবে না।
+br:Este arquivo tem mais de 50 MiB. O SteadfastPDF não vai baixá-lo.
+bs:Ova datoteka je veća od 50 MiB. SteadfastPDF je neće preuzeti.
+by:Памер файла перавышае 50 MiB. SteadfastPDF не будзе яго спампоўваць.
+ca:Aquest fitxer supera els 50 MiB. SteadfastPDF no el descarregarà.
+ca-xv:Este fitxer supera els 50 MiB. SteadfastPDF no el descarregarà.
+cn:此文件超过 50 MiB。SteadfastPDF 不会下载它。
+co:Stu fugliale face più di 50 MiB. SteadfastPDF ùn lu scaricherà micca.
+cy:Mae'r ffeil hon dros 50 MiB. Ni fydd SteadfastPDF yn ei lawrlwytho.
+cz:Tento soubor je větší než 50 MiB. SteadfastPDF jej nestáhne.
 de:Die Datei ist größer als 50 MiB. SteadfastPDF lädt sie nicht herunter.
+dk:Denne fil er større end 50 MiB. SteadfastPDF henter den ikke.
+el:Αυτό το αρχείο είναι πάνω από 50 MiB. Το SteadfastPDF δεν θα το κατεβάσει.
+es:Este archivo supera los 50 MiB. SteadfastPDF no lo descargará.
+et:See fail on üle 50 MiB suurune. SteadfastPDF ei lae seda alla.
+eu:Fitxategi hau 50 MiB baino handiagoa da. SteadfastPDF-k ez du deskargatuko.
+fa:حجم این فایل بیش از 50 MiB است. SteadfastPDF آن را دانلود نخواهد کرد.
+fi:Tiedoston koko ylittää 50 MiB. SteadfastPDF ei lataa sitä.
+fo:Fílan er størri enn 50 MiB. SteadfastPDF tekur hana ikki niður.
+fr:Ce fichier fait plus de 50 MiB. SteadfastPDF ne le téléchargera pas.
+fy-nl:Dit bestân is grutter as 50 MiB. SteadfastPDF sil it net downloade.
+ga:Tá an comhad seo os cionn 50 MiB. Ní íoslódálfaidh SteadfastPDF é.
+gl:Este ficheiro supera os 50 MiB. SteadfastPDF non o descargará.
+he:קובץ זה גדול מ-50 MiB. SteadfastPDF לא יוריד אותו.
+hi:यह फ़ाइल 50 MiB से अधिक है। SteadfastPDF इसे डाउनलोड नहीं करेगा।
+hr:Ova datoteka je veća od 50 MiB. SteadfastPDF je neće preuzeti.
+hu:Ez a fájl több mint 50 MiB. A SteadfastPDF nem fogja letölteni.
+id:Ukuran berkas ini melebihi 50 MiB. SteadfastPDF tidak akan mengunduhnya.
+it:Questo file supera i 50 MiB. SteadfastPDF non lo scaricherà.
+ja:このファイルは 50 MiB を超えています。SteadfastPDF はダウンロードしません。
+jv:File iki luwih saka 50 MiB. SteadfastPDF ora bakal ngundhuh file iki.
+ka:ამ ფაილის ზომა 50 MiB-ს აღემატება. SteadfastPDF მას არ ჩამოტვირთავს.
+kr:이 파일은 50 MiB를 초과합니다. SteadfastPDF는 다운로드하지 않습니다.
+ku:قەبارەی ئەم پەڕگەیە لە 50 MiB زیاترە. SteadfastPDF دایناگرێت.
+kw:An restren ma yw brassa ages 50 MiB. Ny wra SteadfastPDF hy hiskarga.
+lt:Failas didesnis nei 50 MiB. „SteadfastPDF“ jo neatsisiųs.
+lv:Šis fails ir lielāks par 50 MiB. SteadfastPDF to nelejupielādēs.
+mk:Оваа датотека е поголема од 50 MiB. SteadfastPDF нема да ја преземе.
+ml:ഈ ഫയൽ 50 MiB-ൽ കൂടുതലാണ്. SteadfastPDF ഇത് ഡൗൺലോഡ് ചെയ്യില്ല.
+mm:ဤဖိုင်သည် 50 MiB ထက်ကျော်လွန်သည်။ SteadfastPDF က ၎င်းကို ဒေါင်းလုဒ်လုပ်မည်မဟုတ်ပါ။
+my:Fail ini melebihi 50 MiB. SteadfastPDF tidak akan memuat turunnya.
+ne:यो फाइल 50 MiB भन्दा बढी छ। SteadfastPDF ले यसलाई डाउनलोड गर्दैन।
+nl:Dit bestand is groter dan 50 MiB. SteadfastPDF zal het niet downloaden.
+nn:Denne fila er over 50 MiB. SteadfastPDF vil ikkje laste ho ned.
+no:Denne filen er over 50 MiB. SteadfastPDF vil ikke laste den ned.
+pa:ਇਹ ਫਾਈਲ 50 MiB ਤੋਂ ਵੱਧ ਹੈ। SteadfastPDF ਇਸਨੂੰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਕਰੇਗਾ।
+pl:Ten plik ma ponad 50 MiB. SteadfastPDF nie pobierze go.
+pt:Este ficheiro tem mais de 50 MiB. O SteadfastPDF não o irá transferir.
+ro:Acest fișier depășește 50 MiB. SteadfastPDF nu îl va descărca.
+ru:Размер файла превышает 50 MiB. SteadfastPDF не будет его скачивать.
+sat:ᱱᱚᱣᱟ ᱨᱮᱫᱽ ᱫᱚ 50 MiB ᱠᱷᱚᱱ ᱰᱷᱮᱨ ᱜᱮᱭᱟ᱾ SteadfastPDF ᱫᱚ ᱱᱚᱣᱟ ᱵᱟᱭ ᱰᱟᱣᱱᱞᱳᱰ ᱠᱟᱭᱟ᱾
+si:මෙම ගොනුව 50 MiB ඉක්මවයි. SteadfastPDF එය බාගත නොකරනු ඇත.
+sk:Tento súbor je väčší ako 50 MiB. SteadfastPDF ho nestiahne.
+sl:Ta datoteka je večja od 50 MiB. SteadfastPDF je ne bo prenesel.
+sn:Faira iri rinopfuura 50 MiB. SteadfastPDF haizoridhawunirodha.
+sp-rs:Datoteka je veća od 50 MiB. SteadfastPDF je neće preuzeti.
+sq:Ky skedar është mbi 50 MiB. SteadfastPDF nuk do ta shkarkojë atë.
+sr-rs:Датотека је већа од 50 MiB. SteadfastPDF је неће преузети.
+sv:Den här filen är över 50 MiB. SteadfastPDF kommer inte att ladda ner den.
+ta:இந்தக் கோப்பின் அளவு 50 MiB-ஐ விட அதிகம். SteadfastPDF இதைப் பதிவிறக்காது.
+th:ไฟล์นี้มีขนาดเกิน 50 MiB ดังนั้น SteadfastPDF จะไม่ดาวน์โหลดไฟล์นี้
+tl:Higit sa 50 MiB ang file na ito. Hindi ito ida-download ng SteadfastPDF.
+tr:Bu dosya 50 MiB'den büyük. SteadfastPDF bunu indirmeyecek.
+tw:此檔案超過 50 MiB。SteadfastPDF 將不會下載它。
+uk:Розмір файлу перевищує 50 MiB. SteadfastPDF не завантажуватиме його.
+uz:Bu fayl 50 MiB dan katta. SteadfastPDF uni yuklab olmaydi.
+vn:Tệp này có dung lượng trên 50 MiB. SteadfastPDF sẽ không tải xuống.
 :This file is over 50 MiB. SumatraPDF will not upload it. The website still accepts files up to 200 MiB.
 af:Hierdie lêer is groter as 50 MiB. SteadfastPDF sal dit nie oplaai nie. Die webwerf aanvaar steeds lêers van tot 200 MiB.
 am:Ֆայլի չափը գերազանցում է 50 MiB-ը։ SteadfastPDF-ը չի վերբեռնի այն։ Կայքը դեռ ընդունում է մինչև 200 MiB չափով ֆայլեր։
@@ -20741,7 +23018,78 @@ uk:Розмір файлу перевищує 50 MiB. SteadfastPDF не надс
 uz:Fayl hajmi 50 MiB dan katta. SteadfastPDF uni yuklamaydi. Sayt hali ham 200 MiB gacha bo‘lgan fayllarni qabul qiladi.
 vn:Tập tin này lớn hơn 50 MiB nên SteadfastPDF sẽ không tải lên. Trang web vẫn cho phép tải lên các tập tin có dung lượng tối đa 200 MiB.
 :This is a copy. Edits stay on this computer until you upload again. Save does not update SumatraPDF Web.
+af:Dit is ’n kopie. Wysigings bly op hierdie rekenaar totdat jy die lêer weer oplaai. As jy die lêer stoor, word die kopie op SumatraPDF Web nie bygewerk nie.
+am:Սա պատճեն է։ Փոփոխությունները կմնան այս համակարգչում, մինչև ֆայլը նորից վերբեռնեք։ Պահպանելիս SumatraPDF Web-ում գտնվող ֆայլը չի թարմացվում։
+ar:هذه نسخة. تبقى التعديلات على هذا الكمبيوتر حتى ترفع الملف مجددًا. لا يؤدي الحفظ إلى تحديث الملف على SumatraPDF Web.
+az:Bu, faylın nüsxəsidir. Faylı yenidən göndərənədək dəyişikliklər bu kompüterdə qalır. Nüsxəni saxlamaqla SumatraPDF Web-dəki fayl yenilənmir.
+bg:Това е копие. Промените остават на този компютър, докато не качите файла отново. Запазването на копието не обновява файла в SumatraPDF Web.
+bn:এটি একটি কপি। আবার আপলোড না করা পর্যন্ত পরিবর্তনগুলো এই কম্পিউটারেই থাকবে। সংরক্ষণ করলে SumatraPDF Web-এ থাকা ফাইলটি হালনাগাদ হবে না।
+br:Esta é uma cópia. As alterações ficam neste computador até você enviar o arquivo novamente. Salvar o arquivo não atualiza a cópia no SumatraPDF Web.
+bs:Ovo je kopija. Izmjene ostaju na ovom računaru dok ponovo ne pošaljete datoteku. Spremanje kopije ne ažurira datoteku na usluzi SumatraPDF Web.
+by:Гэта копія. Змены застаюцца на гэтым камп’ютары, пакуль вы зноў не адправіце файл. Пры захаванні копіі файл на SumatraPDF Web не абнаўляецца.
+ca:Aquesta és una còpia. Els canvis es queden en aquest ordinador fins que torneu a pujar el fitxer. Si el deseu, la còpia de SumatraPDF Web no s'actualitzarà.
+ca-xv:Esta és una còpia. Els canvis es queden en este ordinador fins que torneu a pujar el fitxer. Si el guardeu, la còpia de SumatraPDF Web no s'actualitzarà.
+cn:这是一个副本。编辑内容会保存在本地计算机上，直到您再次上传。保存操作不会更新 SumatraPDF Web。
+co:Questa hè una copia. E mudificazioni fermanu nant’à st’urdinatore finch’è vo ùn caricate torna u fugliale. L’arregistramentu ùn aghjurna micca a copia nant’à SumatraPDF Web.
+cy:Copi yw hwn. Bydd y newidiadau'n aros ar y cyfrifiadur hwn nes i chi uwchlwytho'r ffeil eto. Nid yw cadw'r ffeil yn diweddaru'r copi ar SumatraPDF Web.
+cz:Toto je kopie. Změny zůstanou v tomto počítači, dokud soubor znovu nenahrajete. Uložením kopie se soubor ve službě SumatraPDF Web neaktualizuje.
 de:Dies ist eine Kopie. Änderungen bleiben bis zum erneuten Hochladen auf diesem Rechner. Beim Speichern wird die Datei auf SumatraPDF Web nicht aktualisiert.
+dk:Dette er en kopi. Ændringerne bliver på denne computer, indtil du uploader filen igen. Når du gemmer filen, opdateres kopien på SumatraPDF Web ikke.
+el:Αυτό είναι αντίγραφο. Οι αλλαγές παραμένουν σε αυτόν τον υπολογιστή μέχρι να ανεβάσετε ξανά το αρχείο. Η αποθήκευση του αντιγράφου δεν ενημερώνει το αρχείο στο SumatraPDF Web.
+es:Esta es una copia. Los cambios se guardan en este equipo hasta que vuelva a subir el archivo. Al guardar el archivo no se actualiza la copia de SumatraPDF Web.
+et:See on koopia. Muudatused jäävad sellesse arvutisse, kuni laadid faili uuesti üles. Koopia salvestamine ei uuenda faili teenuses SumatraPDF Web.
+eu:Hau kopia bat da. Aldaketak ordenagailu honetan geratuko dira fitxategia berriro igo arte. Gordetzean ez da SumatraPDF Web zerbitzuko kopia eguneratzen.
+fa:این یک کپی است. تا زمانی که فایل را دوباره بارگذاری نکنید، تغییرات فقط روی این رایانه می‌مانند. ذخیره کردن، فایل موجود در SumatraPDF Web را به‌روز نمی‌کند.
+fi:Tämä on kopio. Muutokset säilyvät tällä tietokoneella, kunnes lähetät tiedoston uudelleen. Kopion tallentaminen ei päivitä SumatraPDF Web -palvelussa olevaa tiedostoa.
+fo:Hetta er eitt avrit. Broytingarnar verða verandi á hesi telduni, til tú leggur fíluna upp aftur. Tá ið tú goymir fíluna, verður avritið á SumatraPDF Web ikki dagført.
+fr:Ceci est une copie. Les modifications restent sur cet ordinateur jusqu’à ce que vous téléversiez à nouveau le fichier. L’enregistrement ne met pas à jour la copie sur SumatraPDF Web.
+fy-nl:Dit is in kopy. De wizigingen bliuwe op dizze kompjûter oant jo it bestân opnij oplade. By it bewarjen wurdt de kopy op SumatraPDF Web net bywurke.
+ga:Is cóip í seo. Fanfaidh na hathruithe ar an ríomhaire seo go dtí go n-uaslódálfaidh tú an comhad arís. Ní nuashonraítear an chóip ar SumatraPDF Web nuair a shábhálann tú an comhad.
+gl:Esta é unha copia. Os cambios permanecen neste ordenador ata que volva cargar o ficheiro. Ao gardalo non se actualiza a copia de SumatraPDF Web.
+he:זהו עותק. השינויים יישארו במחשב זה עד להעלאת הקובץ מחדש. שמירה אינה מעדכנת את הקובץ ב-SumatraPDF Web.
+hi:यह एक प्रति है। फ़ाइल दोबारा अपलोड करने तक बदलाव इसी कंप्यूटर पर रहेंगे। सहेजने से SumatraPDF Web पर मौजूद फ़ाइल अपडेट नहीं होगी।
+hr:Ovo je kopija. Izmjene ostaju na ovom računalu dok ponovno ne prenesete datoteku. Spremanje kopije ne ažurira datoteku na usluzi SumatraPDF Web.
+hu:Ez egy másolat. A módosítások a fájl újbóli feltöltéséig ezen a számítógépen maradnak. A másolat mentése nem frissíti a SumatraPDF Web szolgáltatásban tárolt fájlt.
+id:Ini adalah salinan. Perubahan hanya disimpan di komputer ini sampai Anda mengunggahnya kembali. Perintah Simpan tidak memperbarui berkas di SumatraPDF Web.
+it:Questa è una copia. Le modifiche rimangono su questo computer finché non carichi di nuovo il file. Il salvataggio non aggiorna la copia su SumatraPDF Web.
+ja:これはコピーです。再度アップロードするまで、変更内容はこのコンピューターにのみ保存されます。保存しても SumatraPDF Web のファイルは更新されません。
+jv:Iki salinan. Owah-owahan mung disimpen ing komputer iki nganti sampeyan ngunggah maneh. Préntah Simpen ora nganyari file ing SumatraPDF Web.
+ka:ეს ასლია. ცვლილებები ამ კომპიუტერზე დარჩება, სანამ ფაილს ხელახლა არ ატვირთავთ. შენახვისას SumatraPDF Web-ზე არსებული ფაილი არ განახლდება.
+kr:이것은 사본입니다. 편집 내용은 다시 업로드하기 전까지 이 컴퓨터에만 저장됩니다. 저장해도 SumatraPDF Web에는 업데이트되지 않습니다.
+ku:ئەمە کۆپییەکە. دەستکارییەکان لەسەر ئەم کۆمپیوتەرە دەمێننەوە تا پەڕگەکە دووبارە بار دەکەیتەوە. بە پاشەکەوتکردن پەڕگەکە لە SumatraPDF Web نوێ نابێتەوە.
+kw:Kopi yw hemma. An chanjyow a vydh gwithys war an jynn ma bys may hwrewgh ughkarga an restren arta. Gwitha an restren ny wra nowedhi an kopi war SumatraPDF Web.
+lt:Tai kopija. Pakeitimai lieka šiame kompiuteryje, kol vėl įkelsite failą. Įrašius kopiją, failas „SumatraPDF Web“ paslaugoje neatnaujinamas.
+lv:Šī ir kopija. Izmaiņas paliek šajā datorā, līdz vēlreiz augšupielādēsiet failu. Saglabājot kopiju, fails pakalpojumā SumatraPDF Web netiek atjaunināts.
+mk:Ова е копија. Измените остануваат на овој компјутер додека повторно не ја прикачите датотеката. Со зачувување на копијата не се ажурира датотеката на SumatraPDF Web.
+ml:ഇതൊരു പകർപ്പാണ്. വീണ്ടും അപ്‌ലോഡ് ചെയ്യുന്നതുവരെ മാറ്റങ്ങൾ ഈ കമ്പ്യൂട്ടറിൽ മാത്രമേ ഉണ്ടാകൂ. സംരക്ഷിക്കുമ്പോൾ SumatraPDF Web-ലെ ഫയൽ പുതുക്കപ്പെടില്ല.
+mm:ဤဖိုင်သည် မိတ္တူတစ်ခုဖြစ်သည်။ ဖိုင်ကို ထပ်မံအပ်လုဒ်မတင်မချင်း ပြင်ဆင်ချက်များသည် ဤကွန်ပျူတာပေါ်တွင်သာ ရှိမည်။ သိမ်းဆည်းလိုက်ရုံဖြင့် SumatraPDF Web ပေါ်ရှိ ဖိုင်ကို အပ်ဒိတ်လုပ်မည် မဟုတ်ပါ။
+my:Ini salinan fail. Perubahan hanya disimpan pada komputer ini sehingga anda memuat naiknya semula. Perintah Simpan tidak mengemas kini fail di SumatraPDF Web.
+ne:यो एउटा प्रतिलिपि हो। तपाईंले फाइल फेरि अपलोड नगरेसम्म परिवर्तनहरू यही कम्प्युटरमा रहन्छन्। बचत गर्दा SumatraPDF Web मा रहेको फाइल अद्यावधिक हुँदैन।
+nl:Dit is een kopie. Wijzigingen blijven op deze computer totdat u het bestand opnieuw uploadt. Bij het opslaan wordt de kopie op SumatraPDF Web niet bijgewerkt.
+nn:Dette er ein kopi. Endringane blir verande på denne datamaskina til du lastar opp fila på nytt. Når du lagrar fila, blir ikkje kopien på SumatraPDF Web oppdatert.
+no:Dette er en kopi. Endringene blir på denne datamaskinen til du laster opp filen på nytt. Når du lagrer filen, oppdateres ikke kopien på SumatraPDF Web.
+pa:ਇਹ ਇੱਕ ਕਾਪੀ ਹੈ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਫ਼ਾਈਲ ਦੁਬਾਰਾ ਅੱਪਲੋਡ ਨਹੀਂ ਕਰਦੇ, ਤਬਦੀਲੀਆਂ ਇਸੇ ਕੰਪਿਊਟਰ ਉੱਤੇ ਰਹਿਣਗੀਆਂ। ਸੰਭਾਲਣ ਨਾਲ SumatraPDF Web ਉੱਤੇ ਪਈ ਫ਼ਾਈਲ ਅੱਪਡੇਟ ਨਹੀਂ ਹੁੰਦੀ।
+pl:To jest kopia. Zmiany pozostaną na tym komputerze, dopóki ponownie nie prześlesz pliku. Zapisanie kopii nie aktualizuje pliku w SumatraPDF Web.
+pt:Esta é uma cópia. As alterações ficam neste computador até voltar a carregar o ficheiro. Ao guardar o ficheiro, a cópia no SumatraPDF Web não é atualizada.
+ro:Aceasta este o copie. Modificările rămân pe acest computer până când încărcați din nou fișierul. Salvarea copiei nu actualizează fișierul de pe SumatraPDF Web.
+ru:Это копия. Изменения останутся на этом компьютере, пока вы снова не отправите файл на сервер. При сохранении копии файл на SumatraPDF Web не обновляется.
+sat:ᱱᱚᱶᱟ ᱫᱚ ᱢᱤᱫ ᱱᱚᱠᱚᱞ ᱠᱟᱱᱟ᱾ ᱨᱮᱫ ᱫᱚᱦᱲᱟ ᱟᱯᱞᱚᱰ ᱵᱟᱝ ᱦᱩᱭ ᱫᱷᱟᱹᱵᱤᱡ ᱵᱚᱫᱚᱞ ᱠᱚ ᱱᱚᱶᱟ ᱠᱚᱢᱯᱭᱩᱴᱚᱨ ᱨᱮ ᱜᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱥᱟᱺᱪᱟᱣ ᱞᱮᱱ ᱠᱷᱟᱱ SumatraPDF Web ᱨᱮᱱᱟᱜ ᱨᱮᱫ ᱵᱟᱭ ᱦᱟᱹᱞᱤᱭᱟᱹᱜᱼᱟ᱾
+si:මෙය පිටපතකි. ගොනුව නැවත උඩුගත කරන තෙක් වෙනස්කම් මෙම පරිගණකයේ පමණක් පවතී. සුරැකීමෙන් SumatraPDF Web හි ඇති ගොනුව යාවත්කාලීන නොවේ.
+sk:Toto je kópia. Zmeny zostanú v tomto počítači, kým súbor znova nenahráte. Uložením kópie sa súbor v službe SumatraPDF Web neaktualizuje.
+sl:To je kopija. Spremembe ostanejo v tem računalniku, dokler datoteke znova ne naložite. S shranjevanjem kopije se datoteka v storitvi SumatraPDF Web ne posodobi.
+sn:Iri ikopi. Shanduko dzinogara pakombiyuta ino chete kusvikira watumirazve faira. Kuchengetedza hakuchinji faira riri paSumatraPDF Web.
+sp-rs:Ovo je kopija. Izmene ostaju na ovom računaru dok ponovo ne otpremite datoteku. Čuvanje kopije ne ažurira datoteku na servisu SumatraPDF Web.
+sq:Kjo është një kopje. Ndryshimet mbeten në këtë kompjuter derisa ta ngarkoni përsëri skedarin. Ruajtja e kopjes nuk e përditëson skedarin në SumatraPDF Web.
+sr-rs:Ово је копија. Измене остају на овом рачунару док поново не отпремите датотеку. Чување копије не ажурира датотеку на сервису SumatraPDF Web.
+sv:Detta är en kopia. Ändringarna finns kvar på den här datorn tills du laddar upp filen igen. När du sparar filen uppdateras inte kopian på SumatraPDF Web.
+ta:இது ஒரு நகல். நீங்கள் கோப்பை மீண்டும் பதிவேற்றும் வரை மாற்றங்கள் இந்தக் கணினியில் மட்டுமே இருக்கும். சேமிப்பதால் SumatraPDF Web இல் உள்ள கோப்பு புதுப்பிக்கப்படாது.
+th:นี่คือสำเนา การแก้ไขจะอยู่ในคอมพิวเตอร์เครื่องนี้เท่านั้นจนกว่าคุณจะอัปโหลดไฟล์อีกครั้ง การบันทึกไม่ทำให้ไฟล์บน SumatraPDF Web เปลี่ยนแปลง
+tl:Isa itong kopya. Dito lang sa computer na ito mananatili ang mga pagbabago hanggang sa mag-upload kang muli. Hindi ina-update ng pag-save ang file sa SumatraPDF Web.
+tr:Bu bir kopyadır. Dosyayı yeniden yükleyene kadar değişiklikler bu bilgisayarda kalır. Kopyayı kaydetmek SumatraPDF Web'deki dosyayı güncellemez.
+tw:這是一個副本。編輯內容會保留在此電腦上，直到您再次上傳。儲存不會更新 SumatraPDF Web。
+uk:Це копія. Зміни залишаться на цьому комп’ютері, доки ви знову не надішлете файл на сервер. Під час збереження копії файл на SumatraPDF Web не оновлюється.
+uz:Bu faylning nusxasi. Faylni qayta yuklamaguningizcha o‘zgarishlar shu kompyuterda qoladi. Nusxani saqlash SumatraPDF Web xizmatidagi faylni yangilamaydi.
+vn:Đây là bản sao. Các thay đổi chỉ được lưu trên máy tính này cho đến khi bạn tải lên lại. Lệnh Lưu không cập nhật tập tin trên SumatraPDF Web.
 :Toggle Sidebar Auto-hide
 af:Wissel kantbalk outomatiese versteek
 am:Փոխարկել կողային վահանակի ինքնաթաքցումը
@@ -20962,9 +23310,151 @@ uz:SteadfastPDFni o'chirish
 vn:Gỡ bỏ SteadfastPDF
 cy:Dadosod SteadfastPDF
 :Upload %d files to SumatraPDF Web? Existing files with the same name will be replaced.
+af:Laai %d lêers na SumatraPDF Web op? Bestaande lêers met dieselfde naam sal vervang word.
+am:Վերբեռնե՞լ %d ֆայլ SumatraPDF Web։ Նույն անունով առկա ֆայլերը կփոխարինվեն։
+ar:هل تريد رفع الملفات المحددة (%d) إلى SumatraPDF Web؟ ستحل الملفات المرفوعة محل الملفات الموجودة التي تحمل الأسماء نفسها.
+az:%d fayl SumatraPDF Web-ə yüklənsin? Eyni adlı mövcud fayllar əvəz olunacaq.
+bg:Да се качат ли %d файла в SumatraPDF Web? Съществуващите файлове със същото име ще бъдат заменени.
+bn:SumatraPDF Web-এ %dটি ফাইল আপলোড করবেন? একই নামের বিদ্যমান ফাইলগুলো প্রতিস্থাপিত হবে।
+br:Enviar %d arquivos para o SumatraPDF Web? Os arquivos existentes com o mesmo nome serão substituídos.
+bs:Poslati datoteke (%d) na uslugu SumatraPDF Web? Postojeće datoteke istog naziva bit će zamijenjene.
+by:Адправіць файлы (%d) на SumatraPDF Web? Наяўныя файлы з такімі ж назвамі будуць заменены.
+ca:Voleu pujar %d fitxers a SumatraPDF Web? Els fitxers existents amb el mateix nom se substituiran.
+ca-xv:Voleu pujar %d fitxers a SumatraPDF Web? Els fitxers existents amb el mateix nom se substituiran.
+cn:要将 %d 个文件上传到 SumatraPDF Web 吗？现有的同名文件将被替换。
+co:Caricà %d fugliali nant'à SumatraPDF Web ? I fugliali esistenti cù u listessu nome seranu rimpiazzati.
+cy:Uwchlwytho %d ffeil i SumatraPDF Web? Bydd ffeiliau sy'n bodoli eisoes gyda'r un enw yn cael eu disodli.
+cz:Nahrát soubory (%d) do služby SumatraPDF Web? Stávající soubory se stejnými názvy budou nahrazeny.
 de:%d Dateien auf SumatraPDF Web hochladen? Vorhandene Dateien gleichen Namens werden ersetzt.
+dk:Upload %d filer til SumatraPDF Web? Eksisterende filer med samme navn bliver erstattet.
+el:Μεταφόρτωση αρχείων (%d) στο SumatraPDF Web; Τα υπάρχοντα αρχεία με το ίδιο όνομα θα αντικατασταθούν.
+es:¿Subir %d archivos a SumatraPDF Web? Los archivos existentes con el mismo nombre serán reemplazados.
+et:Kas laadida %d faili üles teenusesse SumatraPDF Web? Olemasolevad samanimelised failid asendatakse.
+eu:%d fitxategi igo SumatraPDF Web zerbitzura? Lehendik izen bera duten fitxategiak ordeztuko dira.
+fa:%d فایل در SumatraPDF Web بارگذاری شوند؟ فایل‌های موجود با همین نام جایگزین خواهند شد.
+fi:Lähetetäänkö %d tiedostoa SumatraPDF Web -palveluun? Samannimiset tiedostot korvataan.
+fo:Leggja %d fílur upp á SumatraPDF Web? Verandi fílur við sama navni verða yvirskrivaðar.
+fr:Téléverser %d fichiers vers SumatraPDF Web ? Les fichiers existants portant le même nom seront remplacés.
+fy-nl:%d bestannen nei SumatraPDF Web oplade? Besteande bestannen mei deselde namme wurde ferfongen.
+ga:An bhfuil fonn ort %d comhad a uaslódáil chuig SumatraPDF Web? Cuirfear na comhaid nua in ionad na gcomhad atá ann cheana leis an ainm céanna.
+gl:Cargar %d ficheiros en SumatraPDF Web? Os ficheiros existentes co mesmo nome serán substituídos.
+he:להעלות %d קבצים ל-SumatraPDF Web? קבצים קיימים באותו שם יוחלפו.
+hi:%d फ़ाइलें SumatraPDF Web पर अपलोड करें? समान नाम वाली मौजूदा फ़ाइलें बदल दी जाएँगी।
+hr:Prenijeti datoteke (%d) na uslugu SumatraPDF Web? Postojeće datoteke istog naziva bit će zamijenjene.
+hu:Feltölt %d fájlt a SumatraPDF Web szolgáltatásba? A program felülírja az azonos nevű fájlokat.
+id:Unggah %d berkas ke SumatraPDF Web? Berkas yang sudah ada dengan nama yang sama akan diganti.
+it:Caricare %d file su SumatraPDF Web? I file esistenti con lo stesso nome verranno sostituiti.
+ja:%d 個のファイルを SumatraPDF Web にアップロードしますか？同名のファイルは置き換えられます。
+jv:Ngunggah %d berkas menyang SumatraPDF Web? Berkas sing wis ana lan jenenge padha bakal diganti.
+ka:აიტვირთოს %d ფაილი SumatraPDF Web-ზე? იმავე სახელების მქონე არსებული ფაილები ჩანაცვლდება.
+kr:SumatraPDF Web에 파일 %d개를 업로드하시겠습니까? 이름이 같은 기존 파일은 바뀝니다.
+ku:دەتەوێت %d پەڕگە بۆ SumatraPDF Web بار بکەیت؟ پەڕگە نوێیەکان جێگەی پەڕگە هاوناوەکان دەگرنەوە.
+kw:Ughkarga %d restren dhe SumatraPDF Web? An restrennow eus gans an keth hanow a vydh dasplasys.
+lt:Įkelti failus (%d) į „SumatraPDF Web“? Esami failai tokiais pačiais pavadinimais bus pakeisti.
+lv:Vai augšupielādēt failus (%d) pakalpojumā SumatraPDF Web? Esošie faili ar tādu pašu nosaukumu tiks aizstāti.
+mk:Да се прикачат датотеките (%d) на SumatraPDF Web? Постојните датотеки со исто име ќе бидат заменети.
+ml:%d ഫയലുകൾ SumatraPDF Web-ലേക്ക് അപ്‌ലോഡ് ചെയ്യണോ? ഒരേ പേരുള്ള നിലവിലുള്ള ഫയലുകൾ മാറ്റിസ്ഥാപിക്കപ്പെടും.
+mm:SumatraPDF Web သို့ ဖိုင် %d ဖိုင် အပ်လုဒ်တင်မလား။ အမည်တူဖိုင်များ ရှိပါက အစားထိုးသွားမည်။
+my:Muat naik %d fail ke SumatraPDF Web? Fail sedia ada dengan nama yang sama akan diganti.
+ne:%d फाइलहरू SumatraPDF Web मा अपलोड गर्ने? उही नाम भएका अवस्थित फाइलहरू प्रतिस्थापन गरिनेछन्।
+nl:%d bestanden uploaden naar SumatraPDF Web? Bestaande bestanden met dezelfde naam worden vervangen.
+nn:Vil du laste opp %d filer til SumatraPDF Web? Eksisterande filer med same namn blir erstatta.
+no:Laste opp %d filer til SumatraPDF Web? Eksisterende filer med samme navn blir erstattet.
+pa:%d ਫ਼ਾਈਲਾਂ SumatraPDF Web 'ਤੇ ਅੱਪਲੋਡ ਕਰਨੀਆਂ ਹਨ? ਇਸੇ ਨਾਮ ਵਾਲੀਆਂ ਮੌਜੂਦਾ ਫ਼ਾਈਲਾਂ ਬਦਲ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ।
+pl:Przesłać pliki (%d) do SumatraPDF Web? Istniejące pliki o tych samych nazwach zostaną zastąpione.
+pt:Carregar %d ficheiros para o SumatraPDF Web? Os ficheiros existentes com o mesmo nome serão substituídos.
+ro:Încărcați fișierele (%d) în SumatraPDF Web? Fișierele existente cu același nume vor fi înlocuite.
+ru:Загрузить файлы (%d) в SumatraPDF Web? Существующие файлы с теми же именами будут заменены.
+sat:SumatraPDF Web ᱨᱮ %d ᱨᱮᱫ ᱟᱯᱞᱚᱰ ᱥᱮ? ᱢᱤᱫ ᱧᱩᱛᱩᱢ ᱨᱮᱱᱟᱜ ᱢᱟᱲᱟᱝ ᱨᱮᱫ ᱠᱚ ᱵᱚᱫᱚᱞ ᱦᱩᱭᱩᱜᱼᱟ᱾
+si:SumatraPDF Web වෙත ගොනු %d ක් උඩුගත කරන්නද? දැනට ඇති එකම නම සහිත ගොනු ප්‍රතිස්ථාපනය වේ.
+sk:Nahrať súbory (%d) do služby SumatraPDF Web? Existujúce súbory s rovnakými názvami sa nahradia.
+sl:Ali želite naložiti datoteke (%d) v storitev SumatraPDF Web? Obstoječe datoteke z enakimi imeni bodo zamenjane.
+sn:Tumira mafaira aya (%d) kuSumatraPDF Web here? Mafaira aripo ane mazita akafanana achatsiviwa.
+sp-rs:Otpremiti datoteke (%d) na servis SumatraPDF Web? Postojeće datoteke sa istim nazivom biće zamenjene.
+sq:Të ngarkohen %d skedarë në SumatraPDF Web? Skedarët ekzistues me të njëjtin emër do të zëvendësohen.
+sr-rs:Отпремити датотеке (%d) на сервис SumatraPDF Web? Постојеће датотеке са истим називом биће замењене.
+sv:Ladda upp %d filer till SumatraPDF Web? Befintliga filer med samma namn kommer att ersättas.
+ta:%d கோப்புகளை SumatraPDF Web இல் பதிவேற்றவா? அதே பெயரில் ஏற்கனவே உள்ள கோப்புகள் மாற்றப்படும்.
+th:อัปโหลดไฟล์ %d ไฟล์ไปยัง SumatraPDF Web หรือไม่? ไฟล์ที่มีอยู่แล้วและใช้ชื่อเดียวกันจะถูกแทนที่
+tl:I-upload ang %d file sa SumatraPDF Web? Papalitan ang mga umiiral na file na may parehong pangalan.
+tr:%d dosya SumatraPDF Web'e yüklensin mi? Aynı ada sahip mevcut dosyaların yerine yenileri yazılacak.
+tw:要將 %d 個檔案上傳至 SumatraPDF Web 嗎？現有的同名檔案將被取代。
+uk:Надіслати файли (%d) до SumatraPDF Web? Наявні файли з такими самими назвами буде замінено.
+uz:%d ta fayl SumatraPDF Web xizmatiga yuklansinmi? Bir xil nomli mavjud fayllar almashtiriladi.
+vn:Tải %d tệp lên SumatraPDF Web? Các tệp hiện có trùng tên sẽ bị thay thế.
 :Use SumatraPDF File Picker
+af:Gebruik die SteadfastPDF-lêerkieser
+am:Օգտագործել SteadfastPDF-ի ֆայլերի ընտրիչը
+ar:استخدام منتقي ملفات SteadfastPDF
+az:SteadfastPDF fayl seçicisindən istifadə et
+bg:Използвай прозореца за избор на файлове на SteadfastPDF
+bn:SteadfastPDF ফাইল পিকার ব্যবহার করুন
+br:Usar o Seletor de Arquivos do SteadfastPDF
+bs:Koristi birač datoteka programa SteadfastPDF
+by:Выкарыстоўваць акно выбару файлаў SteadfastPDF
+ca:Utilitza el selector de fitxers de SteadfastPDF
+ca-xv:Utilitza el selector de fitxers de SteadfastPDF
+cn:使用 SteadfastPDF 文件选择器
+co:Impiegà u selettore di fugliali di SteadfastPDF
+cy:Defnyddio Dewisydd Ffeiliau SteadfastPDF
+cz:Použít výběr souborů SteadfastPDF
 de:SteadfastPDF-Dateidialog verwenden
+dk:Brug SteadfastPDF-filvælgeren
+el:Χρήση Επιλογέα Αρχείων SteadfastPDF
+es:Usar el selector de archivos de SteadfastPDF
+et:Kasuta programmi SteadfastPDF failivalijat
+eu:Erabili SteadfastPDF-ren fitxategi-hautatzailea
+fa:استفاده از انتخابگر فایل SteadfastPDF
+fi:Käytä SteadfastPDF-tiedostonvalitsinta
+fo:Nýt fíluveljaran í SteadfastPDF
+fr:Utiliser le sélecteur de fichiers SteadfastPDF
+fy-nl:SteadfastPDF-bestânskiezer brûke
+ga:Úsáid Roghnóir Comhad SteadfastPDF
+gl:Usar o selector de ficheiros de SteadfastPDF
+he:השתמש בבורר הקבצים של SteadfastPDF
+hi:SteadfastPDF फ़ाइल पिकर का उपयोग करें
+hr:Koristi birač datoteka programa SteadfastPDF
+hu:SteadfastPDF fájlválasztó használata
+id:Gunakan pemilih berkas SteadfastPDF
+it:Usa il selettore di file di SteadfastPDF
+ja:SteadfastPDF ファイルピッカーを使用
+jv:Gunakake pamilih file SteadfastPDF
+ka:SteadfastPDF-ის ფაილის ამრჩევის გამოყენება
+kr:SteadfastPDF 파일 선택기 사용
+ku:بەکارهێنانی هەڵبژاردەری پەڕگەی SteadfastPDF
+kw:Devnydhya Dewiser Restrennow SteadfastPDF
+lt:Naudoti SteadfastPDF failų parinkiklį
+lv:Izmantot SteadfastPDF failu atlasītāju
+mk:Користи го избирачот на датотеки на SteadfastPDF
+ml:SteadfastPDF ഫയൽ പിക്കർ ഉപയോഗിക്കുക
+mm:SteadfastPDF ဖိုင်ရွေးချယ်ကိရိယာကို အသုံးပြုရန်
+my:Gunakan pemilih fail SteadfastPDF
+ne:SteadfastPDF फाइल पिकर प्रयोग गर्नुहोस्
+nl:De SteadfastPDF-bestandskiezer gebruiken
+nn:Bruk filveljaren i SteadfastPDF
+no:Bruk filvelgeren i SteadfastPDF
+pa:SteadfastPDF ਦਾ ਫ਼ਾਈਲ ਚੋਣਕਾਰ ਵਰਤੋ
+pl:Użyj okna wyboru plików SteadfastPDF
+pt:Usar o seletor de ficheiros do SteadfastPDF
+ro:Folosește selectorul de fișiere SteadfastPDF
+ru:Использовать окно выбора файлов SteadfastPDF
+sat:SteadfastPDF ᱨᱮᱫ ᱵᱟᱪᱷᱚᱱᱤᱭᱟᱹ ᱵᱮᱵᱷᱟᱨ ᱢᱮ
+si:SteadfastPDF ගොනු තෝරකය භාවිතා කරන්න
+sk:Použiť výber súborov SteadfastPDF
+sl:Uporabi izbirnik datotek programa SteadfastPDF
+sn:Shandisa musarudzi wemafaira weSteadfastPDF
+sp-rs:Koristi birač datoteka programa SteadfastPDF
+sq:Përdor zgjedhësin e skedarëve të SteadfastPDF
+sr-rs:Користи бирач датотека програма SteadfastPDF
+sv:Använd filväljaren i SteadfastPDF
+ta:SteadfastPDF கோப்புத் தேர்வியைப் பயன்படுத்தவும்
+th:ใช้ตัวเลือกไฟล์ของ SteadfastPDF
+tl:Gamitin ang tagapili ng file ng SteadfastPDF
+tr:SteadfastPDF dosya seçicisini kullan
+tw:使用 SteadfastPDF 檔案選擇器
+uk:Використовувати вікно вибору файлів SteadfastPDF
+uz:SteadfastPDF fayl tanlagichidan foydalanish
+vn:Sử dụng Trình chọn tệp SteadfastPDF
 :View As Hex
 af:Bekyk as heks
 am:Դիտել որպես տասնվեցական
@@ -21108,10 +23598,40 @@ uk:Візуальний пошук за допомогою Google &Lens
 uz:Google &Lens bilan vizual qidiruv
 vn:Tìm kiếm hình ảnh với Google &Lens
 :Widget
+af:Vormveld
 am:Վիջեթ
+br:Campo de formulário
+bs:Polje obrasca
+co:Campu di furmulariu
+cz:Formulářové pole
 de:Formularfeld
+dk:Formularfelt
+es:Campo de formulario
+fi:Lomakekenttä
+fr:Champ de formulaire
+fy-nl:Formulierfjild
+gl:Campo de formulario
+hr:Polje obrasca
+hu:Űrlapmező
+id:Widget
+it:Campo modulo
+jv:Widget
+ku:خانەی فۆڕم
+kw:Park furvlen
 my:Widget
+nl:Formulierveld
+nn:Skjemafelt
+no:Skjemafelt
+pl:Pole formularza
+pt:Campo de formulário
+ro:Câmp de formular
+sk:Pole formulára
+sn:Chinhu chefomu
 sp-rs:Vidžet
+sq:Fushë formulari
+sv:Formulärfält
+tl:Kontrol sa form
+tr:Form alanı
 :You can [bookmark pages as favorites](Help/Managing-favorites).
 af:Jy kan [bladsye as gunstelinge boekmerk](Help/Managing-favorites).
 am:Դուք կարող եք [էջերը որպես ընտրյալներ նշանակել](Help/Managing-favorites)։
@@ -22792,7 +25312,78 @@ uk:Ви можете [перекласти виділений текст](Help/C
 uz:Siz [tanlangan matnni tarjima qilishingiz](Help/Customize-search-translation-services#search-or-translate-the-selection) mumkin.
 vn:Bạn có thể [dịch văn bản đã chọn](Help/Customize-search-translation-services#search-or-translate-the-selection).
 :You can [use SumatraPDF with LaTeX](Help/LaTeX-integration) for forward and inverse search.
+af:Jy kan [SteadfastPDF met LaTeX gebruik](Help/LaTeX-integration) vir vorentoe- en omgekeerde soektogte.
+am:Դուք կարող եք [օգտագործել SteadfastPDF-ը LaTeX-ի հետ](Help/LaTeX-integration) ուղիղ և հակադարձ որոնման համար:
+ar:يمكنك [استخدام SteadfastPDF مع LaTeX](Help/LaTeX-integration) للبحث الأمامي والعكسي.
+az:İrəli və tərs axtarış üçün [SteadfastPDF-i LaTeX ilə istifadə edə](Help/LaTeX-integration) bilərsiniz.
+bg:Можете да [използвате SteadfastPDF с LaTeX](Help/LaTeX-integration) за търсене напред и назад.
+bn:সামনে ও পেছনে অনুসন্ধানের জন্য আপনি [LaTeX-এর সঙ্গে SteadfastPDF ব্যবহার করতে পারেন](Help/LaTeX-integration)।
+br:Você pode [usar o SteadfastPDF com LaTeX](Help/LaTeX-integration) para fazer buscas diretas e inversas.
+bs:Možete [koristiti SteadfastPDF sa LaTeX-om](Help/LaTeX-integration) za direktnu i inverznu pretragu.
+by:Вы можаце [выкарыстоўваць SteadfastPDF з LaTeX](Help/LaTeX-integration) для прамога і адваротнага пошуку.
+ca:Podeu [utilitzar SteadfastPDF amb LaTeX](Help/LaTeX-integration) per a cerques directes i inverses.
+ca-xv:Podeu [usar SteadfastPDF amb LaTeX](Help/LaTeX-integration) per a fer cerques directes i inverses.
+cn:您可以[将 SteadfastPDF 与 LaTeX 配合使用](Help/LaTeX-integration)，进行正向和反向搜索。
+co:Si pò [impiegà SteadfastPDF cù LaTeX](Help/LaTeX-integration) per a ricerca in avanti è à l’arritrosa.
+cy:Gallwch [ddefnyddio SteadfastPDF gyda LaTeX](Help/LaTeX-integration) ar gyfer chwilio ymlaen a gwrthdro.
+cz:Můžete [použít SteadfastPDF s LaTeXem](Help/LaTeX-integration) pro dopředné a inverzní vyhledávání.
 de:[SteadfastPDF und LaTeX](Help/LaTeX-integration) unterstützen die Vorwärts- und Rückwärtssuche.
+dk:Du kan [bruge SteadfastPDF med LaTeX](Help/LaTeX-integration) til fremad- og baglænssøgning.
+el:Μπορείτε να [χρησιμοποιήσετε το SteadfastPDF με το LaTeX](Help/LaTeX-integration) για ευθεία και αντίστροφη αναζήτηση.
+es:Puede [usar SteadfastPDF con LaTeX](Help/LaTeX-integration) para realizar búsquedas directas e inversas.
+et:Saate [kasutada SteadfastPDF-i koos LaTeX-iga](Help/LaTeX-integration) edasi- ja tagasiotsinguks.
+eu:[SteadfastPDF LaTeX-ekin erabili](Help/LaTeX-integration) dezakezu aurrerako eta alderantzizko bilaketarako.
+fa:برای جستجوی رو به جلو و معکوس می‌توانید [از SteadfastPDF همراه با LaTeX استفاده کنید](Help/LaTeX-integration).
+fi:Voit [käyttää SteadfastPDF:ää yhdessä LaTeXin kanssa](Help/LaTeX-integration) hakuun eteen- ja taaksepäin.
+fo:Tú kanst [brúka SteadfastPDF við LaTeX](Help/LaTeX-integration) til fram- og umvendisleit.
+fr:Vous pouvez [utiliser SteadfastPDF avec LaTeX](Help/LaTeX-integration) pour la recherche directe et inverse.
+fy-nl:Jo kinne [SteadfastPDF mei LaTeX brûke](Help/LaTeX-integration) om foarút en efterút te sykjen.
+ga:Is féidir leat [SteadfastPDF a úsáid le LaTeX](Help/LaTeX-integration) le haghaidh cuardaigh ar aghaidh agus cuardaigh inbhéartaigh.
+gl:Pode [usar SteadfastPDF con LaTeX](Help/LaTeX-integration) para facer buscas directas e inversas.
+he:אתה יכול [להשתמש ב-SteadfastPDF עם LaTeX](Help/LaTeX-integration) לחיפוש קדימה ואחורה.
+hi:आगे और पीछे की ओर खोजने के लिए आप [LaTeX के साथ SteadfastPDF का उपयोग कर सकते हैं](Help/LaTeX-integration)।
+hr:Možete [koristiti SteadfastPDF s LaTeX-om](Help/LaTeX-integration) za pretraživanje unaprijed i unatrag.
+hu:Az előre- és visszakereséshez [használhatja a SteadfastPDF-et a LaTeX rendszerrel együtt](Help/LaTeX-integration).
+id:Anda dapat [menggunakan SteadfastPDF dengan LaTeX](Help/LaTeX-integration) untuk pencarian maju dan terbalik.
+it:Puoi [usare SteadfastPDF con LaTeX](Help/LaTeX-integration) per la ricerca diretta e inversa.
+ja:[SteadfastPDF と LaTeX を併用](Help/LaTeX-integration)すると、順方向検索と逆方向検索ができます。
+jv:Sampeyan bisa [nggunakake SteadfastPDF karo LaTeX](Help/LaTeX-integration) kanggo telusuran maju lan mundur.
+ka:შეგიძლიათ [SteadfastPDF-ის LaTeX-თან ერთად გამოყენება](Help/LaTeX-integration) პირდაპირი და საპირისპირო ძიებისთვის.
+kr:정방향 및 역방향 검색을 위해 [LaTeX와 함께 SteadfastPDF를 사용](Help/LaTeX-integration)할 수 있습니다.
+ku:دەتوانیت [SteadfastPDF بە LaTeX بەکاربهێنیت](Help/LaTeX-integration) بۆ گەڕانی پێشەوە و پێچەوانە.
+kw:Hwi a yll [devnydhya SteadfastPDF gans LaTeX](Help/LaTeX-integration) rag hwilas war-rag ha war-dhelergh.
+lt:Galite [naudoti SteadfastPDF su LaTeX](Help/LaTeX-integration) tiesioginei ir atvirkštinei paieškai.
+lv:Jūs varat [izmantot SteadfastPDF ar LaTeX](Help/LaTeX-integration) tiešai un apgrieztai meklēšanai.
+mk:Можете да [користите SteadfastPDF со LaTeX](Help/LaTeX-integration) за пребарување нанапред и наназад.
+ml:നിങ്ങൾക്ക് ഫോർവേഡ്, ഇൻവേഴ്സ് സെർച്ചിനായി [SteadfastPDF LaTeX-നോടൊപ്പം ഉപയോഗിക്കാം](Help/LaTeX-integration).
+mm:ရှေ့သို့နှင့် နောက်ပြန် ရှာဖွေရန် [SteadfastPDF ကို LaTeX နှင့် တွဲသုံးနိုင်ပါသည်](Help/LaTeX-integration)။
+my:Anda boleh [menggunakan SteadfastPDF dengan LaTeX](Help/LaTeX-integration) untuk carian ke hadapan dan songsang.
+ne:तपाईं अगाडि र उल्टो खोजका लागि [SteadfastPDF लाई LaTeX सँग प्रयोग गर्न](Help/LaTeX-integration) सक्नुहुन्छ।
+nl:U kunt [SteadfastPDF met LaTeX gebruiken](Help/LaTeX-integration) om vooruit en achteruit te zoeken.
+nn:Du kan [bruke SteadfastPDF med LaTeX](Help/LaTeX-integration) til å søkje framover og bakover.
+no:Du kan [bruke SteadfastPDF med LaTeX](Help/LaTeX-integration) til å søke fremover og bakover.
+pa:ਤੁਸੀਂ ਅੱਗੇ ਅਤੇ ਉਲਟ ਖੋਜ ਲਈ [LaTeX ਨਾਲ SteadfastPDF ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ](Help/LaTeX-integration)।
+pl:Możesz [używać programu SteadfastPDF z systemem LaTeX](Help/LaTeX-integration) do wyszukiwania w przód i wstecz.
+pt:Pode [usar o SteadfastPDF com LaTeX](Help/LaTeX-integration) para pesquisa direta e inversa.
+ro:Puteți [utiliza SteadfastPDF cu LaTeX](Help/LaTeX-integration) pentru căutare directă și inversă.
+ru:Вы можете [использовать SteadfastPDF с LaTeX](Help/LaTeX-integration) для прямого и обратного поиска.
+sat:ᱞᱟᱦᱟ ᱟᱨ ᱩᱞᱴᱟᱹ ᱥᱮᱸᱫᱽᱨᱟ ᱞᱟᱹᱜᱤᱫ ᱟᱢ [LaTeX ᱥᱟᱶ SteadfastPDF ᱵᱮᱵᱷᱟᱨ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ](Help/LaTeX-integration)᱾
+si:ඔබට ඉදිරි සහ ප්‍රතිලෝම සෙවුම් සඳහා [LaTeX සමඟ SteadfastPDF භාවිතා කළ](Help/LaTeX-integration) හැකිය.
+sk:Môžete [používať SteadfastPDF s LaTeXom](Help/LaTeX-integration) pre priame a inverzné vyhľadávanie.
+sl:Lahko [uporabljate SteadfastPDF z LaTeX-om](Help/LaTeX-integration) za iskanje naprej in nazaj.
+sn:Unogona [kushandisa SteadfastPDF neLaTeX](Help/LaTeX-integration) pakutsvaga mberi uye kumashure.
+sp-rs:Možete [koristiti SteadfastPDF sa LaTeX-om](Help/LaTeX-integration) za pretragu unapred i unazad.
+sq:Mund të [përdorni SteadfastPDF me LaTeX](Help/LaTeX-integration) për kërkim të drejtpërdrejtë dhe të anasjelltë.
+sr-rs:Можете [користити SteadfastPDF са LaTeX-ом](Help/LaTeX-integration) за претрагу унапред и уназад.
+sv:Du kan [använda SteadfastPDF med LaTeX](Help/LaTeX-integration) för framåt- och bakåtsökning.
+ta:முன்னோக்கு மற்றும் தலைகீழ்த் தேடலுக்கு [LaTeX உடன் SteadfastPDF-ஐப் பயன்படுத்தலாம்](Help/LaTeX-integration).
+th:คุณสามารถ[ใช้ SteadfastPDF กับ LaTeX](Help/LaTeX-integration) สำหรับการค้นหาไปข้างหน้าและย้อนกลับได้
+tl:Maaari mong [gamitin ang SteadfastPDF kasama ang LaTeX](Help/LaTeX-integration) para sa forward at inverse search.
+tr:İleri ve ters arama için [SteadfastPDF'yi LaTeX ile kullanabilirsiniz](Help/LaTeX-integration).
+tw:您可以[搭配 LaTeX 使用 SteadfastPDF](Help/LaTeX-integration)，進行正向及反向搜尋。
+uk:Ви можете [використовувати SteadfastPDF з LaTeX](Help/LaTeX-integration) для прямого та зворотного пошуку.
+uz:Oldinga va teskari qidiruv uchun [SteadfastPDF dasturidan LaTeX bilan birga foydalanishingiz](Help/LaTeX-integration) mumkin.
+vn:Bạn có thể [sử dụng SteadfastPDF với LaTeX](Help/LaTeX-integration) để tìm kiếm thuận và nghịch.
 :You can [zoom to fit the page content](Help/Scrolling-and-zooming#fit-the-page-content).
 af:Jy kan [zoem om by die bladsy-inhoud te pas](Help/Scrolling-and-zooming#fit-the-page-content).
 am:Դուք կարող եք [մասշտաբավորել՝ էջի բովանդակությանը տեղավորելու համար](Help/Scrolling-and-zooming#fit-the-page-content):
@@ -23238,11 +25829,13 @@ ar:&Bing
 az:&Bing
 bg:&Bing
 bn:&Bing
+br:&Bing
 bs:&Bing
 by:&Bing
 ca:&Bing
 ca-xv:&Bing
 cn:必应(&B)
+co:&Bing
 cy:&Bing
 cz:&Bing
 de:&Bing
@@ -23307,11 +25900,13 @@ ar:&Google
 az:&Google
 bg:&Google
 bn:&Google
+br:&Google
 bs:&Google
 by:&Google
 ca:&Google
 ca-xv:&Google
 cn:谷歌(&G)
+co:&Google
 cy:&Google
 cz:&Google
 de:&Google
@@ -23440,17 +26035,226 @@ uk:Вікіпедія (&W)
 uz:&Wikipedia
 vn:&Wikipedia
 :3D
+af:3D
 am:3D
+az:3D
+bg:3D
+bn:ত্রিমাত্রিক
+br:3D
+bs:3D
+by:3D
+ca:3D
+ca-xv:3D
+cn:3D
+co:3D
+cy:3D
+cz:3D
 de:3D
+dk:3D
+el:3D
+es:3D
+et:3D
+eu:3D
+fi:3D
+fo:3D
+fr:3D
+fy-nl:3D
+gl:3D
+hi:त्रि-आयामी
+hr:3D
+hu:3D
+id:3D
+it:3D
+ja:3D
+jv:3D
+ka:სამგანზომილებიანი
+kr:3D
+ku:سێ ڕەهەندی
+kw:3D
+lt:3D
+lv:3D
+mk:3D
+ml:ത്രിമാനം
+mm:သုံးဖက်မြင်
+my:3D
+nl:3D
+nn:3D
+no:3D
+pa:ਤਿੰਨ-ਪਸਾਰੀ
+pl:3D
+pt:3D
+ro:3D
+ru:3D
+sat:3D
+sk:3D
+sl:3D
+sn:3D
+sp-rs:3D
+sq:3D
+sr-rs:3D
+sv:3D
+ta:முப்பரிமாணம்
+th:สามมิติ
+tl:3D
+tw:3D
+uk:3D
+uz:3D
+vn:3D
 :Antigravity
+am:Antigravity
+ar:Antigravity
+az:Antigravity
+bg:Antigravity
+bn:Antigravity
+br:Antigravity
+bs:Antigravity
+by:Antigravity
+ca:Antigravity
+ca-xv:Antigravity
+cn:Antigravity
+co:Antigravity
+cy:Antigravity
+cz:Antigravity
 de:Antigravity
+dk:Antigravity
+el:Antigravity
+es:Antigravity
+et:Antigravity
+eu:Antigravity
+fa:Antigravity
+fi:Antigravity
+fo:Antigravity
+fr:Antigravity
+fy-nl:Antigravity
+ga:Antigravity
+gl:Antigravity
+he:Antigravity
+hi:Antigravity
+hr:Antigravity
+hu:Antigravity
+id:Antigravity
+it:Antigravity
+ja:Antigravity
+jv:Antigravity
+ka:Antigravity
+kr:Antigravity
+ku:Antigravity
+lt:Antigravity
+mk:Antigravity
+ml:Antigravity
+mm:Antigravity
+my:Antigravity
+ne:Antigravity
+nl:Antigravity
+nn:Antigravity
+no:Antigravity
+pl:Antigravity
+pt:Antigravity
+ro:Antigravity
+ru:Antigravity
+si:Antigravity
+sk:Antigravity
+sl:Antigravity
+sn:Antigravity
+sp-rs:Antigravity
+sq:Antigravity
+sv:Antigravity
+th:Antigravity
+tl:Antigravity
+tr:Antigravity
+tw:Antigravity
+uk:Antigravity
+uz:Antigravity
+vn:Antigravity
 :Argument %d
+af:Argument %d
+bs:Argument %d
+ca:Argument %d
+ca-xv:Argument %d
+cz:Argument %d
 de:Argument %d
+dk:Argument %d
+et:Argument %d
+fr:Argument %d
+hr:Argument %d
+nl:Argument %d
+nn:Argument %d
+no:Argument %d
+pl:Argument %d
+sk:Argument %d
+sl:Argument %d
+sp-rs:Argument %d
+sv:Argument %d
+uz:Argument %d
 :Claude Code
 am:Claude Code
+az:Claude Code
+bg:Claude Code
+bn:Claude Code
+bs:Claude Code
+by:Claude Code
+ca:Claude Code
+ca-xv:Claude Code
+cz:Claude Code
 de:Claude Code
+dk:Claude Code
+el:Claude Code
+es:Claude Code
+et:Claude Code
+eu:Claude Code
+fa:Claude Code
+fi:Claude Code
+fr:Claude Code
+fy-nl:Claude Code
+gl:Claude Code
+he:Claude Code
+hr:Claude Code
+hu:Claude Code
+id:Claude Code
+it:Claude Code
+ja:Claude Code
+ka:Claude Code
+lv:Claude Code
+mk:Claude Code
+ml:Claude Code
+mm:Claude Code
+my:Claude Code
+ne:Claude Code
+nl:Claude Code
+nn:Claude Code
+no:Claude Code
+pa:Claude Code
+pl:Claude Code
+pt:Claude Code
+ro:Claude Code
+ru:Claude Code
+si:Claude Code
+sk:Claude Code
+sl:Claude Code
+sn:Claude Code
+sp-rs:Claude Code
+sr-rs:Claude Code
+sv:Claude Code
+ta:Claude Code
+th:Claude Code
+tl:Claude Code
+tr:Claude Code
+uk:Claude Code
+uz:Claude Code
+vn:Claude Code
 :Cyan
+cy:Cyan
 de:Cyan
+dk:Cyan
+fo:Cyan
+fr:Cyan
+jv:Sian
+nn:Cyan
+no:Cyan
+ro:Cian
+sn:Bhuruu rakati girini
+sv:Cyan
+tl:Siyan
 :Google Sc&holar
 af:Google Sc&holar
 am:Google Sc&holar
@@ -23458,11 +26262,13 @@ ar:جوجل سكولار (&H)
 az:Google Sc&holar
 bg:Google Sc&holar
 bn:গুগল স্কলার (&H)
+br:Google Sc&holar
 bs:Google Sc&holar
 by:Google Sc&holar
 ca:Google &Acadèmic
 ca-xv:Google &Acadèmic
 cn:G&oogle 学术搜索
+co:Google Sc&holar
 cy:Google Sc&holar
 cz:Google Sc&holar
 de:Google Sc&holar
@@ -23521,33 +26327,438 @@ uk:Google Sc&holar
 uz:Google Sc&holar
 vn:Google Sc&holar
 :Grok Build
+af:Grok Build
+am:Grok Build
+bg:Grok Build
+bs:Grok Build
+by:Grok Build
+ca:Grok Build
+cn:Grok Build
+co:Grok Build
+cy:Grok Build
+cz:Grok Build
 de:Grok Build
+dk:Grok Build
+el:Grok Build
+es:Grok Build
+et:Grok Build
+eu:Grok Build
+fa:Grok Build
+fi:Grok Build
+fo:Grok Build
+fr:Grok Build
+fy-nl:Grok Build
+gl:Grok Build
+he:Grok Build
+hr:Grok Build
+hu:Grok Build
+id:Grok Build
+ja:Grok Build
+jv:Grok Build
+kw:Grok Build
+lv:Grok Build
+mk:Grok Build
+mm:Grok Build
+my:Grok Build
+ne:Grok Build
+nl:Grok Build
+nn:Grok Build
+no:Grok Build
+pl:Grok Build
+pt:Grok Build
+ro:Grok Build
+ru:Grok Build
+si:Grok Build
+sk:Grok Build
+sl:Grok Build
+sn:Grok Build
+sp-rs:Grok Build
+sq:Grok Build
+sr-rs:Grok Build
+sv:Grok Build
+th:Grok Build
+tl:Grok Build
+tr:Grok Build
+tw:Grok Build
+uk:Grok Build
+uz:Grok Build
+vn:Grok Build
 :Horizontal
+br:Horizontal
 de:Horizontal
+es:Horizontal
+gl:Horizontal
+id:Horizontal
+pt:Horizontal
 :Horizontal:
+br:Horizontal:
 de:Horizontal:
+es:Horizontal:
+gl:Horizontal:
+id:Horizontal:
+pt:Horizontal:
+sn:Yakatambarara:
 :Indigo
+af:Indigo
+bs:Indigo
+cy:Indigo
 de:Indigo
+dk:Indigo
+et:Indigo
+eu:Indigo
+fi:Indigo
+fo:Indigo
+fr:Indigo
+fy-nl:Indigo
+ga:Indigo
+hr:Indigo
+kw:Indigo
+lt:Indigo
+lv:Indigo
+my:Indigo
+nl:Indigo
+nn:Indigo
+no:Indigo
+ro:Indigo
+sl:Indigo
+sn:Bhuruu rakati shava
+sp-rs:Indigo
+sq:Indigo
+sv:Indigo
+tl:Indigo
+uz:Indigo
 :Name
 de:Name
 :Name:
 de:Name:
 :OpenAI Codex
+af:OpenAI Codex
+am:OpenAI Codex
+ar:OpenAI Codex
+az:OpenAI Codex
+bg:OpenAI Codex
+bn:OpenAI Codex
+bs:OpenAI Codex
+by:OpenAI Codex
+ca:OpenAI Codex
+ca-xv:OpenAI Codex
+cn:OpenAI Codex
+co:OpenAI Codex
+cy:OpenAI Codex
+cz:OpenAI Codex
 de:OpenAI Codex
+dk:OpenAI Codex
+el:OpenAI Codex
+es:OpenAI Codex
+et:OpenAI Codex
+eu:OpenAI Codex
+fa:OpenAI Codex
+fi:OpenAI Codex
+fo:OpenAI Codex
+fr:OpenAI Codex
+fy-nl:OpenAI Codex
+ga:OpenAI Codex
+gl:OpenAI Codex
+he:OpenAI Codex
+hi:OpenAI Codex
+hr:OpenAI Codex
+hu:OpenAI Codex
+id:OpenAI Codex
+it:OpenAI Codex
+ja:OpenAI Codex
+jv:OpenAI Codex
+ka:OpenAI Codex
+kr:OpenAI Codex
+ku:OpenAI Codex
+kw:OpenAI Codex
+lt:OpenAI Codex
+lv:OpenAI Codex
+mk:OpenAI Codex
+ml:OpenAI Codex
+mm:OpenAI Codex
+my:OpenAI Codex
+ne:OpenAI Codex
+nl:OpenAI Codex
+nn:OpenAI Codex
+no:OpenAI Codex
+pa:OpenAI Codex
+pl:OpenAI Codex
+pt:OpenAI Codex
+ro:OpenAI Codex
+ru:OpenAI Codex
+sat:OpenAI Codex
+si:OpenAI Codex
+sk:OpenAI Codex
+sl:OpenAI Codex
+sn:OpenAI Codex
+sp-rs:OpenAI Codex
+sq:OpenAI Codex
+sr-rs:OpenAI Codex
+sv:OpenAI Codex
+ta:OpenAI Codex
+th:OpenAI Codex
+tl:OpenAI Codex
+tr:OpenAI Codex
+tw:OpenAI Codex
+uk:OpenAI Codex
+uz:OpenAI Codex
+vn:OpenAI Codex
 :Orange
 de:Orange
+dk:Orange
+fr:Orange
+sv:Orange
 :RGB:
+af:RGB:
+am:RGB:
+ar:RGB:
+az:RGB:
+bg:RGB:
+bn:RGB:
+br:RGB:
+bs:RGB:
+by:RGB:
+ca:RGB:
+ca-xv:RGB:
+cy:RGB:
+cz:RGB:
 de:RGB:
+dk:RGB:
+el:RGB:
+es:RGB:
+et:RGB:
+fa:RGB:
+fi:RGB:
+fo:RGB:
+fy-nl:RGB:
+ga:RGB:
+gl:RGB:
+he:RGB:
+hi:RGB:
+hr:RGB:
+hu:RGB:
+id:RGB:
+it:RGB:
+ja:RGB:
+jv:RGB:
+ka:RGB:
+kr:RGB:
+ku:RGB:
+kw:RGB:
+lt:RGB:
+lv:RGB:
+mk:RGB:
+ml:RGB:
+mm:RGB:
+my:RGB:
+ne:RGB:
+nl:RGB:
+nn:RGB:
+no:RGB:
+pa:RGB:
+pl:RGB:
+pt:RGB:
+ro:RGB:
+ru:RGB:
+sat:RGB:
+si:RGB:
+sk:RGB:
+sl:RGB:
+sn:RGB:
+sp-rs:RGB:
+sq:RGB:
+sr-rs:RGB:
+sv:RGB:
+ta:RGB:
+th:RGB:
+tl:RGB:
+tr:RGB:
+uk:RGB:
+uz:RGB:
+vn:RGB:
 :Radius
+af:Radius
+az:Radius
 de:Radius
+dk:Radius
+fo:Radius
+fy-nl:Striel
+id:Jari-jari
+jv:Jari-jari
+kw:Radius
+nn:Radius
+no:Radius
+sn:Redhiyasi
+tl:Radyus
+uz:Radius
 :SHA-1:
+af:SHA-1:
+am:SHA-1:
+ar:SHA-1:
+az:SHA-1:
+bg:SHA-1:
+bn:SHA-1:
+br:SHA-1:
+bs:SHA-1:
+by:SHA-1:
+ca:SHA-1:
+ca-xv:SHA-1:
+cn:SHA-1:
+cy:SHA-1:
+cz:SHA-1:
 de:SHA-1:
+dk:SHA-1:
+el:SHA-1:
+es:SHA-1:
+et:SHA-1:
+eu:SHA-1:
+fa:SHA-1:
+fi:SHA-1:
+fo:SHA-1:
+fy-nl:SHA-1:
+ga:SHA-1:
+gl:SHA-1:
+he:SHA-1:
+hi:SHA-1:
+hr:SHA-1:
+hu:SHA-1:
+id:SHA-1:
+it:SHA-1:
+ja:SHA-1:
+jv:SHA-1:
+ka:SHA-1:
+kr:SHA-1:
+ku:SHA-1:
+kw:SHA-1:
+lt:SHA-1:
+lv:SHA-1:
+mk:SHA-1:
+ml:SHA-1:
+mm:SHA-1:
+my:SHA-1:
+ne:SHA-1:
+nl:SHA-1:
+nn:SHA-1:
+no:SHA-1:
+pa:SHA-1:
+pl:SHA-1:
+pt:SHA-1:
+ro:SHA-1:
+ru:SHA-1:
+sat:SHA-1:
+si:SHA-1:
+sk:SHA-1:
+sl:SHA-1:
+sn:SHA-1:
+sp-rs:SHA-1:
+sq:SHA-1:
+sr-rs:SHA-1:
+sv:SHA-1:
+ta:SHA-1:
+th:SHA-1:
+tl:SHA-1:
+tr:SHA-1:
+tw:SHA-1:
+uk:SHA-1:
+uz:SHA-1:
+vn:SHA-1:
 :Server
+az:Server
+bs:Server
+cz:Server
 de:Server
+dk:Server
+et:Server
+fy-nl:Server
+id:Peladen
+it:Server
+jv:Peladen
+kw:Server
+nl:Server
+no:Server
+ro:Server
+sk:Server
+sn:Sevha
+sp-rs:Server
+sv:Server
+tl:Server
+uz:Server
 :Server ≠
+az:Server ≠
+bs:Server ≠
+cz:Server ≠
 de:Server ≠
+dk:Server ≠
+et:Server ≠
+fy-nl:Server ≠
+id:Peladen ≠
+it:Server ≠
+jv:Peladen ≠
+kw:Server ≠
+nl:Server ≠
+no:Server ≠
+ro:Server ≠
+sk:Server ≠
+sn:Sevha ≠
+sp-rs:Server ≠
+sv:Server ≠
+tl:Server ≠
+uz:Server ≠
 :US Letter
+af:US Letter
+am:US Letter
+ar:US Letter
+az:US Letter
+bg:US Letter
+bs:US Letter
+by:US Letter
+co:US Letter
+cy:US Letter
+cz:US Letter
 de:US Letter
+dk:US Letter
+el:US Letter
+es:US Letter
+et:US Letter
+eu:US Letter
+fi:US Letter
+fo:US Letter
+fr:US Letter
+fy-nl:US Letter
+ga:US Letter
+he:US Letter
+hr:US Letter
+hu:US Letter
+id:US Letter
+it:US Letter
+jv:US Letter
+ka:US Letter
+ku:US Letter
+kw:US Letter
+lv:US Letter
+mk:US Letter
+mm:US Letter
+my:US Letter
+nl:US Letter
+nn:US Letter
+no:US Letter
+pl:US Letter
+pt:US Letter
+ro:US Letter
+ru:US Letter
+sk:US Letter
+sl:US Letter
+sn:US Letter
+sp-rs:US Letter
+sq:US Letter
+sr-rs:US Letter
+sv:US Letter
+th:US Letter
+tl:US Letter
+tr:US Letter
+uk:US Letter
+uz:US Letter
+vn:US Letter
 :1 page
 fr:1 page
 :Page %d / %d
@@ -23568,9 +26779,11 @@ fy-nl:Bits per sample:
 my:Bit setiap sampel:
 no:Bits per sample:
 :AI Chat
+bs:Razgovor s AI
 hr:AI chat
 cz:AI chat
 sk:AI chat
+tl:Pakikipag-chat sa AI
 :AI Claude chat with document
 am:Զրույց փաստաթղթի հետ Claude-ի միջոցով
 fi:Tekoäly Claude -chatti dokumentin kanssa
@@ -23595,8 +26808,10 @@ fi:Etsi sivulta Google Lens -haulla
 ga:Maidir &le...
 he:אודות (&A)...
 lt:&Apie...
+mk:За програмата (&A)...
 ml:പറ്റി (&A)...
 mm:အကြောင်း (&A)...
+pl:&O programie...
 sp-rs:&O programu...
 uz:&Haqida...
 vn:&Giới thiệu...
@@ -24744,6 +27959,7 @@ sn:&Sarudza Zvose\tCtrl+A
 sp-rs:Iz&aberi sve\tCtrl+A
 sr-rs:Изабери све (&A)\tCtrl+A
 ta:அனைத்தையும் தேர்வு செய் (&A)\tCtrl+A
+th:เลือกทั้งหมด (&A)\tCtrl+A
 uk:Вибрати всі (&A)\tCtrl+A
 vn:Chọn &hết\tCtrl+A
 :Show &Pages Continuously
@@ -24807,15 +28023,28 @@ sp-rs:Napredna podešavanja...
 :Annotations
 sp-rs:Napomene
 :Antigravity chat
+cz:Chat s Antigravity
+dk:Chat med Antigravity
+fy-nl:Petear mei Antigravity
+hu:Antigravity csevegés
 my:Sembang Antigravity
+nl:Chat met Antigravity
+sk:Chat s Antigravity
+tl:Pakikipag-chat sa Antigravity
 :Bake PDF
 am:Ամրագրել PDF-ի տարրերը
+et:Vormista PDF lõplikult
+id:Ratakan PDF
+jv:Ratakake PDF
 my:Ratakan PDF
 :Bake PDF File...
 am:Ամրագրել PDF ֆայլի տարրերը...
 my:Ratakan fail PDF...
 :Bake PDF...
 am:Ամրագրել PDF-ի տարրերը...
+et:Vormista PDF lõplikult...
+id:Ratakan PDF...
+jv:Ratakake PDF...
 my:Ratakan PDF...
 :Bookmarks: Collapse Same Level
 am:Էջանիշներ. ծալել նույն մակարդակը
@@ -24859,15 +28088,24 @@ my:Tukar tema...
 sp-rs:Promeni temu...
 :Charcoal
 am:Ածխագույն
+id:Abu-abu arang
 my:Kelabu arang
 sp-rs:Ćumur
+tl:Kulay-uling
 :Checking for update...
 sp-rs:Proveravanje ažuriranja...
 :Circle
 sp-rs:Krug
 :Claude chat
 am:Զրույց Claude-ի հետ
+cz:Chat s Claude
+dk:Chat med Claude
+fy-nl:Petear mei Claude
+my:Sembang Claude
+nl:Chat met Claude
+sk:Chat s Claude
 sp-rs:Claude ćaskanje
+tl:Pakikipag-chat sa Claude
 :Clear History
 my:Kosongkan sejarah
 :Close Current Document
@@ -24876,7 +28114,13 @@ my:Tutup dokumen semasa
 my:Tutup dokumen
 :Codex chat
 am:Զրույց Codex-ի հետ
+cz:Chat s Codex
+dk:Chat med Codex
+fy-nl:Petear mei Codex
 my:Sembang Codex
+nl:Chat met Codex
+sk:Chat s Codex
+tl:Pakikipag-chat sa Codex
 :Collapse All
 sp-rs:Skupi sve
 :Collecting list of printers
@@ -24887,10 +28131,14 @@ sp-rs:Prikupljanje liste štampača
 am:Գունային տարածություն՝
 my:Ruang warna:
 sp-rs:Prostor boja:
+tl:Espasyo ng kulay:
 :Color:
 sp-rs:Boja:
 :Command Palette
+mm:အမိန့်စာရင်း
+sn:Rondedzero yemirairo
 sp-rs:Paleta komandi
+th:จานคำสั่ง
 :Comment:
 am:Մեկնաբանություն՝
 my:Komen:
@@ -24906,6 +28154,7 @@ sp-rs:Kompresuj PDF
 :Compressed Bits/Pixel:
 am:Սեղմված բիթեր մեկ պիքսելի համար՝
 my:Bit termampat setiap piksel:
+sn:Mabhiti akatsindirwa papikiseri:
 :Continue Reading
 am:Շարունակել ընթերցումը
 my:Teruskan membaca
@@ -25020,6 +28269,7 @@ my:Nyahpepijat: Mulakan ujian tekanan
 am:Վրիպազերծում. ցուցադրել կամ թաքցնել պահոցի տվյալները
 my:Nyahpepijat: Tunjukkan atau sembunyikan maklumat cache
 :Debug: Toggle DPI Override
+am:Վրիպազերծում՝ միացնել կամ անջատել DPI-ի ձեռքով սահմանումը
 my:Nyahpepijat: Aktifkan atau nyahaktifkan penggantian DPI
 :Debug: Toggle Predictive Rendering
 my:Nyahpepijat: Aktifkan atau nyahaktifkan pemaparan ramalan
@@ -25063,7 +28313,11 @@ my:Labuhkan pada bar alat
 sp-rs:Usidri u traku sa alatkama
 :Document
 am:Փաստաթուղթ
+ca:Document
+ca-xv:Document
+fr:Document
 my:Dokumen
+ro:Document
 sp-rs:Dokument
 :Don't install
 sp-rs:Ne instaliraj
@@ -25078,8 +28332,11 @@ my:Sulitkan PDF...
 :Encryption:
 am:Գաղտնագրում՝
 my:Penyulitan:
+tl:Pag-encrypt:
 :Errors
 am:Սխալներ
+ca:Errors
+ca-xv:Errors
 my:Ralat
 :Exif Version:
 am:Exif-ի տարբերակը՝
@@ -25091,10 +28348,15 @@ am:Բացել բովանդակության ցանկը մինչև ընթացիկ 
 my:Kembangkan isi kandungan hingga halaman semasa
 :Exposure Bias:
 am:Լուսակայման շտկում՝
+my:Pampasan dedahan:
+tl:Pagsasaayos ng pagkakalantad:
 :Exposure Program:
 am:Լուսակայման ծրագիր՝
+my:Program dedahan:
+tl:Programa ng pagkakalantad:
 :Exposure Time:
 am:Լուսակայման տևողություն՝
+my:Masa dedahan:
 :Extend Selection One Character Left
 my:Luaskan pilihan satu aksara ke kiri
 :Extend Selection One Character Right
@@ -25117,7 +28379,10 @@ am:Արտահանել տեքստը փաստաթղթից
 my:Ekstrak teks daripada dokumen
 :F-Number:
 am:Դիաֆրագմայի թիվը՝
+bg:Диафрагмено число:
 my:Nombor F:
+th:ค่า F:
+tl:Bilang f:
 :Facing View
 my:Paparan halaman berhadapan
 :Failed to launch the AI CLI.
@@ -25170,16 +28435,34 @@ my:Muat ikut orientasi
 sp-rs:Prilagodi po orijentaciji
 :Flash:
 am:Լուսաբռնկիչ՝
+az:Fotoflaş:
+es:Flash:
+fy-nl:Flits:
+gl:Flash:
+id:Lampu kilat:
+ku:فلاش:
+kw:Flash:
+my:Denyar:
+pt:Flash:
+sn:Chiedza chemwenje:
 sp-rs:Blic:
+tl:Flash:
+uz:Fotochaqnoq:
 :Flashpix Version:
 am:Flashpix-ի տարբերակը՝
 my:Versi Flashpix:
 sp-rs:Flashpix verzija:
 :Focal Length (35mm):
 am:Կիզակետային հեռավորություն (35 մմ)՝
+my:Panjang fokus (35 mm):
+sn:Kureba kwefokasi (35 mm):
 sp-rs:Žižna daljina (35mm):
+tl:Haba ng pokus (35 mm):
 :Focal Length:
 am:Կիզակետային հեռավորություն՝
+my:Panjang fokus:
+sn:Kureba kwefokasi:
+tl:Haba ng pokus:
 :From cursor
 am:Կուրսորից սկսած
 my:Dari kursor
@@ -25197,6 +28480,18 @@ am:Անցնել նախորդ ընտրյալին
 my:Pergi ke kegemaran sebelumnya
 :Grok chat
 am:Զրույց Grok-ի հետ
+bs:Grok razgovor
+cz:Chat s Grok
+dk:Chat med Grok
+fy-nl:Petear mei Grok
+hu:Grok csevegés
+jv:Obrolan Grok
+my:Sembang Grok
+nl:Chat met Grok
+no:Grok-chat
+sk:Chat s Grok
+tl:Pakikipag-chat sa Grok
+uz:Grok suhbati
 :Help: Keyboard Shortcuts
 my:Bantuan: Pintasan papan kekunci
 :Help: Manual
@@ -25205,8 +28500,10 @@ my:Bantuan: Manual
 my:Sembunyikan anotasi
 :Home
 my:Laman utama
+tl:Simula
 :ISO Speed:
 am:ISO զգայունություն՝
+my:Kelajuan ISO:
 :Icon:
 sp-rs:Ikona:
 :Image File Size:
@@ -25220,6 +28517,7 @@ sp-rs:Veličina slike:
 :Images
 sp-rs:Slike
 :Ink
+af:Ink
 sp-rs:Mastilo
 :Install Antigravity CLI to use this feature.
 my:Pasang Antigravity CLI untuk menggunakan ciri ini.
@@ -25271,10 +28569,20 @@ my:Bukaan maksimum:
 sp-rs:Maks. blenda:
 :Menu
 am:Ցանկ
+dk:Menu
+fr:Menu
+fy-nl:Menu
+id:Menu
+jv:Menu
 my:Menu
+pt:Menu
 sp-rs:Meni
+sq:Menu
+tl:Menu
+vn:Trình đơn
 :Metering Mode:
 am:Լուսաչափման եղանակ՝
+my:Mod pemeteran:
 sp-rs:Režim merenja:
 :Move Frame Focus
 my:Alihkan fokus bingkai
@@ -25310,6 +28618,7 @@ sp-rs:Nova verzija dostupna
 my:Tab seterusnya
 sp-rs:Sledeća kartica
 :No
+ca-xv:No
 sp-rs:Ne
 :No cached comic book files.
 am:Պահոցում կոմիքսների ֆայլեր չկան։
@@ -25342,9 +28651,11 @@ sp-rs:Otvori datoteku...
 my:Buka dokumen yang dipilih
 sp-rs:Otvori izabrani dokument
 :Open in Adobe Acrobat
+af:Maak oop in Adobe Acrobat
 my:Buka dalam Adobe Acrobat
 sp-rs:Otvori u Adobe Acrobat
 :Open in Foxit PhantomPDF
+af:Maak oop in Foxit PhantomPDF
 my:Buka dalam Foxit PhantomPDF
 sp-rs:Otvori u Foxit PhantomPDF
 :Open in Microsoft XPS Viewer
@@ -25357,6 +28668,7 @@ my:OpenAI Codex CLI mesti dipasang untuk menggunakan fungsi ini
 sp-rs:OpenAI Codex CLI mora biti instaliran za ovu funkcionalnost
 :Orientation:
 am:Կողմնորոշում՝
+fo:Lega:
 my:Orientasi:
 sp-rs:Orijentacija:
 :Overwrite
@@ -25369,6 +28681,7 @@ my:Halaman %u tidak wujud
 sp-rs:Stranica %u ne postoji
 :Path:
 am:Ուղի՝
+jv:Jalur:
 my:Laluan:
 sp-rs:Putanja:
 :Pause Reading
@@ -25387,11 +28700,21 @@ am:Բարձրությունը պիքսելներով՝
 my:Dimensi Y dalam piksel:
 sp-rs:Piksel Y dimenzija:
 :Polygon
+sn:Chimiro chine mativi mazhinji
 sp-rs:Poligon
 :Popup
 am:Բացվող պատուհան
+fy-nl:Pop-up
+id:Jendela sembul
+it:Popup
+jv:Jendhela sembul
+kw:Lamm-mes
 my:Tetingkap timbul
+ro:Fereastră pop-up
+sn:Hwindo rinobuda
 sp-rs:Iskačući prozor
+sv:Popupfönster
+tl:Lumulutang na window
 :PostScript documents
 am:PostScript փաստաթղթեր
 my:Dokumen PostScript
@@ -25422,12 +28745,15 @@ my:Tanda cetakan
 sp-rs:Oznaka štampača
 :Projection
 am:Պրոյեկցիա
+fr:Projection
 my:Unjuran
+sn:Kuratidzira
 sp-rs:Projekcija
 :Recently Opened
 my:Baru dibuka
 sp-rs:Nedavno otvoreno
 :Redact
+sn:Dzima zvachose zviri mugwaro
 sp-rs:Zacrni
 :Register Windows Previewer
 am:Գրանցել Windows-ի նախադիտման բաղադրիչը
@@ -25453,6 +28779,7 @@ my:Ubah saiz imej...
 sp-rs:Promeni veličinu slike...
 :Resolution Unit:
 am:Կետայնության չափման միավորը՝
+mm:ရုပ်ထွက်ကြည်လင်ပြတ်သားမှု ယူနစ်:
 my:Unit resolusi:
 sp-rs:Jedinica rezolucije:
 :Restore
@@ -25493,6 +28820,7 @@ my:Jenis pemandangan:
 am:Էկրան
 my:Skrin
 sp-rs:Ekran
+tl:Iskrin
 :Scroll Down
 my:Skrol ke bawah
 sp-rs:Pomeri nadole
@@ -25525,6 +28853,7 @@ my:Gagal menghantar pilihan (ralat %d)
 my:Pilihan dihantar (HTTP %d)
 :Set
 am:Սահմանել
+fo:Set
 my:Tetapkan
 sp-rs:Postavi
 :Set Inverse Search Command Line...
@@ -25563,10 +28892,25 @@ am:Խելացի անցում նախորդ ներդիրին
 my:Tukar ke tab sebelumnya secara pintar
 :Smart start
 am:Խելացի մեկնարկ
+dk:Smart start
 my:Mula pintar
+nn:Smart start
+no:Smart start
+sv:Smart start
 :Software:
 am:Ծրագրակազմ՝
+bs:Softver:
+cz:Software:
+dk:Software:
+es:Software:
+fy-nl:Software:
+gl:Programa:
 my:Perisian:
+pt:Software:
+ro:Program:
+sn:Zvirongwa:
+sq:Softueri:
+tl:Software:
 :Space for sticky mode
 am:Բացատ ռեժիմն ամրացնելու համար
 my:Space untuk mod kekal
@@ -25574,9 +28918,12 @@ my:Space untuk mod kekal
 am:Արագություն
 my:Kelajuan
 :Stamp
+sn:Chitambi
 sp-rs:Pečat
+tl:Tatak
 :Start Auto-Scroll
 am:Սկսել ինքնաշխատ ոլորումը
+dk:Start automatisk rulning
 my:Mulakan skrol automatik
 sp-rs:Pokreni automatsko pomeranje
 :Start Reading Selection
@@ -25589,6 +28936,7 @@ my:Mula membaca dari kedudukan kursor
 sp-rs:Počni čitanje od pozicije kursora
 :Strike Out
 sp-rs:Precrtano
+tl:Guhitan sa gitna
 :Tab Groups
 am:Ներդիրների խմբեր
 my:Kumpulan tab
@@ -25621,6 +28969,7 @@ am:Ընտրված ԱԲ-ի հրամանային միջերեսը տեղադրվա
 my:Antara muka baris perintah AI yang dipilih tidak dipasang.
 sp-rs:Izabrani AI CLI nije instaliran.
 :Toggle Bookmarks
+jv:Tampilake utawa delikake tetenger
 my:Tunjukkan atau sembunyikan penanda buku
 sp-rs:Prikaži/sakrij obeleživače
 :Toggle Boolean Setting
@@ -25720,8 +29069,32 @@ my:Masa untuk terjemahan telah tamat.
 sp-rs:Prevođenje je isteklo.
 :Trap Net
 am:Տպագրական համադրման ցանց
+bg:Мрежа за трапинг
+bs:Mreža za preklapanje boja
+cz:Síť přesahů barev
+el:Πλέγμα επικάλυψης χρωμάτων
+fi:Lihotusverkko
+gl:Rede de solapamento
+hr:Mreža za preklapanje boja
+it:Reticolo di trapping
+jv:Trap Net
+ka:ფერების გადაფარვის ბადე
+my:Trap Net
+nn:Overlappingsnett
+ro:Rețea de suprapunere a culorilor
+ru:Сетка треппинга
+sk:Sieť presahov farieb
+sl:Mreža za prekrivanje barv
+sp-rs:Mreža za preklapanje boja
+sr-rs:Мрежа за преклапање боја
+ta:வண்ண மேலடுக்கு வலை
+th:ตาข่ายดักสี
+tl:Trap Net
+uk:Сітка трепінгу
+uz:Ranglarni ustma-ust bosish to‘ri
 :Underline
 sp-rs:Podvučeno
+tl:Salungguhitan
 :Unknown
 am:Անհայտ
 my:Tidak diketahui
@@ -25747,10 +29120,12 @@ sp-rs:Glas
 am:Ջրանիշ
 my:Tera air
 sp-rs:Vodeni žig
+tl:Markang-tubig
 :White Balance:
 am:Սպիտակի հավասարակշռություն՝
 my:Imbangan putih:
 sp-rs:Balans bele:
+tl:Balanse ng puti:
 :YCbCr Positioning:
 am:YCbCr-ի դիրքավորում՝
 my:Kedudukan YCbCr:
@@ -25758,40 +29133,201 @@ sp-rs:YCbCr pozicioniranje:
 :Yes
 sp-rs:Da
 :Zoom: 100%
+ca:Zoom: 100%
+ca-xv:Zoom: 100%
+dk:Zoom: 100%
+es:Zoom: 100%
+fa:بزرگ‌نمایی: ۱۰۰%
+fo:Zoom: 100%
+fy-nl:Zoom: 100%
+gl:Zoom: 100%
+id:Perbesaran: 100%
 my:Zum: 100%
+pt:Zoom: 100%
+ro:Zoom: 100%
 sp-rs:Zum: 100%
+sv:Zoom: 100%
+tl:Pag-zoom: 100%
+vn:Thu phóng: 100%
 :Zoom: 12.5%
+es:Zoom: 12,5%
+fa:بزرگ‌نمایی: ۱۲.۵%
 my:Zum: 12.5%
 sp-rs:Zum: 12,5%
+tl:Pag-zoom: 12.5%
+vn:Thu phóng: 12,5%
 :Zoom: 125%
+ca:Zoom: 125%
+ca-xv:Zoom: 125%
+dk:Zoom: 125%
+es:Zoom: 125%
+fa:بزرگ‌نمایی: ۱۲۵%
+fo:Zoom: 125%
+fy-nl:Zoom: 125%
+gl:Zoom: 125%
+id:Perbesaran: 125%
 my:Zum: 125%
+pt:Zoom: 125%
+ro:Zoom: 125%
 sp-rs:Zum: 125%
+sv:Zoom: 125%
+tl:Pag-zoom: 125%
+vn:Thu phóng: 125%
 :Zoom: 150%
+ca:Zoom: 150%
+ca-xv:Zoom: 150%
+dk:Zoom: 150%
+es:Zoom: 150%
+fa:بزرگ‌نمایی: ۱۵۰%
+fo:Zoom: 150%
+fy-nl:Zoom: 150%
+gl:Zoom: 150%
+id:Perbesaran: 150%
 my:Zum: 150%
+pt:Zoom: 150%
+ro:Zoom: 150%
 sp-rs:Zum: 150%
+sv:Zoom: 150%
+tl:Pag-zoom: 150%
+vn:Thu phóng: 150%
 :Zoom: 1600%
+ca:Zoom: 1600%
+ca-xv:Zoom: 1600%
+dk:Zoom: 1600%
+es:Zoom: 1600%
+fa:بزرگ‌نمایی: ۱۶۰۰%
+fo:Zoom: 1600%
+fy-nl:Zoom: 1600%
+gl:Zoom: 1600%
+id:Perbesaran: 1600%
 my:Zum: 1600%
+pt:Zoom: 1600%
+ro:Zoom: 1600%
 sp-rs:Zum: 1600%
+sv:Zoom: 1600%
+tl:Pag-zoom: 1600%
+vn:Thu phóng: 1600%
 :Zoom: 200%
+ca:Zoom: 200%
+ca-xv:Zoom: 200%
+dk:Zoom: 200%
+es:Zoom: 200%
+fa:بزرگ‌نمایی: ۲۰۰%
+fo:Zoom: 200%
+fy-nl:Zoom: 200%
+gl:Zoom: 200%
+id:Perbesaran: 200%
 my:Zum: 200%
+pt:Zoom: 200%
+ro:Zoom: 200%
+sv:Zoom: 200%
+tl:Pag-zoom: 200%
+vn:Thu phóng: 200%
 :Zoom: 25%
+ca:Zoom: 25%
+ca-xv:Zoom: 25%
+dk:Zoom: 25%
+es:Zoom: 25%
+fa:بزرگ‌نمایی: ۲۵%
+fo:Zoom: 25%
+fy-nl:Zoom: 25%
+gl:Zoom: 25%
+id:Perbesaran: 25%
 my:Zum: 25%
+pt:Zoom: 25%
+ro:Zoom: 25%
+sv:Zoom: 25%
+tl:Pag-zoom: 25%
 :Zoom: 3200%
+ca:Zoom: 3200%
+ca-xv:Zoom: 3200%
+dk:Zoom: 3200%
+es:Zoom: 3200%
+fa:بزرگ‌نمایی: ۳۲۰۰%
+fo:Zoom: 3200%
+fy-nl:Zoom: 3200%
+gl:Zoom: 3200%
+id:Perbesaran: 3200%
 my:Zum: 3200%
+pt:Zoom: 3200%
+ro:Zoom: 3200%
+sv:Zoom: 3200%
+tl:Pag-zoom: 3200%
 :Zoom: 400%
+ca:Zoom: 400%
+ca-xv:Zoom: 400%
+dk:Zoom: 400%
+es:Zoom: 400%
+fa:بزرگ‌نمایی: ۴۰۰%
+fo:Zoom: 400%
+fy-nl:Zoom: 400%
+gl:Zoom: 400%
+id:Perbesaran: 400%
 my:Zum: 400%
+pt:Zoom: 400%
+ro:Zoom: 400%
+sv:Zoom: 400%
+tl:Pag-zoom: 400%
 :Zoom: 50%
+ca:Zoom: 50%
+ca-xv:Zoom: 50%
+dk:Zoom: 50%
+es:Zoom: 50%
+fa:بزرگ‌نمایی: ۵۰%
+fo:Zoom: 50%
+fy-nl:Zoom: 50%
+gl:Zoom: 50%
+id:Perbesaran: 50%
+jv:Zum: 50%
 my:Zum: 50%
+pt:Zoom: 50%
+ro:Zoom: 50%
+sv:Zoom: 50%
+tl:Pag-zoom: 50%
 :Zoom: 6400%
+ca:Zoom: 6400%
+ca-xv:Zoom: 6400%
+dk:Zoom: 6400%
+es:Zoom: 6400%
+fa:بزرگ‌نمایی: ۶۴۰۰%
+fo:Zoom: 6400%
+fy-nl:Zoom: 6400%
+gl:Zoom: 6400%
+id:Perbesaran: 6400%
+jv:Zum: 6400%
 my:Zum: 6400%
+pt:Zoom: 6400%
+ro:Zoom: 6400%
+sv:Zoom: 6400%
+tl:Pag-zoom: 6400%
 :Zoom: 8.33%
+es:Zoom: 8,33%
+fa:بزرگ‌نمایی: ۸.۳۳%
+fy-nl:Zoom: 8,33%
+jv:Zum: 8,33%
 my:Zum: 8.33%
+tl:Pag-zoom: 8.33%
 :Zoom: 800%
+ca:Zoom: 800%
+ca-xv:Zoom: 800%
+dk:Zoom: 800%
+es:Zoom: 800%
+fa:بزرگ‌نمایی: ۸۰۰%
+fo:Zoom: 800%
+fy-nl:Zoom: 800%
+gl:Zoom: 800%
+id:Perbesaran: 800%
+jv:Zum: 800%
 my:Zum: 800%
+pt:Zoom: 800%
+ro:Zoom: 800%
+sv:Zoom: 800%
+tl:Pag-zoom: 800%
 :Zoom: Actual Size
 my:Zum: Saiz sebenar
 :Zoom: Custom...
 my:Zum: Tersuai...
+tl:Pag-zoom: Pasadya...
 :Zoom: Fit Content
 my:Zum: Muat ikut kandungan
 :Zoom: Fit Height
@@ -25816,11 +29352,17 @@ my:Zum: Zum ke pilihan
 my:semak imbas
 :document
 am:փաստաթուղթ
+ca:document
+ca-xv:document
+fr:document
 my:dokumen
+nl:document
+ro:document
 sp-rs:dokument
 :in document
 am:փաստաթղթում
 my:dalam dokumen
+nl:in document
 sp-rs:u dokumentu
 :open
 am:բացել
@@ -27706,3 +31248,652 @@ tw:縮放：縮小至符合大小
 uk:Масштаб: зменшити до розміру
 uz:Masshtab: sig'dirish uchun kichraytirish
 vn:Thu phóng: thu nhỏ vừa khít
+:% TOC
+am:% Բովանդակության ցանկ
+az:% Mündəricat
+bn:% সূচিপত্র
+cy:% Tabl cynnwys
+cz:% Obsah
+dk:% Indholdsfortegnelse
+el:% Πίνακας περιεχομένων
+es:% Tabla de contenidos
+et:% Sisukord
+eu:% Aurkibidea
+fo:% Innihaldsskrá
+ga:% Clár ábhair
+he:% תוכן עניינים
+hi:% विषय-सूची
+hu:% Tartalomjegyzék
+id:% Daftar isi
+jv:% Dhaptar isi
+ka:% სარჩევი
+kr:% 목차
+ku:% پێرستی ناوەڕۆک
+kw:% Rol an dalgh
+lt:% Turinys
+ml:% ഉള്ളടക്ക പട്ടിക
+mm:% မာတိကာ
+my:% Kandungan
+ne:% विषयसूची
+nn:% innhaldsliste
+no:% Innholdsfortegnelse
+pa:% ਵਿਸ਼ਾ-ਸੂਚੀ
+pt:% Índice
+ro:% Cuprins
+ru:% Оглавление
+sat:% ᱥᱟᱹᱠᱷᱭᱟᱹᱛ ᱛᱟᱹᱞᱠᱟᱹ
+si:% පටුන
+sk:% Obsah
+sl:% Kazalo
+sn:% Zviri mugwaro
+sq:% Përmbajtja
+ta:% பொருளடக்கம்
+tl:% Talaan ng mga nilalaman
+tw:% 目錄
+vn:% Mục lục
+:%d min
+af:%d min
+br:%d min
+bs:%d min
+ca:%d min
+ca-xv:%d min
+co:%d min
+cz:%d min
+dk:%d min
+es:%d min
+et:%d min
+eu:%d min
+fi:%d min
+fr:%d min
+fy-nl:%d min
+gl:%d min
+hr:%d min
+it:%d min
+lv:%d min
+my:%d min
+nl:%d min
+nn:%d min
+no:%d min
+pl:%d min
+pt:%d min
+ro:%d min
+sk:%d min
+sl:%d min
+sn:%d min
+sp-rs:%d min
+sq:%d min
+sv:%d min
+tl:%d min
+:(default)
+id:(bawaan)
+tl:(paunang itinakda)
+:* Annotations
+fr:* Annotations
+:< 1 min
+af:< 1 min
+br:< 1 min
+bs:< 1 min
+ca:< 1 min
+ca-xv:< 1 min
+co:< 1 min
+cz:< 1 min
+dk:< 1 min
+es:< 1 min
+et:< 1 min
+eu:< 1 min
+fi:< 1 min
+fr:< 1 min
+fy-nl:< 1 min
+gl:< 1 min
+hr:< 1 min
+it:< 1 min
+lv:< 1 min
+my:< 1 min
+nl:< 1 min
+nn:< 1 min
+no:< 1 min
+pl:< 1 min
+pt:< 1 min
+ro:< 1 min
+sk:< 1 min
+sl:< 1 min
+sn:< 1 min
+sp-rs:< 1 min
+sq:< 1 min
+sv:< 1 min
+tl:< 1 min
+:Are you sure you want to uninstall SumatraPDF?
+fy-nl:Binne jo wis dat jo SteadfastPDF de-ynstallearje wolle?
+mm:SteadfastPDF ကို ဖယ်ရှားလိုသည်မှာ သေချာပါသလား။
+:Bold
+tl:Makapal
+:Border:
+cy:Ymyl:
+tl:Hangganan:
+:Brown
+cy:Brown
+sn:Shava
+:Calibrate
+sn:Gadzirisa kuyerwa
+:Caret
+bn:সন্নিবেশ চিহ্ন
+et:Kursor
+fi:Kohdistin
+:Citation Hover
+jv:Tuduhake kutipan nalika dituding
+sn:Ratidza zvakatorwa kana wanongedzera
+tl:Ipakita ang sipi kapag itinapat ang pointer
+:Color
+ca:Color
+ca-xv:Color
+es:Color
+:Ctrl + Enter
+af:Ctrl + Enter
+am:Ctrl + Enter
+ar:Ctrl + Enter
+az:Ctrl + Enter
+bg:Ctrl + Enter
+bn:Ctrl + Enter
+br:Ctrl + Enter
+bs:Ctrl + Enter
+by:Ctrl + Enter
+cn:Ctrl + Enter
+cy:Ctrl + Enter
+cz:Ctrl + Enter
+dk:Ctrl + Enter
+el:Ctrl + Enter
+et:Ctrl + Enter
+fa:Ctrl + Enter
+fi:Ctrl + Enter
+fo:Ctrl + Enter
+fy-nl:Ctrl + Enter
+ga:Ctrl + Enter
+he:Ctrl + Enter
+hi:Ctrl + Enter
+hr:Ctrl + Enter
+hu:Ctrl + Enter
+id:Ctrl + Enter
+ja:Ctrl + Enter
+jv:Ctrl + Enter
+ka:Ctrl + Enter
+kr:Ctrl + Enter
+ku:Ctrl + Enter
+kw:Ctrl + Enter
+lt:Ctrl + Enter
+lv:Ctrl + Enter
+mk:Ctrl + Enter
+ml:Ctrl + Enter
+mm:Ctrl + Enter
+my:Ctrl + Enter
+ne:Ctrl + Enter
+nl:Ctrl + Enter
+nn:Ctrl + Enter
+no:Ctrl + Enter
+pa:Ctrl + Enter
+pl:Ctrl + Enter
+pt:Ctrl + Enter
+ro:Ctrl + Enter
+ru:Ctrl + Enter
+sat:Ctrl + Enter
+si:Ctrl + Enter
+sk:Ctrl + Enter
+sl:Ctrl + Enter
+sn:Ctrl + Enter
+sp-rs:Ctrl + Enter
+sq:Ctrl + Enter
+sr-rs:Ctrl + Enter
+sv:Ctrl + Enter
+ta:Ctrl + Enter
+th:Ctrl + Enter
+tl:Ctrl + Enter
+tr:Ctrl + Enter
+tw:Ctrl + Enter
+uk:Ctrl + Enter
+uz:Ctrl + Enter
+vn:Ctrl + Enter
+:Custom AI
+tl:Pasadyang AI
+:DPI:
+af:DPI:
+am:DPI:
+az:DPI:
+bg:DPI:
+bn:DPI:
+bs:DPI:
+by:DPI:
+ca:DPI:
+ca-xv:DPI:
+cy:DPI:
+cz:DPI:
+dk:DPI:
+el:DPI:
+et:DPI:
+eu:DPI:
+fa:DPI:
+fi:DPI:
+fo:DPI:
+fy-nl:DPI:
+he:DPI:
+hi:DPI:
+hr:DPI:
+hu:DPI:
+id:DPI:
+ja:DPI:
+jv:DPI:
+ka:DPI:
+kr:DPI:
+ku:DPI:
+kw:DPI:
+lv:DPI:
+mk:DPI:
+ml:DPI:
+mm:DPI:
+my:DPI:
+ne:DPI:
+nn:DPI:
+no:DPI:
+pa:DPI:
+pt:DPI:
+ro:DPI:
+ru:DPI:
+sat:DPI:
+si:DPI:
+sl:DPI:
+sn:DPI:
+sp-rs:DPI:
+sq:DPI:
+sr-rs:DPI:
+sv:DPI:
+ta:DPI:
+th:DPI:
+tl:DPI:
+tr:DPI:
+tw:DPI:
+uk:DPI:
+uz:DPI:
+vn:DPI:
+:Debug: Toggle RTL
+mm:အမှားရှာဖွေခြင်း: RTL ကို ဖွင့်/ပိတ်ရန်
+:Del
+af:Del
+am:Del
+ar:Del
+az:Del
+bg:Del
+bn:Del
+br:Del
+bs:Del
+by:Del
+cn:Del
+cy:Del
+cz:Del
+dk:Del
+el:Del
+et:Del
+fa:Del
+fi:Del
+fo:Del
+fy-nl:Del
+ga:Del
+he:Del
+hi:Del
+hr:Del
+hu:Del
+id:Del
+ja:Del
+jv:Del
+ka:Del
+kr:Del
+ku:Del
+kw:Del
+lt:Del
+lv:Del
+mk:Del
+ml:Del
+mm:Del
+my:Del
+ne:Del
+nl:Del
+nn:Del
+no:Del
+pa:Del
+pl:Del
+pt:Del
+ro:Del
+ru:Del
+sat:Del
+si:Del
+sk:Del
+sl:Del
+sn:Del
+sp-rs:Del
+sq:Del
+sr-rs:Del
+sv:Del
+ta:Del
+th:Del
+tl:Del
+tr:Del
+tw:Del
+uk:Del
+uz:Del
+vn:Del
+:Edit
+id:Sunting
+my:Sunting
+:Edit PDF
+id:Sunting PDF
+my:Sunting PDF
+:Error
+ca-xv:Error
+tl:Kamalian
+:Excel workbooks
+ne:Excel कार्यपुस्तिकाहरू
+:Fast Web View
+sn:Kukurumidza kuona pawebhu
+:Focus
+ca-xv:Concentració
+fr:Concentration
+nl:Focus
+:Folder
+bs:Folder
+id:Folder
+jv:Folder
+my:Folder
+pl:Folder
+tl:Folder
+:Font
+bs:Font
+et:Font
+hr:Font
+id:Jenis huruf
+kw:Font
+ro:Font
+sp-rs:Font
+tl:Font
+:Font:
+af:Lettertipe:
+bs:Font:
+ca-xv:Tipus de lletra:
+et:Font:
+hr:Font:
+id:Jenis huruf:
+jv:Aksara:
+kw:Font:
+ro:Font:
+sn:Mhando yemavara:
+sp-rs:Font:
+tl:Font:
+:Free Text
+tl:Malayang teksto
+:Grey
+sn:Pfumbu
+:Grid line origin offset
+sn:Panotangira mitsetse yegridhi pakachinjirwa
+tl:Layo mula sa simula ng mga linya ng grid
+:Grid style:
+sn:Maitiro egridhi:
+:Highlighter
+jv:Panandha teks
+tl:Pananda ng teksto
+:Icon
+tl:Ikono
+:Identifier:
+tl:Pantukoy:
+:Italic
+ro:Cursiv
+:Keep full page
+pa:ਪੂਰਾ ਪੰਨਾ ਰੱਖੋ
+:Landscape
+sn:Yakafara
+tl:Pahalang
+:Lime
+dk:Limegrøn
+hu:Limezöld
+it:Verde lime
+no:Limegrønn
+sv:Limegrön
+tl:Luntiang dayap
+:Line
+fy-nl:Line
+:Line Start
+fy-nl:Begjin fan de line
+:Margin:
+id:Margin:
+my:Margin:
+tl:Palugit:
+:Microsoft Reader ebooks
+ne:Microsoft Reader का ई-पुस्तकहरू
+nl:E-boeken voor Microsoft Reader
+si:Microsoft Reader සඳහා විද්‍යුත් පොත්
+:No result found around line %u in file %s
+bn:%u নম্বর লাইনের আশেপাশে কোনো ফলাফল পাওয়া যায়নি। ফাইলের নাম: %s
+ml:%u-ാം വരിയുടെ സമീപത്ത് ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല. ഫയൽ: %s
+mm:စာကြောင်း %u အနီးတွင် ရလဒ်မတွေ့ပါ။ ဖိုင်အမည်: %s
+pa:ਲਾਈਨ %u ਦੇ ਨੇੜੇ ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਮਿਲਿਆ। ਫ਼ਾਈਲ ਦਾ ਨਾਂ: %s
+:OK
+mm:ကောင်းပြီ
+:Opacity
+jv:Kepekatan
+tl:Antas ng pagkakubli
+:Opacity:
+jv:Kepekatan:
+:Open in Foxit Reader
+af:Maak oop in Foxit Reader
+:Overlay
+fy-nl:Overlay
+jv:Lapisan ndhuwur
+nl:Overlay
+sn:Chifukidziro
+tl:Patong
+:Portrait
+fr:Portrait
+sn:Yakareba
+tl:Patayo
+:PowerPoint presentations
+ne:PowerPoint प्रस्तुतीकरणहरू
+:Reading Bar
+tl:Gabay sa pagbabasa
+:Rect:
+gl:Rectángulo:
+jv:Persegi panjang:
+sn:Rekutengiri:
+tl:Parihaba:
+:Selection
+tl:Napili
+:Separator
+dk:Skillelinje
+pl:Separator
+ro:Separator
+tl:Paghihiwalay
+:Signature
+fr:Signature
+:Signatures:
+ca:Signatures:
+ca-xv:Signatures:
+:Smart Next Tab
+my:Tab seterusnya pintar
+:Smart Overlay
+sn:Chifukidziro chakangwara
+:Squiggly
+jv:Garis ombak
+sn:Mutsetse wakaita semafungu
+tl:Alun-along guhit
+:Strikethrough
+tl:Guhit sa gitna
+:Subdivisions:
+ca:Subdivisions:
+ca-xv:Subdivisions:
+:SumatraPDF %s Uninstaller
+af:SteadfastPDF %s Deïnstalleerder
+bn:SteadfastPDF %s আনইনস্টলার
+fy-nl:SteadfastPDF %s Ûntynstallearder
+jv:Pangcopot SteadfastPDF %s
+ml:SteadfastPDF %s അൺഇൻസ്റ്റോളർ
+mm:SteadfastPDF %s ဖယ်ရှားမှုပရိုဂရမ်
+pa:SteadfastPDF %s ਅਣਇੰਸਟਾਲਰ
+sn:Chirongwa chekubvisa SteadfastPDF %s
+:SumatraPDF crashed
+af:SteadfastPDF het onverwags afgesluit
+bn:SteadfastPDF ক্র্যাশ হয়েছে
+fy-nl:SteadfastPDF is ferûngelokke
+ml:SteadfastPDF ക്രാഷ് ചെയ്തു
+mm:SteadfastPDF ရုတ်တရက် ရပ်တန့်သွားသည်
+pa:SteadfastPDF ਕਰੈਸ਼ ਹੋ ਗਿਆ
+sn:SteadfastPDF yakangoerekana yamira
+:SumatraPDF has been uninstalled.
+af:SteadfastPDF is gedeïnstalleer.
+bn:SteadfastPDF আনইনস্টল করা হয়েছে।
+fy-nl:SteadfastPDF is de-ynstallearre.
+jv:SteadfastPDF wis dicopot.
+ml:SteadfastPDF അൺഇൻസ്റ്റാൾ ചെയ്തു.
+mm:SteadfastPDF ကို ဖယ်ရှားပြီးပါပြီ။
+pa:SteadfastPDF ਅਣਇੰਸਟਾਲ ਕੀਤਾ ਗਿਆ ਹੈ।
+sn:SteadfastPDF yabviswa.
+:SumatraPDF installation not found.
+af:Die SteadfastPDF-installasie is nie gevind nie.
+bn:SteadfastPDF ইনস্টলেশন পাওয়া যায়নি।
+fy-nl:SteadfastPDF-ynstallaasje net fûn.
+jv:Instalasi SteadfastPDF ora ditemokake.
+ml:SteadfastPDF ഇൻസ്റ്റലേഷൻ കണ്ടെത്താനായില്ല.
+mm:SteadfastPDF တပ်ဆင်မှု မတွေ့ရှိပါ။
+pa:SteadfastPDF ਇੰਸਟਾਲੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ।
+sn:Kuiswa kweSteadfastPDF hakuna kuwanikwa.
+:Tagged PDF
+fy-nl:PDF mei tags
+mm:အမှတ်အသားများ ထည့်ထားသည့် PDF
+:This document wants to open:\n%s\n\nOpen it?
+cz:Tento dokument chce otevřít:\n%s\n\nOtevřít jej?
+:This document wants to send an e-mail:\n%s\n\nOpen your e-mail program?
+fo:Hetta skjalið vil senda eitt teldubræv:\n%s\n\nVilt tú opna teldubrævaforritið hjá tær?
+:Tip:
+cz:Tip:
+dk:Tip:
+fy-nl:Tip:
+jv:Pituduh:
+nl:Tip:
+sk:Tip:
+tl:Payo:
+:Uninstall SumatraPDF
+af:Deïnstalleer SteadfastPDF
+bn:SteadfastPDF আনইনস্টল করুন
+fy-nl:SteadfastPDF de-ynstallearje
+jv:Copot SteadfastPDF
+mm:SteadfastPDF ကို ဖယ်ရှားရန်
+pa:SteadfastPDF ਅਣ-ਇੰਸਟਾਲ ਕਰੋ
+sn:Bvisa SteadfastPDF
+:Upload
+dk:Upload
+:Upload...
+dk:Upload...
+:Vertical
+br:Vertical
+ca:Vertical
+ca-xv:Vertical
+es:Vertical
+fr:Vertical
+gl:Vertical
+pt:Vertical
+ro:Vertical
+:Vertical:
+br:Vertical:
+ca:Vertical:
+ca-xv:Vertical:
+es:Vertical:
+gl:Vertical:
+pt:Vertical:
+ro:Vertical:
+:Windows
+af:Windows
+am:Windows
+ar:Windows
+az:Windows
+bg:Windows
+bn:Windows
+br:Windows
+bs:Windows
+by:Windows
+ca:Windows
+ca-xv:Windows
+cn:Windows
+co:Windows
+cy:Windows
+cz:Windows
+de:Windows
+dk:Windows
+el:Windows
+es:Windows
+et:Windows
+eu:Windows
+fa:Windows
+fi:Windows
+fo:Windows
+fr:Windows
+fy-nl:Windows
+ga:Windows
+gl:Windows
+he:Windows
+hi:Windows
+hr:Windows
+hu:Windows
+id:Windows
+it:Windows
+ja:Windows
+jv:Windows
+ka:Windows
+kr:Windows
+ku:Windows
+kw:Windows
+lt:Windows
+lv:Windows
+mk:Windows
+ml:Windows
+mm:Windows
+my:Windows
+ne:Windows
+nl:Windows
+nn:Windows
+no:Windows
+pa:Windows
+pl:Windows
+pt:Windows
+ro:Windows
+ru:Windows
+sat:Windows
+si:Windows
+sk:Windows
+sl:Windows
+sn:Windows
+sp-rs:Windows
+sq:Windows
+sr-rs:Windows
+sv:Windows
+ta:Windows
+th:Windows
+tl:Windows
+tr:Windows
+tw:Windows
+uk:Windows
+uz:Windows
+vn:Windows
+:auto
+fr:auto
+it:auto
+lt:automatiškai
+my:automatik
+no:auto
+sv:auto
+:centimeters
+nl:centimeters
+:default: %s
+sn:zvakagara zvasarudzwa: %s
+tl:paunang itinakda: %s
+:inches
+fy-nl:tommen
+nl:inch
+:millimeters
+af:millimeters
+fy-nl:millimeters
+nl:millimeters
+:points
+fr:points
