@@ -25687,8 +25687,8 @@ ca-xv:Canvia la llengua (Change Language)
 cn:更改语言
 co:Cambià di lingua (Change Language)
 cy:Newid Iaith (Change Language)
-cz:Změnit jazyk... (Change Language)
-de:&Sprache ändern… (Change Language)
+cz:Změnit jazyk (Change Language)
+de:Sprache ändern (Change Language)
 dk:Skift sprog (Change Language)
 el:Αλλαγή γλώσσας (Change Language)
 es:Cambiar idioma
@@ -25696,7 +25696,7 @@ et:Vali keel (Change Language)
 eu:Aldatu Hizkuntza (Change Language)
 fa:تغییر زبان (Change Language)
 fi:Valitse kieli (Change Language)
-fo:&Skift Tungumál
+fo:Skift Tungumál
 fr:Changer la langue
 fy-nl:Taal kieze (Change Language)
 ga:Athraigh an Teanga (Change Language)
@@ -25727,7 +25727,7 @@ pa:ਭਾਸ਼ਾ ਬਦਲੋ
 pl:Zmień język (Change Language)
 pt:Mudar Idioma
 ro:Schimbare limbă (Change Language)
-ru:Изменить &язык (Change Language)
+ru:Изменить язык (Change Language)
 sat:ᱯᱟᱹᱨᱥᱤ ᱵᱚᱫᱚᱞ ᱢᱮ
 si:භාෂාව වෙනස්කරන්න (Change Language)
 sk:Zmeniť jazyk (Change Language)
@@ -64346,7 +64346,7 @@ fy-nl:Gean nei side
 ga:Téigh chuig lch
 gl:Ir a páxina
 he:עבור לעמוד
-hi:पृष्ठ संख्या पर जाए(&G)
+hi:पृष्ठ संख्या पर जाए
 hr:Idi na stranicu
 hu:Ugrás adott oldalra
 id:Pergi ke halaman

@@ -81,3 +81,16 @@ test("translated controls keep file names, service names and help targets usable
   }
   expect(checked.size).toBe(5);
 });
+
+test("language and page dialog titles do not display menu mnemonics or ellipses", async () => {
+  const file = Bun.file(new URL("../../translations/catalog.txt", import.meta.url));
+  const { entries } = readCatalog(await file.text());
+  for (const key of ["Change Language", "Go to page"]) {
+    for (const [locale] of gLangs) {
+      if (locale === "en") continue;
+      const title = entries.get(key)?.get(locale) ?? "";
+      expect(title, `${locale}: ${key}`).not.toBe("");
+      expect(title, `${locale}: ${key}`).not.toMatch(/[&…]|\.\.\./);
+    }
+  }
+});
