@@ -8,7 +8,7 @@ import { EXE, makePdf, pollUntil, runStandalone, SLOW_BUILD_FACTOR, tmpPath, wri
 
 const kCmdZoomCustom = 293;
 
-type ZoomState = { text: string; shown: boolean; zoomInX: number; raw: string };
+type ZoomState = { text: string; tip: string; shown: boolean; zoomInX: number; raw: string };
 
 async function request(client: ControlClient, cmd: ControlCommand, args: (string | number)[] = []): Promise<string> {
   const [code, output] = await client.request(cmd, args);
@@ -30,7 +30,8 @@ async function zoomState(client: ControlClient): Promise<ZoomState> {
   const shown = at >= 0 && / hidden=0 rect=(\d+),\d+,(\d+),/.test(lines[at]!) && !/rect=0,0,0,0/.test(lines[at]!);
   const next = at >= 0 ? lines[at + 1] : undefined;
   const zoomInX = next ? +(/rect=(-?\d+),/.exec(next)?.[1] ?? -1) : -1;
-  return { text, shown, zoomInX, raw };
+  const tip = /^zoomTip=(.*)$/m.exec(raw)?.[1]?.trim() ?? "";
+  return { text, tip, shown, zoomInX, raw };
 }
 
 async function waitZoom(client: ControlClient, pred: (s: ZoomState) => boolean, what: string): Promise<ZoomState> {
@@ -52,6 +53,9 @@ export async function testit(): Promise<void> {
     async (client) => {
       await client.waitForRenderIdle();
       const at100 = await waitZoom(client, (s) => s.text === "100%" && s.shown, "not showing 100%");
+      if (!at100.tip.startsWith("Custom Zoom")) {
+        throw new Error(`unexpected English zoom tooltip: ${at100.tip}`);
+      }
 
       await invoke(client, "CmdZoomIn");
       const zoomedIn = await waitZoom(
@@ -82,6 +86,19 @@ export async function testit(): Promise<void> {
     ["-appdata", appdata, "-view", "continuous", "-zoom", "100", pdf],
   );
 
+  const german = writeAppdata("toolbar-zoom-text-de", "UiLanguage = de\nCheckForUpdates = false\nRestoreSession = false\n");
+  await withControlledSumatra(
+    EXE,
+    async (client) => {
+      await client.waitForRenderIdle();
+      await waitZoom(
+        client,
+        (s) => s.text === "100%" && s.shown && s.tip.startsWith("Benutzerdefinierter Zoom"),
+        "German zoom tooltip is not localized",
+      );
+    },
+    ["-appdata", german, "-view", "continuous", "-zoom", "100", pdf],
+  );
   console.log("toolbar-zoom-text: OK");
 }
 
