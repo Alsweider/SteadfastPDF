@@ -3867,6 +3867,7 @@ static LRESULT CanvasOnMouseWheel(MainWindow* win, UINT msg, WPARAM wp, LPARAM l
     bool isRightButton = (LOWORD(wp) & MK_RBUTTON) || IsRightButtonPressed();
     bool isZooming = isCtrl || isRightButton;
     if (isZooming) {
+        StopSmoothScroll(win);
         ZoomByMouseWheel(win, GET_WHEEL_DELTA_WPARAM(wp), HwndGetCursorPos(win->hwndCanvas));
         return 0;
     }

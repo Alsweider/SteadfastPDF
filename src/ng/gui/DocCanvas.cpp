@@ -1578,6 +1578,7 @@ static void CanvasOnMouseWheel(MainWindow* win, int delta, bool isCtrl, bool isS
     }
     DisplayModel* dm = win->AsFixed();
     if (isCtrl) {
+        StopSmoothScroll(win);
         ZoomByMouseWheel(win, delta, pt);
         return;
     }

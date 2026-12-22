@@ -373,7 +373,6 @@ bool IsFullPageImage(DisplayModel* dm, IPageElement* el, int pageNo) {
 }
 
 void ZoomByMouseWheel(MainWindow* win, int delta, Point pt) {
-    StopSmoothScroll(win);
     win->dragStartPending = false; // suppress the context menu after right-button zoom
 
     float step = gSettings->zoomWheelIncrement;
