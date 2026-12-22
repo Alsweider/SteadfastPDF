@@ -1,0 +1,84 @@
+name: Verify two Burmese catalog corrections
+on:
+  push:
+    branches: [verify/burmese-two-script-corrections]
+    paths: [.github/workflows/verify-two-burmese-entries.yml]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 910537a7c6c4e510e291ce513fc52b8136638dd4
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Correct two entries and verify exact scope
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          def catalog(path):
+              out = {}
+              key = None
+              for line in path.read_text(encoding="utf-8").splitlines():
+                  if line.startswith(":"):
+                      key = line[1:]
+                  elif key is not None and ":" in line:
+                      lang, value = line.split(":", 1)
+                      out[key, lang] = value
+              return out
+          p = Path("translations/catalog.txt")
+          o = Path("translations/overrides.txt")
+          before = catalog(p)
+          targets = {
+              "Administrator access is required. Restart elevated?": ("\u1015\u0c41\u0c28\u0903 \u1005\u1010\u1004\u103a", "\u1015\u103c\u1014\u103a\u1005\u1010\u1004\u103a"),
+              "Certify: form filling and signing allowed": ("\u1001\u5141\u8a31", "\u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u101e\u100a\u103a"),
+          }
+          body = o.read_text(encoding="utf-8")
+          for key, (old, new) in targets.items():
+              val = before[key, "mm"]
+              assert val.count(old) == 1, (key, val)
+              assert (key, "mm") not in catalog(o), key
+              assert "\n:" + key + "\n" not in body, key
+              body = body.rstrip("\n") + "\n:" + key + "\nmm:" + val.replace(old, new) + "\n"
+          o.write_text(body, encoding="utf-8")
+          import json
+          Path("/tmp/burmese-review-before.json").write_text(json.dumps([[k, lang, v] for (k, lang), v in before.items()]))
+          print("Two confirmed cross-script entries corrected in overrides.")
+          PY
+          bun cmd/steadfast-translations.ts --write
+          bun cmd/steadfast-translations.ts --check
+          bun test cmd/helper/steadfast-catalog.test.ts
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          before = {(k,l): v for k,l,v in json.loads(Path("/tmp/burmese-review-before.json").read_text())}
+          after = {}
+          key = None
+          for line in Path("translations/catalog.txt").read_text(encoding="utf-8").splitlines():
+              if line.startswith(":"):
+                  key = line[1:]
+              elif key is not None and ":" in line:
+                  lang, value = line.split(":",1)
+                  after[key,lang] = value
+          assert before.keys() == after.keys()
+          changed = {pair for pair in before if before[pair] != after[pair]}
+          assert changed == {(k,"mm") for k in ("Administrator access is required. Restart elevated?", "Certify: form filling and signing allowed")}, changed
+          print("Catalog comparison: exactly two Burmese values changed; zero additions or deletions.")
+          PY
+          test "$(git diff --name-only)" = "$(printf 'translations/catalog.txt\ntranslations/overrides.txt')"
+          git diff --check
+      - name: Save verified candidate on its own branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          header="AUTHORIZATION: basic $auth"
+          target=refs/heads/i18n/burmese-two-script-corrections
+          test "$(git -c http.extraheader="$header" ls-remote origin "$target" | cut -f1)" = "910537a7c6c4e510e291ce513fc52b8136638dd4"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'i18n: correct two Burmese entries with foreign characters' -- translations/catalog.txt translations/overrides.txt
+          git -c http.extraheader="$header" push origin HEAD:"$target"
