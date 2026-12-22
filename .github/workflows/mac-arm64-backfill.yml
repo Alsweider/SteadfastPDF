@@ -1,0 +1,186 @@
+name: Backfill Apple Silicon package
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published version tag (leave blank for latest release)
+        required: false
+        type: string
+      attach:
+        description: Attach verified missing package to the published release
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-arm64-backfill
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/steadfastpdf'
+    runs-on: ubuntu-22.04
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      sha: ${{ steps.plan.outputs.sha }}
+      release_id: ${{ steps.plan.outputs.release_id }}
+      needed: ${{ steps.plan.outputs.needed }}
+    steps:
+      - name: Identify published release and exact source commit
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$TAG" ]]; then
+            RELEASE="$(gh api "repos/$REPOSITORY/releases/latest")"
+            TAG="$(jq -er .tag_name <<<"$RELEASE")"
+          fi
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?$ ]]
+          RELEASE="$(gh api "repos/$REPOSITORY/releases/tags/$TAG")"
+          jq -e --arg tag "$TAG" '.tag_name == $tag and .draft == false and .immutable == false' <<<"$RELEASE" >/dev/null
+          for name in SteadfastPDF-Classic-64.zip SteadfastPDF-NG-64.zip SteadfastPDF-NG-Linux-x64.tar.xz SteadfastPDF-NG-macOS-x64.zip; do
+            jq -e --arg name "$name" '.assets | any(.name == $name and .state == "uploaded" and .size > 0)' <<<"$RELEASE" >/dev/null
+          done
+          if jq -e '.assets | any(.name == "SteadfastPDF-NG-macOS-arm64.zip")' <<<"$RELEASE" >/dev/null; then
+            echo "An ARM64 asset already exists; refusing to replace it."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          TAG_REF="$(gh api "repos/$REPOSITORY/git/ref/tags/$TAG")"
+          SHA="$(jq -er .object.sha <<<"$TAG_REF")"
+          if [[ "$(jq -r .object.type <<<"$TAG_REF")" == tag ]]; then
+            TAG_OBJECT="$(gh api "repos/$REPOSITORY/git/tags/$SHA")"
+            test "$(jq -r .object.type <<<"$TAG_OBJECT")" = commit
+            SHA="$(jq -er .object.sha <<<"$TAG_OBJECT")"
+          else
+            test "$(jq -r .object.type <<<"$TAG_REF")" = commit
+          fi
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          MAIN="$(gh api "repos/$REPOSITORY/branches/steadfastpdf" --jq .commit.sha)"
+          COMPARE="$(gh api "repos/$REPOSITORY/compare/$SHA...$MAIN" --jq .status)"
+          [[ "$COMPARE" == ahead || "$COMPARE" == identical ]]
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "release_id=$(jq -er .id <<<"$RELEASE")" >> "$GITHUB_OUTPUT"
+          echo "needed=true" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.needed == 'true'
+    runs-on: macos-15
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Verify the source and runner
+        env:
+          SOURCE_SHA: ${{ needs.plan.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(uname -m)" = arm64
+      - name: Run NG unit tests
+        run: bun cmd/ng-build.ts -dbg test_util -run -- -for-ai
+      - name: Build native Apple Silicon application
+        env:
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          STEADFASTPDF_VERSION="${TAG#v}" bun cmd/ng-build.ts -rel SumatraPDF
+      - name: Verify, package and smoke-test
+        env:
+          TAG: ${{ needs.plan.outputs.tag }}
+          SOURCE_SHA: ${{ needs.plan.outputs.sha }}
+        run: |
+          set -euo pipefail
+          APP=out/mac/rel/SteadfastPDF.app
+          EXE="$APP/Contents/MacOS/SteadfastPDF"
+          ZIP=out/SteadfastPDF-NG-macOS-arm64.zip
+          test -d "$APP"
+          test -x "$EXE"
+          plutil -lint "$APP/Contents/Info.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")" = "${TAG#v}"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          test "$(lipo -archs "$EXE")" = arm64
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+          unzip -tq "$ZIP"
+          test -s "$ZIP"
+          python3 cmd/smoke-launch.py "$EXE" docs/test/attach.pdf
+          mkdir -p backfill
+          cp "$ZIP" backfill/
+          cd backfill
+          shasum -a 256 SteadfastPDF-NG-macOS-arm64.zip > SHA256SUMS
+          printf '%s\n%s\n' "$TAG" "$SOURCE_SHA" > source.txt
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        id: upload
+        with:
+          name: arm64-backfill-${{ needs.plan.outputs.tag }}-${{ github.run_attempt }}
+          path: backfill/
+          if-no-files-found: error
+          retention-days: 14
+
+  attach:
+    needs: [plan, build]
+    if: github.ref == 'refs/heads/steadfastpdf' && inputs.attach
+    runs-on: ubuntu-22.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Require exact uploaded artifact ID
+        env:
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        run: '[[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]'
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: backfill
+      - name: Attach only the missing package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          SHA: ${{ needs.plan.outputs.sha }}
+          RELEASE_ID: ${{ needs.plan.outputs.release_id }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?$ ]]
+          cd backfill
+          test -s SteadfastPDF-NG-macOS-arm64.zip
+          cmp source.txt <(printf '%s\n%s\n' "$TAG" "$SHA")
+          [[ "$(wc -l < SHA256SUMS)" == 1 ]]
+          grep -Eq '^[0-9a-f]{64}  SteadfastPDF-NG-macOS-arm64\.zip$' SHA256SUMS
+          sha256sum --strict -c SHA256SUMS
+          unzip -tq SteadfastPDF-NG-macOS-arm64.zip
+          TAG_REF="$(gh api "repos/$REPOSITORY/git/ref/tags/$TAG")"
+          COMMIT="$(jq -er .object.sha <<<"$TAG_REF")"
+          if [[ "$(jq -r .object.type <<<"$TAG_REF")" == tag ]]; then
+            TAG_OBJECT="$(gh api "repos/$REPOSITORY/git/tags/$COMMIT")"
+            test "$(jq -r .object.type <<<"$TAG_OBJECT")" = commit
+            COMMIT="$(jq -er .object.sha <<<"$TAG_OBJECT")"
+          else
+            test "$(jq -r .object.type <<<"$TAG_REF")" = commit
+          fi
+          test "$COMMIT" = "$SHA"
+          RELEASE="$(gh api "repos/$REPOSITORY/releases/tags/$TAG")"
+          jq -e --arg tag "$TAG" --arg id "$RELEASE_ID" '.tag_name == $tag and (.id | tostring) == $id and .draft == false and .immutable == false and (.assets | all(.name != "SteadfastPDF-NG-macOS-arm64.zip"))' <<<"$RELEASE" >/dev/null
+          # Never use --clobber: a concurrent upload must fail, not replace files.
+          gh release upload "$TAG" SteadfastPDF-NG-macOS-arm64.zip --repo "$REPOSITORY"
+          RELEASE="$(gh api "repos/$REPOSITORY/releases/tags/$TAG")"
+          DIGEST="sha256:$(cut -d' ' -f1 SHA256SUMS)"
+          jq -e --arg digest "$DIGEST" '.assets | any(.name == "SteadfastPDF-NG-macOS-arm64.zip" and .state == "uploaded" and .digest == $digest)' <<<"$RELEASE" >/dev/null
+          printf 'Apple Silicon package attached to %s (%s). Update any pending note in the release description.\n' "$TAG" "$DIGEST" >> "$GITHUB_STEP_SUMMARY"
