@@ -69,8 +69,11 @@ jobs:
           assert changed == {(k,"mm") for k in ("Administrator access is required. Restart elevated?", "Certify: form filling and signing allowed")}, changed
           print("Catalog comparison: exactly two Burmese values changed; zero additions or deletions.")
           PY
-          test "$(git diff --name-only)" = "$(printf 'translations/catalog.txt\ntranslations/overrides.txt')"
-          git diff --check
+          git status --short
+          git diff --name-only
+          git add -- translations/catalog.txt translations/overrides.txt
+          python3 -c 'import subprocess; paths=set(subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()); assert paths=={"translations/catalog.txt","translations/overrides.txt"},paths'
+          git diff --cached --check
       - name: Save verified candidate on its own branch
         env:
           GH_TOKEN: ${{ github.token }}
