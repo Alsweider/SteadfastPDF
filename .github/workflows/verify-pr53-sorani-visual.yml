@@ -65,6 +65,14 @@ jobs:
           xdotool key Escape F9
           sleep 1
           import -window root "$SCREENSHOTS/menu.png"
+          # Coordinates relative to the 1024x765 window confirmed in the first capture.
+          xdotool mousemove --window "$id" 145 14 click 1
+          sleep .5
+          import -window root "$SCREENSHOTS/navigation-menu.png"
+          xdotool key Escape
+          xdotool mousemove --window "$id" 230 14 click 1
+          sleep .5
+          import -window root "$SCREENSHOTS/zoom-menu.png"
           kill -0 "$app"
           SCRIPT
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
