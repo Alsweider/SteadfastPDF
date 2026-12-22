@@ -1,0 +1,109 @@
+name: Observe settings backup behavior
+on:
+  push:
+    branches: [verify/settings-backup-observation]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observe:
+    name: Observe backup ${{ matrix.variant }}
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: classic
+            artifact: 17604239315
+          - variant: ng
+            artifact: 17605347678
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: efbc71a77e5a1baf703006977b5c11be26369686
+          persist-credentials: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          run-id: 51194609193
+          artifact-ids: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: downloaded
+          merge-multiple: true
+      - name: Observe backup before and after corrupt input (synthetic profile)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Get-ChildItem downloaded -Recurse -Filter '*.zip' | Select-Object -First 1
+          if (-not $zip) { throw 'Expected release package ZIP' }
+          $app = Join-Path $env:RUNNER_TEMP 'backup-probe-app'
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath $app
+          $exe = Get-ChildItem $app -Recurse -Filter 'SteadfastPDF.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Expected SteadfastPDF.exe' }
+          $profile = Join-Path $env:RUNNER_TEMP 'backup-probe-profile'
+          New-Item -ItemType Directory -Path $profile -Force | Out-Null
+          $settings = Join-Path $profile 'SumatraPDF-settings.txt'
+          $backup = "$settings.bak"
+          $pdf = Join-Path $env:GITHUB_WORKSPACE 'docs/test/attach.pdf'
+          $utf = [Text.UTF8Encoding]::new($false)
+          $base = "CheckForUpdates = false`r`nRestoreSession = false`r`nCreateSettingsBackup = true`r`nSaveSessionInterval = 0`r`n"
+          [IO.File]::WriteAllText($settings, $base, $utf)
+          function Start-Reader {
+            Start-Process -FilePath $exe.FullName -ArgumentList "-appdata `"$profile`" -new-window `"$pdf`"" -PassThru
+          }
+          function Close-Reader($proc) {
+            $proc.Refresh()
+            if ($proc.HasExited) { throw "Reader exited unexpectedly: $($proc.ExitCode)" }
+            if (-not $proc.CloseMainWindow()) { throw "Reader window unavailable" }
+            if (-not $proc.WaitForExit(15000)) { throw "Reader did not exit" }
+            if ($proc.ExitCode -ne 0) { throw "Reader exit code $($proc.ExitCode)" }
+          }
+          function Wait-Ready($proc) {
+            $deadline = (Get-Date).AddSeconds(30)
+            do {
+              $proc.Refresh()
+              if ($proc.HasExited) { throw "Reader exited early: $($proc.ExitCode)" }
+              if ($proc.MainWindowHandle -ne 0 -and (Test-Path $settings) -and (Get-Item $settings).Length -gt 1000) { return }
+              Start-Sleep -Milliseconds 100
+            } while ((Get-Date) -lt $deadline)
+            throw 'Timed out preparing synthetic profile'
+          }
+          $p = Start-Reader
+          try { Wait-Ready $p; Close-Reader $p } finally { if (-not $p.HasExited) { $p.Kill() } }
+          if (-not (Test-Path $backup)) { throw 'Normal save did not create backup' }
+          $good = [IO.File]::ReadAllBytes($settings)
+          if ($good.Length -lt 1000) { throw 'Expected complete generated settings' }
+          [IO.File]::WriteAllBytes($backup, $good)
+          $before = [Convert]::ToBase64String($good)
+          $damaged = $utf.GetBytes($base + "FileStates [`r`n    [`r`n        FilePath = truncated.pdf`r`n")
+          [IO.File]::WriteAllBytes($settings, $damaged)
+          $damagedB64 = [Convert]::ToBase64String($damaged)
+          $sawDamage = $false
+          $sawReplacement = $false
+          $p = Start-Reader
+          try {
+            $deadline = (Get-Date).AddSeconds(30)
+            do {
+              if (Test-Path $backup) {
+                try {
+                  $contents = [Convert]::ToBase64String([IO.File]::ReadAllBytes($backup))
+                  if ($contents -ne $before) { $sawReplacement = $true }
+                  if ($contents -eq $damagedB64) { $sawDamage = $true }
+                } catch { }
+              }
+              $p.Refresh()
+              if ($p.HasExited) { throw "Reader exited early: $($p.ExitCode)" }
+              if ($p.MainWindowHandle -ne 0 -and (Get-Item $settings).Length -gt 1000) { break }
+              Start-Sleep -Milliseconds 30
+            } while ((Get-Date) -lt $deadline)
+            Wait-Ready $p
+            Close-Reader $p
+            $after = [Convert]::ToBase64String([IO.File]::ReadAllBytes($backup))
+            if ($after -eq $damagedB64) { $sawDamage = $true }
+            if ($after -ne $before) { $sawReplacement = $true }
+            Write-Output "OBSERVED valid backup overwritten: $sawReplacement"
+            Write-Output "OBSERVED backup held truncated input: $sawDamage"
+            Write-Output "OBSERVED program rewrote settings: $((Get-Item $settings).Length) bytes; original valid backup: $($good.Length) bytes"
+          } finally {
+            if (-not $p.HasExited) { $p.Kill() }
+          }
