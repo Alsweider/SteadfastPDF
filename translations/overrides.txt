@@ -32124,3 +32124,10 @@ ku:سڕینەوەی تێبینی
 mm:စီမံခန့်ခွဲသူ ဝင်ခွင့် လိုအပ်ပါသည်။ မြှင့်တင်ပြီး ပြန်စတင်မလား။
 :Certify: form filling and signing allowed
 mm:အတည်ပြုခြင်း - ပုံစံဖြည့်သွင်းခြင်းနှင့် လက်မှတ်ထိုးခြင်းကို ခွင့်ပြုသည်
+:Change Language
+cz:Změnit jazyk (Change Language)
+de:Sprache ändern (Change Language)
+fo:Skift Tungumál
+ru:Изменить язык (Change Language)
+:Go to page
+hi:पृष्ठ संख्या पर जाए
