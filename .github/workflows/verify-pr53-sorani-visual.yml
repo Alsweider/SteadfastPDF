@@ -1,0 +1,61 @@
+name: Sorani visual check for PR 53
+on:
+  push:
+    branches: [verify/pr53-sorani-visual]
+    paths: [.github/workflows/verify-pr53-sorani-visual.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 9c0783e193cae98b0b4183b7c77445679e05e9b9
+          persist-credentials: false
+      - name: Download exact existing Linux package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/Alsweider/SteadfastPDF/actions/runs/50941237310 --jq .head_sha | grep -Fx 9c0783e193cae98b0b4183b7c77445679e05e9b9
+          gh api repos/Alsweider/SteadfastPDF/actions/artifacts/17498927977/zip > "$RUNNER_TEMP/package.zip"
+          mkdir "$RUNNER_TEMP/package" "$RUNNER_TEMP/app"
+          unzip -q "$RUNNER_TEMP/package.zip" -d "$RUNNER_TEMP/package"
+          tar -xJf "$RUNNER_TEMP/package/SteadfastPDF-NG-Linux-x64.tar.xz" -C "$RUNNER_TEMP/app"
+      - name: Capture actual Sorani interface
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool imagemagick fonts-noto-core
+          export PROFILE="$RUNNER_TEMP/sorani-profile" SCREENSHOTS="$RUNNER_TEMP/sorani-shots"
+          mkdir -p "$PROFILE/.config/SteadfastPDF" "$SCREENSHOTS"
+          printf '%s\n' 'CheckForUpdates = false' 'ShowTips = false' > "$PROFILE/.config/SteadfastPDF/SumatraPDF-settings.txt"
+          exe=$(find "$RUNNER_TEMP/app" -type f -path '*/usr/bin/steadfastpdf' -print -quit)
+          test -x "$exe"
+          xvfb-run -a -s '-screen 0 1280x900x24' bash -s -- "$exe" "$PWD/docs/test/attach.pdf" <<'SCRIPT'
+          set -euo pipefail
+          export HOME="$PROFILE" XDG_CONFIG_HOME="$PROFILE/.config" XDG_CACHE_HOME="$PROFILE/.cache"
+          "$1" -lang ku "$2" > "$SCREENSHOTS/app.log" 2>&1 &
+          app=$!
+          trap 'kill "$app" 2>/dev/null || true' EXIT
+          id=$(timeout 30 xdotool search --sync --onlyvisible --pid "$app" | head -n 1)
+          xdotool windowfocus --sync "$id"
+          xwininfo -id "$id"
+          import -window "$id" "$SCREENSHOTS/document.png"
+          xdotool key ctrl+g
+          sleep 1
+          import -window root "$SCREENSHOTS/go-to-page.png"
+          xdotool key Escape F9
+          sleep 1
+          import -window root "$SCREENSHOTS/menu.png"
+          kill -0 "$app"
+          SCRIPT
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: pr53-sorani-visual
+          path: ${{ runner.temp }}/sorani-shots/
+          retention-days: 7
