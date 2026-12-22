@@ -41,8 +41,22 @@ jobs:
           "$1" -lang ku "$2" > "$SCREENSHOTS/app.log" 2>&1 &
           app=$!
           trap 'kill "$app" 2>/dev/null || true' EXIT
-          id=$(timeout 30 xdotool search --sync --onlyvisible --pid "$app" | head -n 1)
+          id=""
+          for attempt in $(seq 1 24); do
+            kill -0 "$app" || { cat "$SCREENSHOTS/app.log"; exit 1; }
+            id=$(xdotool search --onlyvisible --name 'attach|SteadfastPDF|SumatraPDF' | head -n 1 || true)
+            if [[ -n "$id" ]]; then break; fi
+            sleep .5
+          done
+          xwininfo -root -tree | tee "$SCREENSHOTS/window-tree.log"
+          if [[ -z "$id" ]]; then
+            import -window root "$SCREENSHOTS/diagnostic-root.png"
+            cat "$SCREENSHOTS/app.log"
+            exit 1
+          fi
+          xprop -id "$id" WM_NAME WM_CLASS _NET_WM_PID
           xdotool windowfocus --sync "$id"
+          sleep 1
           xwininfo -id "$id"
           import -window "$id" "$SCREENSHOTS/document.png"
           xdotool key ctrl+g
