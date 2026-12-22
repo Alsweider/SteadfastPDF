@@ -376,6 +376,12 @@ void UpdateFindbox(MainWindow* win) {
 // orig's dump. The harness matches `annotation-idx` for Undo, Redo and Save.
 static TempStr HoverDropdownStateTemp(MainWindow* win);
 
+// Text-only custom buttons keep their names; the built-in zoom field has a localized tooltip.
+static TempStr MainToolbarTipTemp(int i, const ToolbarButtonInfo& bi) {
+    bool translate = i < gLayoutButtonsCount && (!bi.isText || bi.cmdId == CmdZoomCustom);
+    return ToolbarTipTemp(bi.cmdId, bi.toolTip, translate);
+}
+
 TempStr ToolbarButtonsResultTemp(int* exitCodeOut) {
     str::Builder out;
     MainWindow* win = len(gWindows) == 0 ? nullptr : gWindows[0];
@@ -429,6 +435,13 @@ TempStr ToolbarButtonsResultTemp(int* exitCodeOut) {
     }
     out.Append(fmt("buttons=%d tooltipTools=%d\n", n, nTools));
     out.Append(fmt("zoomText=%s\n", ToolbarZoomTextTemp(win)));
+    for (int i = 0; i < gLayoutButtonsCount; i++) {
+        const ToolbarButtonInfo& bi = GetToolbarButtonInfoByIdx(i);
+        if (bi.cmdId == CmdZoomCustom && bi.isText) {
+            out.Append(fmt("zoomTip=%s\n", MainToolbarTipTemp(i, bi)));
+            break;
+        }
+    }
 
     int toolIdx = 0;
     for (int i = 0; i < n; i++) {
@@ -1715,8 +1728,7 @@ void ToolbarView::OnButtonHover(ToolbarView* self, gp::Ctx* cx, const gp::HoverE
         if (bi.cmdId != cmdId || len(bi.toolTip) == 0) {
             continue;
         }
-        bool translate = i < gLayoutButtonsCount && !bi.isText;
-        tip = ToolbarTipTemp(cmdId, bi.toolTip, translate);
+        tip = MainToolbarTipTemp(i, bi);
         if (cmdId == CmdToggleReadAloud || cmdId == CmdPauseReadAloud) {
             // tooltip reflects what clicking the button will do
             Str label = Tr("Read Aloud");
