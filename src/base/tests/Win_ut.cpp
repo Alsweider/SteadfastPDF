@@ -516,9 +516,32 @@ static void DoubleBufferOffsetFlushTest() {
     DeleteObject(redBrush);
 }
 
+// A child can have WS_VISIBLE even while its parent is hidden. Hiding
+// it during a relayout must still clear its own visibility bit.
+static void HiddenParentVisibilityTest() {
+    HINSTANCE inst = GetModuleHandleW(nullptr);
+    HWND parent = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, 64, 64, nullptr, nullptr, inst, nullptr);
+    utassert(parent);
+    HWND child = CreateWindowExW(0, L"STATIC", L"", WS_CHILD | WS_VISIBLE, 0, 0, 32, 32, parent, nullptr, inst,
+                               nullptr);
+    utassert(child);
+    utassert(!IsWindowVisible(parent));
+    utassert(!IsWindowVisible(child));
+    utassert((GetWindowLong(child, GWL_STYLE) & WS_VISIBLE) != 0);
+
+    HwndSetVisible(child, false);
+    utassert((GetWindowLong(child, GWL_STYLE) & WS_VISIBLE) == 0);
+    HwndSetVisible(child, true);
+    utassert((GetWindowLong(child, GWL_STYLE) & WS_VISIBLE) != 0);
+    utassert(!IsWindowVisible(child));
+
+    DestroyWindow(parent);
+}
+
 void WinUtilTest() {
     ScopedCom comScope;
 
+    HiddenParentVisibilityTest();
     DoubleBufferOffsetFlushTest();
 
     HGLOBALToStrTest();
