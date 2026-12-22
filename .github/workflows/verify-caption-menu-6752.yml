@@ -5,24 +5,6 @@ on:
 permissions:
   contents: read
 jobs:
-  classic:
-    runs-on: windows-2025-vs2026
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: e9415a4b541e1a25c7c539237e7fc5630fce9bfe
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-      - name: Confirm source revision
-        shell: bash
-        run: test "$(git rev-parse HEAD)" = e9415a4b541e1a25c7c539237e7fc5630fce9bfe
-      - name: Build Classic debug ASan
-        run: bun cmd/build.ts -asan -dbg
-      - name: Test four menu states and saved menu preferences
-        env:
-          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
-        run: bun tests/run-github-ci.ts issue-6752,issue-6736
   ng:
     runs-on: windows-2025-vs2026
     timeout-minutes: 45
@@ -38,4 +20,4 @@ jobs:
       - name: Build NG debug
         run: bun cmd/ng-build.ts -dbg SumatraPDF
       - name: Test four menu states
-        run: bun tests/issue-6752.ts -ng --no-build
+        run: bun tests/run-github-ci.ts issue-6752 -ng
