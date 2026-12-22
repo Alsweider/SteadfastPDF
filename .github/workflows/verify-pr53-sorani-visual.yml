@@ -13,15 +13,15 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: 9c0783e193cae98b0b4183b7c77445679e05e9b9
+          ref: 830c7293aa71119fea2b57e82bf4623f4dbe2d45
           persist-credentials: false
       - name: Download exact existing Linux package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api repos/Alsweider/SteadfastPDF/actions/runs/50941237310 --jq .head_sha | grep -Fx 9c0783e193cae98b0b4183b7c77445679e05e9b9
-          gh api repos/Alsweider/SteadfastPDF/actions/artifacts/17498927977/zip > "$RUNNER_TEMP/package.zip"
+          gh api repos/Alsweider/SteadfastPDF/actions/runs/50947012060 --jq .head_sha | grep -Fx 830c7293aa71119fea2b57e82bf4623f4dbe2d45
+          gh api repos/Alsweider/SteadfastPDF/actions/artifacts/17502016236/zip > "$RUNNER_TEMP/package.zip"
           mkdir "$RUNNER_TEMP/package" "$RUNNER_TEMP/app"
           unzip -q "$RUNNER_TEMP/package.zip" -d "$RUNNER_TEMP/package"
           tar -xJf "$RUNNER_TEMP/package/SteadfastPDF-NG-Linux-x64.tar.xz" -C "$RUNNER_TEMP/app"
