@@ -29,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool imagemagick fonts-noto-core
+          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool x11-utils imagemagick fonts-noto-core
           export PROFILE="$RUNNER_TEMP/sorani-profile" SCREENSHOTS="$RUNNER_TEMP/sorani-shots"
           mkdir -p "$PROFILE/.config/SteadfastPDF" "$SCREENSHOTS"
           printf '%s\n' 'CheckForUpdates = false' 'ShowTips = false' > "$PROFILE/.config/SteadfastPDF/SumatraPDF-settings.txt"
