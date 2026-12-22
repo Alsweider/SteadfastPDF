@@ -1,0 +1,41 @@
+name: Verify localized zoom tooltip
+on:
+  push:
+    branches: [verify/localized-zoom-tooltip]
+permissions:
+  contents: read
+jobs:
+  classic:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c27d1b06533fc972af579dcf5aa41fc93548d923
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Confirm source revision
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = c27d1b06533fc972af579dcf5aa41fc93548d923
+      - name: Build Classic debug ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Verify zoom tooltip and zoom behavior
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts toolbar-zoom-text
+  ng:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c27d1b06533fc972af579dcf5aa41fc93548d923
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Confirm source revision
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = c27d1b06533fc972af579dcf5aa41fc93548d923
+      - name: Build NG debug
+        run: bun cmd/ng-build.ts -dbg SumatraPDF
+      - name: Verify zoom tooltip and zoom behavior
+        run: bun tests/toolbar-zoom-text.ts -ng --no-build
