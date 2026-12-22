@@ -3,7 +3,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
 import { makeBlankPdf, pollUntil, runStandalone, USE_NG, writeAppdata } from "./util.ts";
-import { findChildByClass, killAndWait, launchControlled } from "./win-automation.ts";
+import { findCanvas, killAndWait, launchControlled } from "./win-automation.ts";
 import { sendMessage } from "./winapi.ts";
 
 async function check(
@@ -52,7 +52,8 @@ async function check(
       await client.request(ControlCommand.TestInput, ["wheel", 350, 250, delta, right ? 0 : 1]);
       if (right) await client.request(ControlCommand.TestInput, ["up", 350, 250, 1, 0]);
     } else {
-      const canvas = findChildByClass(frame, "SUMATRA_PDF_CANVAS");
+      const canvas = findCanvas(frame);
+      if (!canvas) throw new Error("Wheel zoom: Classic canvas not found");
       const keys = right ? 2 : 8; // MK_RBUTTON or MK_CONTROL
       sendMessage(canvas, 0x020a, (delta & 0xffff) * 65536 + keys, 0);
     }
