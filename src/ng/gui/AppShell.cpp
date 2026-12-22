@@ -577,7 +577,17 @@ static void BuildCaption(ShellView* self, gp::Ctx* cx, gp::El* root, bool twoRow
                 row1->Child(
                     gp::Div(cx->a)->FlexRow()->ItemsCenter()->H((float)kCaptionTabBarDy)->Shrink0()->Child(menuBtn));
             }
-            row1->Child(gp::Div(cx->a)->Flex1()->H((float)winBtn)->Click(gp::ClickWinCaption));
+            auto* drag = gp::Div(cx->a)->Flex1()->MinW(0)->H((float)winBtn)->Click(gp::ClickWinCaption);
+            if (!SettingsUseTabs() && gSettings->showCaption) {
+                WindowTab* tab = win->CurrentTab();
+                Str title = tab && len(tab->frameTitle) ? tab->frameTitle : StrL("SteadfastPDF");
+                drag->FlexRow()->ItemsCenter()->PadX(6)->Child(gp::TextEl(cx->a, GpuiDup(cx->a, title))
+                                                                   ->Font(12)
+                                                                   ->Fg(ToGpui(ThemeWindowTextColor()))
+                                                                   ->Flex1()
+                                                                   ->Truncate());
+            }
+            row1->Child(drag);
         }
         row1->Child(gp::Div(cx->a)->W((float)kTabsButtonGapX)->H((float)winBtn)->Shrink0()->Click(gp::ClickWinCaption));
     }
@@ -4082,9 +4092,10 @@ gp::El* ShellView::Render(ShellView* self, gp::Ctx* cx) {
         }
     }
     bool menuBarShown = (win->isMenuBarVisible || self->menuBarTemp) && !nativeMenu;
-    // orig: tabsInTitlebar follows UseTabs
-    SetTabsInTitlebar(win,
-                      CanHaveTabsInTitlebar() && (SettingsUseTabs() || !gSettings->showCaption) && !win->isQuickLook);
+    // Keep the caption menu button accessible without tabs (#6752).
+    bool menuVisible = win->IsFullScreenOrPresentation() ? win->menuBarVisibleBeforeFS : win->isMenuBarVisible;
+    bool custom = SettingsUseTabs() || !gSettings->showCaption || !menuVisible;
+    SetTabsInTitlebar(win, CanHaveTabsInTitlebar() && custom && !win->isQuickLook);
     bool showCaption = ShowCaption(win);
     if (!showCaption) {
         win->tabsAvailDx = 0;
@@ -4267,9 +4278,9 @@ MainWindow* AppShellCreateWindow(gp::App* app, int dipW, int dipH, bool hiddenUn
     ui->frameFocus = gp::FocusHandleNew(app);
     auto* view = (ShellView*)gp::EntityGet(app, ui->view.id);
 
-    // orig sets tabsInTitlebar from UseTabs when it creates the frame
     gp::WinOpts opts;
-    opts.clientTitleBar = CanHaveTabsInTitlebar() && (SettingsUseTabs() || !gSettings->showCaption);
+    opts.clientTitleBar =
+        CanHaveTabsInTitlebar() && (SettingsUseTabs() || !gSettings->showCaption || !gSettings->showMenubar);
 #if OS_LINUX
     // Match sumatrapdf.desktop and supply an icon for portable builds.
     opts.appId = GStrL("sumatrapdf");
