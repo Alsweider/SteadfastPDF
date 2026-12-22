@@ -1854,7 +1854,7 @@ ja:実際のサイズ(&A)
 jv:Ukuran &Asli
 ka:რეალური ზომა (&A)
 kr:실제 크기(&A)
-ku:&Mezinahiya rastîn
+ku:قەبارەی ڕاستەقینە (&A)
 kw:&Myns Gwir
 lt:&Tikras dydis
 lv:&Patiesais lielums
@@ -12409,7 +12409,7 @@ ja:(未保存の注釈)
 jv:(anotasi durung disimpen)
 ka:(შეუნახავი ანოტაციები)
 kr:(저장되지 않은 주석)
-ku:(şîroveyên neqeydkirî)
+ku:(تێبینییە پاشەکەوت نەکراوەکان)
 kw:(noten nag yw gwithys)
 lt:(neišsaugotos pastabos)
 lv:(nesaglabātie komentāri)
@@ -14029,7 +14029,7 @@ ja:インストールを中止
 jv:Batalake instalasi
 ka:ინსტალაციის გაუქმება
 kr:설치 중단
-ku:Sazkirinan bisekinîne
+ku:هەڵوەشاندنەوەی دامەزراندن
 kw:Hedhi an stâlans
 lt:Nutraukti diegimą
 lv:Pārtraukt instalēšanu
@@ -17093,7 +17093,7 @@ lt:Reikalinga administratoriaus prieiga. Paleisti iš naujo su išplėstinėmis 
 lv:Nepieciešama administratora piekļuve. Restartēt ar paaugstinātām tiesībām?
 mk:Потребен е администраторски пристап. Да се рестартира со повисоки привилегии?
 ml:അഡ്മിനിസ്ട്രേറ്റർ ആക്‌സസ് ആവശ്യമാണ്. ഉയർത്തി പുനരാരംഭിക്കണോ?
-mm:စီမံခန့်ခွဲသူ ဝင်ခွင့် လိုအပ်ပါသည်။ မြှင့်တင်ပြီး ပునः စတင်မလား။
+mm:စီမံခန့်ခွဲသူ ဝင်ခွင့် လိုအပ်ပါသည်။ မြှင့်တင်ပြီး ပြန်စတင်မလား။
 my:Akses pentadbir diperlukan. Mulakan semula dengan kebenaran tinggi?
 ne:प्रशासक पहुँच आवश्यक छ। उच्च अधिकारसहित पुनः सुरु गर्ने हो?
 nl:Beheerderstoegang is vereist. Opnieuw opstarten met verhoogde rechten?
@@ -17306,7 +17306,7 @@ ja:詳細設定
 jv:Setelan Lanjutan
 ka:გაფართოებული პარამეტრები
 kr:고급 설정
-ku:Mîhengên Pêşkeftî
+ku:ڕێکخستنە پێشکەوتووەکان
 kw:Settyansow Avoncys
 lt:Išplėstiniai nustatymai
 lv:Papildu iestatījumi
@@ -17379,7 +17379,7 @@ ja:詳細設定...
 jv:Setelan Lanjutan...
 ka:გაფართოებული პარამეტრები...
 kr:고급 설정..
-ku:Mîhengên Pêşkeftî...
+ku:ڕێکخستنە پێشکەوتووەکان...
 kw:Settyansow Avoncys...
 lt:Išplėstiniai nustatymai...
 lv:Papildu iestatījumi...
@@ -18036,7 +18036,7 @@ ja:注釈
 jv:Anotasi
 ka:ანოტაციები
 kr:주석
-ku:Nîşankirin
+ku:تێبینییەکان
 kw:Notenyans
 lt:Anotacijos
 lv:Anotācijas
@@ -20598,7 +20598,7 @@ ja:戻る
 jv:Bali
 ka:უკან
 kr:뒤로(B)
-ku:Paşve
+ku:بۆ دواوە
 kw:Tre-war-dhelergh
 lt:Atgal
 lv:Atpakaļ
@@ -20744,7 +20744,7 @@ ja:背景色:
 jv:Werna Latar:
 ka:ფონის ფერი:
 kr:배경색
-ku:Rengê Rûerdê:
+ku:ڕەنگی پاشبنەما:
 kw:Liw Kilva:
 lt:Fono spalva:
 lv:Fona krāsa:
@@ -21849,7 +21849,7 @@ ja:ブックマーク: 同じレベルを折りたたむ
 jv:Tandha cendhak: Lebokake Tingkat Sing Padha
 ka:სანიშნები: იგივე დონის ჩაკეცვა
 kr:북마크: 같은 레벨 접기
-ku:Nîşanker: Heman Astê Biqerimîne
+ku:نیشانەکان: داخستنی هەمان ئاست
 kw:Folennow: Klapya an Keth Level
 lt:Žymelės: Sutraukti tą patį lygį
 lv:Grāmatzīmes: sakļaut vienā līmenī
@@ -21995,7 +21995,7 @@ ja:ブックマーク: レベル 1 まで展開
 jv:Tandha cendhak: Jembarake menyang Tingkat 1
 ka:სანიშნები: დონე 1-მდე გაშლა
 kr:북마크: 레벨 1까지 펼치기
-ku:Nîşanker: Heta Asta 1 Berfireh bike
+ku:نیشانەکان: کردنەوە تا ئاستی 1
 kw:Folennow: Efanhe dhe Level 1
 lt:Žymelės: Išskleisti iki 1 lygio
 lv:Grāmatzīmes: izvērst līdz 1. līmenim
@@ -22068,7 +22068,7 @@ ja:ブックマーク: レベル 2 まで展開
 jv:Tandha cendhak: Jembarake menyang Tingkat 2
 ka:სანიშნები: დონე 2-მდე გაშლა
 kr:북마크: 레벨 2까지 펼치기
-ku:Nîşanker: Heta Asta 2 Berfireh bike
+ku:نیشانەکان: کردنەوە تا ئاستی 2
 kw:Folennow: Efanhe dhe Level 2
 lt:Žymės: Išskleisti iki 2 lygio
 lv:Grāmatzīmes: izvērst līdz 2. līmenim
@@ -22141,7 +22141,7 @@ ja:ブックマーク: レベル 3 まで展開
 jv:Tandha cendhak: Jembarake menyang Tingkat 3
 ka:სანიშნები: დონე 3-მდე გაშლა
 kr:북마크: 레벨 3까지 펼치기
-ku:Nîşan: Berbiçav bike heta Asta 3
+ku:نیشانەکان: کردنەوە تا ئاستی 3
 kw:Folennow: Efanhe dhe Level 3
 lt:Žymės: Išskleisti iki 3 lygio
 lv:Grāmatzīmes: izvērst līdz 3. līmenim
@@ -24689,7 +24689,7 @@ ja:%s を更新できません
 jv:Ora bisa nganyari %s
 ka:%s-ის განახლება ვერ მოხერხდა
 kr:%s을(를) 업데이트할 수 없습니다
-ku:Nikare %s nûve bike
+ku:ناتوانرێت %s نوێ بکرێتەوە
 kw:Ny yllir devnydhya %s
 lt:Nepavyko atnaujinti %s
 lv:Nevar atjaunināt %s
@@ -24762,7 +24762,7 @@ ja:キャレット
 jv:Karet
 ka:კურსორი
 kr:삽입 기호(C)
-ku:Nîşanker
+ku:نیشانەی تێخستن
 kw:To byghan
 lt:Intarpas
 lv:Kursors
@@ -25206,7 +25206,7 @@ lt:Sertifikuoti: leidžiama formų pildymas ir pasirašymas
 lv:Sertificēt: atļauta veidlapu aizpildīšana un parakstīšana
 mk:Сертифицирај: пополнување и потпишување на формулари е дозволено
 ml:സാക്ഷ്യപ്പെടുത്തുക: ഫോം പൂരിപ്പിക്കലും ഒപ്പിടലും അനുവദനീയമാണ്
-mm:အတည်ပြုခြင်း - ပုံစံဖြည့်သွင်းခြင်းနှင့် လက်မှတ်ထိုးခြင်းကို ခ允許
+mm:အတည်ပြုခြင်း - ပုံစံဖြည့်သွင်းခြင်းနှင့် လက်မှတ်ထိုးခြင်းကို ခွင့်ပြုသည်
 my:Pensijilan: pengisian borang dan tandatangan dibenarkan
 ne:प्रमाणित: फारम भर्ने र हस्ताक्षर गर्न अनुमति छ
 nl:Certificeren: formulier invullen en ondertekenen toegestaan
@@ -25492,7 +25492,7 @@ ja:背景色を変更
 jv:Ganti Werna Latar Mburi
 ka:ფონის ფერის შეცვლა
 kr:배경 색깔 변경
-ku:Rengê Paşrûyê Biguherîne
+ku:گۆڕینی ڕەنگی پاشبنەما
 kw:Chanjya Liw an Kilva
 lt:Keisti fono spalvą
 lv:Mainīt fona krāsu
@@ -25565,7 +25565,7 @@ ja:背景色を変更...
 jv:Ganti Werna Latar Mburi...
 ka:ფონის ფერის შეცვლა...
 kr:배경색 변경...
-ku:Rengê Paşrûyê Biguherîne...
+ku:گۆڕینی ڕەنگی پاشبنەما...
 kw:Chanjya Liw an Dreylva...
 lt:Keisti fono spalvą...
 lv:Mainīt fona krāsu...
@@ -25784,7 +25784,7 @@ ja:言語を変更...
 jv:Ganti Basa...
 ka:ენის შეცვლა...
 kr:언어 변경...
-ku:Zimanê Biguherîne...
+ku:گۆڕینی زمان...
 kw:Chanjya Yeth...
 lt:Keisti kalbą...
 lv:Mainīt valodu...
@@ -26003,7 +26003,7 @@ ja:タブの色を変更
 jv:Ganti Werna Tab
 ka:ჩანართის ფერის შეცვლა
 kr:탭 색상 변경
-ku:Rengê Hilpekînê Biguherîne
+ku:گۆڕینی ڕەنگی تاب
 kw:Chanjya Liw an Tab
 lt:Keisti skirtuko spalvą
 lv:Mainīt cilnes krāsu
@@ -26076,7 +26076,7 @@ ja:タブの色を変更...
 jv:Ganti Werna Tab...
 ka:ჩანართის ფერის შეცვლა...
 kr:탭 색상 변경...
-ku:Rengê Hilpekînê Biguherîne...
+ku:گۆڕینی ڕەنگی تاب...
 kw:Chanjya Liw an Tab...
 lt:Keisti skirtuko spalvą...
 lv:Mainīt cilnes krāsu...
@@ -28631,7 +28631,7 @@ ja:すべてのタブを閉じる
 jv:Tutup Kabeh Tab
 ka:ყველა ჩანართის დახურვა
 kr:모든 탭 닫기
-ku:Hemî Hilpekan Bigire
+ku:داخستنی هەموو تابەکان
 kw:Degea Oll an Tabbys
 lt:Uždaryti visas korteles
 lv:Aizvērt visas cilnes
@@ -28704,7 +28704,7 @@ ja:現在のファイルを閉じる
 jv:Tutup Dokumen Saiki
 ka:მიმდინარე დოკუმენტის დახურვა
 kr:현재 문서 닫기
-ku:Belgeya Heyî Bigire
+ku:داخستنی بەڵگەنامەی ئێستا
 kw:Degea an Towlen a-lemmyn
 lt:Uždaryti dabartinį dokumentą
 lv:Aizvērt pašreizējo dokumentu
@@ -28777,7 +28777,7 @@ ja:ファイルを閉じる
 jv:Tutup Dokumen
 ka:დოკუმენტის დახურვა
 kr:문서 닫기
-ku:Belgeyê Bigire
+ku:داخستنی بەڵگەنامە
 kw:Degea an Towlen
 lt:Uždaryti dokumentą
 lv:Aizvērt dokumentu
@@ -28923,7 +28923,7 @@ ja:他のタブを閉じる
 jv:Tutup Tab Liyane
 ka:სხვა ჩანართების დახურვა
 kr:다른 탭 닫기
-ku:Hilpeyên Din Bigire
+ku:داخستنی تابەکانی تر
 kw:Degea Tabbys Erel
 lt:Uždaryti kitas korteles
 lv:Aizvērt citas cilnes
@@ -29215,7 +29215,7 @@ ja:左のタブをすべて閉じる
 jv:Tutup tab ing sisih kiwa
 ka:მარცხნივ არსებული ჩანართების დახურვა
 kr:왼쪽 탭 닫기
-ku:Hilpekên li çepê bigire
+ku:داخستنی بازدەرەکانی لای چەپ
 kw:Degea tabbys dhe'n kledh
 lt:Uždaryti korteles kairėje
 lv:Aizvērt cilnes pa kreisi
@@ -29288,7 +29288,7 @@ ja:右のタブをすべて閉じる
 jv:Tutup tab ing sisih tengen
 ka:მარჯვნივ არსებული ჩანართების დახურვა
 kr:오른쪽 탭 닫기
-ku:Hilpekên li rastê bigire
+ku:داخستنی بازدەرەکانی لای ڕاست
 kw:Degea tabbys dhe'n dyhow
 lt:Uždaryti skirtukus dešinėje
 lv:Aizvērt cilnes pa labi
@@ -30237,7 +30237,7 @@ ja:色空間:
 jv:Ruang Warna:
 ka:ფერთა სივრცე:
 kr:색 공간:
-ku:Cihê Rengî:
+ku:بۆشایی ڕەنگ:
 kw:Spas Liw:
 lt:Spalvų erdvė:
 lv:Krāsu telpa:
@@ -30310,7 +30310,7 @@ ja:色:
 jv:Warna:
 ka:ფერი:
 kr:색상
-ku:Reng
+ku:ڕەنگ:
 kw:Liw:
 lt:Spalva:
 lv:Krāsa:
@@ -30529,7 +30529,7 @@ ja:コメント
 jv:Komentar:
 ka:კომენტარი:
 kr:댓글:
-ku:Şîrove:
+ku:لێدوان:
 kw:Kampolla:
 lt:Komentaras:
 lv:Komentārs:
@@ -31405,7 +31405,7 @@ ja:読み続ける
 jv:Terusake Maca
 ka:კითხვის გაგრძელება
 kr:계속 읽기
-ku:Xwendinê Berdewam bike
+ku:بەردەوامبوون لە خوێندنەوە
 kw:Pesya Redya
 lt:Tęsti skaitymą
 lv:Turpināt lasīšanu
@@ -33079,7 +33079,7 @@ ja:ファイルパスをコピー
 jv:Salin Path Berkas
 ka:ფაილის მისამართის კოპირება
 kr:파일 경로 복사
-ku:Riya Pelê Jêber bike
+ku:کۆپیکردنی ڕێڕەوی پەڕگە
 kw:Kopia an Fordh Restren
 lt:Kopijuoti failo kelią
 lv:Kopēt faila ceļu
@@ -33152,7 +33152,7 @@ ja:画像をコピー
 jv:Salin Gambar
 ka:სურათის კოპირება
 kr:이미지 복사
-ku:Wêneyê Jêber bike
+ku:کۆپیکردنی وێنە
 kw:Kopia Imach
 lt:Kopijuoti paveikslėlį
 lv:Kopēt attēlu
@@ -33298,7 +33298,7 @@ ja:リンク先をコピー
 jv:Salin Target Tautan
 ka:ბმულის სამიზნის კოპირება
 kr:링크 대상 복사
-ku:Armanca Girêdanê Jêber bike
+ku:کۆپیکردنی ئامانجی بەستەر
 kw:Kopia Kolm an Gevren
 lt:Kopijuoti nuorodos tikslą
 lv:Kopēt saites mērķi
@@ -33736,7 +33736,7 @@ ja:クリップボードへコピー
 jv:Salin menyang Clipboard
 ka:გაცვლის ბუფერში კოპირება
 kr:클립보드에 복사
-ku:Kopî bike bo Klîpbordê
+ku:کۆپیکردن بۆ کلیپبۆرد
 kw:Kopia dhe'n Growva Notta
 lt:Kopijuoti į iškarpinę
 lv:Kopēt starpliktuvē
@@ -34101,7 +34101,7 @@ ja:%s をコピー中: %s
 jv:Nyalin %s: %s
 ka:კოპირდება %s: %s
 kr:%s 복사 중: %s
-ku:%s tê jêberkirin: %s
+ku:کۆپیکردنی %s: %s
 kw:Ow kopia %s: %s
 lt:Kopijuojama %s: %s
 lv:Kopē %s: %s
@@ -34174,7 +34174,7 @@ ja:%s をコピー中: %s / %s
 jv:Nyalin %s: %s / %s
 ka:კოპირდება %s: %s / %s
 kr:%s 복사 중: %s / %s
-ku:Kopîkirina %s: %s / %s
+ku:کۆپیکردنی %s: %s / %s
 kw:Ow kopia %s: %s / %s
 lt:Kopijuojama %s: %s / %s
 lv:Kopē %s: %s / %s
@@ -37818,7 +37818,7 @@ ja:ページ %d を描画できませんでした
 jv:Ora bisa nge-render kaca %d
 ka:გვერდის %d რენდერინგი ვერ მოხერხდა
 kr:페이지 %d를 렌더링할 수 없습니다
-ku:Rûpelê %d nehat xuyakirin
+ku:نەتوانرا لاپەڕەی %d پیشان بدرێت
 kw:Ny yllir gorra mes folen %d
 lt:Nepavyko atvaizduoti puslapio %d
 lv:Nevarēja attēlot lapu %d
@@ -39369,7 +39369,7 @@ ja:挿入マーク注釈を追加
 jv:Nggawe Anotasi Karet
 ka:კარეტ ანოტაციის შექმნა
 kr:캐럿 주석 만들기
-ku:Nîşana Caret biafirîne
+ku:دروستکردنی نیشانەی تێخستن
 kw:Gwruthyl Noten Karet
 lt:Sukurti žymiklio anotaciją
 lv:Izveidot kursora anotāciju
@@ -39442,7 +39442,7 @@ ja:円注釈を作成
 jv:Nggawe Anotasi Bunder
 ka:წრის ანოტაციის შექმნა
 kr:원 주석 만들기
-ku:Nîşana Çemberê biafirîne
+ku:دروستکردنی تێبینیی بازنەیی
 kw:Gwruthyl Noten Kylgh
 lt:Sukurti apskritimo anotaciją
 lv:Izveidot apļa anotāciju
@@ -39515,7 +39515,7 @@ ja:ファイル添付注釈を作成
 jv:Nggawe Anotasi Lampiran Berkas
 ka:ფაილის დანართის ანოტაციის შექმნა
 kr:파일 첨부 주석 만들기
-ku:Nîşana Pêveka Pelê biafirîne
+ku:دروستکردنی تێبینی هاوپێچکردنی پەڕگە
 kw:Gwruthyl Noten Kelmans Restren
 lt:Sukurti failo priedo anotaciją
 lv:Izveidot faila pielikuma anotāciju
@@ -39588,7 +39588,7 @@ ja:フリーテキスト注釈を作成
 jv:Nggawe Anotasi Teks Bebas
 ka:თავისუფალი ტექსტის ანოტაციის შექმნა
 kr:자유 텍스트 주석 만들기
-ku:Nîşana Nivîsa Azad biafirîne
+ku:دروستکردنی تێبینیی دەقی ئازاد
 kw:Gwruthyl Noten Tekst Frank
 lt:Sukurti laisvo teksto anotaciją
 lv:Izveidot brīvā teksta anotāciju
@@ -39661,7 +39661,7 @@ ja:ハイライト注釈を作成
 jv:Nggawe Anotasi Sorot
 ka:ამოწევის ანოტაციის შექმნა
 kr:강조 주석 만들기
-ku:Nîşana Ronîkirinê Biafirîne
+ku:دروستکردنی تێبینیی دیاریکردن بە ڕەنگ
 kw:Gwruthyl Noten Uhelhe
 lt:Sukurti paryškinimo anotaciją
 lv:Izveidot izcelšanas anotāciju
@@ -39807,7 +39807,7 @@ ja:署名注釈を作成
 jv:Nggawe Anotasi Tinta
 ka:ჭვავის ანოტაციის შექმნა
 kr:잉크 주석 만들기
-ku:Nîşana Mereqê Biafirîne
+ku:دروستکردنی تێبینیی دەستنووس
 kw:Gwruthyl Noten Enk
 lt:Sukurti rašalo anotaciją
 lv:Izveidot tintes anotāciju
@@ -39880,7 +39880,7 @@ ja:線注釈を作成
 jv:Gawe Anotasi Garis
 ka:ხაზის ანოტაციის შექმნა
 kr:선 주석 만들기
-ku:Nîşana Xetê Biafirîne
+ku:دروستکردنی تێبینیی هێڵ
 kw:Gwruthyl Noten Linen
 lt:Sukurti linijos anotaciją
 lv:Izveidot līnijas anotāciju
@@ -39953,7 +39953,7 @@ ja:リンク注釈を作成
 jv:Gawe Anotasi Tautan
 ka:ბმულის ანოტაციის შექმნა
 kr:링크 주석 만들기
-ku:Nîşana Girêdanê Biafirîne
+ku:دروستکردنی تێبینیی بەستەر
 kw:Gwruthyl Noten Kolm
 lt:Sukurti nuorodos anotaciją
 lv:Izveidot saites anotāciju
@@ -40038,7 +40038,7 @@ ja:ポリゴン注釈を作成
 jv:Gawe Anotasi Poligon
 ka:მრავალკუთხედის ანოტაციის შექმნა
 kr:다각형 주석 만들기
-ku:Nîşana Pirgoşeyê Biafirîne
+ku:دروستکردنی تێبینیی چەندگۆشە
 kw:Gwruthyl Noten Lieskornyek
 lt:Sukurti daugiakampio anotaciją
 lv:Izveidot daudzstūra anotāciju
@@ -40111,7 +40111,7 @@ ja:ポリライン注釈を作成
 jv:Nggawé Anotasi Polyline
 ka:პოლიხაზის ანოტაციის შექმნა
 kr:폴리라인 주석 만들기
-ku:Nîşaneya Polylînê Çêbike
+ku:دروستکردنی تێبینیی هێڵی چەندبەشی
 kw:Gwruthyl Noten Lieslinen
 lt:Sukurti laužtės anotaciją
 lv:Izveidot lauztas līnijas anotāciju
@@ -40184,7 +40184,7 @@ ja:ポップアップ注釈を作成
 jv:Gawe Anotasi Popup
 ka:ამომხტარი ანოტაციის შექმნა
 kr:팝업 주석 만들기
-ku:Nîşana Popup Biafirîne
+ku:دروستکردنی تێبینیی پەنجەرەی سەرهەڵدەر
 kw:Gwruthyl Noten Popup
 lt:Sukurti iškylančios anotacijos
 lv:Izveidot uznirstošās anotācijas
@@ -40257,7 +40257,7 @@ ja:黒塗り注釈を追加
 jv:Gawe Anotasi Redaksi
 ka:რედაქტირების ანოტაციის შექმნა
 kr:수정 주석 만들기
-ku:Nîşana Redaktkirinê Biafirîne
+ku:دروستکردنی نیشانەی شاردنەوە
 kw:Gwruthyl Noten Redaktya
 lt:Sukurti redagavimo anotaciją
 lv:Izveidot rediģēšanas anotāciju
@@ -40330,7 +40330,7 @@ ja:正方形注釈を追加
 jv:Gawe Anotasi Kothak
 ka:კვადრატის ანოტაციის შექმნა
 kr:사각형 주석 만들기
-ku:Nîşana Çargoşeyê Biafirîne
+ku:دروستکردنی تێبینیی چوارگۆشە
 kw:Gwruthyl Noten Peswarblek
 lt:Sukurti kvadrato anotaciją
 lv:Izveidot kvadrāta anotāciju
@@ -40403,7 +40403,7 @@ ja:波線注釈を追加
 jv:Gawe Anotasi Squiggly
 ka:ღუნიანი ანოტაციის შექმნა
 kr:물결 주석 만들기
-ku:Nîşana Xeta Pêçpêç Biafirîne
+ku:دروستکردنی تێبینیی هێڵی شەپۆلاوی
 kw:Gwruthyl Noten Krennvargys
 lt:Sukurti banguotos anotaciją
 lv:Izveidot viļņveida anotāciju
@@ -40476,7 +40476,7 @@ ja:スタンプ注釈を作成
 jv:Gawe Anotasi Stempel
 ka:შტამპის ანოტაციის შექმნა
 kr:스탬프 주석 만들기
-ku:Nîşana Mührê Biafirîne
+ku:دروستکردنی تێبینیی مۆر
 kw:Gwruthyl Noten Stamm
 lt:Sukurti antspaudo anotaciją
 lv:Izveidot zīmoga anotāciju
@@ -40549,7 +40549,7 @@ ja:取り消し線注釈を追加
 jv:Gawe Anotasi Coret
 ka:გადახაზვის ანოტაციის შექმნა
 kr:취소선 주석 만들기
-ku:Şîroveya Xêzkirinê Biafirîne
+ku:دروستکردنی تێبینیی هێڵ بەسەر دەقدا
 kw:Gwruthyl Noten Strikya Mes
 lt:Sukurti perbraukimo anotaciją
 lv:Izveidot pārsvītrošanas anotāciju
@@ -40622,7 +40622,7 @@ ja:テキスト注釈を追加
 jv:Gawe Anotasi Teks
 ka:ტექსტის ანოტაციის შექმნა
 kr:텍스트 주석 만들기
-ku:Şîroveya Nivîsê Biafirîne
+ku:دروستکردنی تێبینیی دەقی
 kw:Gwruthyl Noten Tekst
 lt:Sukurti teksto anotaciją
 lv:Izveidot teksta anotāciju
@@ -40695,7 +40695,7 @@ ja:下線注釈を作成
 jv:Gawe Anotasi Garis Ngisor
 ka:ხაზგასმის ანოტაციის შექმნა
 kr:밑줄 주석 만들기
-ku:Şîroveya Binxêzkirinê Biafirîne
+ku:دروستکردنی تێبینیی هێڵ بەژێر دەقدا
 kw:Gwruthyl Noten Islinenna
 lt:Sukurti pabraukimo anotaciją
 lv:Izveidot pasvītrošanas anotāciju
@@ -41954,7 +41954,7 @@ ja:現在のページ (%d) のサイズ:
 jv:Ukuran Kaca Saiki (%d):
 ka:მიმდინარე გვერდის (%d) ზომა:
 kr:현재 페이지 (%d) 크기:
-ku:Mezinahiya Rûpela Heyî (%d):
+ku:قەبارەی لاپەڕەی ئێستا (%d):
 kw:Myns an Folen a-lemmyn (%d):
 lt:Dabartinio puslapio (%d) dydis:
 lv:Pašreizējās lapas (%d) izmērs:
@@ -42461,7 +42461,7 @@ ja:拡大率の指定(Z)
 jv:Zoom Khusus
 ka:მორგებული მასშტაბი
 kr:확대/축소 사용자 정의(Z)
-ku:Nêzîkkirina Xwerû
+ku:گەورەکردنی تایبەت
 kw:Somnhe Personel
 lt:Pasirinktinis mastelis
 lv:Pielāgot tālummaiņu
@@ -45557,7 +45557,7 @@ ja:注釈を削除
 jv:Busek Anotasi
 ka:ანოტაციის წაშლა
 kr:주석 삭제
-ku:Nîşeya Jêbirin
+ku:سڕینەوەی تێبینی
 kw:Dilea Noten
 lt:Ištrinti anotaciją
 lv:Dzēst anotāciju
@@ -45849,7 +45849,7 @@ ja:ファイルを削除
 jv:Busek Berkas
 ka:ფაილის წაშლა
 kr:파일 삭제
-ku:Pelê Jêbirin
+ku:سڕینەوەی پەڕگە
 kw:Dilea Restren
 lt:Ištrinti failą
 lv:Dzēst failu
@@ -46068,7 +46068,7 @@ ja:ページを削除
 jv:Busek Kaca
 ka:გვერდების წაშლა
 kr:페이지 삭제
-ku:Rûpelan Jêbirin
+ku:سڕینەوەی لاپەڕەکان
 kw:Dilea Folennow
 lt:Ištrinti puslapius
 lv:Dzēst lapas
@@ -46141,7 +46141,7 @@ ja:PDF からページを削除
 jv:Busek Kaca Saka PDF
 ka:გვერდების წაშლა PDF-დან
 kr:PDF에서 페이지 삭제
-ku:Rûpelan Ji PDF'ê Jêbirin
+ku:سڕینەوەی لاپەڕەکان لە PDF
 kw:Dilea Folennow a'n PDF
 lt:Ištrinti puslapius iš PDF
 lv:Dzēst lapas no PDF
@@ -46287,7 +46287,7 @@ ja:PDF からページを削除...
 jv:Busek kaca saka PDF...
 ka:გვერდების წაშლა PDF-დან...
 kr:PDF에서 페이지 삭제...
-ku:Rûpelan ji PDF'ê jêbirin...
+ku:سڕینەوەی لاپەڕەکان لە PDF...
 kw:Dilea folennow a'n PDF...
 lt:Ištrinti puslapius iš PDF...
 lv:Dzēst lapas no PDF...
@@ -46798,7 +46798,7 @@ ja:履歴から削除されたファイル数: %d
 jv:Berkas sing dibusek dijabut saka riwayat: %d
 ka:წაშლილი ფაილები ამოღებულია ისტორიიდან: %d
 kr:기록에서 삭제된 파일: %d개
-ku:Pelên jêbirî ji dîrokê hatine rakirin: %d
+ku:پەڕگە سڕاوەکان لە مێژوو لابران: %d
 kw:Restrennow dileys degemmerys a'n istori: %d
 lt:Ištrinti failai pašalinti iš istorijos: %d
 lv:Dzēstie faili noņemti no vēstures: %d
@@ -47163,7 +47163,7 @@ ja:変更を破棄
 jv:Ilangake Owah-owahan
 ka:ცვლილებების უარყოფა
 kr:변경 사항 취소
-ku:Guhertinan Biavêje
+ku:فڕێدانی گۆڕانکارییەکان
 kw:Gasa Chanjyow
 lt:Atmesti pakeitimus
 lv:Atmest izmaiņas
@@ -47236,7 +47236,7 @@ ja:変更を破棄
 jv:Ilangake owah-owahan
 ka:ცვლილებების გაუქმება
 kr:변경사항 취소(D)
-ku:Guhertinan biavêje
+ku:فڕێدانی گۆڕانکارییەکان
 kw:Tewlel chanjyow
 lt:Atmesti pakeitimus
 lv:Atmest izmaiņas
@@ -47674,7 +47674,7 @@ ja:文書
 jv:Dokumen
 ka:დოკუმენტი
 kr:문서
-ku:Belge
+ku:بەڵگەنامە
 kw:Dokment
 lt:Dokumentas
 lv:Dokuments
@@ -47893,7 +47893,7 @@ ja:ドキュメントの色をテーマに従わせる
 jv:Werna dokumen nuruti tema
 ka:დოკუმენტის ფერები თემას მიჰყვება
 kr:문서 색상이 테마를 따름
-ku:Rengên belgeyê li pey rûkarê
+ku:ڕەنگەکانی بەڵگەنامە شوێن ڕووکار دەکەون
 kw:Lywow an dokment ow holya an tem
 lt:Dokumento spalvos seka temą
 lv:Dokumenta krāsas seko motīvam
@@ -53796,7 +53796,7 @@ ja:目次を現在のページまで展開
 jv:Jembangna TOC menyang Kaca Saiki
 ka:TOC-ის გაფართოება მიმდინარე გვერდამდე
 kr:현재 페이지까지 목차 펼치기
-ku:TOC-ê heta Rûpelê Niha Berfireh bike
+ku:کردنەوەی پێڕستی ناوەڕۆک تا لاپەڕەی ئێستا
 kw:Efani an Rol a'n Folen a-lemmyn
 lt:Išskleisti turinį iki dabartinio puslapio
 lv:Izvērst saturu līdz pašreizējai lapai
@@ -53869,7 +53869,7 @@ ja:現在のページまで展開
 jv:Ngembangake menyang Kaca Saiki
 ka:გაფართოება მიმდინარე გვერდამდე
 kr:현재 페이지까지 펼치기
-ku:Heta Rûpelê Niha Berfireh bike
+ku:کردنەوە تا لاپەڕەی ئێستا
 kw:Efani bys yn Folen a-lemmyn
 lt:Išskleisti iki dabartinio puslapio
 lv:Izvērst līdz pašreizējai lapai
@@ -54964,7 +54964,7 @@ ja:ページを抽出
 jv:Ekstrak Kaca
 ka:გვერდების ამოღება
 kr:페이지 추출
-ku:Rûpelan Derxîne
+ku:دەرهێنانی لاپەڕەکان
 kw:Estrynna Folennow
 lt:Išgauti puslapius
 lv:Izvilkt lapas
@@ -55037,7 +55037,7 @@ ja:PDF からページを抽出
 jv:Ekstrak Kaca saka PDF
 ka:გვერდების ამოღება PDF-დან
 kr:PDF에서 페이지 추출
-ku:Rûpelan Ji PDF'ê Derxîne
+ku:دەرهێنانی لاپەڕەکان لە PDF
 kw:Estrynna Folennow a PDF
 lt:Išgauti puslapius iš PDF
 lv:Izvilkt lapas no PDF
@@ -55256,7 +55256,7 @@ ja:ドキュメントからページを抽出
 jv:Ekstrak Teks saka Dokumen
 ka:ტექსტის ამოღება დოკუმენტიდან
 kr:문서에서 텍스트 추출
-ku:Nivîsê Ji Belgeya Derxîne
+ku:دەرهێنانی دەق لە بەڵگەنامە
 kw:Estrynna Tekst a Dhokument
 lt:Išgauti tekstą iš dokumento
 lv:Izvilkt tekstu no dokumenta
@@ -55402,7 +55402,7 @@ ja:ドキュメントからテキストを抽出...
 jv:Ekstrak teks saka dokumen...
 ka:ტექსტის ამოღება დოკუმენტიდან...
 kr:문서에서 텍스트 추출...
-ku:Nivîsê ji belgeya derxîne...
+ku:دەرهێنانی دەق لە بەڵگەنامە...
 kw:Estrynna tekst a dhokument...
 lt:Išgauti tekstą iš dokumento...
 lv:Izvilkt tekstu no dokumenta...
@@ -55819,7 +55819,7 @@ ja:カメラの向き
 jv:Tampilan Madhep
 ka:წინა ხედი
 kr:마주보기 보기
-ku:Dîtina Rûberû
+ku:پیشاندانی دوو لاپەڕەی بەرامبەر
 kw:Gwyth Ragwel
 lt:Vaizdas į priekį
 lv:Pretī esošo skats
@@ -58374,7 +58374,7 @@ ja:埋め込みファイル
 jv:Lampiran Berkas
 ka:მიმაგრებული ფაილი
 kr:파일 첨부
-ku:Pêveka Pelê
+ku:پەڕگەی هاوپێچ
 kw:Stagel Restren
 lt:Failo priedas
 lv:Faila pielikums
@@ -58520,7 +58520,7 @@ ja:ファイルのソース:
 jv:Sumber Berkas:
 ka:ფაილის წყარო:
 kr:파일 소스:
-ku:Çavkaniya Pelê:
+ku:سەرچاوەی پەڕگە:
 kw:Pennfenten Restren:
 lt:Failo šaltinis:
 lv:Faila avots:
@@ -58739,7 +58739,7 @@ ja:ファイルのパスを利用できません
 jv:Path berkas ora kasedhiya
 ka:ფაილის მისამართი მიუწვდომელია
 kr:파일 경로를 사용할 수 없습니다
-ku:Rêça pelê berdest nîne
+ku:ڕێڕەوی پەڕگە بەردەست نییە
 kw:Hyns restren ny vydh kavadow
 lt:Failo kelias nepasiekiamas
 lv:Faila ceļš nav pieejams
@@ -58885,7 +58885,7 @@ ja:ファイル:
 jv:Berkas:
 ka:ფაილები:
 kr:파일:
-ku:Pel:
+ku:پەڕگەکان:
 kw:Restrenow:
 lt:Failai:
 lv:Faili:
@@ -59396,7 +59396,7 @@ ja:次を検索
 jv:Golèk Pilihan Sabanjuré
 ka:მონიშნულის შემდეგი პოვნა
 kr:다음 선택 항목 찾기
-ku:Hilbijartina Pêş Bibîne
+ku:دۆزینەوەی هاوتای دواتری دەقی هەڵبژێردراو
 kw:Kavos an Dewis Nessa
 lt:Rasti kitą pažymėjimą
 lv:Atrast nākamo atlasi
@@ -59542,7 +59542,7 @@ ja:前を検索
 jv:Golèk Pilihan Sadurungé
 ka:მონიშნულის წინა პოვნა
 kr:이전 선택 항목 찾기
-ku:Hilbijartina Paş Bibîne
+ku:دۆزینەوەی هاوتای پێشووی دەقی هەڵبژێردراو
 kw:Kavos an Dewis Kens
 lt:Rasti ankstesnį pažymėjimą
 lv:Atrast iepriekšējo atlasi
@@ -59761,7 +59761,7 @@ ja:検索...
 jv:Golèk...
 ka:მოძებნა...
 kr:찾기(D)...
-ku:Dîtin...
+ku:گەڕان...
 kw:Hwilas...
 lt:Rasti...
 lv:Atrast...
@@ -60053,7 +60053,7 @@ ja:最初のページ
 jv:Kaca Kapisan
 ka:პირველი გვერდი
 kr:첫 번째 페이지(F)
-ku:Rûpela Yekem
+ku:یەکەم لاپەڕە
 kw:Paje Kynsa
 lt:Pirmas puslapis
 lv:Pirmo lappusi
@@ -60126,7 +60126,7 @@ ja:フォルダ内の最初のファイル。
 jv:Berkas pisanan ing folder.
 ka:საქაღალდის პირველი ფაილი.
 kr:폴더의 첫 번째 파일.
-ku:Pelê yekem di peldankê de.
+ku:یەکەم پەڕگە لە بوخچەدا.
 kw:Kensa restren y'n folder.
 lt:Pirmas failas aplanke.
 lv:Pirmais fails mapē.
@@ -60637,7 +60637,7 @@ ja:高さに合わせる
 jv:Pas Dhuwur
 ka:სიმაღლეზე მორგება
 kr:높이 맞춤
-ku:Li Bilindahiyê Biguncîne
+ku:گونجاندن لەگەڵ بەرزی
 kw:Kestynya Uhelder
 lt:Pritaikyti aukštį
 lv:Ietilpināt augstumā
@@ -61148,7 +61148,7 @@ ja:向きに合わせる
 jv:Pas miturut Orientasi
 ka:ორიენტაციით მორგება
 kr:방향에 맞춤
-ku:Li Hêlê Biguncîne
+ku:گونجاندن بەپێی ئاراستە
 kw:Kestynya dre Studhyans
 lt:Pritaikyti pagal orientaciją
 lv:Ietilpināt pēc orientācijas
@@ -62827,7 +62827,7 @@ ja:進む
 jv:Maju
 ka:გადამისამართება
 kr:앞으로(O)
-ku:Pêşve
+ku:بۆ پێشەوە
 kw:Yn-rag
 lt:Pirmyn
 lv:Tālāk
@@ -63105,7 +63105,7 @@ ja:フリーテキスト
 jv:Teks Bebas
 ka:თავისუფალი ტექსტი
 kr:자유 텍스트(F)
-ku:Nivîsara Azad
+ku:دەقی ئازاد
 kw:Tekst Rydh
 lt:Laisvas tekstas
 lv:Brīvs teksts
@@ -63543,7 +63543,7 @@ ja:開始位置:
 jv:Saka:
 ka:ვისგან:
 kr:시작:
-ku:Ji:
+ku:لە:
 kw:A:
 lt:Nuo:
 lv:No:
@@ -64209,7 +64209,7 @@ ja:ページに移動...
 jv:Menyang Kaca...
 ka:გვერდზე გადასვლა...
 kr:페이지로 이동...
-ku:Biçe Rûpelê...
+ku:چوون بۆ لاپەڕە...
 kw:Mos dhe Folen...
 lt:Eiti į puslapį...
 lv:Doties uz lapu...
@@ -66146,7 +66146,7 @@ ja:注釈を非表示
 jv:Dhelikake Anotasi
 ka:ანოტაციების დამალვა
 kr:주석 숨기기
-ku:Nîşaneyan Veşêre
+ku:شاردنەوەی تێبینییەکان
 kw:Kudha Glosow
 lt:Slėpti anotacijas
 lv:Paslēpt anotācijas
@@ -66286,7 +66286,7 @@ ja:ハイライト
 jv:Sorot
 ka:მონიშვნა
 kr:강조(H)
-ku:Nîşankirin
+ku:دیاریکردن بە ڕەنگ
 kw:Golowboyntya
 lt:Paryškinti
 lv:Iezīmēt
@@ -67010,7 +67010,7 @@ ja:アイコン:
 jv:Ikon:
 ka:ხატულა:
 kr:아이콘:
-ku:Îkon:
+ku:ئایکۆن:
 kw:Ikon:
 lt:Ikona:
 lv:Ikona:
@@ -67156,7 +67156,7 @@ ja:画像のファイルサイズ:
 jv:Ukuran Berkas Gambar:
 ka:გამოსახულების ფაილის ზომა:
 kr:이미지 파일 크기:
-ku:Mezinahiya Pelê Wêneyê:
+ku:قەبارەی پەڕگەی وێنە:
 kw:Myns an Restren Imaj:
 lt:Vaizdo failo dydis:
 lv:Attēla faila izmērs:
@@ -70478,7 +70478,7 @@ ja:中身の色:
 jv:Warna Interior:
 ka:შიდა ფერი:
 kr:내부 색상:
-ku:Rengê Hundir:
+ku:ڕەنگی ناوەوە:
 kw:Liw A-Bervedh:
 lt:Vidaus spalva:
 lv:Iekšējā krāsa:
@@ -70697,7 +70697,7 @@ ja:色を反転
 jv:Walik Warna
 ka:ფერების ინვერსია
 kr:색상 반전
-ku:Rengên Pêçewane Bike
+ku:پێچەوانەکردنەوەی ڕەنگەکان
 kw:Treylyans Lywow
 lt:Invertuoti spalvas
 lv:Invertēt krāsas
@@ -71646,7 +71646,7 @@ ja:最後のページ
 jv:Kaca Pungkasan
 ka:ბოლო გვერდი
 kr:마지막 페이지(L)
-ku:Rûpela Dawî
+ku:دوا لاپەڕە
 kw:Folen Diwettha
 lt:Paskutinis puslapis
 lv:Pēdējā lappuse
@@ -71719,7 +71719,7 @@ ja:フォルダ内の最後のファイル。
 jv:Berkas pungkasan ing folder.
 ka:საქაღალდის ბოლო ფაილი.
 kr:폴더의 마지막 파일.
-ku:Pelê dawî di peldankê de.
+ku:دوا پەڕگە لە بوخچەدا.
 kw:Diwettha restren y'n folder.
 lt:Paskutinis failas aplanke.
 lv:Pēdējais fails mapē.
@@ -71938,7 +71938,7 @@ ja:詳細情報
 jv:Sinau luwih akeh
 ka:გაიგე მეტი
 kr:자세히 알아보기
-ku:Bêtir fêr bibe
+ku:زیاتر فێربە
 kw:Dyski moy
 lt:Sužinoti daugiau
 lv:Uzzināt vairāk
@@ -73033,7 +73033,7 @@ ja:終端:
 jv:Pungkasan Garis:
 ka:ხაზის დასასრული:
 kr:선 끝:
-ku:Dawiya Xêzê:
+ku:کۆتایی هێڵ:
 kw:Diwedh Linen:
 lt:Linijos pabaiga:
 lv:Rindiņas beigas
@@ -73179,7 +73179,7 @@ ja:始端:
 jv:Wiwitan Garis:
 ka:ხაზის დასაწყისი:
 kr:선 시작:
-ku:Destpêka Xêzê:
+ku:سەرەتای هێڵ:
 kw:Dalleth Linen:
 lt:Linijos pradžia:
 lv:Rindiņas sākums
@@ -73325,7 +73325,7 @@ ja:リンク
 jv:Pranala
 ka:ბმული
 kr:링크
-ku:Girêdan
+ku:بەستەر
 kw:Gevren
 lt:Nuoroda
 lv:Saite
@@ -73480,7 +73480,7 @@ ja:プリンター一覧...
 jv:Dhaptar Printer...
 ka:პრინტერების სია...
 kr:프린터 목록...
-ku:Lîsteya Çapkeran...
+ku:لیستی چاپکەرەکان...
 kw:Rolya Pryntoryon...
 lt:Rodyti spausdintuvus...
 lv:Printeri...
@@ -74356,7 +74356,7 @@ ja:文書の色をテーマに合わせる
 jv:Nggawé Werna Dokumen Nuruti Tema
 ka:დოკუმენტის ფერების თემასთან შესაბამისობა
 kr:문서 색상을 테마에 맞추기
-ku:Rengên Belgeyê bi Temayê re Bikin
+ku:گونجاندنی ڕەنگەکانی بەڵگەنامە لەگەڵ ڕووکار
 kw:Gul Liwyow an Dokiment Holya an Tem
 lt:Pritaikyti dokumento spalvas pagal temą
 lv:Pielāgot dokumenta krāsas tēmai
@@ -74429,7 +74429,7 @@ ja:文書の色をテーマに合わせる...
 jv:Nggawé Werna Dokumen Nuruti Tema...
 ka:დოკუმენტის ფერების თემასთან შესაბამისობა...
 kr:문서 색상을 테마에 맞추기...
-ku:Rengên Belgeyê bi Temayê re Bikin...
+ku:گونجاندنی ڕەنگەکانی بەڵگەنامە لەگەڵ ڕووکار...
 kw:Gul Liwyow an Dokiment Holya an Tem...
 lt:Pritaikyti dokumento spalvas pagal temą...
 lv:Pielāgot dokumenta krāsas tēmai...
@@ -77461,7 +77461,7 @@ ja:タブを左に移動
 jv:Pindhah Tab Ngiwa
 ka:ჩანართის მარცხნივ გადატანა
 kr:탭 왼쪽으로 이동
-ku:Hilpekînê Birine Çepê
+ku:گواستنەوەی تاب بۆ چەپ
 kw:Movya Tab Kledh
 lt:Perkelti kortelę kairėn
 lv:Pārvietot cilni pa kreisi
@@ -77534,7 +77534,7 @@ ja:タブを右に移動
 jv:Pindhah Tab Nengen
 ka:ჩანართის მარჯვნივ გადატანა
 kr:탭 오른쪽으로 이동
-ku:Hilpekînê Birine Rastê
+ku:گواستنەوەی تاب بۆ ڕاست
 kw:Movya Tab Dyghow
 lt:Perkelti kortelę dešinėn
 lv:Pārvietot cilni pa labi
@@ -79120,7 +79120,7 @@ ja:更新があります
 jv:Versi anyar kasedhiya
 ka:ხელმისაწვდომია ახალი ვერსია
 kr:새 버전이 있습니다
-ku:Guhertoya nû heye
+ku:وەشانێکی نوێ بەردەستە
 kw:Gwersyon nowydh kavadow
 lt:Prieinama nauja versija
 lv:Ir pieejama jauna versija
@@ -79412,7 +79412,7 @@ ja:次のタブ
 jv:Tab Sabanjure
 ka:შემდეგი ჩანართი
 kr:다음 탭
-ku:Taba Paşîn
+ku:تابی دواتر
 kw:Tab Nessa
 lt:Kita kortelė
 lv:Nākamā cilne
@@ -79631,7 +79631,7 @@ ja:クリップボードに画像がありません
 jv:Ora ana gambar ing clipboard
 ka:ბუფერში არ არის სურათი
 kr:클립보드에 이미지가 없습니다
-ku:Di clipboardê de tu wêne tune
+ku:هیچ وێنەیەک لە کلیپبۆرددا نییە
 kw:Nyns eus imach y'n glipdesten
 lt:Iškarpinėje nėra vaizdo
 lv:Starpliktuvē nav attēla
@@ -79777,7 +79777,7 @@ ja:このページにはリンクがありません
 jv:Ora ana link ing kaca iki
 ka:ამ გვერდზე ბმულები არ არის
 kr:이 페이지에 링크가 없습니다
-ku:Tu girêdan li ser vê rûpelê tune
+ku:هیچ بەستەرێک لەم لاپەڕەیەدا نییە
 kw:Ny veu kevrennyow war an folen ma
 lt:Šiame puslapyje nėra nuorodų
 lv:Šajā lapā nav saišu
@@ -82467,7 +82467,7 @@ ja:透過率:
 jv:Kepekatan:
 ka:გაუმჭვირვალობა:
 kr:투명도:
-ku:Tûjenî:
+ku:ڕوونی:
 kw:Disklerder:
 lt:Nepermatomumas:
 lv:Necaurspīdīgums:
@@ -82814,7 +82814,7 @@ ja:添付を開く
 jv:Bukak Lampiran
 ka:დანართის გახსნა
 kr:첨부 파일 열기
-ku:Pêveka Veke
+ku:کردنەوەی هاوپێچ
 kw:Ygeri Stagel
 lt:Atidaryti priedą
 lv:Atvērt pielikumu
@@ -83664,7 +83664,7 @@ ja:埋め込み PDF を開く
 jv:Bukak PDF Tertanam
 ka:ჩაშენებული PDF-ის გახსნა
 kr:임베딩된 PDF 열기
-ku:PDF-ya Veşartî Veke
+ku:کردنەوەی PDFـی ناوخۆیی
 kw:Ygeri PDF Neythys
 lt:Atidaryti įdėtą PDF
 lv:Atvērt iegultu PDF
@@ -83956,7 +83956,7 @@ ja:ファイルを開く...
 jv:Bukak Berkas...
 ka:ფაილის გახსნა...
 kr:파일 열기...
-ku:Pelê Veke...
+ku:کردنەوەی پەڕگە...
 kw:Egery Restren...
 lt:Atidaryti failą...
 lv:Atvērt failu...
@@ -84308,7 +84308,7 @@ ja:選択したドキュメントを開く
 jv:Mbukak Dokumen sing Dipilih
 ka:არჩეული დოკუმენტის გახსნა
 kr:선택한 문서 열기
-ku:Belgeya Hilbijartî Veke
+ku:کردنەوەی بەڵگەنامەی هەڵبژێردراو
 kw:Egery an Skrif Dewisys
 lt:Atidaryti pasirinktą dokumentą
 lv:Atvērt atlasīto dokumentu
@@ -84381,7 +84381,7 @@ ja:設定ファイルを開く
 jv:Mbukak Berkas Setelan
 ka:პარამეტრების ფაილის გახსნა
 kr:설정 파일 열기
-ku:Pelê Mîhengan Veke
+ku:کردنەوەی پەڕگەی ڕێکخستنەکان
 kw:Ygeri an Restren Settyngys
 lt:Atidaryti nustatymų failą
 lv:Atvērt iestatījumu failu
@@ -85988,7 +85988,7 @@ ja:ウィンドウで開く
 jv:Bukak ing jendela
 ka:გახსნა ფანჯარაში
 kr:창에서 열기
-ku:Di pencereyekê de veke
+ku:کردنەوە لە پەنجەرەیەکدا
 kw:Ygeri yn fenester
 lt:Atidaryti lange
 lv:Atvērt logā
@@ -86134,7 +86134,7 @@ ja:開く...
 jv:Bukak...
 ka:გახსნა...
 kr:열기(O)...
-ku:Veke...
+ku:کردنەوە...
 kw:Ygeri...
 lt:Atidaryti
 lv:Atvērt...
@@ -86658,7 +86658,7 @@ ja:オリエンテーション:
 jv:Orientasi:
 ka:ორიენტაცია:
 kr:방향:
-ku:Hêl:
+ku:ئاراستە:
 kw:Kydydhyans:
 lt:Orientacija:
 lv:Orientācija:
@@ -86950,7 +86950,7 @@ ja:上書き
 jv:Timpa
 ka:გადაწერა
 kr:덮어쓰기
-ku:Li ser binivîse
+ku:نووسینەوە بەسەردا
 kw:Gorskrifa
 lt:Perrašyti
 lv:Pārrakstīt
@@ -87523,7 +87523,7 @@ ja:ページを指定(&G)...
 jv:K&aca...
 ka:გვერდი (&G)...
 kr:페이지(&G)...
-ku:Rû&pel
+ku:چوون بۆ لاپەڕە (&G)...
 kw:&Folen...
 lt:P&uslapis...
 lv:Lap&pusi...
@@ -87961,7 +87961,7 @@ ja:ページ %u は存在しません
 jv:Kaca %u ora ana
 ka:გვერდი %u არ არსებობს
 kr:%u 페이지가 존재하지 않습니다
-ku:Rûpela %u tune ye
+ku:لاپەڕەی %u بوونی نییە
 kw:Nyns eus folen %u
 lt:Puslapis %u neegzistuoja
 lv:Lappuse %u neeksistē
@@ -89304,7 +89304,7 @@ ja:読み上げを一時停止
 jv:Ngaso Maca
 ka:კითხვის დაპაუზება
 kr:읽기 일시 정지
-ku:Xwendinê Rawestîne
+ku:وەستاندنی کاتی خوێندنەوە
 kw:Paus Redya
 lt:Pristabdyti skaitymą
 lv:Pauzēt lasīšanu
@@ -91147,7 +91147,7 @@ ja:ポップアップ
 jv:Jendhela sembul
 ka:ამომხტარი ფანჯარა
 kr:팝업
-ku:Pêşderbasdar
+ku:پەنجەرەی سەرهەڵدەر
 kw:Lamm-mes
 lt:Iššokantis langas
 lv:Izlecošais logs
@@ -92870,7 +92870,7 @@ ja:前のタブ
 jv:Tab Sadurungé
 ka:წინა ჩანართი
 kr:이전 탭
-ku:Hilpekîna Berê
+ku:تابی پێشوو
 kw:Tabb Kyns
 lt:Ankstesnis kortelė
 lv:Iepriekšējā cilne
@@ -93016,7 +93016,7 @@ ja:ドキュメントを印刷
 jv:Cetak Dokumen...
 ka:დოკუმენტის ამობეჭდვა...
 kr:문서 인쇄...
-ku:Belgeyê Çap Bike...
+ku:چاپکردنی بەڵگەنامە...
 kw:Pryntya an Skrif...
 lt:Spausdinti dokumentą...
 lv:Drukāt dokumentu...
@@ -93308,7 +93308,7 @@ ja:プリンター '%s' は存在しません
 jv:Printer '%s' ora ana
 ka:პრინტერი '%s' არ არსებობს
 kr:프린터 '%s'이(가) 존재하지 않습니다
-ku:Çapkerê '%s' tune ye
+ku:چاپکەری '%s' بوونی نییە
 kw:Ny wra pryntyer '%s' bodoli
 lt:Spausdintuvas „%s" neegzistuoja
 lv:Printeris '%s' neeksistē
@@ -98027,7 +98027,7 @@ ja:削除
 jv:Busak
 ka:წაშლა
 kr:제거
-ku:Rake
+ku:لابردن
 kw:Dilea
 lt:Pašalinti
 lv:Noņemt
@@ -98962,7 +98962,7 @@ ja:ファイル名を変更...
 jv:Ganti Jeneng Berkas...
 ka:ფაილის სახელის შეცვლა...
 kr:파일 이름 바꾸기...
-ku:Navê Pelê Biguherîne...
+ku:گۆڕینی ناوی پەڕگە...
 kw:Dashenwel Restren...
 lt:Pervadinti failą...
 lv:Pārdēvēt failu...
@@ -99327,7 +99327,7 @@ ja:ページ %d をレンダリング中...
 jv:Nggawe kaca %d...
 ka:გვერდის %d რენდერი...
 kr:%d페이지 렌더링 중...
-ku:Rûpelê %d tê pêşkêşkirin...
+ku:لاپەڕەی %d پیشان دەدرێت...
 kw:Ow rendrya folen %d...
 lt:Atvaizduojamas %d puslapis...
 lv:Renderē %d. lappusi...
@@ -100942,7 +100942,7 @@ ja:復元
 jv:Mulihake
 ka:აღდგენა
 kr:복원
-ku:Vegerîne
+ku:گەڕاندنەوە
 kw:Dasserghyans
 lt:Atkurti
 lv:Atjaunot
@@ -101015,7 +101015,7 @@ ja:タブグループを復元
 jv:Mulihake Grup Tab
 ka:ჩანართების ჯგუფის აღდგენა
 kr:탭 그룹 복원
-ku:Koma Hilpekînê Vegerîne
+ku:گەڕاندنەوەی گرووپی تابەکان
 kw:Dasserghyans Bagas Tabyow
 lt:Atkurti kortelių grupę
 lv:Atjaunot ciļņu grupu
@@ -101088,7 +101088,7 @@ ja:タブグループを復元...
 jv:Mulihake Grup Tab...
 ka:ჩანართების ჯგუფის აღდგენა...
 kr:탭 그룹 복원...
-ku:Koma Hilpekînê Vegerîne...
+ku:گەڕاندنەوەی گرووپی تابەکان...
 kw:Dasserghyans Bagas Tabyow...
 lt:Atkurti kortelių grupę...
 lv:Atjaunot ciļņu grupu...
@@ -102037,7 +102037,7 @@ ja:左に回転
 jv:Putar Kiwa
 ka:მარცხნივ შემობრუნება
 kr:왼쪽으로 돌리기(L)
-ku:Berbi Çepê Bizivirîne
+ku:سووڕاندن بۆ چەپ
 kw:Treylya a-gledhow
 lt:Pasukti kairėn
 lv:Pagriezt pa kreisi
@@ -102256,7 +102256,7 @@ ja:右に回転
 jv:Putar Nengen
 ka:მარჯვნივ შემობრუნება
 kr:오른쪽으로 돌리기(R)
-ku:Berbi Rastê Bizivirîne
+ku:سووڕاندن بۆ ڕاست
 kw:Treylya a-dhyhow
 lt:Pasukti dešinėn
 lv:Pagriezt pa labi
@@ -103205,7 +103205,7 @@ ja:保存
 jv:Simpen
 ka:შენახვა
 kr:저장
-ku:Tomar bike
+ku:پاشەکەوتکردن
 kw:Gwitha
 lt:Įrašyti
 lv:Saglabāt
@@ -103737,7 +103737,7 @@ ja:添付を保存
 jv:Simpen Lampiran...
 ka:დანართის შენახვა...
 kr:첨부파일 저장...
-ku:Pêvekê tomar bike...
+ku:پاشەکەوتکردنی هاوپێچ...
 kw:Gwitha Kestav...
 lt:Įrašyti priedą...
 lv:Saglabāt pielikumu...
@@ -103883,7 +103883,7 @@ ja:%s への変更を保存
 jv:Simpen owah-owahan menyang %s
 ka:ცვლილებების შენახვა %s-ში
 kr:%s에 변경사항 저장
-ku:Guheztinên %s tomar bike
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە %s
 kw:Gwitha chanjyow dhe %s
 lt:Išsaugoti %s pakeitimus
 lv:Saglabāt izmaiņas failā %s
@@ -104029,7 +104029,7 @@ ja:変更を上書き保存
 jv:Simpen owah-owahan menyang PDF sing wis ana
 ka:ცვლილებების შენახვა არსებულ PDF-ში
 kr:기존 PDF에 변경사항 저장
-ku:Guhertinan li PDF-ya heyî tomar bike
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە PDFـی ئێستا
 kw:Gwitha chanjyow dhe PDF A-Lemmyn
 lt:Išsaugoti pakeitimus į esamą PDF failą
 lv:Saglabāt izmaiņas esošajā PDF failā
@@ -104102,7 +104102,7 @@ ja:変更を新しい  PDF に保存
 jv:Simpen owah-owahan menyang PDF anyar
 ka:ცვლილებების შენახვა ახალ PDF-ში
 kr:새 PDF에 변경사항 저장
-ku:Guhertinan li PDF-ya nû tomar bike
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە PDFـێکی نوێ
 kw:Gwitha chanjyow dhe PDF nowydh
 lt:Išsaugoti pakeitimus į naują PDF failą
 lv:Saglabāt izmaiņas jaunā PDF failā
@@ -104175,7 +104175,7 @@ ja:埋め込みファイルを保存...
 jv:Simpen File Sing Dipasang...
 ka:მიმაგრებული ფაილის შენახვა...
 kr:임베딩된 파일 저장...
-ku:Pelê veşartî tomar bike...
+ku:پاشەکەوتکردنی پەڕگەی ناوخۆیی...
 kw:Gwitha Restren Neythys...
 lt:Išsaugoti įdėtą failą...
 lv:Saglabāt iegultu failu
@@ -104248,7 +104248,7 @@ ja:別形式で保存...
 jv:Simpen File Minangka...
 ka:ფაილის შენახვა როგორც...
 kr:다른 이름으로 파일 저장...
-ku:Pelê wekî tomar bike...
+ku:پاشەکەوتکردنی پەڕگە وەک...
 kw:Gwitha Restren Avel...
 lt:Įrašyti failą kaip...
 lv:Saglabāt failu kā...
@@ -104394,7 +104394,7 @@ ja:画像を保存...
 jv:Simpen Gambar...
 ka:სურათის შენახვა...
 kr:이미지 저장...
-ku:Wêneyê tomar bike...
+ku:پاشەکەوتکردنی وێنە...
 kw:Gwitha Skeusenn...
 lt:Įrašyti paveikslą...
 lv:Saglabāt attēlu...
@@ -104810,7 +104810,7 @@ ja:タブグループを保存
 jv:Simpen Grup Tab
 ka:ჩანართების ჯგუფის შენახვა
 kr:탭 그룹 저장
-ku:Koma hilpekînê tomar bike
+ku:پاشەکەوتکردنی گرووپی تابەکان
 kw:Gwitha Bagas Tabbys
 lt:Išsaugoti kortelių grupę
 lv:Saglabāt ciļņu grupu
@@ -104883,7 +104883,7 @@ ja:タブグループを保存...
 jv:Simpen Grup Tab...
 ka:ჩანართების ჯგუფის შენახვა...
 kr:탭 그룹 저장...
-ku:Koma hilpekînê tomar bike...
+ku:پاشەکەوتکردنی گرووپی تابەکان...
 kw:Gwitha Bagas Tabbys...
 lt:Išsaugoti kortelių grupę...
 lv:Saglabāt ciļņu grupu...
@@ -105303,7 +105303,7 @@ ja:%s への変更を保存
 jv:Simpen owah-owahan menyang %s
 ka:ცვლილებების შენახვა %s-ში
 kr:%s에 변경사항 저장
-ku:Guheztinên %s tomar bike
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە %s
 kw:Gwitha chanjyow dhe %s
 lt:Išsaugoti %s pakeitimus
 lv:Saglabāt izmaiņas failā %s
@@ -105376,7 +105376,7 @@ ja:変更を新しい PDF に保存
 jv:Simpen owah-owahan menyang PDF anyar
 ka:ცვლილებების შენახვა ახალ PDF-ში
 kr:새 PDF에 변경사항 저장
-ku:Guhertinan li PDF-ya nû tomar bike
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە PDFـێکی نوێ
 kw:Gwitha chanjyow dhe PDF nowydh
 lt:Išsaugoti pakeitimus į naują PDF failą
 lv:Saglabāt izmaiņas jaunā PDF failā
@@ -105449,7 +105449,7 @@ ja:変更を上書き保存
 jv:Simpen owah-owahan menyang PDF sing wis ana
 ka:ცვლილებების შენახვა არსებულ PDF-ში
 kr:기존 PDF에 변경사항 저장
-ku:Guhertinan li PDF-ya heyî tomar bike
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە PDFـی ئێستا
 kw:Gwitha chanjyow dhe PDF A-Lemmyn
 lt:Išsaugoti pakeitimus į esamą PDF failą
 lv:Saglabāt izmaiņas esošajā PDF failā
@@ -105522,7 +105522,7 @@ ja:変更を保存しますか？
 jv:Simpen owah-owahan?
 ka:შეინახოს ცვლილებები?
 kr:변경사항을 저장하시겠습니까?
-ku:Guhertinan tomar bikin?
+ku:گۆڕانکارییەکان پاشەکەوت بکرێن؟
 kw:Gwitha chanjyow?
 lt:Išsaugoti pakeitimus?
 lv:Vai saglabāt izmaiņas?
@@ -105900,7 +105900,7 @@ ja:'%s' に注釈を保存しました
 jv:Anotasi wis kasimpen ing '%s'
 ka:ანოტაციები შენახულია '%s'-ში
 kr:주석을 '%s'에 저장했습니다
-ku:Nîşekirin li '%s' hatin tomarkirin
+ku:تێبینییەکان لە '%s' پاشەکەوت کران
 kw:Notenyansow gwithys dhe '%s'
 lt:Anotacijos išsaugotos į '%s'
 lv:Anotācijas ir saglabātas šeit: '%s'
@@ -106391,7 +106391,7 @@ ja:画面
 jv:Layar
 ka:ეკრანი
 kr:화면
-ku:Dîmender
+ku:شاشە
 kw:Skrin
 lt:Ekranas
 lv:Ekrāns
@@ -106464,7 +106464,7 @@ ja:下へスクロール
 jv:Gulung Mudhun
 ka:ქვემოთ გადახვევა
 kr:아래로 스크롤
-ku:Ber bi jêr ve biherrike
+ku:خشاندن بۆ خوارەوە
 kw:Grolla Wàr-nans
 lt:Slinkti žemyn
 lv:Ritināt uz leju
@@ -106683,7 +106683,7 @@ ja:左へスクロール
 jv:Gulung Ngiwa
 ka:მარცხნივ გადახვევა
 kr:왼쪽으로 스크롤
-ku:Biçe Çepê
+ku:خشاندن بۆ چەپ
 kw:Grolla Dhe'n Kledh
 lt:Slinkti į kairę
 lv:Ritināt pa kreisi
@@ -106829,7 +106829,7 @@ ja:右へスクロール
 jv:Gulung Nengen
 ka:მარჯვნივ გადახვევა
 kr:오른쪽으로 스크롤
-ku:Biçe Rastê
+ku:خشاندن بۆ ڕاست
 kw:Grolla Dhe'n Dyhow
 lt:Slinkti į dešinę
 lv:Ritināt pa labi
@@ -106975,7 +106975,7 @@ ja:上へスクロール
 jv:Gulung Munggah
 ka:გადახვევა ზევით
 kr:위로 스크롤
-ku:Biçe Jor
+ku:خشاندن بۆ سەرەوە
 kw:Grolla Wàr-vann
 lt:Slinkti aukštyn
 lv:Ritināt uz augšu
@@ -107486,7 +107486,7 @@ ja:ブックマークを検索
 jv:Goleki Tetenger
 ka:სანიშნების ძიება
 kr:북마크 검색
-ku:Li Şûnpelkên Xwe Bigere
+ku:گەڕان لە نیشانەکانی لاپەڕە
 kw:Hwilas Folennow Studhyans
 lt:Ieškoti žymų
 lv:Meklēt grāmatzīmes
@@ -107559,7 +107559,7 @@ ja:お気に入りを検索
 jv:Goleki Favorit
 ka:რჩეულების ძიება
 kr:즐겨찾기 검색
-ku:Li Bijarteyên Xwe Bigere
+ku:گەڕان لە دڵخوازەکان
 kw:Hwilas Re Garow
 lt:Ieškoti parankinių
 lv:Meklēt izlases
@@ -109935,7 +109935,7 @@ ja:選択範囲
 jv:Pilihan
 ka:მონიშვნა
 kr:선택(E)
-ku:Hilbijartin
+ku:هەڵبژاردن
 kw:Dewisans
 lt:Pažymėtas tekstas
 lv:Atlase
@@ -112474,7 +112474,7 @@ ja:注釈を表示
 jv:Tuduhake Anotasi
 ka:ანოტაციების ჩვენება
 kr:주석 표시
-ku:Şîroveyan Nîşan Bide
+ku:پیشاندانی تێبینییەکان
 kw:Diskwedhes Notalow
 lt:Rodyti anotacijas
 lv:Rādīt anotācijas
@@ -112680,7 +112680,7 @@ ja:ドキュメントのブックマークを表示...
 jv:Tuduhake Tandha Kaca Dokumen...
 ka:დოკუმენტის სანიშნების ჩვენება...
 kr:문서 북마크 표시...
-ku:Şûnpelên Belgeyê Nîşan Bide...
+ku:پیشاندانی نیشانەکانی بەڵگەنامە...
 kw:Diskwedhes Folennosow an Skrif...
 lt:Rodyti dokumento žymeles...
 lv:Rādīt dokumenta grāmatzīmes...
@@ -114457,7 +114457,7 @@ ja:フォルダを表示
 jv:Tuduhake ing folder
 ka:ჩვენება საკეცში
 kr:탐색기에서 폴더 열기
-ku:Di peldankê de nîşan bide
+ku:پیشاندان لە بوخچەدا
 kw:Diskwedhes yn restren
 lt:Rodyti aplankale
 lv:Rādīt mapē
@@ -116261,7 +116261,7 @@ ja:単一ページビュー
 jv:Tampilan Kaca Tunggal
 ka:ერთი გვერდის ხედი
 kr:단일 페이지 보기
-ku:Dîtina Rûpelê Yekane
+ku:پیشاندانی یەک لاپەڕە
 kw:Gwel Unn Folen
 lt:Vieno puslapio vaizdas
 lv:Vienas lapas skats
@@ -117714,7 +117714,7 @@ ja:波線
 jv:Garis ombak
 ka:კლაკნილი ხაზი
 kr:구불구불한
-ku:Pêçdar
+ku:هێڵی شەپۆلاوی
 kw:Igam-ogam
 lt:Pabraukti vingiuota linija
 lv:Viļņota
@@ -117860,7 +117860,7 @@ ja:スタンプ
 jv:Prangko
 ka:ბეჭედი
 kr:스탬프(S)
-ku:Mühür
+ku:مۆر
 kw:Stampa
 lt:Antspaudas
 lv:Zīmogs
@@ -118006,7 +118006,7 @@ ja:自動スクロール開始
 jv:Miwiti Auto-Gulung
 ka:ავტო-გადახვევის დაწყება
 kr:자동 스크롤 시작
-ku:Xweber-şixulandina dest pê bike
+ku:دەستپێکردنی خشاندنی خۆکار
 kw:Dalleth Owth-Skrollya Awtomatek
 lt:Pradėti automatinį slinkimą
 lv:Sākt automātisko ritināšanu
@@ -118225,7 +118225,7 @@ ja:選択範囲の読み上げ開始
 jv:Miwiti Maca Pilihan
 ka:მონიშნულის კითხვის დაწყება
 kr:선택 항목 읽기 시작
-ku:Hilbijartinê bixwîne
+ku:دەستپێکردنی خوێندنەوەی دەقی هەڵبژێردراو
 kw:Dalleth Redya an Dewis
 lt:Pradėti pasirinkimo skaitymą
 lv:Sākt lasīt atlasi
@@ -118298,7 +118298,7 @@ ja:カーソル位置から読み上げ開始
 jv:Miwiti maca saka posisi kursor
 ka:კურსორის პოზიციიდან კითხვის დაწყება
 kr:커서 위치에서 읽기 시작
-ku:Ji cihê nîşankerê ve dest bi xwendinê bike
+ku:دەستپێکردنی خوێندنەوە لە شوێنی نیشاندەرەوە
 kw:Dalleth redya dhyworth sav an gorsyer
 lt:Pradėti skaitymą nuo žymeklio pozicijos
 lv:Sākt lasīšanu no kursora pozīcijas
@@ -118371,7 +118371,7 @@ ja:先頭から読み上げ開始
 jv:Miwiti maca saka ndhuwur
 ka:ზემოდან კითხვის დაწყება
 kr:처음부터 읽기 시작
-ku:Ji serî ve dest bi xwendinê bike
+ku:دەستپێکردنی خوێندنەوە لە سەرەتاوە
 kw:Dalleth redya dhyworth an naw
 lt:Pradėti skaitymą nuo viršaus
 lv:Sākt lasīšanu no sākuma
@@ -119531,7 +119531,7 @@ ja:読み上げを停止
 jv:Mandheg Maca
 ka:კითხვის შეწყვეტა
 kr:읽기 중지
-ku:Xwendinê Bisekine
+ku:وەستاندنی خوێندنەوە
 kw:Powes Redya
 lt:Sustabdyti skaitymą
 lv:Apturēt lasīšanu
@@ -119677,7 +119677,7 @@ ja:打ち消し線
 jv:Coret
 ka:ხაზის გადასმა
 kr:취소선(S)
-ku:Xêz Bikişîne
+ku:هێڵ بەسەردا هێنان
 kw:Treuslinya
 lt:Išbraukti
 lv:Pārsvītrojums
@@ -121408,7 +121408,7 @@ ja:タブグループ
 jv:Grup Tab
 ka:ჩანართების ჯგუფები
 kr:탭 그룹
-ku:Komên Taban
+ku:گرووپەکانی تاب
 kw:Bagas Tabmow
 lt:Kortelių grupės
 lv:Cilņu grupas
@@ -121928,7 +121928,7 @@ ja:テキスト
 jv:Teks
 ka:ტექსტი
 kr:텍스트(T)
-ku:Nivîs
+ku:دەق
 kw:Tekst
 lt:Tekstas
 lv:Teksts
@@ -122074,7 +122074,7 @@ ja:テキスト位置:
 jv:Perataan Teks:
 ka:ტექსტის სწორება:
 kr:텍스트 정렬:
-ku:Rêzkirina Nivîsê:
+ku:ڕێکخستنی دەق:
 kw:Alinyans Tekst:
 lt:Teksto lygiavimas:
 lv:Teksta līdzinājums:
@@ -122220,7 +122220,7 @@ ja:テキスト色:
 jv:Werna Teks:
 ka:ტექსტის ფერი:
 kr:텍스트 색상:
-ku:Rengê Nivîsê:
+ku:ڕەنگی دەق:
 kw:Liw Tekst:
 lt:Teksto spalva:
 lv:Teksta krāsa:
@@ -122439,7 +122439,7 @@ ja:テキストサイズ:
 jv:Ukuran Teks:
 ka:ტექსტის ზომა:
 kr:텍스트 크기:
-ku:Mezinahiya Nivîsê:
+ku:قەبارەی دەق:
 kw:Braster Tekst:
 lt:Teksto dydis:
 lv:Teksta lielums:
@@ -126928,7 +126928,7 @@ ja:ブックマークの表示を切り替え
 jv:Tampilake utawa delikake tetenger
 ka:სანიშნეების ჩართვა/გამორთვა
 kr:책갈피 토글
-ku:Nîşanan Veke/Bigire
+ku:پیشاندان یان شاردنەوەی نیشانەکان
 kw:Kelmya Sinennow Lyver
 lt:Perjungti žymeles
 lv:Pārslēgt grāmatzīmes
@@ -127293,7 +127293,7 @@ ja:連続表示を切り替え
 jv:Toggle Tampilan Terus-terusan
 ka:უწყვეტი ხედის ჩართვა/გამორთვა
 kr:연속 보기 토글
-ku:Dîtina Berdewam Veke/Bigire
+ku:چالاک یان ناچالاککردنی پیشاندانی بەردەوام
 kw:Kelmya Gwel Pesya
 lt:Perjungti tęstinį rodinį
 lv:Pārslēgt nepārtrauktu skatu
@@ -127898,7 +127898,7 @@ ja:フルスクリーンを切り替え
 jv:Ganti Layar Penuh
 ka:სრულეკრანიანი რეჟიმის ჩართვა/გამორთვა
 kr:전체 화면 토글
-ku:Dîmena Tije Veke/Bigire
+ku:چالاک یان ناچالاککردنی دۆخی پڕشاشە
 kw:Kelmya Skrin Leun
 lt:Perjungti viso ekrano režimą
 lv:Pārslēgt pilnekrāna režīmu
@@ -128796,7 +128796,7 @@ ja:ページ情報の表示の切り替え
 jv:Ganti Informasi Kaca
 ka:გვერდის ინფორმაციის ჩართვა/გამორთვა
 kr:페이지 정보 토글
-ku:Tomarkirina Agahdariya Rûpelê
+ku:پیشاندان یان شاردنەوەی زانیاریی لاپەڕە
 kw:Kelmya Kedhlow Folen
 lt:Perjungti puslapio informaciją
 lv:Pārslēgt lapas informāciju
@@ -128869,7 +128869,7 @@ ja:ダークモードでの PDF 画像の色保持を切り替え
 jv:Ganti Njaga Warna Gambar PDF ing Mode Peteng
 ka:PDF სურათის ფერების შენარჩუნების ჩართვა/გამორთვა მუქ რეჟიმში
 kr:어두운 모드에서 PDF 이미지 색상 유지 전환
-ku:Tomarkirina Parastina Rengên Wêneyên PDF di Moda Tarî de
+ku:چالاک یان ناچالاککردنی پاراستنی ڕەنگی وێنەکانی PDF لە دۆخی تاریکدا
 kw:Kelmya Gwitha Liwow Skeusen PDF yn Modh Tewal
 lt:Perjungti PDF vaizdo spalvų išsaugojimą tamsios temos režime
 lv:Pārslēgt PDF attēlu krāsu saglabāšanu tumšajā režīmā
@@ -129097,7 +129097,7 @@ ja:注釈の表示を切り替え
 jv:Ganti Tampilake Anotasi
 ka:ანოტაციების ჩვენების ჩართვა/გამორთვა
 kr:주석 표시 전환
-ku:Tomarkirina Nîşandana Şîroveyan
+ku:پیشاندان یان شاردنەوەی تێبینییەکان
 kw:Kestla Diskwedhes Noten
 lt:Perjungti anotacijų rodymą
 lv:Pārslēgt anotāciju rādīšanu
@@ -129243,7 +129243,7 @@ ja:リンクの表示を切り替え
 jv:Ganti Tampilake Link
 ka:ბმულების ჩვენების ჩართვა/გამორთვა
 kr:링크 표시 전환
-ku:Tomarkirina Nîşandana Girêdanan
+ku:پیشاندان یان شاردنەوەی بەستەرەکان
 kw:Kestla Diskwedhes Kevrennow
 lt:Perjungti nuorodų rodymą
 lv:Pārslēgt saišu rādīšanu
@@ -129936,7 +129936,7 @@ ja:ズームを切り替え
 jv:Togel Zum
 ka:ზუმის გადართვა
 kr:확대/축소 전환
-ku:Tomarkirina Zoom
+ku:گۆڕینی ئاستی زووم
 kw:Kestla Chweth
 lt:Perjungti mastelį
 lv:Pārslēgt tālummaiņu
@@ -131117,7 +131117,7 @@ ja:選択範囲を翻訳...
 jv:Terjemahake Pilihan...
 ka:მონიშნულის თარგმნა...
 kr:선택 영역 번역...
-ku:Hilbijartinê Wergerîne...
+ku:وەرگێڕانی دەقی هەڵبژێردراو...
 kw:Treylya an Dewis...
 lt:Versti pasirinkimą...
 lv:Tulkot atlasi...
@@ -131190,7 +131190,7 @@ ja:翻訳
 jv:Terjemahake nganggo
 ka:თარგმნა შემდეგით
 kr:번역 도구
-ku:Wergerîne bi
+ku:وەرگێڕان بە
 kw:Treylya gans
 lt:Versti su
 lv:Tulkot ar
@@ -132432,7 +132432,7 @@ ja:下線
 jv:Garis ngisor
 ka:ხაზის გასმა
 kr:밑줄(U)
-ku:Xêza jêrîn
+ku:هێڵ بەژێردا هێنان
 kw:Islinya
 lt:Pabraukti
 lv:Pasvītrojums
@@ -135755,7 +135755,7 @@ ja:ユーザーコメント:
 jv:Komentar Panganggo:
 ka:მომხმარებლის კომენტარი:
 kr:사용자 코멘트:
-ku:Şîroveya Bikarhêner:
+ku:لێدوانی بەکارهێنەر:
 kw:Kampolla an Devnydhyer:
 lt:Vartotojo komentaras:
 lv:Lietotāja komentārs:
@@ -137069,7 +137069,7 @@ ja:ビュー: プレゼンテーションモード
 jv:Tampilan: Mode Presentasi
 ka:ნახვა: პრეზენტაციის რეჟიმი
 kr:보기: 프레젠테이션 모드
-ku:Dîtin: Moda Pêşkêşkirinê
+ku:پیشاندان: دۆخی پێشکەشکردن
 kw:Gweles: Modh Presentyans
 lt:Rodinys: Pristatymo režimas
 lv:Skats: prezentācijas režīms
@@ -141334,7 +141334,7 @@ ja:ズーム: 100%
 jv:Zum: 100%
 ka:მასშტაბი: 100%
 kr:확대/축소: 100%
-ku:Zoom: %100
+ku:زووم: 100%
 kw:Chweth: 100%
 lt:Mastelis: 100%
 lv:Mērogs: 100%
@@ -141407,7 +141407,7 @@ ja:ズーム: 12.5%
 jv:Zum: 12.5%
 ka:მასშტაბი: 12.5%
 kr:확대/축소: 12.5%
-ku:Mezin kirin: %12.5
+ku:زووم: 12.5%
 kw:Chweth: 12.5%
 lt:Mastelis: 12,5%
 lv:Mērogs: 12,5%
@@ -141480,7 +141480,7 @@ ja:ズーム: 125%
 jv:Zum: 125%
 ka:მასშტაბი: 125%
 kr:확대/축소: 125%
-ku:Mezin kirin: %125
+ku:زووم: 125%
 kw:Chweth: 125%
 lt:Mastelis: 125 %
 lv:Mērogs: 125%
@@ -141553,7 +141553,7 @@ ja:ズーム: 150%
 jv:Zum: 150%
 ka:მასშტაბი: 150%
 kr:확대/축소: 150%
-ku:Mezin kirin: %150
+ku:زووم: 150%
 kw:Chweth: 150%
 lt:Mastelis: 150 %
 lv:Tālummaiņa: 150%
@@ -141626,7 +141626,7 @@ ja:ズーム: 1600%
 jv:Zum: 1600%
 ka:მასშტაბი: 1600%
 kr:확대/축소: 1600%
-ku:Mezin kirin: %1600
+ku:زووم: 1600%
 kw:Chweth: 1600%
 lt:Mastelis: 1600 %
 lv:Tālummaiņa: 1600%
@@ -141699,7 +141699,7 @@ ja:ズーム: 200%
 jv:Zum: 200%
 ka:მასშტაბი: 200%
 kr:확대/축소: 200%
-ku:Mezin kirin: %200
+ku:زووم: 200%
 kw:Chweth: 200%
 lt:Mastelis: 200 %
 lv:Tālummaiņa: 200%
@@ -141772,7 +141772,7 @@ ja:ズーム: 25%
 jv:Zum: 25%
 ka:მასშტაბი: 25%
 kr:확대/축소: 25%
-ku:Mezin kirin: %25
+ku:زووم: 25%
 kw:Chweth: 25%
 lt:Mastelis: 25 %
 lv:Tālummaiņa: 25%
@@ -141845,7 +141845,7 @@ ja:ズーム: 3200%
 jv:Zum: 3200%
 ka:მასშტაბი: 3200%
 kr:확대/축소: 3200%
-ku:Mezin kirin: %3200
+ku:زووم: 3200%
 kw:Chwythva: 3200%
 lt:Mastelis: 3200 %
 lv:Tālummaiņa: 3200%
@@ -141918,7 +141918,7 @@ ja:ズーム: 400%
 jv:Zum: 400%
 ka:მასშტაბი: 400%
 kr:확대/축소: 400%
-ku:Mezin kirin: %400
+ku:زووم: 400%
 kw:Chwythva: 400%
 lt:Mastelis: 400 %
 lv:Tālummaiņa: 400%
@@ -141991,7 +141991,7 @@ ja:ズーム: 50%
 jv:Zum: 50%
 ka:მასშტაბი: 50%
 kr:확대/축소: 50%
-ku:Mezin kirin: %50
+ku:زووم: 50%
 kw:Chwythva: 50%
 lt:Mastelis: 50 %
 lv:Tālummaiņa: 50%
@@ -142064,7 +142064,7 @@ ja:ズーム: 6400%
 jv:Zum: 6400%
 ka:მასშტაბი: 6400%
 kr:확대/축소: 6400%
-ku:Mezin kirin: %6400
+ku:زووم: 6400%
 kw:Chwythva: 6400%
 lt:Mastelis: 6400 %
 lv:Tālummaiņa: 6400%
@@ -142137,7 +142137,7 @@ ja:ズーム: 8.33%
 jv:Zum: 8,33%
 ka:მასშტაბი: 8.33%
 kr:확대/축소: 8.33%
-ku:Mezin kirin: %8.33
+ku:زووم: 8.33%
 kw:Chwythva: 8.33%
 lt:Mastelis: 8,33 %
 lv:Tālummaiņa: 8,33%
@@ -142210,7 +142210,7 @@ ja:ズーム: 800%
 jv:Zum: 800%
 ka:მასშტაბი: 800%
 kr:확대/축소: 800%
-ku:Mezin kirin: %800
+ku:زووم: 800%
 kw:Chwythva: 800%
 lt:Mastelis: 800 %
 lv:Tālummaiņa: 800%
@@ -142283,7 +142283,7 @@ ja:ズーム: 実際のサイズ
 jv:Zoom: Ukuran Asli
 ka:მასშტაბი: რეალური ზომა
 kr:확대/축소: 실제 크기
-ku:Zoom: Mezinahiya Rastîn
+ku:زووم: قەبارەی ڕاستەقینە
 kw:Chwythva: Myns Gwir
 lt:Mastelis: tikrasis dydis
 lv:Tālummaiņa: Faktiskais izmērs
@@ -142356,7 +142356,7 @@ ja:ズーム: カスタム...
 jv:Zoom: Khusus...
 ka:მასშტაბი: სხვა...
 kr:확대/축소: 사용자 지정...
-ku:Zoom: Taybet...
+ku:زووم: ئاستی دڵخواز...
 kw:Chwythva: Kesummyes...
 lt:Mastelis: pasirinktinis...
 lv:Tālummaiņa: Pielāgots...
@@ -142429,7 +142429,7 @@ ja:ズーム: コンテンツに合わせる
 jv:Zoom: Pas Konten
 ka:მასშტაბი: შინაარსის ჩატევა
 kr:확대/축소: 내용에 맞춤
-ku:Zoom: Li Naverokê Biguherîne
+ku:زووم: گونجاندن لەگەڵ ناوەڕۆک
 kw:Chwythva: Fytya an Dalgh
 lt:Mastelis: pritaikyti turinį
 lv:Tālummaiņa: Ietilpināt saturu
@@ -142502,7 +142502,7 @@ ja:ズーム: 高さに合わせる
 jv:Zoom: Pas Dhuwur
 ka:მასშტაბი: სიმაღლეზე მორგება
 kr:확대/축소: 높이에 맞춤
-ku:Zoom: Li Bilindahiyê Biguherîne
+ku:زووم: گونجاندن لەگەڵ بەرزی
 kw:Chwythva: Fytya an Hygher
 lt:Mastelis: pritaikyti aukštį
 lv:Tālummaiņa: Ietilpināt augstumā
@@ -142575,7 +142575,7 @@ ja:ズーム: ページに合わせる
 jv:Zoom: Pas Kaca
 ka:მასშტაბი: გვერდზე მორგება
 kr:확대/축소: 페이지에 맞춤
-ku:Zoom: Li Rûpelê Biguherîne
+ku:زووم: گونجاندنی لاپەڕە
 kw:Chwythva: Fytya an Folen
 lt:Mastelis: pritaikyti puslapį
 lv:Tālummaiņa: Ietilpināt lapu
@@ -142648,7 +142648,7 @@ ja:ズーム: ページと単一ページに合わせる
 jv:Zoom: Pas Kaca lan Kaca Tunggal
 ka:მასშტაბი: გვერდზე მორგება და ერთი გვერდი
 kr:확대/축소: 페이지에 맞춤 및 단일 페이지
-ku:Zoom: Li Rûpelê Biguherîne û Rûpelek Tenê
+ku:زووم: گونجاندن و پیشاندانی یەک لاپەڕە
 kw:Chwythva: Fytya an Folen ha Folen Unnik
 lt:Mastelis: pritaikyti puslapį ir vienas puslapis
 lv:Tālummaiņa: Ietilpināt lapu un viena lapa
@@ -142721,7 +142721,7 @@ ja:ズーム: ページまたは向きに応じた幅に合わせる
 jv:Zoom: Pas Kaca utawa Jembar miturut Orientasi
 ka:მასშტაბი: გვერდის ან სიგანის ორიენტაციაზე მორგება
 kr:확대/축소: 방향에 따라 페이지 또는 너비에 맞춤
-ku:Zoom: Li Rûpelê an Firehiyê li gor Hêlê Biguherîne
+ku:زووم: گونجاندنی لاپەڕە یان پانی بەپێی ئاراستە
 kw:Chwydha: Fytya Folen po Les dre Gowedheans
 lt:Mastelis: pritaikyti puslapį arba plotį pagal orientaciją
 lv:Tālummaiņa: Ietilpināt lapu vai platumu pēc orientācijas
@@ -142867,7 +142867,7 @@ ja:ズーム: 幅に合わせる
 jv:Zoom: Pas Jembar
 ka:მასშტაბი: სიგანეზე მორგება
 kr:확대/축소: 너비에 맞춤
-ku:Zoom: Li Firehiyê Biguherîne
+ku:زووم: گونجاندن لەگەڵ پانی
 kw:Chwydha: Fytya Les
 lt:Mastelis: pritaikyti plotį
 lv:Tālummaiņa: Ietilpināt platumā
@@ -143962,7 +143962,7 @@ ja:ドキュメント
 jv:dokumen
 ka:დოკუმენტი
 kr:문서
-ku:belge
+ku:بەڵگەنامە
 kw:skrif
 lt:dokumentas
 lv:dokuments
@@ -144778,7 +144778,7 @@ ja:開く
 jv:mbukak
 ka:გახსნა
 kr:열기
-ku:veke
+ku:کردنەوە
 kw:ygeri
 lt:atidaryti
 lv:atvērt

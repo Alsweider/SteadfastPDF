@@ -156,6 +156,7 @@ sp-rs:Pr&onađi...
 sq:&Gjej...
 th:ค้นหา (&D)...
 :Pa&ge...
+ku:چوون بۆ لاپەڕە (&G)...
 af:B&ladsy...
 bn:পৃষ্ঠা (&G)...
 bs:S&tranica...
@@ -1452,6 +1453,7 @@ uk:Скасувати (&U)
 uz:&Bekor qilish
 vn:&Hoàn tác
 :Abort installation
+ku:هەڵوەشاندنەوەی دامەزراندن
 am:Ընդհատել տեղադրումը
 de:Installation abbrechen
 my:Batalkan pemasangan
@@ -1703,6 +1705,7 @@ vn:Ở &cuối
 :Available buttons:
 de:Verfügbare Schaltflächen:
 :Back
+ku:بۆ دواوە
 de:Zurück
 sp-rs:Nazad
 :Brightness / Contrast
@@ -1779,6 +1782,7 @@ uk:Копіювати (&O)
 uz:&Nusxa olish
 vn:&Sao chép
 :Cannot update %s
+ku:ناتوانرێت %s نوێ بکرێتەوە
 am:Հնարավոր չէ թարմացնել %s
 de:%s kann nicht aktualisiert werden
 my:Tidak dapat mengemas kini %s
@@ -1827,6 +1831,7 @@ vn:&Chép địa chỉ liên kết
 :Corners
 de:Ecken
 :Couldn't render page %d
+ku:نەتوانرا لاپەڕەی %d پیشان بدرێت
 am:Չհաջողվեց ցուցադրել էջ %d-ը
 de:Seite %d konnte nicht angezeigt werden
 my:Tidak dapat memaparkan halaman %d
@@ -1913,9 +1918,11 @@ de:%d Anmerkungen löschen
 :Detect Skew
 de:Schieflage erkennen
 :Discard changes
+ku:فڕێدانی گۆڕانکارییەکان
 de:Änderungen verwerfen
 sp-rs:Odbaci izmene
 :Document colors follow theme
+ku:ڕەنگەکانی بەڵگەنامە شوێن ڕووکار دەکەون
 am:Փաստաթղթի գույները համապատասխանում են թեմային
 de:Dokumentfarben folgen dem Farbschema
 my:Warna dokumen mengikut tema
@@ -2044,10 +2051,12 @@ de:Windows-Einstellung verwenden
 :Font size
 de:Schriftgröße
 :Forward
+ku:بۆ پێشەوە
 de:Vorwärts
 :From
 de:Quelldatei
 :From:
+ku:لە:
 am:Որ լեզվից՝
 de:Von:
 my:Daripada bahasa:
@@ -2440,6 +2449,7 @@ de:Datei suchen...
 :Make Default
 de:Als Standard festlegen
 :Make Document Colors Follow Theme
+ku:گونجاندنی ڕەنگەکانی بەڵگەنامە لەگەڵ ڕووکار
 am:Փաստաթղթի գույները հարմարեցնել թեմային
 de:Dokumentfarben an das Farbschema anpassen
 my:Padankan warna dokumen dengan tema
@@ -2590,6 +2600,7 @@ de:Seite %s aus Favoriten entfernen
 :Remove page
 de:Seite entfernen
 :Rendering page %d...
+ku:لاپەڕەی %d پیشان دەدرێت...
 am:Արտապատկերվում է էջ %d-ը...
 de:Seite %d wird aufgebaut...
 my:Memaparkan halaman %d...
@@ -3103,6 +3114,7 @@ nl:Stop
 ro:Oprește
 sp-rs:Zaustavi
 :Text
+ku:دەق
 ca:Text
 ca-xv:Text
 cz:Text
@@ -3287,6 +3299,7 @@ de:Übersetzen
 my:Terjemah
 sp-rs:Prevedi
 :Translate with
+ku:وەرگێڕان بە
 am:Թարգմանել հետևյալով
 de:Übersetzen mit
 my:Terjemah dengan
@@ -3523,6 +3536,7 @@ tr:Seçimi Kopyala
 uz:Tanlanganni nusxa olish
 vn:Chép phần đã chọn
 :First Page
+ku:یەکەم لاپەڕە
 ar:أول صفحة
 az:Birinci səhifə
 bg:Първа страница
@@ -3554,6 +3568,7 @@ ta:முதல் பக்கம்
 tl:Unang pahina
 vn:Trang Đầu
 :Last Page
+ku:دوا لاپەڕە
 ar:آخر صفحة
 az:Sonuncu səhifə
 bg:Последна страница
@@ -3583,6 +3598,7 @@ ta:கடைசி பக்கம்
 tl:Huling pahina
 vn:Trang Cuối
 :Rotate Left
+ku:سووڕاندن بۆ چەپ
 ar:دوّر يسارا
 az:Sola çevir
 bg:Завърти наляво
@@ -3614,6 +3630,7 @@ sv:Rotera åt vänster
 ta:இடப்புறம் சுழற்று
 vn:Quay Trái
 :Rotate Right
+ku:سووڕاندن بۆ ڕاست
 ar:دوّر يمينا
 az:Sağa çevir
 bg:Завърти надясно
@@ -4301,11 +4318,13 @@ uz:&Tarixdan o‘chirish
 :Page Grid
 de:Seitenraster
 :Stop Reading
+ku:وەستاندنی خوێندنەوە
 am:Կանգնեցնել ընթերցումը
 de:Vorlesen beenden
 my:Hentikan bacaan
 sp-rs:Zaustavi čitanje
 :Start Reading from Top
+ku:دەستپێکردنی خوێندنەوە لە سەرەتاوە
 am:Սկսել կարդալ սկզբից
 de:Von oben vorlesen
 my:Mula membaca dari awal
@@ -4460,6 +4479,7 @@ uk:Більше не запитувати (&N)
 uz:&Boshqa so'ralmasin
 vn:&Không hỏi lại
 :Discard Changes
+ku:فڕێدانی گۆڕانکارییەکان
 am:Չեղարկել փոփոխությունները
 de:Änderungen verwerfen
 my:Buang perubahan
@@ -6902,6 +6922,7 @@ uk:Установити (&I)...
 uz:O'rnat&ish...
 vn:Cà&i đặt...
 :Restore Tab Group...
+ku:گەڕاندنەوەی گرووپی تابەکان...
 am:Վերականգնել ներդիրների խումբը...
 de:Tab-Gruppe wiederherstellen …
 my:Pulihkan kumpulan tab...
@@ -7974,6 +7995,7 @@ sp-rs:Prikaži sadržaj dokumenta...
 :Extract Pages...
 de:Seiten extrahieren …
 :Delete Pages from PDF...
+ku:سڕینەوەی لاپەڕەکان لە PDF...
 am:Ջնջել էջերը PDF-ից...
 de:Seiten aus PDF löschen …
 my:Padam halaman daripada PDF...
@@ -7982,6 +8004,7 @@ de:PDFs zusammenführen …
 :Make PDF from Images...
 de:PDF aus Bildern erstellen …
 :Extract Text from Document...
+ku:دەرهێنانی دەق لە بەڵگەنامە...
 am:Արտահանել տեքստը փաստաթղթից...
 de:Text aus Dokument extrahieren …
 my:Ekstrak teks daripada dokumen...
@@ -8092,6 +8115,7 @@ de:EPUB in PDF umwandeln …
 :Convert CAJ to PDF...
 de:CAJ in PDF umwandeln …
 :Show in Folder
+ku:پیشاندان لە بوخچەدا
 de:Im Ordner anzeigen
 sp-rs:Prikaži u folderu
 :In New Window
@@ -8177,13 +8201,16 @@ my:Sifat dokumen...
 :Duplicate
 de:Duplizieren
 :Change Tab Color...
+ku:گۆڕینی ڕەنگی تاب...
 am:Փոխել ներդիրի գույնը...
 de:Tabfarbe ändern …
 my:Ubah warna tab...
 sp-rs:Promeni boju kartice...
 :Close Tabs to the Right
+ku:داخستنی بازدەرەکانی لای ڕاست
 de:Tabs rechts schließen
 :Close Tabs to the Left
+ku:داخستنی بازدەرەکانی لای چەپ
 de:Tabs links schließen
 :Add Tab to New Group
 de:Tab einer neuen Gruppe hinzufügen
@@ -8217,6 +8244,7 @@ de:Kapitel ausklappen
 :Collapse Chapter
 de:Kapitel einklappen
 :Expand to Current Page
+ku:کردنەوە تا لاپەڕەی ئێستا
 am:Բացել մինչև ընթացիկ էջը
 de:Bis zur aktuellen Seite ausklappen
 my:Kembangkan hingga halaman semasa
@@ -8596,6 +8624,7 @@ am:Տեղադրված է «%s» տարբերակը, հասանելի է «%s» �
 de:Du hast Version „%s“. Version „%s“ ist verfügbar.\nMöchtest du die neue Version installieren?
 my:Anda menggunakan versi '%s' dan versi '%s' tersedia.\nAdakah anda mahu memasang versi baharu?
 :Open...
+ku:کردنەوە...
 af:Maak oop...
 de:Öffnen...
 sp-rs:Otvori...
@@ -8677,6 +8706,7 @@ vn:Cài Đặ&t...
 :Settings...
 de:Einstellungen...
 :Advanced Settings
+ku:ڕێکخستنە پێشکەوتووەکان
 am:Ընդլայնված կարգավորումներ
 de:Erweiterte Einstellungen
 my:Tetapan lanjutan
@@ -8753,6 +8783,7 @@ vn:Cài đặt nâng c&ao...
 :Filter settings
 de:Einstellungen filtern
 :Open Settings File
+ku:کردنەوەی پەڕگەی ڕێکخستنەکان
 am:Բացել կարգավորումների ֆայլը
 de:Einstellungsdatei öffnen
 my:Buka fail tetapan
@@ -9581,6 +9612,7 @@ de:PDF speichern
 :Save Changes
 de:Änderungen speichern
 :Save changes?
+ku:گۆڕانکارییەکان پاشەکەوت بکرێن؟
 am:Պահե՞լ փոփոխությունները։
 de:Änderungen speichern?
 my:Simpan perubahan?
@@ -9597,6 +9629,7 @@ de:Nicht gespeicherte Änderungen in „%s“
 my:Perubahan belum disimpan dalam '%s'
 sp-rs:Nesačuvane promene u '%s'
 :Save Changes to Existing PDF
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە PDFـی ئێستا
 de:Änderungen in der vorhandenen PDF speichern
 :&Save Changes to Existing PDF
 af:&Stoor wysigings na bestaande PDF
@@ -9668,6 +9701,7 @@ uk:Зберегти зміни в існуючий &PDF
 uz:&Mavjud PDF faylga o'zgarishlarni saqlash
 vn:&Lưu thay đổi vào PDF hiện có
 :Save Changes to a New PDF
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە PDFـێکی نوێ
 de:Änderungen in einer neuen PDF speichern
 :Save Changes to &New PDF...
 af:Stoor veranderinge aan &nuwe PDF...
@@ -9741,6 +9775,7 @@ vn:Lưu &thay đổi vào PDF mới...
 :Save to New File...
 de:In neuer Datei speichern...
 :Save Changes to %s
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە %s
 am:Պահել փոփոխությունները %s ֆայլում
 de:Änderungen in %s speichern
 my:Simpan perubahan pada %s
@@ -9818,10 +9853,12 @@ de:Auswahl drucken...
 :Search
 de:Suchen
 :Find...
+ku:گەڕان...
 de:Suchen...
 dk:Find...
 sp-rs:Pronađi...
 :Search Favorites
+ku:گەڕان لە دڵخوازەکان
 am:Որոնել ընտրյալներում
 de:Favoriten durchsuchen
 my:Cari dalam kegemaran
@@ -9901,6 +9938,7 @@ uk:Закладки (&B)
 uz:&Xatcho'plar
 vn:Chỉ &dấu sách
 :Custom Zoom
+ku:گەورەکردنی تایبەت
 de:Benutzerdefinierter Zoom
 sp-rs:Prilagođeno uveličanje
 :&Zoom to Selection
@@ -10004,6 +10042,7 @@ de:Gruppe umbenennen
 :Rename Group...
 de:Gruppe umbenennen...
 :Save Tab Group...
+ku:پاشەکەوتکردنی گرووپی تابەکان...
 am:Պահել ներդիրների խումբը...
 de:Tab-Gruppe speichern...
 my:Simpan kumpulan tab...
@@ -10231,6 +10270,7 @@ de:in neuem Tab öffnen
 :delete file
 de:Datei löschen
 :Open in a window
+ku:کردنەوە لە پەنجەرەیەکدا
 am:Բացել պատուհանում
 de:In einem Fenster öffnen
 my:Buka dalam tetingkap
@@ -18130,6 +18170,7 @@ uk:Пов’язати з обліковим записом SumatraPDF Web (&K).
 uz:SumatraPDF Web hisobini &ulash...
 vn:Liên &kết SumatraPDF Web...
 :Link
+ku:بەستەر
 am:Հղում
 br:Link
 bs:Link
@@ -26816,6 +26857,7 @@ sp-rs:&O programu...
 uz:&Haqida...
 vn:&Giới thiệu...
 :&Actual Size
+ku:قەبارەی ڕاستەقینە (&A)
 bn:প্রকৃত আকার (&A)
 bs:Stv&arna veličina
 ca-xv:&Mida real
@@ -27616,6 +27658,7 @@ mm:ရွေးချယ်စရာများကို ဖျောက်ရ�
 pa:ਵਿਕਲਪ ਲੁਕਾਓ (&O)
 sn:&Viga Sarudzo
 :Highlight
+ku:دیاریکردن بە ڕەنگ
 co:Mette in evidenza
 :Let Windows Desktop Search &search PDF documents
 af:Laat Windows Desktop &Search PDF-dokumente deursoek
@@ -27998,6 +28041,7 @@ am:%s չի աջակցվում
 my:%s tidak disokong
 sp-rs:%s nije podržano
 :(unsaved annotations)
+ku:(تێبینییە پاشەکەوت نەکراوەکان)
 am:(չպահված ծանոթագրություններ)
 my:(anotasi belum disimpan)
 :> Commands
@@ -28018,9 +28062,11 @@ sp-rs:AI ćaskanje sa dokumentom pomoću
 :Access denied
 my:Capaian ditolak
 :Advanced Settings...
+ku:ڕێکخستنە پێشکەوتووەکان...
 my:Tetapan lanjutan...
 sp-rs:Napredna podešavanja...
 :Annotations
+ku:تێبینییەکان
 sp-rs:Napomene
 :Antigravity chat
 cz:Chat s Antigravity
@@ -28047,15 +28093,19 @@ id:Ratakan PDF...
 jv:Ratakake PDF...
 my:Ratakan PDF...
 :Bookmarks: Collapse Same Level
+ku:نیشانەکان: داخستنی هەمان ئاست
 am:Էջանիշներ. ծալել նույն մակարդակը
 my:Penanda buku: Runtuhkan aras yang sama
 :Bookmarks: Expand to Level 1
+ku:نیشانەکان: کردنەوە تا ئاستی 1
 am:Էջանիշներ. բացել մինչև 1-ին մակարդակը
 my:Penanda buku: Kembangkan hingga aras 1
 :Bookmarks: Expand to Level 2
+ku:نیشانەکان: کردنەوە تا ئاستی 2
 am:Էջանիշներ. բացել մինչև 2-րդ մակարդակը
 my:Penanda buku: Kembangkan hingga aras 2
 :Bookmarks: Expand to Level 3
+ku:نیشانەکان: کردنەوە تا ئاستی 3
 am:Էջանիշներ. բացել մինչև 3-րդ մակարդակը
 my:Penanda buku: Kembangkan hingga aras 3
 :Camera Make:
@@ -28068,17 +28118,21 @@ my:Model kamera:
 am:Փոխել
 my:Ubah
 :Change Background Color
+ku:گۆڕینی ڕەنگی پاشبنەما
 am:Փոխել ֆոնի գույնը
 my:Ubah warna latar belakang
 :Change Background Color...
+ku:گۆڕینی ڕەنگی پاشبنەما...
 am:Փոխել ֆոնի գույնը...
 my:Ubah warna latar belakang...
 :Change Language...
+ku:گۆڕینی زمان...
 my:Tukar bahasa...
 :Change Scrollbar
 am:Փոխել ոլորման գոտին
 my:Ubah bar skrol
 :Change Tab Color
+ku:گۆڕینی ڕەنگی تاب
 am:Փոխել ներդիրի գույնը
 my:Ubah warna tab
 sp-rs:Promeni boju kartice
@@ -28109,8 +28163,10 @@ tl:Pakikipag-chat sa Claude
 :Clear History
 my:Kosongkan sejarah
 :Close Current Document
+ku:داخستنی بەڵگەنامەی ئێستا
 my:Tutup dokumen semasa
 :Close Document
+ku:داخستنی بەڵگەنامە
 my:Tutup dokumen
 :Codex chat
 am:Զրույց Codex-ի հետ
@@ -28128,11 +28184,13 @@ am:Կազմվում է տպիչների ցանկը
 my:Mengumpulkan senarai pencetak
 sp-rs:Prikupljanje liste štampača
 :Color Space:
+ku:بۆشایی ڕەنگ:
 am:Գունային տարածություն՝
 my:Ruang warna:
 sp-rs:Prostor boja:
 tl:Espasyo ng kulay:
 :Color:
+ku:ڕەنگ:
 sp-rs:Boja:
 :Command Palette
 mm:အမိန့်စာရင်း
@@ -28140,6 +28198,7 @@ sn:Rondedzero yemirairo
 sp-rs:Paleta komandi
 th:จานคำสั่ง
 :Comment:
+ku:لێدوان:
 am:Մեկնաբանություն՝
 my:Komen:
 sp-rs:Komentar:
@@ -28156,16 +28215,21 @@ am:Սեղմված բիթեր մեկ պիքսելի համար՝
 my:Bit termampat setiap piksel:
 sn:Mabhiti akatsindirwa papikiseri:
 :Continue Reading
+ku:بەردەوامبوون لە خوێندنەوە
 am:Շարունակել ընթերցումը
 my:Teruskan membaca
 :Copy Image
+ku:کۆپیکردنی وێنە
 my:Salin imej
 :Copy Link Target
+ku:کۆپیکردنی ئامانجی بەستەر
 my:Salin destinasi pautan
 :Copying %s: %s
+ku:کۆپیکردنی %s: %s
 am:Պատճենվում է %s՝ %s
 my:Menyalin %s: %s
 :Copying %s: %s / %s
+ku:کۆپیکردنی %s: %s / %s
 am:Պատճենվում է %s՝ %s / %s
 my:Menyalin %s: %s / %s
 :Couldn't create a temporary file
@@ -28176,53 +28240,71 @@ my:Tidak dapat memadamkan %s
 :Create .lnk Shortcut
 my:Cipta pintasan .lnk
 :Create Caret Annotation
+ku:دروستکردنی نیشانەی تێخستن
 my:Cipta anotasi tanda sisipan
 :Create Circle Annotation
+ku:دروستکردنی تێبینیی بازنەیی
 my:Cipta anotasi bulatan
 :Create File Attachment Annotation
+ku:دروستکردنی تێبینی هاوپێچکردنی پەڕگە
 my:Cipta anotasi lampiran fail
 :Create Free Text Annotation
+ku:دروستکردنی تێبینیی دەقی ئازاد
 my:Cipta anotasi teks bebas
 :Create Highlight Annotation
+ku:دروستکردنی تێبینیی دیاریکردن بە ڕەنگ
 my:Cipta anotasi serlahan
 :Create Ink Annotation
+ku:دروستکردنی تێبینیی دەستنووس
 my:Cipta anotasi dakwat
 sp-rs:Napravi napomenu mastilom
 :Create Line Annotation
+ku:دروستکردنی تێبینیی هێڵ
 my:Cipta anotasi garisan
 sp-rs:Napravi napomenu linijom
 :Create Link Annotation
+ku:دروستکردنی تێبینیی بەستەر
 my:Cipta anotasi pautan
 sp-rs:Napravi napomenu vezom
 :Create Polygon Annotation
+ku:دروستکردنی تێبینیی چەندگۆشە
 my:Cipta anotasi poligon
 sp-rs:Napravi napomenu poligonom
 :Create Polyline Annotation
+ku:دروستکردنی تێبینیی هێڵی چەندبەشی
 am:Ստեղծել բեկյալ գծի ծանոթագրություն
 my:Cipta anotasi garis bersambung
 sp-rs:Napravi polilinijsku napomenu
 :Create Popup Annotation
+ku:دروستکردنی تێبینیی پەنجەرەی سەرهەڵدەر
 my:Cipta anotasi timbul
 sp-rs:Napravi iskačuću napomenu
 :Create Redact Annotation
+ku:دروستکردنی نیشانەی شاردنەوە
 my:Cipta anotasi pemadaman maklumat
 sp-rs:Napravi napomenu za zacrnjivanje
 :Create Square Annotation
+ku:دروستکردنی تێبینیی چوارگۆشە
 my:Cipta anotasi segi empat sama
 sp-rs:Napravi napomenu kvadratom
 :Create Squiggly Annotation
+ku:دروستکردنی تێبینیی هێڵی شەپۆلاوی
 my:Cipta anotasi garis beralun
 sp-rs:Napravi talasastu napomenu
 :Create Stamp Annotation
+ku:دروستکردنی تێبینیی مۆر
 my:Cipta anotasi cap
 sp-rs:Napravi napomenu žigom
 :Create Strike Out Annotation
+ku:دروستکردنی تێبینیی هێڵ بەسەر دەقدا
 my:Cipta anotasi garis batal
 sp-rs:Napravi napomenu precrtavanjem
 :Create Text Annotation
+ku:دروستکردنی تێبینیی دەقی
 my:Cipta anotasi teks
 sp-rs:Napravi tekstualnu napomenu
 :Create Underline Annotation
+ku:دروستکردنی تێبینیی هێڵ بەژێر دەقدا
 my:Cipta anotasi garis bawah
 sp-rs:Napravi podvučenu napomenu
 :Crop Image
@@ -28238,6 +28320,7 @@ am:Ընթացիկ պատկերը (%d)՝
 my:Imej semasa (%d):
 sp-rs:Trenutna slika (%d):
 :Current Page (%d) Size:
+ku:قەبارەی لاپەڕەی ئێستا (%d):
 am:Ընթացիկ էջի (%d) չափը՝
 my:Saiz halaman semasa (%d):
 sp-rs:Veličina trenutne stranice (%d):
@@ -28291,11 +28374,14 @@ my:Padam fail cache
 :Delete Favorite
 my:Padam kegemaran
 :Delete File
+ku:سڕینەوەی پەڕگە
 my:Padam fail
 :Delete Pages
+ku:سڕینەوەی لاپەڕەکان
 am:Ջնջել էջերը
 my:Padam halaman
 :Delete Pages From PDF
+ku:سڕینەوەی لاپەڕەکان لە PDF
 am:Ջնջել էջերը PDF-ից
 my:Padam halaman daripada PDF
 :Deleted %d cached comic book files, %d failed.
@@ -28305,6 +28391,7 @@ my:%d fail komik dalam cache dipadamkan, %d gagal dipadamkan.
 am:Ջնջվել է կոմիքսների %d ֆայլ պահոցից։
 my:%d fail komik dalam cache dipadamkan.
 :Deleted files removed from history: %d
+ku:پەڕگە سڕاوەکان لە مێژوو لابران: %d
 am:Պատմությունից հեռացված ջնջված ֆայլերի քանակը՝ %d
 my:Fail terpadam yang dialih keluar daripada sejarah: %d
 :Dock to toolbar
@@ -28312,6 +28399,7 @@ am:Ամրացնել գործիքագոտուն
 my:Labuhkan pada bar alat
 sp-rs:Usidri u traku sa alatkama
 :Document
+ku:بەڵگەنامە
 am:Փաստաթուղթ
 ca:Document
 ca-xv:Document
@@ -28344,6 +28432,7 @@ my:Versi Exif:
 :Exit Application
 my:Keluar daripada aplikasi
 :Expand TOC to Current Page
+ku:کردنەوەی پێڕستی ناوەڕۆک تا لاپەڕەی ئێستا
 am:Բացել բովանդակության ցանկը մինչև ընթացիկ էջը
 my:Kembangkan isi kandungan hingga halaman semasa
 :Exposure Bias:
@@ -28366,15 +28455,18 @@ my:Luaskan pilihan satu perkataan ke kiri
 :Extend Selection One Word Right
 my:Luaskan pilihan satu perkataan ke kanan
 :Extract Pages
+ku:دەرهێنانی لاپەڕەکان
 am:Արտահանել էջերը
 my:Ekstrak halaman
 :Extract Pages From PDF
+ku:دەرهێنانی لاپەڕەکان لە PDF
 am:Արտահանել էջերը PDF-ից
 my:Ekstrak halaman daripada PDF
 :Extract Text
 am:Արտահանել տեքստը
 my:Ekstrak teks
 :Extract Text From Document
+ku:دەرهێنانی دەق لە بەڵگەنامە
 am:Արտահանել տեքստը փաստաթղթից
 my:Ekstrak teks daripada dokumen
 :F-Number:
@@ -28384,6 +28476,7 @@ my:Nombor F:
 th:ค่า F:
 tl:Bilang f:
 :Facing View
+ku:پیشاندانی دوو لاپەڕەی بەرامبەر
 my:Paparan halaman berhadapan
 :Failed to launch the AI CLI.
 am:Չհաջողվեց գործարկել ԱԲ-ի հրամանային միջերեսը։
@@ -28394,25 +28487,31 @@ am:Չհաջողվեց պահել «%s» ֆայլը. %s
 my:Gagal menyimpan '%s': %s
 sp-rs:Neuspelo čuvanje '%s': %s
 :File Attachment
+ku:پەڕگەی هاوپێچ
 sp-rs:Prilog datoteke
 :File Source:
+ku:سەرچاوەی پەڕگە:
 am:Ֆայլի աղբյուրը՝
 my:Sumber fail:
 sp-rs:Izvor fajla:
 :File Type:
 my:Jenis fail:
 :File path not available
+ku:ڕێڕەوی پەڕگە بەردەست نییە
 am:Ֆայլի ուղին հասանելի չէ
 my:Laluan fail tidak tersedia
 sp-rs:Putanja fajla nije dostupna
 :Files:
+ku:پەڕگەکان:
 am:Ֆայլեր՝
 my:Fail:
 sp-rs:Fajlovi:
 :Find Next Selection
+ku:دۆزینەوەی هاوتای دواتری دەقی هەڵبژێردراو
 my:Cari kemunculan seterusnya bagi teks yang dipilih
 sp-rs:Pronađi sledeći izbor
 :Find Previous Selection
+ku:دۆزینەوەی هاوتای پێشووی دەقی هەڵبژێردراو
 my:Cari kemunculan sebelumnya bagi teks yang dipilih
 sp-rs:Pronađi prethodni izbor
 :Find: Toggle Match Case
@@ -28423,13 +28522,16 @@ am:Որոնում. միացնել կամ անջատել ամբողջական բ�
 my:Cari: Aktifkan atau nyahaktifkan padanan seluruh perkataan
 sp-rs:Pronađi: Uključi/isključi podudaranje cele reči
 :First file in folder.
+ku:یەکەم پەڕگە لە بوخچەدا.
 am:Պանակի առաջին ֆայլը։
 my:Fail pertama dalam folder.
 :Fit Height
+ku:گونجاندن لەگەڵ بەرزی
 am:Հարմարեցնել ըստ բարձրության
 my:Muat ikut tinggi
 sp-rs:Prilagodi visini
 :Fit by Orientation
+ku:گونجاندن بەپێی ئاراستە
 am:Հարմարեցնել ըստ կողմնորոշման
 my:Muat ikut orientasi
 sp-rs:Prilagodi po orijentaciji
@@ -28474,6 +28576,7 @@ sp-rs:Preuzimanje informacija o fontu...
 am:Անցնել հաջորդ ընտրյալին
 my:Pergi ke kegemaran seterusnya
 :Go to Page...
+ku:چوون بۆ لاپەڕە...
 my:Pergi ke halaman...
 :Go to Previous Favorite
 am:Անցնել նախորդ ընտրյալին
@@ -28497,6 +28600,7 @@ my:Bantuan: Pintasan papan kekunci
 :Help: Manual
 my:Bantuan: Manual
 :Hide Annotations
+ku:شاردنەوەی تێبینییەکان
 my:Sembunyikan anotasi
 :Home
 my:Laman utama
@@ -28505,8 +28609,10 @@ tl:Simula
 am:ISO զգայունություն՝
 my:Kelajuan ISO:
 :Icon:
+ku:ئایکۆن:
 sp-rs:Ikona:
 :Image File Size:
+ku:قەبارەی پەڕگەی وێنە:
 am:Պատկերի ֆայլի չափը՝
 my:Saiz fail imej:
 sp-rs:Veličina datoteke slike:
@@ -28534,6 +28640,7 @@ sp-rs:Instaliraj i ponovo pokreni
 :Install for all users
 sp-rs:Instaliraj za sve korisnike
 :Invert Colors
+ku:پێچەوانەکردنەوەی ڕەنگەکان
 my:Songsangkan warna
 :Invoke Inverse Search
 my:Jalankan carian songsang
@@ -28541,21 +28648,25 @@ my:Jalankan carian songsang
 am:Հիմնաբառեր՝
 my:Kata kunci:
 :Last file in folder.
+ku:دوا پەڕگە لە بوخچەدا.
 am:Պանակի վերջին ֆայլը։
 my:Fail terakhir dalam folder.
 :Learn more
+ku:زیاتر فێربە
 am:Իմանալ ավելին
 my:Ketahui lebih lanjut
 :Light Source:
 am:Լույսի աղբյուրը՝
 my:Sumber cahaya:
 :List Printers...
+ku:لیستی چاپکەرەکان...
 am:Ցուցադրել տպիչների ցանկը...
 my:Senaraikan pencetak...
 sp-rs:Lista štampača...
 :Loading %s ...
 sp-rs:Učitavanje %s ...
 :Make Document Colors Follow Theme...
+ku:گونجاندنی ڕەنگەکانی بەڵگەنامە لەگەڵ ڕووکار...
 am:Փաստաթղթի գույները հարմարեցնել թեմային...
 my:Padankan warna dokumen dengan tema...
 sp-rs:Neka boje dokumenta prate temu...
@@ -28588,9 +28699,11 @@ sp-rs:Režim merenja:
 my:Alihkan fokus bingkai
 sp-rs:Premesti fokus okvira
 :Move Tab Left
+ku:گواستنەوەی تاب بۆ چەپ
 my:Alihkan tab ke kiri
 sp-rs:Premesti karticu levo
 :Move Tab Right
+ku:گواستنەوەی تاب بۆ ڕاست
 my:Alihkan tab ke kanan
 sp-rs:Premesti karticu desno
 :Movie
@@ -28613,8 +28726,10 @@ sp-rs:Napred
 :New Window
 my:Tetingkap baharu
 :New version available
+ku:وەشانێکی نوێ بەردەستە
 sp-rs:Nova verzija dostupna
 :Next Tab
+ku:تابی دواتر
 my:Tab seterusnya
 sp-rs:Sledeća kartica
 :No
@@ -28624,10 +28739,12 @@ sp-rs:Ne
 am:Պահոցում կոմիքսների ֆայլեր չկան։
 my:Tiada fail komik dalam cache.
 :No image in the clipboard
+ku:هیچ وێنەیەک لە کلیپبۆرددا نییە
 am:Սեղմատախտակում պատկեր չկա
 my:Tiada imej dalam papan klip
 sp-rs:Nema slike u klipbordu
 :No links on this page
+ku:هیچ بەستەرێک لەم لاپەڕەیەدا نییە
 am:Այս էջում հղումներ չկան
 my:Tiada pautan pada halaman ini
 :No text available to read aloud
@@ -28643,11 +28760,14 @@ my:Pemasang tidak sah
 am:Պատկերների քանակը՝
 my:Bilangan imej:
 :Open Embedded PDF
+ku:کردنەوەی PDFـی ناوخۆیی
 sp-rs:Otvori ugrađeni PDF
 :Open File...
+ku:کردنەوەی پەڕگە...
 my:Buka fail...
 sp-rs:Otvori datoteku...
 :Open Selected Document
+ku:کردنەوەی بەڵگەنامەی هەڵبژێردراو
 my:Buka dokumen yang dipilih
 sp-rs:Otvori izabrani dokument
 :Open in Adobe Acrobat
@@ -28667,15 +28787,18 @@ am:Այս գործառույթի համար հարկավոր է տեղադրել
 my:OpenAI Codex CLI mesti dipasang untuk menggunakan fungsi ini
 sp-rs:OpenAI Codex CLI mora biti instaliran za ovu funkcionalnost
 :Orientation:
+ku:ئاراستە:
 am:Կողմնորոշում՝
 fo:Lega:
 my:Orientasi:
 sp-rs:Orijentacija:
 :Overwrite
+ku:نووسینەوە بەسەردا
 am:Վերագրել
 my:Tulis ganti
 sp-rs:Prepiši
 :Page %u does not exist
+ku:لاپەڕەی %u بوونی نییە
 am:%u էջը գոյություն չունի
 my:Halaman %u tidak wujud
 sp-rs:Stranica %u ne postoji
@@ -28685,6 +28808,7 @@ jv:Jalur:
 my:Laluan:
 sp-rs:Putanja:
 :Pause Reading
+ku:وەستاندنی کاتی خوێندنەوە
 am:Ժամանակավորապես դադարեցնել ընթերցումը
 my:Jedakan bacaan
 sp-rs:Pauziraj čitanje
@@ -28703,6 +28827,7 @@ sp-rs:Piksel Y dimenzija:
 sn:Chimiro chine mativi mazhinji
 sp-rs:Poligon
 :Popup
+ku:پەنجەرەی سەرهەڵدەر
 am:Բացվող պատուհան
 fy-nl:Pop-up
 id:Jendela sembul
@@ -28730,12 +28855,15 @@ am:Սեղմեք ստեղների համակցությունը՝
 my:Tekan gabungan kekunci:
 sp-rs:Pritisnite kombinaciju tastera:
 :Previous Tab
+ku:تابی پێشوو
 my:Tab sebelumnya
 sp-rs:Prethodna kartica
 :Print Document...
+ku:چاپکردنی بەڵگەنامە...
 my:Cetak dokumen...
 sp-rs:Štampaj dokument...
 :Printer '%s' doesn't exist
+ku:چاپکەری '%s' بوونی نییە
 am:«%s» տպիչը գոյություն չունի
 my:Pencetak '%s' tidak wujud
 sp-rs:Štampač '%s' ne postoji
@@ -28764,9 +28892,11 @@ my:Daftarkan penapis Windows Search
 :Reload Document
 my:Muat semula dokumen
 :Remove
+ku:لابردن
 am:Հեռացնել
 my:Alih keluar
 :Rename File...
+ku:گۆڕینی ناوی پەڕگە...
 my:Namakan semula fail...
 :Reopen Last Closed
 my:Buka semula yang terakhir ditutup
@@ -28783,57 +28913,72 @@ mm:ရုပ်ထွက်ကြည်လင်ပြတ်သားမှု �
 my:Unit resolusi:
 sp-rs:Jedinica rezolucije:
 :Restore
+ku:گەڕاندنەوە
 am:Վերականգնել
 my:Pulihkan
 sp-rs:Vrati
 :Restore Tab Group
+ku:گەڕاندنەوەی گرووپی تابەکان
 am:Վերականգնել ներդիրների խումբը
 my:Pulihkan kumpulan tab
 sp-rs:Vrati grupu kartica
 :SVG documents
 sp-rs:SVG dokumenti
 :Save
+ku:پاشەکەوتکردن
 am:Պահել
 my:Simpan
 sp-rs:Sačuvaj
 :Save Attachment...
+ku:پاشەکەوتکردنی هاوپێچ...
 sp-rs:Sačuvaj prilog...
 :Save Embedded File...
+ku:پاشەکەوتکردنی پەڕگەی ناوخۆیی...
 sp-rs:Sačuvaj ugrađenu datoteku...
 :Save File As...
+ku:پاشەکەوتکردنی پەڕگە وەک...
 my:Simpan fail sebagai...
 sp-rs:Sačuvaj datoteku kao...
 :Save Image...
+ku:پاشەکەوتکردنی وێنە...
 am:Պահել պատկերը...
 my:Simpan imej...
 sp-rs:Sačuvaj sliku...
 :Save Tab Group
+ku:پاشەکەوتکردنی گرووپی تابەکان
 am:Պահել ներդիրների խումբը
 my:Simpan kumpulan tab
 :Save changes to %s
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە %s
 am:Պահել փոփոխությունները %s ֆայլում
 my:Simpan perubahan pada %s
 :Scene Type:
 am:Տեսարանի տեսակը՝
 my:Jenis pemandangan:
 :Screen
+ku:شاشە
 am:Էկրան
 my:Skrin
 sp-rs:Ekran
 tl:Iskrin
 :Scroll Down
+ku:خشاندن بۆ خوارەوە
 my:Skrol ke bawah
 sp-rs:Pomeri nadole
 :Scroll Left
+ku:خشاندن بۆ چەپ
 my:Skrol ke kiri
 sp-rs:Pomeri levo
 :Scroll Right
+ku:خشاندن بۆ ڕاست
 my:Skrol ke kanan
 sp-rs:Pomeri desno
 :Scroll Up
+ku:خشاندن بۆ سەرەوە
 my:Skrol ke atas
 sp-rs:Pomeri nagore
 :Search Bookmarks
+ku:گەڕان لە نیشانەکانی لاپەڕە
 am:Որոնել էջանիշներում
 my:Cari dalam penanda buku
 sp-rs:Pretraži obeleživače
@@ -28869,9 +29014,11 @@ am:Սահմանել էկրանի լուսանկարի ստեղները...
 my:Tetapkan kekunci pintas tangkapan skrin...
 sp-rs:Postavi prečicu za snimak ekrana...
 :Show Annotations
+ku:پیشاندانی تێبینییەکان
 my:Tunjukkan anotasi
 sp-rs:Prikaži napomene
 :Show Document Bookmarks...
+ku:پیشاندانی نیشانەکانی بەڵگەنامە...
 am:Ցուցադրել փաստաթղթի էջանիշները...
 my:Tunjukkan penanda buku dokumen...
 sp-rs:Prikaži obeleživače dokumenta...
@@ -28886,6 +29033,7 @@ sp-rs:Prikaži logove
 :Show in Toolbar
 my:Tunjukkan pada bar alat
 :Single Page View
+ku:پیشاندانی یەک لاپەڕە
 my:Paparan satu halaman
 :Smart Previous Tab
 am:Խելացի անցում նախորդ ներդիրին
@@ -28918,26 +29066,32 @@ my:Space untuk mod kekal
 am:Արագություն
 my:Kelajuan
 :Stamp
+ku:مۆر
 sn:Chitambi
 sp-rs:Pečat
 tl:Tatak
 :Start Auto-Scroll
+ku:دەستپێکردنی خشاندنی خۆکار
 am:Սկսել ինքնաշխատ ոլորումը
 dk:Start automatisk rulning
 my:Mulakan skrol automatik
 sp-rs:Pokreni automatsko pomeranje
 :Start Reading Selection
+ku:دەستپێکردنی خوێندنەوەی دەقی هەڵبژێردراو
 am:Սկսել կարդալ ընտրված հատվածը
 my:Mula membaca bahagian yang dipilih
 sp-rs:Počni čitanje izbora
 :Start Reading from Cursor Position
+ku:دەستپێکردنی خوێندنەوە لە شوێنی نیشاندەرەوە
 am:Սկսել կարդալ կուրսորի դիրքից
 my:Mula membaca dari kedudukan kursor
 sp-rs:Počni čitanje od pozicije kursora
 :Strike Out
+ku:هێڵ بەسەردا هێنان
 sp-rs:Precrtano
 tl:Guhitan sa gitna
 :Tab Groups
+ku:گرووپەکانی تاب
 am:Ներդիրների խմբեր
 my:Kumpulan tab
 sp-rs:Grupe kartica
@@ -28946,13 +29100,16 @@ am:Լուսանկարել էկրանը...
 my:Ambil tangkapan skrin...
 sp-rs:Napravi snimak ekrana...
 :Text Alignment:
+ku:ڕێکخستنی دەق:
 sp-rs:Poravnanje teksta:
 :Text Color:
+ku:ڕەنگی دەق:
 sp-rs:Boja teksta:
 :Text Font:
 my:Fon teks:
 sp-rs:Font teksta:
 :Text Size:
+ku:قەبارەی دەق:
 sp-rs:Veličina teksta:
 :The configured AI model is not available for your account.
 am:Կարգավորված ԱԲ մոդելը հասանելի չէ ձեր հաշվին։
@@ -28969,6 +29126,7 @@ am:Ընտրված ԱԲ-ի հրամանային միջերեսը տեղադրվա
 my:Antara muka baris perintah AI yang dipilih tidak dipasang.
 sp-rs:Izabrani AI CLI nije instaliran.
 :Toggle Bookmarks
+ku:پیشاندان یان شاردنەوەی نیشانەکان
 jv:Tampilake utawa delikake tetenger
 my:Tunjukkan atau sembunyikan penanda buku
 sp-rs:Prikaži/sakrij obeleživače
@@ -28979,6 +29137,7 @@ am:Ցուցադրել կամ թաքցնել պահոցի տվյալները
 my:Tunjukkan atau sembunyikan maklumat cache
 sp-rs:Prikaži/sakrij informacije o kešu
 :Toggle Continuous View
+ku:چالاک یان ناچالاککردنی پیشاندانی بەردەوام
 my:Togol paparan berterusan
 sp-rs:Prikaži/sakrij kontinualni pregled
 :Toggle Cursor Position
@@ -28992,6 +29151,7 @@ sp-rs:Uključi/isključi poboljšanje inženjerskih crteža
 my:Tunjukkan atau sembunyikan kegemaran
 sp-rs:Uključi/isključi omiljene
 :Toggle Fullscreen
+ku:چالاک یان ناچالاککردنی دۆخی پڕشاشە
 my:Togol skrin penuh
 sp-rs:Uključi/isključi ceo ekran
 :Toggle Inverse Search
@@ -29014,9 +29174,11 @@ am:Միացնել կամ անջատել PDF-ի նախադիտման գրանցա
 my:Togol pengelogan pratonton PDF
 sp-rs:Uključi/isključi PDF evidenciju pregleda
 :Toggle Page Info
+ku:پیشاندان یان شاردنەوەی زانیاریی لاپەڕە
 my:Tunjukkan atau sembunyikan maklumat halaman
 sp-rs:Uključi/isključi informacije o stranici
 :Toggle Preserve PDF Image Colors in Dark Mode
+ku:چالاک یان ناچالاککردنی پاراستنی ڕەنگی وێنەکانی PDF لە دۆخی تاریکدا
 am:Միացնել կամ անջատել մուգ ռեժիմում PDF-ի պատկերների գույների պահպանումը
 my:Togol pengekalan warna imej PDF dalam mod gelap
 sp-rs:Uključi/isključi očuvanje boja PDF slike u tamnom režimu
@@ -29025,17 +29187,20 @@ am:Ցուցադրել կամ թաքցնել արտապատկերման հերթ�
 my:Tunjukkan atau sembunyikan maklumat baris gilir pemaparan
 sp-rs:Uključi/isključi informacije o redu renderovanja
 :Toggle Show Annotations
+ku:پیشاندان یان شاردنەوەی تێبینییەکان
 my:Tunjukkan atau sembunyikan anotasi
 sp-rs:Prikaži/sakrij napomene
 :Toggle Show Images
 my:Tunjukkan atau sembunyikan imej
 :Toggle Show Links
+ku:پیشاندان یان شاردنەوەی بەستەرەکان
 my:Tunjukkan atau sembunyikan pautan
 sp-rs:Prikaži/sakrij veze
 :Toggle Toolbar
 my:Tunjukkan atau sembunyikan bar alat
 sp-rs:Prikaži/sakrij traku sa alatkama
 :Toggle Zoom
+ku:گۆڕینی ئاستی زووم
 my:Togol zum
 sp-rs:Promeni uvećanje
 :Translate Selection with Antigravity...
@@ -29056,6 +29221,7 @@ am:Թարգմանել ընտրված հատվածը OpenAI Codex-ի միջոցո
 my:Terjemah pilihan dengan OpenAI Codex...
 sp-rs:Prevedi izbor pomoću OpenAI Codex...
 :Translate Selection...
+ku:وەرگێڕانی دەقی هەڵبژێردراو...
 am:Թարգմանել ընտրված հատվածը...
 my:Terjemah pilihan...
 sp-rs:Prevedi izbor...
@@ -29093,6 +29259,7 @@ tl:Trap Net
 uk:Сітка трепінгу
 uz:Ranglarni ustma-ust bosish to‘ri
 :Underline
+ku:هێڵ بەژێردا هێنان
 sp-rs:Podvučeno
 tl:Salungguhitan
 :Unknown
@@ -29106,10 +29273,12 @@ my:Nyahdaftar pengendali pratonton Windows
 am:Չեղարկել Windows-ի որոնման զտիչի գրանցումը
 my:Nyahdaftar penapis Windows Search
 :User Comment:
+ku:لێدوانی بەکارهێنەر:
 am:Օգտվողի մեկնաբանությունը՝
 my:Komen pengguna:
 sp-rs:Korisnički komentar:
 :View: Presentation Mode
+ku:پیشاندان: دۆخی پێشکەشکردن
 my:Paparan: Mod pembentangan
 sp-rs:Prikaz: Režim prezentacije
 :Voice
@@ -29133,6 +29302,7 @@ sp-rs:YCbCr pozicioniranje:
 :Yes
 sp-rs:Da
 :Zoom: 100%
+ku:زووم: 100%
 ca:Zoom: 100%
 ca-xv:Zoom: 100%
 dk:Zoom: 100%
@@ -29150,6 +29320,7 @@ sv:Zoom: 100%
 tl:Pag-zoom: 100%
 vn:Thu phóng: 100%
 :Zoom: 12.5%
+ku:زووم: 12.5%
 es:Zoom: 12,5%
 fa:بزرگ‌نمایی: ۱۲.۵%
 my:Zum: 12.5%
@@ -29157,6 +29328,7 @@ sp-rs:Zum: 12,5%
 tl:Pag-zoom: 12.5%
 vn:Thu phóng: 12,5%
 :Zoom: 125%
+ku:زووم: 125%
 ca:Zoom: 125%
 ca-xv:Zoom: 125%
 dk:Zoom: 125%
@@ -29174,6 +29346,7 @@ sv:Zoom: 125%
 tl:Pag-zoom: 125%
 vn:Thu phóng: 125%
 :Zoom: 150%
+ku:زووم: 150%
 ca:Zoom: 150%
 ca-xv:Zoom: 150%
 dk:Zoom: 150%
@@ -29191,6 +29364,7 @@ sv:Zoom: 150%
 tl:Pag-zoom: 150%
 vn:Thu phóng: 150%
 :Zoom: 1600%
+ku:زووم: 1600%
 ca:Zoom: 1600%
 ca-xv:Zoom: 1600%
 dk:Zoom: 1600%
@@ -29208,6 +29382,7 @@ sv:Zoom: 1600%
 tl:Pag-zoom: 1600%
 vn:Thu phóng: 1600%
 :Zoom: 200%
+ku:زووم: 200%
 ca:Zoom: 200%
 ca-xv:Zoom: 200%
 dk:Zoom: 200%
@@ -29224,6 +29399,7 @@ sv:Zoom: 200%
 tl:Pag-zoom: 200%
 vn:Thu phóng: 200%
 :Zoom: 25%
+ku:زووم: 25%
 ca:Zoom: 25%
 ca-xv:Zoom: 25%
 dk:Zoom: 25%
@@ -29239,6 +29415,7 @@ ro:Zoom: 25%
 sv:Zoom: 25%
 tl:Pag-zoom: 25%
 :Zoom: 3200%
+ku:زووم: 3200%
 ca:Zoom: 3200%
 ca-xv:Zoom: 3200%
 dk:Zoom: 3200%
@@ -29254,6 +29431,7 @@ ro:Zoom: 3200%
 sv:Zoom: 3200%
 tl:Pag-zoom: 3200%
 :Zoom: 400%
+ku:زووم: 400%
 ca:Zoom: 400%
 ca-xv:Zoom: 400%
 dk:Zoom: 400%
@@ -29269,6 +29447,7 @@ ro:Zoom: 400%
 sv:Zoom: 400%
 tl:Pag-zoom: 400%
 :Zoom: 50%
+ku:زووم: 50%
 ca:Zoom: 50%
 ca-xv:Zoom: 50%
 dk:Zoom: 50%
@@ -29285,6 +29464,7 @@ ro:Zoom: 50%
 sv:Zoom: 50%
 tl:Pag-zoom: 50%
 :Zoom: 6400%
+ku:زووم: 6400%
 ca:Zoom: 6400%
 ca-xv:Zoom: 6400%
 dk:Zoom: 6400%
@@ -29301,6 +29481,7 @@ ro:Zoom: 6400%
 sv:Zoom: 6400%
 tl:Pag-zoom: 6400%
 :Zoom: 8.33%
+ku:زووم: 8.33%
 es:Zoom: 8,33%
 fa:بزرگ‌نمایی: ۸.۳۳%
 fy-nl:Zoom: 8,33%
@@ -29308,6 +29489,7 @@ jv:Zum: 8,33%
 my:Zum: 8.33%
 tl:Pag-zoom: 8.33%
 :Zoom: 800%
+ku:زووم: 800%
 ca:Zoom: 800%
 ca-xv:Zoom: 800%
 dk:Zoom: 800%
@@ -29324,26 +29506,34 @@ ro:Zoom: 800%
 sv:Zoom: 800%
 tl:Pag-zoom: 800%
 :Zoom: Actual Size
+ku:زووم: قەبارەی ڕاستەقینە
 my:Zum: Saiz sebenar
 :Zoom: Custom...
+ku:زووم: ئاستی دڵخواز...
 my:Zum: Tersuai...
 tl:Pag-zoom: Pasadya...
 :Zoom: Fit Content
+ku:زووم: گونجاندن لەگەڵ ناوەڕۆک
 my:Zum: Muat ikut kandungan
 :Zoom: Fit Height
+ku:زووم: گونجاندن لەگەڵ بەرزی
 am:Մասշտաբ. հարմարեցնել ըստ բարձրության
 my:Zum: Muat ikut tinggi
 :Zoom: Fit Page
+ku:زووم: گونجاندنی لاپەڕە
 my:Zum: Muat halaman
 sp-rs:Zum: Prilagodi stranicu
 :Zoom: Fit Page and Single Page
+ku:زووم: گونجاندن و پیشاندانی یەک لاپەڕە
 my:Zum: Muat halaman dan papar satu halaman
 sp-rs:Zum: Prilagodi stranicu i pojedinačna stranica
 :Zoom: Fit Page or Width by Orientation
+ku:زووم: گونجاندنی لاپەڕە یان پانی بەپێی ئاراستە
 am:Մասշտաբ. հարմարեցնել ըստ էջի կամ լայնության՝ կախված կողմնորոշումից
 my:Zum: Muat halaman atau lebar mengikut orientasi
 sp-rs:Zum: Prilagodi stranicu ili širinu po orijentaciji
 :Zoom: Fit Width
+ku:زووم: گونجاندن لەگەڵ پانی
 my:Zum: Muat ikut lebar
 sp-rs:Zum: Prilagodi širinu
 :Zoom: To Selection
@@ -29351,6 +29541,7 @@ my:Zum: Zum ke pilihan
 :browse
 my:semak imbas
 :document
+ku:بەڵگەنامە
 am:փաստաթուղթ
 ca:document
 ca-xv:document
@@ -29365,6 +29556,7 @@ my:dalam dokumen
 nl:in document
 sp-rs:u dokumentu
 :open
+ku:کردنەوە
 am:բացել
 my:buka
 :Check For Updates
@@ -31376,6 +31568,7 @@ sn:Shava
 :Calibrate
 sn:Gadzirisa kuyerwa
 :Caret
+ku:نیشانەی تێخستن
 bn:সন্নিবেশ চিহ্ন
 et:Kursor
 fi:Kohdistin
@@ -31625,6 +31818,7 @@ sn:Mhando yemavara:
 sp-rs:Font:
 tl:Font:
 :Free Text
+ku:دەقی ئازاد
 tl:Malayang teksto
 :Grey
 sn:Pfumbu
@@ -31677,6 +31871,7 @@ mm:ကောင်းပြီ
 jv:Kepekatan
 tl:Antas ng pagkakubli
 :Opacity:
+ku:ڕوونی:
 jv:Kepekatan:
 :Open in Foxit Reader
 af:Maak oop in Foxit Reader
@@ -31700,6 +31895,7 @@ jv:Persegi panjang:
 sn:Rekutengiri:
 tl:Parihaba:
 :Selection
+ku:هەڵبژاردن
 tl:Napili
 :Separator
 dk:Skillelinje
@@ -31716,6 +31912,7 @@ my:Tab seterusnya pintar
 :Smart Overlay
 sn:Chifukidziro chakangwara
 :Squiggly
+ku:هێڵی شەپۆلاوی
 jv:Garis ombak
 sn:Mutsetse wakaita semafungu
 tl:Alun-along guhit
@@ -31897,3 +32094,33 @@ fy-nl:millimeters
 nl:millimeters
 :points
 fr:points
+:Background Color:
+ku:ڕەنگی پاشبنەما:
+:Interior Color:
+ku:ڕەنگی ناوەوە:
+:Line End:
+ku:کۆتایی هێڵ:
+:Line Start:
+ku:سەرەتای هێڵ:
+:Close All Tabs
+ku:داخستنی هەموو تابەکان
+:Close Other Tabs
+ku:داخستنی تابەکانی تر
+:Copy File Path
+ku:کۆپیکردنی ڕێڕەوی پەڕگە
+:Open Attachment
+ku:کردنەوەی هاوپێچ
+:Save changes to a new PDF
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە PDFـێکی نوێ
+:Save changes to existing PDF
+ku:پاشەکەوتکردنی گۆڕانکارییەکان لە PDFـی ئێستا
+:Saved annotations to '%s'
+ku:تێبینییەکان لە '%s' پاشەکەوت کران
+:Copy To Clipboard
+ku:کۆپیکردن بۆ کلیپبۆرد
+:Delete Annotation
+ku:سڕینەوەی تێبینی
+:Administrator access is required. Restart elevated?
+mm:စီမံခန့်ခွဲသူ ဝင်ခွင့် လိုအပ်ပါသည်။ မြှင့်တင်ပြီး ပြန်စတင်မလား။
+:Certify: form filling and signing allowed
+mm:အတည်ပြုခြင်း - ပုံစံဖြည့်သွင်းခြင်းနှင့် လက်မှတ်ထိုးခြင်းကို ခွင့်ပြုသည်
