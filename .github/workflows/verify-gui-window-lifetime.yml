@@ -1,0 +1,43 @@
+name: Verify grouped UI lifetime and visibility fixes
+on:
+  push:
+    branches: [verify/gui-window-lifetime]
+permissions:
+  contents: read
+jobs:
+  classic:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c1275c9ed66a9b505e4c4dffcca05938830fe3b9
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Confirm source revision
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = c1275c9ed66a9b505e4c4dffcca05938830fe3b9
+      - name: Build Classic debug ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Unit tests including hidden-parent visibility
+        run: .\out\dbg64_asan\SumatraPDF-static.exe -unit-tests -for-ai
+      - name: Verify Advanced Settings, DDE and menu layout
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts issue-6137-adv-settings,adv-settings-home-reload,dde-reuse-empty-window,issue-6736
+  ng:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c1275c9ed66a9b505e4c4dffcca05938830fe3b9
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Confirm source revision
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = c1275c9ed66a9b505e4c4dffcca05938830fe3b9
+      - name: Build NG debug
+        run: bun cmd/ng-build.ts -dbg SumatraPDF
+      - name: Verify native dialogs and settings
+        run: bun tests/run-github-ci.ts ng-dialog-second-window,ng-dialog-keys-other-window,dialog-owner-closed,adv-settings-enter -ng
