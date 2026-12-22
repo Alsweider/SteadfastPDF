@@ -31897,3 +31897,7 @@ fy-nl:millimeters
 nl:millimeters
 :points
 fr:points
+:Administrator access is required. Restart elevated?
+mm:စီမံခန့်ခွဲသူ ဝင်ခွင့် လိုအပ်ပါသည်။ မြှင့်တင်ပြီး ပြန်စတင်မလား။
+:Certify: form filling and signing allowed
+mm:အတည်ပြုခြင်း - ပုံစံဖြည့်သွင်းခြင်းနှင့် လက်မှတ်ထိုးခြင်းကို ခွင့်ပြုသည်

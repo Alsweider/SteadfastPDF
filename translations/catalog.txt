@@ -17093,7 +17093,7 @@ lt:Reikalinga administratoriaus prieiga. Paleisti iš naujo su išplėstinėmis 
 lv:Nepieciešama administratora piekļuve. Restartēt ar paaugstinātām tiesībām?
 mk:Потребен е администраторски пристап. Да се рестартира со повисоки привилегии?
 ml:അഡ്മിനിസ്ട്രേറ്റർ ആക്‌സസ് ആവശ്യമാണ്. ഉയർത്തി പുനരാരംഭിക്കണോ?
-mm:စီမံခန့်ခွဲသူ ဝင်ခွင့် လိုအပ်ပါသည်။ မြှင့်တင်ပြီး ပునः စတင်မလား။
+mm:စီမံခန့်ခွဲသူ ဝင်ခွင့် လိုအပ်ပါသည်။ မြှင့်တင်ပြီး ပြန်စတင်မလား။
 my:Akses pentadbir diperlukan. Mulakan semula dengan kebenaran tinggi?
 ne:प्रशासक पहुँच आवश्यक छ। उच्च अधिकारसहित पुनः सुरु गर्ने हो?
 nl:Beheerderstoegang is vereist. Opnieuw opstarten met verhoogde rechten?
@@ -25206,7 +25206,7 @@ lt:Sertifikuoti: leidžiama formų pildymas ir pasirašymas
 lv:Sertificēt: atļauta veidlapu aizpildīšana un parakstīšana
 mk:Сертифицирај: пополнување и потпишување на формулари е дозволено
 ml:സാക്ഷ്യപ്പെടുത്തുക: ഫോം പൂരിപ്പിക്കലും ഒപ്പിടലും അനുവദനീയമാണ്
-mm:အတည်ပြုခြင်း - ပုံစံဖြည့်သွင်းခြင်းနှင့် လက်မှတ်ထိုးခြင်းကို ခ允許
+mm:အတည်ပြုခြင်း - ပုံစံဖြည့်သွင်းခြင်းနှင့် လက်မှတ်ထိုးခြင်းကို ခွင့်ပြုသည်
 my:Pensijilan: pengisian borang dan tandatangan dibenarkan
 ne:प्रमाणित: फारम भर्ने र हस्ताक्षर गर्न अनुमति छ
 nl:Certificeren: formulier invullen en ondertekenen toegestaan
