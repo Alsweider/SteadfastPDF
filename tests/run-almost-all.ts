@@ -548,6 +548,7 @@ import { testit as endSessionSaves } from "./end-session-saves.ts";
 import { testit as settingsBackupRecovery } from "./settings-backup-recovery.ts";
 import { testit as settingsRecoveryDialog } from "./settings-recovery-dialog.ts";
 import { testit as issue6721 } from "./issue-6721.ts";
+import { testit as issue6705 } from "./issue-6705.ts";
 import { testit as findF4Shortcut } from "./find-f4-shortcut.ts";
 import { testit as issue6706 } from "./issue-6706.ts";
 import { testit as sidebarHideDropsFocus } from "./sidebar-hide-drops-focus.ts";
@@ -1322,6 +1323,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["settings-backup-recovery", settingsBackupRecovery],
   ["settings-recovery-dialog", settingsRecoveryDialog],
   ["issue-6721", issue6721],
+  ["issue-6705", issue6705],
   ["find-f4-shortcut", findF4Shortcut],
   ["issue-6706", issue6706],
   ["sidebar-hide-drops-focus", sidebarHideDropsFocus],
