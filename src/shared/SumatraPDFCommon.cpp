@@ -3392,8 +3392,11 @@ void UndoRedoInTab(WindowTab* tab, bool redo) {
         return;
     }
 
-    // an in-flight placement or drag would write to what we are about to undo
-    CancelAnnotationPlacement(win);
+    // an in-flight placement or drag would write to what we are about to undo.
+    // Between drags the eraser has nothing in flight: it stays on until Esc
+    if (!IsPlacingEraser(win) || win->annotPlacement.erasing) {
+        CancelAnnotationPlacement(win);
+    }
     CancelDrag(win);
     SetSelectedAnnotation(tab, nullptr);
     if (gRenderCache) {
