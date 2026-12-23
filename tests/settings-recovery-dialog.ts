@@ -54,7 +54,7 @@ async function quit(proc: Bun.Subprocess) {
   assert(frame, "Reader frame missing");
   sendCommand(frame, cmdId("CmdExit"));
   assert(await waitForExit(proc), "Reader did not quit");
-  assert.equal(proc.exitCode, 0);
+  assert.equal(proc.exitCode, 0, "Ordinary reader exit must succeed");
 }
 
 export async function testit(): Promise<void> {
@@ -104,7 +104,7 @@ export async function testit(): Promise<void> {
   try {
     await click(proc, ["Restore"]);
     assert(await waitForExit(proc), "Restoration should close the reader");
-    assert.equal(proc.exitCode, 0);
+    assert.equal(proc.exitCode, 0, "Recovery must close the reader successfully");
     assert.deepEqual(readFileSync(settingsPath(busyDir)), Buffer.from(snapshot), "Recovered bytes must be exact");
     assert(!existsSync(recoveryPath(busyDir)), "Verified restoration should resolve recovery");
     const backup = readFileSync(settingsPath(busyDir) + ".bak", "utf8");

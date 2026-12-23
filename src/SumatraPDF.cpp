@@ -18528,12 +18528,16 @@ ContinueOpenWindow:
         len(flags.controlPipeName) == 0 && len(gWindows) > 0) {
         OfferSettingsRecovery(gWindows[0]);
         if (len(gWindows) == 0) {
-            goto Exit;
+            // The normal close path ran before the message loop was entered.
+            // Treat the requested shutdown as normal and run its usual cleanup.
+            exitCode = 0;
+            goto ExitAfterMessageLoop;
         }
     }
 
     LogStartupTime(StrL("message-loop-enter"));
     exitCode = RunMessageLoop();
+ExitAfterMessageLoop:
     StopUiHangDetector();
     SafeCloseHandle(&hMutex);
     CleanUpThumbnailCache();
