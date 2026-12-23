@@ -27,6 +27,7 @@ test("the packaged catalog keeps the three previously confused language variants
   const unexpected = [
     ["am", /\p{Script=Ethiopic}/u], // Armenian
     ["my", /\p{Script=Myanmar}/u], // Malay
+    ["jv", /\p{Script=Javanese}/u], // Latin-script Javanese catalogue
     ["sp-rs", /\p{Script=Cyrillic}/u], // Serbian (Latin)
   ] as const;
   for (const [locale, script] of unexpected) {
@@ -131,4 +132,22 @@ test("settings recovery has complete localized instructions without upstream reb
       if (script) expect(script.test(value.replaceAll("SteadfastPDF", "")), label).toBe(true);
     }
   }
+});
+
+test("active Sorani strings use the intended script while preserving Latin product names", async () => {
+  const { extractStringsToTranslate } = await import("../trans-dl");
+  const file = Bun.file(new URL("../../translations/catalog.txt", import.meta.url));
+  const { entries } = readCatalog(await file.text());
+  const errors: string[] = [];
+  for (const key of extractStringsToTranslate()) {
+    const translation = entries.get(key)?.get("ku") ?? "";
+    // Both reader brand names are valid before/after BrandTr substitution.
+    const normalize = (s: string) => s.replaceAll("&", "").replace(/SumatraPDF|SteadfastPDF/gi, "readerbrand");
+    const source = normalize(key).toLowerCase();
+    const text = normalize(translation);
+    const mixed = /(?:^|\s)[a-z]\p{Script=Arabic}/iu.test(text);
+    const unexpectedLatin = (text.match(/\p{Script=Latin}{2,}/gu) ?? []).some((word) => !source.includes(word.toLowerCase()));
+    if (mixed || unexpectedLatin) errors.push(key);
+  }
+  expect(errors.length, errors.slice(0, 10).join(", ")).toBe(0);
 });
