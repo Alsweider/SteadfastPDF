@@ -220,6 +220,39 @@ static Str PromptMnemonic(Str label) {
 
 // MessageBoxW(owner, text, caption, flags); onResult gets its return value.
 // The text is the content, not the bigger main instruction, as in a message box.
+// Recovery has three explicit choices. WindowPrompt also provides its own
+// fallback UI on platforms without a system task dialog; closing or pressing
+// Escape always leaves the recovery copy alone.
+void ShowSettingsRecoveryChoice(MainWindow* win, FILETIME time, Func1<int> onChoice) {
+    if (!IsMainWindowValidAndNotClosing(win)) {
+        onChoice.Call(MbRetCancel);
+        return;
+    }
+    auto* p = new NativePrompt();
+    p->win = win;
+    p->onResult = onChoice;
+    p->unanswered = MbRetCancel;
+    NativePromptAdd(p, gp::PromptButton::New(ToGpui(Tr("Restore"))), MbRetYes);
+    NativePromptAdd(p, gp::PromptButton::Cancel(ToGpui(Tr("Decide later"))), MbRetCancel);
+    NativePromptAdd(p, gp::PromptButton::New(ToGpui(Tr("Discard recovery"))), MbRetNo);
+    NativePromptShow(p, gp::PromptLevel::Info, {}, SettingsRecoveryPromptText(time), Tr("Settings recovery"), 1);
+}
+
+void ConfirmDiscardSettingsRecovery(MainWindow* win, Func1<int> onChoice) {
+    if (!IsMainWindowValidAndNotClosing(win)) {
+        onChoice.Call(MbRetCancel);
+        return;
+    }
+    auto* p = new NativePrompt();
+    p->win = win;
+    p->onResult = onChoice;
+    p->unanswered = MbRetCancel;
+    NativePromptAdd(p, gp::PromptButton::New(ToGpui(Tr("Discard recovery"))), MbRetYes);
+    NativePromptAdd(p, gp::PromptButton::Cancel(ToGpui(Tr("Cancel"))), MbRetCancel);
+    NativePromptShow(p, gp::PromptLevel::Warning, {},
+                     Tr("Discard the protected settings backup? This cannot be undone."), Tr("Settings recovery"), 1);
+}
+
 static void NativeMsgBox(MainWindow* win, Str text, Str caption, uint flags, Str okText, Str cancelText,
                          Func1<int> onResult) {
     auto* p = new NativePrompt();

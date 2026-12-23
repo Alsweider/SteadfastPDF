@@ -5191,9 +5191,18 @@ void UpdateFixedPageScrollbarsVisibility() {
     RerenderFixedPage();
 }
 
-static void OnMenuExit() {
+static void OnMenuExit(bool restoreRecovery = false, FILETIME expectedRecovery = {}) {
     if (gPluginMode) {
         return;
+    }
+
+    if (restoreRecovery) {
+        SettingsRecoveryResult result = CheckSettingsRecoveryExclusive();
+        if (result != SettingsRecoveryResult::Ok) {
+            HWND owner = len(gWindows) > 0 ? gWindows[0]->hwndFrame : nullptr;
+            MsgBox(owner, SettingsRecoveryErrorMessage(result), Tr("Settings recovery"), MB_OK | MB_ICONWARNING);
+            return;
+        }
     }
 
     for (MainWindow* win : gWindows) {
@@ -5222,6 +5231,51 @@ static void OnMenuExit() {
     // saving its settings
     if (len(gWindows) > 0) {
         gDontSaveSettings = false;
+    } else if (restoreRecovery) {
+        SettingsRecoveryResult result = ResolveSettingsRecovery(true, expectedRecovery);
+        if (result != SettingsRecoveryResult::Ok) {
+            MsgBox(nullptr, SettingsRecoveryErrorMessage(result), Tr("Settings recovery"), MB_OK | MB_ICONWARNING);
+        }
+    }
+}
+
+static void OfferSettingsRecovery(MainWindow* win) {
+    if (!CanOfferSettingsRecovery()) {
+        return;
+    }
+    FILETIME time = SettingsRecoveryTime();
+    TempStr text = SettingsRecoveryPromptText(time);
+    TASKDIALOG_BUTTON buttons[] = {
+        {IDYES, CWStrTemp(Tr("Restore"))},
+        {IDCANCEL, CWStrTemp(Tr("Decide later"))},
+        {IDNO, CWStrTemp(Tr("Discard recovery"))},
+    };
+    TASKDIALOGCONFIG cfg{};
+    cfg.cbSize = sizeof(cfg);
+    cfg.hwndParent = win->hwndFrame;
+    cfg.pszWindowTitle = CWStrTemp(Tr("Settings recovery"));
+    cfg.pszContent = CWStrTemp(text);
+    cfg.pszMainIcon = TD_INFORMATION_ICON;
+    cfg.dwFlags = (TASKDIALOG_FLAGS)(TDF_ALLOW_DIALOG_CANCELLATION | TDF_POSITION_RELATIVE_TO_WINDOW |
+                                     (trans::IsCurrLangRtl() ? TDF_RTL_LAYOUT : 0));
+    cfg.cButtons = dimof(buttons);
+    cfg.pButtons = buttons;
+    cfg.nDefaultButton = IDCANCEL;
+    int choice = IDCANCEL;
+    if (TaskDialogIndirect(&cfg, &choice, nullptr, nullptr) != S_OK) {
+        return;
+    }
+    if (choice == IDYES) {
+        OnMenuExit(true, time);
+    } else if (choice == IDNO) {
+        Str title = Tr("Settings recovery");
+        Str confirm = Tr("Discard the protected settings backup? This cannot be undone.");
+        if (MsgBox(win->hwndFrame, confirm, title, MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES) {
+            SettingsRecoveryResult result = ResolveSettingsRecovery(false, time);
+            if (result != SettingsRecoveryResult::Ok) {
+                MsgBox(win->hwndFrame, SettingsRecoveryErrorMessage(result), title, MB_OK | MB_ICONWARNING);
+            }
+        }
     }
 }
 
@@ -18467,6 +18521,14 @@ ContinueOpenWindow:
         bool detectInPreview = gIsPreReleaseBuild && gSettings->debugDetectBlockedUI;
         if (gIsDebugBuild || detectInPreview) {
             StartUiHangDetector(detectInPreview ? GetLogFilePathTemp() : Str{});
+        }
+    }
+
+    if (!gPluginMode && !flags.quickLook && !flags.configureRestrictedUse && !flags.stressTestPath &&
+        !flags.controlPipeName && len(gWindows) > 0) {
+        OfferSettingsRecovery(gWindows[0]);
+        if (len(gWindows) == 0) {
+            goto Exit;
         }
     }
 

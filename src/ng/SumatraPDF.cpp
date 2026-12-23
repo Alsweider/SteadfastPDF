@@ -4781,12 +4781,14 @@ void CloseWindow(MainWindow* win, bool quitIfLast) {
 enum class ExitAction : u8 {
     Quit,
     InstallPortable,
+    RestoreSettings,
 };
 
 struct PendingExit {
     Vec<WindowTab*> tabs;
     int tabIdx = 0;
     ExitAction action = ExitAction::Quit;
+    FILETIME expectedRecovery{};
 };
 
 static void FinishExit(PendingExit* p) {
@@ -4810,6 +4812,17 @@ static void FinishExit(PendingExit* p) {
         return;
     }
 #endif
+    if (p->action == ExitAction::RestoreSettings) {
+        SettingsRecoveryResult result = ResolveSettingsRecovery(true, p->expectedRecovery);
+        if (result != SettingsRecoveryResult::Ok && result != SettingsRecoveryResult::Unverified) {
+            ResetSavePrompts(p->tabs);
+            gExitPending = false;
+            if (len(gWindows) > 0) {
+                MessageBoxWarning(gWindows[0], SettingsRecoveryErrorMessage(result), Tr("Settings recovery"));
+            }
+            return;
+        }
+    }
     gDontSaveSettings = true;
 
     Vec<MainWindow*> toClose = gWindows;
@@ -4845,7 +4858,7 @@ static void ContinueExit(PendingExit* p) {
     FinishExit(p);
 }
 
-static void StartAppExit(ExitAction action) {
+static void StartAppExit(ExitAction action, FILETIME expectedRecovery = {}) {
     if (gExitPending) {
         return;
     }
@@ -4859,6 +4872,7 @@ static void StartAppExit(ExitAction action) {
     gExitPending = true;
     auto* p = new PendingExit();
     p->action = action;
+    p->expectedRecovery = expectedRecovery;
     for (MainWindow* win : gWindows) {
         for (WindowTab* tab : win->Tabs()) {
             VecAppend(p->tabs, tab);
@@ -4869,6 +4883,57 @@ static void StartAppExit(ExitAction action) {
 
 void OnMenuExit() {
     StartAppExit(ExitAction::Quit);
+}
+
+struct SettingsRecoveryOffer {
+    MainWindow* win = nullptr;
+    FILETIME time{};
+};
+
+static void OnDiscardSettingsRecovery(SettingsRecoveryOffer* offer, int answer) {
+    defer {
+        delete offer;
+    };
+    if (answer != MbRetYes || !IsMainWindowValidAndNotClosing(offer->win)) {
+        return;
+    }
+    SettingsRecoveryResult result = ResolveSettingsRecovery(false, offer->time);
+    if (result != SettingsRecoveryResult::Ok) {
+        MessageBoxWarning(offer->win, SettingsRecoveryErrorMessage(result), Tr("Settings recovery"));
+    }
+}
+
+static void OnSettingsRecoveryChoice(SettingsRecoveryOffer* offer, int choice) {
+    if (!IsMainWindowValidAndNotClosing(offer->win)) {
+        delete offer;
+        return;
+    }
+    if (choice == MbRetNo) {
+        ConfirmDiscardSettingsRecovery(offer->win, MkFunc1(OnDiscardSettingsRecovery, offer));
+        return; // the confirmation callback owns offer
+    }
+    defer {
+        delete offer;
+    };
+    if (choice != MbRetYes) {
+        return;
+    }
+    SettingsRecoveryResult result = CheckSettingsRecoveryExclusive();
+    if (result != SettingsRecoveryResult::Ok) {
+        MessageBoxWarning(offer->win, SettingsRecoveryErrorMessage(result), Tr("Settings recovery"));
+        return;
+    }
+    StartAppExit(ExitAction::RestoreSettings, offer->time);
+}
+
+static void OfferSettingsRecovery(MainWindow* win) {
+    if (!CanOfferSettingsRecovery()) {
+        return;
+    }
+    auto* offer = new SettingsRecoveryOffer();
+    offer->win = win;
+    offer->time = SettingsRecoveryTime();
+    ShowSettingsRecoveryChoice(win, offer->time, MkFunc1(OnSettingsRecoveryChoice, offer));
 }
 
 // --- the sidebar ------------------------------------------------------------
@@ -9050,6 +9115,10 @@ int GpuiMain(int argc, char** argv) {
 #if OS_WIN
         gIsStartup = false;
 #endif
+    }
+    if (!gPluginMode && !gFlags->quickLook && !gFlags->configureRestrictedUse && !gFlags->stressTestPath &&
+        !gFlags->controlPipeName && !gOtherInstanceRunning && len(gWindows) > 0) {
+        OfferSettingsRecovery(gWindows[0]);
     }
     StartSumatraControl(gFlags->controlPipeName);
 

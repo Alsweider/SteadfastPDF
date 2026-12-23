@@ -32131,3 +32131,21 @@ fo:Skift Tungumál
 ru:Изменить язык (Change Language)
 :Go to page
 hi:पृष्ठ संख्या पर जाए
+:Settings recovery
+de:Wiederherstellung der Einstellungen
+:A protected settings backup was found.
+de:Eine geschützte Sicherung der Einstellungen wurde gefunden.
+:Restoring will close SteadfastPDF. Start it again to use the recovered settings.
+de:SteadfastPDF wird zur Wiederherstellung geschlossen. Starte es erneut, um die wiederhergestellten Einstellungen zu verwenden.
+:Decide later
+de:Später entscheiden
+:Discard recovery
+de:Sicherung verwerfen
+:Discard the protected settings backup? This cannot be undone.
+de:Die geschützte Sicherung der Einstellungen verwerfen? Dies kann nicht rückgängig gemacht werden.
+:Close all other SteadfastPDF instances using this settings profile and try again.
+de:Schließe alle anderen SteadfastPDF-Instanzen, die dieses Einstellungsprofil verwenden, und versuche es erneut.
+:The restored file could not be verified. The recovery copy was kept.
+de:Die wiederhergestellte Datei konnte nicht überprüft werden. Die Sicherung wurde beibehalten.
+:The settings recovery operation failed. The recovery copy was kept.
+de:Die Wiederherstellung der Einstellungen ist fehlgeschlagen. Die Sicherung wurde beibehalten.
