@@ -2777,7 +2777,7 @@ static void FinishNextPrevDirScan(NextPrevDirScan* r) {
 
     ReplayPendingNextPrevNav();
 
-    // the going on that started the scan offers the next file now
+    // The folder scan started at the end of the document. Show the hint if still there.
     for (MainWindow* w : gWindows) {
         if (!IsMainWindowValidAndNotClosing(w) || !w->IsDocLoaded()) {
             continue;
@@ -6302,10 +6302,6 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
     // a SelectionHandlers entry from the settings file
     if (cmdId == CmdSelectionHandler) {
         RunSelectionHandler(tab, cmd);
-        return;
-    }
-    // going on again while the end-of-document hint offers the next file
-    if (GoOnToNextFile(win, cmdId)) {
         return;
     }
 
