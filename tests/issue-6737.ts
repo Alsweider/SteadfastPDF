@@ -3,7 +3,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
 import { favNav } from "./edit-favorites.ts";
-import { assemblePdf, cmdId, pollUntil, runStandalone, writeAppdata } from "./util.ts";
+import { assemblePdf, cmdId, pollUntil, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import { killAndWait, launchControlled, sendCommand } from "./win-automation.ts";
 
 function linkedPdf(): string {
@@ -25,7 +25,14 @@ export async function testit(): Promise<void> {
   writeFileSync(pdf, linkedPdf(), "latin1");
   const { proc, client, frame } = await launchControlled(["-appdata", dir, pdf]);
   try {
-    const command = (name: string) => sendCommand(frame, cmdId(name));
+    const command = async (name: string) => {
+      if (USE_NG) {
+        const res = await client.request(ControlCommand.TestInvokeCommand, [name]);
+        if (res[0] !== 0) throw new Error(`${name}: ${res[1]}`);
+      } else {
+        sendCommand(frame, cmdId(name));
+      }
+    };
     const expectPage = (page: number) =>
       pollUntil(
         () => favNav(client, "page"),
@@ -34,7 +41,7 @@ export async function testit(): Promise<void> {
       );
     async function followLink(page: number) {
       await client.waitForRenderIdle();
-      command("CmdToggleKeyboardLinkFollowing");
+      await command("CmdToggleKeyboardLinkFollowing");
       const hint = await pollUntil(
         async () => {
           const res = await client.request(ControlCommand.TestKeyboardLinkFollow, []);
@@ -48,25 +55,25 @@ export async function testit(): Promise<void> {
 
     await followLink(4);
     await Bun.sleep(1700); // Exceed the former 1.5 s history threshold.
-    command("CmdGoToNextPage");
+    await command("CmdGoToNextPage");
     await expectPage(5);
     await followLink(3);
-    command("CmdGoToPrevPage");
+    await command("CmdGoToPrevPage");
     await expectPage(2);
-    command("CmdZoom200");
+    await command("CmdZoom200");
     await client.waitForRenderIdle();
-    command("CmdScrollDown");
+    await command("CmdScrollDown");
     await pollUntil(
       async () => String((await client.request(ControlCommand.TestScrollState, []))[1]),
       (s) => Number(/ y=([\d.]+)/.exec(s)?.[1]) > 0,
     );
-    command("CmdNavigateBack");
+    await command("CmdNavigateBack");
     await expectPage(5);
-    command("CmdNavigateBack");
+    await command("CmdNavigateBack");
     await expectPage(1);
-    command("CmdNavigateForward");
+    await command("CmdNavigateForward");
     await expectPage(5);
-    command("CmdNavigateForward");
+    await command("CmdNavigateForward");
     await expectPage(2);
   } finally {
     client.close();
