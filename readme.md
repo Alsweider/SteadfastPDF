@@ -2,7 +2,7 @@
 
 # SteadfastPDF Reader
 
-SteadfastPDF is a lightweight, ad-free document reader with automatic session saving, settings backups and a focus on privacy and user autonomy. It is an independently maintained fork of SumatraPDF.
+SteadfastPDF is a lightweight, ad-free document reader with automatic session saving, protected settings backups and a focus on privacy and user autonomy. It is an independently maintained fork of SumatraPDF.
 
 **Download:** [Latest release](https://github.com/Alsweider/SteadfastPDF/releases/latest)
 
@@ -14,11 +14,13 @@ SteadfastPDF is a lightweight, ad-free document reader with automatic session sa
 
 ### Key Features
 
-- **[Automatic session saving](https://github.com/sumatrapdfreader/sumatrapdf/pull/6634):** Saves open documents and reading positions every five minutes by default, helping restore the session after a crash. Configurable via `SaveSessionInterval` (`0` disables it).
-- **Settings backups:** Automatically saves the previous settings file as `.bak`. Configurable via `CreateSettingsBackup`.
+- **[Automatic session saving](https://github.com/sumatrapdfreader/sumatrapdf/pull/6634):** Saves open documents and reading positions every five minutes by default, helping restore the session after a crash. Configurable via `SaveSessionInterval` (`0` disables it). [Implementation](https://github.com/Alsweider/SteadfastPDF/commit/53e047e7df4583ec6f0c4807e0d668250047afa8).
+- **[Protected settings backups](https://github.com/Alsweider/SteadfastPDF/pull/62):** Automatically keeps a backup of the previous settings file. Empty or structurally incomplete settings cannot overwrite an intact backup. Configurable via `CreateSettingsBackup`.
+- **[Settings recovery](https://github.com/Alsweider/SteadfastPDF/pull/63):** A recovery dialogue offers to restore saved settings and reading positions without manually renaming files.
+- **[Atomic settings saving](https://github.com/Alsweider/SteadfastPDF/blob/v0.4.0/src/base/File.cpp#L1804-L1846):** Writes to a temporary file before replacing the original, reducing the risk of data loss if saving is interrupted. [Test results](https://github.com/Alsweider/SteadfastPDF/actions/runs/51265214981).
 - **[No promotional content](https://github.com/Alsweider/SteadfastPDF/commit/80300751e4):** Removes built-in and server-supplied homepage promotions. Tips are disabled by default.
-- **Finer zoom control:** 10% relative steps by default. Set `ZoomIncrement` to `0` to use the original zoom levels.
-- **Offline translations:** Complete catalog coverage for all 72 supported non-English language variants as of v0.3.0, including corrections to inherited wrong-language and wrong-script entries.
+- **[Finer zoom control](https://github.com/Alsweider/SteadfastPDF/pull/60):** 10% relative steps by default, with independently configurable mouse-wheel zoom. Set `ZoomIncrement` to `0` to use the original zoom levels.
+- **[Offline translations](https://github.com/Alsweider/SteadfastPDF/pull/52):** Catalogue coverage for all 72 supported non-English language variants, with [corrections to inherited wrong-language and wrong-script entries](https://github.com/Alsweider/SteadfastPDF/pull/74).
 
 <details>
 <summary>Advanced settings examples</summary>
@@ -31,15 +33,15 @@ SteadfastPDF is a lightweight, ad-free document reader with automatic session sa
 
 ### Updates and Privacy
 
-- **GitHub-based updates:** Automatic and manual checks, separate stable and pre-release channels, and SHA-256 package verification.
-- **Windows upgrades:** Update an existing installation directly from the extracted portable copy, preserving its settings and location. The portable executable is retained when installing.
-- **Local diagnostics:** No automatic crash or debug report uploads. Crash dumps and installer logs stay local.
-- **Issue reports:** Open a draft in SteadfastPDF's GitHub repository without uploading logs, settings or documents.
-- **Reduced data transmission:** Update checks send no additional client or system identification parameters.
+- **[GitHub-based updates](https://github.com/Alsweider/SteadfastPDF/pull/23):** Automatic and manual checks with separate stable and pre-release channels. SHA-256 verification for supported in-app package downloads.
+- **[Windows upgrades](https://github.com/Alsweider/SteadfastPDF/pull/25):** Update an existing installation directly from the extracted portable copy, preserving its settings and location. The portable executable is retained when installing.
+- **[Local diagnostics](https://github.com/Alsweider/SteadfastPDF/commit/b41bd9882243308dfff015a4f560b37a1d6facc2):** No automatic crash or debug report uploads. Crash dumps and installer logs stay local.
+- **[Issue reports](https://github.com/Alsweider/SteadfastPDF/pull/22):** Open a draft in SteadfastPDF's GitHub repository without uploading logs, settings or documents.
+- **[Reduced data transmission](https://github.com/Alsweider/SteadfastPDF/commit/042a07f8c4dc2dfd035045257454d674df0e85e2):** Update checks send no additional client or system identification parameters.
 
 ### For Developers
 
-The [offline translation catalog](translations/README.md) includes preserved upstream snapshots and separate SteadfastPDF overrides. Classic and NG can be built without an AppTranslator account, API key or translation download at build time.
+The [offline translation catalogue](translations/README.md) includes preserved upstream snapshots and separate SteadfastPDF overrides. Classic and NG can be built without an AppTranslator account, API key or translation download at build time.
 
 ### Windows SmartScreen
 
