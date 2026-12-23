@@ -453,10 +453,58 @@ static void MenuSetEnabledForDocumentCommands(HMENU menu, bool hasDocument) {
     }
 }
 
+// In Hebrew menus, keep both parentheses in the Latin run, including for
+// labels like "(OCR)" and "(Change Language)..." as well as "(&F)" (#6735).
+static Str HebrewMenuTitleForDisplay(Str title) {
+    Str lrm = StrL("\xE2\x80\x8E");
+    str::Builder out;
+    int start = 0;
+    for (int i = 0; i < len(title); i++) {
+        if (title.s[i] != '(') {
+            continue;
+        }
+        bool hasLetter = false;
+        int j = i + 1;
+        for (; j < len(title); j++) {
+            char c = title.s[j];
+            if (c < ' ' || c > '~' || c == '(' || c == ')') {
+                break;
+            }
+            hasLetter |= str::IsAlNum(c) && !str::IsDigit(c);
+        }
+        if (!hasLetter || j == len(title) || title.s[j] != ')') {
+            continue;
+        }
+        out.Append(Str(title.s + start, i - start));
+        out.Append(lrm);
+        out.Append(Str(title.s + i, j - i + 1));
+        out.Append(lrm);
+        start = j + 1;
+        i = j;
+    }
+    if (start == 0) {
+        return title;
+    }
+    out.Append(Str(title.s + start, len(title) - start));
+    return ToStrTemp(out);
+}
+
+// Windows can draw the '(' with the preceding script's fallback font.
+// Separate the whole access key with a zero-width space, also for keys
+// already present in the translation (#6735).
+static Str MenuBarTitleForDisplay(Str title) {
+    int pos = len(title) - 4;
+    if (pos > 0 && title.s[pos] == '(' && title.s[pos + 1] == '&' && title.s[pos + 3] == ')') {
+        return str::JoinTemp(Str(title.s, pos), StrL("\xE2\x80\x8B"), Str(title.s + pos, 4));
+    }
+    return title;
+}
+
 HMENU BuildMenuFromDef(MenuDef* menuDef, HMENU menu, BuildMenuCtx* ctx) {
     ReportIf(!menu);
 
     bool isDebugMenu = menuDef == menuDefDebug;
+    bool hebrew = str::Eq(trans::GetCurrentLangCode(), StrL("he"));
     int i = 0;
     StrVec barTitles;
     if (menuDef == menuDefMenubar) {
@@ -544,6 +592,11 @@ HMENU BuildMenuFromDef(MenuDef* menuDef, HMENU menu, BuildMenuCtx* ctx) {
         }
         if (len(barTitles) > 0) {
             title = barTitles.At(i - 1);
+        }
+        if (hebrew) {
+            title = HebrewMenuTitleForDisplay(title);
+        } else if (len(barTitles) > 0) {
+            title = MenuBarTitleForDisplay(title);
         }
 
         if (isSubMenu) {
@@ -1872,6 +1925,8 @@ void RebuildMenuBarButtons(MainWindow* win) {
         return;
     }
 
+    // The font can change when switching languages (#6735).
+    HwndSetFont(hwndMb, GetAppMenuFont()->GetHFont());
     // remove existing buttons
     while (SendMessageW(hwndMb, TB_DELETEBUTTON, 0, 0)) {
     }
@@ -1985,9 +2040,6 @@ void CreateMenuBarRebar(MainWindow* win) {
             SetWindowTheme(win->hwndMenuToolbar, L"", L"");
         }
     }
-
-    PlatformFont* font = GetAppMenuFont();
-    HwndSetFont(win->hwndMenuToolbar, font->GetHFont());
 
     RebuildMenuBarButtons(win);
 
