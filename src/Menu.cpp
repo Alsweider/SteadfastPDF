@@ -458,6 +458,10 @@ HMENU BuildMenuFromDef(MenuDef* menuDef, HMENU menu, BuildMenuCtx* ctx) {
 
     bool isDebugMenu = menuDef == menuDefDebug;
     int i = 0;
+    StrVec barTitles;
+    if (menuDef == menuDefMenubar) {
+        GetMenuBarTitles(barTitles);
+    }
 
     if (menuDef == menuDefThemes) {
         AppendThemesToMenu(menu);
@@ -537,6 +541,9 @@ HMENU BuildMenuFromDef(MenuDef* menuDef, HMENU menu, BuildMenuCtx* ctx) {
         Str title = md.title;
         if (!noTranslate) {
             title = Str(trans::GetTranslation(md.title));
+        }
+        if (len(barTitles) > 0) {
+            title = barTitles.At(i - 1);
         }
 
         if (isSubMenu) {
@@ -1751,6 +1758,8 @@ struct MenuBarPopupNav {
     HMENU currentMenu = nullptr;
     UINT currentFlags = 0;
     int nextMenuIdx = -1;
+    // nextMenuIdx was picked with Left / Right, not by moving the mouse
+    bool nextByKeyboard = false;
 };
 
 static MenuBarPopupNav gMenuBarPopupNav;
@@ -1792,6 +1801,7 @@ static bool ShouldSwitchCustomMenuBarPopup(UINT vk) {
     } else if (gMenuBarPopupNav.nextMenuIdx >= menuCount) {
         gMenuBarPopupNav.nextMenuIdx = 0;
     }
+    gMenuBarPopupNav.nextByKeyboard = true;
     return true;
 }
 
@@ -1814,6 +1824,7 @@ static bool ShouldSwitchMenuBarOnMouseMove() {
             int menuIdx = tb.idCommand - kMenuBarCmdFirst;
             if (menuIdx != gMenuBarPopupNav.nextMenuIdx) {
                 gMenuBarPopupNav.nextMenuIdx = menuIdx;
+                gMenuBarPopupNav.nextByKeyboard = false;
                 return true;
             }
             return false;
@@ -1864,6 +1875,14 @@ void RebuildMenuBarButtons(MainWindow* win) {
     // remove existing buttons
     while (SendMessageW(hwndMb, TB_DELETEBUTTON, 0, 0)) {
     }
+
+    // Padding is in pixels and a button is 4 px wider than its text + padding
+    // at any DPI, so scale the sum (#6704). Height already follows the font.
+    constexpr int kBtnExtraDx = 4;
+    int padDx = DpiScale(7 + kBtnExtraDx) - kBtnExtraDx;
+    SendMessageW(hwndMb, TB_SETPADDING, 0, MAKELPARAM(padDx, 5));
+    // no images: don't reserve room for them above the text
+    SendMessageW(hwndMb, TB_SETBITMAPSIZE, 0, 0);
 
     HMENU menu = win->menu;
     int count = GetMenuItemCount(menu);
@@ -1947,7 +1966,9 @@ void CreateMenuBarRebar(MainWindow* win) {
     SendMessageW(win->hwndMenuReBar, RB_SETBARINFO, 0, (LPARAM)&rbi);
     SendMessageW(win->hwndMenuReBar, RB_SETBKCOLOR, 0, ThemeControlBackgroundColor());
 
-    style = WS_CHILD | WS_CLIPSIBLINGS | TBSTYLE_FLAT | TBSTYLE_LIST;
+    // not TBSTYLE_LIST: it left-aligns the text, so all the padding goes to the
+    // right of it and the gap after the app icon doesn't grow with DPI (#6704)
+    style = WS_CHILD | WS_CLIPSIBLINGS | TBSTYLE_FLAT;
     style |= CCS_NODIVIDER | CCS_NOPARENTALIGN;
     exStyle = 0;
     if (isRtl) {
@@ -1967,10 +1988,6 @@ void CreateMenuBarRebar(MainWindow* win) {
 
     PlatformFont* font = GetAppMenuFont();
     HwndSetFont(win->hwndMenuToolbar, font->GetHFont());
-
-    DWORD tbExStyle = TbGetExtendedStyle(win->hwndMenuToolbar);
-    tbExStyle |= TBSTYLE_EX_MIXEDBUTTONS;
-    TbSetExtendedStyle(win->hwndMenuToolbar, tbExStyle);
 
     RebuildMenuBarButtons(win);
 
@@ -2044,7 +2061,9 @@ bool IsShowingMenuBarRebar(MainWindow* win) {
     return true;
 }
 
-bool HandleMenuBarCommand(MainWindow* win, int cmdId) {
+// fromKeyboard: opened with Alt / Alt+letter, so select the first item like a
+// native menu bar does; that also shows the items' access keys (#6705)
+bool HandleMenuBarCommand(MainWindow* win, int cmdId, bool fromKeyboard) {
     if (cmdId < kMenuBarCmdFirst || cmdId >= kMenuBarCmdLast) {
         return false;
     }
@@ -2085,6 +2104,10 @@ bool HandleMenuBarCommand(MainWindow* win, int cmdId) {
         gMenuBarPopupNav.currentFlags = 0;
         gMenuBarPopupNav.nextMenuIdx = menuIdx;
 
+        if (fromKeyboard) {
+            // the menu loop takes it from the queue as if Down was pressed
+            PostMessageW(win->hwndFrame, WM_KEYDOWN, VK_DOWN, 0);
+        }
         HHOOK hook = SetWindowsHookExW(WH_MSGFILTER, MenuBarMsgFilterHook, nullptr, GetCurrentThreadId());
         TrackPopupMenu(subMenu, flags, btnRect.x, btnRect.y + btnRect.dy, 0, win->hwndFrame, nullptr);
         if (hook) {
@@ -2092,6 +2115,7 @@ bool HandleMenuBarCommand(MainWindow* win, int cmdId) {
         }
 
         int nextMenuIdx = gMenuBarPopupNav.nextMenuIdx;
+        fromKeyboard = gMenuBarPopupNav.nextByKeyboard;
         gMenuBarPopupNav = {};
         if (nextMenuIdx == menuIdx || menuCount <= 1) {
             gMenuBarLastDismissedIdx = menuIdx;
@@ -2104,6 +2128,80 @@ bool HandleMenuBarCommand(MainWindow* win, int cmdId) {
     return true;
 }
 
+static WCHAR UpperChar(WCHAR c) {
+    return (WCHAR)(UINT_PTR)CharUpperW((WCHAR*)(UINT_PTR)c);
+}
+
+// the access key of a menu bar title: the char after '&', else (like native
+// menus) its first char; 0 if none
+static WCHAR MenuTitleAccessKey(const WCHAR* s, bool* explicitKey) {
+    *explicitKey = false;
+    for (const WCHAR* p = s; *p; p++) {
+        if (p[0] == L'&' && p[1] == L'&') {
+            p++;
+            continue;
+        }
+        if (p[0] == L'&' && p[1]) {
+            *explicitKey = true;
+            return UpperChar(p[1]);
+        }
+    }
+    while (*s == L' ' || *s == L'&') {
+        s++;
+    }
+    return *s ? UpperChar(*s) : 0;
+}
+
+// The letter of the key that typed c. Menu bar titles have ASCII letters as
+// keys (AddMissingAccessKeys), and Alt + F types "a" on a Russian keyboard
+// (#6705).
+WCHAR MenuKeyLetter(WCHAR c) {
+    WCHAR up = UpperChar(c);
+    if (up >= 'A' && up <= 'Z') {
+        return up;
+    }
+    SHORT vk = VkKeyScanW(c);
+    int letter = vk == -1 ? 0 : (vk & 0xff);
+    return letter >= 'A' && letter <= 'Z' ? (WCHAR)letter : up;
+}
+
+// The index of the menu bar title Alt + c opens, -1 if none.
+int MenuBarTitleIndexForKey(HMENU menu, WCHAR c) {
+    WCHAR accel = MenuKeyLetter(c);
+    int count = GetMenuItemCount(menu);
+    MENUITEMINFOW mii{};
+    mii.cbSize = sizeof(MENUITEMINFOW);
+    mii.fMask = MIIM_STRING;
+
+    // an explicit &X wins over a title that only starts with X
+    int firstLetterIdx = -1;
+    for (int i = 0; i < count; i++) {
+        mii.dwTypeData = nullptr;
+        mii.cch = 0;
+        GetMenuItemInfoW(menu, i, TRUE, &mii);
+        if (!mii.cch) {
+            continue;
+        }
+        mii.cch++;
+        WCHAR* name = AllocArrayTemp<WCHAR>((int)mii.cch);
+        mii.dwTypeData = name;
+        GetMenuItemInfoW(menu, i, TRUE, &mii);
+
+        bool explicitKey = false;
+        WCHAR key = MenuTitleAccessKey(name, &explicitKey);
+        if (key != accel) {
+            continue;
+        }
+        if (explicitKey) {
+            return i;
+        }
+        if (firstLetterIdx < 0) {
+            firstLetterIdx = i;
+        }
+    }
+    return firstLetterIdx;
+}
+
 // Activate a menu bar button by accelerator key (Alt+letter).
 // If accel is 0, activate the first menu item.
 // Returns true if handled.
@@ -2111,54 +2209,16 @@ bool ActivateMenuBarByAccel(MainWindow* win, WCHAR accel) {
     if (!win->hwndMenuToolbar || !win->menu) {
         return false;
     }
-
-    int count = GetMenuItemCount(win->menu);
-    if (count <= 0) {
+    if (GetMenuItemCount(win->menu) <= 0) {
         return false;
     }
-
     // if accel is 0 (bare Alt press), open the first menu
     if (accel == 0) {
-        return HandleMenuBarCommand(win, kMenuBarCmdFirst);
+        return HandleMenuBarCommand(win, kMenuBarCmdFirst, true);
     }
-
-    // normalize to uppercase for matching
-    if (accel >= 'a' && accel <= 'z') {
-        accel -= 'a' - 'A';
+    int idx = MenuBarTitleIndexForKey(win->menu, accel);
+    if (idx < 0 || idx >= kMenuBarCmdLast - kMenuBarCmdFirst) {
+        return false;
     }
-
-    // find the menu item whose text has &<accel>
-    MENUITEMINFOW mii{};
-    mii.cbSize = sizeof(MENUITEMINFOW);
-    mii.fMask = MIIM_STRING;
-
-    for (int i = 0; i < count && i < (kMenuBarCmdLast - kMenuBarCmdFirst); i++) {
-        mii.dwTypeData = nullptr;
-        mii.cch = 0;
-        GetMenuItemInfoW(win->menu, i, TRUE, &mii);
-        if (!mii.cch) {
-            continue;
-        }
-        mii.cch++;
-        WCHAR* name = AllocArrayTemp<WCHAR>((int)mii.cch);
-        mii.dwTypeData = name;
-        GetMenuItemInfoW(win->menu, i, TRUE, &mii);
-
-        // look for &X where X matches accel
-        WStr menuName(name, len(WStr(name)));
-        for (int off = 0; off < menuName.len; off++) {
-            if (menuName.s[off] == L'&' && off + 1 < menuName.len) {
-                WCHAR ch = menuName.s[off + 1];
-                if (ch >= 'a' && ch <= 'z') {
-                    ch -= 'a' - 'A';
-                }
-                if (ch == accel) {
-                    return HandleMenuBarCommand(win, kMenuBarCmdFirst + i);
-                }
-                break;
-            }
-        }
-    }
-
-    return false;
+    return HandleMenuBarCommand(win, kMenuBarCmdFirst + idx, true);
 }

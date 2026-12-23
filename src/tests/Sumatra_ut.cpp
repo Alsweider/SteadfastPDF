@@ -147,6 +147,7 @@ bool TableOfContents_UnitTestFavoriteTooltip();
 bool Translations_UnitTestUnescape();
 bool Translations_UnitTestLocale();
 bool Translations_UnitTestLookup();
+bool Translations_UnitTestAccessKeys();
 bool Eutl_UnitTestListedCache();
 bool MarkdownModel_UnitTestBrowserNavigationUrl();
 bool MarkdownToc_UnitTestHtmlLinks();
@@ -1618,6 +1619,7 @@ int RunAppUnitTests(bool forAi) {
     utassert(Translations_UnitTestUnescape());
     utassert(Translations_UnitTestLocale());
     utassert(Translations_UnitTestLookup());
+    utassert(Translations_UnitTestAccessKeys());
     utassert(Eutl_UnitTestListedCache());
     utassert(MarkdownModel_UnitTestBrowserNavigationUrl());
     utassert(MarkdownToc_UnitTestHtmlLinks());
