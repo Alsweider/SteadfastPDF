@@ -32132,20 +32132,659 @@ ru:Изменить язык (Change Language)
 :Go to page
 hi:पृष्ठ संख्या पर जाए
 :Settings recovery
+af:Herstel van instellings
+am:Կարգավորումների վերականգնում
+ar:استعادة الإعدادات
+az:Parametrlərin bərpası
+bg:Възстановяване на настройки
+bn:সেটিংস পুনরুদ্ধার
+br:Recuperação das configurações
+bs:Oporavak postavki
+by:Аднаўленне налад
+ca:Recuperació de les preferències
+ca-xv:Recuperació de les preferències
+cn:恢复设置
+co:Risturazione di i parametri
+cy:Adfer gosodiadau
+cz:Obnovení nastavení
 de:Wiederherstellung der Einstellungen
+dk:Gendannelse af indstillinger
+el:Ανάκτηση ρυθμίσεων
+es:Recuperación de la configuración
+et:Seadistuste taastamine
+eu:Ezarpenak berreskuratzea
+fa:بازیابی تنظیمات
+fi:Asetusten palautus
+fo:Endurseting av stillingum
+fr:Récupération des paramètres
+fy-nl:Ynstellingen werstelle
+ga:Socruithe a athchóiriú
+gl:Recuperación dos axustes
+he:שחזור הגדרות
+hi:सेटिंग्स की पुनर्प्राप्ति
+hr:Oporavak postavki
+hu:Beállítások helyreállítása
+id:Pemulihan pengaturan
+it:Ripristino delle impostazioni
+ja:設定の復元
+jv:Mulihake setelan
+ka:პარამეტრების აღდგენა
+kr:설정 복구
+ku:گەڕاندنەوەی ڕێکخستنەکان
+kw:Dasserghyans settyansow
+lt:Nustatymų atkūrimas
+lv:Iestatījumu atjaunošana
+mk:Обновување на поставките
+ml:ക്രമീകരണങ്ങൾ വീണ്ടെടുക്കൽ
+mm:ဆက်တင်များ ပြန်လည်ရယူခြင်း
+my:Pemulihan tetapan
+ne:सेटिङहरूको पुनर्प्राप्ति
+nl:Instellingen herstellen
+nn:Gjenoppretting av innstillingar
+no:Gjenoppretting av innstillinger
+pa:ਸੈਟਿੰਗਾਂ ਦੀ ਮੁੜ-ਪ੍ਰਾਪਤੀ
+pl:Odzyskiwanie ustawień
+pt:Recuperação das definições
+ro:Recuperarea setărilor
+ru:Восстановление настроек
+sat:ᱥᱮᱴᱤᱝᱥ ᱨᱩᱣᱟᱹᱲ
+si:සැකසුම් ප්‍රතිසාධනය
+sk:Obnovenie nastavení
+sl:Obnovitev nastavitev
+sn:Kudzorera zvigadziriso
+sp-rs:Oporavak podešavanja
+sq:Rikuperimi i parametrave
+sr-rs:Опоравак подешавања
+sv:Återställning av inställningar
+ta:அமைப்புகளை மீட்டெடுத்தல்
+th:การกู้คืนการตั้งค่า
+tl:Pagbawi ng mga setting
+tr:Ayarları kurtarma
+tw:還原設定
+uk:Відновлення налаштувань
+uz:Moslamalarni tiklash
+vn:Khôi phục cài đặt
 :A protected settings backup was found.
+af:'n Beskermde rugsteun van die instellings is gevind.
+am:Գտնվել է կարգավորումների պաշտպանված պահուստային պատճեն։
+ar:تم العثور على نسخة احتياطية محمية من الإعدادات.
+az:Parametrlərin qorunan ehtiyat nüsxəsi tapıldı.
+bg:Намерено е защитено резервно копие на настройките.
+bn:সেটিংসের একটি সুরক্ষিত ব্যাকআপ পাওয়া গেছে।
+br:Uma cópia de segurança protegida das configurações foi encontrada.
+bs:Pronađena je zaštićena sigurnosna kopija postavki.
+by:Знойдзена абароненая рэзервовая копія налад.
+ca:S'ha trobat una còpia de seguretat protegida de les preferències.
+ca-xv:S'ha trobat una còpia de seguretat protegida de les preferències.
+cn:找到一份受保护的设置备份。
+co:Hè stata trovata una copia di salvezza prutetta di i parametri.
+cy:Canfuwyd copi wrth gefn gwarchodedig o'r gosodiadau.
+cz:Byla nalezena chráněná záloha nastavení.
 de:Eine geschützte Sicherung der Einstellungen wurde gefunden.
+dk:Der blev fundet en beskyttet sikkerhedskopi af indstillingerne.
+el:Βρέθηκε ένα προστατευμένο αντίγραφο ασφαλείας των ρυθμίσεων.
+es:Se ha encontrado una copia de seguridad protegida de la configuración.
+et:Leiti seadistuste kaitstud varukoopia.
+eu:Ezarpenen babestutako segurtasun-kopia bat aurkitu da.
+fa:یک نسخهٔ پشتیبان محافظت‌شده از تنظیمات پیدا شد.
+fi:Asetuksista löytyi suojattu varmuuskopio.
+fo:Eitt vart trygdaravrit av stillingunum varð funnið.
+fr:Une sauvegarde protégée des paramètres a été trouvée.
+fy-nl:In beskerme reservekopy fan de ynstellingen is fûn.
+ga:Aimsíodh cóip chúltaca chosanta de na socruithe.
+gl:Atopouse unha copia de seguridade protexida dos axustes.
+he:נמצא גיבוי מוגן של ההגדרות.
+hi:सेटिंग्स का एक सुरक्षित बैकअप मिला है।
+hr:Pronađena je zaštićena sigurnosna kopija postavki.
+hu:A beállítások védett biztonsági másolata megtalálható.
+id:Cadangan pengaturan yang dilindungi ditemukan.
+it:È stata trovata una copia di sicurezza protetta delle impostazioni.
+ja:保護された設定のバックアップが見つかりました。
+jv:Cadangan setelan sing dilindhungi wis ditemokake.
+ka:ნაპოვნია პარამეტრების დაცული სარეზერვო ასლი.
+kr:보호된 설정 백업을 찾았습니다.
+ku:کۆپییەکی پاشەکەوتی پارێزراوی ڕێکخستنەکان دۆزرایەوە.
+kw:Kopi diogeledh gwithys a'n settyansow re beu kevys.
+lt:Rasta apsaugota atsarginė nustatymų kopija.
+lv:Atrasta aizsargāta iestatījumu dublējumkopija.
+mk:Пронајдена е заштитена резервна копија на поставките.
+ml:ക്രമീകരണങ്ങളുടെ സംരക്ഷിത ബാക്കപ്പ് കണ്ടെത്തി.
+mm:ကာကွယ်ထားသော ဆက်တင်အရန်မိတ္တူတစ်ခု တွေ့ရှိခဲ့သည်။
+my:Salinan sandaran tetapan yang dilindungi ditemui.
+ne:सेटिङहरूको सुरक्षित जगेडा प्रतिलिपि भेटियो।
+nl:Er is een beschermde reservekopie van de instellingen gevonden.
+nn:Det vart funne ein verna tryggleikskopi av innstillingane.
+no:En beskyttet sikkerhetskopi av innstillingene ble funnet.
+pa:ਸੈਟਿੰਗਾਂ ਦੀ ਇੱਕ ਸੁਰੱਖਿਅਤ ਬੈਕਅੱਪ ਕਾਪੀ ਮਿਲੀ ਹੈ।
+pl:Znaleziono chronioną kopię zapasową ustawień.
+pt:Foi encontrada uma cópia de segurança protegida das definições.
+ro:A fost găsită o copie de siguranță protejată a setărilor.
+ru:Найдена защищённая резервная копия настроек.
+sat:ᱥᱮᱴᱤᱝᱥ ᱨᱮᱱᱟᱜ ᱨᱟᱠᱷᱟ ᱟᱠᱟᱱ ᱵᱮᱠᱚᱯ ᱧᱟᱢ ᱮᱱᱟ᱾
+si:සැකසුම්වල ආරක්ෂිත උපස්ථ පිටපතක් හමු විය.
+sk:Našla sa chránená záloha nastavení.
+sl:Najdena je bila zaščitena varnostna kopija nastavitev.
+sn:Kopi yekuchengetedza zvigadziriso yakachengetedzwa yawanikwa.
+sp-rs:Pronađena je zaštićena rezervna kopija podešavanja.
+sq:U gjet një kopje rezervë e mbrojtur e parametrave.
+sr-rs:Пронађена је заштићена резервна копија подешавања.
+sv:En skyddad säkerhetskopia av inställningarna hittades.
+ta:அமைப்புகளின் பாதுகாக்கப்பட்ட காப்புப்பிரதி கண்டறியப்பட்டது.
+th:พบสำเนาสำรองของการตั้งค่าที่ได้รับการป้องกัน
+tl:May nahanap na protektadong backup ng mga setting.
+tr:Ayarların korumalı bir yedeği bulundu.
+tw:找到一份受保護的設定備份。
+uk:Знайдено захищену резервну копію налаштувань.
+uz:Moslamalarning himoyalangan zaxira nusxasi topildi.
+vn:Đã tìm thấy bản sao lưu cài đặt được bảo vệ.
 :Restoring will close SteadfastPDF. Start it again to use the recovered settings.
+af:Herstel sal SteadfastPDF sluit. Begin dit weer om die herstelde instellings te gebruik.
+am:Վերականգնման ժամանակ SteadfastPDF-ը կփակվի։ Կրկին գործարկեք ծրագիրը՝ վերականգնված կարգավորումներն օգտագործելու համար։
+ar:ستؤدي الاستعادة إلى إغلاق SteadfastPDF. أعد تشغيل البرنامج لاستخدام الإعدادات المستعادة.
+az:Bərpa SteadfastPDF proqramını bağlayacaq. Bərpa edilmiş parametrlərdən istifadə etmək üçün proqramı yenidən başladın.
+bg:Възстановяването ще затвори SteadfastPDF. Стартирайте го отново, за да използвате възстановените настройки.
+bn:পুনরুদ্ধার করলে SteadfastPDF বন্ধ হয়ে যাবে। পুনরুদ্ধার করা সেটিংস ব্যবহার করতে প্রোগ্রামটি আবার চালু করুন।
+br:A restauração fechará o SteadfastPDF. Abra-o novamente para usar as configurações recuperadas.
+bs:Obnavljanje će zatvoriti SteadfastPDF. Pokrenite ga ponovo da biste koristili oporavljene postavke.
+by:Падчас аднаўлення SteadfastPDF будзе закрыты. Запусціце яго зноў, каб выкарыстоўваць адноўленыя налады.
+ca:La restauració tancarà SteadfastPDF. Torneu a iniciar-lo per utilitzar les preferències recuperades.
+ca-xv:La restauració tancarà SteadfastPDF. Torneu a iniciar-lo per a utilitzar les preferències recuperades.
+cn:恢复设置将关闭 SteadfastPDF。请重新启动程序以使用恢复后的设置。
+co:A risturazione chjuderà SteadfastPDF. Rilanciate u prugramma per aduprà i parametri risturati.
+cy:Bydd adfer yn cau SteadfastPDF. Dechreuwch y rhaglen eto i ddefnyddio'r gosodiadau a adferwyd.
+cz:Obnovením se SteadfastPDF ukončí. Spusťte jej znovu a použijte obnovené nastavení.
 de:SteadfastPDF wird zur Wiederherstellung geschlossen. Starte es erneut, um die wiederhergestellten Einstellungen zu verwenden.
+dk:Gendannelsen lukker SteadfastPDF. Start programmet igen for at bruge de gendannede indstillinger.
+el:Η επαναφορά θα κλείσει το SteadfastPDF. Εκκινήστε το ξανά για να χρησιμοποιήσετε τις ρυθμίσεις που ανακτήθηκαν.
+es:La restauración cerrará SteadfastPDF. Vuelva a abrirlo para utilizar la configuración recuperada.
+et:Taastamine sulgeb SteadfastPDF-i. Taastatud seadistuste kasutamiseks käivitage programm uuesti.
+eu:Berrezartzeak SteadfastPDF itxiko du. Abiarazi berriro berreskuratutako ezarpenak erabiltzeko.
+fa:بازیابی باعث بسته شدن SteadfastPDF می‌شود. برای استفاده از تنظیمات بازیابی‌شده، برنامه را دوباره اجرا کنید.
+fi:Palautus sulkee SteadfastPDF:n. Käynnistä ohjelma uudelleen käyttääksesi palautettuja asetuksia.
+fo:Tá ið stillingarnar verða endursettar, verður SteadfastPDF stongt. Byrja forritið aftur fyri at nýta endursettu stillingarnar.
+fr:La restauration fermera SteadfastPDF. Relancez-le pour utiliser les paramètres récupérés.
+fy-nl:By it werstellen wurdt SteadfastPDF ôfsletten. Start it programma opnij om de werstelde ynstellingen te brûken.
+ga:Dúnfar SteadfastPDF le linn an athchóirithe. Tosaigh arís é chun na socruithe aisghafa a úsáid.
+gl:A restauración pechará SteadfastPDF. Iníceo de novo para usar os axustes recuperados.
+he:השחזור יסגור את SteadfastPDF. יש להפעיל מחדש את התוכנה כדי להשתמש בהגדרות ששוחזרו.
+hi:पुनर्स्थापना करने पर SteadfastPDF बंद हो जाएगा। पुनर्प्राप्त सेटिंग्स का उपयोग करने के लिए प्रोग्राम को फिर से शुरू करें।
+hr:Vraćanje će zatvoriti SteadfastPDF. Ponovno ga pokrenite za korištenje oporavljenih postavki.
+hu:A helyreállítás bezárja a SteadfastPDF-et. Indítsa újra a helyreállított beállítások használatához.
+id:Pemulihan akan menutup SteadfastPDF. Buka kembali program untuk menggunakan pengaturan yang dipulihkan.
+it:Il ripristino chiuderà SteadfastPDF. Riavviarlo per usare le impostazioni recuperate.
+ja:復元すると SteadfastPDF が終了します。復元した設定を使用するには再起動してください。
+jv:Pamulihan bakal nutup SteadfastPDF. Bukak maneh program kanggo nggunakake setelan sing wis dipulihake.
+ka:აღდგენისას SteadfastPDF დაიხურება. აღდგენილი პარამეტრების გამოსაყენებლად პროგრამა ხელახლა გაუშვით.
+kr:복원하면 SteadfastPDF가 종료됩니다. 복구된 설정을 사용하려면 프로그램을 다시 시작하세요.
+ku:گەڕاندنەوە دەبێتە هۆی داخستنی SteadfastPDF. بۆ بەکارهێنانی ڕێکخستنە گەڕێنراوەکان بەرنامەکە دووبارە بکەرەوە.
+kw:An dasserghyans a dhegea SteadfastPDF. Dallethewgh an programm arta rag devnydhya an settyansow dasserghys.
+lt:Atkūrimas užvers SteadfastPDF. Paleiskite programą iš naujo, kad galėtumėte naudoti atkurtus nustatymus.
+lv:Atjaunošanas laikā SteadfastPDF tiks aizvērts. Palaidiet to vēlreiz, lai izmantotu atjaunotos iestatījumus.
+mk:Обновувањето ќе го затвори SteadfastPDF. Стартувајте го повторно за да ги користите обновените поставки.
+ml:പുനഃസ്ഥാപിക്കുമ്പോൾ SteadfastPDF അടയ്ക്കും. വീണ്ടെടുത്ത ക്രമീകരണങ്ങൾ ഉപയോഗിക്കാൻ പ്രോഗ്രാം വീണ്ടും ആരംഭിക്കുക.
+mm:ပြန်လည်ရယူပါက SteadfastPDF ပိတ်သွားမည်။ ပြန်လည်ရယူထားသော ဆက်တင်များကို အသုံးပြုရန် ပရိုဂရမ်ကို ပြန်ဖွင့်ပါ။
+my:Pemulihan akan menutup SteadfastPDF. Mulakan semula program untuk menggunakan tetapan yang dipulihkan.
+ne:पुनर्स्थापना गर्दा SteadfastPDF बन्द हुनेछ। पुनर्प्राप्त सेटिङहरू प्रयोग गर्न कार्यक्रम फेरि सुरु गर्नुहोस्।
+nl:Bij herstel wordt SteadfastPDF afgesloten. Start het opnieuw om de herstelde instellingen te gebruiken.
+nn:Gjenoppretting lukkar SteadfastPDF. Start programmet på nytt for å bruke dei gjenoppretta innstillingane.
+no:Gjenoppretting lukker SteadfastPDF. Start programmet på nytt for å bruke de gjenopprettede innstillingene.
+pa:ਮੁੜ-ਪ੍ਰਾਪਤੀ ਕਰਨ ਨਾਲ SteadfastPDF ਬੰਦ ਹੋ ਜਾਵੇਗਾ। ਮੁੜ-ਪ੍ਰਾਪਤ ਸੈਟਿੰਗਾਂ ਵਰਤਣ ਲਈ ਪ੍ਰੋਗਰਾਮ ਦੁਬਾਰਾ ਚਲਾਓ।
+pl:Przywrócenie ustawień zamknie SteadfastPDF. Uruchom program ponownie, aby użyć odzyskanych ustawień.
+pt:O restauro fechará o SteadfastPDF. Volte a abri-lo para utilizar as definições recuperadas.
+ro:Restaurarea va închide SteadfastPDF. Porniți-l din nou pentru a utiliza setările recuperate.
+ru:При восстановлении SteadfastPDF будет закрыт. Запустите его снова, чтобы использовать восстановленные настройки.
+sat:ᱨᱩᱣᱟᱹᱲ ᱠᱟᱛᱮ SteadfastPDF ᱵᱚᱸᱫᱚᱭᱚᱜᱼᱟ᱾ ᱨᱩᱣᱟᱹᱲ ᱟᱠᱟᱱ ᱥᱮᱴᱤᱝᱥ ᱵᱮᱵᱷᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱯᱨᱚᱜᱽᱨᱟᱢ ᱫᱚᱦᱲᱟ ᱪᱟᱹᱞᱩᱭ ᱢᱮ᱾
+si:ප්‍රතිසාධනය කිරීමේදී SteadfastPDF වැසෙනු ඇත. ප්‍රතිසාධනය කළ සැකසුම් භාවිත කිරීමට වැඩසටහන නැවත අරඹන්න.
+sk:Obnovením sa SteadfastPDF ukončí. Spustite ho znova, aby sa použili obnovené nastavenia.
+sl:Obnovitev bo zaprla SteadfastPDF. Znova ga zaženite, da uporabite obnovljene nastavitve.
+sn:Kudzorera zvigadziriso kuchavhara SteadfastPDF. Tangazve chirongwa kuti ushandise zvigadziriso zvadzorerwa.
+sp-rs:Oporavak će zatvoriti SteadfastPDF. Pokrenite ga ponovo da biste koristili oporavljena podešavanja.
+sq:Rikthimi do ta mbyllë SteadfastPDF. Hapeni sërish për të përdorur parametrat e rikuperuar.
+sr-rs:Опоравак ће затворити SteadfastPDF. Покрените га поново да бисте користили опорављена подешавања.
+sv:Återställningen stänger SteadfastPDF. Starta programmet igen för att använda de återställda inställningarna.
+ta:மீட்டெடுக்கும்போது SteadfastPDF மூடப்படும். மீட்டெடுக்கப்பட்ட அமைப்புகளைப் பயன்படுத்த நிரலை மீண்டும் தொடங்கவும்.
+th:การกู้คืนจะปิด SteadfastPDF โปรดเปิดโปรแกรมอีกครั้งเพื่อใช้การตั้งค่าที่กู้คืนแล้ว
+tl:Isasara ng pagbawi ang SteadfastPDF. Buksan itong muli upang magamit ang mga nabawing setting.
+tr:Geri yükleme SteadfastPDF'yi kapatır. Kurtarılan ayarları kullanmak için programı yeniden başlatın.
+tw:還原設定會關閉 SteadfastPDF。請重新啟動程式以使用還原後的設定。
+uk:Під час відновлення SteadfastPDF буде закрито. Запустіть програму знову, щоб використовувати відновлені налаштування.
+uz:Tiklash SteadfastPDF dasturini yopadi. Tiklangan moslamalardan foydalanish uchun uni qayta ishga tushiring.
+vn:Việc khôi phục sẽ đóng SteadfastPDF. Hãy mở lại chương trình để sử dụng các cài đặt đã khôi phục.
 :Decide later
+af:Besluit later
+am:Որոշել ավելի ուշ
+ar:اتخاذ القرار لاحقًا
+az:Sonra qərar ver
+bg:Решаване по-късно
+bn:পরে সিদ্ধান্ত নিন
+br:Decidir mais tarde
+bs:Odluči kasnije
+by:Вырашыць пазней
+ca:Decidir més tard
+ca-xv:Decidir més tard
+cn:稍后决定
+co:Decide più tardi
+cy:Penderfynu yn nes ymlaen
+cz:Rozhodnout později
 de:Später entscheiden
+dk:Beslut senere
+el:Απόφαση αργότερα
+es:Decidir más tarde
+et:Otsusta hiljem
+eu:Geroago erabaki
+fa:تصمیم‌گیری در فرصت دیگر
+fi:Päätä myöhemmin
+fo:Ger av seinni
+fr:Décider plus tard
+fy-nl:Letter beslute
+ga:Déan cinneadh níos déanaí
+gl:Decidir máis tarde
+he:להחליט מאוחר יותר
+hi:बाद में निर्णय लें
+hr:Odluči kasnije
+hu:Döntés később
+id:Putuskan nanti
+it:Decidi più tardi
+ja:後で決める
+jv:Temtokake mengko
+ka:მოგვიანებით გადაწყვეტა
+kr:나중에 결정
+ku:دواتر بڕیار بدە
+kw:Ervirya diwettha
+lt:Nuspręsti vėliau
+lv:Izlemt vēlāk
+mk:Одлучи подоцна
+ml:പിന്നീട് തീരുമാനിക്കുക
+mm:နောက်မှ ဆုံးဖြတ်ရန်
+my:Tentukan kemudian
+ne:पछि निर्णय गर्नुहोस्
+nl:Later beslissen
+nn:Avgjer seinare
+no:Bestem senere
+pa:ਬਾਅਦ ਵਿੱਚ ਫ਼ੈਸਲਾ ਕਰੋ
+pl:Zdecyduj później
+pt:Decidir mais tarde
+ro:Decideți mai târziu
+ru:Решить позже
+sat:ᱛᱟᱭᱚᱢ ᱨᱮ ᱜᱚᱴᱟᱭ ᱢᱮ
+si:පසුව තීරණය කරන්න
+sk:Rozhodnúť neskôr
+sl:Odloči se pozneje
+sn:Sarudza gare gare
+sp-rs:Odluči kasnije
+sq:Vendos më vonë
+sr-rs:Одлучи касније
+sv:Bestäm senare
+ta:பின்னர் முடிவு செய்
+th:ตัดสินใจภายหลัง
+tl:Magpasya sa ibang pagkakataon
+tr:Daha sonra karar ver
+tw:稍後決定
+uk:Вирішити пізніше
+uz:Keyinroq qaror qilish
+vn:Quyết định sau
 :Discard recovery
+af:Vee rugsteun uit
+am:Ջնջել պահուստային պատճենը
+ar:حذف النسخة الاحتياطية
+az:Ehtiyat nüsxəni sil
+bg:Изтриване на копието
+bn:ব্যাকআপ মুছুন
+br:Descartar a cópia
+bs:Izbriši sigurnosnu kopiju
+by:Выдаліць рэзервовую копію
+ca:Suprimir la còpia
+ca-xv:Suprimir la còpia
+cn:删除备份
+co:Squassà a copia di salvezza
+cy:Dileu'r copi wrth gefn
+cz:Odstranit zálohu
 de:Sicherung verwerfen
+dk:Slet sikkerhedskopien
+el:Διαγραφή αντιγράφου ασφαλείας
+es:Descartar la copia
+et:Kustuta varukoopia
+eu:Ezabatu segurtasun-kopia
+fa:حذف نسخهٔ پشتیبان
+fi:Poista varmuuskopio
+fo:Strika trygdaravritið
+fr:Supprimer la sauvegarde
+fy-nl:Reservekopy fuortsmite
+ga:Scrios an chóip chúltaca
+gl:Eliminar a copia
+he:מחיקת הגיבוי
+hi:बैकअप हटाएँ
+hr:Izbriši sigurnosnu kopiju
+hu:Biztonsági másolat törlése
+id:Buang cadangan
+it:Elimina la copia
+ja:バックアップを破棄
+jv:Busak cadangan
+ka:სარეზერვო ასლის წაშლა
+kr:백업 삭제
+ku:سڕینەوەی کۆپیی پاشەکەوت
+kw:Dilea an kopi diogeledh
+lt:Ištrinti atsarginę kopiją
+lv:Dzēst dublējumkopiju
+mk:Избриши ја резервната копија
+ml:ബാക്കപ്പ് ഇല്ലാതാക്കുക
+mm:အရန်မိတ္တူ ဖျက်ရန်
+my:Buang sandaran
+ne:जगेडा प्रतिलिपि मेटाउनुहोस्
+nl:Reservekopie verwijderen
+nn:Slett tryggleikskopien
+no:Slett sikkerhetskopien
+pa:ਬੈਕਅੱਪ ਮਿਟਾਓ
+pl:Usuń kopię zapasową
+pt:Eliminar a cópia
+ro:Ștergeți copia de siguranță
+ru:Удалить резервную копию
+sat:ᱵᱮᱠᱚᱯ ᱢᱮᱴᱟᱣ ᱢᱮ
+si:උපස්ථය මකන්න
+sk:Odstrániť zálohu
+sl:Izbriši varnostno kopijo
+sn:Dzima kopi yekuchengetedza
+sp-rs:Obriši rezervnu kopiju
+sq:Fshi kopjen rezervë
+sr-rs:Обриши резервну копију
+sv:Ta bort säkerhetskopian
+ta:காப்புப்பிரதியை நீக்கு
+th:ลบสำเนาสำรอง
+tl:Burahin ang backup
+tr:Yedeği sil
+tw:刪除備份
+uk:Видалити резервну копію
+uz:Zaxira nusxani o‘chirish
+vn:Xóa bản sao lưu
 :Discard the protected settings backup? This cannot be undone.
+af:Vee die beskermde rugsteun van die instellings uit? Dit kan nie ongedaan gemaak word nie.
+am:Ջնջե՞լ կարգավորումների պաշտպանված պահուստային պատճենը։ Այս գործողությունը հնարավոր չէ չեղարկել։
+ar:هل تريد حذف النسخة الاحتياطية المحمية من الإعدادات؟ لا يمكن التراجع عن هذا الإجراء.
+az:Parametrlərin qorunan ehtiyat nüsxəsi silinsin? Bu əməliyyatı geri qaytarmaq mümkün deyil.
+bg:Да се изтрие ли защитеното резервно копие на настройките? Действието не може да бъде отменено.
+bn:সেটিংসের সুরক্ষিত ব্যাকআপটি মুছে ফেলবেন? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।
+br:Descartar a cópia de segurança protegida das configurações? Isso não pode ser desfeito.
+bs:Izbrisati zaštićenu sigurnosnu kopiju postavki? Ova radnja se ne može poništiti.
+by:Выдаліць абароненую рэзервовую копію налад? Гэта дзеянне немагчыма скасаваць.
+ca:Voleu suprimir la còpia de seguretat protegida de les preferències? Aquesta acció no es pot desfer.
+ca-xv:Voleu suprimir la còpia de seguretat protegida de les preferències? Esta acció no es pot desfer.
+cn:要删除受保护的设置备份吗？此操作无法撤销。
+co:Squassà a copia di salvezza prutetta di i parametri ? St’azzione ùn pò esse annullata.
+cy:Dileu'r copi wrth gefn gwarchodedig o'r gosodiadau? Ni ellir dadwneud hyn.
+cz:Odstranit chráněnou zálohu nastavení? Tuto akci nelze vrátit zpět.
 de:Die geschützte Sicherung der Einstellungen verwerfen? Dies kann nicht rückgängig gemacht werden.
+dk:Slet den beskyttede sikkerhedskopi af indstillingerne? Handlingen kan ikke fortrydes.
+el:Να διαγραφεί το προστατευμένο αντίγραφο ασφαλείας των ρυθμίσεων; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.
+es:¿Descartar la copia de seguridad protegida de la configuración? Esta acción no se puede deshacer.
+et:Kas kustutada seadistuste kaitstud varukoopia? Seda toimingut ei saa tagasi võtta.
+eu:Ezarpenen babestutako segurtasun-kopia ezabatu? Ekintza hau ezin da desegin.
+fa:نسخهٔ پشتیبان محافظت‌شدهٔ تنظیمات حذف شود؟ این کار قابل بازگشت نیست.
+fi:Poistetaanko asetusten suojattu varmuuskopio? Toimintoa ei voi kumota.
+fo:Strika varda trygdaravritið av stillingunum? Hetta kann ikki angast.
+fr:Supprimer la sauvegarde protégée des paramètres ? Cette action est irréversible.
+fy-nl:De beskerme reservekopy fan de ynstellingen fuortsmite? Dit kin net ûngedien makke wurde.
+ga:An chóip chúltaca chosanta de na socruithe a scriosadh? Ní féidir an gníomh seo a chealú.
+gl:Quere eliminar a copia de seguridade protexida dos axustes? Esta acción non se pode desfacer.
+he:למחוק את הגיבוי המוגן של ההגדרות? לא ניתן לבטל פעולה זו.
+hi:सेटिंग्स का सुरक्षित बैकअप हटाएँ? यह कार्रवाई पूर्ववत नहीं की जा सकती।
+hr:Želite li izbrisati zaštićenu sigurnosnu kopiju postavki? Ova se radnja ne može poništiti.
+hu:Törli a beállítások védett biztonsági másolatát? Ez a művelet nem vonható vissza.
+id:Buang cadangan pengaturan yang dilindungi? Tindakan ini tidak dapat dibatalkan.
+it:Eliminare la copia di sicurezza protetta delle impostazioni? Questa operazione è irreversibile.
+ja:保護された設定のバックアップを破棄しますか？この操作は元に戻せません。
+jv:Busak cadangan setelan sing dilindhungi? Tumindak iki ora bisa dibalekake.
+ka:წაიშალოს პარამეტრების დაცული სარეზერვო ასლი? ამ მოქმედების გაუქმება შეუძლებელია.
+kr:보호된 설정 백업을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.
+ku:کۆپیی پاشەکەوتی پارێزراوی ڕێکخستنەکان بسڕدرێتەوە؟ ئەم کردارە ناگەڕێندرێتەوە.
+kw:Dilea an kopi diogeledh gwithys a'n settyansow? Ny yllir digelmi an gwrians ma.
+lt:Ištrinti apsaugotą atsarginę nustatymų kopiją? Šio veiksmo atšaukti negalima.
+lv:Dzēst aizsargāto iestatījumu dublējumkopiju? Šo darbību nevar atsaukt.
+mk:Да се избрише заштитената резервна копија на поставките? Ова дејство не може да се врати.
+ml:ക്രമീകരണങ്ങളുടെ സംരക്ഷിത ബാക്കപ്പ് ഇല്ലാതാക്കണോ? ഈ പ്രവൃത്തി പഴയപടിയാക്കാൻ കഴിയില്ല.
+mm:ကာကွယ်ထားသော ဆက်တင်အရန်မိတ္တူကို ဖျက်မည်လား။ ဤလုပ်ဆောင်မှုကို ပြန်ပြင်၍မရပါ။
+my:Buang salinan sandaran tetapan yang dilindungi? Tindakan ini tidak boleh dibuat asal.
+ne:सेटिङहरूको सुरक्षित जगेडा प्रतिलिपि मेटाउने? यो कार्य पूर्ववत् गर्न सकिँदैन।
+nl:De beschermde reservekopie van de instellingen verwijderen? Dit kan niet ongedaan worden gemaakt.
+nn:Slette den verna tryggleikskopien av innstillingane? Dette kan ikkje gjerast om.
+no:Slette den beskyttede sikkerhetskopien av innstillingene? Dette kan ikke angres.
+pa:ਕੀ ਸੈਟਿੰਗਾਂ ਦੀ ਸੁਰੱਖਿਅਤ ਬੈਕਅੱਪ ਕਾਪੀ ਮਿਟਾਈ ਜਾਵੇ? ਇਸ ਕਾਰਵਾਈ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ।
+pl:Usunąć chronioną kopię zapasową ustawień? Tej czynności nie można cofnąć.
+pt:Eliminar a cópia de segurança protegida das definições? Esta ação não pode ser anulada.
+ro:Ștergeți copia de siguranță protejată a setărilor? Această acțiune nu poate fi anulată.
+ru:Удалить защищённую резервную копию настроек? Это действие нельзя отменить.
+sat:ᱥᱮᱴᱤᱝᱥ ᱨᱮᱱᱟᱜ ᱨᱟᱠᱷᱟ ᱟᱠᱟᱱ ᱵᱮᱠᱚᱯ ᱢᱮᱴᱟᱣ ᱢᱮ? ᱱᱚᱣᱟ ᱠᱟᱹᱢᱤ ᱵᱟᱝ ᱨᱩᱣᱟᱹᱲ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+si:සැකසුම්වල ආරක්ෂිත උපස්ථ පිටපත මකන්නද? මෙම ක්‍රියාව අහෝසි කළ නොහැක.
+sk:Odstrániť chránenú zálohu nastavení? Túto akciu nemožno vrátiť späť.
+sl:Izbrisati zaščiteno varnostno kopijo nastavitev? Tega dejanja ni mogoče razveljaviti.
+sn:Dzima kopi yakachengetedzwa yezvigadziriso here? Chiito ichi hachigoni kudzoserwa.
+sp-rs:Obrisati zaštićenu rezervnu kopiju podešavanja? Ova radnja se ne može opozvati.
+sq:Të fshihet kopja rezervë e mbrojtur e parametrave? Ky veprim nuk mund të zhbëhet.
+sr-rs:Обрисати заштићену резервну копију подешавања? Ова радња се не може опозвати.
+sv:Ta bort den skyddade säkerhetskopian av inställningarna? Åtgärden kan inte ångras.
+ta:அமைப்புகளின் பாதுகாக்கப்பட்ட காப்புப்பிரதியை நீக்கவா? இந்தச் செயலைத் திரும்பப் பெற முடியாது.
+th:ต้องการลบสำเนาสำรองของการตั้งค่าที่ได้รับการป้องกันหรือไม่ การดำเนินการนี้ไม่สามารถย้อนกลับได้
+tl:Burahin ang protektadong backup ng mga setting? Hindi na mababawi ang pagkilos na ito.
+tr:Ayarların korumalı yedeği silinsin mi? Bu işlem geri alınamaz.
+tw:是否刪除受保護的設定備份？此操作無法復原。
+uk:Видалити захищену резервну копію налаштувань? Цю дію неможливо скасувати.
+uz:Moslamalarning himoyalangan zaxira nusxasi o‘chirilsinmi? Bu amalni bekor qilib bo‘lmaydi.
+vn:Xóa bản sao lưu cài đặt được bảo vệ? Không thể hoàn tác thao tác này.
 :Close all other SteadfastPDF instances using this settings profile and try again.
+af:Sluit alle ander SteadfastPDF-gevalle wat hierdie profiel gebruik en probeer weer.
+am:Փակեք այս պրոֆիլն օգտագործող SteadfastPDF-ի բոլոր մյուս օրինակները և կրկին փորձեք։
+ar:أغلق جميع النسخ الأخرى من SteadfastPDF التي تستخدم ملف التعريف هذا وحاول مجددًا.
+az:Bu profildən istifadə edən bütün digər SteadfastPDF nüsxələrini bağlayın və yenidən cəhd edin.
+bg:Затворете всички други екземпляри на SteadfastPDF, използващи този профил, и опитайте отново.
+bn:এই প্রোফাইল ব্যবহারকারী SteadfastPDF-এর অন্য সব ইনস্ট্যান্স বন্ধ করে আবার চেষ্টা করুন।
+br:Feche todas as outras instâncias do SteadfastPDF que usam este perfil e tente novamente.
+bs:Zatvorite sve druge instance SteadfastPDF-a koje koriste ovaj profil i pokušajte ponovo.
+by:Закрыйце ўсе іншыя асобнікі SteadfastPDF, якія выкарыстоўваюць гэты профіль, і паўтарыце спробу.
+ca:Tanqueu totes les altres instàncies de SteadfastPDF que utilitzen aquest perfil i torneu-ho a provar.
+ca-xv:Tanqueu totes les altres instàncies de SteadfastPDF que utilitzen este perfil i torneu-ho a provar.
+cn:请关闭使用此设置配置的所有其他 SteadfastPDF 实例，然后重试。
+co:Chjudite tutte l’altre istanze di SteadfastPDF chì adopranu stu prufilu è pruvate torna.
+cy:Caewch bob enghraifft arall o SteadfastPDF sy'n defnyddio'r proffil hwn a rhowch gynnig arall arni.
+cz:Ukončete všechny ostatní instance SteadfastPDF používající tento profil a zkuste to znovu.
 de:Schließe alle anderen SteadfastPDF-Instanzen, die dieses Einstellungsprofil verwenden, und versuche es erneut.
+dk:Luk alle andre instanser af SteadfastPDF, der bruger denne profil, og prøv igen.
+el:Κλείστε όλες τις άλλες διεργασίες του SteadfastPDF που χρησιμοποιούν αυτό το προφίλ και δοκιμάστε ξανά.
+es:Cierre todas las demás instancias de SteadfastPDF que utilicen este perfil y vuelva a intentarlo.
+et:Sulgege kõik teised seda profiili kasutavad SteadfastPDF-i eksemplarid ja proovige uuesti.
+eu:Itxi profil hau erabiltzen duten SteadfastPDF-ren gainerako instantzia guztiak eta saiatu berriro.
+fa:همهٔ نمونه‌های دیگر SteadfastPDF را که از این نمایه استفاده می‌کنند ببندید و دوباره تلاش کنید.
+fi:Sulje kaikki muut samaa profiilia käyttävät SteadfastPDF-esiintymät ja yritä uudelleen.
+fo:Enda øll onnur eintøk av SteadfastPDF, sum nýta henda vangan, og royn aftur.
+fr:Fermez toutes les autres instances de SteadfastPDF qui utilisent ce profil, puis réessayez.
+fy-nl:Slút alle oare SteadfastPDF-eksimplaren dy't dit profyl brûke en probearje it opnij.
+ga:Dún gach ásc eile de SteadfastPDF atá ag úsáid na próifíle seo agus bain triail eile as.
+gl:Peche todas as demais instancias de SteadfastPDF que usan este perfil e ténteo de novo.
+he:יש לסגור את כל המופעים האחרים של SteadfastPDF המשתמשים בפרופיל זה ולנסות שוב.
+hi:इस प्रोफ़ाइल का उपयोग करने वाले SteadfastPDF के अन्य सभी इंस्टेंस बंद करें और फिर प्रयास करें।
+hr:Zatvorite sve druge instance SteadfastPDF-a koje koriste ovaj profil i pokušajte ponovno.
+hu:Zárja be az e profilt használó összes többi SteadfastPDF-példányt, majd próbálja újra.
+id:Tutup semua instans SteadfastPDF lain yang menggunakan profil ini, lalu coba lagi.
+it:Chiudere tutte le altre istanze di SteadfastPDF che usano questo profilo e riprovare.
+ja:この設定プロファイルを使用している他のすべての SteadfastPDF を終了して、もう一度お試しください。
+jv:Tutup kabeh instans SteadfastPDF liyane sing nggunakake profil iki, banjur coba maneh.
+ka:დახურეთ SteadfastPDF-ის ყველა სხვა ეგზემპლარი, რომელიც ამ პროფილს იყენებს, და ხელახლა სცადეთ.
+kr:이 설정 프로필을 사용하는 다른 모든 SteadfastPDF 인스턴스를 종료한 후 다시 시도하세요.
+ku:هەموو نموونەکانی تری SteadfastPDF کە ئەم پرۆفایلە بەکاردەهێنن دابخە و دووبارە هەوڵ بدەوە.
+kw:Degewgh oll an versyons erel a SteadfastPDF usy ow tevnydhya an profil ma ha prevyewgh arta.
+lt:Užverkite visus kitus SteadfastPDF egzempliorius, naudojančius šį profilį, ir bandykite dar kartą.
+lv:Aizveriet visas pārējās SteadfastPDF instances, kas lieto šo profilu, un mēģiniet vēlreiz.
+mk:Затворете ги сите други инстанци на SteadfastPDF што го користат овој профил и обидете се повторно.
+ml:ഈ പ്രൊഫൈൽ ഉപയോഗിക്കുന്ന മറ്റ് എല്ലാ SteadfastPDF ഇൻസ്റ്റൻസുകളും അടച്ച് വീണ്ടും ശ്രമിക്കുക.
+mm:ဤပရိုဖိုင်ကို အသုံးပြုနေသော အခြား SteadfastPDF ပရိုဂရမ်အားလုံးကို ပိတ်ပြီး ပြန်ကြိုးစားပါ။
+my:Tutup semua tika SteadfastPDF lain yang menggunakan profil ini dan cuba lagi.
+ne:यो प्रोफाइल प्रयोग गर्ने SteadfastPDF का अन्य सबै इन्स्ट्यान्स बन्द गरी फेरि प्रयास गर्नुहोस्।
+nl:Sluit alle andere SteadfastPDF-instanties die dit profiel gebruiken en probeer het opnieuw.
+nn:Lukk alle andre SteadfastPDF-førekomstar som brukar denne profilen, og prøv på nytt.
+no:Lukk alle andre SteadfastPDF-forekomster som bruker denne profilen, og prøv på nytt.
+pa:ਇਸ ਪ੍ਰੋਫਾਈਲ ਦੀ ਵਰਤੋਂ ਕਰਨ ਵਾਲੀਆਂ SteadfastPDF ਦੀਆਂ ਹੋਰ ਸਾਰੀਆਂ ਚੱਲ ਰਹੀਆਂ ਕਾਪੀਆਂ ਬੰਦ ਕਰੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+pl:Zamknij wszystkie inne instancje SteadfastPDF korzystające z tego profilu i spróbuj ponownie.
+pt:Feche todas as outras instâncias do SteadfastPDF que utilizam este perfil e tente novamente.
+ro:Închideți toate celelalte instanțe SteadfastPDF care utilizează acest profil și încercați din nou.
+ru:Закройте все другие экземпляры SteadfastPDF, использующие этот профиль, и повторите попытку.
+sat:ᱱᱚᱣᱟ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱵᱮᱵᱷᱟᱨ ᱮᱫ ᱡᱷᱚᱛᱚ ᱮᱴᱟᱜ SteadfastPDF ᱵᱚᱸᱫᱚᱭ ᱢᱮ ᱟᱨ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ᱾
+si:මෙම පැතිකඩ භාවිත කරන අනෙකුත් සියලු SteadfastPDF අවස්ථා වසා නැවත උත්සාහ කරන්න.
+sk:Ukončite všetky ostatné inštancie SteadfastPDF používajúce tento profil a skúste to znova.
+sl:Zaprite vse druge primerke programa SteadfastPDF, ki uporabljajo ta profil, in poskusite znova.
+sn:Vhara mamwe ese maSteadfastPDF ari kushandisa purofaira iyi woedzazve.
+sp-rs:Zatvorite sve druge instance programa SteadfastPDF koje koriste ovaj profil i pokušajte ponovo.
+sq:Mbyllni të gjitha instancat e tjera të SteadfastPDF që përdorin këtë profil dhe provoni përsëri.
+sr-rs:Затворите све друге инстанце програма SteadfastPDF које користе овај профил и покушајте поново.
+sv:Stäng alla andra instanser av SteadfastPDF som använder den här profilen och försök igen.
+ta:இந்தச் சுயவிவரத்தைப் பயன்படுத்தும் மற்ற அனைத்து SteadfastPDF நிகழ்வுகளையும் மூடிவிட்டு மீண்டும் முயலவும்.
+th:ปิด SteadfastPDF อื่นทั้งหมดที่ใช้โปรไฟล์นี้ แล้วลองอีกครั้ง
+tl:Isara ang lahat ng iba pang tumatakbong SteadfastPDF na gumagamit ng profile na ito at subukan muli.
+tr:Bu profili kullanan diğer tüm SteadfastPDF örneklerini kapatıp tekrar deneyin.
+tw:請關閉使用此設定檔的所有其他 SteadfastPDF 執行個體，然後再試一次。
+uk:Закрийте всі інші екземпляри SteadfastPDF, які використовують цей профіль, і повторіть спробу.
+uz:Ushbu profildan foydalanayotgan boshqa barcha SteadfastPDF nusxalarini yoping va qayta urinib ko‘ring.
+vn:Đóng tất cả các phiên bản SteadfastPDF khác đang sử dụng hồ sơ cài đặt này rồi thử lại.
 :The restored file could not be verified. The recovery copy was kept.
+af:Die herstelde lêer kon nie geverifieer word nie. Die rugsteun is behou.
+am:Չհաջողվեց ստուգել վերականգնված ֆայլը։ Պահուստային պատճենը պահպանվել է։
+ar:تعذر التحقق من الملف المستعاد. تم الاحتفاظ بالنسخة الاحتياطية.
+az:Bərpa edilmiş faylı yoxlamaq mümkün olmadı. Ehtiyat nüsxə saxlanıldı.
+bg:Възстановеният файл не можа да бъде проверен. Резервното копие е запазено.
+bn:পুনরুদ্ধার করা ফাইল যাচাই করা যায়নি। ব্যাকআপটি রেখে দেওয়া হয়েছে।
+br:Não foi possível verificar o arquivo restaurado. A cópia de segurança foi mantida.
+bs:Obnovljena datoteka nije mogla biti provjerena. Sigurnosna kopija je sačuvana.
+by:Не ўдалося праверыць адноўлены файл. Рэзервовая копія захавана.
+ca:No s'ha pogut verificar el fitxer restaurat. S'ha conservat la còpia de seguretat.
+ca-xv:No s'ha pogut verificar el fitxer restaurat. S'ha conservat la còpia de seguretat.
+cn:无法验证恢复后的文件。已保留备份。
+co:Ùn hè statu pussibule di verificà u schedariu risturatu. A copia di salvezza hè stata cunservata.
+cy:Ni fu modd gwirio'r ffeil a adferwyd. Cadwyd y copi wrth gefn.
+cz:Obnovený soubor se nepodařilo ověřit. Záloha byla zachována.
 de:Die wiederhergestellte Datei konnte nicht überprüft werden. Die Sicherung wurde beibehalten.
+dk:Den gendannede fil kunne ikke verificeres. Sikkerhedskopien er bevaret.
+el:Δεν ήταν δυνατή η επαλήθευση του αρχείου που επαναφέρθηκε. Το αντίγραφο ασφαλείας διατηρήθηκε.
+es:No se pudo verificar el archivo restaurado. Se conservó la copia de seguridad.
+et:Taastatud faili ei õnnestunud kontrollida. Varukoopia säilitati.
+eu:Ezin izan da berrezarritako fitxategia egiaztatu. Segurtasun-kopia gorde da.
+fa:تأیید فایل بازیابی‌شده ممکن نبود. نسخهٔ پشتیبان حفظ شد.
+fi:Palautettua tiedostoa ei voitu tarkistaa. Varmuuskopio säilytettiin.
+fo:Endursetta fílan kundi ikki váttast. Trygdaravritið varð varðveitt.
+fr:Le fichier restauré n’a pas pu être vérifié. La sauvegarde a été conservée.
+fy-nl:It werstelde bestân koe net kontrolearre wurde. De reservekopy is bewarre bleaun.
+ga:Níorbh fhéidir an comhad athchóirithe a fhíorú. Coinníodh an chóip chúltaca.
+gl:Non foi posible verificar o ficheiro restaurado. Conservouse a copia de seguridade.
+he:לא ניתן היה לאמת את הקובץ ששוחזר. הגיבוי נשמר.
+hi:पुनर्स्थापित फ़ाइल की पुष्टि नहीं हो सकी। बैकअप सुरक्षित रखा गया है।
+hr:Vraćena datoteka nije se mogla provjeriti. Sigurnosna kopija je sačuvana.
+hu:A helyreállított fájlt nem sikerült ellenőrizni. A biztonsági másolat megmaradt.
+id:Berkas yang dipulihkan tidak dapat diverifikasi. Cadangan dipertahankan.
+it:Impossibile verificare il file ripristinato. La copia di sicurezza è stata conservata.
+ja:復元したファイルを確認できませんでした。バックアップは保持されています。
+jv:Berkas sing dipulihake ora bisa diverifikasi. Cadangan tetep disimpen.
+ka:აღდგენილი ფაილის შემოწმება ვერ მოხერხდა. სარეზერვო ასლი შენარჩუნებულია.
+kr:복원된 파일을 확인할 수 없습니다. 백업은 유지되었습니다.
+ku:نەتوانرا فایلە گەڕێنراوەکە پشتڕاست بکرێتەوە. کۆپیی پاشەکەوتەکە پارێزرا.
+kw:Ny yllir gwirya an restren dasserghys. Gwithys veu an kopi diogeledh.
+lt:Nepavyko patikrinti atkurto failo. Atsarginė kopija išsaugota.
+lv:Atjaunoto failu neizdevās pārbaudīt. Dublējumkopija tika saglabāta.
+mk:Обновената датотека не можеше да се провери. Резервната копија е зачувана.
+ml:പുനഃസ്ഥാപിച്ച ഫയൽ പരിശോധിക്കാനായില്ല. ബാക്കപ്പ് സൂക്ഷിച്ചിരിക്കുന്നു.
+mm:ပြန်လည်ရယူထားသော ဖိုင်ကို အတည်ပြုမရပါ။ အရန်မိတ္တူကို သိမ်းထားသည်။
+my:Fail yang dipulihkan tidak dapat disahkan. Salinan sandaran dikekalkan.
+ne:पुनर्स्थापित फाइल जाँच गर्न सकिएन। जगेडा प्रतिलिपि राखिएको छ।
+nl:Het herstelde bestand kon niet worden gecontroleerd. De reservekopie is behouden.
+nn:Den gjenoppretta fila kunne ikkje stadfestast. Tryggleikskopien vart teken vare på.
+no:Den gjenopprettede filen kunne ikke bekreftes. Sikkerhetskopien ble beholdt.
+pa:ਮੁੜ-ਪ੍ਰਾਪਤ ਫਾਈਲ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਬੈਕਅੱਪ ਰੱਖਿਆ ਗਿਆ ਹੈ।
+pl:Nie udało się zweryfikować przywróconego pliku. Zachowano kopię zapasową.
+pt:Não foi possível verificar o ficheiro restaurado. A cópia de segurança foi mantida.
+ro:Fișierul restaurat nu a putut fi verificat. Copia de siguranță a fost păstrată.
+ru:Не удалось проверить восстановленный файл. Резервная копия сохранена.
+sat:ᱨᱩᱣᱟᱹᱲ ᱟᱠᱟᱱ ᱨᱮᱫ ᱵᱟᱝ ᱡᱟᱸᱪ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ᱾ ᱵᱮᱠᱚᱯ ᱫᱚᱦᱚ ᱟᱠᱟᱱᱟ᱾
+si:ප්‍රතිසාධනය කළ ගොනුව තහවුරු කළ නොහැකි විය. උපස්ථ පිටපත තබා ඇත.
+sk:Obnovený súbor sa nepodarilo overiť. Záloha bola zachovaná.
+sl:Obnovljene datoteke ni bilo mogoče preveriti. Varnostna kopija je bila ohranjena.
+sn:Faera yakadzorerwa haina kukwanisa kusimbiswa. Kopi yekuchengetedza yakachengetwa.
+sp-rs:Oporavljena datoteka nije mogla biti proverena. Rezervna kopija je sačuvana.
+sq:Skedari i rikthyer nuk mund të verifikohej. Kopja rezervë u ruajt.
+sr-rs:Опорављена датотека није могла бити проверена. Резервна копија је сачувана.
+sv:Den återställda filen kunde inte verifieras. Säkerhetskopian behölls.
+ta:மீட்டெடுக்கப்பட்ட கோப்பைச் சரிபார்க்க முடியவில்லை. காப்புப்பிரதி தக்கவைக்கப்பட்டுள்ளது.
+th:ไม่สามารถตรวจสอบไฟล์ที่กู้คืนได้ สำเนาสำรองยังคงอยู่
+tl:Hindi napatunayang tama ang naibalik na file. Pinanatili ang backup.
+tr:Geri yüklenen dosya doğrulanamadı. Yedek korundu.
+tw:無法驗證還原後的檔案。已保留備份。
+uk:Не вдалося перевірити відновлений файл. Резервну копію збережено.
+uz:Tiklangan faylni tekshirib bo‘lmadi. Zaxira nusxa saqlandi.
+vn:Không thể xác minh tệp đã khôi phục. Bản sao lưu được giữ lại.
 :The settings recovery operation failed. The recovery copy was kept.
+af:Die herstel van die instellings het misluk. Die rugsteun is behou.
+am:Չհաջողվեց վերականգնել կարգավորումները։ Պահուստային պատճենը պահպանվել է։
+ar:فشلت استعادة الإعدادات. تم الاحتفاظ بالنسخة الاحتياطية.
+az:Parametrlərin bərpası uğursuz oldu. Ehtiyat nüsxə saxlanıldı.
+bg:Възстановяването на настройките е неуспешно. Резервното копие е запазено.
+bn:সেটিংস পুনরুদ্ধার ব্যর্থ হয়েছে। ব্যাকআপটি রেখে দেওয়া হয়েছে।
+br:Não foi possível recuperar as configurações. A cópia de segurança foi mantida.
+bs:Oporavak postavki nije uspio. Sigurnosna kopija je sačuvana.
+by:Не ўдалося аднавіць налады. Рэзервовая копія захавана.
+ca:No s'han pogut recuperar les preferències. S'ha conservat la còpia de seguretat.
+ca-xv:No s'han pogut recuperar les preferències. S'ha conservat la còpia de seguretat.
+cn:设置恢复失败。已保留备份。
+co:A risturazione di i parametri hà fiascatu. A copia di salvezza hè stata cunservata.
+cy:Methodd adfer y gosodiadau. Cadwyd y copi wrth gefn.
+cz:Obnovení nastavení se nezdařilo. Záloha byla zachována.
 de:Die Wiederherstellung der Einstellungen ist fehlgeschlagen. Die Sicherung wurde beibehalten.
+dk:Gendannelsen af indstillingerne mislykkedes. Sikkerhedskopien er bevaret.
+el:Η ανάκτηση των ρυθμίσεων απέτυχε. Το αντίγραφο ασφαλείας διατηρήθηκε.
+es:No se pudo recuperar la configuración. Se conservó la copia de seguridad.
+et:Seadistuste taastamine ebaõnnestus. Varukoopia säilitati.
+eu:Ezarpenak berreskuratzeak huts egin du. Segurtasun-kopia gorde da.
+fa:بازیابی تنظیمات ناموفق بود. نسخهٔ پشتیبان حفظ شد.
+fi:Asetusten palautus epäonnistui. Varmuuskopio säilytettiin.
+fo:Endursetingin av stillingunum miseydnaðist. Trygdaravritið varð varðveitt.
+fr:La récupération des paramètres a échoué. La sauvegarde a été conservée.
+fy-nl:It werstellen fan de ynstellingen is net slagge. De reservekopy is bewarre bleaun.
+ga:Theip ar athchóiriú na socruithe. Coinníodh an chóip chúltaca.
+gl:Non foi posible recuperar os axustes. Conservouse a copia de seguridade.
+he:שחזור ההגדרות נכשל. הגיבוי נשמר.
+hi:सेटिंग्स की पुनर्प्राप्ति विफल रही। बैकअप सुरक्षित रखा गया है।
+hr:Oporavak postavki nije uspio. Sigurnosna kopija je sačuvana.
+hu:A beállítások helyreállítása sikertelen. A biztonsági másolat megmaradt.
+id:Pemulihan pengaturan gagal. Cadangan dipertahankan.
+it:Ripristino delle impostazioni non riuscito. La copia di sicurezza è stata conservata.
+ja:設定の復元に失敗しました。バックアップは保持されています。
+jv:Mulihake setelan gagal. Cadangan tetep disimpen.
+ka:პარამეტრების აღდგენა ვერ მოხერხდა. სარეზერვო ასლი შენარჩუნებულია.
+kr:설정을 복구하지 못했습니다. 백업은 유지되었습니다.
+ku:گەڕاندنەوەی ڕێکخستنەکان سەرکەوتوو نەبوو. کۆپیی پاشەکەوتەکە پارێزرا.
+kw:Fyllys yw dasserghyans an settyansow. Gwithys veu an kopi diogeledh.
+lt:Nepavyko atkurti nustatymų. Atsarginė kopija išsaugota.
+lv:Iestatījumu atjaunošana neizdevās. Dublējumkopija tika saglabāta.
+mk:Обновувањето на поставките не успеа. Резервната копија е зачувана.
+ml:ക്രമീകരണങ്ങൾ വീണ്ടെടുക്കൽ പരാജയപ്പെട്ടു. ബാക്കപ്പ് സൂക്ഷിച്ചിരിക്കുന്നു.
+mm:ဆက်တင်များ ပြန်လည်ရယူ၍မရပါ။ အရန်မိတ္တူကို သိမ်းထားသည်။
+my:Pemulihan tetapan gagal. Salinan sandaran dikekalkan.
+ne:सेटिङहरूको पुनर्प्राप्ति असफल भयो। जगेडा प्रतिलिपि राखिएको छ।
+nl:Het herstellen van de instellingen is mislukt. De reservekopie is behouden.
+nn:Gjenoppretting av innstillingane mislukkast. Tryggleikskopien vart teken vare på.
+no:Gjenoppretting av innstillingene mislyktes. Sikkerhetskopien ble beholdt.
+pa:ਸੈਟਿੰਗਾਂ ਦੀ ਮੁੜ-ਪ੍ਰਾਪਤੀ ਅਸਫਲ ਰਹੀ। ਬੈਕਅੱਪ ਰੱਖਿਆ ਗਿਆ ਹੈ।
+pl:Odzyskiwanie ustawień nie powiodło się. Zachowano kopię zapasową.
+pt:A recuperação das definições falhou. A cópia de segurança foi mantida.
+ro:Recuperarea setărilor a eșuat. Copia de siguranță a fost păstrată.
+ru:Не удалось восстановить настройки. Резервная копия сохранена.
+sat:ᱥᱮᱴᱤᱝᱥ ᱨᱩᱣᱟᱹᱲ ᱨᱮ ᱵᱟᱹᱲᱤᱡ ᱮᱱᱟ᱾ ᱵᱮᱠᱚᱯ ᱫᱚᱦᱚ ᱟᱠᱟᱱᱟ᱾
+si:සැකසුම් ප්‍රතිසාධනය අසාර්ථක විය. උපස්ථ පිටපත තබා ඇත.
+sk:Obnovenie nastavení zlyhalo. Záloha bola zachovaná.
+sl:Obnovitev nastavitev ni uspela. Varnostna kopija je bila ohranjena.
+sn:Kudzorera zvigadziriso kwakundikana. Kopi yekuchengetedza yakachengetwa.
+sp-rs:Oporavak podešavanja nije uspeo. Rezervna kopija je sačuvana.
+sq:Rikuperimi i parametrave dështoi. Kopja rezervë u ruajt.
+sr-rs:Опоравак подешавања није успео. Резервна копија је сачувана.
+sv:Det gick inte att återställa inställningarna. Säkerhetskopian behölls.
+ta:அமைப்புகளை மீட்டெடுக்க முடியவில்லை. காப்புப்பிரதி தக்கவைக்கப்பட்டுள்ளது.
+th:กู้คืนการตั้งค่าไม่สำเร็จ สำเนาสำรองยังคงอยู่
+tl:Nabigo ang pagbawi ng mga setting. Pinanatili ang backup.
+tr:Ayarlar kurtarılamadı. Yedek korundu.
+tw:設定還原失敗。已保留備份。
+uk:Не вдалося відновити налаштування. Резервну копію збережено.
+uz:Moslamalarni tiklash muvaffaqiyatsiz tugadi. Zaxira nusxa saqlandi.
+vn:Không thể khôi phục cài đặt. Bản sao lưu được giữ lại.

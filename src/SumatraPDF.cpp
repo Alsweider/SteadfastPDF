@@ -18524,8 +18524,8 @@ ContinueOpenWindow:
         }
     }
 
-    if (!gPluginMode && !flags.quickLook && !flags.configureRestrictedUse && !flags.stressTestPath &&
-        !flags.controlPipeName && len(gWindows) > 0) {
+    if (!gPluginMode && !flags.quickLook && !flags.configureRestrictedUse && len(flags.stressTestPath) == 0 &&
+        len(flags.controlPipeName) == 0 && len(gWindows) > 0) {
         OfferSettingsRecovery(gWindows[0]);
         if (len(gWindows) == 0) {
             goto Exit;

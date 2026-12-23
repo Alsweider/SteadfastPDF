@@ -94,3 +94,41 @@ test("language and page dialog titles do not display menu mnemonics or ellipses"
     }
   }
 });
+
+
+test("settings recovery has complete localized instructions without upstream rebranding", async () => {
+  const file = Bun.file(new URL("../../translations/catalog.txt", import.meta.url));
+  const { entries } = readCatalog(await file.text());
+  const keys = [
+    "Settings recovery",
+    "A protected settings backup was found.",
+    "Restoring will close SteadfastPDF. Start it again to use the recovered settings.",
+    "Decide later",
+    "Discard recovery",
+    "Discard the protected settings backup? This cannot be undone.",
+    "Close all other SteadfastPDF instances using this settings profile and try again.",
+    "The restored file could not be verified. The recovery copy was kept.",
+    "The settings recovery operation failed. The recovery copy was kept.",
+  ];
+  const scripts = {
+    am: /\p{Script=Armenian}/u,
+    ku: /\p{Script=Arabic}/u,
+    my: /\p{Script=Latin}/u,
+    mm: /\p{Script=Myanmar}/u,
+    sat: /\p{Script=Ol_Chiki}/u,
+    "sp-rs": /\p{Script=Latin}/u,
+    "sr-rs": /\p{Script=Cyrillic}/u,
+  } as const;
+  for (const key of keys) {
+    for (const [locale] of gLangs) {
+      if (locale === "en") continue;
+      const label = `${locale}: ${key}`;
+      const value = entries.get(key)?.get(locale) ?? "";
+      expect(value, label).not.toBe("");
+      expect(value, label).not.toContain("SumatraPDF");
+      expect((value.match(/SteadfastPDF/g) ?? []).length, label).toBe((key.match(/SteadfastPDF/g) ?? []).length);
+      const script = scripts[locale as keyof typeof scripts];
+      if (script) expect(script.test(value.replaceAll("SteadfastPDF", "")), label).toBe(true);
+    }
+  }
+});

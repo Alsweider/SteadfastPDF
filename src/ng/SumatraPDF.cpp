@@ -9116,8 +9116,8 @@ int GpuiMain(int argc, char** argv) {
         gIsStartup = false;
 #endif
     }
-    if (!gPluginMode && !gFlags->quickLook && !gFlags->configureRestrictedUse && !gFlags->stressTestPath &&
-        !gFlags->controlPipeName && !gOtherInstanceRunning && len(gWindows) > 0) {
+    if (!gPluginMode && !gFlags->quickLook && !gFlags->configureRestrictedUse && len(gFlags->stressTestPath) == 0 &&
+        len(gFlags->controlPipeName) == 0 && !gOtherInstanceRunning && len(gWindows) > 0) {
         OfferSettingsRecovery(gWindows[0]);
     }
     StartSumatraControl(gFlags->controlPipeName);
