@@ -1,0 +1,23 @@
+name: Verify combined last-read thumbnails and NG settings palette
+on:
+  push:
+    branches: [verify/lastread-combined-ng]
+permissions:
+  contents: read
+jobs:
+  ng:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 39c6f51e1610c4e4052f594f41e62b306f382ba9
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Verify exact candidate
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = 39c6f51e1610c4e4052f594f41e62b306f382ba9
+      - name: Build NG debug
+        run: bun cmd/ng-build.ts -dbg SumatraPDF
+      - name: Focused regression tests
+        run: bun tests/run-github-ci.ts thumbnail-last-read,issue-5817,thumbnail-cache-dir,command-palette-settings,settings-recovery-dialog,session-restore-tab-state -ng
