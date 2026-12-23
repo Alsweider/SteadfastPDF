@@ -5,7 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
 import { IS_WIN } from "./host.ts";
-import { cmdId, makePdf, pollUntil, runStandalone, USE_NG, writeAppdata } from "./util.ts";
+import { cmdId, makePdf, pollUntil, runStandalone, USE_NG, usePreparedTestExe, writeAppdata } from "./util.ts";
 import { killAndWait, launchControlled, sendCommandSync } from "./win-automation.ts";
 
 const GENERIC_READ = 0x80000000;
@@ -93,4 +93,13 @@ export async function testit(): Promise<void> {
   await observe("several-hundred-kb", 600, 2, 400_000);
   await observe("over-one-mb", 950, 8, 1_000_000);
 }
-if (import.meta.main) await runStandalone(testit);
+if (import.meta.main) {
+  const packageExe = process.env.STEADFAST_BENCH_EXE;
+  if (packageExe) {
+    // Use the unmodified executable and adjacent libraries from the verified release artifact.
+    usePreparedTestExe(packageExe);
+    await testit();
+  } else {
+    await runStandalone(testit);
+  }
+}

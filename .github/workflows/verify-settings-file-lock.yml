@@ -1,33 +1,45 @@
-name: Observe large locked settings save
+name: Observe locked saves in release packages
 on:
   push:
-    branches: [verify/large-settings-file-lock]
+    branches: [verify/release-settings-file-lock]
 permissions:
   contents: read
+  actions: read
 jobs:
-  classic:
+  benchmark:
     runs-on: windows-2025-vs2026
-    timeout-minutes: 45
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: Classic
+            artifact: 17631274340
+            flag: ''
+          - edition: NG
+            artifact: 17631319648
+            flag: '-ng'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-      - name: Build Classic ASan
-        run: bun cmd/build.ts -asan -dbg
-      - name: Observe actual locked settings
-        env:
-          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
-        run: bun tests/run-github-ci.ts settings-file-lock-observation
-  ng:
-    runs-on: windows-2025-vs2026
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
         with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
-      - name: Build NG debug
-        run: bun cmd/ng-build.ts -dbg SumatraPDF
-      - name: Observe actual locked settings
-        run: bun tests/run-github-ci.ts settings-file-lock-observation -ng
+          run-id: 51260078054
+          artifact-ids: ${{ matrix.artifact }}
+          github-token: ${{ github.token }}
+          path: release-input
+      - name: Extract exact package and observe saves
+        shell: pwsh
+        run: |
+          $archives = @(Get-ChildItem -LiteralPath 'release-input' -Recurse -File -Filter '*.zip')
+          if ($archives.Count -ne 1) { throw 'Expected exactly one package ZIP' }
+          Get-FileHash -LiteralPath $archives[0].FullName -Algorithm SHA256
+          Expand-Archive -LiteralPath $archives[0].FullName -DestinationPath 'release-package'
+          $apps = @(Get-ChildItem -LiteralPath 'release-package' -Recurse -File -Filter 'SteadfastPDF.exe')
+          if ($apps.Count -ne 1) { throw 'Expected exactly one SteadfastPDF.exe' }
+          Get-FileHash -LiteralPath $apps[0].FullName -Algorithm SHA256
+          $env:STEADFAST_BENCH_EXE = $apps[0].FullName
+          bun tests/settings-file-lock-observation.ts ${{ matrix.flag }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
