@@ -124,6 +124,8 @@ struct ToolbarSplitState {
 
 struct ToolbarUI {
     float pageDigitDx = 0;
+    // the font size pageDigitDx was measured at
+    float pageDigitFontPx = 0;
     gp::Entity<ToolbarView> view;
     // laid-out rect of each built button, parallel to btnCmds
     Vec<gp::Bounds> btnBounds;
@@ -305,8 +307,9 @@ static int ToolbarRowsForWidth(MainWindow* win, int dx) {
     int x = 0;
     for (int item : ui->rowItems) {
         int w = item < 0 ? -item : (item < len(ui->btnBounds) ? (int)ui->btnBounds[item].w : 0);
+        // not laid out yet, or nothing to show: it takes no room
         if (w <= 0) {
-            return 1;
+            continue;
         }
         if (x > 0 && x + w > dx) {
             rows++;
@@ -1082,6 +1085,17 @@ static gp::El* ToolbarSeparator(gp::Ctx* cx, int rowDy) {
     return gp::Div(cx->a)->W((float)DpiScale(12))->H((float)rowDy)->Shrink0();
 }
 
+// orig's toolbar font: UIFontSize when set, no bigger than the button row
+// leaves room for; ng's own defPx otherwise
+static float TbFontPx(Toolbar* tb, float defPx) {
+    int px = GetUserUiFontSize();
+    if (px <= 0) {
+        return defPx;
+    }
+    int maxPx = tb->iconSize - 2 * DpiScale(2) - 2;
+    return (float)std::max(std::min(px, maxPx), 9);
+}
+
 static gp::El* ToolbarIcon(gp::Ctx* cx, Str svg, int iconSize, Color col) {
     return gpc::Icon::New(cx, gp::IconName::None)
         ->Data(ToGpui(svg))
@@ -1217,15 +1231,16 @@ static gp::El* ToolbarButton(MainWindow* win, gp::Ctx* cx, int idx, const Toolba
     if (bi.isText && bi.cmdId == CmdZoomCustom && !noTranslate) {
         // orig's ToolbarZoomButton: as wide as the widest zoom, so the buttons
         // after it don't move as the zoom changes
-        float widest = gp::MeasureText(&cx->win->paint, ToGpui(StrL("8888%")), 13, 0).w;
+        float fontPx = TbFontPx(tb, 13);
+        float widest = gp::MeasureText(&cx->win->paint, ToGpui(StrL("8888%")), fontPx, 0).w;
         b->W(widest + (float)(2 * iconPad));
         TempStr label = ToolbarZoomTextTemp(win);
-        b->Child(gp::TextEl(cx->a, GpuiDup(cx->a, label))->Font(13)->Fg(ToGpui(fg)));
+        b->Child(gp::TextEl(cx->a, GpuiDup(cx->a, label))->Font(fontPx)->Fg(ToGpui(fg)));
         return b;
     }
     if (bi.isText) {
         Str label = noTranslate ? bi.toolTip : trans::GetTranslation(bi.toolTip);
-        b->Child(gp::TextEl(cx->a, GpuiDup(cx->a, label))->Font(13)->Fg(ToGpui(fg)));
+        b->Child(gp::TextEl(cx->a, GpuiDup(cx->a, label))->Font(TbFontPx(tb, 13))->Fg(ToGpui(fg)));
         return b;
     }
     Str svg = bi.svgIcon ? bi.svgIcon : Str(bi.icon);
@@ -1301,7 +1316,7 @@ static void AddPageInfo(MainWindow* win, gp::Ctx* cx, gp::El* row) {
     float pageGap = (float)(DpiScale(kTextPaddingRight) + DpiScale(kButtonSpacingX));
     float smallGap = (float)DpiScale(4);
     float editDx = (float)DpiScale(52);
-    constexpr float kPageFontSize = 13;
+    float pageFontPx = TbFontPx(tb, 13);
 
     // the group stands in for the page box when a rect is asked for
     int idx = len(ui->btnCmds);
@@ -1310,16 +1325,18 @@ static void AddPageInfo(MainWindow* win, gp::Ctx* cx, gp::El* row) {
         gp::Div(cx->a)->FlexRow()->H((float)tb->rowDy)->Shrink0()->ItemsCenter()->BoundsOut(&ui->btnBounds[idx]);
 
     auto text = [&](Str s, float padL, float padR) {
-        return gp::TextEl(cx->a, GpuiDup(cx->a, s))->Font(kPageFontSize)->Fg(ToGpui(fg))->PadL(padL)->PadR(padR);
+        return gp::TextEl(cx->a, GpuiDup(cx->a, s))->Font(pageFontPx)->Fg(ToGpui(fg))->PadL(padL)->PadR(padR);
     };
     auto edit = [&](gp::Str id, gp::InputState* st) {
-        return EditStyle(cx,
-                         gpc::Input::New(cx, id, st)
-                             ->WithSize(gp::UiSize::Small)
-                             ->Align(gpc::InputAlign::Right)
-                             ->W(editDx)
-                             ->IntoEl(),
-                         st, EditLook::Frame);
+        gp::El* e = EditStyle(cx,
+                              gpc::Input::New(cx, id, st)
+                                  ->WithSize(gp::UiSize::Small)
+                                  ->Align(gpc::InputAlign::Right)
+                                  ->W(editDx)
+                                  ->IntoEl(),
+                              st, EditLook::Frame);
+        // the Small input's own font unless UIFontSize says otherwise
+        return GetUserUiFontSize() > 0 ? e->Font(pageFontPx) : e;
     };
 
     group->Child(text(tb->hasChapters ? Tr("Chapter:") : Tr("Page:"), smallGap, pageGap));
@@ -1332,9 +1349,10 @@ static void AddPageInfo(MainWindow* win, gp::Ctx* cx, gp::El* row) {
     if (tb->pageTotalDigits == 0) {
         group->Child(text(tb->pageTotal, pageGap, smallGap));
     } else {
-        if (ui->pageDigitDx == 0) {
-            ui->pageDigitDx = MaxPageDigitWidth(
-                [&](Str s) { return gp::MeasureText(&cx->win->paint, ToGpui(s), kPageFontSize, 0).w; });
+        if (ui->pageDigitDx == 0 || ui->pageDigitFontPx != pageFontPx) {
+            ui->pageDigitDx =
+                MaxPageDigitWidth([&](Str s) { return gp::MeasureText(&cx->win->paint, ToGpui(s), pageFontPx, 0).w; });
+            ui->pageDigitFontPx = pageFontPx;
         }
         bool hasPrefix = len(tb->pageTotalPrefix) > 0;
         if (hasPrefix) {
@@ -1513,7 +1531,9 @@ gp::El* ToolbarBuild(MainWindow* win, gp::Ctx* cx) {
         row->Child(ToolbarButton(win, cx, len(ui->btnCmds) - 1, bi, enabled, IsCmdChecked(win, bi.cmdId)));
     }
     if (!floating) {
-        row->Child(gp::Div(cx->a)->Flex1()->H(gp::kFill)->Click(gp::ClickWinCaption));
+        // one row high: a full-height spacer made the last row as tall as the
+        // whole toolbar and pushed it under the canvas
+        row->Child(gp::Div(cx->a)->Flex1()->H((float)tb->rowDy)->Click(gp::ClickWinCaption));
     }
 
     if (tb->wantPageFocus) {
