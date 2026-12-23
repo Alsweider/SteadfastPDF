@@ -15,7 +15,7 @@ import { dlopen, FFIType, ptr } from "bun:ffi";
 import { join } from "node:path";
 import { type ControlClient, ControlCommand } from "./control.ts";
 import { IS_MAC, IS_WIN } from "./host.ts";
-import { pollUntil, ROOT, runStandalone, USE_NG, writeAppdata } from "./util.ts";
+import { cmdId, pollUntil, ROOT, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import {
   findCanvas,
   killAndWait,
@@ -23,7 +23,7 @@ import {
   openContextMenu,
   waitForContextMenu,
 } from "./win-automation.ts";
-import { getMenuItemText, getPopupMenuHandle, getSubMenu, getWindowRect, postMessage, sendMessage } from "./winapi.ts";
+import { getMenuItemId, getMenuItemText, getPopupMenuHandle, getSubMenu, getWindowRect, postMessage, sendMessage } from "./winapi.ts";
 
 const name = "issue-6705";
 const PDF = join(ROOT, "ext", "a-zlib", "zlib.3.pdf");
@@ -66,11 +66,21 @@ function nativeTitles(menu: bigint): string[] {
 
 // The parenthesized text in these labels is part of the translation (#6735).
 async function checkHebrewMenus(frame: number, pid: number, menu: bigint, titles: string[], fails: string[]) {
-  const settings = titles.findIndex((t) => t.startsWith("אפשרויות"));
-  const sub = settings >= 0 ? getSubMenu(menu, settings) : 0n;
-  // The offline SteadfastPDF menu label is Hebrew-only; its dialog title is separate.
-  if (!sub || !nativeTitles(sub).some((t) => t.startsWith("שנה שפה..."))) {
-    fails.push("he: missing translated Change Language menu entry");
+  // Identify the command rather than assume a particular mnemonic on its parent.
+  const languageId = cmdId("CmdChangeLanguage");
+  const matches: string[] = [];
+  for (let i = 0; i < titles.length; i++) {
+    const sub = getSubMenu(menu, i);
+    if (!sub) continue;
+    const items = nativeTitles(sub);
+    for (let j = 0; j < items.length; j++) {
+      if (getMenuItemId(sub, j) === languageId) {
+        matches.push(getMenuItemText(sub, j));
+      }
+    }
+  }
+  if (matches.length !== 1 || matches[0] !== "שנה שפה...") {
+    fails.push(`he: expected one translated Change Language menu entry, got ${JSON.stringify(matches)}; menus ${JSON.stringify(titles)}`);
   }
   const canvas = findCanvas(frame);
   if (!canvas) throw new Error("he: missing canvas");
