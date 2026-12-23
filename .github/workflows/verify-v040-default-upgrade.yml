@@ -1,0 +1,53 @@
+name: Reproduce actual Windows upgrade configuration
+on:
+  push:
+    branches: [verify/v040-default-upgrade]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  registered-upgrade:
+    name: Upgrade v0.3.0 to v0.4.0 (${{ matrix.edition }})
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: Classic
+            artifact: 17644246810
+            digest: 546ba818a4a3aac2153f06ae10fdcb4a511c4ff3e59edbf25cfada0dbce5b0ac
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Fetch and verify exact tagged package
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ matrix.artifact }}
+          EXPECTED_DIGEST: ${{ matrix.digest }}
+          EDITION: ${{ matrix.edition }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'Disposable runner required.' }
+          $root = Join-Path $env:RUNNER_TEMP 'v040_candidate'
+          New-Item -ItemType Directory -Path $root | Out-Null
+          $outer = Join-Path $root 'artifact.zip'
+          curl.exe --fail --silent --show-error --location --header "Authorization: Bearer $env:GH_TOKEN" --header "Accept: application/vnd.github+json" --output $outer "https://api.github.com/repos/Alsweider/SteadfastPDF/actions/artifacts/$env:ARTIFACT_ID/zip"
+          if ($LASTEXITCODE -ne 0) { throw 'Artifact download failed.' }
+          if ((Get-FileHash -LiteralPath $outer -Algorithm SHA256).Hash -ine $env:EXPECTED_DIGEST) { throw 'Artifact digest mismatch.' }
+          Expand-Archive -LiteralPath $outer -DestinationPath (Join-Path $root 'outer')
+          $zip = Join-Path $root "outer\SteadfastPDF-$env:EDITION-64.zip"
+          if (!(Test-Path -LiteralPath $zip -PathType Leaf)) { throw 'Unexpected artifact structure.' }
+          Write-Host "Release ZIP SHA256: $((Get-FileHash -LiteralPath $zip).Hash)"
+          Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $root 'candidate')
+          $exe = Join-Path $root 'candidate\SteadfastPDF\SteadfastPDF.exe'
+          if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Executable not found.' }
+          Write-Host "Candidate EXE SHA256: $((Get-FileHash -LiteralPath $exe).Hash)"
+          "V040_CANDIDATE=$exe" >> $env:GITHUB_ENV
+      - name: Verify registered update, cancellation and settings preservation
+        shell: pwsh
+        env:
+          EDITION: ${{ matrix.edition }}
+        run: ./tests/windows-default-upgrade.ps1 -Edition $env:EDITION -Candidate $env:V040_CANDIDATE
