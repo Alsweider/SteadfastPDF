@@ -75,11 +75,13 @@ jobs:
         run: bun tests/ad-hoc-issue-report.ts --ci
       - name: Verify explicit file navigation and comic spread boundaries
         shell: pwsh
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
         run: |
           if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
-          bun tests/next-file-at-end.ts -ng -exe "out/win/rel/SumatraPDF.exe" --no-build
+          bun tests/next-file-at-end.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          bun tests/issue-1324.ts -ng -exe "out/win/rel/SumatraPDF.exe" --no-build
+          bun tests/issue-1324.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package NG Windows x64
         shell: pwsh
@@ -199,11 +201,13 @@ jobs:
         run: bun tests/ad-hoc-issue-report.ts --ci
       - name: Verify explicit file navigation and comic spread boundaries
         shell: pwsh
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
         run: |
           if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
-          bun tests/next-file-at-end.ts -exe "out/rel64/SumatraPDF.exe" --no-build
+          bun tests/next-file-at-end.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          bun tests/issue-1324.ts -exe "out/rel64/SumatraPDF.exe" --no-build
+          bun tests/issue-1324.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package Classic Windows x64
         shell: pwsh
