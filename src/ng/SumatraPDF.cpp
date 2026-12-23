@@ -1883,6 +1883,9 @@ static WindowTab* ShowDocumentlessTab(MainWindow* win, Str fullPath, LoadReuse r
             MarkTabDocumentClosed(tab);
         }
         DocController* prev = tab->ctrl;
+        if (!str::EqI(tab->filePath, fullPath)) {
+            RefreshThumbnailOnClose(prev, tab->skipHistory);
+        }
         tab->ctrl = nullptr;
         win->ctrl = nullptr;
         win->currentTabTemp = nullptr;
@@ -2250,6 +2253,9 @@ static MainWindow* LoadDocumentFinish(MainWindow* win, Str fullPath, DocControll
             MarkTabDocumentClosed(reuseTab);
         }
         DocController* prev = reuseTab->ctrl;
+        if (!str::EqI(reuseTab->filePath, fullPath)) {
+            RefreshThumbnailOnClose(prev, reuseTab->skipHistory);
+        }
         reuseTab->ctrl = nullptr;
         win->ctrl = nullptr;
         win->currentTabTemp = nullptr;
@@ -4740,6 +4746,9 @@ void CloseWindow(MainWindow* win, bool quitIfLast) {
     RememberDefaultWindowPosition(win);
     // snapshot the last window before it leaves gWindows; an empty list wipes the session
     bool lastWindow = len(gWindows) == 1;
+    if (lastWindow && quitIfLast) {
+        gAppQuitting = true;
+    }
     if (!gDontSaveSettings && lastWindow) {
         ScheduleSaveSettings();
         FlushScheduledSaveSettings();
@@ -4824,6 +4833,7 @@ static void FinishExit(PendingExit* p) {
         }
     }
     gDontSaveSettings = true;
+    gAppQuitting = true;
 
     Vec<MainWindow*> toClose = gWindows;
     for (MainWindow* win : toClose) {
