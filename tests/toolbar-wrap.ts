@@ -6,7 +6,7 @@
 
 import { join } from "node:path";
 import { type ControlClient, ControlCommand } from "./control.ts";
-import { ROOT, runStandalone, tmpPath } from "./util.ts";
+import { ROOT, runStandalone, tmpPath, USE_NG } from "./util.ts";
 import { killAndWait, launchControlled } from "./win-automation.ts";
 import { captureWindowToPng, findChildWindow, getWindowRect, getWorkArea, sleep } from "./winapi.ts";
 
@@ -40,6 +40,22 @@ async function measure(dx: number, png: string): Promise<{ dy: number; editDy: n
       throw new Error(`toolbar-wrap: requested a ${dx}px frame, got ${actualDx}px`);
     }
     const dy = await toolbarDy(client);
+    if (USE_NG) {
+      // The laid-out buttons must stay inside the toolbar, including its last wrapped row.
+      const layout = await client.layout();
+      const bounds = layout.items.toolbar.rect;
+      const raw = String((await client.request(ControlCommand.TestToolbarButtons, []))[1] ?? "");
+      const visible = [...raw.matchAll(/^idx=\d+ cmd=(\d+) hidden=0 rect=(-?\d+),(-?\d+),(-?\d+),(-?\d+)/gm)]
+        .filter((m) => Number(m[1]) !== 0);
+      if (visible.length < 5) throw new Error(`toolbar-wrap: too few visible buttons: ${raw}`);
+      for (const m of visible) {
+        const x = Number(m[2]), y = Number(m[3]), x2 = Number(m[4]), y2 = Number(m[5]);
+        if (x2 <= x || y2 <= y || x < bounds.x - 2 || x2 > bounds.x + bounds.dx + 2 ||
+            y < bounds.y - 2 || y2 > bounds.y + bounds.dy + 2) {
+          throw new Error(`toolbar-wrap: button ${m[1]} outside toolbar ${JSON.stringify(bounds)}: ${m[0]}`);
+        }
+      }
+    }
     const hwnd = findChildWindow(frame, "SUMATRA_VIRT_TOOLBAR");
     if (hwnd) {
       captureWindowToPng(hwnd, tmpPath(png));

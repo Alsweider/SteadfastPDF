@@ -214,6 +214,7 @@ import { testit as issue6480 } from "./issue-6480.ts";
 import { testit as issue6481 } from "./issue-6481.ts";
 import { testit as autoScrollExtras } from "./auto-scroll-extras.ts";
 import { testit as toolbarWrap } from "./toolbar-wrap.ts";
+import { testit as ngUiFontSize } from "./ng-ui-font-size.ts";
 import { testit as reopenClosedWindow } from "./reopen-closed-window.ts";
 import { testit as tabGroupAutoSync } from "./tab-group-autosync.ts";
 import { testit as translateDialogOwner } from "./translate-dialog-owner.ts";
@@ -1440,6 +1441,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6480", issue6480],
   ["issue-6481", issue6481],
   ["toolbar-wrap", toolbarWrap],
+  ["ng-ui-font-size", ngUiFontSize],
   ["reopen-closed-window", reopenClosedWindow],
   ["tab-group-autosync", tabGroupAutoSync],
   ["tab-groups-close-paint", tabGroupsClosePaint],
