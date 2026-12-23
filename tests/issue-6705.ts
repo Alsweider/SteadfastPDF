@@ -16,12 +16,18 @@ import { join } from "node:path";
 import { type ControlClient, ControlCommand } from "./control.ts";
 import { IS_MAC, IS_WIN } from "./host.ts";
 import { pollUntil, ROOT, runStandalone, USE_NG, writeAppdata } from "./util.ts";
-import { killAndWait, launchControlled, waitForContextMenu } from "./win-automation.ts";
-import { getMenuItemText, getPopupMenuHandle, postMessage, sendMessage } from "./winapi.ts";
+import {
+  findCanvas,
+  killAndWait,
+  launchControlled,
+  openContextMenu,
+  waitForContextMenu,
+} from "./win-automation.ts";
+import { getMenuItemText, getPopupMenuHandle, getSubMenu, getWindowRect, postMessage, sendMessage } from "./winapi.ts";
 
 const name = "issue-6705";
 const PDF = join(ROOT, "ext", "a-zlib", "zlib.3.pdf");
-const LANGS = ["ru", "ar", "ku", "fa", "hi", "el", "he", "ta"];
+const LANGS = ["ru", "ar", "ku", "fa", "hi", "el", "he", "ta", "ml", "ne", "th", "pa", "si", "my"];
 const BASE = "CheckForUpdates = false\nRestoreSession = false\nShowMenubar = true\n";
 
 const VK_MENU = 0x12;
@@ -47,8 +53,7 @@ const u32 = IS_WIN
   : null;
 
 // the menu bar titles of a native menu bar, with their '&'
-function nativeTitles(frame: number): string[] {
-  const menu = u32!.symbols.GetMenu(frame as unknown as Parameters<typeof u32.symbols.GetMenu>[0]);
+function nativeTitles(menu: bigint): string[] {
   const out: string[] = [];
   const n = u32!.symbols.GetMenuItemCount(menu);
   for (let i = 0; i < n; i++) {
@@ -57,6 +62,30 @@ function nativeTitles(frame: number): string[] {
     out.push(Buffer.from(buf.buffer, 0, len * 2).toString("utf16le"));
   }
   return out;
+}
+
+// The parenthesized text in these labels is part of the translation (#6735).
+async function checkHebrewMenus(frame: number, pid: number, menu: bigint, titles: string[], fails: string[]) {
+  const settings = titles.findIndex((t) => t.startsWith("אפשרויות"));
+  const sub = settings >= 0 ? getSubMenu(menu, settings) : 0n;
+  // The offline SteadfastPDF menu label is Hebrew-only; its dialog title is separate.
+  if (!sub || !nativeTitles(sub).some((t) => t.startsWith("שנה שפה..."))) {
+    fails.push("he: missing translated Change Language menu entry");
+  }
+  const canvas = findCanvas(frame);
+  if (!canvas) throw new Error("he: missing canvas");
+  const r = getWindowRect(canvas);
+  openContextMenu(canvas, Math.floor((r.left + r.right) / 2), Math.floor((r.top + r.bottom) / 2));
+  const popup = await waitForContextMenu(3000, pid);
+  if (!popup) {
+    fails.push("he: no canvas context menu");
+    return;
+  }
+  const labels = nativeTitles(getPopupMenuHandle(popup));
+  postMessage(popup, WM_KEYDOWN, VK_ESCAPE, 0);
+  if (!labels.some((t) => t.includes("\u200e(OCR)\u200e"))) {
+    fails.push("he: missing direction marks around OCR");
+  }
 }
 
 // what is wrong with the keys of these titles, "" if nothing
@@ -118,7 +147,20 @@ async function checkOrigKeys(lang: string, fails: string[]): Promise<void> {
   const native = await launchControlled(["-appdata", dir, PDF]);
   try {
     await native.client.waitForRenderIdle();
-    const bad = badKeys(nativeTitles(native.frame));
+    const menu = BigInt(u32!.symbols.GetMenu(native.frame as unknown as Parameters<typeof u32.symbols.GetMenu>[0]));
+    const titles = nativeTitles(menu);
+    if (lang === "he") await checkHebrewMenus(native.frame, native.proc.pid, menu, titles, fails);
+    const bad = badKeys(titles);
+    for (const title of titles) {
+      // #6735: the opening parenthesis must start a separate font run.
+      if (lang === "he") {
+        if (/\(&[a-z]\)/i.test(title) && !/\u200e\(&[a-z]\)\u200e$/i.test(title)) {
+          fails.push("he: missing direction marks around access key");
+        }
+      } else if (/(?<!\u200b)\(&[a-z]\)$/i.test(title)) fails.push(`${lang}: missing separator in '${title}'`);
+      if (/\([a-z]\)\s*\(&[a-z]\)$/i.test(title.replace(/[\u200b\u200e]/g, "")))
+        fails.push(`${lang}: two access keys in '${title}'`);
+    }
     if (bad) {
       fails.push(`${lang}: ${bad}`);
     }
@@ -126,7 +168,7 @@ async function checkOrigKeys(lang: string, fails: string[]): Promise<void> {
     native.client.close();
     await killAndWait(native.proc);
   }
-  if (lang !== "ru") {
+  if (lang !== "ru" && lang !== "he") {
     return;
   }
   const tabsDir = writeAppdata(`${name}-${lang}-tabs`, `UiLanguage = ${lang}\n${BASE}ShowMenubarWithTabs = true\n`);
@@ -149,12 +191,12 @@ async function checkOrigKeys(lang: string, fails: string[]): Promise<void> {
     postMessage(frame, WM_SYSCOMMAND, SC_KEYMENU, "f".charCodeAt(0));
     const popup = await waitForContextMenu(3000, proc.pid);
     if (!popup) {
-      fails.push("ru: Alt + F opened no menu");
+      fails.push(`${lang}: Alt + F opened no menu`);
     } else {
       const first = getMenuItemText(getPopupMenuHandle(popup), 0);
       // SteadfastPDF retains the translated submenu mnemonic from its offline catalog.
-      if (first !== "Новое окно (W)") {
-        fails.push(`ru: Alt + F opened a menu starting with '${first}', not File`);
+      if (first !== (lang === "he" ? "חלון חדש \u200e(W)\u200e" : "Новое окно (W)")) {
+        fails.push(`${lang}: Alt + F opened a menu starting with '${first}', not File`);
       }
       postMessage(popup, WM_KEYDOWN, VK_ESCAPE, 0);
     }

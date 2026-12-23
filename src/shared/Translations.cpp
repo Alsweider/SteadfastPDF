@@ -465,6 +465,9 @@ bool Translations_UnitTestAccessKeys() {
                "c To"),
           StrL("Debug")},
          {StrL("T\xE1\xBA\xAD&p tin"), StrL("&Nh\xE1\xBA\xA3y"), StrL("\xC4\x90\xE1\xBB\x8D&c To"), StrL("&Debug")}},
+        // A trailing letter that is already reserved must not remain beside a new key.
+        {{StrL("&File"), StrL("\xE6\x96\x87 (F)"), StrL("\xE6\x9C\x97 (&T)"), StrL("Debug")},
+         {StrL("&File"), StrL("\xE6\x96\x87 (&G)"), StrL("\xE6\x9C\x97 (&R)"), StrL("&Debug")}},
         // Chinese: the English key in parentheses
         {{StrL("\xE6\x96\x87(&F)"), StrL("\xE5\x89\x8D"), StrL("\xE6\x9C\x97"), StrL("Debug")},
          {StrL("\xE6\x96\x87(&F)"), StrL("\xE5\x89\x8D(&G)"), StrL("\xE6\x9C\x97(&R)"), StrL("&Debug")}},
@@ -654,8 +657,17 @@ void AddMissingAccessKeys(StrVec& titles, const StrVec& english) {
         }
         char key = FindEnglishAccessKey(english.At(i), used);
         if (key) {
+            // A translated suffix may display a letter without marking it as
+            // an access key, or retain it after a duplicate key was removed.
+            // If that letter is unavailable, replace the suffix, not append a second one.
+            int n = len(title);
+            if (n >= 3 && title.s[n - 3] == '(' && title.s[n - 1] == ')' &&
+                IsAsciiLetterKey(FoldCaseRune((u8)title.s[n - 2])) &&
+                VecContains(used, FoldCaseRune((u8)title.s[n - 2]))) {
+                title = Str(title.s, n - 3);
+            }
             VecAppend(used, FoldCaseRune(key));
-            titles.SetAt(i, fmt("%s(&%c)", title, key));
+            titles.SetAt(i, fmt("%s(&%c)", str::DupTemp(title), key));
         }
     }
 }
