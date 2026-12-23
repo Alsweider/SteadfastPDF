@@ -297,7 +297,15 @@ struct UpgradeReplacement {
 // clean-install routines that stop services, delete shortcuts or kill the reader.
 enum class UpgradeReplaceResult { Complete, Failed, RollbackFailed };
 
-static UpgradeReplaceResult CommitUpgradeFiles(UpgradeReplacement* files, int count) {
+// Record the first failure before rollback or cleanup can overwrite GetLastError.
+// The diagnostic contains only an operation and a program file name, not a user path.
+struct UpgradeFailure {
+    Str operation;
+    Str file;
+    DWORD error = 0;
+};
+
+static UpgradeReplaceResult CommitUpgradeFiles(UpgradeReplacement* files, int count, UpgradeFailure& failure) {
     bool restoreFailed = false;
     constexpr DWORD flags = MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH;
     for (int i = 0; i < count; i++) {
@@ -306,6 +314,8 @@ static UpgradeReplaceResult CommitUpgradeFiles(UpgradeReplacement* files, int co
             f.staged = {};
             continue;
         }
+        DWORD err = GetLastError();
+        failure = {StrL("MoveFileExW"), path::GetBaseNameTemp(f.target), err};
         for (int j = i - 1; j >= 0; j--) {
             auto& prev = files[j];
             if (MoveFileExW(CWStrTemp(prev.backup), CWStrTemp(prev.target), flags)) {
@@ -322,7 +332,7 @@ static UpgradeReplaceResult CommitUpgradeFiles(UpgradeReplacement* files, int co
     return UpgradeReplaceResult::Complete;
 }
 
-static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic) {
+static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic, UpgradeFailure& failure) {
     const Str classicFiles[] = {
         StrL("libsumatrapdf.dll"), StrL("PdfFilter.dll"), StrL("PdfPreview.dll"), StrL("sumatrapdf-tool.exe"),
         Str(kExeName),
@@ -346,18 +356,32 @@ static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic) {
         auto& f = files[i];
         f.target = path::JoinTemp(dir, names[i]);
         DWORD attrs = GetFileAttributesW(CWStrTemp(f.target));
-        if (attrs == INVALID_FILE_ATTRIBUTES ||
-            (attrs & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_READONLY))) {
+        if (attrs == INVALID_FILE_ATTRIBUTES) {
+            failure = {StrL("GetFileAttributesW"), names[i], GetLastError()};
+            return UpgradeReplaceResult::Failed;
+        }
+        if (attrs & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_READONLY)) {
+            failure = {StrL("ValidateFileAttributes"), names[i], 0};
             return UpgradeReplaceResult::Failed;
         }
         f.staged = CreateUpgradeTempFile(dir);
+        if (len(f.staged) == 0) {
+            failure = {StrL("GetTempFileNameW (stage)"), names[i], GetLastError()};
+            return UpgradeReplaceResult::Failed;
+        }
         f.backup = CreateUpgradeTempFile(dir);
-        if (len(f.staged) == 0 || len(f.backup) == 0 || !CopyFileW(CWStrTemp(f.target), CWStrTemp(f.backup), FALSE)) {
+        if (len(f.backup) == 0) {
+            failure = {StrL("GetTempFileNameW (backup)"), names[i], GetLastError()};
+            return UpgradeReplaceResult::Failed;
+        }
+        if (!CopyFileW(CWStrTemp(f.target), CWStrTemp(f.backup), FALSE)) {
+            failure = {StrL("CopyFileW (backup)"), names[i], GetLastError()};
             return UpgradeReplaceResult::Failed;
         }
         if (i == count - 1) {
             // Copy the downloaded executable rather than recreating it; keep its zone information.
             if (!CopyFileW(CWStrTemp(GetSelfExePathTemp()), CWStrTemp(f.staged), FALSE)) {
+                failure = {StrL("CopyFileW (stage)"), names[i], GetLastError()};
                 return UpgradeReplaceResult::Failed;
             }
         } else {
@@ -366,7 +390,13 @@ static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic) {
             defer {
                 free(data);
             };
-            if (!data || dataSize <= 0 || !file::WriteFile(f.staged, Str((char*)data, dataSize))) {
+            if (!data || dataSize <= 0) {
+                failure = {StrL("GetEmbeddedFileData"), names[i], 0};
+                return UpgradeReplaceResult::Failed;
+            }
+            SetLastError(ERROR_SUCCESS);
+            if (!file::WriteFile(f.staged, Str((char*)data, dataSize))) {
+                failure = {StrL("WriteFile (stage)"), names[i], GetLastError()};
                 return UpgradeReplaceResult::Failed;
             }
         }
@@ -374,10 +404,15 @@ static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic) {
 
     // Revalidate the registration and target edition after staging but before replacing files.
     TempStr target = GetPortableUpgradeDirTemp();
-    if (len(target) == 0 || !path::IsSame(target, dir) || InstalledReaderIsRunning(dir)) {
+    if (len(target) == 0 || !path::IsSame(target, dir)) {
+        failure = {StrL("RevalidateInstallation"), Str(kExeName), 0};
         return UpgradeReplaceResult::Failed;
     }
-    return CommitUpgradeFiles(files, count);
+    if (InstalledReaderIsRunning(dir)) {
+        failure = {StrL("InstalledReaderIsRunning"), Str(kExeName), 0};
+        return UpgradeReplaceResult::Failed;
+    }
+    return CommitUpgradeFiles(files, count, failure);
 }
 
 
@@ -411,6 +446,23 @@ static bool InstalledReaderIsRunning(Str dir) {
 
 static void ShowPortableUpgradeMsg(HWND hwnd, Str message, UINT flags) {
     MessageBoxW(hwnd, CWStrTemp(message), CWStrTemp(Tr("SteadfastPDF Update")), flags);
+}
+
+static TempStr FormatUpgradeFailure(Str message, const UpgradeFailure& failure) {
+    if (len(failure.operation) == 0) {
+        return message;
+    }
+    if (failure.error == 0) {
+        return fmt("%s\n\n%s: %s", message, failure.operation, failure.file);
+    }
+    DWORD error = failure.error;
+    TempStr description = GetLastErrorStrTemp(error);
+    if (str::IsNull(description)) {
+        description = StrL("");
+    }
+    str::TrimWSInPlace(description, str::TrimOpt::Both);
+    return fmt("%s\n\n%s: %s\n0x%x (%u)\n%s", message, failure.operation, failure.file, (u32)error, (u32)error,
+               description);
 }
 
 void LaunchPortableUpgrade(HWND hwnd) {
@@ -465,15 +517,21 @@ int RunPortableUpgrade(Str expectedDir) {
 #else
     constexpr bool classic = true;
 #endif
-    UpgradeReplaceResult result = ReplacePortableUpgradeFiles(dir, classic);
+    UpgradeFailure failure;
+    UpgradeReplaceResult result = ReplacePortableUpgradeFiles(dir, classic, failure);
     if (result == UpgradeReplaceResult::RollbackFailed) {
-        ShowPortableUpgradeMsg(nullptr, Tr("The update could not be rolled back completely. Backups were kept in the installation folder."),
-                               MB_OK | MB_ICONERROR);
+        ShowPortableUpgradeMsg(
+            nullptr,
+            FormatUpgradeFailure(Tr("The update could not be rolled back completely. Backups were kept in the installation folder."),
+                                 failure),
+            MB_OK | MB_ICONERROR);
         return 1;
     }
     if (result != UpgradeReplaceResult::Complete) {
-        ShowPortableUpgradeMsg(nullptr, Tr("The program files could not be updated. Close any PDF previews and try again."),
-                               MB_OK | MB_ICONWARNING);
+        ShowPortableUpgradeMsg(
+            nullptr,
+            FormatUpgradeFailure(Tr("The program files could not be updated. Close any PDF previews and try again."), failure),
+            MB_OK | MB_ICONWARNING);
         return 1;
     }
     ShowPortableUpgradeMsg(nullptr, Tr("The update is installed. Restart SteadfastPDF to use it."), MB_OK | MB_ICONINFORMATION);
