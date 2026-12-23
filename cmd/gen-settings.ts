@@ -1988,6 +1988,13 @@ const globalPrefs: Field[] = [
       "instead of jumping to the top (useful when zoomed in on similarly sized pages)",
   ).ver("3.7"),
   field(
+    "PreviousPageAtBottom",
+    Bool,
+    false,
+    "if true, Previous Page opens the previous page or spread at the bottom in single page, facing and book views. " +
+      "RememberViewOffsetOnPageTurn takes precedence",
+  ).ver("3.7"),
+  field(
     "MouseWheelTurnsPage",
     Bool,
     false,
@@ -2840,6 +2847,7 @@ const globalPrefsLayout = [
   "DisableLeftDragPan",
   "ExplorerQuickLook",
   "RememberViewOffsetOnPageTurn",
+  "PreviousPageAtBottom",
   "MouseWheelTurnsPage",
   "InvertMouseWheel",
   "ScrollEdgeTurnsPage",
