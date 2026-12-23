@@ -1,0 +1,22 @@
+name: Verify multilingual menu rendering
+on:
+  push:
+    branches: [verify/multilingual-language-hint]
+permissions:
+  contents: read
+jobs:
+  classic:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4727636753ba7fe9cc0c3d95ba081ea84c22b52a
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build Classic ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Verify language menus and recovery
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts issue-6705,settings-recovery-dialog,toolbar-zoom-text
