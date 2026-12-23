@@ -73,7 +73,7 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
         run: bun tests/ad-hoc-issue-report.ts --ci
-      - name: Verify explicit file navigation and comic spread boundaries
+      - name: Verify navigation, comic spread boundaries and find shortcuts
         shell: pwsh
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
@@ -82,6 +82,8 @@ jobs:
           bun tests/next-file-at-end.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-1324.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6722.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package NG Windows x64
         shell: pwsh
@@ -199,7 +201,7 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
         run: bun tests/ad-hoc-issue-report.ts --ci
-      - name: Verify explicit file navigation and comic spread boundaries
+      - name: Verify navigation, comic spread boundaries and find shortcuts
         shell: pwsh
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
@@ -208,6 +210,8 @@ jobs:
           bun tests/next-file-at-end.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-1324.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6722.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package Classic Windows x64
         shell: pwsh
