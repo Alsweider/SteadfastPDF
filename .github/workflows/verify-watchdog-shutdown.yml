@@ -1,0 +1,25 @@
+name: Verify watchdog shutdown
+on:
+  push:
+    branches: [verify/watchdog-shutdown]
+permissions:
+  contents: read
+jobs:
+  classic:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 7e4203061cd9f543d26c8fa1538555680dcac0e0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Verify exact candidate
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = 7e4203061cd9f543d26c8fa1538555680dcac0e0
+      - name: Build Classic ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Focused regression tests
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts issue-6651,settings-backup-recovery,settings-recovery-dialog,end-session-saves
