@@ -75,9 +75,10 @@ function exeFromArgv(argv: string[]): string {
 export const EXE_FROM_ARGV = exeFromArgv(process.argv);
 const SOURCE_EXE =
   EXE_FROM_ARGV ||
+  // Explicit CI executable takes precedence over the edition's default build.
+  process.env.SUMATRA_TEST_EXE ||
   (IS_MAC ? join(ROOT, "out", "mac", "dbg-asan", "SumatraPDF") : "") ||
   (USE_NG ? join(ROOT, "out", "win", "dbg", "SumatraPDF.exe") : "") ||
-  process.env.SUMATRA_TEST_EXE ||
   join(ROOT, "out", "dbg64", "SumatraPDF.exe");
 
 // Keep the executable and its portable settings file in a fresh directory for
