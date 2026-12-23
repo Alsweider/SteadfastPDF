@@ -1,0 +1,23 @@
+name: Compare NG command palette against current main
+on:
+  push:
+    branches: [verify/ng-palette-baseline]
+permissions:
+  contents: read
+jobs:
+  ng:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 20c71aeadbec113e0e22f8942b5b644a968b3eb5
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Verify exact baseline
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = 20c71aeadbec113e0e22f8942b5b644a968b3eb5
+      - name: Build NG debug
+        run: bun cmd/ng-build.ts -dbg SumatraPDF
+      - name: Verify existing command palette behavior
+        run: bun tests/run-github-ci.ts command-palette-settings -ng
