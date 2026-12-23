@@ -911,6 +911,13 @@ TempStr DisplayModeResultTemp(Str action, int* exitCodeOut) {
         return finish(StrL("NOTREADY no-doc"), 2);
     }
 
+    if (str::EqI(action, StrL("next-file-state"))) {
+        NotificationWnd* hint = GetNotificationForGroup(win, kNotifNextFileHint);
+        // Report only; do not start a directory scan or show a notification.
+        return finish(fmt("enabled=%d bottom=%d hint=%d currentTab=%d",
+                          (int)gSettings->showFileNavigateHint, (int)IsAtDocumentBottom(win),
+                          (int)(hint != nullptr), (int)(hint && NotificationTab(hint) == win->CurrentTab())), 0);
+    }
     if (str::EqI(action, StrL("next-file-hint"))) {
         NotificationWnd* hint = GetNotificationForGroup(win, kNotifNextFileHint);
         if (hint && NotificationTab(hint) == win->CurrentTab()) {
