@@ -1774,7 +1774,15 @@ static void ExecuteControlRequest(ControlRequest* req) {
                 AppendTestResult(req, 2, StrL("NOTREADY no-window"));
                 break;
             }
-            AppendTestResult(req, 0, SelectTextKeyboardResultTemp(win));
+            // what holds the keys: a focused text field takes the caret keys
+            gp::Window* gw = win->gpuiWin;
+            int focusId = gw ? (int)gw->focusId : 0;
+            gp::InputState* in = gw && gw->input && gw->input->focused ? gw->input : nullptr;
+            Str label = in ? FromGpui(in->accessibilityLabel) : Str{};
+            Str placeholder = in ? FromGpui(in->accessibilityPlaceholder) : Str{};
+            AppendTestResult(req, 0,
+                             fmt("%s focusId=%d textFocused=%d textLabel=%s textPlaceholder=%s",
+                                 SelectTextKeyboardResultTemp(win), focusId, in ? 1 : 0, label, placeholder));
             break;
         }
 
@@ -3038,6 +3046,27 @@ static void ExecuteControlRequest(ControlRequest* req) {
             Str cmd = StringArg(req, 0);
             bool ok = ExecuteDdeCmds(cmd);
             AppendTestResult(req, ok ? 0 : 1, ok ? StrL("1") : StrL("0"));
+            break;
+        }
+
+        case ControlCmd::TestSelectTab: {
+            MainWindow* win = FirstWindow();
+            if (!win) {
+                AppendTestResult(req, 2, StrL("NOTREADY no-window"));
+                break;
+            }
+            i32 idx = -1;
+            IntArg(req, 0, idx);
+            int nTabs = len(win->Tabs());
+            if (idx >= nTabs) {
+                AppendTestResult(req, 1, fmt("bad tab index %d, count=%d", idx, nTabs));
+                break;
+            }
+            if (idx >= 0) {
+                TabsSelect(win, idx);
+            }
+            int curr = win->CurrentTab() ? win->GetTabIdx(win->CurrentTab()) : -1;
+            AppendTestResult(req, 0, fmt("idx=%d count=%d", curr, nTabs));
             break;
         }
 
