@@ -30,6 +30,17 @@ export async function testit(): Promise<void> {
       );
     });
     await pollUntil(readLog, (text) => text.includes("UI thread is responsive again"));
+
+    // With the detector on, quitting must not wait for its outstanding ping.
+    // SteadfastPDF deliberately retains durable atomic settings writes. This
+    // regression test uses an isolated profile on the CI runner's local disk.
+    const quitStart = Date.now();
+    await client.quit();
+    await proc.exited;
+    const quitMs = Date.now() - quitStart;
+    if (quitMs > 3000) {
+      throw new Error(`#6651: quitting with DebugDetectBlockedUI took ${quitMs} ms`);
+    }
   } finally {
     client.close();
     await killAndWait(proc);
