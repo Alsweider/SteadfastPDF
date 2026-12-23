@@ -25,6 +25,7 @@ extern void UncExistsTest();
 extern void NonVirtualPathTest();
 extern void FileWatcherOverflowTest();
 extern void FileUtilTest();
+extern bool SettingsRecoveryUnitTests();
 extern void ExifTest();
 extern void GuessFileTypeTest();
 extern void JsonTest();
@@ -179,6 +180,7 @@ int main(int argc, char** argv) {
     NonVirtualPathTest();
     FileWatcherOverflowTest();
     FileUtilTest();
+    utassert(SettingsRecoveryUnitTests());
     ExifTest();
     GuessFileTypeTest();
     JsonTest();

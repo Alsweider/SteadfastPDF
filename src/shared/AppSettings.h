@@ -22,6 +22,15 @@ TempStr GetSettingsPathTemp();
 TempStr GetSettingsFileNameTemp();
 
 bool LoadSettings();
+enum class SettingsRecoveryResult : u8 { Ok, Busy, Unavailable, Failed, Unverified };
+FILETIME SettingsRecoveryTime();
+TempStr SettingsRecoveryPromptText(FILETIME time);
+Str SettingsRecoveryErrorMessage(SettingsRecoveryResult result);
+bool CanOfferSettingsRecovery();
+SettingsRecoveryResult CheckSettingsRecoveryExclusive();
+// Restore succeeds only when an exclusive profile lock is held. On success
+// the caller must exit without any further settings writes.
+SettingsRecoveryResult ResolveSettingsRecovery(bool restore, FILETIME expectedTime);
 void OpenSettingsFile();
 void ScheduleSaveSettings();
 void FlushScheduledSaveSettings();

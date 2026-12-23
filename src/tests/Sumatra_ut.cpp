@@ -111,6 +111,7 @@ void UncExistsTest();
 void NonVirtualPathTest();
 void FileWatcherOverflowTest();
 void FileUtilTest();
+bool SettingsRecoveryUnitTests();
 void UpdateTempFileTests();
 void ExifTest();
 void GuessFileTypeTest();
@@ -1576,6 +1577,7 @@ int RunAppUnitTests(bool forAi) {
     NonVirtualPathTest();
     FileWatcherOverflowTest();
     FileUtilTest();
+    utassert(SettingsRecoveryUnitTests());
     UpdateTempFileTests();
     ExifTest();
     GuessFileTypeTest();

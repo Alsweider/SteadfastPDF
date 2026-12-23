@@ -10,6 +10,12 @@
 #include "base/UITask.h"
 #if OS_WIN
 #include "base/Win.h"
+#elif !OS_WASM
+#include <cerrno>
+#include <fcntl.h>
+#include <sys/file.h>
+#include <sys/stat.h>
+#include <unistd.h>
 #endif
 #include "gui/Dpi.h"
 #if !defined(SUMATRA_NG)
@@ -45,6 +51,7 @@
 #endif
 #include "FileThumbnails.h"
 #include "Translations.h"
+#include "PdfDate.h"
 #if defined(SUMATRA_NG)
 #include "ShortcutParse.h"
 #endif
@@ -582,6 +589,324 @@ static bool SettingsBytesHaveClosedBlocks(Str data) {
     return ok;
 }
 
+// A profile is identified by its settings directory, not by the executable.
+// Every native reader holds a shared lock while using its settings. Recovery
+// can upgrade only when all other participating instances have left. The lock
+// file is never removed: on POSIX unlinking it would split the lock by inode.
+// No settings data is stored in the lock file.
+#if !OS_WASM
+struct SettingsProfileLock {
+#if OS_WIN
+    HANDLE handle = INVALID_HANDLE_VALUE;
+#else
+    int fd = -1;
+#endif
+    bool locked = false;
+
+    bool Open(Str path) {
+#if OS_WIN
+        handle = CreateFileW(CWStrTemp(path), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
+                             OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+        return handle != INVALID_HANDLE_VALUE;
+#else
+        fd = open(CStrTemp(path), O_CREAT | O_CLOEXEC | O_NOFOLLOW | O_RDWR, 0600);
+        if (fd < 0) {
+            return false;
+        }
+        struct stat st {};
+        if (fstat(fd, &st) != 0 || !S_ISREG(st.st_mode)) {
+            close(fd);
+            fd = -1;
+            return false;
+        }
+        return true;
+#endif
+    }
+
+    bool Lock(bool exclusive, bool wait) {
+#if OS_WIN
+        OVERLAPPED ov{};
+        DWORD flags = (exclusive ? LOCKFILE_EXCLUSIVE_LOCK : 0) | (wait ? 0 : LOCKFILE_FAIL_IMMEDIATELY);
+        locked = handle != INVALID_HANDLE_VALUE && LockFileEx(handle, flags, 0, 1, 0, &ov);
+#else
+        if (fd < 0) {
+            return false;
+        }
+        int op = (exclusive ? LOCK_EX : LOCK_SH) | (wait ? 0 : LOCK_NB);
+        int result;
+        do {
+            result = flock(fd, op);
+        } while (result != 0 && errno == EINTR);
+        locked = result == 0;
+#endif
+        return locked;
+    }
+
+    bool Unlock() {
+        if (!locked) {
+            return true;
+        }
+#if OS_WIN
+        OVERLAPPED ov{};
+        bool ok = UnlockFileEx(handle, 0, 1, 0, &ov);
+#else
+        bool ok = flock(fd, LOCK_UN) == 0;
+#endif
+        if (ok) {
+            locked = false;
+        }
+        return ok;
+    }
+
+    // The upgrade need not be atomic. Any other instance that acquires a
+    // shared lock before us simply makes the nonblocking exclusive request
+    // fail. Never write recovery data without a successful exclusive lock.
+    bool TryExclusive() {
+        if (!locked || !Unlock()) {
+            return false;
+        }
+        if (Lock(true, false)) {
+            return true;
+        }
+        Lock(false, true);
+        return false;
+    }
+
+    bool ReturnToShared() {
+        return Unlock() && Lock(false, true);
+    }
+
+    ~SettingsProfileLock() {
+#if OS_WIN
+        if (handle != INVALID_HANDLE_VALUE) {
+            CloseHandle(handle);
+        }
+#else
+        if (fd >= 0) {
+            close(fd);
+        }
+#endif
+    }
+};
+
+static SettingsProfileLock gSettingsProfileLock;
+static bool gSettingsProfileLockTried = false;
+
+static void RegisterSettingsProfileUse() {
+    if (gSettingsProfileLockTried) {
+        return;
+    }
+    gSettingsProfileLockTried = true;
+    TempStr path = str::JoinTemp(GetSettingsPathTemp(), StrL(".lock"));
+    if (!gSettingsProfileLock.Open(path) || !gSettingsProfileLock.Lock(false, true)) {
+        logf("Settings profile coordination unavailable; direct recovery disabled\n");
+    }
+}
+#else
+static void RegisterSettingsProfileUse() {}
+#endif
+
+// Separate from the normal backup rotation. The current settings must first
+// be safely copied to .bak. A failed replacement leaves .bak.recovery intact.
+// The caller owns an exclusive profile lock and must suppress further writes
+// from this process on success, then close/restart before loading documents.
+static SettingsRecoveryResult RestoreSettingsRecoveryFiles(Str path) {
+    TempStr backupPath = str::JoinTemp(path, StrL(".bak"));
+    TempStr recoveryPath = str::JoinTemp(backupPath, StrL(".recovery"));
+    TempStr recovery = file::ReadFileWithArena(recoveryPath, GetTempArena());
+    if (!SettingsBytesHaveClosedBlocks(recovery)) {
+        return SettingsRecoveryResult::Failed;
+    }
+    if (file::Exists(path)) {
+        TempStr current = file::ReadFileWithArena(path, GetTempArena());
+        if (!SettingsBytesHaveClosedBlocks(current) || !file::WriteFileAtomic(backupPath, current)) {
+            return SettingsRecoveryResult::Failed;
+        }
+    }
+    if (!file::WriteFileAtomic(path, recovery)) {
+        return SettingsRecoveryResult::Failed;
+    }
+    TempStr written = file::ReadFileWithArena(path, GetTempArena());
+    if (!str::Eq(written, recovery)) {
+        logf("Settings restoration written; readback not verified, recovery retained\n");
+        return SettingsRecoveryResult::Unverified;
+    }
+    // A failure removing the recovery copy is harmless; it can be resolved
+    // explicitly on a later start. The primary file is already restored.
+    if (!file::Delete(recoveryPath)) {
+        logf("Settings restored; could not remove resolved recovery copy\n");
+    }
+    return SettingsRecoveryResult::Ok;
+}
+
+
+bool SettingsRecoveryUnitTests() {
+#if OS_WASM
+    return true; // native locking and filesystem recovery are not available
+#else
+    TempStr path = GetTempFilePathTemp(StrL("settings-recovery-test-"));
+    if (len(path) == 0) {
+        return false;
+    }
+    TempStr lockPath = str::JoinTemp(path, StrL(".lock"));
+    TempStr otherLockPath = str::JoinTemp(path, StrL(".other.lock"));
+    TempStr backupPath = str::JoinTemp(path, StrL(".bak"));
+    TempStr recoveryPath = str::JoinTemp(backupPath, StrL(".recovery"));
+    defer {
+        file::Delete(path);
+        file::Delete(lockPath);
+        file::Delete(otherLockPath);
+        file::Delete(backupPath);
+        file::Delete(recoveryPath);
+    };
+    {
+        SettingsProfileLock first;
+        SettingsProfileLock unrelated;
+        if (!first.Open(lockPath) || !first.Lock(false, true) || !unrelated.Open(otherLockPath) ||
+            !unrelated.Lock(false, true)) {
+            return false;
+        }
+        {
+            SettingsProfileLock second;
+            if (!second.Open(lockPath) || !second.Lock(false, true) || first.TryExclusive() || !first.locked ||
+                !unrelated.TryExclusive() || !unrelated.ReturnToShared()) {
+                return false;
+            }
+        }
+        if (!first.TryExclusive() || !first.ReturnToShared()) {
+            return false;
+        }
+    }
+
+    Str current = StrL("UiLanguage = en\n");
+    Str snapshot = StrL("UiLanguage = de\n");
+    Str malformed = StrL("FileStates [\n  [\n");
+    auto equals = [](Str path, Str data) {
+        return str::Eq(file::ReadFileWithArena(path, GetTempArena()), data);
+    };
+    if (!file::WriteFileAtomic(path, current) || !file::WriteFileAtomic(backupPath, snapshot) ||
+        !file::WriteFileAtomic(recoveryPath, malformed)) {
+        return false;
+    }
+    if (RestoreSettingsRecoveryFiles(path) != SettingsRecoveryResult::Failed || !equals(path, current) ||
+        !equals(backupPath, snapshot) || !equals(recoveryPath, malformed)) {
+        return false;
+    }
+    if (!file::WriteFileAtomic(path, malformed) || !file::WriteFileAtomic(recoveryPath, snapshot)) {
+        return false;
+    }
+    if (RestoreSettingsRecoveryFiles(path) != SettingsRecoveryResult::Failed || !equals(path, malformed) ||
+        !equals(backupPath, snapshot) || !equals(recoveryPath, snapshot)) {
+        return false;
+    }
+    if (!file::WriteFileAtomic(path, current)) {
+        return false;
+    }
+    if (RestoreSettingsRecoveryFiles(path) != SettingsRecoveryResult::Ok || !equals(path, snapshot) ||
+        !equals(backupPath, current) || file::Exists(recoveryPath)) {
+        return false;
+    }
+    return true;
+#endif
+}
+
+FILETIME SettingsRecoveryTime() {
+    TempStr path = str::JoinTemp(GetSettingsPathTemp(), StrL(".bak.recovery"));
+    if (!file::Exists(path)) {
+        return {};
+    }
+    return file::GetModificationTime(path);
+}
+
+TempStr SettingsRecoveryPromptText(FILETIME time) {
+    u64 ticks = FileTimeToU64(time);
+    TempStr date = ticks >= kFileTimeUnixEpoch
+                       ? FormatPdfDateLocalTimeTemp((time_t)((ticks - kFileTimeUnixEpoch) / kFileTimeTicksPerSec))
+                       : Str{};
+    return fmt("%s\n%s\n\n%s", Tr("A protected settings backup was found."), date,
+               Tr("Restoring will close SteadfastPDF. Start it again to use the recovered settings."));
+}
+
+Str SettingsRecoveryErrorMessage(SettingsRecoveryResult result) {
+    switch (result) {
+        case SettingsRecoveryResult::Busy:
+            return Tr("Close all other SteadfastPDF instances using this settings profile and try again.");
+        case SettingsRecoveryResult::Unverified:
+            return Tr("The restored file could not be verified. The recovery copy was kept.");
+        default:
+            return Tr("The settings recovery operation failed. The recovery copy was kept.");
+    }
+}
+
+static bool HasValidSettingsRecovery() {
+    TempStr path = str::JoinTemp(GetSettingsPathTemp(), StrL(".bak.recovery"));
+    TempStr data = file::ReadFileWithArena(path, GetTempArena());
+    return SettingsBytesHaveClosedBlocks(data);
+}
+
+bool CanOfferSettingsRecovery() {
+#if OS_WASM
+    return false;
+#else
+    return !gForTesting && !gDontSaveSettings && HasPermission(Perm::SavePreferences) && HasValidSettingsRecovery();
+#endif
+}
+
+SettingsRecoveryResult CheckSettingsRecoveryExclusive() {
+#if OS_WASM
+    return SettingsRecoveryResult::Unavailable;
+#else
+    if (!CanOfferSettingsRecovery() || !gSettingsProfileLock.locked) {
+        return SettingsRecoveryResult::Unavailable;
+    }
+    if (!gSettingsProfileLock.TryExclusive()) {
+        return SettingsRecoveryResult::Busy;
+    }
+    return gSettingsProfileLock.ReturnToShared() ? SettingsRecoveryResult::Ok : SettingsRecoveryResult::Unavailable;
+#endif
+}
+
+// Only invoked by an explicitly confirmed recovery/exit action. No calls
+// from automatic session saving or file watcher reloads.
+SettingsRecoveryResult ResolveSettingsRecovery(bool restore, FILETIME expectedTime) {
+#if OS_WASM
+    return SettingsRecoveryResult::Unavailable;
+#else
+    if (gForTesting || !HasPermission(Perm::SavePreferences) || !HasValidSettingsRecovery() ||
+        !gSettingsProfileLock.locked) {
+        return SettingsRecoveryResult::Unavailable;
+    }
+    if (!gSettingsProfileLock.TryExclusive()) {
+        return SettingsRecoveryResult::Busy;
+    }
+    defer {
+        if (!gSettingsProfileLock.ReturnToShared()) {
+            logf("Settings profile coordination unavailable after recovery\n");
+        }
+    };
+    TempStr path = GetSettingsPathTemp();
+    TempStr recoveryPath = str::JoinTemp(path, StrL(".bak.recovery"));
+    if (!FileTimeEq(file::GetModificationTime(recoveryPath), expectedTime) || !HasValidSettingsRecovery()) {
+        return SettingsRecoveryResult::Unavailable;
+    }
+    if (!restore) {
+        return file::Delete(recoveryPath) ? SettingsRecoveryResult::Ok : SettingsRecoveryResult::Failed;
+    }
+    // Ignore our own file watcher event. Old in-memory Settings must never
+    // write over the restored file in the remainder of this process.
+    WatchedFileSetIgnore(gWatchedSettingsFile, true);
+    SettingsRecoveryResult result = RestoreSettingsRecoveryFiles(path);
+    if (result == SettingsRecoveryResult::Failed) {
+        WatchedFileSetIgnore(gWatchedSettingsFile, false);
+        return SettingsRecoveryResult::Failed;
+    }
+    gSaveSettingsPending = false;
+    gDontSaveSettings = true;
+    UnregisterSettingsForFileChanges();
+    return result;
+#endif
+}
+
 static bool ProtectSettingsBackup(Str backupPath) {
     TempStr recoveryPath = str::JoinTemp(backupPath, StrL(".recovery"));
     if (file::Exists(recoveryPath)) {
@@ -737,6 +1062,7 @@ void SaveSettingsNow() {
 }
 
 bool LoadSettings() {
+    RegisterSettingsProfileUse();
     ReportIf(gSettings);
 
     auto timeStart = TimeGet();
@@ -1076,6 +1402,9 @@ void ReloadDeferredSettings() {
 #endif
 
 static void ReloadSettingsFromWatcher() {
+    if (gDontSaveSettings && !gWatchedSettingsFile) {
+        return;
+    }
     ReloadSettings(false);
 }
 

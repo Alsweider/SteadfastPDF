@@ -63,6 +63,8 @@ void MsgBox(MainWindow* win, Str text, Str caption, uint flags, Func1<int> onRes
 void MsgBoxLabeled(MainWindow* win, Str text, Str caption, uint flags, Str okText, Str cancelText,
                    Func1<int> onResult = {});
 void NativeMsgBoxSetEnabled(bool enabled);
+void ShowSettingsRecoveryChoice(MainWindow* win, FILETIME time, Func1<int> onChoice);
+void ConfirmDiscardSettingsRecovery(MainWindow* win, Func1<int> onChoice);
 // ng: a message box raised while a tool window of `win` is the active window
 // is drawn in that window (gui/ToolWindow.cpp asks for it and gives it keys)
 struct ToolWindow;
