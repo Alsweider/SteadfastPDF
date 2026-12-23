@@ -55,6 +55,7 @@ DisableLinks = false
 DisableLeftDragPan = false
 ExplorerQuickLook = false
 RememberViewOffsetOnPageTurn = false
+PreviousPageAtBottom = false
 MouseWheelTurnsPage = false
 InvertMouseWheel = false
 ScrollEdgeTurnsPage = true

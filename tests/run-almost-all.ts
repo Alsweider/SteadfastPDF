@@ -463,6 +463,7 @@ import { testit as freeTextEditToolbar } from "./free-text-edit-toolbar.ts";
 import { testit as issue3489 } from "./issue-3489.ts";
 import { testit as freeTextEditZoom } from "./free-text-edit-zoom.ts";
 import { testit as issue6198 } from "./issue-6198.ts";
+import { testit as fitContentWhiteFill } from "./fit-content-white-fill.ts";
 import { testit as createAnnotEntersEditMode } from "./create-annot-enters-edit-mode.ts";
 import { testit as issue6111 } from "./issue-6111.ts";
 import { testit as annotListPlacement } from "./annot-list-placement.ts";
@@ -722,10 +723,12 @@ import { testit as issue6588 } from "./issue-6588.ts";
 import { testit as issue6593 } from "./issue-6593.ts";
 import { testit as issue6596 } from "./issue-6596.ts";
 import { testit as issue6723 } from "./issue-6723.ts";
+import { testit as issue6733 } from "./issue-6733.ts";
 import { testit as issue6725 } from "./issue-6725.ts";
 import { testit as issue6736 } from "./issue-6736.ts";
 import { testit as issue6737 } from "./issue-6737.ts";
 import { testit as issue6752 } from "./issue-6752.ts";
+import { testit as issue6748 } from "./issue-6748.ts";
 import { testit as issue6757 } from "./issue-6757.ts";
 import { testit as issue6597 } from "./issue-6597.ts";
 import { testit as issue6602 } from "./issue-6602.ts";
@@ -820,10 +823,12 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6602", issue6602],
   ["issue-6596", issue6596],
   ["issue-6723", issue6723],
+  ["issue-6733", issue6733],
   ["issue-6725", issue6725],
   ["issue-6736", issue6736],
   ["issue-6737", issue6737],
   ["issue-6752", issue6752],
+  ["issue-6748", issue6748],
   ["issue-6757", issue6757],
   ["issue-6597", issue6597],
   ["issue-6593", issue6593],
@@ -1092,6 +1097,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["text-annotation-placement", textAnnotationPlacement],
   ["free-text-annotation-placement", freeTextAnnotationPlacement],
   ["issue-6198", issue6198],
+  ["fit-content-white-fill", fitContentWhiteFill],
   ["create-annot-enters-edit-mode", createAnnotEntersEditMode],
   ["issue-6166", issue6166],
   ["issue-5771", issue5771],
