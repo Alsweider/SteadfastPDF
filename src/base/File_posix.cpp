@@ -621,7 +621,7 @@ bool RenameReplace(Str newPath, Str oldPath) {
     return Rename(newPath, oldPath);
 }
 
-bool WriteFileAtomic(Str path, Str data) {
+bool WriteFileAtomic(Str path, Str data, bool replaceExisting) {
     if (len(path) == 0) {
         return false;
     }
@@ -634,8 +634,16 @@ bool WriteFileAtomic(Str path, Str data) {
     }
     bool ok = WriteAll(fd, data) && fsync(fd) == 0;
     ok = close(fd) == 0 && ok;
-    if (ok && RenameReplace(path, Str(tempPath))) {
-        return true;
+    if (ok) {
+        if (replaceExisting && RenameReplace(path, Str(tempPath))) {
+            return true;
+        }
+        // Publishing a hard link is atomic and fails if the destination exists.
+        // Never replace a recovery file created by another instance.
+        if (!replaceExisting && link(tempPath, CStrTemp(path)) == 0) {
+            unlink(tempPath);
+            return true;
+        }
     }
     unlink(tempPath);
     return false;

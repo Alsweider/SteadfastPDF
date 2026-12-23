@@ -83,6 +83,7 @@ enum class SerializeOpt {
     NoSecrets,
 };
 
-Str SerializeStruct(const StructInfo* info, const void* strct, Str prevData = {}, SerializeOpt opt = SerializeOpt::All);
+Str SerializeStruct(const StructInfo* info, const void* strct, Str prevData = {}, SerializeOpt opt = SerializeOpt::All,
+                    bool* hasUnclosedBlock = nullptr);
 void* DeserializeStruct(const StructInfo* info, Str data, void* strct = nullptr);
 void FreeStruct(const StructInfo* info, void* strct);

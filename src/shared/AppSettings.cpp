@@ -570,6 +570,48 @@ static void SyncSettingsForSerialize() {
 // added or removed from the file history (in order to keep
 // the list of recently opened documents in sync)
 // force: Open Settings File. -for-testing and exit skip every other save.
+// If saving a recovery copy fails, retry before rotating the ordinary
+// backup. Never block saving current settings because a backup failed.
+static bool gSettingsBackupNeedsProtection = false;
+
+static bool SettingsBytesHaveClosedBlocks(Str data) {
+    bool unclosed = false;
+    SquareTreeNode* root = ParseSquareTree(data, &unclosed);
+    bool ok = root && !unclosed && len(root->data) > 0;
+    delete root;
+    return ok;
+}
+
+static bool ProtectSettingsBackup(Str backupPath) {
+    TempStr recoveryPath = str::JoinTemp(backupPath, StrL(".recovery"));
+    if (file::Exists(recoveryPath)) {
+        TempStr existing = file::ReadFileWithArena(recoveryPath, GetTempArena());
+        return len(existing) > 0 && SettingsBytesHaveClosedBlocks(existing);
+    }
+
+    if (!file::Exists(backupPath)) {
+        // There is no previous backup to protect.
+        return true;
+    }
+    TempStr backup = file::ReadFileWithArena(backupPath, GetTempArena());
+    if (len(backup) == 0) {
+        // An existing but unreadable backup must not be overwritten.
+        return false;
+    }
+    if (!SettingsBytesHaveClosedBlocks(backup)) {
+        // There is no structurally complete backup to preserve. Leave it in
+        // place now; a later complete settings file may become a new backup.
+        logf("Existing settings backup has no complete structure\n");
+        return true;
+    }
+    if (file::WriteFileAtomic(recoveryPath, backup, false)) {
+        logf("Preserved settings backup for manual recovery\n");
+        return true;
+    }
+    // A concurrent instance may have created it. The next save can retry.
+    return false;
+}
+
 static bool SaveSettings(bool force) {
     gSaveSettingsPending = false;
     if (!force && gForTesting) {
@@ -602,7 +644,8 @@ static bool SaveSettings(bool force) {
     // while these bytes still match the last in-memory snapshot
     bool missing = !file::Exists(path);
     TempStr prevPrefs = file::ReadFileWithArena(path, GetTempArena());
-    Str prefs = SerializeSettings(gSettings, prevPrefs, SerializeOpt::All);
+    bool hasUnclosedBlock = false;
+    Str prefs = SerializeSettings(gSettings, prevPrefs, SerializeOpt::All, &hasUnclosedBlock);
     AutoCall freePrefs((void (*)(Str))str::Free, prefs);
     ReportIf(len(prefs) == 0);
     if (len(prefs) == 0) {
@@ -620,9 +663,19 @@ static bool SaveSettings(bool force) {
 
     WatchedFileSetIgnore(gWatchedSettingsFile, true);
 
-    if (gSettings->createSettingsBackup && !missing && prevPrefs.len > 0) {
+    if (gSettings->createSettingsBackup && !missing) {
         TempStr backupPath = str::JoinTemp(path, StrL(".bak"));
-        if (!file::WriteFileAtomic(backupPath, prevPrefs)) {
+        bool brokenSource = hasUnclosedBlock || prevPrefs.len == 0;
+        if (brokenSource) {
+            gSettingsBackupNeedsProtection = true;
+        }
+        if (gSettingsBackupNeedsProtection) {
+            gSettingsBackupNeedsProtection = !ProtectSettingsBackup(backupPath);
+            if (gSettingsBackupNeedsProtection) {
+                logf("Settings backup protection pending; ordinary backup retained\n");
+            }
+        }
+        if (!brokenSource && !gSettingsBackupNeedsProtection && !file::WriteFileAtomic(backupPath, prevPrefs)) {
             logf("Failed to create settings backup\n");
         }
     }
@@ -1664,7 +1717,7 @@ static SeqStrings kFileStateKeepNoPerDoc =
 
 // prevData is used to preserve fields that exists in prevField but not in Settings
 // caller has to free()
-Str SerializeSettings(Settings* prefs, Str prevData, SerializeOpt opt) {
+Str SerializeSettings(Settings* prefs, Str prevData, SerializeOpt opt, bool* hasUnclosedBlock) {
     // The two settings mean different things and must not be conflated (#5907):
     // RememberStatePerDocument = false only drops the per-document state (page,
     // zoom, scroll, window placement) - the list of files stays, because that is
@@ -1674,7 +1727,7 @@ Str SerializeSettings(Settings* prefs, Str prevData, SerializeOpt opt) {
     bool dropHistory = !prefs->rememberOpenedFiles;
 
     if (!dropPerDocState) {
-        return SerializeStruct(&gSettingsInfo, prefs, prevData, opt);
+        return SerializeStruct(&gSettingsInfo, prefs, prevData, opt, hasUnclosedBlock);
     }
 
     Vec<FileState> states;
@@ -1724,7 +1777,7 @@ Str SerializeSettings(Settings* prefs, Str prevData, SerializeOpt opt) {
             field.value = (intptr_t)&fileInfo;
             StructInfo settingsInfo = gSettingsInfo;
             settingsInfo.fields = VecData(settingsFields);
-            return SerializeStruct(&settingsInfo, &snapshot, prevData, opt);
+            return SerializeStruct(&settingsInfo, &snapshot, prevData, opt, hasUnclosedBlock);
         }
     }
     ReportIf(true);
