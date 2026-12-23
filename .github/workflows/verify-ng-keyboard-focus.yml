@@ -1,0 +1,23 @@
+name: Verify NG keyboard focus
+on:
+  push:
+    branches: [verify/ng-keyboard-focus]
+permissions:
+  contents: read
+jobs:
+  ng:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 86e5a39cede9f128349296bbbe02a3ca9035583f
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Verify exact candidate
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = 86e5a39cede9f128349296bbbe02a3ca9035583f
+      - name: Build NG debug
+        run: bun cmd/ng-build.ts -dbg SumatraPDF
+      - name: Focused regression tests
+        run: bun tests/run-github-ci.ts find-f4-shortcut,issue-6706,sidebar-hide-drops-focus,hidden-text-field-drops-focus,selection-font-bbox,add-comment,settings-recovery-dialog -ng
