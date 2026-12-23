@@ -1,0 +1,33 @@
+name: Observe locked settings save
+on:
+  push:
+    branches: [verify/settings-file-lock]
+permissions:
+  contents: read
+jobs:
+  classic:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build Classic ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Observe actual locked settings
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts settings-file-lock-observation
+  ng:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build NG debug
+        run: bun cmd/ng-build.ts -dbg SumatraPDF
+      - name: Observe actual locked settings
+        run: bun tests/run-github-ci.ts settings-file-lock-observation -ng

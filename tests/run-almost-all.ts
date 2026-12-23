@@ -549,6 +549,7 @@ import { testit as tocLayoutCache } from "./toc-layout-cache.ts";
 import { testit as tabTooltipSize } from "./tab-tooltip-size.ts";
 import { testit as endSessionSaves } from "./end-session-saves.ts";
 import { testit as settingsBackupRecovery } from "./settings-backup-recovery.ts";
+import { testit as settingsFileLockObservation } from "./settings-file-lock-observation.ts";
 import { testit as settingsRecoveryDialog } from "./settings-recovery-dialog.ts";
 import { testit as issue6721 } from "./issue-6721.ts";
 import { testit as issue6705 } from "./issue-6705.ts";
@@ -1330,6 +1331,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["tab-tooltip-size", tabTooltipSize],
   ["end-session-saves", endSessionSaves],
   ["settings-backup-recovery", settingsBackupRecovery],
+  ["settings-file-lock-observation", settingsFileLockObservation],
   ["settings-recovery-dialog", settingsRecoveryDialog],
   ["issue-6721", issue6721],
   ["issue-6705", issue6705],
