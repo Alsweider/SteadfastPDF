@@ -1,0 +1,63 @@
+name: Verify Windows upgrade retry
+on:
+  push:
+    branches: [fix/windows-upgrade-retry]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Upgrade retry (${{ matrix.edition }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: Classic
+            runner: windows-2022
+          - edition: NG
+            runner: windows-2025-vs2026
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build Classic
+        if: matrix.edition == 'Classic'
+        env:
+          STEADFASTPDF_VERSION: "0.4.0"
+        run: bun cmd/build.ts -rel
+      - name: Build NG
+        if: matrix.edition == 'NG'
+        env:
+          STEADFASTPDF_VERSION: "0.4.0"
+        run: bun cmd/ng-build.ts -rel SumatraPDF
+      - name: Verify blocked upgrade diagnostics, rollback, cancel and retry
+        shell: pwsh
+        env:
+          EDITION: ${{ matrix.edition }}
+        run: |
+          $path = if ($env:EDITION -eq "Classic") { "./out/rel64/SteadfastPDF.exe" } else { "./out/win/rel/SteadfastPDF.exe" }
+          ./tests/windows-upgrade-diagnostics.ps1 -Edition $env:EDITION -Candidate $path
+      - name: Package verified diagnostic build
+        shell: pwsh
+        env:
+          EDITION: ${{ matrix.edition }}
+        run: |
+          $root = if ($env:EDITION -eq 'Classic') { 'out/rel64' } else { 'out/win/rel' }
+          $stage = 'out/upgrade-diagnostic/SteadfastPDF'
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          $files = if ($env:EDITION -eq 'Classic') { @('SteadfastPDF.exe','libsumatrapdf.dll','PdfFilter.dll','PdfPreview.dll','sumatrapdf-tool.exe') } else { @('SteadfastPDF.exe') }
+          foreach ($file in $files) { Copy-Item -LiteralPath (Join-Path $root $file) -Destination $stage }
+          $zip = "out/SteadfastPDF-$env:EDITION-upgrade-diagnostic.zip"
+          Compress-Archive -Path $stage -DestinationPath $zip
+          ./cmd/verify-windows-package.ps1 -Archive $zip -Kind $env:EDITION
+          Get-FileHash -LiteralPath $zip -Algorithm SHA256
+      - name: Upload diagnostic build (not a public release)
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: SteadfastPDF-${{ matrix.edition }}-upgrade-diagnostic
+          path: out/SteadfastPDF-${{ matrix.edition }}-upgrade-diagnostic.zip
+          if-no-files-found: error
+          retention-days: 7
