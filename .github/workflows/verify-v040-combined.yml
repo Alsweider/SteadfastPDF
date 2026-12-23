@@ -1,0 +1,43 @@
+name: Verify v0.4.0 combined candidate
+on:
+  push:
+    branches: [verify/v040-combined]
+permissions:
+  contents: read
+jobs:
+  classic:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 87c083fc27ae93d051515cc9ca197c8e347acf11
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Verify source identity
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "87c083fc27ae93d051515cc9ca197c8e347acf11" && test "$(git rev-parse HEAD^{tree})" = "701939d29b57d76d8d21d137a53bafd5859af502"
+      - name: Build Classic ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Check Classic unit tests
+        run: .\out\dbg64_asan\SumatraPDF-static.exe -unit-tests -for-ai
+      - name: Combined feature regression tests
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts settings-backup-recovery,settings-recovery-dialog,session-restore-tab-state,end-session-saves,issue-6757,thumbnail-last-read,issue-6738,pdf-bookmark-indent,issue-6705,toolbar-zoom-text,command-palette-settings
+  ng:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 87c083fc27ae93d051515cc9ca197c8e347acf11
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Verify source identity
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "87c083fc27ae93d051515cc9ca197c8e347acf11" && test "$(git rev-parse HEAD^{tree})" = "701939d29b57d76d8d21d137a53bafd5859af502"
+      - name: Build NG debug
+        run: bun cmd/ng-build.ts -dbg SumatraPDF
+      - name: Combined feature regression tests
+        run: bun tests/run-github-ci.ts settings-backup-recovery,settings-recovery-dialog,session-restore-tab-state,end-session-saves,issue-6757,thumbnail-last-read,issue-6738,pdf-bookmark-indent,issue-6705,toolbar-zoom-text,command-palette-settings -ng
