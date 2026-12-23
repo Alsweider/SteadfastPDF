@@ -617,13 +617,13 @@ int RunPortableUpgrade(Str expectedDir) {
             ShowPortableUpgradeMsg(nullptr, FormatUpgradeFailure(Tr("Error"), failure), MB_OK | MB_ICONWARNING);
             return 1;
         }
-        TempStr message = FormatUpgradeFailure(
-            Tr("The program files could not be updated. Close any PDF previews and try again."), failure);
+        TempStr message = FormatUpgradeFailure(Tr("Error"), failure);
         TempStr users = UpgradeFileUsersTemp(path::JoinTemp(dir, failure.file));
         if (len(users) > 0) {
             // Restart Manager reports users of the file, not proof of which is
             // denying replacement. Let the user decide what to close.
-            message = fmt("%s\n\n%s", message, fmt(Tr("Close %s to continue.").s, users));
+            message = fmt("%s\n\n%s\n%s %s", message, Tr("The file is in use by another program"),
+                          Tr("Application:"), users);
         }
         if (MessageBoxW(nullptr, CWStrTemp(message), CWStrTemp(Tr("SteadfastPDF Update")),
                         MB_RETRYCANCEL | MB_DEFBUTTON2 | MB_ICONWARNING) != IDRETRY) {
