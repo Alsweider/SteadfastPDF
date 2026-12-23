@@ -1,0 +1,110 @@
+name: Verify save print and AppImage identity
+on:
+  push:
+    branches: [verify/save-print-appimage]
+permissions:
+  contents: read
+jobs:
+  classic:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 61d47e145cb30d76d3440695be19600cbf5c76ed
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Verify exact candidate
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = 61d47e145cb30d76d3440695be19600cbf5c76ed
+      - name: Build Classic ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Focused native dialog and print tests
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts issue-6745,issue-4967,print-dialog-multi-file
+  linux-appimage:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 61d47e145cb30d76d3440695be19600cbf5c76ed
+          persist-credentials: false
+      - name: Download exact Linux package from candidate build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = 61d47e145cb30d76d3440695be19600cbf5c76ed
+          test "$(gh api repos/Alsweider/SteadfastPDF/actions/runs/51231580035 --jq .head_sha)" = 61d47e145cb30d76d3440695be19600cbf5c76ed
+          for n in {1..120}; do
+            artifact="$(gh api repos/Alsweider/SteadfastPDF/actions/runs/51231580035/artifacts --jq '.artifacts[] | select(.name == "SteadfastPDF-NG-Linux-x64" and .expired == false) | .id')"
+            if [[ -n "$artifact" ]]; then
+              gh run download 51231580035 -R Alsweider/SteadfastPDF -n SteadfastPDF-NG-Linux-x64 -D exact-package
+              exit 0
+            fi
+            test "$(gh api repos/Alsweider/SteadfastPDF/actions/runs/51231580035 --jq .status)" != completed
+            sleep 15
+          done
+          echo "Exact Linux package did not arrive"; exit 1
+      - name: Install runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth libx11-6 libxi6 libcairo2 libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libglib2.0-0 libfontconfig1 libssl3 libcurl4
+      - name: Simulate distinct AppImage mount paths
+        shell: bash
+        run: |
+          xvfb-run -a python3 - <<'PY'
+          import os, pathlib, shutil, subprocess, tempfile, time
+          archive = pathlib.Path("exact-package/SteadfastPDF-NG-Linux-x64.tar.xz").resolve()
+          doc = pathlib.Path("docs/test/attach.pdf").resolve()
+          with tempfile.TemporaryDirectory(prefix="sfp-") as root:
+              root = pathlib.Path(root)
+              a, b = root / "mount-a", root / "mount-b"
+              a.mkdir()
+              subprocess.run(["tar", "-xJf", str(archive), "-C", str(a)], check=True)
+              shutil.copytree(a, b)
+              exe_a = next(a.rglob("usr/bin/steadfastpdf"))
+              exe_b = next(b.rglob("usr/bin/steadfastpdf"))
+              assert exe_a.is_file() and exe_b.is_file()
+              runtime = root / "run"
+              runtime.mkdir(mode=0o700)
+              profiles = [root / "profile1", root / "profile2"]
+              for profile in profiles:
+                  profile.mkdir()
+                  (profile / "SumatraPDF-settings.txt").write_text("CheckForUpdates = false\nRestoreSession = false\nReuseInstance = true\n")
+              env = dict(os.environ, XDG_RUNTIME_DIR=str(runtime), APPIMAGE=str(root / "SteadfastPDF.AppImage"))
+              procs = []
+              def launch(exe, profile):
+                  p = subprocess.Popen([str(exe), "-appdata", str(profile), "-reuse-instance", str(doc)], env=env)
+                  procs.append(p)
+                  return p
+              def wait_sockets(n, p):
+                  for _ in range(200):
+                      if p.poll() is not None:
+                          raise RuntimeError(f"reader exited before socket appeared: {p.returncode}")
+                      if len(list(runtime.glob("SteadfastPDF-*.sock"))) == n:
+                          return
+                      time.sleep(.1)
+                  raise RuntimeError(f"expected {n} instance sockets")
+              try:
+                  first = launch(exe_a, profiles[0])
+                  wait_sockets(1, first)
+                  second = launch(exe_b, profiles[0])
+                  assert second.wait(timeout=20) == 0, "second mount did not forward to first instance"
+                  assert first.poll() is None and len(list(runtime.glob("SteadfastPDF-*.sock"))) == 1
+                  third = launch(exe_b, profiles[1])
+                  wait_sockets(2, third)
+                  assert first.poll() is None and third.poll() is None
+                  print("APPIMAGE same file + same profile reused; another profile started separately: OK")
+              finally:
+                  for p in procs:
+                      if p.poll() is None: p.terminate()
+                  for p in procs:
+                      try: p.wait(timeout=5)
+                      except subprocess.TimeoutExpired: p.kill(); p.wait()
+          PY
