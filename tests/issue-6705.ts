@@ -79,7 +79,9 @@ async function checkHebrewMenus(frame: number, pid: number, menu: bigint, titles
       }
     }
   }
-  if (matches.length !== 1 || matches[0] !== "שנה שפה...") {
+  // GetTranslation appends the English language command so users can switch back.
+  // Its parentheses must remain in the Latin run in Hebrew menus.
+  if (matches.length !== 1 || matches[0] !== "שנה שפה \u200e(Change Language)\u200e...") {
     fails.push(`he: expected one translated Change Language menu entry, got ${JSON.stringify(matches)}; menus ${JSON.stringify(titles)}`);
   }
   const canvas = findCanvas(frame);
