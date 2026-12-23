@@ -527,6 +527,7 @@ import { testit as mouseButtonShortcuts } from "./mouse-button-shortcuts.ts";
 import { testit as issue6572 } from "./issue-6572.ts";
 import { testit as issue6575 } from "./issue-6575.ts";
 import { testit as printDialogMultiFile } from "./print-dialog-multi-file.ts";
+import { testit as issue6745 } from "./issue-6745.ts";
 import { testit as issue6259 } from "./issue-6259.ts";
 import { testit as fullscreenSessionRestore } from "./fullscreen-session-restore.ts";
 import { testit as stampEditToolbarName } from "./stamp-edit-toolbar-name.ts";
@@ -1298,6 +1299,7 @@ export const tests: NamedTest[] = orderForReuse([
   parallelTest("font-download"),
   parallelTest("font-system-substitutes"),
   ["print-dialog-multi-file", printDialogMultiFile],
+  ["issue-6745", issue6745],
   ["fullscreen-session-restore", fullscreenSessionRestore],
   ["stamp-edit-toolbar-name", stampEditToolbarName],
   ["home-tip-double-click", homeTipDoubleClick],
