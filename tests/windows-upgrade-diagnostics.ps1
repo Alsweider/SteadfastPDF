@@ -186,7 +186,7 @@ $lock = [IO.File]::Open($installedExe, [IO.FileMode]::Open, [IO.FileAccess]::Rea
 try {
     $blocked = Start-TestExe $Candidate @("-upgrade-installed", "-install-dir", $installedDir)
     Answer-Dialog $blocked "OK" "Confirm locked update" "Update the existing SteadfastPDF installation in:"
-    Answer-Dialog $blocked "Cancel" "Locked destination" "The program files could not be updated." 'MoveFileExW: SteadfastPDF\.exe[\s\S]*0x(5|20) \((5|32)\)'
+    Answer-Dialog $blocked "Cancel" "Locked destination" "MoveFileExW: SteadfastPDF.exe" "MoveFileExW: SteadfastPDF\.exe[\s\S]*0x(5|20) \((5|32)\)[\s\S]*The file is in use by another program[\s\S]*Application: pwsh\.exe \(PID $PID\)"
     Assert-Exit $blocked 1
 } finally {
     $lock.Dispose()
@@ -218,14 +218,14 @@ $lock = [IO.File]::Open($installedExe, [IO.FileMode]::Open, [IO.FileAccess]::Rea
 try {
     $apply = Start-TestExe $Candidate @("-upgrade-installed", "-install-dir", $installedDir)
     Answer-Dialog $apply "OK" "Confirm retry test" "Update the existing SteadfastPDF installation in:"
-    Answer-Dialog $apply "" "Await retry" "The program files could not be updated." 'MoveFileExW: SteadfastPDF\.exe[\s\S]*0x(5|20) \((5|32)\)'
+    Answer-Dialog $apply "" "Await retry" "MoveFileExW: SteadfastPDF.exe" "MoveFileExW: SteadfastPDF\.exe[\s\S]*0x(5|20) \((5|32)\)[\s\S]*The file is in use by another program[\s\S]*Application: pwsh\.exe \(PID $PID\)"
     $duringRetry = @(Get-ChildItem -LiteralPath $installedDir -File | Where-Object Name -ne "SteadfastPDF-upgrade.lock" | Sort-Object Name | ForEach-Object { $_.Name + ":" + (Get-FileHash -LiteralPath $_.FullName).Hash })
     if (Compare-Object $before $duringRetry) { throw "Files were not rolled back before Retry." }
     if ((Get-FileHash -LiteralPath $settings).Hash -ne $settingsHash) { throw "Settings changed before Retry." }
 } finally {
     $lock.Dispose()
 }
-Answer-Dialog $apply "Retry" "Retry after releasing lock" "The program files could not be updated."
+Answer-Dialog $apply "Retry" "Retry after releasing lock" "MoveFileExW: SteadfastPDF.exe"
 Answer-Dialog $apply "OK" "Completion" "The update is installed. Restart SteadfastPDF to use it."
 Assert-Exit $apply 0
 Assert-InstallLocation
