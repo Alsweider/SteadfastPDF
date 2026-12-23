@@ -55,7 +55,7 @@ hu:# Előzmények
 id:# Riwayat
 it:# Cronologia
 ja:# 履歴
-jv:# ꦱꦼꦗꦫꦃ
+jv:# Riwayat
 ka:# ისტორია
 kr:# 기록
 ku:# مێژوو
@@ -131,7 +131,7 @@ ja:$ お気に入り
 jv:$ Favorit
 ka:$ რჩეულები
 kr:$ 즐겨찾기
-ku:$ Bijarte
+ku:$ پەسەندەکان
 kw:$ Re Dewisys
 lt:$ Mėgstamiausi
 lv:$ Izlase
@@ -1416,7 +1416,7 @@ ja:%s はサポートされていません
 jv:%s ora didhukung
 ka:%s არ არის მხარდაჭერილი
 kr:%s 지원되지 않음
-ku:%s nayê piştgirîkirin
+ku:%s پشتگیری ناکرێت
 kw:%s ny vri skoodhys
 lt:%s nepalaikoma
 lv:%s netiek atbalstīts
@@ -1632,7 +1632,7 @@ hu:& Miniatűrök
 id:& Gambar Mini
 it:& Miniature
 ja:& サムネイル
-jv:& ꦒꦩ꧀ꦧꦂꦒꦶꦭꦶꦏ꧀
+jv:& Gambar Cilik
 ka:& მინიატურები
 kr:& 썸네일
 ku:& وێنۆچکەکان
@@ -13004,7 +13004,7 @@ hu:= Beállítások
 id:= Pengaturan
 it:= Impostazioni
 ja:= 設定
-jv:= ꦥꦁꦠꦸꦫꦤ꧀
+jv:= Setelan
 ka:= პარამეტრები
 kr:= 설정
 ku:= ڕێکخستنەکان
@@ -13080,7 +13080,7 @@ ja:> コマンド
 jv:> Printah
 ka:> ბრძანებები
 kr:> 명령
-ku:> Ferman
+ku:> فرمانەکان
 kw:> Gordhyansow
 lt:> Komandos
 lv:> Komandas
@@ -13153,7 +13153,7 @@ ja:@ タブ
 jv:@ Tab
 ka:@ ჩანართები
 kr:@ 탭
-ku:@ Hilpekîn
+ku:@ تابەکان
 kw:@ Tappys
 lt:@ Kortelės
 lv:@ Cilnes
@@ -13664,7 +13664,7 @@ ja:AI チャットドキュメント
 jv:Dokumentasi obrolan AI
 ka:AI ჩატის დოკუმენტაცია
 kr:AI 채팅 문서
-ku:Belgeyên sohbeta AI
+ku:بەڵگەنامەی گفتوگۆی AI
 kw:Dogvennans kestava AI
 lt:DI pokalbio dokumentacija
 lv:AI tērzēšanas dokumentācija
@@ -13737,7 +13737,7 @@ ja:AI ドキュメントチャット使用
 jv:Obrolan AI karo dokumen nggunakake
 ka:AI ჩატი დოკუმენტთან გამოყენებით
 kr:다음을 사용하여 문서와 AI 채팅
-ku:Sohbeta AI bi belgeyê re bi karanîna
+ku:گفتوگۆی AI لەگەڵ بەڵگەنامە بە بەکارهێنانی
 kw:Kestava AI gans dogven ow tevnydhya
 lt:AI pokalbis su dokumentu naudojant
 lv:AI tērzēšana ar dokumentu, izmantojot
@@ -13810,7 +13810,7 @@ ja:AI Claude ドキュメントチャット
 jv:Obrolan AI Claude karo dokumen
 ka:AI Claude ჩატი დოკუმენტთან
 kr:문서와 AI Claude 채팅
-ku:Sohbeta AI Claude bi belgeyê re
+ku:گفتوگۆی AI Claude لەگەڵ بەڵگەنامە
 kw:Kestava AI Claude gans dogven
 lt:DI Claude pokalbis su dokumentu
 lv:AI Claude tērzēšana ar dokumentu
@@ -13883,7 +13883,7 @@ ja:AI Codex ドキュメントチャット
 jv:Obrolan AI Codex karo dokumen
 ka:AI Codex ჩატი დოკუმენტთან
 kr:문서와 AI Codex 채팅
-ku:Sohbeta AI Codex bi belgeyê re
+ku:گفتوگۆی AI Codex لەگەڵ بەڵگەنامە
 kw:Kestava AI Codex gans dogven
 lt:AI Codex pokalbis su dokumentu
 lv:AI Codex tērzēšana ar dokumentu
@@ -13956,7 +13956,7 @@ ja:AI Grok ドキュメントチャット
 jv:Obrolan AI Grok karo dokumen
 ka:AI Grok ჩატი დოკუმენტთან
 kr:문서와 AI Grok 채팅
-ku:Sohbeta AI Grok bi belgeyê re
+ku:گفتوگۆی AI Grok لەگەڵ بەڵگەنامە
 kw:Kestava AI Grok gans dogven
 lt:AI Grok pokalbis su dokumentu
 lv:AI Grok tērzēšana ar dokumentu
@@ -19513,7 +19513,7 @@ hu:Fájl csatolása
 id:Lampirkan File
 it:Allega file
 ja:ファイルを添付
-jv:ꦭꦩ꧀ꦥꦶꦫꦏꦺꦴꦤ꧀ꦥꦂꦏꦫ
+jv:Lampirake Berkas
 ka:ფაილის მიმაგრება
 kr:파일 첨부
 ku:پەڕگە هاوپێچ بکە
@@ -19586,7 +19586,7 @@ hu:Csatolt fájl:
 id:File Terlampir:
 it:File allegato:
 ja:添付ファイル:
-jv:ꦥꦂꦏꦫꦏꦁꦣꦶꦭꦩ꧀ꦥꦶꦫꦏꦺ:
+jv:Berkas sing dilampirake:
 ka:მიმაგრებული ფაილი:
 kr:첨부된 파일:
 ku:پەڕگەی هاوپێچکراو:
@@ -20890,7 +20890,7 @@ ja:PDF をフラット化
 jv:Ratakake PDF
 ka:PDF-ის გამოწნა
 kr:PDF 굽기
-ku:PDF Pijandî bike
+ku:یەکخستنی ناوەڕۆکی PDF
 kw:Pobas PDF
 lt:Įterpti PDF
 lv:Ieceptīt PDF
@@ -20973,7 +20973,7 @@ ja:PDF ファイルを焼き込む...
 jv:Bake File PDF...
 ka:PDF ფაილის შექმნა...
 kr:PDF 파일 굽기...
-ku:Pelê PDF Pijandî bike...
+ku:یەکخستنی ناوەڕۆکی پەڕگەی PDF...
 kw:Pobas Restren PDF...
 lt:Įterpti PDF failą...
 lv:Ieceptīt PDF failu...
@@ -21046,7 +21046,7 @@ ja:PDF をフラット化...
 jv:Ratakake PDF...
 ka:PDF-ის გამოწნა...
 kr:PDF 굽기...
-ku:PDF Pijandî bike...
+ku:یەکخستنی ناوەڕۆکی PDF...
 kw:Pobas PDF...
 lt:Įterpti PDF...
 lv:Ieceptīt PDF...
@@ -21265,7 +21265,7 @@ ja:チャンネルあたりのビット数:
 jv:Bit Saben Sampel:
 ka:ბიტი ნიმუშზე:
 kr:샘플당 비트 수:
-ku:Bît Ji Bo Nimûneyê:
+ku:بیت بۆ هەر نموونە:
 kw:Bittys a-bub Sampel:
 lt:Bitų skaičius pavyzdžiui:
 lv:Biti uz paraugu:
@@ -23895,7 +23895,7 @@ ja:カメラメーカー:
 jv:Merek Kamera:
 ka:კამერის მწარმოებელი:
 kr:카메라 제조사:
-ku:Çêkerê Kamerayê:
+ku:بەرهەمهێنەری کامێرا:
 kw:Gwrier Kamera:
 lt:Kameros gamintojas:
 lv:Kameras ražotājs:
@@ -23968,7 +23968,7 @@ ja:カメラモデル:
 jv:Model Kamera:
 ka:კამერის მოდელი:
 kr:카메라 모델:
-ku:Modela Kamerayê:
+ku:مۆدێلی کامێرا:
 kw:Model Kamera:
 lt:Kameros modelis:
 lv:Kameras modelis:
@@ -25492,7 +25492,7 @@ ja:変更
 jv:Ganti
 ka:შეცვლა
 kr:변경
-ku:Biguherîne
+ku:گۆڕین
 kw:Chanjya
 lt:Keisti
 lv:Mainīt
@@ -25930,7 +25930,7 @@ ja:スクロールバーを変更
 jv:Ganti Scrollbar
 ka:გადაადგილების ზოლის შეცვლა
 kr:스크롤바 변경
-ku:Barê Herikînê Biguherîne
+ku:گۆڕینی هێڵی سکرۆڵ
 kw:Chanjya Barr Gorra
 lt:Keisti slinkties juostą
 lv:Mainīt ritjoslu
@@ -26003,7 +26003,7 @@ ja:スクロールバーを変更...
 jv:Ganti Scrollbar...
 ka:გადაადგილების ზოლის შეცვლა...
 kr:스크롤바 background...
-ku:Barê Herikînê Biguherîne...
+ku:گۆڕینی هێڵی سکرۆڵ...
 kw:Chanjya Barr Gorra...
 lt:Keisti slinkties juostą...
 lv:Mainīt ritjoslu...
@@ -26222,7 +26222,7 @@ ja:テーマを変更
 jv:Ganti Tema
 ka:თემის შეცვლა
 kr:테마 변경
-ku:Rêbazê Biguherîne
+ku:گۆڕینی ڕووکار
 kw:Chanjya Tem
 lt:Keisti temą
 lv:Mainīt tēmu
@@ -26295,7 +26295,7 @@ ja:テーマを変更...
 jv:Ganti Tema...
 ka:თემის შეცვლა...
 kr:테마 변경...
-ku:Rêbazê Biguherîne...
+ku:گۆڕینی ڕووکار...
 kw:Chanjya Tem...
 lt:Keisti temą...
 lv:Mainīt tēmu...
@@ -26584,7 +26584,7 @@ hu:Fejezet:
 id:Bab:
 it:Capitolo:
 ja:チャプター:
-jv:ꦧꦧ꧀:
+jv:Bab:
 ka:თავი:
 kr:챕터:
 ku:بەش:
@@ -26660,7 +26660,7 @@ ja:チャコール
 jv:Areng
 ka:ნახშირისფერი
 kr:차콜
-ku:Kûmirî
+ku:ڕەنگی خەڵوز
 kw:Glow
 lt:Anglies
 lv:Ogļu melns
@@ -26879,7 +26879,7 @@ ja:更新を確認中...
 jv:Mriksa nganyari...
 ka:განახლების შემოწმება...
 kr:업데이트를 확인 중입니다...
-ku:Ji bo nûvekirinan kontrol dike...
+ku:نوێکردنەوە دەپشکنرێت...
 kw:Ow checkya rag nowedhans
 lt:Tikrinami atnaujinimai...
 lv:Pārbaudīt atjauninājumus...
@@ -27317,7 +27317,7 @@ ja:丸
 jv:Bunder
 ka:წრე
 kr:원
-ku:Çember
+ku:بازنە
 kw:Kylgh
 lt:Apskritimas
 lv:Aplis
@@ -27536,7 +27536,7 @@ ja:Claude Code
 jv:Kode Claude
 ka:Claude Code
 kr:Claude 코드
-ku:Koda Claude
+ku:Claude Code
 kw:Kod Claude
 lt:Claude kodas
 lv:Claude Code
@@ -27682,7 +27682,7 @@ ja:Claude チャット
 jv:Obrolan Claude
 ka:Claude ჩატი
 kr:Claude 채팅
-ku:Sohbeta Claude
+ku:گفتوگۆ لەگەڵ Claude
 kw:Kows Claude
 lt:Claude pokalbis
 lv:Claude tērzēšana
@@ -27901,7 +27901,7 @@ ja:履歴をクリア
 jv:Resiki Riwayat
 ka:ისტორიის გასუფთავება
 kr:기록 지우기
-ku:Dîrokê Paqij bike
+ku:پاککردنەوەی مێژوو
 kw:Skeulya an Istori
 lt:Išvalyti istoriją
 lv:Notīrīt vēsturi
@@ -27974,7 +27974,7 @@ ja:%d 個の履歴を削除し、サムネイルを削除しました。
 jv:Riwayat %d file wis diresiki, thumbnail wis dibusak.
 ka:გასუფთავდა %d ფაილის ისტორია, წაიშალა მინიატურები.
 kr:%d개 파일 내역 초기화 및 썸네일 삭제.
-ku:Dîroka %d pelan hate paqijkirin, wêneyên piçûk hatin jêbirin.
+ku:مێژووی %d پەڕگە پاک کرایەوە، وێنە بچووکەکان سڕانەوە.
 kw:Skeulyys istori a %d restren, diles skeusennyow byhan.
 lt:Išvalyta %d failų istorija, ištrinti miniatiūros.
 lv:Notīrīta %d failu vēsture, izdzēsti sīktēli.
@@ -28047,7 +28047,7 @@ ja:履歴を削除中...
 jv:Ngresiki riwayat...
 ka:ისტორიის გასუფთავება...
 kr:내역 초기화...
-ku:Dîrok tê paqijkirin...
+ku:مێژوو پاک دەکرێتەوە...
 kw:Ow skeulya an istori...
 lt:Valoma istorija...
 lv:Notiek vēstures dzēšana...
@@ -29726,7 +29726,7 @@ ja:Codex チャット
 jv:Obrolan Codex
 ka:Codex ჩატი
 kr:Codex 채팅
-ku:Sohbeta Codex
+ku:گفتوگۆ لەگەڵ Codex
 kw:Kows Codex
 lt:Codex pokalbis
 lv:Codex tērzēšana
@@ -29945,7 +29945,7 @@ ja:すべて折り畳む
 jv:Ciutake Kabeh
 ka:ყველას ჩაკეცვა
 kr:모두 접기
-ku:Hemûyan Bigire
+ku:داخستنی هەموو
 kw:Diskara Oll
 lt:Suskleisti viską
 lv:Sakļaut visu
@@ -30164,7 +30164,7 @@ ja:同じレベルを折りたたむ
 jv:Ciutake Tingkat Padha
 ka:იმავე დონის ჩაკეცვა
 kr:같은 레벨 접기
-ku:Heman Astê Bigire
+ku:داخستنی هەمان ئاست
 kw:Kela an Keth Level
 lt:Suskleisti tą patį lygį
 lv:Sakļaut tajā pašā līmenī
@@ -30237,7 +30237,7 @@ ja:プリンターの一覧を収集
 jv:Nglumpukake daftar printer
 ka:პრინტერების სიის შეგროვება
 kr:프린터 목록 수집 중
-ku:Lîsteya çapkeran tê berhevkirin
+ku:کۆکردنەوەی لیستی چاپکەرەکان
 kw:Ow kuntel rol a brintoryon
 lt:Renkamas spausdintuvų sąrašas
 lv:Vāc drukas iekārtu sarakstu
@@ -30602,7 +30602,7 @@ ja:コマンドパレット
 jv:Palet Printah
 ka:ბრძანებების პალიტრა
 kr:명령 팔레트
-ku:Paleta Fermanan
+ku:تەختەی فرمانەکان
 kw:Pales Gorharow
 lt:Komandų paletė
 lv:Komandu palete
@@ -30821,7 +30821,7 @@ ja:コンポーネントの構成:
 jv:Konfigurasi Komponen:
 ka:კომპონენტების კონფიგურაცია:
 kr:구성 요소 설정:
-ku:Veavakirina Pêkhateyان:
+ku:ڕێکخستنی پێکهاتەکان:
 kw:Komposaduryans Elfennow:
 lt:Komponentų konfigūracija:
 lv:Komponentu konfigurācija:
@@ -30894,7 +30894,7 @@ ja:PDF を圧縮
 jv:Kompres PDF
 ka:PDF-ის შეკუმშვა
 kr:PDF 압축
-ku:PDF Piçûk bike
+ku:پەستاندنی PDF
 kw:Kompressa PDF
 lt:Suspausti PDF
 lv:Saspiest PDF
@@ -30967,7 +30967,7 @@ ja:PDF を圧縮...
 jv:Kompres PDF...
 ka:PDF-ის შეკუმშვა...
 kr:PDF 압축...
-ku:PDF Piçûk bike...
+ku:پەستاندنی PDF...
 kw:Kompressa PDF...
 lt:Suspausti PDF...
 lv:Saspiest PDF...
@@ -31040,7 +31040,7 @@ ja:1 ピクセル当たりの圧縮されたビット数:
 jv:Bit/Piksel Terkompresi:
 ka:შეკუმშული ბიტი/პიქსელი:
 kr:압축 비트/픽셀:
-ku:Bît/Pîksel yên Piçûkkirî:
+ku:بیتە پەستاندراوەکان/پیکسڵ:
 kw:Bits/Piksel Kompressys:
 lt:Suspausti bitai/pikselis:
 lv:Saspiesti biti/pikselis:
@@ -31478,7 +31478,7 @@ ja:内容:
 jv:Isi:
 ka:შინაარსი:
 kr:내용:
-ku:Naverok:
+ku:ناوەڕۆک:
 kw:Dalghow:
 lt:Turinys:
 lv:Saturs:
@@ -34682,7 +34682,7 @@ hu:Nem sikerült ideiglenes fájlt létrehozni a Google Lenshez.
 id:Tidak dapat membuat file sementara untuk Google Lens.
 it:Impossibile creare un file temporaneo per Google Lens.
 ja:Google Lens 用の一時ファイルを作成できませんでした。
-jv:ꦲꦺꦴꦫꦏ꧀ꦧꦶꦱꦒꦮꦺꦠ꧀ꦥꦂꦏꦫꦱꦺꦩꦤ꧀ꦠꦫꦏꦁꦒꦺꦴꦒ꧀ꦭꦺꦴꦭꦺꦤ꧀ꦱ꧀.
+jv:Ora bisa nggawe berkas sauntara kanggo Google Lens.
 ka:Google Lens-ისთვის დროებითი ფაილის შექმნა ვერ მოხერხდა.
 kr:Google Lens를 위한 임시 파일을 생성할 수 없습니다.
 ku:نەتوانرا فایلێکی کاتی بۆ Google Lens دروست بکرێت.
@@ -34828,7 +34828,7 @@ hu:Nem sikerült kódolni az oldalt a Google Lenshez.
 id:Tidak dapat mengenkode halaman untuk Google Lens.
 it:Impossibile codificare la pagina per Google Lens.
 ja:Google Lens 用のページをエンコードできませんでした。
-jv:ꦲꦺꦴꦫꦏ꧀ꦧꦶꦱꦔꦺꦤ꧀ꦏꦺꦴꦝꦺꦏꦕꦏꦁꦒꦺꦴꦒ꧀ꦭꦺꦴꦭꦺꦤ꧀ꦱ꧀.
+jv:Ora bisa ngowahi kaca dadi kode kanggo Google Lens.
 ka:Google Lens-ისთვის გვერდის დაკოდირება ვერ მოხერხდა.
 kr:Google Lens를 위한 페이지를 인코딩할 수 없습니다.
 ku:نەتوانرا پەڕەکە بۆ Google Lens کۆدبکرێت.
@@ -35041,7 +35041,7 @@ hu:Nem sikerült megnyitni a Google Lenst a webböngészőben.
 id:Tidak dapat membuka Google Lens di peramban web.
 it:Impossibile aprire Google Lens nel browser web.
 ja:Web ブラウザで Google Lens を開けませんでした。
-jv:ꦲꦺꦴꦫꦏ꧀ꦧꦶꦱꦩ꧀ꦧꦸꦏꦏꦺꦒꦺꦴꦒ꧀ꦭꦺꦴꦭꦺꦤ꧀ꦱ꧀ꦔꦶꦁꦥꦚꦺꦭꦸꦱꦸꦂꦮꦺꦧ꧀.
+jv:Ora bisa mbukak Google Lens ing browser web.
 ka:Google Lens-ის ვებ ბრაუზერში გახსნა ვერ მოხერხდა.
 kr:웹 브라우저에서 Google Lens를 열 수 없습니다.
 ku:نەتوانرا Google Lens لە وێبگەڕەکەدا بکرێتەوە.
@@ -36577,7 +36577,7 @@ ja:更新を確認できませんでした
 jv:Ora bisa mriksa nganyari
 ka:განახლებების შემოწმება ვერ მოხერხდა
 kr:업데이트를 확인할 수 없습니다
-ku:Nikare nûvekirinên nû kontrol bike
+ku:نەتوانرا نوێکردنەوە بپشکنرێت
 kw:Ny yllys checkya rag dewedhansow
 lt:Nepavyko patikrinti naujinimų
 lv:Nevarēja pārbaudīt atjauninājumus
@@ -37088,7 +37088,7 @@ ja:%s を削除できませんでした
 jv:Ora bisa mbusak %s
 ka:%s-ის წაშლა ვერ მოხერხდა
 kr:%s을(를) 삭제할 수 없습니다
-ku:Nikare %s jê bibe
+ku:نەتوانرا %s بسڕدرێتەوە
 kw:Ny yllys dilea %s
 lt:Nepavyko ištrinti %s
 lv:Nevarēja dzēst %s
@@ -37161,7 +37161,7 @@ ja:更新情報をダウンロードできませんでした (エラー %#x)
 jv:Ora bisa ngundhuh informasi nganyari (kesalahan %#x).
 ka:განახლების ინფორმაციის ჩამოტვირთვა ვერ მოხერხდა (შეცდომა %#x).
 kr:업데이트 정보를 다운로드할 수 없습니다(오류 %#x).
-ku:Nikare agahdariya nûvekirinan daxîne (çewtî %#x).
+ku:نەتوانرا زانیاریی نوێکردنەوە دابەزێندرێت (هەڵەی %#x).
 kw:Ny yllys iskarga kedhlow dewedhans (gwall %#x).
 lt:Nepavyko atsisiųsti naujinimo informacijos (klaida %#x).
 lv:Nevarēja lejupielādēt atjauninājuma informāciju (kļūda %#x).
@@ -37234,7 +37234,7 @@ ja:プリンター名を取得できませんでした
 jv:Ora bisa njupuk jeneng printer
 ka:პრინტერის სახელის მიღება ვერ მოხერხდა
 kr:프린터 이름을 확인할 수 없음
-ku:Navê çapker nehat stendin
+ku:نەتوانرا ناوی چاپکەر بەدەست بهێنرێت
 kw:Ny yllir kavos hanow pryntyer
 lt:Nepavyko gauti spausdintuvo pavadinimo
 lv:Nevarēja iegūt printera nosaukunu
@@ -39326,7 +39326,7 @@ ja:.Ink 形式のショートカットを作成
 jv:Nggawe Trabasan .lnk
 ka:.lnk მალსახმობის შექმნა
 kr:.lnk 바로 가기 만들기
-ku:Kurterêyeka .lnk biafirîne
+ku:دروستکردنی میانبڕی .lnk
 kw:Gwruthyl Skoeusfordhow .lnk
 lt:Sukurti .lnk nuorodą
 lv:Izveidot .lnk saīsni
@@ -41060,7 +41060,7 @@ ja:必要に応じてこのフォルダーを作成し、ファイルをその�
 jv:Gawenen folder iki yen perlu lan selehna berkas-berkas ing njerone.
 ka:საჭიროების შემთხვევაში შექმენით ეს საქაღალდე და ჩაწყვეთ მასში ფაილები.
 kr:필요한 경우 이 폴더를 만들고 그 안에 파일을 넣으세요.
-ku:ئەگەر پێویست بوو ئەم peڕگەیە دروست بکە و فایلەکان بخەرە ناوی.
+ku:ئەگەر پێویست بوو ئەم بوخچەیە دروست بکە و پەڕگەکان بخەرە ناوی.
 kw:Gwrewgh an plyven ma mar pe retys ha settyewgh an fylennow ino.
 lt:Jei reikia, sukurkite šį aplanką ir įdėkite į jį failus.
 lv:Ja nepieciešams, izveidojiet šo mapi un ievietojiet tajā failus.
@@ -41288,7 +41288,7 @@ ja:画像を切り取り
 jv:Potong Gambar
 ka:სურათის ამოჭრა
 kr:이미지 자르기
-ku:Wêneyê Jêbikişîne
+ku:بڕینی وێنە
 kw:Kressa Skeusenn
 lt:Apkirpti vaizdą
 lv:Apgriezt attēlu
@@ -41361,7 +41361,7 @@ ja:画像をトリミング...
 jv:Potong Gambar...
 ka:სურათის ამოჭრა...
 kr:이미지 자르기...
-ku:Wêneyê Jêbikişîne...
+ku:بڕینی وێنە...
 kw:Kressa Skeusenn...
 lt:Apkirpti vaizdą...
 lv:Apgriezt attēlu...
@@ -42027,7 +42027,7 @@ ja:既定の画像(%d):
 jv:Gambar Saiki (%d):
 ka:მიმდინარე სურათი (%d):
 kr:현재 이미지 (%d):
-ku:Wêneya Heyî (%d):
+ku:وێنەی ئێستا (%d):
 kw:Skeusenn a-lemmyn (%d):
 lt:Dabartinis vaizdas (%d):
 lv:Pašreizējais attēls (%d):
@@ -43118,7 +43118,7 @@ ja:ダーク
 jv:Peteng
 ka:მუქი
 kr:어두운
-ku:Tarî
+ku:تاریک
 kw:Tewl
 lt:Tamsi
 lv:Tumšs
@@ -43258,7 +43258,7 @@ ja:撮影日時:
 jv:Tanggal Asli:
 ka:თარიღი (ორიგინალი):
 kr:원본 날짜:
-ku:Dîroka Resen:
+ku:بەرواری سەرەکی:
 kw:Dedh Gwredhek:
 lt:Originali data:
 lv:Oriģinālais datums:
@@ -43331,7 +43331,7 @@ ja:デジタル化された日時:
 jv:Tanggal/Wektu Didigitalake:
 ka:თარიღი/დრო (ციფრული):
 kr:디지털화 날짜/시간:
-ku:Dîrok/Dema Dîjîtalkirî:
+ku:بەروار/کاتی دیجیتاڵکردن:
 kw:Dedh/Termyn Dijitel:
 lt:Skaitmeninimo data / laikas:
 lv:Digitalizācijas datums/laiks:
@@ -43404,7 +43404,7 @@ ja:日付/時刻:
 jv:Tanggal/Wektu:
 ka:თარიღი/დრო:
 kr:날짜/시간:
-ku:Dîrok/Dem:
+ku:بەروار/کات:
 kw:Dedh/Termyn:
 lt:Data / laikas:
 lv:Datums/laiks:
@@ -43477,7 +43477,7 @@ ja:日付:
 jv:Tanggal:
 ka:თარიღი:
 kr:날짜:
-ku:Dîrok:
+ku:بەروار:
 kw:Dedhyas:
 lt:Data:
 lv:Datums:
@@ -43550,7 +43550,7 @@ ja:デバッグ: メモリ破損
 jv:Debug: Memori Rusak
 ka:გამართვა: მეხსიერების დაზიანება
 kr:디버그: 메모리 손상
-ku:Hişkkirinê Şaş: Bîra Xerabe
+ku:هەڵەدۆزی: تێکدانی بیرگە
 kw:Didalweyth: Memor Lester
 lt:Derinimas: sugadinta atmintis
 lv:Atkļūdošana: bojāta atmiņa
@@ -43623,7 +43623,7 @@ ja:デバッグ: 自身をクラッシュさせる
 jv:Debug: Gawe Kacilakan
 ka:გამართვა: ავარია
 kr:디버그: 강제 종료
-ku:Hişkkirinê Şaş: Min Têk Bixe
+ku:هەڵەدۆزی: بەرنامەکە تێک بدە
 kw:Didalweyth: Fyll Vy
 lt:Derinimas: sukelti gedimą
 lv:Atkļūdošana: avārija
@@ -44000,7 +44000,7 @@ ja:デバッグ: 通知を表示
 jv:Debug: Tuduhake Notifikasi
 ka:გამართვა: შეტყობინების ჩვენება
 kr:디버그: 알림 표시
-ku:Hişkkirinê Şaş: Agahdariyê Nîşan Bide
+ku:هەڵەدۆزی: پیشاندانی ئاگادارکردنەوە
 kw:Didalweyth: Diskwedhes Gwarnyans
 lt:Derinimas: rodyti pranešimą
 lv:Atkļūdošana: rādīt paziņojumu
@@ -44073,7 +44073,7 @@ ja:デバッグ: ストレステストを開始
 jv:Debug: Miwiti Tes Stres
 ka:გამართვა: სტრეს-ტესტის დაწყება
 kr:디버그: 스트레스 테스트 시작
-ku:Hişkkirinê Şaş: Ceribandina Strêsê Dest Pê Bike
+ku:هەڵەدۆزی: دەستپێکردنی تاقیکردنەوەی بار
 kw:Didalweyth: Dallatho Towl Stres
 lt:Derinimas: pradėti apkrovos testą
 lv:Atkļūdošana: sākt slodzes testu
@@ -44158,7 +44158,7 @@ ja:デバッグ: キャッシュ情報の表示切替
 jv:Debug: Togel Info Cache
 ka:გამართვა: ქეშის ინფორმაციის გადართვა
 kr:디버그: 캐시 정보 전환
-ku:Hişkkirinê Şaş: Agahiya Pêşbîrê Veke/Bigire
+ku:هەڵەدۆزی: گۆڕینی زانیاریی کاش
 kw:Didalweyth: Keschanjya Info Kudhva
 lt:Derinimas: Perjungti podėlio informaciją
 lv:Atkļūdošana: Pārslēgt kešatmiņas informāciju
@@ -44231,7 +44231,7 @@ ja:デバッグ: DPI オーバーライドの切り替え
 jv:Debug: Ngalih Timpa DPI
 ka:გამართვა: DPI გადაფარვის გადართვა
 kr:디버그: DPI 재정의 전환
-ku:Nerinkirin: DPI Override Veguherîne
+ku:هەڵەدۆزی: گۆڕینی بەدەستگرتنی ڕێکخستنی DPI
 kw:Divugel: Togla Gorrewrians DPI
 lt:Derinimas: Perjungti DPI perrašymą
 lv:Atkļūdošana: pārslēgt DPI pārrakstīšanu
@@ -44304,7 +44304,7 @@ ja:デバッグ: 予測レンダリングの切り替え
 jv:Debug: Togel Rendering Prediktif
 ka:გამართვა: პროგნოზირებადი რენდერინგის გადართვა
 kr:디버그: 예측 렌더링 전환
-ku:Hişkkirinê Şaş: Xuyakirina Pêşbînîkirî Veke/Bigire
+ku:هەڵەدۆزی: گۆڕینی ڕەندەرکردنی پێشبینیکراو
 kw:Debyk: Kestevya Render Ragwelysi
 lt:Derinimas: Perjungti nuspėjamąjį atvaizdavimą
 lv:Atkļūdošana: Pārslēgt prognozējošo renderēšanu
@@ -44450,7 +44450,7 @@ ja:デバッグ: レンダリングキュー情報の表示切替
 jv:Debug: Togel Info Antrian Render
 ka:გამართვა: რენდერის რიგის ინფორმაციის გადართვა
 kr:디버그: 렌더 큐 정보 전환
-ku:Hişkkirinê Şaş: Agahiya Rêza Xuyakirinê Veke/Bigire
+ku:هەڵەدۆزی: گۆڕینی زانیاریی ڕیزی ڕەندەرکردن
 kw:Debyk: Kestevya Info Rew Render
 lt:Derinimas: Perjungti atvaizdavimo eilės informaciją
 lv:Atkļūdošana: Pārslēgt renderēšanas rindas informāciju
@@ -44608,7 +44608,7 @@ ja:PDF を解凍
 jv:Dekompresi PDF
 ka:PDF-ის გაშლა
 kr:PDF 압축 해제
-ku:PDF Veke
+ku:لابردنی پەستاندنی PDF
 kw:Diswaska PDF
 lt:Išglaudinti PDF
 lv:Dekompresēt PDF
@@ -44681,7 +44681,7 @@ ja:PDF を展開...
 jv:Dekompresi PDF...
 ka:PDF-ის გაშლა...
 kr:PDF 압축 해제...
-ku:PDF Veke...
+ku:لابردنی پەستاندنی PDF...
 kw:Diswaska PDF...
 lt:Išglaudinti PDF...
 lv:Dekompresēt PDF...
@@ -44754,7 +44754,7 @@ ja:PDF を復号
 jv:Dekripsi PDF
 ka:PDF-ის გაშიფვრა
 kr:PDF 암호 해독
-ku:PDF Şîfrekirin
+ku:لابردنی نهێنیکردنی PDF
 kw:Digryjya PDF
 lt:Iššifruoti PDF
 lv:Atšifrēt PDF
@@ -44827,7 +44827,7 @@ ja:PDF を復号化...
 jv:Dekripsi PDF...
 ka:PDF-ის გაშიფვრა...
 kr:PDF 암호 해독...
-ku:PDF Şîfrekirin...
+ku:لابردنی نهێنیکردنی PDF...
 kw:Digryjya PDF...
 lt:Iššifruoti PDF...
 lv:Atšifrēt PDF...
@@ -45411,7 +45411,7 @@ ja:削除
 jv:Busek
 ka:წაშლა
 kr:삭제
-ku:Jêbirin
+ku:سڕینەوە
 kw:Dilea
 lt:Ištrinti
 lv:Dzēst
@@ -45922,7 +45922,7 @@ ja:キャッシュファイルを削除
 jv:Busak Berkas Cache
 ka:ქეშირებული ფაილების წაშლა
 kr:캐시된 파일 삭제
-ku:Pelên Cache Jê Bibe
+ku:سڕینەوەی پەڕگەکانی کاش
 kw:Dilea Restrennow Kachys
 lt:Ištrinti talpykloje saugomus failus
 lv:Dzēst kešotās datnes
@@ -45995,7 +45995,7 @@ ja:お気に入りを削除
 jv:Busek Favorit
 ka:რჩეულის წაშლა
 kr:즐겨찾기 삭제
-ku:Bijarde Jêbirin
+ku:سڕینەوەی پەسەند
 kw:Dilea Favrit
 lt:Ištrinti parankinį
 lv:Dzēst izlasi
@@ -46798,7 +46798,7 @@ ja:%d 個のキャッシュされたコミックブックファイルを削除�
 jv:Wis mbusak %d berkas buku komik cache, %d gagal.
 ka:წაშლილია %d ქეშირებული კომიქსის ფაილი, %d წარუმატებელი.
 kr:캐시된 만화책 파일 %d개를 삭제했습니다. %d개 실패.
-ku:%d pelên pirtûkên komîkên cache hate jêbirin, %d neserketî.
+ku:%d پەڕگەی کۆمیک لە کاش سڕانەوە، %d سەرکەوتوو نەبوون.
 kw:Dileys %d restren lyver comics kachys, %d a vyllys.
 lt:Ištrinta %d talpykloje saugomų komiksų failų, %d nepavyko.
 lv:Izdzēstas %d kešotas komiksu datnes, %d neizdevās.
@@ -46871,7 +46871,7 @@ ja:%d 個のキャッシュされたコミックブックファイルを削除�
 jv:Wis mbusak %d berkas buku komik cache.
 ka:წაშლილია %d ქეშირებული კომიქსის ფაილი.
 kr:캐시된 만화책 파일 %d개를 삭제했습니다.
-ku:%d pelên pirtûkên komîkên cache hatin jêbirin.
+ku:%d پەڕگەی کۆمیک لە کاش سڕانەوە.
 kw:Dileys %d restren lyver comics kachys.
 lt:Ištrinta %d talpykloje saugomų komiksų failų.
 lv:Izdzēstas %d kešotas komiksu datnes.
@@ -47966,7 +47966,7 @@ ja:ツールバーにドック
 jv:Dok menyang toolbar
 ka:ხელსაწყოთა ზოლზე მიმაგრება
 kr:툴바에 고정
-ku:Bi darikê amûran ve girêde
+ku:بەستنەوە بە تووڵامراز
 kw:Dokya dhe'n barr-ostellow
 lt:Prijungti prie įrankių juostos
 lv:Pievienot rīkjoslai
@@ -48331,7 +48331,7 @@ ja:インストールしない
 jv:Aja diinstal
 ka:არ დააინსტალირო
 kr:설치하지 마십시오
-ku:Saz neke
+ku:دامەمەزرێنە
 kw:Ny wra lea
 lt:Nediegti
 lv:Neinstalēt
@@ -48696,7 +48696,7 @@ ja:64-bit 版をダウンロード
 jv:Undhuh versi 64-bit
 ka:ჩამოტვირთეთ 64-ბიტიანი ვერსია
 kr:64비트 버전 다운로드
-ku:Guhertoya 64-bit daxe
+ku:دابەزاندنی وەشانی 64-bit
 kw:Iskarga gwersyon 64-byt
 lt:Atsisiųsti 64 bitų versiją
 lv:Lejupielādēt 64 bitu versiju
@@ -49216,7 +49216,7 @@ ja:アップデートをダウンロード中...
 jv:Ngundhuh nganyari...
 ka:განახლების ჩამოტვირთვა...
 kr:업데이트 다운로드 중...
-ku:Nûvekirin tê daxistin...
+ku:نوێکردنەوە دادەبەزێت...
 kw:Ow tiskarga nevesyans...
 lt:Atsisiunčiamas atnaujinimas...
 lv:Lejupielādē atjauninājumu...
@@ -51157,7 +51157,7 @@ ja:PDF を暗号化
 jv:Enkripsi PDF
 ka:PDF-ის დაშიფვრა
 kr:PDF 암호화
-ku:PDF Şîfre Bike
+ku:بەنهێنیکردنی PDF
 kw:Krifti PDF
 lt:Užšifruoti PDF
 lv:Šifrēt PDF
@@ -51230,7 +51230,7 @@ ja:PDF を暗号化...
 jv:Enkripsi PDF...
 ka:PDF-ის დაშიფვრა...
 kr:PDF 암호화...
-ku:PDF Şîfre Bike...
+ku:بەنهێنیکردنی PDF...
 kw:Krifti PDF...
 lt:Užšifruoti PDF...
 lv:Šifrēt PDF...
@@ -51376,7 +51376,7 @@ ja:暗号化:
 jv:Enkripsi:
 ka:დაშიფვრა:
 kr:암호화:
-ku:Şîfrekirina:
+ku:بەنهێنیکردن:
 kw:Kriftans:
 lt:Šifravimas:
 lv:Šifrēšana:
@@ -52763,7 +52763,7 @@ ja:PDF 文書をダブルクリックしたときに実行するコマンドラ�
 jv:Lebokna baris printah kanggo dilakoni nalika sampeyan ngeklik kaping pindho ing dokumen PDF:
 ka:შეიყვანეთ ბრძანების სტრიქონი, რომელიც გაეშვება PDF დოკუმენტზე ორჯერ დაწკაპუნებისას:
 kr:PDF 문서를 더블클릭할 때 실행할 명령줄을 입력하세요:
-ku:Hêla fermanê binivîse ku dema tu du caran li ser belgeyê PDF-ê bitikîne, wê bê bicihkirin:
+ku:هێڵی فرمان بنووسە کە کاتێک دووجار کلیک لە بەڵگەنامەی PDF دەکەیت جێبەجێ دەکرێت:
 kw:Entrewgh an linen arhadow rag galwel pan wresowgh klyckya diweyth war an skrif PDF:
 lt:Įveskite komandinę eilutę, kuri bus vykdoma dukart spustelėjus PDF dokumentą:
 lv:Ievadiet komandrindu, ko izsaukt, veicot dubultklikšķi uz PDF dokumenta:
@@ -52984,7 +52984,7 @@ ja:エラー
 jv:Kasalahan
 ka:შეცდომა
 kr:오류
-ku:Çewtî
+ku:هەڵە
 kw:Gwall
 lt:Klaida
 lv:Kļūda
@@ -53130,7 +53130,7 @@ ja:エラー:
 jv:Kasalahan:
 ka:შეცდომა:
 kr:오류:
-ku:Çewtî:
+ku:هەڵە:
 kw:Gwall:
 lt:Klaida:
 lv:Kļūda:
@@ -53203,7 +53203,7 @@ ja:エラー
 jv:Kasalahan
 ka:შეცდომები
 kr:오류
-ku:Çewtî
+ku:هەڵەکان
 kw:Gwallow
 lt:Klaidos
 lv:Kļūdas
@@ -53723,7 +53723,7 @@ ja:Exif 情報のバージョン:
 jv:Versi Exif:
 ka:Exif ვერსია:
 kr:Exif 버전:
-ku:Guhertoya Exif:
+ku:وەشانی Exif:
 kw:Versyon Exif:
 lt:Exif versija:
 lv:Exif versija:
@@ -53869,7 +53869,7 @@ ja:アプリケーションを終了
 jv:Metu saka Aplikasi
 ka:აპლიკაციის დახურვა
 kr:응용 프로그램 종료
-ku:Sepanê Derkeve
+ku:دەرچوون لە بەرنامە
 kw:Kuithe an Towlen
 lt:Uždaryti programą
 lv:Iziet no lietojumprogrammas
@@ -53942,7 +53942,7 @@ ja:すべて展開
 jv:Jembangna Kabeh
 ka:ყველას ამოკეცვა
 kr:모두 확대하기
-ku:Hemûyan Berfireh bike
+ku:کردنەوەی هەموو
 kw:Lesa Oll
 lt:Išplėsti viską
 lv:Izvērst visu
@@ -54307,7 +54307,7 @@ ja:レベル 1 まで展開
 jv:Ngembangake menyang Level 1
 ka:გაფართოება დონე 1-მდე
 kr:레벨 1까지 펼치기
-ku:Heta Asta 1-ê Berfireh bike
+ku:کردنەوە تا ئاستی 1
 kw:Efani bys yn Level 1
 lt:Išskleisti iki 1 lygio
 lv:Izvērst līdz 1. līmenim
@@ -54380,7 +54380,7 @@ ja:レベル 2 まで展開
 jv:Ngembangake menyang Level 2
 ka:გაშლა დონე 2-მდე
 kr:레벨 2까지 펼치기
-ku:Heta Asta 2-ê Berfireh bike
+ku:کردنەوە تا ئاستی 2
 kw:Efani bys yn Level 2
 lt:Išskleisti iki 2 lygio
 lv:Izvērst līdz 2. līmenim
@@ -54453,7 +54453,7 @@ ja:レベル 3 まで展開
 jv:Ngembangake menyang Level 3
 ka:გაშლა დონე 3-მდე
 kr:레벨 3까지 펼치기
-ku:Berbiçav bike heta Asta 3
+ku:کردنەوە تا ئاستی 3
 kw:Efani bys yn Level 3
 lt:Išskleisti iki 3 lygio
 lv:Izvērst līdz 3. līmenim
@@ -54818,7 +54818,7 @@ ja:露出補正:
 jv:Bias Paparan:
 ka:ექსპოზიციის ბიასი:
 kr:노출 보정:
-ku:Alikariya Dîtinê:
+ku:جیاوازی ڕووناکی:
 kw:Gogheusni Disquedhyans:
 lt:Ekspozicijos pokytis:
 lv:Ekspozīcijas nobīde:
@@ -54891,7 +54891,7 @@ ja:撮影プログラム:
 jv:Program Paparan:
 ka:ექსპოზიციის პროგრამა:
 kr:노출 프로그램:
-ku:Bernameya Dîtinê:
+ku:بەرنامەی ڕووناکی:
 kw:Program Disquedhyans:
 lt:Ekspozicijos programa:
 lv:Ekspozīcijas programma:
@@ -54964,7 +54964,7 @@ ja:シャッタースピード:
 jv:Wektu Paparan:
 ka:ექსპოზიციის დრო:
 kr:노출 시간:
-ku:Dema Dîtinê:
+ku:ماوەی ڕووناکی:
 kw:Termyn Disquedhyans:
 lt:Ekspozicijos trukmė:
 lv:Ekspozīcijas laiks:
@@ -55548,7 +55548,7 @@ ja:テキストを抽出
 jv:Ekstrak Teks
 ka:ტექსტის ამოღება
 kr:텍스트 추출
-ku:Nivîsê Derxîne
+ku:دەرهێنانی دەق
 kw:Estrynna Tekst
 lt:Išgauti tekstą
 lv:Izvilkt tekstu
@@ -56038,7 +56038,7 @@ ja:絞り値:
 jv:Nomer-F:
 ka:F-რიცხვი:
 kr:조리개 값:
-ku:Hejmara-F:
+ku:ژمارەی F:
 kw:Niver-F:
 lt:F skaičius:
 lv:F-numurs:
@@ -57425,7 +57425,7 @@ ja:AI CLI の起動に失敗しました
 jv:Gagal ngluncurake AI CLI.
 ka:AI CLI-ის გაშვება ვერ მოხერხდა.
 kr:AI CLI 실행 실패
-ku:Destpêkirina AI CLI têk çû.
+ku:دەستپێکردنی AI CLI سەرکەوتوو نەبوو.
 kw:Fyllys lonchya an AI CLI.
 lt:Nepavyko paleisti AI CLI.
 lv:Neizdevās palaist AI CLI.
@@ -57571,7 +57571,7 @@ ja:ページの回転に失敗しました
 jv:Gagal muter kaca
 ka:გვერდის შებრუნება ვერ მოხერხდა
 kr:페이지를 회전하지 못했습니다
-ku:zivirandina پەڕە سەرکەوتوو نەبوو
+ku:سووڕاندنەوەی پەڕە سەرکەوتوو نەبوو
 kw:Fyllel a wrug trelghya an folen
 lt:Nepavyko pasukti puslapio
 lv:Neizdevās pagriezt lappusi
@@ -57644,7 +57644,7 @@ ja:'%s' の保存に失敗しました: %s
 jv:Gagal nyimpen '%s': %s
 ka:'%s'-ის შენახვა ვერ მოხერხდა: %s
 kr:'%s' 저장 실패: %s
-ku:Hilanîna '%s' biserneket: %s
+ku:پاشەکەوتکردنی '%s' سەرکەوتوو نەبوو: %s
 kw:Fyllys sawya '%s': %s
 lt:Nepavyko išsaugoti '%s': %s
 lv:Neizdevās saglabāt '%s': %s
@@ -60272,7 +60272,7 @@ ja:検索: 大文字と小文字の区別を切り替え
 jv:Golèk: Ganti Match Case
 ka:მოძებნა: რეგისტრის გათვალისწინება
 kr:찾기: 대/소문자 구분 전환
-ku:Dîtin: Lêgerîna Hevgirtî Veke/Bigire
+ku:گەڕان: گۆڕینی هاوتایی پیتی گەورە و بچووک
 kw:Hwilas: Kestlevya Kas Kehaval
 lt:Ieškoti: Perjungti raidžių dydžio atitikimą
 lv:Meklēt: Pārslēgt reģistra atbilstību
@@ -60345,7 +60345,7 @@ ja:検索: 単語単位で検索を切り替え
 jv:Goleki: Ganti Cocog Tembung Wutuh
 ka:მოძებნა: მთლიანი სიტყვის დამთხვევა
 kr:찾기: 단어 단위로 전환
-ku:Dîtin: Lêgerîna Peyva Tevahî Veke/Bigire
+ku:گەڕان: گۆڕینی هاوتایی تەواوی وشە
 kw:Hwilas: Kestlevya Kehaval Ger Yeyn
 lt:Ieškoti: Perjungti viso žodžio atitikimą
 lv:Meklēt: Pārslēgt pilna vārda atbilstību
@@ -61805,7 +61805,7 @@ ja:FlashPix バージョン:
 jv:Versi Flashpix:
 ka:Flashpix ვერსია:
 kr:Flashpix 버전:
-ku:Guhertoya Flashpix:
+ku:وەشانی Flashpix:
 kw:Versyon Flashpix:
 lt:Flashpix versija:
 lv:Flashpix versija:
@@ -61951,7 +61951,7 @@ ja:焦点距離 (35mm):
 jv:Dawa Fokus (35mm):
 ka:ფოკუსური მანძილი (35მმ):
 kr:초점 거리 (35mm):
-ku:Dirêjiya Kanîkê (35mm):
+ku:درێژی کانونی (35mm):
 kw:Hirder Fokel (35mm):
 lt:Židinio nuotolis (35 mm):
 lv:Fokusa attālums (35mm):
@@ -62024,7 +62024,7 @@ ja:焦点距離:
 jv:Dawa Fokus:
 ka:ფოკუსური მანძილი:
 kr:초점 거리:
-ku:Dirêjiya Kanîkê:
+ku:درێژی کانونی:
 kw:Hirder Fokel:
 lt:Židinio nuotolis:
 lv:Fokusa attālums:
@@ -63762,7 +63762,7 @@ ja:カーソル位置から
 jv:Saka kursor
 ka:კურსორიდან
 kr:커서에서
-ku:Ji nîşankerê ve
+ku:لە شوێنی نیشاندەرەوە
 kw:A'n kyrsour
 lt:Nuo žymeklio
 lv:No kursora
@@ -64273,7 +64273,7 @@ ja:フォント情報を取得しています...
 jv:Njupuk informasi font...
 ka:შრიფტის ინფორმაციის მიღება...
 kr:글꼴 정보를 가져오는 중...
-ku:Agahiyên curetîpan tên standin...
+ku:زانیاریی فۆنت بەدەست دەهێنرێت...
 kw:Ow kavos kedhlow a'n font...
 lt:Gaunama informacija apie šriftą...
 lv:Iegūst informāciju par fontiem...
@@ -64501,7 +64501,7 @@ ja:次のお気に入りへ移動
 jv:Menyang Favorit Sabanjure
 ka:შემდეგ რჩეულზე გადასვლა
 kr:다음 즐겨찾기로 이동
-ku:Biçe Bijarteyê Paşîn
+ku:چوون بۆ پەسەندی داهاتوو
 kw:Mos dhe'n Nessa Pref
 lt:Eiti į kitą mėgstamą
 lv:Doties uz nākamo izlases lapu
@@ -64647,7 +64647,7 @@ ja:前のお気に入りへ移動
 jv:Menyang Favorit Sadurunge
 ka:წინა რჩეულზე გადასვლა
 kr:이전 즐겨찾기로 이동
-ku:Biçe Bijarteyê Berê
+ku:چوون بۆ پەسەندی پێشوو
 kw:Mos dhe'n Pref Kyns
 lt:Eiti į ankstesnį mėgstamą
 lv:Doties uz iepriekšējo izlases lapu
@@ -65231,7 +65231,7 @@ ja:Grok Build
 jv:Grok Build
 ka:Grok აწყობა
 kr:Grok 빌드
-ku:Avakirina Grok
+ku:Grok Build
 kw:Grok Build
 lt:Grok komponavimas
 lv:Grok Build
@@ -65377,7 +65377,7 @@ ja:Grok チャット
 jv:Obrolan Grok
 ka:Grok ჩატი
 kr:Grok 채팅
-ku:Sohbeta Grok
+ku:گفتوگۆ لەگەڵ Grok
 kw:Kescows Grok
 lt:Grok pokalbis
 lv:Grok tērzēšana
@@ -66047,7 +66047,7 @@ ja:ヘルプ: キーボードショートカット
 jv:Pitulung: Tombol Cepet
 ka:დახმარება: კლავიატურის კომბინაციები
 kr:도움말: 키보드 단축키
-ku:Alîkarî: Kurteriyên Klavyeyê
+ku:یارمەتی: میانبڕەکانی تەختەکلیل
 kw:Gweres: Shortcuts Skantlyn
 lt:Pagalba: Klaviatūros spartieji klavišai
 lv:Palīdzība: Tastatūras saīsnes
@@ -66120,7 +66120,7 @@ ja:ヘルプ: マニュアル
 jv:Pitulung: Manual
 ka:დახმარება: სახელმძღვანელო
 kr:도움말: 설명서
-ku:Alîkarî: Rêbername
+ku:یارمەتی: ڕێبەر
 kw:Gweres: Leverlyvyr
 lt:Pagalba: Vadovas
 lv:Palīdzība: Rokasgrāmata
@@ -67010,7 +67010,7 @@ ja:ホーム
 jv:Omah
 ka:მთავარი
 kr:홈
-ku:Serî
+ku:سەرەتا
 kw:Tre
 lt:Pradžia
 lv:Sākums
@@ -67229,7 +67229,7 @@ ja:ISO 感度:
 jv:Kacepetan ISO:
 ka:ISO სიჩქარე:
 kr:ISO 감도:
-ku:Leza ISO:
+ku:خێرایی ISO:
 kw:Pes ISO:
 lt:ISO jautrumas:
 lv:ISO ātrums:
@@ -67594,7 +67594,7 @@ ja:画像サイズ:
 jv:Ukuran Gambar:
 ka:გამოსახულების ზომა:
 kr:이미지 크기:
-ku:Mezinahiya Wêneyê:
+ku:قەبارەی وێنە:
 kw:Myns an Imach:
 lt:Vaizdo dydis:
 lv:Attēla izmērs:
@@ -68105,7 +68105,7 @@ ja:画像
 jv:Gambar
 ka:სურათები
 kr:이미지
-ku:Wêne
+ku:وێنەکان
 kw:Skeusennow
 lt:Vaizdai
 lv:Attēli
@@ -68470,7 +68470,7 @@ ja:インク
 jv:Tinta
 ka:მელანი
 kr:잉크
-ku:Merekkeb
+ku:مەرەکەب
 kw:Ynk
 lt:Rašalas
 lv:Tinte
@@ -69273,7 +69273,7 @@ ja:この機能を使用するには Claude Code をインストールしてく�
 jv:Pasang Claude Code kanggo nganggo fitur iki.
 ka:ამ ფუნქციის გამოსაყენებლად დააინსტალირეთ Claude Code.
 kr:이 기능을 사용하려면 Claude Code를 설치하세요.
-ku:Ji bo bikaranîna vê taybetmendiyê Claude Code saz bike.
+ku:بۆ بەکارهێنانی ئەم تایبەتمەندییە Claude Code دابمەزرێنە.
 kw:Stall Claude Code rag usya an nodwedh ma.
 lt:Įdiekite Claude Code, kad galėtumėte naudoti šią funkciją.
 lv:Instalējiet Claude Code, lai izmantotu šo funkciju.
@@ -69346,7 +69346,7 @@ ja:この機能を使用するには Grok Build をインストールしてく�
 jv:Pasang Grok Build kanggo nganggo fitur iki.
 ka:ამ ფუნქციის გამოსაყენებლად დააინსტალირეთ Grok Build.
 kr:이 기능을 사용하려면 Grok Build를 설치하세요.
-ku:Ji bo bikaranîna vê taybetmendiyê Grok Build saz bike.
+ku:بۆ بەکارهێنانی ئەم تایبەتمەندییە Grok Build دابمەزرێنە.
 kw:Stall Grok Build rag usya an nodwedh ma.
 lt:Įdiekite Grok Build, kad galėtumėte naudoti šią funkciją.
 lv:Instalējiet Grok Build, lai izmantotu šo funkciju.
@@ -69772,7 +69772,7 @@ ja:インストールしてプログラムを再起動
 jv:Instal lan baleni mbukak
 ka:დაყენება და ხელახალი გაშვება
 kr:설치 후 재실행
-ku:Saz bike û ji nû ve bide destpêkirin
+ku:دامەزراندن و دەستپێکردنەوە
 kw:Lea ha daslonchya
 lt:Įdiegti ir paleisti iš naujo
 lv:Instalēt un restartēt
@@ -69845,7 +69845,7 @@ ja:すべてのユーザーに対してインストール
 jv:Instal kanggo kabeh pangguna
 ka:ყველა მომხმარებლისთვის დაყენება
 kr:모든 사용자용 설치
-ku:Ji bo hemû bikarhêneran saz bike
+ku:دامەزراندن بۆ هەموو بەکارهێنەران
 kw:Stall rag pùb usyer
 lt:Įdiegti visiems vartotojams
 lv:Instalēt visiem lietotājiem
@@ -70283,7 +70283,7 @@ ja:インストールが中止されました: %s を更新できませんでし
 jv:Instalasi dibatalake: ora bisa nganyari %s (file lagi dianggo).
 ka:დაყენება შეწყვეტილია: %s-ის განახლება ვერ მოხერხდა (ფაილი გამოიყენება).
 kr:설치가 중단되었습니다: %s을(를) 업데이트할 수 없습니다(파일 사용 중).
-ku:Sazkirin hate betalkirin: nekarî %s nûve bike (pel di karanînê de ye).
+ku:دامەزراندن هەڵوەشایەوە: نەتوانرا %s نوێ بکرێتەوە (پەڕگەکە بەکار دەهێنرێت).
 kw:Stallans abortys: ny yllir nowedhi %s (restren yn usadow).
 lt:Diegimas nutrauktas: nepavyko atnaujinti %s (failas naudojamas).
 lv:Instalēšana pārtraukta: nevarēja atjaunināt %s (fails tiek izmantots).
@@ -70356,7 +70356,7 @@ ja:インストールを完了できませんでした。
 jv:Instalasi ora bisa rampung.
 ka:დაყენება ვერ დასრულდა.
 kr:설치를 완료할 수 없습니다.
-ku:Sazkirin nekarî were temamkirin.
+ku:دامەزراندن تەواو نەکرا.
 kw:Ny yllir cowlwul an stallans.
 lt:Nepavyko užbaigti diegimo.
 lv:Instalēšanu nevarēja pabeigt.
@@ -71135,7 +71135,7 @@ ja:逆検索の実行
 jv:Jalanake Panelusuran Invers
 ka:შებრუნებული ძიების გამოძახება
 kr:역방향 검색 실행
-ku:Lêgerîna Pêçewane Bicîh Bîne
+ku:جێبەجێکردنی گەڕانی پێچەوانە
 kw:Gelwel Hwilas Treylyes
 lt:Įvykdyti atvirkštinę paiešką
 lv:Izsaukt apgriezto meklēšanu
@@ -71646,7 +71646,7 @@ ja:キーワード:
 jv:Tembung Kunci:
 ka:საკვანძო სიტყვები:
 kr:키워드:
-ku:Peyvên Sereke:
+ku:وشە سەرەکییەکان:
 kw:Geryow allwedh:
 lt:Raktažodžiai:
 lv:Atslēgvārdi:
@@ -72887,7 +72887,7 @@ ja:ライト
 jv:Padhang
 ka:ნათელი
 kr:밝은
-ku:Sivik
+ku:ڕووناک
 kw:Golow
 lt:Šviesi
 lv:Gaišs
@@ -72960,7 +72960,7 @@ ja:光源:
 jv:Sumber Cahya:
 ka:სინათლის წყარო:
 kr:광원:
-ku:Çavkaniya Ronîtiyê:
+ku:سەرچاوەی ڕووناکی:
 kw:Pennfenten Golow:
 lt:Šviesos šaltinis:
 lv:Gaismas avots:
@@ -73252,7 +73252,7 @@ ja:直線
 jv:Garis
 ka:ხაზი
 kr:선
-ku:Xêz
+ku:هێڵ
 kw:Linen
 lt:Linija
 lv:Līnija
@@ -73918,7 +73918,7 @@ ja:%s を読込中…
 jv:Ngemot %s ...
 ka:იტვირთება %s ...
 kr:%s 불러오는 중 ...
-ku:Barkirina %s ...
+ku:%s بار دەکرێت ...
 kw:Ow karga %s ...
 lt:Įkeliama %s ...
 lv:Ielādējas %s...
@@ -75636,7 +75636,7 @@ ja:Markdown ドキュメント
 jv:Dokumen Markdown
 ka:Markdown დოკუმენტები
 kr:마크다운 문서
-ku:Belgeyên Markdown
+ku:بەڵگەنامەکانی Markdown
 kw:Dokumensow Markdown
 lt:Markdown dokumentai
 lv:Markdown dokumenti
@@ -75782,7 +75782,7 @@ ja:単語全体を一致
 jv:Cocokake Tembung Wutuh
 ka:მთელი სიტყვის დამთხვევა
 kr:단어 단위로 찾기
-ku:Pêkhatina Tevahî ya Peyvê
+ku:تەواوی وشە بگونجێت
 kw:Kefmatya Ger Dien
 lt:Atitikti visą žodį
 lv:Meklēt tikai veselu vārdu
@@ -75855,7 +75855,7 @@ ja:最大絞り値:
 jv:Aperture Maksimal:
 ka:მაქს. დიაფრაგმა:
 kr:최대 조리개:
-ku:Vebûna Herî Zêde:
+ku:زۆرترین کردنەوەی دیافراگم:
 kw:Gorhebrek Ughella:
 lt:Maks. diafragma:
 lv:Maksimālā apertūra:
@@ -76001,7 +76001,7 @@ ja:メニュー
 jv:Menu
 ka:მენიუ
 kr:메뉴
-ku:Pêşek
+ku:مێنوو
 kw:Rol
 lt:Meniu
 lv:Izvēlne
@@ -76220,7 +76220,7 @@ ja:測光方式:
 jv:Mode Pangukuran:
 ka:გაზომვის რეჟიმი:
 kr:측광 모드:
-ku:Moda Pîvandinê:
+ku:دۆخی پێوانەکردن:
 kw:Modh Metryans:
 lt:Matavimo režimas:
 lv:Mērīšanas režīms:
@@ -77753,7 +77753,7 @@ ja:フォーカスをフレーム内で移動
 jv:Pindahake Fokus Pigura
 ka:ჩარჩოს ფოკუსის გადატანა
 kr:프레임 포커스 이동
-ku:Fokusa Çarçoveyê Veguhezîne
+ku:گواستنەوەی سەرنج بۆ چوارچێوە
 kw:Movya Fokus an Frâm
 lt:Perkelti kadro fokusą
 lv:Pārvietot kadra fokusu
@@ -78045,7 +78045,7 @@ ja:ムービー
 jv:Film
 ka:ფილმი
 kr:동영상
-ku:Fîlm
+ku:فیلم
 kw:Film
 lt:Filmas
 lv:Filma
@@ -78410,7 +78410,7 @@ ja:ナビゲート
 jv:Navigasi
 ka:ნავიგაცია
 kr:탐색
-ku:Gerîn
+ku:ناوبەری
 kw:Mordardha
 lt:Naršyti
 lv:Navigēt
@@ -78483,7 +78483,7 @@ ja:戻る
 jv:Navigasi Mundur
 ka:უკან დაბრუნება
 kr:뒤로 이동
-ku:Vegere Paşve
+ku:ناوبەری بەرەو دواوە
 kw:Kevrenna Tre
 lt:Eiti atgal
 lv:Navigēt atpakaļ
@@ -78629,7 +78629,7 @@ ja:フォルダ内のファイルをナビゲート
 jv:Navigasi Berkas ing Folder
 ka:საქაღალდეში ფაილების ნავიგაცია
 kr:폴더에서 파일 탐색
-ku:Di Nav Pelên Peldankê de Bigere
+ku:ناوبەری پەڕگەکان لە بوخچەدا
 kw:Mordardha Restrennow y'n Folder
 lt:Naršyti failus aplanke
 lv:Navigēt starp failiem mapē
@@ -78702,7 +78702,7 @@ ja:フォルダ内のファイルを移動...
 jv:Navigasi File ing Folder...
 ka:ფაილებში ნავიგაცია საქაღალდეში...
 kr:폴더에서 파일 탐색...
-ku:Di Peldankê de li Pelan Bigere...
+ku:ناوبەری پەڕگەکان لە بوخچەدا...
 kw:Kevrenna Restrennow yn Plyghenn...
 lt:Naršyti failus aplanke...
 lv:Navigēt failus mapē...
@@ -78775,7 +78775,7 @@ ja:進む
 jv:Navigasi Maju
 ka:წინ გადასვლა
 kr:앞으로 이동
-ku:Vegere Pêşve
+ku:ناوبەری بەرەو پێشەوە
 kw:Kevrenna Rag Rag
 lt:Eiti pirmyn
 lv:Navigēt uz priekšu
@@ -79850,7 +79850,7 @@ ja:いいえ
 jv:Ora
 ka:არა
 kr:아니요
-ku:Na
+ku:نەخێر
 kw:Na
 lt:Ne
 lv:Nē
@@ -79923,7 +79923,7 @@ ja:キャッシュされたコミックブックファイルはありません�
 jv:Ora ana berkas buku komik sing disimpen.
 ka:კეშირებული კომიქსების ფაილები არ არის.
 kr:캐시된 만화책 파일이 없습니다.
-ku:Tu pelên pirtûkên komîkê yên veşartî tune.
+ku:هیچ پەڕگەیەکی کۆمیک لە کاشدا نییە.
 kw:Ny veu restrennow lyver comics kellys.
 lt:Nėra podėlyje išsaugotų komiksų knygų failų.
 lv:Nav kešatmiņā saglabātu komiksu failu.
@@ -80861,7 +80861,7 @@ ja:読み上げるテキストがありません
 jv:Ora ana teks sing kasedhiya kanggo diwaca kanthi banter
 ka:ხმამაღლა წასაკითხად ტექსტი არ არის ხელმისაწვდომი
 kr:소리 내어 읽을 텍스트가 없습니다
-ku:Tu nivîs tune ku were xwendin
+ku:هیچ دەقێک بۆ خوێندنەوە بە دەنگی بەرز بەردەست نییە
 kw:Nyns eus tekst kavadow dhe redya yn ughel
 lt:Nėra teksto, kurį būtų galima perskaityti balsu
 lv:Nav pieejama teksta, ko nolasīt skaļi
@@ -81153,7 +81153,7 @@ ja:なし
 jv:Ora ana
 ka:არცერთი
 kr:없음
-ku:Tu yek
+ku:هیچ
 kw:Travyth
 lt:Nėra
 lv:Nav
@@ -81226,7 +81226,7 @@ ja:有効なインストーラーではありません
 jv:Dudu installer sing sah
 ka:დამყენებელი არ არის ვალიდური
 kr:유효한 설치 프로그램이 아닙니다
-ku:Sazkarê derbasdar nîne
+ku:دامەزرێنەرێکی دروست نییە
 kw:Ny yw staller da
 lt:Netinkama diegimo programa
 lv:Nav derīgs instalētājs
@@ -81810,7 +81810,7 @@ ja:画像の数:
 jv:Jumlah Gambar:
 ka:სურათების რაოდენობა:
 kr:이미지 수:
-ku:Hejmara Wêneyan:
+ku:ژمارەی وێنەکان:
 kw:Niver a Imachow:
 lt:Vaizdų skaičius:
 lv:Attēlu skaits:
@@ -85829,7 +85829,7 @@ ja:Adobe Acrobat で開く
 jv:Mbukak nganggo Adobe Acrobat
 ka:Adobe Acrobat-ში გახსნა
 kr:Adobe Acrobat에서 열기
-ku:Di Adobe Acrobat de veke
+ku:کردنەوە لە Adobe Acrobat
 kw:Ygeri yn Adobe Acrobat
 lt:Atidaryti naudojant Adobe Acrobat
 lv:Atvērt programmā Adobe Acrobat
@@ -85902,7 +85902,7 @@ ja:Foxit PhantomPDF で開く
 jv:Mbukak nganggo Foxit PhantomPDF
 ka:Foxit PhantomPDF-ში გახსნა
 kr:Foxit PhantomPDF에서 열기
-ku:Di Foxit PhantomPDF de veke
+ku:کردنەوە لە Foxit PhantomPDF
 kw:Ygeri yn Foxit PhantomPDF
 lt:Atidaryti naudojant Foxit PhantomPDF
 lv:Atvērt programmā Foxit PhantomPDF
@@ -86121,7 +86121,7 @@ ja:Microsoft HTML Help で開く
 jv:Bukak ing Microsoft HTML Help
 ka:გახსნა Microsoft HTML Help-ში
 kr:Microsoft HTML 도움말로 열기(H)
-ku:Di Microsoft HTML Help de veke
+ku:کردنەوە لە Microsoft HTML Help
 kw:Ygeri yn Microsoft HTML Help
 lt:Atidaryti naudojant Microsoft HTML Help
 lv:Atvērt Microsoft HTML palīdzības vadīklā
@@ -86194,7 +86194,7 @@ ja:Microsoft XPS ビューアで開く
 jv:Bukak ing Microsoft XPS Viewer
 ka:გახსნა Microsoft XPS Viewer-ში
 kr:Microsoft XPS 뷰어에서 열기
-ku:Di Microsoft XPS Viewer de Veke
+ku:کردنەوە لە Microsoft XPS Viewer
 kw:Ygeri yn Microsoft XPS Viewer
 lt:Atidaryti Microsoft XPS Viewer
 lv:Atvērt ar Microsoft XPS Viewer
@@ -86718,7 +86718,7 @@ ja:この機能には OpenAI Codex CLI のインストールが必要です
 jv:OpenAI Codex CLI kudu diinstal kanggo fungsi iki
 ka:OpenAI Codex CLI უნდა იყოს დაინსტალირებული ამ ფუნქციონალისთვის
 kr:이 기능을 사용하려면 OpenAI Codex CLI가 설치되어 있어야 합니다
-ku:Divê OpenAI Codex CLI ji bo vê fonksiyonê sazkirî be
+ku:بۆ ئەم تایبەتمەندییە دەبێت OpenAI Codex CLI دابمەزرابێت
 kw:Res yw styllya OpenAI Codex CLI rag an swydhogolyeth ma
 lt:Šiai funkcijai reikalinga įdiegta OpenAI Codex CLI
 lv:Šai funkcionalitātei jābūt instalētam OpenAI Codex CLI
@@ -89523,7 +89523,7 @@ ja:パス:
 jv:Jalur:
 ka:ბილიკი:
 kr:경로:
-ku:Rê:
+ku:ڕێڕەو:
 kw:Hyns:
 lt:Kelias:
 lv:Ceļš:
@@ -89596,7 +89596,7 @@ ja:一時停止
 jv:Ngaso
 ka:პაუზა
 kr:일시 정지
-ku:Rawestîne
+ku:ڕاگرتنی کاتی
 kw:Paus
 lt:Pristabdyti
 lv:Pauzēt
@@ -90034,7 +90034,7 @@ ja:ピン留め
 jv:Sematake
 ka:მიმაგრება
 kr:고정
-ku:Derzî Bike
+ku:سنجاقکردن
 kw:Pynna
 lt:Prisegti
 lv:Piespraust
@@ -90107,7 +90107,7 @@ ja:選択したドキュメントをピン留め
 jv:Pin Dokumen sing Dipilih
 ka:არჩეული დოკუმენტის მიმაგრება
 kr:선택한 문서 고정
-ku:Belgeya Hilbijartî Derzî Bike
+ku:سنجاقکردنی بەڵگەنامەی هەڵبژێردراو
 kw:Pynna an Skrif Dewisys
 lt:Prisegti pasirinktą dokumentą
 lv:Piespraust atlasīto dokumentu
@@ -90253,7 +90253,7 @@ ja:横方向のピクセル数:
 jv:Dimensi Piksel X:
 ka:პიქსელის X განზომილება:
 kr:픽셀 X 크기:
-ku:Pîvanên Pîkselê X:
+ku:ڕەهەندی پیکسڵ X:
 kw:Myns X Piksel:
 lt:Pikselių X matmuo:
 lv:Pikseļa X dimensija:
@@ -90326,7 +90326,7 @@ ja:縦方向のピクセル数:
 jv:Dimensi Piksel Y:
 ka:პიქსელის Y განზომილება:
 kr:픽셀 Y 크기:
-ku:Pîvanên Pîkselê Y:
+ku:ڕەهەندی پیکسڵ Y:
 kw:Myns Y an Piksel:
 lt:Pikselių Y matmuo:
 lv:Pikseļa Y dimensija:
@@ -91366,7 +91366,7 @@ ja:ポリゴン
 jv:Poligon
 ka:მრავალკუთხედი
 kr:다각형
-ku:Firgoşe
+ku:فرەگۆشە
 kw:Liestuek
 lt:Daugiakampis
 lv:Daudzstūris
@@ -91439,7 +91439,7 @@ ja:ポリライン
 jv:Garis sambung
 ka:პოლიხაზი
 kr:폴리라인
-ku:Polylîne
+ku:هێڵی چەندبەشی
 kw:Polylinen
 lt:Laužtė
 lv:Lauzta līnija
@@ -91856,7 +91856,7 @@ ja:PostScript 文書
 jv:Dokumen PostScript
 ka:PostScript დოკუმენტები
 kr:PostScript 문서
-ku:Belgeyên PostScript
+ku:بەڵگەنامەکانی PostScript
 kw:Skrifow PostScript
 lt:PostScript dokumentai
 lv:PostScript dokumenti
@@ -92140,7 +92140,7 @@ ja:プレゼンテーション画面を暗転
 jv:Presentasi Latar Mburi Ireng
 ka:პრეზენტაცია შავი ფონით
 kr:프레젠테이션 검은색 배경
-ku:Pêşkêşkirina Paşrûyê Reş
+ku:پاشبنەمای ڕەش بۆ پیشاندان
 kw:Presentyans gans Killdir Du
 lt:Pristatymas su juodu fonu
 lv:Prezentācijas melns fons
@@ -92213,7 +92213,7 @@ ja:プレゼンテーション画面を白にする
 jv:Presentasi Latar Mburi Putih
 ka:პრეზენტაცია თეთრი ფონით
 kr:프레젠테이션 흰색 배경
-ku:Pêşkêşkirina Paşrûyê Spî
+ku:پاشبنەمای سپی بۆ پیشاندان
 kw:Presentyans gans Killdir Gwynn
 lt:Pristatymas su baltu fonu
 lv:Prezentācijas balts fons
@@ -92870,7 +92870,7 @@ ja:キーを組み合わせて押します:
 jv:Pencet kombinasi tombol:
 ka:დააჭირეთ კლავიშთა კომბინაციას:
 kr:키 조합을 누르세요:
-ku:Kombînasyonek bişkojkê bitepînin:
+ku:کۆمەڵە کلیلیەک دابگرە:
 kw:Gwask keslynans alhwedhow:
 lt:Paspauskite klavišų kombinaciją:
 lv:Nospiediet taustiņu kombināciju:
@@ -93746,7 +93746,7 @@ ja:プリンタマーク
 jv:Tandha Printer
 ka:პრინტერის ნიშანი
 kr:프린터 표시
-ku:Nîşana Çapkerê
+ku:نیشانەی چاپکەر
 kw:Merk Pryntyer
 lt:Spausdintuvo ženklas
 lv:Printera atzīme
@@ -94257,7 +94257,7 @@ ja:投影
 jv:Proyeksi
 ka:პროექცია
 kr:투영
-ku:Projeksîyon
+ku:پڕۆژەکردن
 kw:Ragwrians
 lt:Projekcija
 lv:Projekcija
@@ -95337,7 +95337,7 @@ ja:音声で読み上げ
 jv:Waca Banter
 ka:წაიკითხე ხმამაღლა
 kr:소리내어 읽기
-ku:Bi Deng Bixwîne
+ku:خوێندنەوە بە دەنگی بەرز
 kw:Redya yn Ughel
 lt:Skaityti garsiai
 lv:Lasīt skaļi
@@ -96359,7 +96359,7 @@ ja:最近開いたもの
 jv:Bubar Dibukak
 ka:ცოტა ხნის წინ გახსნილი
 kr:최근 열어본 항목
-ku:Nû Vekirî
+ku:تازە کراوەکان
 kw:Egerys a-Dhoweth
 lt:Neseniai atidaryti
 lv:Nesen atvērtie
@@ -97653,7 +97653,7 @@ ja:再編集
 jv:Redaksi
 ka:რედაქტირება
 kr:수정
-ku:Redakte bike
+ku:شاردنەوە
 kw:Redaktya
 lt:Redaguoti
 lv:Rediģēt
@@ -98018,7 +98018,7 @@ ja:Windows のプレビュー機能に登録
 jv:Registrasi Previewer Windows
 ka:Windows Previewer-ის რეგისტრაცია
 kr:Windows 미리보기 등록
-ku:Pêşdîtina Windows Tomar bike
+ku:تۆمارکردنی پێشبینینی Windows
 kw:Kovskrifa Ragweler Windows
 lt:Registruoti Windows peržiūros programą
 lv:Reģistrēt Windows priekšskatītāju
@@ -98091,7 +98091,7 @@ ja:Windows Search フィルターの登録
 jv:Registrasi Filter Telusuran Windows
 ka:Windows Search Filter-ის რეგისტრაცია
 kr:Windows 검색 필터 등록
-ku:Parzûna Lêgerîna Windows Tomar bike
+ku:تۆمارکردنی پاڵاوتەری گەڕانی Windows
 kw:Kovskrifa Sidhler Hwilas Windows
 lt:Registruoti Windows paieškos filtrą
 lv:Reģistrēt Windows meklēšanas filtru
@@ -98246,7 +98246,7 @@ ja:ドキュメントを再読み込み
 jv:Muat Ulang Dokumen
 ka:დოკუმენტის ხელახლა ჩატვირთვა
 kr:문서 다시 불러오기
-ku:Belgeyê Ji Nû Ve Bar Bike
+ku:بارکردنەوەی بەڵگەنامە
 kw:Daskarga an Dokemens
 lt:Įkelti dokumentą iš naujo
 lv:Pārlādēt dokumentu
@@ -98903,7 +98903,7 @@ ja:よく読むリストから削除
 jv:Busak saka Asring Diwaca
 ka:ხშირად წაკითხულებიდან ამოშლა
 kr:자주 읽는 항목에서 제거
-ku:Ji Yên Pir Tê Xwendin Rake
+ku:لابردن لە زۆر خوێندراوەکان
 kw:Dilea a Restrennow Lennys Yn Fenowgh
 lt:Pašalinti iš dažniausiai skaitomų
 lv:Noņemt no bieži lasītajiem
@@ -99838,7 +99838,7 @@ ja:最後に閉じたものを開く
 jv:Bukak Maneh sing Ditutup Pungkasan
 ka:ბოლოს დახურულის ხელახლა გახსნა
 kr:마지막으로 닫은 항목 다시 열기
-ku:Ya Dawî ya Girtî Veke
+ku:کردنەوەی دووبارەی دوا دانخراو
 kw:Dasegeri an Kens Degys
 lt:Atidaryti paskutinį uždarytą
 lv:Atkārtoti atvērt pēdējo aizvērto
@@ -100869,7 +100869,7 @@ ja:画像をサイズ変更
 jv:Ukuran Gambar
 ka:სურათის ზომის შეცვლა
 kr:이미지 크기 조정
-ku:Mezinahiya Wêneyê Biguherîne
+ku:گۆڕینی قەبارەی وێنە
 kw:Dasvoyha Skeusenn
 lt:Keisti vaizdo dydį
 lv:Mainīt attēla izmēru
@@ -100942,7 +100942,7 @@ ja:画像のサイズ変更...
 jv:Ukuran Gambar...
 ka:სურათის ზომის შეცვლა...
 kr:이미지 크기 조정...
-ku:Mezinahiya Wêneyê Biguherîne...
+ku:گۆڕینی قەبارەی وێنە...
 kw:Dasvoyha Skeusenn...
 lt:Keisti vaizdo dydį...
 lv:Mainīt attēla izmēru...
@@ -101088,7 +101088,7 @@ ja:解像度単位:
 jv:Unit Resolusi:
 ka:გარჩევადობის ერთეული:
 kr:해상도 단위:
-ku:Yekeya Çareseriyê:
+ku:یەکەی ڕیزۆلووشن:
 kw:Unyses Avarek:
 lt:Raiškos vienetas:
 lv:Izšķirtspējas vienība:
@@ -101672,7 +101672,7 @@ ja:再開
 jv:Nerusake
 ka:გაგრძელება
 kr:재개
-ku:Berdewam Bike
+ku:بەردەوامبوون
 kw:Dastalleth
 lt:Tęsti
 lv:Atsākt
@@ -102548,7 +102548,7 @@ ja:PDF のページを左に回転
 jv:Puter Kaca ning Kiwa ing PDF
 ka:გვერდის მარცხნივ შებრუნება PDF-ში
 kr:PDF에서 페이지를 왼쪽으로 회전
-ku:zivirandina پەڕە بۆ چەپ لە PDF
+ku:سووڕاندنەوەی پەڕە بۆ چەپ لە PDF
 kw:Treylya Folen dhe'n Kledh yn PDF
 lt:Pasukti puslapį PDF faile į kairę
 lv:Pagriezt lapu PDF failā pa kreisi
@@ -102621,7 +102621,7 @@ ja:PDF のページを右に回転
 jv:Puter Kaca ning Tengen ing PDF
 ka:გვერდის მარჯვნივ შებრუნება PDF-ში
 kr:PDF에서 페이지를 오른쪽으로 회전
-ku:zivirandina پەڕە بۆ ڕاست لە PDF
+ku:سووڕاندنەوەی پەڕە بۆ ڕاست لە PDF
 kw:Treylya Folen dhe'n Dyghow yn PDF
 lt:Pasukti puslapį PDF faile į dešinę
 lv:Pagriezt lapu PDF failā pa labi
@@ -103497,7 +103497,7 @@ ja:SVG ドキュメント
 jv:Dokumen SVG
 ka:SVG დოკუმენტები
 kr:SVG 문서
-ku:Belgenameyên SVG
+ku:بەڵگەنامەکانی SVG
 kw:Dogvennow SVG
 lt:SVG dokumentai
 lv:SVG dokumenti
@@ -106756,7 +106756,7 @@ ja:シーン種別:
 jv:Jinis Adegan:
 ka:სცენის ტიპი:
 kr:장면 유형:
-ku:Cureya Dîmenê:
+ku:جۆری دیمەن:
 kw:Eghen Gwel:
 lt:Scenos tipas:
 lv:Ainas tips:
@@ -107851,7 +107851,7 @@ ja:%d 個のファイルを検索 (Ctrl + F)
 jv:Goleki %d berkas (Ctrl + F)
 ka:ძებნა %d ფაილში (Ctrl + F)
 kr:%d개 파일 검색 (Ctrl + F)
-ku:%d pelan bigere (Ctrl + F)
+ku:گەڕان لە %d پەڕگەدا (Ctrl + F)
 kw:Hwilas %d restren (Ctrl + F)
 lt:Ieškoti %d failuose (Ctrl + F)
 lv:Meklēt %d failus (Ctrl + F)
@@ -108289,7 +108289,7 @@ ja:選択範囲を Bing で検索
 jv:Goleki Pilihan nganggo Bing
 ka:მონიშნულის ძიება Bing-ით
 kr:Bing으로 선택 영역 검색
-ku:Hilbijartina Bi Bing Bigere
+ku:گەڕان بە Bing بۆ هەڵبژاردە
 kw:Hwilas an Dewis gans Bing
 lt:Ieškoti pasirinkimo su „Bing"
 lv:Meklēt atlasi ar Bing
@@ -108362,7 +108362,7 @@ ja:選択範囲を Google で検索
 jv:Goleki Pilihan nganggo Google
 ka:მონიშნულის ძიება Google-ით
 kr:Google로 선택 영역 검색
-ku:Hilbijartina Bi Google Bigere
+ku:گەڕان بە Google بۆ هەڵبژاردە
 kw:Hwilas an Dewis gans Google
 lt:Ieškoti pasirinkimo su „Google"
 lv:Meklēt atlasi ar Google
@@ -108435,7 +108435,7 @@ ja:選択範囲を Google Scholar で検索
 jv:Goleki Pilihan nganggo Google Scholar
 ka:მონიშნულის ძიება Google Scholar-ით
 kr:Google Scholar로 선택 영역 검색
-ku:Hilbijartina Bi Google Scholar Bigere
+ku:گەڕان بە Google Scholar بۆ هەڵبژاردە
 kw:Hwilas an Dewis gans Google Scholar
 lt:Ieškoti pasirinkimo su „Google Scholar"
 lv:Meklēt atlasi ar Google Scholar
@@ -108508,7 +108508,7 @@ ja:選択範囲を Wikipedia で検索
 jv:Goleki Pilihan nganggo Wikipedia
 ka:მონიშნულის ძიება Wikipedia-ით
 kr:Wikipedia로 선택 영역 검색
-ku:Hilbijartinê bi Wikipediya Bigere
+ku:گەڕان بە Wikipedia بۆ هەڵبژاردە
 kw:Hwilas an Dewis gans Wikipedia
 lt:Ieškoti pasirinkimo su Wikipedia
 lv:Meklēt atlasi ar Wikipedia
@@ -111390,7 +111390,7 @@ ja:セット
 jv:Setel
 ka:დაყენება
 kr:설정
-ku:Saz bike
+ku:دانان
 kw:Settya
 lt:Nustatyti
 lv:Iestatīt
@@ -111536,7 +111536,7 @@ ja:逆検索コマンドラインを設定...
 jv:Setel Baris Printah Inverse Search...
 ka:საპირისპირო ძიების ბრძანების ხაზის დაყენება...
 kr:역방향 검색 명령줄 설정...
-ku:Rêza Fermanê ya Lêgerîna Berevajî Saz Bike...
+ku:دانانی هێڵی فرمانی گەڕانی پێچەوانە...
 kw:Settya Linen Gomand Hwilas Contrari...
 lt:Nustatyti atvirkštinės paieškos komandų eilutę...
 lv:Iestatīt apgrieztās meklēšanas komandrindu...
@@ -111609,7 +111609,7 @@ ja:スクリーンショットのホットキーを設定
 jv:Setel Tombol Panas Screenshot
 ka:ეკრანის ანაბეჭდის ცხელი ღილაკის დაყენება
 kr:스크린샷 단축키 설정
-ku:Bişkoja Kurte ya Wêneyê Saz Bike
+ku:دانانی کلیلی خێرای وێنەگرتنی شاشە
 kw:Settya Allwedh Tappyans Skrin
 lt:Nustatyti ekrano kopijos spartųjį klavišą
 lv:Iestatīt ekrānuzņēmuma taustiņsaīsni
@@ -111682,7 +111682,7 @@ ja:スクリーンショットのホットキーを設定...
 jv:Setel Tombol Cepet Screenshot...
 ka:ეკრანის ანაბეჭდის ცხელი ღილაკის დაყენება...
 kr:스크린샷 단축키 설정...
-ku:Bişkoja Kurte ya Wêneyê Saz Bike...
+ku:دانانی کلیلی خێرای وێنەگرتنی شاشە...
 kw:Settya Allwedh Tappyans Skrin...
 lt:Nustatyti ekrano kopijos spartųjį klavišą...
 lv:Iestatīt ekrānuzņēmuma taustiņsaīsni...
@@ -111837,7 +111837,7 @@ ja:逆検索コマンドラインを設定
 jv:Setel baris perintah telusuran terbalik
 ka:შებრუნებული ძიების ბრძანების ხაზის დაყენება
 kr:역방향 검색 명령줄 설정
-ku:Rêza fermana lêgerîna berevajî saz bike
+ku:دانانی هێڵی فرمانی گەڕانی پێچەوانە
 kw:Settya linen gordhyans hwilas gorthwyneb
 lt:Nustatyti atvirkštinės paieškos komandų eilutę
 lv:Iestatīt apgrieztās meklēšanas komandrindu
@@ -113286,7 +113286,7 @@ ja:ドキュメントの目次を表示...
 jv:Tuduhake daftar isi dokumen...
 ka:დოკუმენტის შინაარსის ჩვენება...
 kr:문서 목차 표시...
-ku:Tabloya naverokên belgeyê nîşan bide...
+ku:پیشاندانی خشتەی ناوەڕۆکی بەڵگەنامە...
 kw:Diskwedhes rol an dalvosow an skrif...
 lt:Rodyti dokumento turinį...
 lv:Rādīt dokumenta saturu...
@@ -113368,7 +113368,7 @@ ja:エラーを表示...
 jv:Tuduhake Kesalahan...
 ka:შეცდომების ჩვენება...
 kr:오류 표시...
-ku:Çewtîyan Nîşan Bide...
+ku:پیشاندانی هەڵەکان...
 kw:Diskwedhes Gowlow...
 lt:Rodyti klaidas...
 lv:Rādīt kļūdas...
@@ -113514,7 +113514,7 @@ ja:タブにお気に入りを表示
 jv:Tuduhake Favorit ing Tab
 ka:რჩეულების ჩვენება ჩანართში
 kr:탭에서 즐겨찾기 표시
-ku:Bijarteyên Dilxwaz di Tebê de Nîşan Bide
+ku:پیشاندانی پەسەندەکان لە تابێکدا
 kw:Diskwedhes Re Garys yn Tab
 lt:Rodyti adresyną kortelėje
 lv:Rādīt izlasi cilnē
@@ -113660,7 +113660,7 @@ ja:生成された HTML を表示
 jv:Tuduhake HTML sing Digawe
 ka:გენერირებული HTML-ის ჩვენება
 kr:생성된 HTML 보기
-ku:HTML-a Çêkirî Nîşan Bide
+ku:پیشاندانی HTML ی دروستکراو
 kw:Diskwedhes HTML Gwruthys
 lt:Rodyti sugeneruotą HTML
 lv:Rādīt ģenerēto HTML
@@ -113879,7 +113879,7 @@ ja:ログを表示
 jv:Tuduhake Log
 ka:ჟურნალების ჩვენება
 kr:로그 표시
-ku:Têketinên Nîşan Bide
+ku:پیشاندانی تۆمارەکان
 kw:Diskwedhes Kovnotennow
 lt:Rodyti žurnalus
 lv:Rādīt žurnālus
@@ -113961,7 +113961,7 @@ ja:PDF 情報を表示...
 jv:Tuduhake Info PDF...
 ka:PDF ინფორმაციის ჩვენება...
 kr:PDF 정보 표시...
-ku:Agahdariya PDF Nîşan Bide...
+ku:پیشاندانی زانیاریی PDF...
 kw:Diskwedhes Kedhlow PDF...
 lt:Rodyti PDF informaciją...
 lv:Rādīt PDF informāciju...
@@ -114399,7 +114399,7 @@ ja:リスト表示
 jv:Tuduhake minangka dhaptar
 ka:სიის სახით ჩვენება
 kr:목록으로 표시
-ku:Wekî lîste nîşan bide
+ku:پیشاندان وەک لیست
 kw:Diskwedhes avel rol
 lt:Rodyti kaip sąrašą
 lv:Rādīt kā sarakstu
@@ -114472,7 +114472,7 @@ ja:サムネイル表示
 jv:Tuduhake minangka gambar cilik
 ka:ესკიზების სახით ჩვენება
 kr:썸네일로 표시
-ku:Wekî wêneyên biçûk nîşan bide
+ku:پیشاندان وەک وێنەی بچووک
 kw:Diskwedhes avel skeusennikow
 lt:Rodyti kaip miniatiūras
 lv:Rādīt kā sīktēlus
@@ -117064,7 +117064,7 @@ ja:次タブにスマート切り替え
 jv:Tab Sabanjure Pinter
 ka:ჭკვიანური შემდეგი ჩანართი
 kr:스마트 다음 탭
-ku:Hilpekîna Jîr a Aqil
+ku:تابی داهاتووی زیرەک
 kw:Tab Nessa Fur
 lt:Protinga kita kortelė
 lv:Viedā nākamā cilne
@@ -117210,7 +117210,7 @@ ja:スマート前のタブ
 jv:Tab Sadurungé Pinter
 ka:ჭკვიანი წინა ჩანართი
 kr:스마트 이전 탭
-ku:Hilpekîna Berê ya Jîr
+ku:تابی پێشووی زیرەک
 kw:Tabm Koth Smart
 lt:Išmanusis ankstesnis skirtukas
 lv:Viedā iepriekšējā cilne
@@ -117283,7 +117283,7 @@ ja:スマートスタート
 jv:Wiwitan pinter
 ka:ჭკვიანური დაწყება
 kr:스마트 시작
-ku:Destpêka aqil
+ku:دەستپێکی زیرەک
 kw:Dalleth smart
 lt:Protingas paleidimas
 lv:Viedais sākums
@@ -117356,7 +117356,7 @@ ja:ソフトウェア:
 jv:Piranti Lunak:
 ka:პროგრამული უზრუნველყოფა:
 kr:소프트웨어:
-ku:Nermalav:
+ku:نەرمەکاڵا:
 kw:Medhelweyth:
 lt:Programinė įranga:
 lv:Programmatūra:
@@ -117641,7 +117641,7 @@ ja:名前順に並べ替え
 jv:Urutake miturut jeneng
 ka:სახელით დალაგება
 kr:이름순 정렬
-ku:Li gorî navî rêz bike
+ku:ڕیزکردن بە پێی ناو
 kw:Rynkya dre hanow
 lt:Rūšiuoti pagal pavadinimą
 lv:Kārtot pēc nosaukuma
@@ -117714,7 +117714,7 @@ ja:サウンド
 jv:Swara
 ka:ხმა
 kr:사운드
-ku:Deng
+ku:دەنگ
 kw:Son
 lt:Garsas
 lv:Skaņa
@@ -118006,7 +118006,7 @@ ja:スペースキーでの固定モードの切り替え
 jv:Spasi kanggo mode sticky
 ka:ადგილი ჩაკვრის რეჟიმისთვის
 kr:고정 모드 공간
-ku:Cih ji bo moda zeliqî
+ku:کلیلی بۆشایی بۆ دۆخی چەسپاو
 kw:Spas rag modh stikky
 lt:Tarpas lipniam režimui
 lv:Atstarpe lipīgajam režīmam
@@ -118079,7 +118079,7 @@ ja:速度
 jv:Kacepetan
 ka:სიჩქარე
 kr:속도
-ku:Lez
+ku:خێرایی
 kw:Uskoster
 lt:Greitis
 lv:Ātrums
@@ -118152,7 +118152,7 @@ ja:四角
 jv:Kothak
 ka:კვადრატი
 kr:사각형
-ku:Çargoşe
+ku:چوارگۆشە
 kw:Pedrek
 lt:Kvadratas
 lv:Kvadrāts
@@ -119969,7 +119969,7 @@ ja:停止
 jv:Mandeg
 ka:გაჩერება
 kr:중지
-ku:Bisekine
+ku:وەستاندن
 kw:Powes
 lt:Stabdyti
 lv:Apturēt
@@ -122074,7 +122074,7 @@ ja:スクリーンショットを撮る...
 jv:Jupuk Screenshot...
 ka:სკრინშოტის გადაღება...
 kr:스크린샷 찍기...
-ku:Wêneyê Dîmenê Bigre...
+ku:وێنەگرتنی شاشە...
 kw:Kemeres Skrinneves...
 lt:Daryti ekrano kopiją...
 lv:Uzņemt ekrānuzņēmumu...
@@ -122804,7 +122804,7 @@ ja:テキストのフォント:
 jv:Font Teks:
 ka:ტექსტის შრიფტი:
 kr:텍스트 글꼴:
-ku:Cureyê Nivîsê:
+ku:فۆنتی دەق:
 kw:Font Tekst:
 lt:Teksto šriftas:
 lv:Teksta fonts:
@@ -124013,7 +124013,7 @@ ja:設定された AI モデルはお使いのアカウントでは利用でき�
 jv:Model AI ingkang dipun konfigurasi mboten wonten kangge akun panjenengan.
 ka:კონფიგურირებული AI მოდელი მიუწვდომელია თქვენი ანგარიშისთვის.
 kr:구성된 AI 모델을 귀하의 계정에서 사용할 수 없습니다.
-ku:Modela AI ya sazkirî ji bo ajimêra te berdest nîne.
+ku:مۆدێلی AI کە ڕێکخراوە بۆ هەژمارەکەت بەردەست نییە.
 kw:Ny yw an model AI kevrewys kavadow rag agas akont.
 lt:Sukonfigūruotas AI modelis neprieinamas jūsų paskyroje.
 lv:Konfigurētais AI modelis nav pieejams jūsu kontam.
@@ -125173,7 +125173,7 @@ ja:選択された AI CLI がインストールされていません。
 jv:AI CLI ingkang dipun pilih durung dipun install.
 ka:არჩეული AI CLI არ არის დაინსტალირებული.
 kr:선택한 AI CLI가 설치되지 않았습니다.
-ku:AI CLI ya hilbijartî ne sazkirî ye.
+ku:AI CLI هەڵبژێردراوەکە دانەمەزراوە.
 kw:Ny yw an AI CLI dewiswys stailys.
 lt:Pasirinkta AI CLI nėra įdiegta.
 lv:Atlasītais AI CLI nav instalēts.
@@ -127354,7 +127354,7 @@ ja:宛先:
 jv:Dhateng:
 ka:მიმღები:
 kr:받는 사람:
-ku:Bo:
+ku:بۆ:
 kw:Bys yn:
 lt:Kam:
 lv:Kam:
@@ -127731,7 +127731,7 @@ ja:キャッシュ情報の表示を切り替え
 jv:Toggle Info Cache
 ka:ქეშის ინფორმაციის ჩართვა/გამორთვა
 kr:캐시 정보 토글
-ku:Agahdariya Cache Veke/Bigire
+ku:گۆڕینی پیشاندانی زانیاریی کاش
 kw:Kelmya Kedhlow Krudh
 lt:Perjungti podėlio informaciją
 lv:Pārslēgt kešatmiņas informāciju
@@ -128023,7 +128023,7 @@ ja:カーソル位置を切り替え
 jv:Toggle Posisi Kursor
 ka:კურსორის პოზიციის ჩართვა/გამორთვა
 kr:커서 위치 토글
-ku:Pozîsyona Nîşankerê Veke/Bigire
+ku:گۆڕینی شوێنی نیشاندەر
 kw:Kelmya Sav an Kresour
 lt:Perjungti žymeklio poziciją
 lv:Pārslēgt kursora pozīciju
@@ -128242,7 +128242,7 @@ ja:工学図面の強調表示を切り替え
 jv:Toggle Peningkatan Gambar Teknik
 ka:საინჟინრო ნახაზის გაუმჯობესების ჩართვა/გამორთვა
 kr:공학 도면 향상 토글
-ku:Baştirkirina Xêzkirina Endezyariyê Veke/Bigire
+ku:گۆڕینی باشترکردنی نەخشەی ئەندازیاری
 kw:Kelmya Gwelhe Limnans Jynnioureth
 lt:Perjungti inžinerinio brėžinio patobulinimą
 lv:Pārslēgt inženiertehnisku rasējumu uzlabošanu
@@ -128397,7 +128397,7 @@ ja:お気に入りの表示を切り替え
 jv:Toggle Favorit
 ka:რჩეულების ჩართვა/გამორთვა
 kr:즐겨찾기 토글
-ku:Bijarte Veke/Bigire
+ku:گۆڕینی پەسەندەکان
 kw:Kelmya Resegva
 lt:Perjungti mėgstamiausius
 lv:Pārslēgt izlasi
@@ -128774,7 +128774,7 @@ ja:逆検索の切り替え
 jv:Ganti Telusuran Terbalik
 ka:შებრუნებული ძიების ჩართვა/გამორთვა
 kr:역방향 검색 토글
-ku:Lêgerîna Berevajî Veke/Bigire
+ku:گۆڕینی گەڕانی پێچەوانە
 kw:Kelmya Hwilas Genverth
 lt:Perjungti atvirkštinę paiešką
 lv:Pārslēgt apgriezto meklēšanu
@@ -129002,7 +129002,7 @@ ja:ライト/ダークテーマの切り替え
 jv:Ganti Tema Cahya/Peteng
 ka:ღია/მუქი თემის ჩართვა/გამორთვა
 kr:라이트/다크 테마 토글
-ku:Dirba Ronî/Tarî Veke/Bigire
+ku:گۆڕینی ڕووکاری ڕووناک/تاریک
 kw:Kelmya Tem Golowek/Tewal
 lt:Perjungti šviesią/tamsią temą
 lv:Pārslēgt gaišo/tumšo tēmu
@@ -129075,7 +129075,7 @@ ja:マンガモードを切り替え
 jv:Ganti Mode Manga
 ka:მანგა რეჟიმის ჩართვა/გამორთვა
 kr:망가 모드 토글
-ku:Moda Manga Veke/Bigire
+ku:گۆڕینی دۆخی مانگا
 kw:Kelmya Modh Manga
 lt:Perjungti mangos režimą
 lv:Pārslēgt mangas režīmu
@@ -129161,7 +129161,7 @@ ja:メニューバーの表示を切り替え
 jv:Ganti Baris Menu
 ka:მენიუს ზოლის ჩართვა/გამორთვა
 kr:메뉴 바 토글
-ku:Barên Menuê Veke/Bigire
+ku:گۆڕینی شریتی مێنوو
 kw:Kelmya Barr an Rol
 lt:Perjungti meniu juostą
 lv:Pārslēgt izvēlņu joslu
@@ -129234,7 +129234,7 @@ ja:PDF プレビューログの記録を切り替え
 jv:Ganti Logging Pratinjau PDF
 ka:PDF გადახედვის ლოგირების ჩართვა/გამორთვა
 kr:PDF 미리보기 로깅 토글
-ku:Tomarkirina Têketina Pêşdîtina PDF
+ku:گۆڕینی تۆمارکردنی پێشبینینی PDF
 kw:Kelmya Kovnotya Rakwel PDF
 lt:Perjungti PDF peržiūros žurnalą
 lv:Pārslēgt PDF priekšskatījuma reģistrēšanu
@@ -129672,7 +129672,7 @@ ja:レンダーキュー情報を切り替え
 jv:Ganti Informasi Antrian Render
 ka:რენდერის რიგის ინფორმაციის ჩართვა/გამორთვა
 kr:렌더링 대기열 정보 전환
-ku:Tomarkirina Agahdariya Rêza Pêşkêşkirinê
+ku:گۆڕینی پیشاندانی زانیاریی ڕیزی ڕەندەرکردن
 kw:Kestla Kedhlow Linen Rendya
 lt:Perjungti atvaizdavimo eilės informaciją
 lv:Pārslēgt renderēšanas rindas informāciju
@@ -130292,7 +130292,7 @@ ja:ツールバーの表示の切り替え
 jv:Togel Toolbar
 ka:ხელსაწყოთა ზოლის ჩართვა/გამორთვა
 kr:도구 모음 전환
-ku:Tomarkirina Darikê Amûran
+ku:گۆڕینی تووڵامراز
 kw:Kestla Barr Toulys
 lt:Perjungti įrankių juostą
 lv:Pārslēgt rīkjoslu
@@ -131177,7 +131177,7 @@ ja:翻訳
 jv:Terjemahake
 ka:თარგმნა
 kr:번역
-ku:Wergerîne
+ku:وەرگێڕان
 kw:Treylya
 lt:Versti
 lv:Tulkot
@@ -131409,7 +131409,7 @@ ja:選択範囲を Claude Code で翻訳...
 jv:Terjemahake Pilihan nganggo Claude Code...
 ka:მონიშნულის თარგმნა Claude Code-ით...
 kr:Claude Code로 선택 항목 번역...
-ku:Hilbijartinê bi Claude Code Wergerîne...
+ku:وەرگێڕانی هەڵبژاردە بە Claude Code...
 kw:Treylya an Dewis gans Kod Claude...
 lt:Versti pasirinkimą su Claude Code...
 lv:Tulkot atlasi ar Claude Code...
@@ -131555,7 +131555,7 @@ ja:選択範囲を Google を使って翻訳
 jv:Terjemahake Pilihan nganggo Google
 ka:მონიშნულის თარგმნა Google-ით
 kr:Google로 선택 항목 번역
-ku:Hilbijartinê bi Google Wergerîne
+ku:وەرگێڕانی هەڵبژاردە بە Google
 kw:Treylya an Dewis gans Google
 lt:Versti pasirinkimą su Google
 lv:Tulkot atlasi ar Google
@@ -131628,7 +131628,7 @@ ja:選択範囲を Grok Build で翻訳...
 jv:Terjemahake Pilihan nganggo Grok Build...
 ka:მონიშნულის თარგმნა Grok Build-ით...
 kr:Grok Build로 선택 항목 번역...
-ku:Hilbijartinê bi Grok Build Wergerîne...
+ku:وەرگێڕانی هەڵبژاردە بە Grok Build...
 kw:Treylya an Dewis gans Drehevel Grok...
 lt:Versti pasirinkimą su Grok Build...
 lv:Tulkot atlasi ar Grok Build...
@@ -131701,7 +131701,7 @@ ja:選択範囲を OpenAI Codex で翻訳...
 jv:Terjemahake Pilihan nganggo OpenAI Codex...
 ka:მონიშნულის თარგმნა OpenAI Codex-ით...
 kr:OpenAI Codex로 선택 영역 번역...
-ku:Hilbijartinê bi OpenAI Codex Wergerîne...
+ku:وەرگێڕانی هەڵبژاردە بە OpenAI Codex...
 kw:Treylya an Dewis gans OpenAI Codex...
 lt:Versti pasirinkimą su OpenAI Codex...
 lv:Tulkot atlasi ar OpenAI Codex...
@@ -132049,7 +132049,7 @@ ja:翻訳中...
 jv:Lagi nerjemahake...
 ka:მიმდინარეობს თარგმნა...
 kr:번역 중...
-ku:Tê wergerandin...
+ku:وەرگێڕان دەکرێت...
 kw:Ow treylya...
 lt:Verčiama...
 lv:Tulko...
@@ -132122,7 +132122,7 @@ ja:翻訳に失敗しました。
 jv:Terjemahan gagal.
 ka:თარგმნა ვერ მოხერხდა.
 kr:번역 실패.
-ku:Werger têk çû.
+ku:وەرگێڕان سەرکەوتوو نەبوو.
 kw:Treylya a vyllas.
 lt:Vertimas nepavyko.
 lv:Tulkošana neizdevās.
@@ -132195,7 +132195,7 @@ ja:翻訳レスポンスにテキストが含まれていませんでした。
 jv:Wangsulan terjemahan ora ngemot teks.
 ka:თარგმნის პასუხი არ შეიცავს ტექსტს.
 kr:번역 응답에 텍스트가 포함되지 않았습니다.
-ku:Bersiva wergerê nivîsê tune bû.
+ku:وەڵامی وەرگێڕان هیچ دەقێکی تێدا نەبوو.
 kw:An gorthebyans treylya ny veu tekst ynno.
 lt:Vertimo atsakyme nėra teksto.
 lv:Tulkošanas atbildē nebija teksta.
@@ -132268,7 +132268,7 @@ ja:翻訳がタイムアウトしました。
 jv:Terjemahan wis kliwat wektu.
 ka:თარგმნის დრო ამოიწურა.
 kr:번역 시간 초과.
-ku:Wergêr ket kir.
+ku:کاتی وەرگێڕان بەسەرچوو.
 kw:Treylya a veu re hir.
 lt:Vertimo laikas baigėsi.
 lv:Tulkošanas laiks beidzies.
@@ -132341,7 +132341,7 @@ ja:翻訳:
 jv:Terjemahan:
 ka:თარგმანი:
 kr:번역:
-ku:Wergêr:
+ku:وەرگێڕان:
 kw:Treylans:
 lt:Vertimas:
 lv:Tulkojums:
@@ -132487,7 +132487,7 @@ ja:トラップネット
 jv:Trap Net
 ka:ფერების გადაფარვის ბადე
 kr:트랩 넷
-ku:Tora Zeliqandinê
+ku:تۆڕی چاپ (Trap Net)
 kw:Rosweyth Hel
 lt:Gaudyklės tinklas
 lv:Lamatu tīkls
@@ -133819,7 +133819,7 @@ ja:不明
 jv:Ora dingerteni
 ka:უცნობი
 kr:알 수 없음
-ku:Nenas
+ku:نەناسراو
 kw:Ankoth
 lt:Nežinoma
 lv:Nezināms
@@ -134111,7 +134111,7 @@ ja:ピン留めを解除
 jv:Copot pin
 ka:მიმაგრების მოხსნა
 kr:고정 해제
-ku:Derxe
+ku:هەڵگرتنی سنجاق
 kw:Dibrynna
 lt:Atsegti
 lv:Atspraust
@@ -134184,7 +134184,7 @@ ja:Windows プレビューアの登録を解除
 jv:Wurung Daftar Previewer Windows
 ka:Windows-ის გადახედვის გაუქმება
 kr:Windows 미리보기 등록 해제
-ku:Pêşdîtina Windows betal bike
+ku:هەڵوەشاندنەوەی تۆماری پێشبینینی Windows
 kw:Digovscrifa Ragweler Windows
 lt:Išregistruoti Windows peržiūros programą
 lv:Atreģistrēt Windows priekšskatītāju
@@ -134257,7 +134257,7 @@ ja:Windows 検索フィルターの登録を解除
 jv:Wurung Daftar Filter Telusuran Windows
 ka:Windows-ის საძიებო ფილტრის გაუქმება
 kr:Windows 검색 필터 등록 해제
-ku:Parzûna Lêgerînê ya Windows betal bike
+ku:هەڵوەشاندنەوەی تۆماری پاڵاوتەری گەڕانی Windows
 kw:Digovscrifa Sidhel Hwilas Windows
 lt:Išregistruoti Windows paieškos filtrą
 lv:Atreģistrēt Windows meklēšanas filtru
@@ -134441,7 +134441,7 @@ ja:未保存の変更
 jv:Owah-owahan durung disimpen
 ka:შეუნახავი ცვლილებები
 kr:저장되지 않은 변경사항
-ku:Guherandinên neqeydkirî
+ku:گۆڕانکارییە پاشەکەوت نەکراوەکان
 kw:Chanjyow nag yw gwithys
 lt:Neišsaugoti pakeitimai
 lv:Nesaglabātas izmaiņas
@@ -134514,7 +134514,7 @@ ja:'%s' に未保存の変更があります
 jv:Owah-owahan durung disimpen ing '%s'
 ka:შეუნახავი ცვლილებები '%s'-ში
 kr:'%s'에 저장되지 않은 변경사항
-ku:Guherandinên neqeydkirî di '%s' de
+ku:گۆڕانکارییە پاشەکەوت نەکراوەکان لە '%s'
 kw:Chanjyow nag yw gwithys yn '%s'
 lt:Neišsaugoti pakeitimai faile '%s'
 lv:Nesaglabātas izmaiņas '%s'
@@ -136704,7 +136704,7 @@ ja:バージョン %s が利用可能です。%s
 jv:Versi %s kasedhiya. %s
 ka:ვერსია %s ხელმისაწვდომია. %s
 kr:버전 %s 사용 가능. %s
-ku:Guhertoya %s berdest e. %s
+ku:وەشانی %s بەردەستە. %s
 kw:Versyon %s kavadow. %s
 lt:Prieinama versija %s. %s
 lv:Pieejama versija %s. %s
@@ -137945,7 +137945,7 @@ ja:音声
 jv:Swara
 ka:ხმა
 kr:음성
-ku:Deng
+ku:دەنگ
 kw:Lev
 lt:Balsas
 lv:Balss
@@ -138164,7 +138164,7 @@ ja:透かし
 jv:Tandha Banyu
 ka:ჭვირნიშანი
 kr:워터마크
-ku:Nîşana Avê
+ku:نیشانەی ئاو
 kw:Merkdowr
 lt:Vandens ženklas
 lv:Ūdenszīme
@@ -138310,7 +138310,7 @@ ja:ホワイトバランス:
 jv:Imbangan Putih:
 ka:თეთრის ბალანსი:
 kr:화이트 밸런스:
-ku:Hevsengiya Spî:
+ku:هاوسەنگی سپی:
 kw:Kehavesrans Gwynn:
 lt:Baltųjų balansas:
 lv:Baltā balanss:
@@ -139040,7 +139040,7 @@ ja:YCbCr 色差サンプリング位置:
 jv:Posisi YCbCr:
 ka:YCbCr პოზიციონირება:
 kr:YCbCr 위치:
-ku:Cîgirîna YCbCr:
+ku:شوێنی YCbCr:
 kw:Posysyonans YCbCr:
 lt:YCbCr pozicionavimas:
 lv:YCbCr pozicionēšana:
@@ -139186,7 +139186,7 @@ ja:はい
 jv:Ya
 ka:დიახ
 kr:예
-ku:Erê
+ku:بەڵێ
 kw:Ya
 lt:Taip
 lv:Jā
@@ -141504,7 +141504,7 @@ ja:現在のバージョンは '%s' です。バージョン '%s' が利用可�
 jv:Sampeyan duwe versi '%s' lan versi '%s' kasedhiya.\nApa sampeyan pengin nginstal versi anyar?
 ka:თქვენ გაქვთ ვერსია '%s' და ხელმისაწვდომია ვერსია '%s'.\nგსურთ ახალი ვერსიის დაინსტალირება?
 kr:현재 버전은 '%s'이고 버전 '%s'을(를) 사용할 수 있습니다.\n새 버전을 설치하시겠습니까?
-ku:Tu guhertoya '%s' yî heye û guhertoya '%s' amade ye.\nDikî tu guhertoya nû saz bikî?
+ku:وەشانی '%s' ت لایە و وەشانی '%s' بەردەستە.\nدەتەوێت وەشانی نوێ دابمەزرێنیت؟
 kw:Yma dhywgh versyon '%s' ha versyon '%s' a yll bos kavadow.\nA vynnowgh stalla an versyon nowydh?
 lt:Jūs turite versiją '%s', o prieinama versija '%s'.\nAr norite įdiegti naują versiją?
 lv:Jums ir versija '%s' un ir pieejama versija '%s'.\nVai vēlaties instalēt jauno versiju?
@@ -144997,7 +144997,7 @@ ja:ドキュメント内
 jv:ing dokumen
 ka:დოკუმენტში
 kr:문서 내
-ku:di belgeyê de
+ku:لە بەڵگەنامەدا
 kw:y'n skrif
 lt:dokumente
 lv:dokumentā
