@@ -1,8 +1,8 @@
 // Real interactive Windows startup, not the debug-control path. No user's
 // files are involved: each case uses a private synthetic -appdata directory.
 import { strict as assert } from "node:assert";
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { constants, copyFileSync, existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { IS_WIN } from "./host.ts";
 import { EXE, USE_NG, cmdId, pollUntil, runStandalone, writeAppdata } from "./util.ts";
 import { FRAME_CLASS, killAndWait, sendCommand, waitForExit } from "./win-automation.ts";
@@ -75,12 +75,17 @@ export async function testit(): Promise<void> {
   // Another executable using the same profile should prevent restore,
   // even though the application's reuse identity includes the EXE path.
   const busyDir = writeAppdata("settings-recovery-busy", current);
-  const peerExe = join(busyDir, "SteadfastPDF-recovery-peer.exe");
-  copyFileSync(EXE, peerExe);
-  const peer = Bun.spawn([peerExe, "-for-testing", "-appdata", busyDir], { stdout: "ignore", stderr: "ignore" });
+  // Keep the renamed binary beside the tested one: debug/ASan builds may
+  // resolve runtime DLLs next to the executable. Settings remain in busyDir.
+  const peerExe = join(dirname(EXE), `SteadfastPDF-recovery-peer-${process.pid}.exe`);
+  const peerLog = join(busyDir, "peer.log");
+  copyFileSync(EXE, peerExe, constants.COPYFILE_EXCL);
+  const peer = Bun.spawn([peerExe, "-for-testing", "-appdata", busyDir, "-log-to-file", peerLog],
+    { stdout: "ignore", stderr: "ignore" });
   let second: Bun.Subprocess | undefined;
   try {
-    assert(await waitForTopWindow(peer.pid!, FRAME_CLASS), "Peer window missing");
+    const peerFrame = await waitForTopWindow(peer.pid!, FRAME_CLASS, 30000);
+    assert(peerFrame, `Peer window missing (exit=${peer.exitCode}); ${existsSync(peerLog) ? readFileSync(peerLog, "utf8").slice(-5000) : "no application log"}`);
     writeFileSync(recoveryPath(busyDir), snapshot);
     second = start(busyDir);
     await click(second, ["Restore"]);
@@ -92,6 +97,7 @@ export async function testit(): Promise<void> {
   } finally {
     if (second) await killAndWait(second);
     await killAndWait(peer);
+    unlinkSync(peerExe);
   }
 
   proc = start(busyDir);
