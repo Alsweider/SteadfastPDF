@@ -1,0 +1,38 @@
+name: Audit active Javanese and Sorani strings
+on:
+  push:
+    branches: [verify/catalog-script-audit]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 20c71aeadbec113e0e22f8942b5b644a968b3eb5
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Verify active text scripts without modifying files
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = 20c71aeadbec113e0e22f8942b5b644a968b3eb5
+          bun -e '
+            import {extractStringsToTranslate} from "./cmd/trans-dl.ts";
+            import {readCatalog} from "./cmd/helper/steadfast-catalog.mjs";
+            const {entries}=readCatalog(await Bun.file("translations/catalog.txt").text());
+            const keys=extractStringsToTranslate();
+            let counts={jv:0,ku:0};
+            for(const key of keys){
+              const jv=entries.get(key)?.get("jv")??"";
+              if(/\p{Script=Javanese}/u.test(jv)){console.log("SCRIPT_AUDIT "+JSON.stringify(["jv",key,jv])); counts.jv++;}
+              const ku=entries.get(key)?.get("ku")??"";
+              const source=key.replaceAll("&","").toLowerCase().replaceAll("sumatrapdf","steadfastpdf");
+              const body=ku.replaceAll("&","");
+              if(/(?:^|\s)[a-z]\p{Script=Arabic}/iu.test(body)||(body.match(/\p{Script=Latin}{2,}/gu)??[]).some(w=>!source.includes(w.toLowerCase()))){
+                console.log("SCRIPT_AUDIT "+JSON.stringify(["ku",key,ku])); counts.ku++;
+              }
+            }
+            console.log("ACTIVE_SCRIPT_AUDIT "+JSON.stringify({keys:keys.length,...counts}));
+          '
