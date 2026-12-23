@@ -131,6 +131,7 @@ import { testit as htmlRelativeImages } from "./html-relative-images.ts";
 import { testit as pdfTtcFontFaces } from "./pdf-ttc-font-faces.ts";
 import { testit as pdfTounicodeSurrogates } from "./pdf-tounicode-surrogates.ts";
 import { testit as txtChaptersToc } from "./txt-chapters-toc.ts";
+import { testit as comicInfoXml } from "./comicinfo-xml.ts";
 import { testit as pdfAbandonFontCache } from "./pdf-abandon-font-cache.ts";
 import { testit as pdfFormResetAppearance } from "./pdf-form-reset-appearance.ts";
 import { testit as pdfScriptRadioValue } from "./pdf-script-radio-value.ts";
@@ -711,6 +712,7 @@ import { testit as issue6588 } from "./issue-6588.ts";
 import { testit as issue6593 } from "./issue-6593.ts";
 import { testit as issue6596 } from "./issue-6596.ts";
 import { testit as issue6723 } from "./issue-6723.ts";
+import { testit as issue6725 } from "./issue-6725.ts";
 import { testit as issue6736 } from "./issue-6736.ts";
 import { testit as issue6737 } from "./issue-6737.ts";
 import { testit as issue6752 } from "./issue-6752.ts";
@@ -807,6 +809,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6602", issue6602],
   ["issue-6596", issue6596],
   ["issue-6723", issue6723],
+  ["issue-6725", issue6725],
   ["issue-6736", issue6736],
   ["issue-6737", issue6737],
   ["issue-6752", issue6752],
@@ -914,6 +917,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["pdf-ttc-font-faces", pdfTtcFontFaces],
   ["pdf-tounicode-surrogates", pdfTounicodeSurrogates],
   ["txt-chapters-toc", txtChaptersToc],
+  ["comicinfo-xml", comicInfoXml],
   ["pdf-abandon-font-cache", pdfAbandonFontCache],
   ["pdf-form-reset-appearance", pdfFormResetAppearance],
   ["pdf-script-radio-value", pdfScriptRadioValue],
@@ -932,6 +936,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-3755", issue3755],
   ["precision-touchpad-scroll", precisionTouchpadScroll],
   parallelTest("pdf-save-dedup-stream"),
+  parallelTest("pdf-xref-misnumbered"),
   parallelTest("issue-5446"),
   ["annot-color-dropdown", annotColorDropdown],
   ["free-text-edit-toolbar", freeTextEditToolbar],
