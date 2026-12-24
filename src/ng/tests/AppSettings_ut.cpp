@@ -47,6 +47,9 @@ void AppSettingsTest() {
     // the defaults serialize to the golden file, with those substitutions
     Settings* def = NewSettings({});
     utassert(def != nullptr);
+    utassert(!def->antiGravity.autoApprove);
+    utassert(!def->grokBuild.alwaysApprove);
+    utassert(!def->codexBuild.skipSandbox);
     Str serialized = SerializeSettings(def, {}, SerializeOpt::All);
     utassert(str::Eq(serialized, expect));
     str::Free(serialized);
