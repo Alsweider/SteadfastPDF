@@ -1,0 +1,42 @@
+name: Recheck six v0.5.0 daily failures on v0.5.1
+on:
+  push:
+    branches: ['verify/v051-daily-six']
+    paths: ['.github/workflows/verify-v051-daily-six.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Classic ASan targeted verification
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm exact fixed source and only verifier change
+        shell: pwsh
+        run: |
+          $base = '9a98cb38d69c0df5e10401f277b51277f5727486'
+          $files = @(git diff --name-only $base HEAD)
+          if ($LASTEXITCODE -ne 0 -or $files.Count -ne 1 -or $files[0] -ne '.github/workflows/verify-v051-daily-six.yml') { throw 'Unexpected source changes' }
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build Classic debug ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Run unit tests
+        run: .\out\dbg64_asan\SumatraPDF-static.exe -unit-tests -for-ai
+      - name: Recheck only six failures and session recovery regressions
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts issue-6738,issue-6748,issue-4788,issue-3862,mouse-mode,issue-6464,session-migration-restore,end-session-saves,settings-backup-recovery
+      - name: Upload test output
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: test-output
+          path: |
+            tests/tmp
+            .work/test-times.txt
+          if-no-files-found: ignore
+          retention-days: 7
