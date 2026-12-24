@@ -126,21 +126,32 @@ async function checkPanCursor(client: ControlClient, pid: number, mode: string):
       const result = await client.request(ControlCommand.TestInvokeCommand, [command]);
       if (result[0] !== 0) throw new Error(`${mode}: ${command} failed: ${result[1]}`);
     };
-    const awaitView = async (target: RegExp, singlePage: boolean) => {
+    const awaitView = async (layout: string, zoomName: string, singlePage: boolean) => {
       const deadline = Date.now() + 5000 * SLOW_BUILD_FACTOR;
-      let info = "", scroll = "";
+      let info = "", scroll = "", display = "";
       do {
         info = await client.waitForRenderIdle();
         scroll = String((await client.request(ControlCommand.TestScrollState, []))[1] ?? "");
-        if (target.test(info) && (!singlePage || /visible=1(?:\s|$)/.test(scroll))) {
-          return { info, scroll };
+        const result = await client.request(ControlCommand.TestDisplayMode, ["get"]);
+        display = String(result[1] ?? "").trim();
+        // WaitForRenderIdle reports the resolved percentage, not the
+        // symbolic fit-page/fit-width mode. TestDisplayMode reports both
+        // the actual layout and the configured symbolic zoom.
+        const match = /zoomR=([\d.]+).*\bvp=(\d+)x(\d+)/.exec(info);
+        const fitted = !!match &&
+          612 * Number(match[1]) <= Number(match[2]) + 1 &&
+          792 * Number(match[1]) <= Number(match[3]) + 1;
+        if (result[0] === 0 && display.startsWith(`OK mode=${layout} `) &&
+            display.endsWith(`zoom=${zoomName}`) &&
+            (!singlePage || (fitted && /visible=1(?:\s|$)/.test(scroll)))) {
+          return { info, scroll, display };
         }
         await sleep(50);
       } while (Date.now() < deadline);
-      throw new Error(`${mode}: view did not reach ${target}: ${info}; ${scroll}`);
+      throw new Error(`${mode}: view did not reach ${layout}/${zoomName}: ${display}; ${info}; ${scroll}`);
     };
     await invoke("CmdZoomFitPageAndSinglePage");
-    const { info: fittedInfo, scroll } = await awaitView(/zoomV=-1\.0(?:\s|$)/, true);
+    const { info: fittedInfo, scroll } = await awaitView("single page", "fit page", true);
     let fitted = await hover(x);
     const cursorDeadline = Date.now() + 2000 * SLOW_BUILD_FACTOR;
     while (fitted === open && Date.now() < cursorDeadline) {
@@ -150,7 +161,7 @@ async function checkPanCursor(client: ControlClient, pid: number, mode: string):
       throw new Error(`${mode}: open hand on a page that fits: cursor=${fitted}, open=${open}; ${fittedInfo}; ${scroll}`);
     }
     await invoke("CmdZoomFitWidthAndContinuous");
-    await awaitView(/zoomV=-2\.0(?:\s|$)/, false);
+    await awaitView("continuous", "fit width", false);
     if (!open || !closed || open === closed || released !== open || (mode === "hand") !== (text === open)) {
       throw new Error(`${mode}: text=${text} hover=${open} pressed=${closed} released=${released}`);
     }
