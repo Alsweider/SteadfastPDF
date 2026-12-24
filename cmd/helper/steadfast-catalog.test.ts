@@ -175,3 +175,20 @@ test("attachment group count is localized in every locale", async () => {
   }
   expect(translations?.get("de")).toBe("Dateianhänge (%d)");
 });
+
+
+test("mouse mode labels cover every offline language without losing placeholders", async () => {
+  const { entries } = readCatalog(await Bun.file(new URL("../../translations/catalog.txt", import.meta.url)).text());
+  const keys = ["Mo&use Mode", "Default", "Select Text", "Hand", "Marquee Zoom", "Next Mouse Mode", "Mouse Mode: %s", "Mouse mode: %s"];
+  for (const key of keys) {
+    const values = entries.get(key);
+    expect(values?.size).toBe(72);
+    for (const [locale] of gLangs.filter(([code]) => code !== "en")) {
+      const value = values?.get(locale);
+      expect(value?.length).toBeGreaterThan(0);
+      expect((value?.match(/%s/g) ?? []).length).toBe(key.includes("%s") ? 1 : 0);
+    }
+  }
+  expect(entries.get("Mo&use Mode")?.get("de")).toBe("Mausmodus");
+  expect(entries.get("Mouse Mode: %s")?.get("cn")).toBe("鼠标模式:%s");
+});
