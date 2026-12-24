@@ -1,0 +1,31 @@
+name: Verify PR 90 AI permissions
+on:
+  push:
+    branches: ['verify/pr90-ai-permissions']
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Classic security unit and local Codex mock tests
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm exact PR source
+        shell: pwsh
+        run: |
+          $base = 'acafe22133aa40013c656e23b14497d0b5592bf2'
+          $files = @(git diff --name-only $base HEAD)
+          if ($LASTEXITCODE -ne 0 -or $files.Count -ne 1 -or $files[0] -ne '.github/workflows/verify-pr90-ai-permissions.yml') { throw 'Unexpected source changes' }
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build Classic debug ASan
+        run: bun cmd/build.ts -asan -dbg
+      - name: Run unit tests including provider command construction
+        run: .\out\dbg64_asan\SumatraPDF-static.exe -unit-tests -for-ai
+      - name: Run isolated Codex mock and session regression
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}\out\dbg64_asan\SumatraPDF-static.exe
+        run: bun tests/run-github-ci.ts codex-provider,session-migration-restore
