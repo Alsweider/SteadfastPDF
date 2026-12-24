@@ -151,3 +151,16 @@ test("active Sorani strings use the intended script while preserving Latin produ
   }
   expect(errors.length, errors.slice(0, 10).join(", ")).toBe(0);
 });
+
+test("print page positioning has complete translations", async () => {
+  const { entries } = readCatalog(await Bun.file(new URL("../../translations/catalog.txt", import.meta.url)).text());
+  const keys = ["Page position:", "Center", "Top center", "Top left"];
+  for (const key of keys) {
+    const translations = entries.get(key);
+    expect(translations?.size, key).toBe(72);
+    for (const locale of entries.get("Top center")!.keys()) {
+      expect(translations?.get(locale), `${key}: ${locale}`).toBeTruthy();
+    }
+  }
+  expect(keys.map((key) => entries.get(key)?.get("de"))).toEqual(["Seitenposition:", "Mittig", "Oben mittig", "Oben links"]);
+});
