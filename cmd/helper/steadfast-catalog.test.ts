@@ -164,3 +164,14 @@ test("print page positioning has complete translations", async () => {
   }
   expect(keys.map((key) => entries.get(key)?.get("de"))).toEqual(["Seitenposition:", "Mittig", "Oben mittig", "Oben links"]);
 });
+
+test("attachment group count is localized in every locale", async () => {
+  const { entries } = readCatalog(await Bun.file(new URL("../../translations/catalog.txt", import.meta.url)).text());
+  const translations = entries.get("Attachments (%d)");
+  expect(translations?.size).toBe(72);
+  for (const locale of entries.get("Top center")!.keys()) {
+    const value = translations?.get(locale) ?? "";
+    expect(value.match(/%d/g)?.length, locale).toBe(1);
+  }
+  expect(translations?.get("de")).toBe("Dateianhänge (%d)");
+});

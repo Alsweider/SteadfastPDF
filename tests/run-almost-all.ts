@@ -558,6 +558,7 @@ import { testit as issue6705 } from "./issue-6705.ts";
 import { testit as findF4Shortcut } from "./find-f4-shortcut.ts";
 import { testit as issue6706 } from "./issue-6706.ts";
 import { testit as issue6722 } from "./issue-6722.ts";
+import { testit as issue6754 } from "./issue-6754.ts";
 import { testit as sidebarHideDropsFocus } from "./sidebar-hide-drops-focus.ts";
 import { testit as hiddenTextFieldDropsFocus } from "./hidden-text-field-drops-focus.ts";
 import { testit as quicklookForward } from "./quicklook-forward.ts";
@@ -1343,6 +1344,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["find-f4-shortcut", findF4Shortcut],
   ["issue-6706", issue6706],
   ["issue-6722", issue6722],
+  ["issue-6754", issue6754],
   ["sidebar-hide-drops-focus", sidebarHideDropsFocus],
   ["hidden-text-field-drops-focus", hiddenTextFieldDropsFocus],
   ["quicklook-forward", quicklookForward],
