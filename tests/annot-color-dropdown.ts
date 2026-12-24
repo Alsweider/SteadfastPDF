@@ -16,6 +16,7 @@ import {
   clientToScreen,
   enumWindows,
   findTopWindow,
+  getClientRect,
   getWindowOwner,
   getWindowPid,
   getWindowRect,
@@ -527,14 +528,21 @@ async function waitForHoverColors(client: ControlClient, want?: string): Promise
 }
 
 // right-click opens the drop-down at once, without waiting for the hover delay.
-// The real cursor stays parked off the window: on a button, its moves swap to
-// that button's drop-down. ng has no toolbar HWND; the click goes through
-// the control channel, in frame dips.
+// Align the actual cursor with the synthetic click, as in toolbar-hover-dropdown:
+// Windows may deliver a real mouse move between down and up. Do not send an
+// additional hover event, which could open the menu instead of the right-click.
+// ng has no toolbar HWND; the click goes through the control channel in frame dips.
 async function rightClickToolbar(client: ControlClient, toolbar: number, x: number, y: number): Promise<void> {
   if (USE_NG) {
     await ngClick(client, x, y, 1);
     return;
   }
+  const bounds = getClientRect(toolbar);
+  if (x < bounds.left || x >= bounds.right || y < bounds.top || y >= bounds.bottom) {
+    throw new Error(`annot-color-dropdown: right-click target ${x},${y} is outside toolbar ${JSON.stringify(bounds)}`);
+  }
+  const screen = clientToScreen(toolbar, x, y);
+  setCursorPos(screen.x, screen.y);
   const lp = packCoords(x, y);
   sendMessage(toolbar, WM_RBUTTONDOWN, MK_RBUTTON, lp);
   sendMessage(toolbar, WM_RBUTTONUP, 0, lp);
