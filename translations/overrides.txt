@@ -34231,3 +34231,76 @@ tw:工具列：%s
 uk:Панель інструментів: %s
 uz:Asboblar paneli: %s
 vn:Thanh công cụ: %s
+:Cloudy Border
+af:Wolkagtige rand
+am:Ամպանման եզրագիծ
+ar:حد غيمي
+az:Buludşəkilli haşiyə
+bg:Облаковиден контур
+bn:মেঘের মতো সীমানা
+br:Borda em nuvem
+bs:Oblačasti obrub
+by:Воблачная рамка
+ca:Vora en forma de núvol
+ca-xv:Vora en forma de núvol
+cn:云形边框
+co:Bordu in forma di nivulu
+cy:Ymyl siâp cwmwl
+cz:Oblačný okraj
+de:Wolkenförmiger Rand
+dk:Skyformet kant
+el:Περίγραμμα σε σχήμα σύννεφου
+es:Borde en forma de nube
+et:Pilvekujuline ääris
+eu:Hodei-formako ertza
+fa:حاشیه ابری
+fi:Pilvimäinen reunus
+fo:Skýlagaður kantur
+fr:Bordure en nuage
+fy-nl:Wolkfoarmige râne
+ga:Imeall scamallchruthach
+gl:Bordo en forma de nube
+he:מסגרת בצורת ענן
+hi:बादल के आकार की सीमा
+hr:Oblačasti obrub
+hu:Felhő alakú szegély
+id:Garis tepi berbentuk awan
+it:Bordo a nuvola
+ja:雲形の枠線
+jv:Wates awujud mega
+ka:ღრუბლის ფორმის ჩარჩო
+kr:구름 모양 테두리
+ku:چوارچێوەی هەورئاسا
+kw:Orlen a furv komol
+lt:Debesies formos kraštinė
+lv:Mākoņa formas apmale
+mk:Раб во облик на облак
+ml:മേഘാകൃതിയിലുള്ള അരിക്
+mm:တိမ်ပုံသဏ္ဌာန် ဘောင်
+my:Sempadan berbentuk awan
+ne:बादल आकारको किनारा
+nl:Wolkvormige rand
+nn:Skyforma kant
+no:Skyformet kant
+pa:ਬੱਦਲ ਦੇ ਆਕਾਰ ਦਾ ਕਿਨਾਰਾ
+pl:Obramowanie w kształcie chmury
+pt:Contorno em forma de nuvem
+ro:Chenar în formă de nor
+ru:Облачная рамка
+sat:ᱨᱤᱢᱤᱞ ᱞᱮᱠᱟ ᱥᱤᱢᱟᱹ
+si:වලාකුළු හැඩැති මායිම
+sk:Oblačný okraj
+sl:Oblačast rob
+sn:Muganhu wakaita segore
+sp-rs:Oblačasta ivica
+sq:Kufi në formë reje
+sr-rs:Облачаста ивица
+sv:Molnformad kant
+ta:மேக வடிவ விளிம்பு
+th:เส้นขอบรูปเมฆ
+tl:Hanggahang hugis-ulap
+tr:Bulut biçimli kenarlık
+tw:雲形邊框
+uk:Хмароподібна рамка
+uz:Bulut shaklidagi hoshiya
+vn:Đường viền hình đám mây
