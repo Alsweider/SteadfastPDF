@@ -80,6 +80,7 @@ ShowTips = false
 ShowStartPage = true
 DisableLeftDragPan = true
 ShowToolbar = false
+Toolbar = hide
 SessionData [
   [
     TabStates [
@@ -113,8 +114,15 @@ if (mode === "seed") {
   assert(/^DisableLeftDragPan = true\s*$/m.test(saved), "Actual v0.4.0 legacy mouse preference missing");
   assert(/^ShowToolbar = false\s*$/m.test(saved), "Actual v0.4.0 legacy toolbar preference missing");
   assert(/^LazyLoading = false\s*$/m.test(saved));
-  // Exercise deferred loading on the first startup after upgrading.
-  writeFileSync(settings, saved.replace(/^LazyLoading = false/m, "LazyLoading = true"));
+  assert(/^Toolbar = hide\s*$/m.test(saved), "Actual v0.4.0 toolbar mode missing");
+  // The old release can derive a blank toolbar mode from the legacy bool.
+  // Exercise conversion of that valid old preference and deferred loading
+  // on the first startup after upgrading, without changing its saved tabs.
+  const legacyProfile = saved.replace(/^LazyLoading = false/m, "LazyLoading = true")
+    .replace(/^Toolbar = hide(?=\r?$)/m, "Toolbar =");
+  assert(/^Toolbar =\r?$/m.test(legacyProfile) && /^ShowToolbar = false\s*$/m.test(legacyProfile));
+  assert(sessionPart(legacyProfile) === session);
+  writeFileSync(settings, legacyProfile);
 } else {
   assert(/^MouseMode = select\s*$/m.test(saved), "Mouse preference not migrated");
   assert(/^Toolbar = hide\s*$/m.test(saved), "Toolbar preference not migrated");
