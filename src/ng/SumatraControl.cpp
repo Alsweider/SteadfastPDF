@@ -3253,6 +3253,51 @@ static void ExecuteControlRequest(ControlRequest* req) {
 
         case ControlCmd::TestUiState: {
             Str op = StringArg(req, 0);
+#if OS_WIN
+            // Read only: the UI's requested shape and the cursor actually
+            // selected by gpui after hit testing, plus the Win32 handles on
+            // this UI thread. The desktop-wide probe can return no handle.
+            if (str::Eq(op, StrL("mouse-cursor"))) {
+                MainWindow* win = FirstWindow();
+                if (!win || !win->gpuiWin) {
+                    AppendTestResult(req, 2, StrL("NOTREADY no-window"));
+                    break;
+                }
+                auto cursorName = [](gp::CursorKind kind) -> Str {
+                    switch (kind) {
+                        case gp::CursorKind::Arrow:
+                            return StrL("arrow");
+                        case gp::CursorKind::IBeam:
+                            return StrL("text");
+                        case gp::CursorKind::OpenHand:
+                            return StrL("open-hand");
+                        case gp::CursorKind::ClosedHand:
+                            return StrL("closed-hand");
+                        default:
+                            return StrL("other");
+                    }
+                };
+                Str native = StrL("other");
+                if (win->nativeCursor == NativeCursor::None) {
+                    native = StrL("none");
+                } else if (win->nativeCursor == NativeCursor::OpenHand) {
+                    native = StrL("open-hand");
+                } else if (win->nativeCursor == NativeCursor::Drag) {
+                    native = StrL("closed-hand");
+                }
+                gp::Window* gw = win->gpuiWin;
+                CURSORINFO ci{};
+                ci.cbSize = sizeof(ci);
+                BOOL ok = GetCursorInfo(&ci);
+                AppendTestResult(req, 0,
+                    fmt("OK requested=%s native=%s applied=%s custom=%d hidden=%d pointer=%d local=%llu global=%llu info=%d flags=%u",
+                        cursorName((gp::CursorKind)win->canvasCursor), native, cursorName(gw->cursor),
+                        (int)(gw->cursorImage != nullptr), (int)gw->cursorHidden, (int)gw->pointerInWindow,
+                        (unsigned long long)(uintptr_t)GetCursor(), (unsigned long long)(uintptr_t)ci.hCursor,
+                        (int)ok, (unsigned)ci.flags));
+                break;
+            }
+#endif
             if (len(op) > 0) {
                 i32 arg = 0;
                 IntArg(req, 1, arg);
