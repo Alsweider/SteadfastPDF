@@ -156,6 +156,7 @@
 #include "PrintWin11.h"
 #include "TextViewWnd.h"
 #include "SumatraPDFCommon.h"
+#include "MouseMode.h"
 #include "VirtualDesktop.h"
 #include "OpenFromUrlCommon.h"
 #include "AppHelpersCommon.h"
@@ -7632,6 +7633,10 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             if (!RunDocColorsFollowThemeCmd(cmd)) {
                 ShowSetDocumentColorsFollowThemeDialog(win);
             }
+            break;
+
+        case CmdSetMouseMode:
+            RunSetMouseModeCmd(win, cmd);
             break;
 
         case CmdChangeBackgroundColor:

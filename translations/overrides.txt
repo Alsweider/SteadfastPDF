@@ -33282,3 +33282,587 @@ tw:附件 (%d)
 uk:Вкладення (%d)
 uz:Biriktirilgan fayllar (%d)
 vn:Tệp đính kèm (%d)
+:Mo&use Mode
+af:Muismodus
+am:Մկնիկի ռեժիմ
+ar:وضع الفأرة
+az:Siçan rejimi
+bg:Режим на мишката
+bn:মাউসের মোড
+br:Modo do mouse
+bs:Način rada miša
+by:Рэжым мышы
+ca:Mode del ratolí
+ca-xv:Mode del ratolí
+cn:鼠标模式
+co:Modu di u topu
+cy:Modd y llygoden
+cz:Režim myši
+de:Mausmodus
+dk:Musetilstand
+el:Λειτουργία ποντικιού
+es:Modo del ratón
+et:Hiirerežiim
+eu:Saguaren modua
+fa:حالت ماوس
+fi:Hiiritila
+fo:Músastøða
+fr:Mode de la souris
+fy-nl:Mûsmodus
+ga:Mód na luiche
+gl:Modo do rato
+he:מצב העכבר
+hi:माउस मोड
+hr:Način rada miša
+hu:Egérmód
+id:Mode tetikus
+it:Modalità del mouse
+ja:マウスモード
+jv:Mode mouse
+ka:მაუსის რეჟიმი
+kr:마우스 모드
+ku:دۆخی ماوس
+kw:Modh an logosen
+lt:Pelės režimas
+lv:Peles režīms
+mk:Режим на глувчето
+ml:മൗസ് മോഡ്
+mm:မောက်စ်မုဒ်
+my:Mod tetikus
+ne:माउस मोड
+nl:Muismodus
+nn:Musemodus
+no:Musemodus
+pa:ਮਾਊਸ ਮੋਡ
+pl:Tryb myszy
+pt:Modo do rato
+ro:Modul mouse-ului
+ru:Режим мыши
+sat:ᱢᱟᱩᱥ ᱢᱳᱰ
+si:මූසික ප්‍රකාරය
+sk:Režim myši
+sl:Način miške
+sn:Maitiro embeva
+sp-rs:Režim miša
+sq:Mënyra e miut
+sr-rs:Режим миша
+sv:Musläge
+ta:சுட்டி பயன்முறை
+th:โหมดเมาส์
+tl:Mode ng mouse
+tr:Fare modu
+tw:滑鼠模式
+uk:Режим миші
+uz:Sichqoncha rejimi
+vn:Chế độ chuột
+:Default
+af:Standaard
+am:Լռելյայն
+ar:افتراضي
+az:Standart
+bg:По подразбиране
+bn:ডিফল্ট
+br:Padrão
+bs:Zadano
+by:Прадвызначаны
+ca:Per defecte
+ca-xv:Per defecte
+cn:默认
+co:Predefinitu
+cy:Rhagosodedig
+cz:Výchozí
+de:Standard
+dk:Standard
+el:Προεπιλογή
+es:Predeterminado
+et:Vaikimisi
+eu:Lehenetsia
+fa:پیش‌فرض
+fi:Oletus
+fo:Sjálvgevið
+fr:Par défaut
+fy-nl:Standert
+ga:Réamhshocrú
+gl:Predeterminado
+he:ברירת מחדל
+hi:डिफ़ॉल्ट
+hr:Zadano
+hu:Alapértelmezett
+id:Bawaan
+it:Predefinita
+ja:既定
+jv:Baku
+ka:ნაგულისხმევი
+kr:기본값
+ku:بنەڕەتی
+kw:Defowt
+lt:Numatytasis
+lv:Noklusējums
+mk:Стандардно
+ml:സ്ഥിരസ്ഥിതി
+mm:မူလအတိုင်း
+my:Lalai
+ne:पूर्वनिर्धारित
+nl:Standaard
+nn:Standard
+no:Standard
+pa:ਮੂਲ
+pl:Domyślny
+pt:Predefinido
+ro:Implicit
+ru:По умолчанию
+sat:ᱢᱩᱞ
+si:පෙරනිමිය
+sk:Predvolený
+sl:Privzeto
+sn:Zvakagara zviripo
+sp-rs:Podrazumevano
+sq:Parazgjedhje
+sr-rs:Подразумевано
+sv:Standard
+ta:இயல்புநிலை
+th:ค่าเริ่มต้น
+tl:Default
+tr:Varsayılan
+tw:預設
+uk:Типовий
+uz:Standart
+vn:Mặc định
+:Select Text
+af:Kies teks
+am:Ընտրել տեքստը
+ar:تحديد النص
+az:Mətni seç
+bg:Избор на текст
+bn:পাঠ্য নির্বাচন
+br:Selecionar texto
+bs:Odaberi tekst
+by:Вылучыць тэкст
+ca:Selecciona text
+ca-xv:Selecciona text
+cn:选择文本
+co:Selezziunà u testu
+cy:Dewis testun
+cz:Vybrat text
+de:Text auswählen
+dk:Markér tekst
+el:Επιλογή κειμένου
+es:Seleccionar texto
+et:Vali tekst
+eu:Hautatu testua
+fa:انتخاب متن
+fi:Valitse teksti
+fo:Vel tekst
+fr:Sélectionner le texte
+fy-nl:Tekst selektearje
+ga:Roghnaigh téacs
+gl:Seleccionar texto
+he:בחירת טקסט
+hi:पाठ चुनें
+hr:Odaberi tekst
+hu:Szöveg kijelölése
+id:Pilih teks
+it:Seleziona testo
+ja:テキストを選択
+jv:Pilih teks
+ka:ტექსტის მონიშვნა
+kr:텍스트 선택
+ku:هەڵبژاردنی دەق
+kw:Dewis tekst
+lt:Pažymėti tekstą
+lv:Atlasīt tekstu
+mk:Избери текст
+ml:വാചകം തിരഞ്ഞെടുക്കുക
+mm:စာသားရွေးပါ
+my:Pilih teks
+ne:पाठ चयन गर्नुहोस्
+nl:Tekst selecteren
+nn:Merk tekst
+no:Merk tekst
+pa:ਲਿਖਤ ਚੁਣੋ
+pl:Zaznacz tekst
+pt:Selecionar texto
+ro:Selectează textul
+ru:Выделение текста
+sat:ᱚᱞ ᱵᱟᱪᱷᱟᱣ
+si:පෙළ තෝරන්න
+sk:Vybrať text
+sl:Izberi besedilo
+sn:Sarudza mashoko
+sp-rs:Izaberi tekst
+sq:Përzgjidh tekstin
+sr-rs:Изабери текст
+sv:Markera text
+ta:உரையைத் தேர்ந்தெடு
+th:เลือกข้อความ
+tl:Pumili ng teksto
+tr:Metni seç
+tw:選取文字
+uk:Виділити текст
+uz:Matnni tanlash
+vn:Chọn văn bản
+:Hand
+af:Hand
+am:Ձեռք
+ar:يد
+az:Əl
+bg:Ръка
+bn:হাত
+br:Mão
+bs:Ruka
+by:Рука
+ca:Mà
+ca-xv:Mà
+cn:手形工具
+co:Manu
+cy:Llaw
+cz:Ruka
+de:Handwerkzeug
+dk:Hånd
+el:Χέρι
+es:Mano
+et:Käsi
+eu:Eskua
+fa:دست
+fi:Käsi
+fo:Hond
+fr:Main
+fy-nl:Hân
+ga:Lámh
+gl:Man
+he:יד
+hi:हाथ
+hr:Ruka
+hu:Kéz
+id:Tangan
+it:Mano
+ja:手のひら
+jv:Tangan
+ka:ხელი
+kr:손 도구
+ku:دەست
+kw:Leuv
+lt:Ranka
+lv:Roka
+mk:Рака
+ml:കൈ
+mm:လက်
+my:Tangan
+ne:हात
+nl:Hand
+nn:Hand
+no:Hånd
+pa:ਹੱਥ
+pl:Ręka
+pt:Mão
+ro:Mână
+ru:Рука
+sat:ᱛᱤ
+si:අත
+sk:Ruka
+sl:Roka
+sn:Ruoko
+sp-rs:Ruka
+sq:Dorë
+sr-rs:Рука
+sv:Hand
+ta:கை
+th:มือ
+tl:Kamay
+tr:El
+tw:手形工具
+uk:Рука
+uz:Qo‘l
+vn:Bàn tay
+:Marquee Zoom
+af:Raamzoem
+am:Տարածքի խոշորացում
+ar:تكبير منطقة محددة
+az:Sahəni böyüt
+bg:Мащабиране на област
+bn:নির্বাচিত অংশ বড় করুন
+br:Zoom em área
+bs:Zumiranje područja
+by:Маштабаванне вобласці
+ca:Zoom d'àrea
+ca-xv:Zoom d'àrea
+cn:框选缩放
+co:Ingrandimentu di zona
+cy:Chwyddo ardal
+cz:Přiblížení oblasti
+de:Bereich vergrößern
+dk:Zoom til område
+el:Μεγέθυνση περιοχής
+es:Zoom de área
+et:Ala suurendamine
+eu:Eremua handitu
+fa:بزرگ‌نمایی ناحیه
+fi:Alueen suurennus
+fo:Víðka øki
+fr:Zoom sur une zone
+fy-nl:Gebiet ynzoome
+ga:Zúmáil ar limistéar
+gl:Zoom de área
+he:הגדלת אזור
+hi:क्षेत्र ज़ूम
+hr:Zumiranje područja
+hu:Terület nagyítása
+id:Perbesar area
+it:Zoom area
+ja:範囲を拡大
+jv:Gedhekake wilayah
+ka:არის გადიდება
+kr:영역 확대
+ku:گەورەکردنی ناوچە
+kw:Brassa ranndir
+lt:Srities mastelio keitimas
+lv:Apgabala tālummaiņa
+mk:Зумирање област
+ml:മേഖല വലുതാക്കുക
+mm:ဧရိယာကို ချဲ့ပါ
+my:Zum kawasan
+ne:क्षेत्र जुम गर्नुहोस्
+nl:Inzoomen op gebied
+nn:Zoom inn på område
+no:Zoom inn på område
+pa:ਖੇਤਰ ਵੱਡਾ ਕਰੋ
+pl:Powiększenie obszaru
+pt:Ampliar área
+ro:Mărirea zonei
+ru:Масштабирование области
+sat:ᱴᱚᱴᱷᱟ ᱢᱟᱨᱟᱝ ᱢᱮ
+si:ප්‍රදේශය විශාල කරන්න
+sk:Priblíženie oblasti
+sl:Povečava območja
+sn:Kurisa nzvimbo
+sp-rs:Zumiranje oblasti
+sq:Zmadhim i zonës
+sr-rs:Зумирање области
+sv:Zooma till område
+ta:பகுதியைப் பெரிதாக்கு
+th:ขยายพื้นที่
+tl:Palakihin ang bahagi
+tr:Alanı yakınlaştır
+tw:框選縮放
+uk:Масштабування ділянки
+uz:Hududni kattalashtirish
+vn:Phóng to vùng
+:Next Mouse Mode
+af:Volgende muismodus
+am:Մկնիկի հաջորդ ռեժիմ
+ar:وضع الفأرة التالي
+az:Növbəti siçan rejimi
+bg:Следващ режим на мишката
+bn:পরবর্তী মাউস মোড
+br:Próximo modo do mouse
+bs:Sljedeći način rada miša
+by:Наступны рэжым мышы
+ca:Mode del ratolí següent
+ca-xv:Mode del ratolí següent
+cn:下一个鼠标模式
+co:Modu seguente di u topu
+cy:Modd nesaf y llygoden
+cz:Další režim myši
+de:Nächster Mausmodus
+dk:Næste musetilstand
+el:Επόμενη λειτουργία ποντικιού
+es:Siguiente modo del ratón
+et:Järgmine hiirerežiim
+eu:Hurrengo sagu-modua
+fa:حالت بعدی ماوس
+fi:Seuraava hiiritila
+fo:Næsta músastøða
+fr:Mode de souris suivant
+fy-nl:Folgjende mûsmodus
+ga:An chéad mhód luiche eile
+gl:Seguinte modo do rato
+he:מצב העכבר הבא
+hi:अगला माउस मोड
+hr:Sljedeći način rada miša
+hu:Következő egérmód
+id:Mode tetikus berikutnya
+it:Modalità del mouse successiva
+ja:次のマウスモード
+jv:Mode mouse sabanjure
+ka:მაუსის შემდეგი რეჟიმი
+kr:다음 마우스 모드
+ku:دۆخی داهاتووی ماوس
+kw:Nessa modh an logosen
+lt:Kitas pelės režimas
+lv:Nākamais peles režīms
+mk:Следен режим на глувчето
+ml:അടുത്ത മൗസ് മോഡ്
+mm:နောက်မောက်စ်မုဒ်
+my:Mod tetikus seterusnya
+ne:अर्को माउस मोड
+nl:Volgende muismodus
+nn:Neste musemodus
+no:Neste musemodus
+pa:ਅਗਲਾ ਮਾਊਸ ਮੋਡ
+pl:Następny tryb myszy
+pt:Modo do rato seguinte
+ro:Următorul mod al mouse-ului
+ru:Следующий режим мыши
+sat:ᱛᱟᱭᱚᱢ ᱢᱟᱩᱥ ᱢᱳᱰ
+si:ඊළඟ මූසික ප්‍රකාරය
+sk:Ďalší režim myši
+sl:Naslednji način miške
+sn:Maitiro embeva anotevera
+sp-rs:Sledeći režim miša
+sq:Mënyra tjetër e miut
+sr-rs:Следећи режим миша
+sv:Nästa musläge
+ta:அடுத்த சுட்டி பயன்முறை
+th:โหมดเมาส์ถัดไป
+tl:Susunod na mode ng mouse
+tr:Sonraki fare modu
+tw:下一個滑鼠模式
+uk:Наступний режим миші
+uz:Keyingi sichqoncha rejimi
+vn:Chế độ chuột tiếp theo
+:Mouse Mode: %s
+af:Muismodus: %s
+am:Մկնիկի ռեժիմ: %s
+ar:وضع الفأرة: %s
+az:Siçan rejimi: %s
+bg:Режим на мишката: %s
+bn:মাউসের মোড: %s
+br:Modo do mouse: %s
+bs:Način rada miša: %s
+by:Рэжым мышы: %s
+ca:Mode del ratolí: %s
+ca-xv:Mode del ratolí: %s
+cn:鼠标模式:%s
+co:Modu di u topu: %s
+cy:Modd y llygoden: %s
+cz:Režim myši: %s
+de:Mausmodus: %s
+dk:Musetilstand: %s
+el:Λειτουργία ποντικιού: %s
+es:Modo del ratón: %s
+et:Hiirerežiim: %s
+eu:Saguaren modua: %s
+fa:حالت ماوس: %s
+fi:Hiiritila: %s
+fo:Músastøða: %s
+fr:Mode de la souris : %s
+fy-nl:Mûsmodus: %s
+ga:Mód na luiche: %s
+gl:Modo do rato: %s
+he:מצב העכבר: %s
+hi:माउस मोड: %s
+hr:Način rada miša: %s
+hu:Egérmód: %s
+id:Mode tetikus: %s
+it:Modalità del mouse: %s
+ja:マウスモード：%s
+jv:Mode mouse: %s
+ka:მაუსის რეჟიმი: %s
+kr:마우스 모드: %s
+ku:دۆخی ماوس: %s
+kw:Modh an logosen: %s
+lt:Pelės režimas: %s
+lv:Peles režīms: %s
+mk:Режим на глувчето: %s
+ml:മൗസ് മോഡ്: %s
+mm:မောက်စ်မုဒ်: %s
+my:Mod tetikus: %s
+ne:माउस मोड: %s
+nl:Muismodus: %s
+nn:Musemodus: %s
+no:Musemodus: %s
+pa:ਮਾਊਸ ਮੋਡ: %s
+pl:Tryb myszy: %s
+pt:Modo do rato: %s
+ro:Modul mouse-ului: %s
+ru:Режим мыши: %s
+sat:ᱢᱟᱩᱥ ᱢᱳᱰ: %s
+si:මූසික ප්‍රකාරය: %s
+sk:Režim myši: %s
+sl:Način miške: %s
+sn:Maitiro embeva: %s
+sp-rs:Režim miša: %s
+sq:Mënyra e miut: %s
+sr-rs:Режим миша: %s
+sv:Musläge: %s
+ta:சுட்டி பயன்முறை: %s
+th:โหมดเมาส์: %s
+tl:Mode ng mouse: %s
+tr:Fare modu: %s
+tw:滑鼠模式：%s
+uk:Режим миші: %s
+uz:Sichqoncha rejimi: %s
+vn:Chế độ chuột: %s
+:Mouse mode: %s
+af:Muismodus: %s
+am:Մկնիկի ռեժիմ: %s
+ar:وضع الفأرة: %s
+az:Siçan rejimi: %s
+bg:Режим на мишката: %s
+bn:মাউসের মোড: %s
+br:Modo do mouse: %s
+bs:Način rada miša: %s
+by:Рэжым мышы: %s
+ca:Mode del ratolí: %s
+ca-xv:Mode del ratolí: %s
+cn:鼠标模式:%s
+co:Modu di u topu: %s
+cy:Modd y llygoden: %s
+cz:Režim myši: %s
+de:Mausmodus: %s
+dk:Musetilstand: %s
+el:Λειτουργία ποντικιού: %s
+es:Modo del ratón: %s
+et:Hiirerežiim: %s
+eu:Saguaren modua: %s
+fa:حالت ماوس: %s
+fi:Hiiritila: %s
+fo:Músastøða: %s
+fr:Mode de la souris : %s
+fy-nl:Mûsmodus: %s
+ga:Mód na luiche: %s
+gl:Modo do rato: %s
+he:מצב העכבר: %s
+hi:माउस मोड: %s
+hr:Način rada miša: %s
+hu:Egérmód: %s
+id:Mode tetikus: %s
+it:Modalità del mouse: %s
+ja:マウスモード：%s
+jv:Mode mouse: %s
+ka:მაუსის რეჟიმი: %s
+kr:마우스 모드: %s
+ku:دۆخی ماوس: %s
+kw:Modh an logosen: %s
+lt:Pelės režimas: %s
+lv:Peles režīms: %s
+mk:Режим на глувчето: %s
+ml:മൗസ് മോഡ്: %s
+mm:မောက်စ်မုဒ်: %s
+my:Mod tetikus: %s
+ne:माउस मोड: %s
+nl:Muismodus: %s
+nn:Musemodus: %s
+no:Musemodus: %s
+pa:ਮਾਊਸ ਮੋਡ: %s
+pl:Tryb myszy: %s
+pt:Modo do rato: %s
+ro:Modul mouse-ului: %s
+ru:Режим мыши: %s
+sat:ᱢᱟᱩᱥ ᱢᱳᱰ: %s
+si:මූසික ප්‍රකාරය: %s
+sk:Režim myši: %s
+sl:Način miške: %s
+sn:Maitiro embeva: %s
+sp-rs:Režim miša: %s
+sq:Mënyra e miut: %s
+sr-rs:Режим миша: %s
+sv:Musläge: %s
+ta:சுட்டி பயன்முறை: %s
+th:โหมดเมาส์: %s
+tl:Mode ng mouse: %s
+tr:Fare modu: %s
+tw:滑鼠模式：%s
+uk:Режим миші: %s
+uz:Sichqoncha rejimi: %s
+vn:Chế độ chuột: %s

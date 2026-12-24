@@ -549,6 +549,23 @@ void FreeThemes() {
     gFirstSetThemeCmdId = gLastSetThemeCmdId = gCurrSetThemeCmdId = 0;
 }
 
+static TempStr ThemeCommandNameTemp(Str themeName) {
+    return fmt(Tr("Set theme '%s'").s, themeName);
+}
+
+// the UI language changed
+void TranslateThemeCommandNames() {
+    if (gFirstSetThemeCmdId == 0) {
+        return;
+    }
+    for (int id = gFirstSetThemeCmdId; id <= gLastSetThemeCmdId; id++) {
+        // null while the settings are being reloaded: the commands are re-created after
+        if (CustomCommand* cmd = FindCustomCommand(id)) {
+            SetCustomCommandName(cmd, ThemeCommandNameTemp(GetCommandStringArg(cmd, kCmdArgTheme, {})));
+        }
+    }
+}
+
 void CreateThemeCommands() {
     FreeThemes();
     DetectHighContrastMode();
@@ -590,7 +607,7 @@ void CreateThemeCommands() {
         Theme* theme = (*gThemes)[i];
         Str themeName = theme->name;
         auto* args = NewStringArg(kCmdArgTheme, themeName);
-        cmd = CreateCustomCommand(themeName, CmdSetTheme, args, fmt(Tr("Set theme '%s'").s, themeName));
+        cmd = CreateCustomCommand(themeName, CmdSetTheme, args, ThemeCommandNameTemp(themeName));
         if (i == 0) {
             gFirstSetThemeCmdId = cmd->id;
         }

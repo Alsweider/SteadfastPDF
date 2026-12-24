@@ -78,6 +78,7 @@
 #include "SessionStateCommon.h"
 #endif
 #include "AppSettings.h"
+#include "MouseMode.h"
 void ReloadSettingsUpdateWindows(bool showToolbarBefore);
 #if defined(SUMATRA_NG)
 void HomePageInvalidateLayoutCache();
@@ -1064,6 +1065,24 @@ void SaveSettingsNow() {
     SaveSettings();
 }
 
+static bool MigrateLegacyMouseModeSetting(Str prefsData) {
+    if (len(prefsData) == 0) {
+        return false;
+    }
+    SquareTreeNode* root = ParseSquareTree(prefsData);
+    if (!root) {
+        return false;
+    }
+    Str modern = root->GetValue(StrL("MouseMode"));
+    Str legacy = root->GetValue(StrL("DisableLeftDragPan"));
+    bool migrate = str::IsNull(modern) && !str::IsNull(legacy);
+    if (migrate && (str::EqI(legacy, StrL("true")) || str::Eq(legacy, StrL("1")))) {
+        str::ReplaceWithCopy(&gSettings->mouseMode, StrL("select"));
+    }
+    delete root;
+    return migrate;
+}
+
 bool LoadSettings() {
     RegisterSettingsProfileUse();
     ReportIf(gSettings);
@@ -1081,6 +1100,7 @@ bool LoadSettings() {
         ReportIf(!gSettings);
         gprefs = gSettings;
         settingsMigrated = MigrateDocumentColorsFollowThemeSetting(prefsData);
+        settingsMigrated |= MigrateLegacyMouseModeSetting(prefsData);
         settingsMigrated |= MigrateLegacyFileTime(&gSettings->timeOfLastUpdateCheck);
         RememberLastSavedPrefs(prefsData);
         str::Free(prefsData);
@@ -1238,6 +1258,7 @@ bool LoadSettings() {
     // Note: some are also created in ReCreateSumatraAcceleratorTable()
     CreateZoomCommands();
     CreateThemeCommands();
+    CreateMouseModeCommands();
     CreateExternalViewersCommands();
     CreateSelectionHandlerCommands();
     CreateTextSnippetCommands();

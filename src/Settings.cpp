@@ -1138,6 +1138,7 @@ static const char* gEnumSettingsToolbarPosition[] = {"top", "bottom", nullptr};
 static const char* gEnumSettingsPageInfoLocation[] = {"notification", "legacy", "bottom", "bottom-overlay", nullptr};
 static const char* gEnumSettingsSidebarBottomView[] = {"", "favorites", "bookmarks", "thumbnails", nullptr};
 static const char* gEnumSettingsSidebarWindowSize[] = {"", "keep", "grow", nullptr};
+static const char* gEnumSettingsMouseMode[] = {"default", "select", "hand", "zoom", nullptr};
 static const char* gEnumSettingsScrollbars[] = {"windows", "smart", "overlay", "hidden", nullptr};
 static const char* gEnumSettingsOcrEngine[] = {"auto", "tesseract", "windows", "mac", "rapidocr", "paddleocr", nullptr};
 static const char* gEnumSettingsHelpTheme[] = {"app", "light", "dark", nullptr};
@@ -1224,7 +1225,8 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, highlightFormFields), SettingType::Bool, true},
     {offsetof(Settings, clickEdgeToTurnPage), SettingType::Bool, false},
     {offsetof(Settings, disableLinks), SettingType::Bool, false},
-    {offsetof(Settings, disableLeftDragPan), SettingType::Bool, false},
+    {offsetof(Settings, mouseMode), SettingType::String, (intptr_t)"default", false, false, gEnumSettingsMouseMode,
+     nullptr},
     {offsetof(Settings, explorerQuickLook), SettingType::Bool, false},
     {offsetof(Settings, rememberViewOffsetOnPageTurn), SettingType::Bool, false},
     {offsetof(Settings, previousPageAtBottom), SettingType::Bool, false},
@@ -1401,26 +1403,26 @@ const StructInfo gSettingsInfo = {
     "wChaptersInEbooks\0ShowTips\0CustomColors\0ShowToolbar\0Toolbar\0ToolbarPosition\0PageInfoLocation\0ReadingProgres"
     "sBarDy\0SearchUIFloating\0ShowFavorites\0SidebarBottomView\0ShowSidebarMiddle\0SortFavoritesByName\0FavoritesManua"
     "lOrder\0ShowToc\0AlwaysShowSidebar\0ShowThumbnailsIfNoToc\0SidebarOnRight\0SidebarAutoHide\0SidebarWindowSize\0Sho"
-    "wLinks\0ShowDocumentErrors\0HighlightFormFields\0ClickEdgeToTurnPage\0DisableLinks\0DisableLeftDragPan\0ExplorerQu"
-    "ickLook\0RememberViewOffsetOnPageTurn\0PreviousPageAtBottom\0MouseWheelTurnsPage\0InvertMouseWheel\0ScrollEdgeTurn"
-    "sPage\0ShowDocumentFocusIndicator\0ShowAnnotationNotification\0ShowAnnotationWindowOnOpen\0ShowFileNavigateHint\0S"
-    "howAnnotationAuthorInTooltip\0ShowTocPageNumbers\0TocWrapText\0AutoGenerateTOC\0ShowStartPage\0DisableCrashReports"
-    "\0SidebarDx\0Scrollbars\0ScrollbarInSinglePage\0SmoothScroll\0ScrollLineAmount\0SaveMemory\0PaddingAfterLastPage\0"
-    "ContinuousScrollFollowsRotation\0IgnoreDestinationZoom\0HighlightLinkDestination\0FlashFindMatch\0CitationHoverDel"
-    "ay\0OfficeUseExternalConverter\0OcrEngine\0OcrLanguage\0ReadAloudVoiceId\0ReadAloudSpeed\0ReadAloudUseEpubNarratio"
-    "n\0ReadAloudSentenceColor\0ReadAloudWordColor\0ReadingAutoScrollSpeed\0ReadingAutoScrollMinutes\0ReadingBar\0FastS"
-    "crollOverScrollbar\0PreventSleepInFullscreen\0TabWidth\0TabsEqualWidth\0Theme\0HelpTheme\0LastLightTheme\0LastDark"
-    "Theme\0DocumentColorsFollowTheme\0TocDy\0SidebarMiddleDy\0ToolbarCustomLayout\0ToolbarShowReadAloud\0ToolbarSize\0"
-    "TreeFontName\0TreeFontSize\0UIFontSize\0DisableAntiAlias\0EngineeringDrawingEnhance\0ShowLineWeights\0DisableAutoL"
-    "inks\0UseSysColors\0UseTabs\0ShowCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimple\0ZoomLe"
-    "vels\0ZoomIncrement\0ZoomWheelIncrement\0FitWidthPercent\0\0FixedPageUI\0\0EBookUI\0\0ComicBookUI\0\0ImageUI\0\0Ch"
-    "mUI\0\0MarkdownUI\0\0HtmlUI\0\0ClaudeCode\0\0GrokBuild\0\0CodexBuild\0\0AntiGravity\0\0CustomAI\0\0AIChat\0\0AICha"
-    "tSidebarDx\0\0TranslateToLang\0TranslateFromLang\0TranslateEngine\0TranslateClaudeModel\0\0Annotations\0\0External"
-    "Viewers\0\0ForwardSearch\0\0PrinterDefaults\0\0Fullscreen\0\0SelectionHandlers\0\0TextSnippets\0\0Stamps\0\0Shortc"
-    "uts\0\0Themes\0\0TabGroups\0\0CustomScreenDPI\0\0DebugDetectBlockedUI\0\0\0DefaultPasswords\0UiLanguage\0VersionTo"
-    "Skip\0WindowState\0WindowPos\0SearchUIWindowPos\0AnnotationsWindowShowNote\0AnnotationsWindowExpanded\0Annotations"
-    "WindowFollowPage\0AnnotationsWindowNoteLines\0HelpWindowPos\0AnnotationsWindowPos\0FileStates\0SessionData\0Reopen"
-    "Once\0TimeOfLastUpdateCheck\0OpenCountWeek\0PropWinPos\0CheckForUpdates\0OnlineApiKey\0OnlineServer\0\0",
+    "wLinks\0ShowDocumentErrors\0HighlightFormFields\0ClickEdgeToTurnPage\0DisableLinks\0MouseMode\0ExplorerQuickLook\0"
+    "RememberViewOffsetOnPageTurn\0PreviousPageAtBottom\0MouseWheelTurnsPage\0InvertMouseWheel\0ScrollEdgeTurnsPage\0Sh"
+    "owDocumentFocusIndicator\0ShowAnnotationNotification\0ShowAnnotationWindowOnOpen\0ShowFileNavigateHint\0ShowAnnota"
+    "tionAuthorInTooltip\0ShowTocPageNumbers\0TocWrapText\0AutoGenerateTOC\0ShowStartPage\0DisableCrashReports\0Sidebar"
+    "Dx\0Scrollbars\0ScrollbarInSinglePage\0SmoothScroll\0ScrollLineAmount\0SaveMemory\0PaddingAfterLastPage\0Continuou"
+    "sScrollFollowsRotation\0IgnoreDestinationZoom\0HighlightLinkDestination\0FlashFindMatch\0CitationHoverDelay\0Offic"
+    "eUseExternalConverter\0OcrEngine\0OcrLanguage\0ReadAloudVoiceId\0ReadAloudSpeed\0ReadAloudUseEpubNarration\0ReadAl"
+    "oudSentenceColor\0ReadAloudWordColor\0ReadingAutoScrollSpeed\0ReadingAutoScrollMinutes\0ReadingBar\0FastScrollOver"
+    "Scrollbar\0PreventSleepInFullscreen\0TabWidth\0TabsEqualWidth\0Theme\0HelpTheme\0LastLightTheme\0LastDarkTheme\0Do"
+    "cumentColorsFollowTheme\0TocDy\0SidebarMiddleDy\0ToolbarCustomLayout\0ToolbarShowReadAloud\0ToolbarSize\0TreeFontN"
+    "ame\0TreeFontSize\0UIFontSize\0DisableAntiAlias\0EngineeringDrawingEnhance\0ShowLineWeights\0DisableAutoLinks\0Use"
+    "SysColors\0UseTabs\0ShowCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimple\0ZoomLevels\0Zoo"
+    "mIncrement\0ZoomWheelIncrement\0FitWidthPercent\0\0FixedPageUI\0\0EBookUI\0\0ComicBookUI\0\0ImageUI\0\0ChmUI\0\0Ma"
+    "rkdownUI\0\0HtmlUI\0\0ClaudeCode\0\0GrokBuild\0\0CodexBuild\0\0AntiGravity\0\0CustomAI\0\0AIChat\0\0AIChatSidebarD"
+    "x\0\0TranslateToLang\0TranslateFromLang\0TranslateEngine\0TranslateClaudeModel\0\0Annotations\0\0ExternalViewers\0"
+    "\0ForwardSearch\0\0PrinterDefaults\0\0Fullscreen\0\0SelectionHandlers\0\0TextSnippets\0\0Stamps\0\0Shortcuts\0\0Th"
+    "emes\0\0TabGroups\0\0CustomScreenDPI\0\0DebugDetectBlockedUI\0\0\0DefaultPasswords\0UiLanguage\0VersionToSkip\0Win"
+    "dowState\0WindowPos\0SearchUIWindowPos\0AnnotationsWindowShowNote\0AnnotationsWindowExpanded\0AnnotationsWindowFol"
+    "lowPage\0AnnotationsWindowNoteLines\0HelpWindowPos\0AnnotationsWindowPos\0FileStates\0SessionData\0ReopenOnce\0Tim"
+    "eOfLastUpdateCheck\0OpenCountWeek\0PropWinPos\0CheckForUpdates\0OnlineApiKey\0OnlineServer\0\0",
     "\0\0default layout of pages. page aspect (3.7+): first open of a PDF, XPS, DjVu or PostScript file uses page 1 — "
     "taller than wide is continuous + fit width, wider than tall is single page + fit page; a remembered FileState "
     "still wins\0default zoom. valid values: fit page, fit width, fit height, fit content, fit visible or percent like "
@@ -1506,14 +1508,16 @@ const StructInfo gSettingsInfo = {
     "area goes to the previous page and a click on the right fifth goes to the next page (reversed in manga / "
     "right-to-left mode). Links, annotations and presentation-mode clicks are unchanged\0if true, document links are "
     "ignored so you can select and read (useful for drawings with many links); if false, clicking a link follows "
-    "it\0if true, dragging with the left mouse button where there is no text selects text instead of panning the page. "
-    "Shift + left drag, right drag and the scrollbars still pan\0if true, Space in File Explorer (or on the desktop) "
-    "previews the selected file in a popup window, like macOS Quick Look. Esc or Space closes it; Left / Right open "
-    "the previous / next file in the folder. Starts a small background helper at logon so it works even when "
-    "SumatraPDF is not open\0if true, next/previous page keeps the same view position on the page instead of jumping "
-    "to the top (useful when zoomed in on similarly sized pages)\0if true, Previous Page opens the previous page or "
-    "spread at the bottom in single page, facing and book views. RememberViewOffsetOnPageTurn takes precedence\0if "
-    "true, one mouse-wheel notch goes to the next / previous page instead of scrolling; combine with "
+    "it\0what dragging with the left mouse button does. default: selects text over text, pans elsewhere. select: "
+    "selects text everywhere. hand: pans everywhere. zoom: zooms to the dragged rectangle, a click zooms in, Ctrl + "
+    "click zooms out. In every mode Shift + left drag and right drag pan and Ctrl + left drag selects a rectangle. "
+    "CmdSetMouseMode changes it (zoom only until SteadfastPDF is closed)\0if true, Space in File Explorer (or on the "
+    "desktop) previews the selected file in a popup window, like macOS Quick Look. Esc or Space closes it; Left / "
+    "Right open the previous / next file in the folder. Starts a small background helper at logon so it works even "
+    "when SumatraPDF is not open\0if true, next/previous page keeps the same view position on the page instead of "
+    "jumping to the top (useful when zoomed in on similarly sized pages)\0if true, Previous Page opens the previous "
+    "page or spread at the bottom in single page, facing and book views. RememberViewOffsetOnPageTurn takes "
+    "precedence\0if true, one mouse-wheel notch goes to the next / previous page instead of scrolling; combine with "
     "RememberViewOffsetOnPageTurn to read zoomed-in pages without touching the keyboard. Alt + wheel still scrolls, "
     "Shift + wheel scrolls horizontally and Ctrl + wheel zooms\0if true, the mouse wheel scrolls (and turns pages) the "
     "other way, as natural scrolling does; Ctrl + wheel zoom is unchanged\0if true, in single page / facing / book "

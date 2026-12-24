@@ -459,6 +459,7 @@ const CommandInfo gCommands[] = {
     {CmdToggleAIChat, "CmdToggleAIChat\0", StrL("Toggle AI Chat")},
     {CmdTranslateSelectionTooltip, "CmdTranslateSelectionTooltip\0", StrL("Translate Selection in Tooltip")},
     {CmdUpgradeInstalled, "CmdUpgradeInstalled\0", StrL("Update Existing Installation...")},
+    {CmdSetMouseMode, "CmdSetMouseMode\0", StrL("Next Mouse Mode")},
 };
 const int gCommandsCount = dimofi(gCommands);
 
@@ -793,7 +794,13 @@ void FreeCustomCommand(CustomCommand* cmd) {
         return;
     }
     FreeCommandArgs(cmd->firstArg);
+    str::Free(cmd->nameOwned);
     free(cmd);
+}
+
+void SetCustomCommandName(CustomCommand* cmd, Str name) {
+    str::ReplaceWithCopy(&cmd->nameOwned, name);
+    cmd->name = cmd->nameOwned;
 }
 
 // Empty / whitespace name or key becomes empty. Invalid shortcut keys are

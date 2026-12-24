@@ -459,6 +459,7 @@ const commandsRaw = [
     "CmdToggleAIChat", "Toggle AI Chat",
     "CmdTranslateSelectionTooltip", "Translate Selection in Tooltip",
     "CmdUpgradeInstalled", "Update Existing Installation...",
+    "CmdSetMouseMode", "Next Mouse Mode",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them
