@@ -2,10 +2,10 @@
 
 Maintainer reference; not a user-facing feature comparison. This register records the disposition of upstream commits, not a measure of product quality or proof of a missing feature.
 
-- Upstream: [`e6444e0d`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e6444e0d6e297f01d372573993d4f26e65dc1f23) (2026-12-24).
+- Upstream: [`22dc58a8`](https://github.com/sumatrapdfreader/sumatrapdf/commit/22dc58a8f2a9b60600c44568c7a9d600b9b99241) (2026-12-24).
 - Fork baseline: [`3e39ab07`](https://github.com/Alsweider/SteadfastPDF/commit/3e39ab0768954393905ffcedb74edf165ce4a520).
 - Common ancestor: `16952a485fb79864325066862e96df4a52642034`.
-- Input: 130 upstream-only commit identities; cherry-picks and equivalent fixes may already exist under different identities.
+- Input: 137 upstream-only commit identities; cherry-picks and equivalent fixes may already exist under different identities.
 
 ## Workflow
 
@@ -148,3 +148,10 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`ba17c604`](https://github.com/sumatrapdfreader/sumatrapdf/commit/ba17c604bc134a4ea196318d14b2dd4d4aa6835b) | Keep the session when settings migrate at startup | equivalent | Equivalent core fix already in [#87](https://github.com/Alsweider/SteadfastPDF/pull/87), released as [v0.5.1](https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.5.1). Fork guard is earlier in SaveWindowSessionState (before any session/group/lazy-tab changes); both editions passed migration cases with pages 3/7, deliberate closure, backups and actual [v0.4.0→v0.5.1 upgrade](https://github.com/Alsweider/SteadfastPDF/actions/runs/51631275572). Upstream's new ShowMenubarWithTabs-specific fixture depends on its separate setting migration; review with 64b82ec9. Fork also fixed Classic deferred page restoration; upstream keeps that separate code unchanged at e6444e0d. |
 | [`72523f10`](https://github.com/sumatrapdfreader/sumatrapdf/commit/72523f105a6c9ff9dbb0d6a864851ef3f6a3d8fe) | Show notifications above the bottom-overlay page info bar | review | Review relative notification positioning with overlay page info and RTL. |
 | [`e6444e0d`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e6444e0d6e297f01d372573993d4f26e65dc1f23) | Log why the app data dir normalizes to an empty path | review | Review diagnostics and ensure file paths are not transmitted; retain local logs. |
+| [`b1f90f3d`](https://github.com/sumatrapdfreader/sumatrapdf/commit/b1f90f3d1de2ee367fca86e40bfbd2f5d8000cd1) | Add multi-column page layout (fixed #4184) | review | Review layout, saved view preferences and navigation; group with follow-up 0baa8605. |
+| [`737cd475`](https://github.com/sumatrapdfreader/sumatrapdf/commit/737cd475079f421e28e6ce570f24cdce8a082892) | Add a Help button to Configure View in both apps | review | Review help navigation and maintain offline help/branding. |
+| [`0baa8605`](https://github.com/sumatrapdfreader/sumatrapdf/commit/0baa86058eb38630c21b0253b17fed1ef85e8823) | Fix multi-column layout, cache eviction and Configure View edge cases | review | Review with multi-column layout; test rendering cache and dialog boundaries. |
+| [`281bde49`](https://github.com/sumatrapdfreader/sumatrapdf/commit/281bde4951f9713b2fa4aac2c1ef8daa021d94a5) | Defer clipboard image checks until needed for annotations | review | Review clipboard access and annotation behavior; preserve explicit document edits. |
+| [`a5eba464`](https://github.com/sumatrapdfreader/sumatrapdf/commit/a5eba4643da88cf63089ff8e3d9c392643836845) | Convert page pixmaps directly into GPUI image storage | review | Review GPUI dependency compatibility and image ownership. |
+| [`c5eea03b`](https://github.com/sumatrapdfreader/sumatrapdf/commit/c5eea03b43fe8ec3f4040e5fc28d2f2827d374c8) | Update GPUI for SSE2 and NEON image conversion | review | Review GPUI update and architecture-specific acceleration with preceding image conversion. |
+| [`22dc58a8`](https://github.com/sumatrapdfreader/sumatrapdf/commit/22dc58a8f2a9b60600c44568c7a9d600b9b99241) | Scale NG Home text and layout with UIFontSize | review | Review NG home layout and existing font sizing/localized labels. |
