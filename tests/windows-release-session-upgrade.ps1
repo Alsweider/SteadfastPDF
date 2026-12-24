@@ -33,7 +33,8 @@ $assetName = "SteadfastPDF-$Edition-64.zip"
 $metadata = gh api "repos/Alsweider/SteadfastPDF/releases/tags/v0.4.0" | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw "Cannot fetch v0.4.0 release metadata." }
 $asset = @($metadata.assets | Where-Object name -eq $assetName)
-if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:[0-9a-f]{64}
+if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:[0-9a-f]{64}$') { throw "Missing v0.4.0 verified release digest" }
+$expectedDigest = $asset[0].digest.Substring(7)
 Invoke-WebRequest -Uri "https://github.com/Alsweider/SteadfastPDF/releases/download/v0.4.0/SteadfastPDF-$Edition-64.zip" -OutFile $zip
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ine $expectedDigest) {
     throw "v0.4.0 download does not match the recorded release digest."
