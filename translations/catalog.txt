@@ -24869,6 +24869,79 @@ tw:插入号
 uk:Каретка
 uz:Karet
 vn:Bổ Sung
+:Center
+af:Middel
+am:Կենտրոնում
+ar:في الوسط
+az:Mərkəzdə
+bg:В центъра
+bn:মাঝখানে
+br:No centro
+bs:U sredini
+by:Па цэнтры
+ca:Al centre
+ca-xv:Al centre
+cn:居中
+co:À u centru
+cy:Yn y canol
+cz:Uprostřed
+de:Mittig
+dk:Centreret
+el:Στο κέντρο
+es:Centrado
+et:Keskel
+eu:Erdian
+fa:در وسط
+fi:Keskellä
+fo:Í miðjuni
+fr:Centré
+fy-nl:Midden
+ga:Sa lár
+gl:No centro
+he:במרכז
+hi:मध्य में
+hr:U sredini
+hu:Középen
+id:Tengah
+it:Al centro
+ja:中央
+jv:Tengah
+ka:ცენტრში
+kr:가운데
+ku:لە ناوەڕاست
+kw:Y'n kres
+lt:Centre
+lv:Centrā
+mk:Во средина
+ml:മധ്യത്തിൽ
+mm:အလယ်
+my:Tengah
+ne:बीचमा
+nl:Midden
+nn:I midten
+no:I midten
+pa:ਵਿਚਕਾਰ
+pl:Pośrodku
+pt:Ao centro
+ro:Centru
+ru:По центру
+sat:ᱛᱟᱞᱟ
+si:මැද
+sk:Na stred
+sl:Na sredini
+sn:Pakati
+sp-rs:U sredini
+sq:Në qendër
+sr-rs:У средини
+sv:I mitten
+ta:நடுவில்
+th:กึ่งกลาง
+tl:Gitna
+tr:Orta
+tw:置中
+uk:По центру
+uz:Markazda
+vn:Ở giữa
 :Center page hori&zontally on the paper
 af:&Sentreer bladsy horisontaal op die papier
 am:Էջը հորիզոնական կենտրոնացնել թղթի վրա (&Z)
@@ -88718,6 +88791,79 @@ tw:第 %u 頁不存在
 uk:Неіснуючий номер сторінки %u
 uz:Bet %u mavjud emas
 vn:Trang %u không tồn tại
+:Page position:
+af:Bladsyposisie:
+am:Էջի դիրքը:
+ar:موضع الصفحة:
+az:Səhifənin mövqeyi:
+bg:Позиция на страницата:
+bn:পৃষ্ঠার অবস্থান:
+br:Posição da página:
+bs:Položaj stranice:
+by:Пазіцыя старонкі:
+ca:Posició de la pàgina:
+ca-xv:Posició de la pàgina:
+cn:页面位置：
+co:Pusizione di a pagina :
+cy:Safle'r dudalen:
+cz:Pozice stránky:
+de:Seitenposition:
+dk:Sideposition:
+el:Θέση σελίδας:
+es:Posición de la página:
+et:Lehekülje asukoht:
+eu:Orrialdearen posizioa:
+fa:موقعیت صفحه:
+fi:Sivun sijainti:
+fo:Støða á síðu:
+fr:Position de la page :
+fy-nl:Sideposysje:
+ga:Suíomh an leathanaigh:
+gl:Posición da páxina:
+he:מיקום העמוד:
+hi:पृष्ठ की स्थिति:
+hr:Položaj stranice:
+hu:Oldal helyzete:
+id:Posisi halaman:
+it:Posizione della pagina:
+ja:ページの位置：
+jv:Posisi kaca:
+ka:გვერდის პოზიცია:
+kr:페이지 위치:
+ku:شوێنی پەڕە:
+kw:Savla an folen:
+lt:Puslapio padėtis:
+lv:Lappuses pozīcija:
+mk:Положба на страницата:
+ml:പേജിന്റെ സ്ഥാനം:
+mm:စာမျက်နှာ အနေအထား:
+my:Kedudukan halaman:
+ne:पृष्ठको स्थिति:
+nl:Paginapositie:
+nn:Sideposisjon:
+no:Sideposisjon:
+pa:ਪੰਨੇ ਦੀ ਸਥਿਤੀ:
+pl:Pozycja strony:
+pt:Posição da página:
+ro:Poziția paginii:
+ru:Положение страницы:
+sat:ᱥᱟᱦᱴᱟ ᱴᱷᱟᱶ:
+si:පිටුවේ පිහිටීම:
+sk:Poloha strany:
+sl:Položaj strani:
+sn:Nzvimbo yepeji:
+sp-rs:Položaj stranice:
+sq:Pozicioni i faqes:
+sr-rs:Положај странице:
+sv:Sidposition:
+ta:பக்கத்தின் நிலை:
+th:ตำแหน่งหน้า:
+tl:Posisyon ng pahina:
+tr:Sayfa konumu:
+tw:頁面位置：
+uk:Позиція сторінки:
+uz:Sahifa joylashuvi:
+vn:Vị trí trang:
 :Page scaling
 af:Bladsyskaling
 am:Էջի շարժը
