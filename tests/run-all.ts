@@ -1,6 +1,7 @@
 // Full regular suite: run-almost-all (fast) then the tests whose time is the test.
 //
-// Run:  bun tests/run-all.ts [--no-build] [-silent] [-ng] [-exe <SumatraPDF.exe>]
+// Run:  bun tests/run-all.ts [--no-build] [-silent] [-ng] [-exe <SumatraPDF.exe>] [-from <test>]
+// -from resumes serial tests at that name; the parallel batch still runs.
 //
 // Register a new test in run-almost-all.ts unless it cannot be made faster
 // (print-to-PDF, LaTeX, a measured wait, high-zoom tile settle, a huge
@@ -15,7 +16,8 @@ import {
   type NamedTest,
   type SuiteOptions,
 } from "./util.ts";
-import { tests as almostAllTests, testit as runAlmostAll } from "./run-almost-all.ts";
+import { tests as almostAllTests, fastSerialTests, fastParallelCount, testit as runAlmostAll } from "./run-almost-all.ts";
+import { parseResumeFrom, selectSerialTests } from "./suite-resume.ts";
 import { testit as issue5842 } from "./issue-5842.ts";
 import { testit as issue6003 } from "./issue-6003.ts";
 import { testit as issue4967 } from "./issue-4967.ts";
@@ -89,25 +91,33 @@ export const slowTests: NamedTest[] = [
 
 export const tests: NamedTest[] = [...almostAllTests, ...notInPreReleaseTests, ...slowTests];
 
-export type AllTestOptions = SuiteOptions;
+export type AllTestOptions = SuiteOptions & { serialSelection?: NamedTest[] };
+const allSerialTests = [...fastSerialTests, ...notInPreReleaseTests, ...slowTests];
 
 export async function testit(opts?: AllTestOptions): Promise<void> {
   const keep = opts?.keepTestTimes ?? false;
   const silent = opts?.silent ?? false;
   const t0 = performance.now();
-  startSuiteProgress(tests.length);
-  await runAlmostAll({ silent, keepTestTimes: keep, summary: false });
+  const selected = opts?.serialSelection ?? allSerialTests;
+  const fast = selected.filter((entry) => fastSerialTests.includes(entry));
+  const slow = selected.filter((entry) => !fastSerialTests.includes(entry));
+  const count = selected.length + fastParallelCount;
+  const skipped = allSerialTests.length - selected.length;
+  startSuiteProgress(count);
+  await runAlmostAll({ silent, keepTestTimes: keep, summary: false, serialSelection: fast });
   if (!silent) {
     console.log(`\n========== slow ==========`);
   }
-  await runNamedTests([...notInPreReleaseTests, ...slowTests], {
+  await runNamedTests(slow, {
     silent,
     keepTestTimes: true,
     summary: false,
   });
-  console.log(`\n✅ all ${tests.length} tests passed in ${formatDuration(performance.now() - t0)}`);
+  const label = skipped ? `${count} tests passed (${skipped} earlier serial tests not run)` : `all ${count} tests passed`;
+  console.log(`\n✅ ${label} in ${formatDuration(performance.now() - t0)}`);
 }
 
 if (import.meta.main) {
-  await runSuiteMain(testit);
+  const serialSelection = selectSerialTests(allSerialTests, parseResumeFrom(process.argv.slice(2)));
+  await runSuiteMain((opts) => testit({ ...opts, serialSelection }));
 }

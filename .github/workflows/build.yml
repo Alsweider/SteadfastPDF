@@ -34,8 +34,8 @@ jobs:
           bun tests/lint-control-ids.ts
           bun cmd/check-clean.ts -gen
 
-      - name: Test release versions and translation key extraction
-        run: bun test cmd/helper/steadfast-version.test.ts cmd/helper/translation-literals.test.ts cmd/helper/steadfast-catalog.test.ts
+      - name: Test release versions, translation keys and suite resumption
+        run: bun test cmd/helper/steadfast-version.test.ts cmd/helper/translation-literals.test.ts cmd/helper/steadfast-catalog.test.ts tests/suite-resume.test.ts
       - name: Build
         run: bun .\cmd\build.ts -ci
 
@@ -73,7 +73,7 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
         run: bun tests/ad-hoc-issue-report.ts --ci
-      - name: Verify navigation, comic spread boundaries and find shortcuts
+      - name: Verify navigation, find shortcuts, favorites and annotation fonts
         shell: pwsh
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
@@ -84,6 +84,11 @@ jobs:
           bun tests/issue-1324.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6722.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/favorites-menu.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path "C:\Windows\Fonts\georgiaz.ttf")) { throw "Georgia Bold Italic font missing; issue-6198 cannot be verified" }
+          bun tests/issue-6198.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package NG Windows x64
         shell: pwsh
@@ -201,7 +206,7 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
         run: bun tests/ad-hoc-issue-report.ts --ci
-      - name: Verify navigation, comic spread boundaries and find shortcuts
+      - name: Verify navigation, find shortcuts, favorites and annotation fonts
         shell: pwsh
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
@@ -212,6 +217,11 @@ jobs:
           bun tests/issue-1324.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6722.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/favorites-menu.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path "C:\Windows\Fonts\georgiaz.ttf")) { throw "Georgia Bold Italic font missing; issue-6198 cannot be verified" }
+          bun tests/issue-6198.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package Classic Windows x64
         shell: pwsh

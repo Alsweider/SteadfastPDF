@@ -11,6 +11,7 @@ import {
   getMenuItemId,
   getMenuItemText,
   getPopupMenuHandle,
+  getWindowPid,
   getSubMenu,
   postMessage,
   sendMessage,
@@ -20,8 +21,10 @@ import {
 const WM_COMMAND = 0x0111;
 // the menu bar toolbar posts kMenuBarCmdFirst + <top level menu index> (Menu.cpp)
 const kMenuBarCmdFirst = 50000;
-// index of "F&avorites" in menuDefMenubar
-const kFavoritesMenuIdx = 6;
+// the menu bar has fewer top-level menus than this
+const kMaxMenuBarMenus = 16;
+// where favoritesMenuIds() last found the favorites, -1: not yet
+let gFavoritesMenuIdx = -1;
 // a re-open within 500ms of dismissing the popup is treated as toggle-close
 const kMenuReopenMs = 510;
 
@@ -76,11 +79,28 @@ async function favoritesMenuIds(
     }
     return ids;
   }
-  postMessage(frame, WM_COMMAND, kMenuBarCmdFirst + kFavoritesMenuIdx, 0);
-  const popup = await waitForContextMenu();
+  // the bar's indexes depend on which menus are shown (Edit only for PDFs), so
+  // look in each top-level menu, the last known Favorites index first
   const ids = new Array(names.length).fill(0);
-  collectIds(getPopupMenuHandle(popup), names, ids);
-  await pressKey(frame, VK_ESCAPE, 0);
+  const order = [...new Set([gFavoritesMenuIdx, ...Array.from({ length: kMaxMenuBarMenus }, (_, i) => i)])];
+  for (const idx of order) {
+    if (idx < 0) {
+      continue;
+    }
+    postMessage(frame, WM_COMMAND, kMenuBarCmdFirst + idx, 0);
+    const popup = await waitForContextMenu(1500, getWindowPid(frame));
+    if (!popup) {
+      break;
+    }
+    collectIds(getPopupMenuHandle(popup), names, ids);
+    await pressKey(frame, VK_ESCAPE, 0);
+    if (ids.every((id) => id !== 0)) {
+      gFavoritesMenuIdx = idx;
+      return ids;
+    }
+    ids.fill(0);
+    await Bun.sleep(kMenuReopenMs);
+  }
   return ids;
 }
 
@@ -135,6 +155,7 @@ export async function testit(): Promise<void> {
     if (info.page !== 2) {
       throw new Error(`CmdFavorite went to page ${info.page}, expected 2`);
     }
+    console.log("favorites-menu: PASS distinct and stable IDs, navigation to page 2");
   } finally {
     client.close();
     await killAndWait(proc);
