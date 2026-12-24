@@ -1,0 +1,48 @@
+name: Verify v0.5.1 installed session upgrade
+on:
+  push:
+    branches: ['verify/v0.5.1-session-upgrade']
+    paths: ['.github/workflows/verify-v051-session-upgrade.yml', 'tests/release-session-upgrade.ts', 'tests/windows-release-session-upgrade.ps1']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [Classic, NG]
+    name: Installed session upgrade (${{ matrix.edition }})
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Verify source run and download exact tag package
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITION: ${{ matrix.edition }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $run = gh api repos/Alsweider/SteadfastPDF/actions/runs/51623612821 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $run.head_sha -ne '9a98cb38d69c0df5e10401f277b51277f5727486' -or $run.head_branch -ne 'v0.5.1' -or $run.event -ne 'push' -or $run.conclusion -ne 'success') { throw 'Incorrect tag build or build did not succeed.' }
+          $name = "SteadfastPDF-$env:EDITION-64"
+          $dest = Join-Path $env:RUNNER_TEMP 'candidate'
+          gh run download 51623612821 --repo Alsweider/SteadfastPDF --name $name --dir $dest
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate artifact download failed' }
+          $zip = Join-Path $dest "$name.zip"
+          Get-FileHash -LiteralPath $zip -Algorithm SHA256 | Format-List
+          Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $dest 'package')
+          $exe = Join-Path $dest 'package/SteadfastPDF/SteadfastPDF.exe'
+          if (!(Test-Path -LiteralPath $exe)) { throw 'Candidate executable not found' }
+          "CANDIDATE=$exe" >> $env:GITHUB_ENV
+      - name: Upgrade verified v0.4.0 installation and restore two saved PDFs
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITION: ${{ matrix.edition }}
+        run: |
+          ./tests/windows-release-session-upgrade.ps1 -Edition $env:EDITION -Candidate $env:CANDIDATE
