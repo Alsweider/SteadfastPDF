@@ -1,5 +1,5 @@
 // Shared helpers for print-to-PDF tests (Microsoft Print to PDF + output= path).
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { IS_WIN } from "./host.ts";
@@ -67,26 +67,38 @@ export function writeMultiPagePdf(path: string, labels: string[]): void {
   writeFileSync(path, body + trailer);
 }
 
+// The print spooler may briefly remove the output while replacing it.
+// One stat per sample avoids an existsSync/statSync race. Only ENOENT is
+// transient; other filesystem errors still fail the test.
+function outputSize(path: string): number {
+  try {
+    return statSync(path).size;
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") {
+      return -1;
+    }
+    throw e;
+  }
+}
+
 function waitForFile(path: string, timeoutMs = 15000): boolean {
   const start = Date.now();
   let lastSize = -1;
   let stableReads = 0;
   while (Date.now() - start < timeoutMs) {
-    if (existsSync(path)) {
-      const size = statSync(path).size;
-      if (size > 0 && size === lastSize) {
-        stableReads++;
-        if (stableReads >= 3) {
-          return true;
-        }
-      } else {
-        stableReads = 0;
-        lastSize = size;
+    const size = outputSize(path);
+    if (size > 0 && size === lastSize) {
+      stableReads++;
+      if (stableReads >= 3) {
+        return true;
       }
+    } else {
+      stableReads = 0;
+      lastSize = size;
     }
     Bun.sleepSync(50);
   }
-  return existsSync(path) && statSync(path).size > 0;
+  return outputSize(path) > 0;
 }
 
 export function runPrintToPdf(
