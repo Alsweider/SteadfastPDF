@@ -453,8 +453,9 @@ enum {
     CmdTranslateSelectionTooltip = 647,
     CmdUpgradeInstalled = 648,
     CmdSetMouseMode = 649,
+    CmdSetToolbarMode = 650,
 
-    CmdLast = 649,
+    CmdLast = 650,
     CmdFirstCustom = CmdLast + 100,
 
     // aliases, at the end to not mess ordering

@@ -6894,6 +6894,79 @@ tw:資料夾中的下一個檔案(&N)
 uk:Наступний файл у теці (&E)
 uz:Jilddagi keyi&ngi fayl
 vn:Tệp tiếp theo tro&ng thư mục
+:&Next Mode
+af:Volgende modus
+am:Հաջորդ ռեժիմը
+ar:الوضع التالي
+az:Növbəti rejim
+bg:Следващ режим
+bn:পরবর্তী মোড
+br:Próximo modo
+bs:Sljedeći način rada
+by:Наступны рэжым
+ca:Mode següent
+ca-xv:Mode següent
+cn:下一个模式
+co:Modu seguente
+cy:Modd nesaf
+cz:Další režim
+de:Nächster Modus
+dk:Næste tilstand
+el:Επόμενη λειτουργία
+es:Modo siguiente
+et:Järgmine režiim
+eu:Hurrengo modua
+fa:حالت بعدی
+fi:Seuraava tila
+fo:Næsta støða
+fr:Mode suivant
+fy-nl:Folgjende modus
+ga:An chéad mhód eile
+gl:Seguinte modo
+he:המצב הבא
+hi:अगला मोड
+hr:Sljedeći način rada
+hu:Következő mód
+id:Mode berikutnya
+it:Modalità successiva
+ja:次のモード
+jv:Mode sabanjure
+ka:შემდეგი რეჟიმი
+kr:다음 모드
+ku:دۆخی داهاتوو
+kw:Nessa modh
+lt:Kitas režimas
+lv:Nākamais režīms
+mk:Следен режим
+ml:അടുത്ത മോഡ്
+mm:နောက်မုဒ်
+my:Mod seterusnya
+ne:अर्को मोड
+nl:Volgende modus
+nn:Neste modus
+no:Neste modus
+pa:ਅਗਲਾ ਮੋਡ
+pl:Następny tryb
+pt:Modo seguinte
+ro:Modul următor
+ru:Следующий режим
+sat:ᱛᱟᱭᱚᱢ ᱢᱳᱰ
+si:ඊළඟ ප්‍රකාරය
+sk:Ďalší režim
+sl:Naslednji način
+sn:Maitiro anotevera
+sp-rs:Sledeći režim
+sq:Mënyra tjetër
+sr-rs:Следећи режим
+sv:Nästa läge
+ta:அடுத்த பயன்முறை
+th:โหมดถัดไป
+tl:Susunod na mode
+tr:Sonraki mod
+tw:下一個模式
+uk:Наступний режим
+uz:Keyingi rejim
+vn:Chế độ tiếp theo
 :&Next Page
 af:Volge&nde Bladsy
 am:&Հաջորդ էջ
@@ -66691,6 +66764,79 @@ tw:隱藏
 uk:Приховано
 uz:Yashirin
 vn:Ẩn
+:Hide
+af:Versteek
+am:Թաքցնել
+ar:إخفاء
+az:Gizlət
+bg:Скриване
+bn:লুকান
+br:Ocultar
+bs:Sakrij
+by:Схаваць
+ca:Amaga
+ca-xv:Amaga
+cn:隐藏
+co:Piattà
+cy:Cuddio
+cz:Skrýt
+de:Ausblenden
+dk:Skjul
+el:Απόκρυψη
+es:Ocultar
+et:Peida
+eu:Ezkutatu
+fa:پنهان کردن
+fi:Piilota
+fo:Fjal
+fr:Masquer
+fy-nl:Ferbergje
+ga:Folaigh
+gl:Agochar
+he:הסתר
+hi:छिपाएँ
+hr:Sakrij
+hu:Elrejtés
+id:Sembunyikan
+it:Nascondi
+ja:非表示
+jv:Singidake
+ka:დამალვა
+kr:숨기기
+ku:شاردنەوە
+kw:Kudha
+lt:Slėpti
+lv:Paslēpt
+mk:Скриј
+ml:മറയ്ക്കുക
+mm:ဖျောက်ပါ
+my:Sembunyikan
+ne:लुकाउनुहोस्
+nl:Verbergen
+nn:Gøym
+no:Skjul
+pa:ਲੁਕਾਓ
+pl:Ukryj
+pt:Ocultar
+ro:Ascunde
+ru:Скрыть
+sat:ᱩᱠᱩ ᱢᱮ
+si:සඟවන්න
+sk:Skryť
+sl:Skrij
+sn:Viga
+sp-rs:Sakrij
+sq:Fshih
+sr-rs:Сакриј
+sv:Dölj
+ta:மறை
+th:ซ่อน
+tl:Itago
+tr:Gizle
+tw:隱藏
+uk:Приховати
+uz:Yashir
+vn:Ẩn
 :Hide &Options
 af:Versteek &Opsies
 am:Թաքցնել &ընտրանքները
@@ -112601,6 +112747,79 @@ it:Imposta colore scheda
 nl:Instellen Tabblad Kleur
 pl:Ustaw kolor karty
 sk:Nastaviť farbu karty
+:Set Toolbar Mode
+af:Stel nutsbalkmodus in
+am:Սահմանել գործիքագոտու ռեժիմը
+ar:تعيين وضع شريط الأدوات
+az:Alətlər paneli rejimini təyin et
+bg:Задаване на режим на лентата с инструменти
+bn:টুলবারের মোড নির্ধারণ করুন
+br:Definir modo da barra de ferramentas
+bs:Postavi način rada trake s alatima
+by:Задаць рэжым панэлі інструментаў
+ca:Defineix el mode de la barra d'eines
+ca-xv:Establix el mode de la barra d'eines
+cn:设置工具栏模式
+co:Impostà u modu di a barra d'attrezzi
+cy:Gosod modd y bar offer
+cz:Nastavit režim panelu nástrojů
+de:Modus der Werkzeugleiste festlegen
+dk:Indstil værktøjslinjens tilstand
+el:Ορισμός λειτουργίας γραμμής εργαλείων
+es:Establecer modo de la barra de herramientas
+et:Määra tööriistariba režiim
+eu:Ezarri tresna-barraren modua
+fa:تنظیم حالت نوار ابزار
+fi:Aseta työkalupalkin tila
+fo:Set støðu á amboðslista
+fr:Définir le mode de la barre d’outils
+fy-nl:Arkbalkemodus ynstelle
+ga:Socraigh mód an bharra uirlisí
+gl:Definir o modo da barra de ferramentas
+he:הגדרת מצב סרגל הכלים
+hi:टूलबार मोड निर्धारित करें
+hr:Postavi način rada alatne trake
+hu:Eszköztár módjának beállítása
+id:Atur mode bilah alat
+it:Imposta la modalità della barra degli strumenti
+ja:ツールバーのモードを設定
+jv:Setel mode bilah piranti
+ka:ხელსაწყოთა ზოლის რეჟიმის დაყენება
+kr:도구 모음 모드 설정
+ku:دانانی دۆخی شریتی ئامرازەکان
+kw:Settya modh an barr ostalow
+lt:Nustatyti įrankių juostos režimą
+lv:Iestatīt rīkjoslas režīmu
+mk:Постави режим на лентата со алатки
+ml:ടൂൾബാർ മോഡ് ക്രമീകരിക്കുക
+mm:ကိရိယာဘားမုဒ် သတ်မှတ်ပါ
+my:Tetapkan mod bar alat
+ne:टुलबार मोड सेट गर्नुहोस्
+nl:Werkbalkmodus instellen
+nn:Set modus for verktøylinja
+no:Angi verktøylinjemodus
+pa:ਟੂਲਬਾਰ ਮੋਡ ਸੈੱਟ ਕਰੋ
+pl:Ustaw tryb paska narzędzi
+pt:Definir o modo da barra de ferramentas
+ro:Setează modul barei de instrumente
+ru:Установить режим панели инструментов
+sat:ᱴᱩᱞᱵᱟᱨ ᱢᱳᱰ ᱥᱮᱴ ᱢᱮ
+si:මෙවලම් තීරු ප්‍රකාරය සකසන්න
+sk:Nastaviť režim panela nástrojov
+sl:Nastavi način orodne vrstice
+sn:Gadza maitiro ebhawa yezvishandiso
+sp-rs:Postavi režim trake sa alatkama
+sq:Cakto mënyrën e shiritit të veglave
+sr-rs:Постави режим траке са алаткама
+sv:Ställ in verktygsfältets läge
+ta:கருவிப்பட்டைப் பயன்முறையை அமை
+th:ตั้งค่าโหมดแถบเครื่องมือ
+tl:Itakda ang mode ng hanay ng mga kasangkapan
+tr:Araç çubuğu modunu ayarla
+tw:設定工具列模式
+uk:Задати режим панелі інструментів
+uz:Asboblar paneli rejimini sozlash
+vn:Đặt chế độ thanh công cụ
 :Set inverse search command line
 af:Stel omgekeerde soekbevel-lyn in
 am:Սահմանել հակադարձ որոնման հրամանի տողը
@@ -113255,6 +113474,79 @@ tw:顯示註解(&W)
 uk:Показати коментар (&W)
 uz:Izohni ko'&rsatish
 vn:Hiển thị &bình luận
+:Show
+af:Wys
+am:Ցուցադրել
+ar:إظهار
+az:Göstər
+bg:Показване
+bn:দেখান
+br:Mostrar
+bs:Prikaži
+by:Паказаць
+ca:Mostra
+ca-xv:Mostra
+cn:显示
+co:Mustrà
+cy:Dangos
+cz:Zobrazit
+de:Anzeigen
+dk:Vis
+el:Εμφάνιση
+es:Mostrar
+et:Kuva
+eu:Erakutsi
+fa:نمایش
+fi:Näytä
+fo:Vís
+fr:Afficher
+fy-nl:Toan
+ga:Taispeáin
+gl:Amosar
+he:הצג
+hi:दिखाएँ
+hr:Prikaži
+hu:Megjelenítés
+id:Tampilkan
+it:Mostra
+ja:表示
+jv:Tampilake
+ka:ჩვენება
+kr:표시
+ku:پیشاندان
+kw:Diskwedhes
+lt:Rodyti
+lv:Rādīt
+mk:Прикажи
+ml:കാണിക്കുക
+mm:ပြပါ
+my:Tunjukkan
+ne:देखाउनुहोस्
+nl:Weergeven
+nn:Vis
+no:Vis
+pa:ਦਿਖਾਓ
+pl:Pokaż
+pt:Mostrar
+ro:Afișează
+ru:Показать
+sat:ᱩᱫᱩᱜ ᱢᱮ
+si:පෙන්වන්න
+sk:Zobraziť
+sl:Pokaži
+sn:Ratidza
+sp-rs:Prikaži
+sq:Shfaq
+sr-rs:Прикажи
+sv:Visa
+ta:காட்டு
+th:แสดง
+tl:Ipakita
+tr:Göster
+tw:顯示
+uk:Показати
+uz:Ko‘rsat
+vn:Hiện
 :Show &Bookmarks
 am:Ցուցադրել &Էջանիշերը
 ar:اظهار &قوائم العناوين
@@ -131649,6 +131941,79 @@ tw:工具列按鈕:
 uk:Кнопки панелі інструментів:
 uz:Asboblar paneli tugmalari:
 vn:Các nút trên thanh công cụ:
+:Toolbar: %s
+af:Nutsbalk: %s
+am:Գործիքագոտի: %s
+ar:شريط الأدوات: %s
+az:Alətlər paneli: %s
+bg:Лента с инструменти: %s
+bn:টুলবার: %s
+br:Barra de Ferramentas: %s
+bs:Traka sa alatima: %s
+by:Панэль інструментаў: %s
+ca:Barra d'eines: %s
+ca-xv:Barra d'eines: %s
+cn:工具栏:%s
+co:Barra d'attrezzi: %s
+cy:Bar Offer: %s
+cz:Panel nástrojů: %s
+de:Werkzeugleiste: %s
+dk:Værktøjslinje: %s
+el:Γραμμή εργαλείων: %s
+es:Barra de herramientas: %s
+et:Tööriistariba: %s
+eu:Tresna-barra: %s
+fa:نوار ابزار: %s
+fi:Työkalupalkki: %s
+fo:Amboðslisti: %s
+fr:Barre d’outils : %s
+fy-nl:Arkbalke: %s
+ga:Barra Uirlisí: %s
+gl:Barra de ferramentas: %s
+he:סרגל כלים: %s
+hi:टूलबार: %s
+hr:Alatna traka: %s
+hu:Eszköztár: %s
+id:Bilah Alat: %s
+it:Barra degli strumenti: %s
+ja:ツールバー：%s
+jv:Bilah Piranti: %s
+ka:ხელსაწყოთა ზოლი: %s
+kr:도구 모음: %s
+ku:شریتی ئامرازەکان: %s
+kw:Barr Ostalow: %s
+lt:Įrankių juosta: %s
+lv:Rīkjosla: %s
+mk:Лента со алатки: %s
+ml:ടൂൾബാർ: %s
+mm:ကိရိယာဘား: %s
+my:Bar Alat: %s
+ne:टुलबार: %s
+nl:Werkbalk: %s
+nn:Verktøylinje: %s
+no:Verktøylinje: %s
+pa:ਟੂਲਬਾਰ: %s
+pl:Pasek narzędzi: %s
+pt:Barra de ferramentas: %s
+ro:Bară de instrumente: %s
+ru:Панель инструментов: %s
+sat:ᱴᱩᱞᱵᱟᱨ: %s
+si:මෙවලම් තීරුව: %s
+sk:Panel nástrojov: %s
+sl:Orodna vrstica: %s
+sn:Bhawa yeZvishandiso: %s
+sp-rs:Traka sa alatkama: %s
+sq:Shiriti i veglave: %s
+sr-rs:Трака са алаткама: %s
+sv:Verktygsfält: %s
+ta:கருவிப்பட்டை: %s
+th:แถบเครื่องมือ: %s
+tl:Hanay ng mga kasangkapan: %s
+tr:Araç Çubuğu: %s
+tw:工具列：%s
+uk:Панель інструментів: %s
+uz:Asboblar paneli: %s
+vn:Thanh công cụ: %s
 :Top center
 af:Bo-middel
 am:Վերևի կենտրոն
