@@ -96,8 +96,10 @@ ${tabState(a, 3)}${tabState(b, 7)}    ]
     await client.waitForSessionRestored(30000);
     await expectPage(client, b, 7);
     const selected = await client.selectTab();
-    assert.equal(selected.count, 2, `${name}: ${label}: expected two restored tabs`);
-    await client.selectTab(0);
+    // The Home tab occupies index 0 in both editions. The two restored PDFs
+    // must occupy indices 1 and 2, with the originally active PDF at index 2.
+    assert.deepEqual(selected, { idx: 2, count: 3 }, `${name}: ${label}: expected Home and exactly two restored documents`);
+    await client.selectTab(1);
     await expectPage(client, a, 3);
     const migrated = readFileSync(path, "utf8");
     assert(new RegExp(`^MouseMode = ${mouse}\\s*$`, "m").test(migrated), `${label}: mouse preference not migrated`);
