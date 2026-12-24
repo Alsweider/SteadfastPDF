@@ -5,7 +5,7 @@
 // webview render fast; watch the app window to see it render. Needs a PDF path.
 //   bun tests/ai-chat-replay.ts --no-build "C:\\path\\doc.pdf"
 import { ControlCommand, withControlledSumatra } from "./control";
-import { EXE, runStandalone } from "./util";
+import { EXE, runStandalone, writeAppdata } from "./util";
 
 const PDF =
   process.argv.slice(2).filter((a) => a !== "--no-build")[0] ??
@@ -43,7 +43,7 @@ export async function testit(): Promise<void> {
       // keep the window up briefly so the render can be observed
       await sleep(3000);
     },
-    [PDF],
+    ["-appdata", writeAppdata("ai-replay-opt-in", "EnableAI = true\n"), PDF],
   );
   console.log("ai-chat-replay: OK");
 }

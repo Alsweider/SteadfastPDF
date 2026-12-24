@@ -24,7 +24,7 @@ export async function testit(): Promise<void> {
   try {
     const configured = writeAppdata(
       "custom-ai-translate",
-      `CustomAI [\n BaseURL = ${baseUrl}\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n Model = fixture-model\n]\n`,
+      `EnableAI = true\nCustomAI [\n BaseURL = ${baseUrl}\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n Model = fixture-model\n]\n`,
     );
     await withControlledSumatra(
       EXE,
@@ -48,7 +48,7 @@ export async function testit(): Promise<void> {
 
     const noKey = writeAppdata(
       "custom-ai-translate-no-key",
-      `CustomAI [\n BaseURL = ${baseUrl}\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n Model = fixture-model\n]\n`,
+      `EnableAI = true\nCustomAI [\n BaseURL = ${baseUrl}\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n Model = fixture-model\n]\n`,
     );
     await withControlledSumatra(
       EXE,
@@ -62,7 +62,7 @@ export async function testit(): Promise<void> {
 
     const noModel = writeAppdata(
       "custom-ai-translate-no-model",
-      `CustomAI [\n BaseURL = ${baseUrl}\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n]\n`,
+      `EnableAI = true\nCustomAI [\n BaseURL = ${baseUrl}\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n]\n`,
     );
     await withControlledSumatra(
       EXE,

@@ -86,6 +86,7 @@ struct CustomizeToolbarModel {
     Vec<int> toolbar;
     int availSel = -1;
     int toolbarSel = -1;
+    int hiddenAIIndex = -1;
 };
 TempStr ToolbarItemTitleTemp(int id);
 const char* ToolbarItemIcon(int id);

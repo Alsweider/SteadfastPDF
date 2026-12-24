@@ -112,6 +112,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/mouse-mode.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/ai-opt-in.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/custom-ai-translate.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/translate-tooltip.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/session-migration-restore.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/end-session-saves.ts -ng --no-build
@@ -279,6 +285,12 @@ jobs:
           bun tests/mouse-mode.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6464.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/ai-opt-in.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/custom-ai-translate.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/translate-tooltip.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/session-migration-restore.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -355,7 +355,10 @@ void UpdateFixedPageScrollbarsVisibility() {
 
 // ng: AppSettings.cpp is built without MainWindow (its NG_HAS_UI blocks), so
 // the window half of orig's ApplySettingsToOpenWindows() is here
-void ApplySettingsToWindowsUi() {
+void ApplySettingsToWindowsUi(bool optionalFeaturesChanged) {
+    if (optionalFeaturesChanged) {
+        ApplyOptionalFeaturePrivacyToWindows();
+    }
     // keys are bound once at startup; Shortcuts may have changed. Before the
     // menus are rebuilt, so they show the new shortcuts
     AppShellRebindKeys();
@@ -6262,7 +6265,7 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
     if (cmd != nullptr) {
         cmdId = cmd->origId;
     }
-    if (ToggleCmdIsNoOp(win, cmd, cmdId)) {
+    if (!OptionalFeatureCommandAllowed(cmdId) || ToggleCmdIsNoOp(win, cmd, cmdId)) {
         return;
     }
     // a favorite in the Favorites menu carries its file path and page as args

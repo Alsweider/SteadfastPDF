@@ -2,6 +2,7 @@ struct AIChatTabState;
 
 AIChatProvider* GetCustomAIProvider();
 bool AIChatStartAPI(MainWindow* win, Str input, Str model);
+void CancelActiveAIAPIRequests();
 struct AIChatAPIRequest;
 AIChatAPIRequest* AIChatNewAPIRequestSync(Str message, Str& error);
 bool AIChatRunAPIRequestSync(AIChatAPIRequest* request, Str& text, Str& error);

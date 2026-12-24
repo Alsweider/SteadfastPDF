@@ -1,3 +1,4 @@
+// Requires the user to explicitly enable AI features in the reader settings.
 // Ad-hoc selection translation test for Grok Build / Claude Code / OpenAI Codex / Antigravity.
 //
 // Exercises the C++ translation path via -dbg-control TestSelectionTranslate.

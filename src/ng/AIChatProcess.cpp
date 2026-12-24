@@ -10,6 +10,8 @@
 
 #include "AIChatTypes.h"
 #include "AIChatCommon.h"
+#include "Settings.h"
+#include "AppSettings.h"
 
 #if OS_POSIX && !OS_WASM
 #include <errno.h>
@@ -399,13 +401,17 @@ bool AIChatRunCapture(Str cmdLine, int timeoutMs, str::Builder& out) {
 }
 
 // ng: AIChatCommon.cpp's Windows loop with poll() in place of PeekNamedPipe
-bool AIChatReadUntilExit(void* hReadPipe, void* hProcess, int timeoutMs, str::Builder& out) {
+bool AIChatReadUntilExit(void* hReadPipe, void* hProcess, int timeoutMs, str::Builder& out, int policyGeneration) {
     int fd = hReadPipe ? *(int*)hReadPipe : -1;
     u64 deadline = GetTickCount64() + (u64)timeoutMs;
     bool exited = false;
     bool eof = fd < 0;
     bool ok = true;
     for (;;) {
+        if (policyGeneration >= 0 && (!SettingsAIEnabled() || policyGeneration != SettingsAIPolicyGeneration())) {
+            ok = false;
+            break;
+        }
         if (!eof) {
             struct pollfd pfd{};
             pfd.fd = fd;
@@ -471,7 +477,7 @@ bool AIChatRunCapture(Str, int, str::Builder&) {
     return false;
 }
 
-bool AIChatReadUntilExit(void*, void*, int, str::Builder&) {
+bool AIChatReadUntilExit(void*, void*, int, str::Builder&, int) {
     return true;
 }
 

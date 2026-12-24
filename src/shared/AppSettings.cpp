@@ -39,6 +39,7 @@
 #include "SumatraPDF.h"
 #if !defined(SUMATRA_NG)
 #include "AIChatTypes.h"
+#include "AIChatPanel.h"
 #include "WindowTab.h"
 #include "MainWindow.h"
 #include "DisplayModel.h"
@@ -83,7 +84,7 @@ void ReloadSettingsUpdateWindows();
 #if defined(SUMATRA_NG)
 void HomePageInvalidateLayoutCache();
 int CmdIdFromVirtualZoom(float virtualZoom); // Menu.h
-void ApplySettingsToWindowsUi();
+void ApplySettingsToWindowsUi(bool optionalFeaturesChanged);
 #endif
 
 // workaround for OnMenuExit
@@ -504,8 +505,59 @@ static void CreateCustomShortcuts() {
     }
 }
 
+static AtomicBool gAIEnabled = {};
+static AtomicInt gAIPolicyGeneration = {};
+static AtomicBool gOnlineTranslationEnabled = {};
+
+bool SettingsAIEnabled() {
+    return AtomicBoolGet(&gAIEnabled);
+}
+int SettingsAIPolicyGeneration() {
+    return AtomicIntGet(&gAIPolicyGeneration);
+}
+bool SettingsOnlineTranslationEnabled() {
+    return AtomicBoolGet(&gOnlineTranslationEnabled);
+}
+
+bool OptionalFeatureCommandAllowed(int cmdId) {
+    if (CustomCommand* custom = FindCustomCommand(cmdId)) cmdId = custom->origId;
+    switch (cmdId) {
+        case CmdToggleAIChat:
+        case CmdAIChatWithClaudeCode:
+        case CmdAIChatWithGrokBuild:
+        case CmdAIChatWithOpenAICodex:
+        case CmdAIChatWithAntiGravity:
+        case CmdAIChatWithCustomAPI:
+        case CmdTranslateSelectionWithGrokBuild:
+        case CmdTranslateSelectionWithClaudeCode:
+        case CmdTranslateSelectionWithOpenAICodex:
+        case CmdTranslateSelectionWithAntiGravity:
+            return SettingsAIEnabled() && HasPermission(Perm::AIChat | Perm::InternetAccess | Perm::DiskAccess);
+        case CmdTranslateSelectionWithGoogle:
+        case CmdTranslateSelectionWithDeepL:
+            return SettingsOnlineTranslationEnabled() && HasPermission(Perm::InternetAccess);
+        case CmdTranslateSelection:
+        case CmdTranslateSelectionTooltip:
+            return OptionalFeatureCommandAllowed(CmdAIChatWithClaudeCode) ||
+                   OptionalFeatureCommandAllowed(CmdTranslateSelectionWithGoogle);
+        default:
+            return true;
+    }
+}
+
 /* Caller needs to CleanUpSettings() */
 void ApplySettingsToOpenWindows() {
+    bool ai = gSettings && gSettings->enableAI;
+    bool onlineTranslation = gSettings && gSettings->enableOnlineTranslation;
+    bool aiChanged = ai != SettingsAIEnabled();
+    bool optionalFeaturesChanged = aiChanged || onlineTranslation != SettingsOnlineTranslationEnabled();
+    if (aiChanged) AtomicIntInc(&gAIPolicyGeneration);
+    AtomicBoolSet(&gAIEnabled, ai);
+    AtomicBoolSet(&gOnlineTranslationEnabled, onlineTranslation);
+    if (optionalFeaturesChanged) {
+        FreeAcceleratorTables();
+        CreateSumatraAcceleratorTable();
+    }
     if (gSettings) {
         setMinMax(gSettings->saveMemory, 0, 100);
         AtomicIntSet(&gSaveMemory, gSettings->saveMemory);
@@ -514,6 +566,9 @@ void ApplySettingsToOpenWindows() {
     ConfigureSaveSessionTimer();
 #endif
 #if !defined(SUMATRA_NG)
+    if (optionalFeaturesChanged) {
+        ApplyOptionalFeaturePrivacyToWindows();
+    }
     for (MainWindow* win : gWindows) {
         // WindowMargin / PageSpacing are copied into DisplayModel at SetUiDpi;
         // pick up the reloaded prefs before the relayout below (issue #6018)
@@ -539,7 +594,7 @@ void ApplySettingsToOpenWindows() {
         win->RedrawAll(true);
     }
 #else
-    ApplySettingsToWindowsUi();
+    ApplySettingsToWindowsUi(optionalFeaturesChanged);
 #endif
     ReRegisterGlobalHotkeys();
 }
@@ -1110,6 +1165,27 @@ static bool MigrateLegacyMouseModeSetting(Str prefsData) {
     return migrate;
 }
 
+// Older profiles may contain inherited automatic approval defaults. The new
+// master switch requires fresh consent; do not silently restore unsafe bypass
+// flags when somebody first enables AI after upgrading.
+static bool MigrateAIOptInSettings(Str prefsData) {
+    if (len(prefsData) == 0) return false;
+    SquareTreeNode* root = ParseSquareTree(prefsData);
+    if (!root) return false;
+    bool legacy = str::IsNull(root->GetValue(StrL("EnableAI")));
+    delete root;
+    if (!legacy) return false;
+    bool changed = gSettings->claudeCode.skipPermissions || gSettings->grokBuild.alwaysApprove ||
+                   gSettings->codexBuild.skipSandbox || gSettings->antiGravity.autoApprove ||
+                   gSettings->customAI.includeCurrentPage;
+    gSettings->claudeCode.skipPermissions = false;
+    gSettings->grokBuild.alwaysApprove = false;
+    gSettings->codexBuild.skipSandbox = false;
+    gSettings->antiGravity.autoApprove = false;
+    gSettings->customAI.includeCurrentPage = false;
+    return changed;
+}
+
 bool LoadSettings() {
     RegisterSettingsProfileUse();
     ReportIf(gSettings);
@@ -1128,6 +1204,7 @@ bool LoadSettings() {
         gprefs = gSettings;
         settingsMigrated = MigrateDocumentColorsFollowThemeSetting(prefsData);
         settingsMigrated |= MigrateLegacyMouseModeSetting(prefsData);
+        settingsMigrated |= MigrateAIOptInSettings(prefsData);
         settingsMigrated |= MigrateToolbarSettings(prefsData);
         settingsMigrated |= MigrateLegacyFileTime(&gSettings->timeOfLastUpdateCheck);
         RememberLastSavedPrefs(prefsData);
@@ -1860,6 +1937,17 @@ static void CollectSettingFieldsInStruct(Vec<SettingField>& out, const StructInf
         }
         int offset = baseOffset + (int)field.offset;
         TempStr path = len(prefix) > 0 ? fmt("%s.%s", prefix, fname) : str::DupTemp(fname);
+        if (!SettingsAIEnabled() && len(prefix) == 0 &&
+            (str::Eq(fname, StrL("ClaudeCode")) || str::Eq(fname, StrL("GrokBuild")) ||
+             str::Eq(fname, StrL("CodexBuild")) || str::Eq(fname, StrL("AntiGravity")) ||
+             str::Eq(fname, StrL("CustomAI")) || str::Eq(fname, StrL("AIChat")) ||
+             str::Eq(fname, StrL("TranslateClaudeModel")))) {
+            continue;
+        }
+        if (!SettingsAIEnabled() && !SettingsOnlineTranslationEnabled() && len(prefix) == 0 &&
+            str::Eq(fname, StrL("TranslateToLang"))) {
+            continue;
+        }
         switch (field.type) {
             case SettingType::Struct:
                 CollectSettingFieldsInStruct(out, (const StructInfo*)field.value, offset, path);
@@ -1929,6 +2017,9 @@ static bool FindSettingInStruct(const StructInfo* info, u8* base, Str prefix, St
 
 // Case-insensitive leaf or dotted path (e.g. "SelectionToolbar", "Fullscreen.ShowMenubar").
 bool* FindSettingsBoolSetting(Str name) {
+    // These permissions are intentionally granted in Settings, not via a
+    // generic boolean toggle command or shortcut.
+    if (str::EqI(name, StrL("EnableAI")) || str::EqI(name, StrL("EnableOnlineTranslation"))) return nullptr;
     if (!gSettings || len(name) == 0) {
         return nullptr;
     }

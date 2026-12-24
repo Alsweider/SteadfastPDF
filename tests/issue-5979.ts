@@ -21,7 +21,7 @@ export async function testit(): Promise<void> {
   }
   const dir = writeAppdata(
     "issue-5979",
-    "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\nShowToc = true\nSearchUIFloating = true\n",
+    "EnableAI = true\nUiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\nShowToc = true\nSearchUIFloating = true\n",
   );
 
   const home = await launchControlled(["-appdata", dir]);

@@ -581,6 +581,9 @@ CommandVisibility GetCommandVisibility(int cmdId, const AppCommandCtx& ctx, Comm
 
     CustomCommand* cmd = FindCustomCommand(cmdId);
     int origCmdId = cmd ? cmd->origId : 0;
+    if (!OptionalFeatureCommandAllowed(origCmdId ? origCmdId : cmdId)) {
+        return CommandVisibility::Hide;
+    }
     if (origCmdId == CmdSetTheme) {
         if (surface == CommandSurface::Palette) {
             return CommandVisibility::Hide;

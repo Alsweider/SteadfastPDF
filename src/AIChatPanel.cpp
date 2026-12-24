@@ -436,6 +436,10 @@ static void AIChatReadThread(AIChatReadThreadCtx* ctx) {
 // provider parser while capturing the emitted text/errors. Same provider code
 // the panel uses, so it exercises the real path.
 bool RunAIChatSync(AIChatBackend backend, Str filePath, Str message, Str& outText, Str& outErr) {
+    if (!IsAIChatAllowed()) {
+        outErr = str::Dup(Tr("AI features are disabled."));
+        return false;
+    }
     if (backend == AIChatBackend::CustomAPI) return AIChatRunAPISync(message, outText, outErr);
     AIChatProvider* p = GetAIChatProvider((int)backend);
     if (!p) {
@@ -540,6 +544,7 @@ bool RunAIChatSync(AIChatBackend backend, Str filePath, Str message, Str& outTex
 // --- Sending a message ---
 
 static void SendAIChatMessage(MainWindow* win) {
+    if (!IsAIChatAllowed()) return;
     AIChatProvider* p = CurrentProvider(win);
     if (!p || !win->aiChatInput) {
         return;
@@ -1104,8 +1109,8 @@ void OnAIChatToggle(MainWindow* win, int providerId) {
         return;
     }
     if (!win->hwndAiChatBox) {
-        logf("OnAIChatToggle: win->hwndAiChatBox is null\n");
-        return;
+        CreateAIChatPanel(win);
+        if (!win->hwndAiChatBox) return;
     }
     WindowTab* tab = win->CurrentTab();
     if (!tab) {

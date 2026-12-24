@@ -105,7 +105,7 @@ void UpdateDocumentColors() {}
 
 void UpdateFixedPageScrollbarsVisibility() {}
 
-void ApplySettingsToWindowsUi() {}
+void ApplySettingsToWindowsUi(bool) {}
 
 void ReloadSettingsUpdateWindows() {}
 

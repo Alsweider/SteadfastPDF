@@ -79,6 +79,7 @@ void RegisterGlobalHotkeys(HWND hwnd) {
 
     int idx = 0;
     for (Shortcut* sc : *gSettings->shortcuts) {
+        if (!OptionalFeatureCommandAllowed(sc->cmdId > 0 ? sc->cmdId : GetCommandIdByName(sc->cmd))) continue;
         if (str::IsEmptyOrWhiteSpace(sc->key)) {
             continue;
         }

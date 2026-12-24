@@ -14136,6 +14136,79 @@ tw:AI 功能已被管理員停用。
 uk:Функції ШІ вимкнено адміністратором.
 uz:AI funksiyalari administrator tomonidan o'chirib qo'yilgan.
 vn:Các tính năng AI đã bị quản trị viên tắt.
+:AI features are disabled.
+af:KI-funksies is gedeaktiveer.
+am:ԱԲ գործառույթներն անջատված են։
+ar:ميزات الذكاء الاصطناعي معطلة.
+az:Süni intellekt funksiyaları deaktivdir.
+bg:Функциите с ИИ са изключени.
+bn:কৃত্রিম বুদ্ধিমত্তার সুবিধাগুলি বন্ধ রয়েছে।
+br:Os recursos de IA estão desativados.
+bs:Funkcije umjetne inteligencije su isključene.
+by:Функцыі ШІ выключаны.
+ca:Les funcions d’IA estan desactivades.
+ca-xv:Les funcions d’IA estan desactivades.
+cn:人工智能功能已禁用。
+co:E funzioni IA sò disattivate.
+cy:Mae nodweddion DA wedi’u hanalluogi.
+cz:Funkce AI jsou vypnuté.
+de:KI-Funktionen sind deaktiviert.
+dk:AI-funktioner er deaktiveret.
+el:Οι λειτουργίες ΤΝ είναι απενεργοποιημένες.
+es:Las funciones de IA están desactivadas.
+et:Tehisintellekti funktsioonid on keelatud.
+eu:AA funtzioak desgaituta daude.
+fa:قابلیت‌های هوش مصنوعی غیرفعال هستند.
+fi:Tekoälytoiminnot on poistettu käytöstä.
+fo:KI-funkur eru óvirknar.
+fr:Les fonctions d’IA sont désactivées.
+fy-nl:KI-funksjes binne útskeakele.
+ga:Tá gnéithe IS díchumasaithe.
+gl:As funcións de IA están desactivadas.
+he:תכונות הבינה המלאכותית מושבתות.
+hi:कृत्रिम बुद्धिमत्ता की सुविधाएँ बंद हैं।
+hr:Funkcije umjetne inteligencije su isključene.
+hu:Az MI-funkciók le vannak tiltva.
+id:Fitur AI dinonaktifkan.
+it:Le funzioni IA sono disattivate.
+ja:AI 機能は無効です。
+jv:Fitur AI dipateni.
+ka:AI ფუნქციები გამორთულია.
+kr:AI 기능이 비활성화되어 있습니다.
+ku:تایبەتمەندییەکانی زیرەکی دەستکرد ناچالاکن.
+kw:An nasyow AI yw digallosegys.
+lt:DI funkcijos išjungtos.
+lv:MI funkcijas ir atspējotas.
+mk:Функциите со ВИ се исклучени.
+ml:AI സവിശേഷതകൾ പ്രവർത്തനരഹിതമാണ്.
+mm:AI လုပ်ဆောင်ချက်များကို ပိတ်ထားသည်။
+my:Ciri AI dinyahdayakan.
+ne:AI सुविधाहरू असक्षम छन्।
+nl:AI-functies zijn uitgeschakeld.
+nn:KI-funksjonar er slått av.
+no:KI-funksjoner er deaktivert.
+pa:AI ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਬੰਦ ਹਨ।
+pl:Funkcje SI są wyłączone.
+pt:As funcionalidades de IA estão desativadas.
+ro:Funcțiile IA sunt dezactivate.
+ru:Функции ИИ отключены.
+sat:AI ᱥᱩᱵᱷᱤᱫᱷᱟ ᱵᱚᱱᱫᱚ ᱜᱮᱭᱟ᱾
+si:AI විශේෂාංග අක්‍රීය කර ඇත.
+sk:Funkcie AI sú vypnuté.
+sl:Funkcije umetne inteligence so onemogočene.
+sn:Mabasa eAI akadzimwa.
+sp-rs:Funkcije veštačke inteligencije su isključene.
+sq:Veçoritë e IA-së janë çaktivizuar.
+sr-rs:Функције вештачке интелигенције су искључене.
+sv:AI-funktioner är inaktiverade.
+ta:AI அம்சங்கள் முடக்கப்பட்டுள்ளன.
+th:ฟีเจอร์ AI ถูกปิดใช้งาน
+tl:Naka-disable ang mga tampok ng AI.
+tr:Yapay zekâ özellikleri devre dışı.
+tw:人工智慧功能已停用。
+uk:Функції ШІ вимкнено.
+uz:Sun’iy intellekt funksiyalari o‘chirilgan.
+vn:Các tính năng AI đã tắt.
 :Abort installation
 af:Kanselleer installasie
 am:Ընդհատել տեղադրումը
@@ -17778,6 +17851,79 @@ tw:所有支援的文件
 uk:Всі документи, що підтримуються
 uz:Hamma qo'llanadigan hujjatlar
 vn:Tất cả các định dạng được hỗ trợ
+:Allow online translation (Google and DeepL)
+af:Laat aanlyn vertaling toe (Google en DeepL)
+am:Թույլատրել առցանց թարգմանությունը (Google և DeepL)
+ar:السماح بالترجمة عبر الإنترنت (Google وDeepL)
+az:Onlayn tərcüməyə icazə ver (Google və DeepL)
+bg:Разрешаване на онлайн превод (Google и DeepL)
+bn:অনলাইন অনুবাদের অনুমতি দিন (Google ও DeepL)
+br:Permitir tradução online (Google e DeepL)
+bs:Dopusti mrežno prevođenje (Google i DeepL)
+by:Дазволіць анлайн-пераклад (Google і DeepL)
+ca:Permet la traducció en línia (Google i DeepL)
+ca-xv:Permet la traducció en línia (Google i DeepL)
+cn:允许在线翻译（Google 和 DeepL）
+co:Auturizà a traduzzione in linea (Google è DeepL)
+cy:Caniatáu cyfieithu ar-lein (Google a DeepL)
+cz:Povolit online překlad (Google a DeepL)
+de:Online-Übersetzung erlauben (Google und DeepL)
+dk:Tillad onlineoversættelse (Google og DeepL)
+el:Να επιτρέπεται η διαδικτυακή μετάφραση (Google και DeepL)
+es:Permitir traducción en línea (Google y DeepL)
+et:Luba veebitõlge (Google ja DeepL)
+eu:Baimendu lineako itzulpena (Google eta DeepL)
+fa:اجازهٔ ترجمهٔ آنلاین (Google و DeepL)
+fi:Salli verkkokäännös (Google ja DeepL)
+fo:Loyv týðing á netinum (Google og DeepL)
+fr:Autoriser la traduction en ligne (Google et DeepL)
+fy-nl:Online oersetting tastean (Google en DeepL)
+ga:Ceadaigh aistriúchán ar líne (Google agus DeepL)
+gl:Permitir a tradución en liña (Google e DeepL)
+he:מתן אפשרות לתרגום מקוון (Google ו־DeepL)
+hi:ऑनलाइन अनुवाद की अनुमति दें (Google और DeepL)
+hr:Dopusti mrežno prevođenje (Google i DeepL)
+hu:Online fordítás engedélyezése (Google és DeepL)
+id:Izinkan terjemahan daring (Google dan DeepL)
+it:Consenti traduzione online (Google e DeepL)
+ja:オンライン翻訳を許可する（Google と DeepL）
+jv:Idini terjemahan daring (Google lan DeepL)
+ka:ონლაინ თარგმნის დაშვება (Google და DeepL)
+kr:온라인 번역 허용 (Google 및 DeepL)
+ku:ڕێگەدان بە وەرگێڕانی ئۆنلاین (Google و DeepL)
+kw:Gasa treylyans warlinen (Google ha DeepL)
+lt:Leisti vertimą internetu (Google ir DeepL)
+lv:Atļaut tulkošanu tiešsaistē (Google un DeepL)
+mk:Дозволи онлајн превод (Google и DeepL)
+ml:ഓൺലൈൻ വിവർത്തനം അനുവദിക്കുക (Google, DeepL)
+mm:အွန်လိုင်း ဘာသာပြန်ခြင်းကို ခွင့်ပြုရန် (Google နှင့် DeepL)
+my:Benarkan terjemahan dalam talian (Google dan DeepL)
+ne:अनलाइन अनुवादलाई अनुमति दिनुहोस् (Google र DeepL)
+nl:Online vertaling toestaan (Google en DeepL)
+nn:Tillat omsetjing på nett (Google og DeepL)
+no:Tillat oversettelse på nett (Google og DeepL)
+pa:ਔਨਲਾਈਨ ਅਨੁਵਾਦ ਦੀ ਆਗਿਆ ਦਿਓ (Google ਅਤੇ DeepL)
+pl:Zezwalaj na tłumaczenie online (Google i DeepL)
+pt:Permitir tradução online (Google e DeepL)
+ro:Permite traducerea online (Google și DeepL)
+ru:Разрешить онлайн-перевод (Google и DeepL)
+sat:ᱚᱱᱞᱟᱭᱤᱱ ᱛᱚᱨᱡᱚᱢᱟ ᱪᱷᱟᱹᱲ ᱢᱮ (Google ᱟᱨ DeepL)
+si:මාර්ගගත පරිවර්තනයට ඉඩ දෙන්න (Google සහ DeepL)
+sk:Povoliť online preklad (Google a DeepL)
+sl:Dovoli spletno prevajanje (Google in DeepL)
+sn:Bvumira kushandura paindaneti (Google neDeepL)
+sp-rs:Dozvoli onlajn prevođenje (Google i DeepL)
+sq:Lejo përkthimin në internet (Google dhe DeepL)
+sr-rs:Дозволи онлајн превођење (Google и DeepL)
+sv:Tillåt översättning online (Google och DeepL)
+ta:இணையவழி மொழிபெயர்ப்பை அனுமதிக்கவும் (Google மற்றும் DeepL)
+th:อนุญาตการแปลออนไลน์ (Google และ DeepL)
+tl:Payagan ang online na pagsasalin (Google at DeepL)
+tr:Çevrimiçi çeviriye izin ver (Google ve DeepL)
+tw:允許線上翻譯（Google 和 DeepL）
+uk:Дозволити онлайн-переклад (Google та DeepL)
+uz:Onlayn tarjimaga ruxsat berish (Google va DeepL)
+vn:Cho phép dịch trực tuyến (Google và DeepL)
 :Already selectable
 af:Reeds selekteerbaar
 am:Արդեն ընտրելի է
@@ -51483,6 +51629,79 @@ tw:簽名欄位為空：%s（第 %d 頁）
 uk:Порожнє поле підпису: %s (сторінка %d)
 uz:Bo'sh imzo maydoni: %s (sahifa %d)
 vn:Trường chữ ký trống: %s (trang %d)
+:Enable AI features
+af:Aktiveer KI-funksies
+am:Միացնել ԱԲ գործառույթները
+ar:تمكين ميزات الذكاء الاصطناعي
+az:Süni intellekt funksiyalarını aktivləşdir
+bg:Включване на функциите с ИИ
+bn:কৃত্রিম বুদ্ধিমত্তার সুবিধা চালু করুন
+br:Ativar recursos de IA
+bs:Omogući funkcije umjetne inteligencije
+by:Уключыць функцыі ШІ
+ca:Activa les funcions d’IA
+ca-xv:Activa les funcions d’IA
+cn:启用人工智能功能
+co:Attivà e funzioni IA
+cy:Galluogi nodweddion DA
+cz:Povolit funkce AI
+de:KI-Funktionen aktivieren
+dk:Aktivér AI-funktioner
+el:Ενεργοποίηση λειτουργιών ΤΝ
+es:Activar funciones de IA
+et:Luba tehisintellekti funktsioonid
+eu:Gaitu AA funtzioak
+fa:فعال‌کردن قابلیت‌های هوش مصنوعی
+fi:Ota tekoälytoiminnot käyttöön
+fo:Virkja KI-funkur
+fr:Activer les fonctions d’IA
+fy-nl:KI-funksjes ynskeakelje
+ga:Cumasaigh gnéithe IS
+gl:Activar as funcións de IA
+he:הפעלת תכונות בינה מלאכותית
+hi:कृत्रिम बुद्धिमत्ता की सुविधाएँ चालू करें
+hr:Omogući funkcije umjetne inteligencije
+hu:MI-funkciók engedélyezése
+id:Aktifkan fitur AI
+it:Attiva le funzioni IA
+ja:AI 機能を有効にする
+jv:Uripake fitur AI
+ka:AI ფუნქციების ჩართვა
+kr:AI 기능 사용
+ku:چالاککردنی تایبەتمەندییەکانی زیرەکی دەستکرد
+kw:Gallosegi nasyow AI
+lt:Įjungti DI funkcijas
+lv:Iespējot MI funkcijas
+mk:Овозможи функции со ВИ
+ml:AI സവിശേഷതകൾ പ്രവർത്തനക്ഷമമാക്കുക
+mm:AI လုပ်ဆောင်ချက်များကို ဖွင့်ရန်
+my:Dayakan ciri AI
+ne:AI सुविधाहरू सक्षम गर्नुहोस्
+nl:AI-functies inschakelen
+nn:Slå på KI-funksjonar
+no:Aktiver KI-funksjoner
+pa:AI ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਚਾਲੂ ਕਰੋ
+pl:Włącz funkcje SI
+pt:Ativar funcionalidades de IA
+ro:Activează funcțiile IA
+ru:Включить функции ИИ
+sat:AI ᱥᱩᱵᱷᱤᱫᱷᱟ ᱪᱷᱟᱹᱲ ᱢᱮ
+si:AI විශේෂාංග සක්‍රීය කරන්න
+sk:Povoliť funkcie AI
+sl:Omogoči funkcije umetne inteligence
+sn:Gonesa mabasa eAI
+sp-rs:Omogući funkcije veštačke inteligencije
+sq:Aktivizo veçoritë e IA-së
+sr-rs:Омогући функције вештачке интелигенције
+sv:Aktivera AI-funktioner
+ta:AI அம்சங்களை இயக்கவும்
+th:เปิดใช้ฟีเจอร์ AI
+tl:Paganahin ang mga tampok ng AI
+tr:Yapay zekâ özelliklerini etkinleştir
+tw:啟用人工智慧功能
+uk:Увімкнути функції ШІ
+uz:Sun’iy intellekt funksiyalarini yoqish
+vn:Bật tính năng AI
 :Encrypt PDF
 af:Enkripteer PDF
 am:Գաղտնագրել PDF-ը

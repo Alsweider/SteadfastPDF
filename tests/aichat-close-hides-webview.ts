@@ -37,7 +37,7 @@ export async function testit(): Promise<void> {
     console.log("Skipping aichat-close-hides-webview: Claude Code not installed (https://claude.com/claude-code)");
     return;
   }
-  const appdata = writeAppdata("aichat-close-hides-webview", "");
+  const appdata = writeAppdata("aichat-close-hides-webview", "EnableAI = true\n");
   await withControlledSumatra(
     EXE,
     async (client, proc) => {

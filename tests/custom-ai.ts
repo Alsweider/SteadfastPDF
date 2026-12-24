@@ -15,7 +15,7 @@ export async function testit(): Promise<void> {
   const server = { port: (await started).port! };
   const appdata = writeAppdata(
     "custom-ai",
-    `CustomAI [\n BaseURL = http://127.0.0.1:${server.port}/v1\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n ApiKey = unused-file-key\n Model = fixture-model\n]\n`,
+    `EnableAI = true\nCustomAI [\n BaseURL = http://127.0.0.1:${server.port}/v1\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n ApiKey = unused-file-key\n Model = fixture-model\n]\n`,
   );
   try {
     await withControlledSumatra(
@@ -56,7 +56,7 @@ export async function testit(): Promise<void> {
     );
     const directKey = writeAppdata(
       "custom-ai-direct-key",
-      `CustomAI [\n BaseURL = http://127.0.0.1:${server.port}/v1\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n ApiKey = ${secret}\n Model = fixture-model\n]\n`,
+      `EnableAI = true\nCustomAI [\n BaseURL = http://127.0.0.1:${server.port}/v1\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n ApiKey = ${secret}\n Model = fixture-model\n]\n`,
     );
     await withControlledSumatra(
       EXE,
@@ -73,7 +73,7 @@ export async function testit(): Promise<void> {
     );
     const missingKey = writeAppdata(
       "custom-ai-missing-key",
-      `CustomAI [\n BaseURL = http://127.0.0.1:${server.port}/v1\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n Model = fixture-model\n]\n`,
+      `EnableAI = true\nCustomAI [\n BaseURL = http://127.0.0.1:${server.port}/v1\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n Model = fixture-model\n]\n`,
     );
     await withControlledSumatra(
       EXE,

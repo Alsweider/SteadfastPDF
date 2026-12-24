@@ -1,7 +1,16 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 int main(int argc, char** argv) {
+    const char* marker = getenv("STEADFAST_TEST_CODEX_MARKER");
+    if (marker) {
+        FILE* file = fopen(marker, "ab");
+        if (file) {
+            fputs("started\n", file);
+            fclose(file);
+        }
+    }
     if (argc > 1 && strcmp(argv[1], "app-server") == 0) {
         return 1;
     }

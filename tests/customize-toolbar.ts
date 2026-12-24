@@ -171,7 +171,7 @@ export async function testit(): Promise<void> {
   );
   const appdata = writeAppdata(
     "customize-toolbar-appdata",
-    ["UiLanguage = en", "RestoreSession = false", "ShowStartPage = false", "CheckForUpdates = false"].join("\n"),
+    ["EnableAI = true", "UiLanguage = en", "RestoreSession = false", "ShowStartPage = false", "CheckForUpdates = false"].join("\n"),
   );
 
   const { proc, client } = await launchControlled(["-appdata", appdata, pdf], { saveSettings: true });

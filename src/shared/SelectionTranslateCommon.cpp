@@ -482,7 +482,8 @@ Str BackendDisplayName(AIChatBackend backend) {
 }
 
 static void LogTranslation(AIChatBackend backend, Str direction, Str text) {
-    logf("selection-translate %s %s: %s\n", BackendLogName(backend), direction, text);
+    // Prompts, command lines, and provider responses may contain document text.
+    logf("selection-translate %s %s: %d bytes\n", BackendLogName(backend), direction, len(text));
 }
 
 TranslationJob::~TranslationJob() {
@@ -497,12 +498,12 @@ TranslationJob::~TranslationJob() {
 // call it on the UI thread; RunTranslationJob can then run on any thread.
 bool PrepareTranslation(AIChatBackend backend, Str srcLang, Str dstLang, Str text, TranslationJob& job, Str& errorOut) {
     job.backend = backend;
+    job.policyGeneration = SettingsAIPolicyGeneration();
+    if (!IsAIChatAllowed()) {
+        errorOut = str::Dup(Tr("AI features are disabled."));
+        return false;
+    }
     if (backend == AIChatBackend::CustomAPI) {
-        // the selected text goes to an external service: honor the admin restrictions
-        if (!IsAIChatAllowed()) {
-            errorOut = str::Dup(Tr("AI features are disabled by the administrator."));
-            return false;
-        }
         TempStr prompt = BuildTranslationPromptTemp(srcLang, dstLang, text);
         LogTranslation(backend, StrL(">>> dstLang"), dstLang);
         LogTranslation(backend, StrL(">>> prompt"), prompt);
@@ -560,13 +561,21 @@ static bool RunCustomAIJob(TranslationJob& job, Str& msgOut) {
 // Runs a job from PrepareTranslation and returns the translation, or an error
 // message, in msgOut. Doesn't read gSettings, so it can run on a worker thread.
 bool RunTranslationJob(TranslationJob& job, Str& msgOut) {
+    if (!IsAIChatAllowed() || job.policyGeneration != SettingsAIPolicyGeneration()) {
+        msgOut = str::Dup(Tr("AI features are disabled."));
+        return false;
+    }
     AIChatBackend backend = job.backend;
     if (backend == AIChatBackend::CustomAPI) {
         return RunCustomAIJob(job, msgOut);
     }
     str::Builder output;
     str::BuilderReserve(output, 4096);
-    TranslateRun run = RunTranslateCli(job.cmdLine, job.cwd, output);
+    TranslateRun run = RunTranslateCli(job.cmdLine, job.cwd, output, job.policyGeneration);
+    if (run == TranslateRun::Canceled || job.policyGeneration != SettingsAIPolicyGeneration()) {
+        msgOut = str::Dup(Tr("AI features are disabled."));
+        return false;
+    }
     if (run == TranslateRun::LaunchFailed) {
         msgOut = str::Dup(Tr("Failed to launch the AI CLI."));
         LogTranslation(backend, StrL("<<< error"), msgOut);
@@ -704,6 +713,13 @@ void ShowTranslateTip(WindowTab* tab) {
     }
     MainWindow* win = tab->win;
     TranslateEngine engine = ResolveEngine(TranslateEngine::Default);
+    if (engine == TranslateEngine::Unavailable) {
+        // No remembered eligible provider; show choices only, never send.
+        if (FirstAvailableTranslationEngine() != TranslateEngine::Unavailable) {
+            ShowSelectionTranslateDialog(tab, TranslateEngine::Default);
+        }
+        return;
+    }
     if (!EngineIsAI(engine)) {
         // the reader picked a web translator: it opens a browser, and the
         // dialog shows where the text goes and offers the other engines
@@ -771,8 +787,10 @@ Str EngineDisplayName(TranslateEngine engine) {
         case TranslateEngine::AntiGravity:
         case TranslateEngine::CustomAI:
             return BackendDisplayName(BackendFromEngine(engine));
-        default:
+        case TranslateEngine::Google:
             return StrL("Google");
+        default:
+            return {};
     }
 }
 
@@ -784,8 +802,9 @@ bool IsEngineAvailable(TranslateEngine engine) {
     if (EngineIsAI(engine)) {
         return IsBackendInstalled(BackendFromEngine(engine));
     }
-    // Google / DeepL translate by opening a browser
-    return HasPermission(Perm::InternetAccess);
+    // Only the two named web providers are eligible under the separate permission.
+    return (engine == TranslateEngine::Google || engine == TranslateEngine::DeepL) &&
+           SettingsOnlineTranslationEnabled() && HasPermission(Perm::InternetAccess);
 }
 
 TranslateEngine EngineFromName(Str name) {
@@ -794,28 +813,30 @@ TranslateEngine EngineFromName(Str name) {
             return engine;
         }
     }
-    return TranslateEngine::Default;
+    return TranslateEngine::Unavailable;
 }
 
-// Default => the engine remembered in settings; anything unavailable falls
-// back to the first available engine
+// Never silently change the recipient of selected text. Default means only
+// the previously chosen engine; a generic dialog can offer another explicitly.
 TranslateEngine ResolveEngine(TranslateEngine engine) {
     if (engine == TranslateEngine::Default && gSettings) {
         engine = EngineFromName(gSettings->translateEngine);
     }
-    if (engine != TranslateEngine::Default && IsEngineAvailable(engine)) {
-        return engine;
-    }
+    return IsEngineAvailable(engine) ? engine : TranslateEngine::Unavailable;
+}
+
+TranslateEngine FirstAvailableTranslationEngine() {
     for (TranslateEngine cand : gAllEngines) {
-        if (IsEngineAvailable(cand)) {
-            return cand;
-        }
+        if (IsEngineAvailable(cand)) return cand;
     }
-    return TranslateEngine::Google;
+    return TranslateEngine::Unavailable;
 }
 
 // build the Google / DeepL web-translator url for the given languages and text
 TempStr BuildTranslateUrlTemp(TranslateEngine engine, Str srcLang, Str dstLang, Str text) {
+    if ((engine != TranslateEngine::Google && engine != TranslateEngine::DeepL) || !IsEngineAvailable(engine)) {
+        return {};
+    }
     TempStr enc = URLEncodeMayTruncateTemp(text);
     if (len(enc) == 0) {
         return {};

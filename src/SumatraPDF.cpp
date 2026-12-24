@@ -11020,7 +11020,7 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
     if (cmd != nullptr) {
         cmdId = cmd->origId;
     }
-    if (ToggleCmdIsNoOp(win, cmd, cmdId)) {
+    if (!OptionalFeatureCommandAllowed(cmdId) || ToggleCmdIsNoOp(win, cmd, cmdId)) {
         return 0;
     }
 

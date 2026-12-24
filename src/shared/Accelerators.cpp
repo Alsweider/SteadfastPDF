@@ -6,6 +6,7 @@
 #include "VirtKeys.h"
 #endif
 #include "Settings.h"
+#include "AppSettings.h"
 #include "Commands.h"
 #include "ShortcutParse.h"
 #include "Translations.h"
@@ -606,6 +607,8 @@ struct AccelTablesBuilder {
 } // namespace
 
 void AccelTablesBuilder::Add(Accel accel, AccelSource source) {
+    CustomCommand* custom = FindCustomCommand(accel.cmd);
+    if (!OptionalFeatureCommandAllowed(custom ? custom->origId : accel.cmd)) return;
     for (int i = 0; i < nAccels; i++) {
         if (sameAccelKey(accels[i], accel)) {
             Accel& existing = accels[i];

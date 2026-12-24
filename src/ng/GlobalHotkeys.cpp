@@ -85,6 +85,7 @@ void RegisterGlobalHotkeys(HWND hwnd) {
 
     int idx = 0;
     for (Shortcut* sc : *gSettings->shortcuts) {
+        if (!OptionalFeatureCommandAllowed(sc->cmdId > 0 ? sc->cmdId : GetCommandIdByName(sc->cmd))) continue;
         if (str::IsEmptyOrWhiteSpace(sc->key)) {
             continue;
         }
@@ -493,6 +494,7 @@ void ReRegisterGlobalHotkeys() {
         FreeLinuxHotkeys();
         if (gSettings && gSettings->shortcuts) {
             for (Shortcut* sc : *gSettings->shortcuts) {
+                if (!OptionalFeatureCommandAllowed(sc->cmdId > 0 ? sc->cmdId : GetCommandIdByName(sc->cmd))) continue;
                 bool isGlobal = IsGlobalShortcut(sc->key);
                 if (!isGlobal && str::EqI(sc->cmd, StrL("CmdScreenshot"))) {
                     isGlobal = true;

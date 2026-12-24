@@ -71,6 +71,8 @@ struct SettingsWnd : WindowBase {
     Checkbox* chkUseTabs = nullptr;
     Checkbox* chkCheckUpdates = nullptr;
     Checkbox* chkRememberOpened = nullptr;
+    Checkbox* chkEnableAI = nullptr;
+    Checkbox* chkEnableOnlineTranslation = nullptr;
 
     VirtButton* btnCancel = nullptr;
     VirtButton* btnOk = nullptr;
@@ -219,6 +221,12 @@ void SettingsWnd::OnOk(VirtMouseEvent*) {
     if (chkRememberOpened) {
         gSettings->rememberOpenedFiles = chkRememberOpened->IsChecked();
     }
+    if (chkEnableAI) {
+        gSettings->enableAI = chkEnableAI->IsChecked();
+    }
+    if (chkEnableOnlineTranslation) {
+        gSettings->enableOnlineTranslation = chkEnableOnlineTranslation->IsChecked();
+    }
     if (showInverseSearch && dropInverse) {
         TempStr tmp = dropInverse->GetTextTemp();
         str::ReplaceWithCopy(&gSettings->inverseSearchCmdLine, tmp);
@@ -341,6 +349,13 @@ bool SettingsWnd::Create(MainWindow* mainWin) {
         NewDlgCheckbox(hwnd, Tr("Remember &opened files"), fontText, sett && gSettings->rememberOpenedFiles);
     chkRememberOpened->onStateChanged = MkMethod0<SettingsWnd, &SettingsWnd::OnRememberOpenedChanged>(this);
     addCheck(advanced, chkRememberOpened);
+    chkEnableAI = NewDlgCheckbox(hwnd, Tr("Enable AI features"), fontText, sett && gSettings->enableAI);
+    chkEnableAI->SetIsEnabled(HasPermission(Perm::AIChat | Perm::InternetAccess | Perm::DiskAccess));
+    addCheck(advanced, chkEnableAI);
+    chkEnableOnlineTranslation = NewDlgCheckbox(hwnd, Tr("Allow online translation (Google and DeepL)"), fontText,
+                                                sett && gSettings->enableOnlineTranslation);
+    chkEnableOnlineTranslation->SetIsEnabled(HasPermission(Perm::InternetAccess));
+    addCheck(advanced, chkEnableOnlineTranslation);
     vbox->AddChild(NewDlgSection(advanced));
 
     if (showInverseSearch) {

@@ -6,7 +6,7 @@
 // Run: bun tests/translate-dialog-owner.ts [--no-build]
 
 import { join } from "node:path";
-import { cmdId, ROOT, runStandalone, USE_NG } from "./util.ts";
+import { cmdId, ROOT, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import { killAndWait, launchControlled, sendCommand } from "./win-automation.ts";
 import { enumWindows, getWindowOwner, getWindowPid, getWindowText, isWindowVisible, sleep } from "./winapi.ts";
 
@@ -28,7 +28,7 @@ export async function testit(): Promise<void> {
     return;
   }
   const pdf = join(ROOT, "ext", "a-zlib", "zlib.3.pdf");
-  const { proc, client, frame } = await launchControlled([pdf]);
+  const { proc, client, frame } = await launchControlled(["-appdata", writeAppdata("translate-dialog-owner-translation", "EnableOnlineTranslation = true\n"), pdf]);
   try {
     await client.waitForRenderIdle(30000);
     await client.seedTextSelection(1);

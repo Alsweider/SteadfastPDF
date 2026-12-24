@@ -23,6 +23,7 @@
 #include "AIChatPanel.h"
 #include "AIChatPanelCommon.h"
 #include "AIChatAPI.h"
+#include "SelectionTranslate.h"
 
 // path is host-relative, without a leading slash (e.g. "index.html")
 bool AIChatPathIs(Str path, Str name) {
@@ -68,7 +69,7 @@ static int AIChatProviderToOpen(MainWindow* win) {
 }
 
 void OnAIChatToggleCurrent(MainWindow* win) {
-    if (!win) {
+    if (!win || !IsAIChatAvailable()) {
         return;
     }
     AIChatBackend open = AIChatGetTabPanelOpen(win->CurrentTab());
@@ -228,6 +229,10 @@ TempStr AIChatTestResultTemp(int backend, Str filePath, Str message, int* exitCo
 // rendering can be debugged fast without a live provider round-trip. Opens the
 // grok panel first if it isn't already showing. For the -dbg-control replay test.
 TempStr AIChatTestReplayResultTemp(Str userMsg, Str response, int* exitCode) {
+    if (!IsAIChatAllowed()) {
+        if (exitCode) *exitCode = 1;
+        return str::DupTemp(StrL("FAIL: AI features are disabled."));
+    }
     if (len(gWindows) == 0) {
         if (exitCode) {
             *exitCode = 2;
@@ -278,6 +283,27 @@ void ShutdownAIChatForMainWindow(MainWindow* win) {
     }
     AIChatWaitForTabProcessesToFinish(win, AIChatTabHasRunningProcess);
     FreeSessionList(win);
+}
+
+void ApplyOptionalFeaturePrivacyToWindows() {
+    // Never leave stale provider choices or pending tooltips when permissions change.
+    CloseSelectionTranslateDialog();
+    CloseTranslateTip();
+    if (IsAIChatAllowed()) {
+        return;
+    }
+#if defined(SUMATRA_NG)
+    CloseAIChatNotInstalledDialog();
+#endif
+    CancelActiveAIAPIRequests();
+    for (MainWindow* win : gWindows) {
+        for (WindowTab* tab : win->Tabs()) {
+            AIChatSetTabPanelOpen(tab, AIChatBackend::None);
+        }
+        AIChatSyncPanelsToCurrentTab(win);
+        ShutdownAIChatForMainWindow(win);
+        DestroyAIChatPanel(win);
+    }
 }
 
 // --- Session list ---
@@ -406,7 +432,9 @@ static void AIChatSessionsScanned(AIChatSessionScan* scan) {
 
 static void AIChatSessionsThread(AIChatSessionScan* scan) {
     AIChatProvider* provider = GetAIChatProvider(scan->providerId);
-    provider->CollectSessions(scan->dir, scan->sessions);
+    if (provider && IsAIChatAllowed()) {
+        provider->CollectSessions(scan->dir, scan->sessions);
+    }
     uitask::Post(MkFunc0(AIChatSessionsScanned, scan), "AIChatSessionsScanned");
 }
 
@@ -414,6 +442,7 @@ static void AIChatSessionsThread(AIChatSessionScan* scan) {
 // seconds), then fills the combo. AutoSelect also picks the most recent
 // session for a tab that has none. A newer scan drops the older one's result.
 void ScanAIChatSessions(MainWindow* win, AIChatScanMode mode) {
+    if (!IsAIChatAllowed()) return;
     AIChatProvider* provider = CurrentProvider(win);
     if (!provider) {
         return;

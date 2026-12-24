@@ -1719,6 +1719,8 @@ const globalPrefs: Field[] = [
     true,
     "if true, create an atomic .bak backup of the settings file before saving changes",
   ),
+  field("EnableAI", Bool, false, "explicitly enable AI chat and AI selection translation; disabled by default").internal(),
+  field("EnableOnlineTranslation", Bool, false, "allow Google and DeepL selection translation; disabled by default").internal(),
   field(
     "KeepMissingSessionTabs",
     Bool,
@@ -2491,7 +2493,7 @@ const globalPrefs: Field[] = [
     "remembered engine for Translate Selection: Google, DeepL, Grok Build, Claude Code, OpenAI Codex, Antigravity or Custom AI. Custom AI sends the selected text to the provider set in CustomAI",
   )
     .enum(["Google", "DeepL", "Grok Build", "Claude Code", "OpenAI Codex", "Antigravity", "Custom AI"])
-    .emptyMeans("the first available engine")
+    .emptyMeans("no previously selected engine")
     .internal()
     .ver("3.7"),
   field(
@@ -2784,6 +2786,8 @@ const globalPrefsLayout = [
   "RestoreSession",
   "SaveSessionInterval",
   "CreateSettingsBackup",
+  "EnableAI",
+  "EnableOnlineTranslation",
   "KeepMissingSessionTabs",
   "ReuseInstance",
   "OpenOnOtherDesktop",
