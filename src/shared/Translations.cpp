@@ -19,13 +19,24 @@ extern LANGID GetLangIdByIdx(int idx);
 #endif
 extern bool IsLangRtl(int langIdx);
 
-// A view into the shared language table.
-static Str gCurrLangCode;
-static int gCurrLangIdx = 0;
-// for each translation: english string followed by a translation
-static StrVec* gTranslationCache = nullptr;
-// english string => its index in gTranslationCache
-static dict::StrToInt* gTranslationIdx = nullptr;
+// Tr() returns borrowed strings that can outlive a language switch. Build a
+// catalog once per requested language and keep it immutable until shutdown.
+// Readers take one snapshot, including the language used for RTL and lookup.
+struct Catalog {
+    int langIdx;
+    dict::StrToInt index;
+    StrVec values;
+
+    Catalog(int idx, int count) : langIdx(idx), index(count * 2) {}
+};
+
+static Mutex gCatalogMutex;
+static Vec<Catalog*> gCatalogs;
+static AtomicPtr gCurrentCatalog = nullptr;
+
+static const Catalog* CurrentCatalog() {
+    return (const Catalog*)AtomicPtrGet(&gCurrentCatalog);
+}
 
 static TempStr UnescapeTemp(Str sOrig) {
     TempStr s = str::DupTemp(sOrig);
@@ -84,15 +95,8 @@ static TempStr UnescapeTemp(Str sOrig) {
     return s;
 }
 
-static void FreeTranslations() {
-    delete gTranslationCache;
-    gTranslationCache = nullptr;
-    delete gTranslationIdx;
-    gTranslationIdx = nullptr;
-}
-
-static void ParseTranslationsTxt(Str d, Str langCode) {
-    TempStr langCodePref = str::JoinTemp(langCode, StrL(":"));
+static Catalog* ParseTranslationsTxt(Str d, int langIdx) {
+    TempStr langCodePref = str::JoinTemp(GetLangCodeByIdx(langIdx), StrL(":"));
 
     StrVec lines;
     Split(&lines, d, StrL("\n"), true);
@@ -105,10 +109,7 @@ static void ParseTranslationsTxt(Str d, Str langCode) {
     int nLines = len(lines);
     logf("ParseTranslationsTxt: %d lines, nStrings: %d\n", nLines, nStrings);
 
-    FreeTranslations();
-    gTranslationCache = new StrVec();
-    gTranslationIdx = new dict::StrToInt(nStrings * 2);
-    auto* c = gTranslationCache;
+    auto* catalog = new Catalog(langIdx, nStrings);
     int nUntranslated = 0;
 
     Str orig;
@@ -129,117 +130,78 @@ static void ParseTranslationsTxt(Str d, Str langCode) {
             }
             i++;
         }
+        // Keep the first of duplicate keys, including untranslated ones.
+        Str key = UnescapeTemp(orig);
+        catalog->index.Insert(key, len(catalog->values));
         if (len(trans) == 0) {
             nUntranslated++;
-        }
-        TempStr unescaped = UnescapeTemp(orig);
-        // keeps the first of duplicates, like the linear scan did
-        gTranslationIdx->Insert(unescaped, len(*c));
-        c->Append(unescaped);
-        if (len(trans) == 0) {
-            c->Append({});
+            catalog->values.Append({});
             continue;
         }
-        unescaped = UnescapeTemp(trans);
-        c->Append(unescaped);
+        Str value = UnescapeTemp(trans);
+        // Keep Change Language recognizable if the user picks a language
+        // accidentally. Build the suffix here so lookup never mutates storage.
+        if (str::ContainsI(key, StrL("Change Language")) && !str::ContainsI(value, StrL("Change Language"))) {
+            bool dots = str::EndsWith(value, StrL("..."));
+            if (dots) {
+                value.len -= 3;
+            }
+            value = str::JoinTemp(value, StrL(" (Change Language)"), dots ? StrL("...") : Str{});
+        }
+        catalog->values.Append(value);
     }
-    ReportDebugIf(len(*c) != nStrings * 2);
     if (nUntranslated > 0 && !str::Eq(langCodePref, StrL("en:"))) {
         logf("Untranslated strings: %d for lang '%s'\n", nUntranslated, langCodePref);
     }
+    return catalog;
 }
 
-// don't free the result
 Str GetTranslation(Str s) {
-    if (gCurrLangIdx == 0) {
-        // 0 is english, no translation needed
-        return s;
-    }
-    auto* c = gTranslationCache;
-    if (!c) {
-        // translations failed to load (e.g. corrupted resource data)
-        return s;
-    }
-    ReportDebugIf(len(*c) % 2 != 0);
+    auto* catalog = CurrentCatalog();
     int idx = -1;
-    if (!gTranslationIdx || !gTranslationIdx->Get(s, &idx)) {
-        // The downloaded catalog can predate strings added to this build.
+    if (!catalog || !catalog->langIdx || !catalog->index.Get(s, &idx)) {
         return s;
     }
-    Str tr = c->At(idx + 1);
-    if (len(tr) == 0) {
-        logf("Didn't find translation for '%s'\n", s);
-        return s;
-    }
-    // special case of "Change Language"
-    // if we accidentally change language, we want be able to
-    // change it back so add ("Change Language") to translation
-    if (str::ContainsI(s, StrL("Change Language")) && !str::ContainsI(tr, StrL("Change Language"))) {
-        // "Sprache wechseln..." => "Sprache wechseln (Change Language)..."
-        // Cache in stable storage (not TempStr) so callers can hold the Str.
-        static Str gChangeLangSrc[2];
-        static Str gChangeLangDst[2];
-        Str dots = StrL("...");
-        int slot = str::EndsWith(tr, dots) ? 1 : 0;
-        if (!str::Eq(gChangeLangSrc[slot], tr)) {
-            TempStr full;
-            if (slot == 1) {
-                Str base = Str(tr.s, len(tr) - len(dots));
-                full = str::JoinTemp(base, StrL(" (Change Language)"), dots);
-            } else {
-                full = str::JoinTemp(tr, StrL(" (Change Language)"));
-            }
-            str::ReplaceWithCopy(&gChangeLangSrc[slot], tr);
-            str::ReplaceWithCopy(&gChangeLangDst[slot], full);
-        }
-        tr = gChangeLangDst[slot];
-    }
-    return tr;
+    Str tr = catalog->values.At(idx);
+    return len(tr) > 0 ? tr : s;
 }
 
 Str GetCurrentLangCode() {
-    return gCurrLangCode;
-}
-
-// when we can't load translations, reset the language to english so that
-// GetTranslation() doesn't try to use a gTranslationCache that was never built
-static void FallbackToEnglish() {
-    gCurrLangIdx = 0;
-    gCurrLangCode = GetLangCodeByIdx(0);
+    auto* catalog = CurrentCatalog();
+    return GetLangCodeByIdx(catalog ? catalog->langIdx : 0);
 }
 
 void SetCurrentLangByCode(Str langCode) {
-    if (str::Eq(langCode, gCurrLangCode)) {
-        return;
-    }
-
+    ScopedMutex lock(&gCatalogMutex);
     int idx = FindLangIdx(langCode);
     if (idx < 0) {
         logf("SetCurrentLangByCode: unknown lang code: '%s'\n", langCode);
         // set to English
         idx = 0;
     }
-    ReportDebugIf(-1 == idx);
-    gCurrLangIdx = idx;
-    gCurrLangCode = GetLangCodeByIdx(idx);
+    for (auto* catalog : gCatalogs) {
+        if (catalog->langIdx == idx) {
+            AtomicPtrSet(&gCurrentCatalog, catalog);
+            return;
+        }
+    }
     if (idx == 0 && !gIsDebugBuild) {
-        // perf: in release builds we skip parsing translations for english
-        // in debug we want to execute this code to catch errors
+        AtomicPtrSet(&gCurrentCatalog, nullptr);
         return;
     }
     int dataSize = 0;
     u8* data = GetEmbeddedFileData(StrL("translations.txt"), &dataSize);
     if (!data) {
         logf("SetCurrentLangByCode: translations.txt not found in IDR_EMBEDDED_PAK\n");
-        FallbackToEnglish();
+        AtomicPtrSet(&gCurrentCatalog, nullptr);
         return;
     }
     logf("SetCurrentLangByCode: translations.txt uncompressed=%d\n", dataSize);
-    // empty file is expected when TRANS_UPLOAD_SECRET was missing at build time
+    // A missing or malformed embedded offline catalogue falls back to English.
     if (dataSize <= 0) {
         logf("SetCurrentLangByCode: translations.txt is empty (no translations available)\n");
         free(data);
-        FallbackToEnglish();
+        AtomicPtrSet(&gCurrentCatalog, nullptr);
         return;
     }
     Str d = Str((char*)data, dataSize);
@@ -254,11 +216,13 @@ void SetCurrentLangByCode(Str langCode) {
     if (!hasString) {
         logf("SetCurrentLangByCode: translations.txt has no strings (no translations available)\n");
         free(data);
-        FallbackToEnglish();
+        AtomicPtrSet(&gCurrentCatalog, nullptr);
         return;
     }
-    ParseTranslationsTxt(d, gCurrLangCode);
+    auto* catalog = ParseTranslationsTxt(d, idx);
     free(data);
+    VecAppend(gCatalogs, catalog);
+    AtomicPtrSet(&gCurrentCatalog, catalog);
 }
 
 Str ValidateLangCode(Str langCode) {
@@ -271,7 +235,8 @@ Str ValidateLangCode(Str langCode) {
 }
 
 bool IsCurrLangRtl() {
-    return IsLangRtl(gCurrLangIdx);
+    auto* catalog = CurrentCatalog();
+    return catalog && IsLangRtl(catalog->langIdx);
 }
 
 // BCP 47 / ISO 639 tags whose apptranslator code differs; most codes match
@@ -360,7 +325,9 @@ Str DetectUserLang() {
 #endif
 
 void Destroy() {
-    FreeTranslations();
+    ScopedMutex lock(&gCatalogMutex);
+    AtomicPtrSet(&gCurrentCatalog, nullptr);
+    DeleteVecMembers(gCatalogs);
 }
 
 } // namespace trans
@@ -420,18 +387,21 @@ bool Translations_UnitTestUnescape() {
 
 bool Translations_UnitTestLookup() {
     using namespace trans;
-    StrVec* savedCache = gTranslationCache;
-    dict::StrToInt* savedIdx = gTranslationIdx;
-    int savedLangIdx = gCurrLangIdx;
-    gTranslationCache = nullptr;
-    gTranslationIdx = nullptr;
-
+    ScopedMutex lock(&gCatalogMutex);
+    void* saved = AtomicPtrGet(&gCurrentCatalog);
     Str d = StrL(
-        "header\nheader\n:Open\nde:Offnen\n:Close\nfr:Fermer\n:Change Language\nde:Sprache\n:Change "
+        "header\nheader\n:Open\nde:Offnen\nhe:Hebrew\n:Close\nfr:Fermer\n:Change Language\nde:Sprache\n:Change "
         "Language...\nde:Sprache...\n:Open\nde:Dup\n");
-    ParseTranslationsTxt(d, StrL("de"));
-    gCurrLangIdx = FindLangIdx(StrL("de"));
-
+    auto* de = ParseTranslationsTxt(d, FindLangIdx(StrL("de")));
+    auto* fr = ParseTranslationsTxt(d, FindLangIdx(StrL("fr")));
+    auto* he = ParseTranslationsTxt(d, FindLangIdx(StrL("he")));
+    defer {
+        AtomicPtrSet(&gCurrentCatalog, saved);
+        delete de;
+        delete fr;
+        delete he;
+    };
+    AtomicPtrSet(&gCurrentCatalog, de);
     bool ok = str::Eq(GetTranslation(StrL("Open")), StrL("Offnen"));
     ok = ok && str::Eq(GetTranslation(StrL("Close")), StrL("Close"));
     ok = ok && str::Eq(GetTranslation(StrL("New command")), StrL("New command"));
@@ -440,10 +410,31 @@ bool Translations_UnitTestLookup() {
     // a substring of a key must not match
     ok = ok && str::Eq(GetTranslation(Str("Openx", 4)), StrL("Offnen"));
 
-    FreeTranslations();
-    gTranslationCache = savedCache;
-    gTranslationIdx = savedIdx;
-    gCurrLangIdx = savedLangIdx;
+    Str held = GetTranslation(StrL("Change Language..."));
+    AtomicPtrSet(&gCurrentCatalog, fr);
+    ok = ok && str::Eq(GetTranslation(StrL("Close")), StrL("Fermer"));
+    ok = ok && str::Eq(held, StrL("Sprache (Change Language)..."));
+    ok = ok && !IsCurrLangRtl() && str::Eq(GetCurrentLangCode(), StrL("fr"));
+    AtomicPtrSet(&gCurrentCatalog, he);
+    ok = ok && IsCurrLangRtl() && str::Eq(GetCurrentLangCode(), StrL("he"));
+    Str heldRtl = GetTranslation(StrL("Open"));
+    AtomicPtrSet(&gCurrentCatalog, fr);
+    ok = ok && str::Eq(heldRtl, StrL("Hebrew")) && !IsCurrLangRtl();
+    auto read = [](bool* passed) {
+        for (int i = 0; i < 10000; i++) {
+            Str value = GetTranslation(StrL("Open"));
+            if (!str::Eq(value, StrL("Open")) && !str::Eq(value, StrL("Offnen"))) {
+                return;
+            }
+        }
+        *passed = true;
+    };
+    bool passed = false;
+    ThreadHandle thread = StartThread(MkFunc0<bool>(read, &passed), StrL("TranslationLookup"));
+    for (int i = 0; i < 10000; i++) {
+        AtomicPtrSet(&gCurrentCatalog, i % 2 ? de : fr);
+    }
+    ok = JoinThread(&thread, -1) && passed && ok;
     return ok;
 }
 
