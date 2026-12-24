@@ -6,10 +6,11 @@
 //
 // Run: bun tests/print-page-align.ts [--no-build]
 
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import { IS_WIN } from "./host.ts";
 import { requirePrintToPdf, runPrintToPdf, tempPrintOutput } from "./print-util.ts";
-import { assemblePdf, EXE, runStandalone, tmpPath, writeAppdata } from "./util.ts";
+import { assemblePdf, EXE, runStandalone, tmpPath, USE_NG, writeAppdata } from "./util.ts";
 
 const DX = 200;
 const DY = 100;
@@ -44,7 +45,15 @@ function makeSmallPdf(): string {
 function redOnPage(pdf: string): { w: number; h: number; box: number[] } {
   const bmp = tmpPath("print-page-align.bmp");
   rmSync(bmp, { force: true });
-  const r = Bun.spawnSync([EXE, "cli", "render", pdf, "-o", bmp, "--dpi", "72"]);
+  // The Classic console helper locates the branded sibling executable. The
+  // test harness copies the compiler output as SumatraPDF.exe, so give the
+  // isolated copy its packaged name as well (not the original build or install).
+  let renderer = EXE;
+  if (!USE_NG && basename(EXE).toLowerCase() !== "steadfastpdf.exe") {
+    renderer = join(dirname(EXE), "SteadfastPDF.exe");
+    copyFileSync(EXE, renderer);
+  }
+  const r = Bun.spawnSync([renderer, "cli", "render", pdf, "-o", bmp, "--dpi", "72"]);
   if (r.exitCode !== 0) {
     throw new Error(`print-page-align: can't render the printed PDF: ${r.stderr.toString()}`);
   }
