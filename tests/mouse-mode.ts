@@ -12,6 +12,7 @@ import { assemblePdf, EXE, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG } f
 import { ensureModifierKeysUp, findCanvas, waitForFrame } from "./win-automation.ts";
 import {
   clientToScreen,
+  canMoveCursor,
   getClientRect,
   getCurrentCursor,
   getCursorPos,
@@ -103,7 +104,14 @@ async function checkPanCursor(client: ControlClient, pid: number, mode: string):
   const old = getCursorPos();
   type CursorSample = { desktop: bigint; local: bigint; global: bigint; raw: string };
   async function sample(expected: string[]): Promise<CursorSample> {
-    if (!USE_NG) return { desktop: getCurrentCursor(), local: 0n, global: 0n, raw: "Classic" };
+    if (!USE_NG) {
+      const [code, result] = await client.request(ControlCommand.TestClassicCursorDiagnostic, []);
+      const raw = String(result);
+      const m = /^local=(?:0x)?([\da-f]+) global=(?:0x)?([\da-f]+) /i.exec(raw);
+      if (code !== 0 || !m) throw new Error(`Classic cursor diagnostic failed: ${raw}`);
+      console.log(`mouse-mode: ${mode}: expected ${expected.join(" or ")}: ${raw}`);
+      return { desktop: getCurrentCursor(), local: BigInt("0x" + m[1]), global: BigInt("0x" + m[2]), raw };
+    }
     const deadline = Date.now() + 3000 * SLOW_BUILD_FACTOR;
     let raw = "";
     do {
@@ -128,8 +136,10 @@ async function checkPanCursor(client: ControlClient, pid: number, mode: string):
   }
   async function hover(px: number, expected: string[]) {
     const pos = clientToScreen(canvas, px, y);
-    setCursorPos(pos.x, pos.y);
+    const moved = setCursorPos(pos.x, pos.y);
+    if (!USE_NG) console.log(`mouse-mode: hover target=${pos.x},${pos.y} moved=${moved} actual=${JSON.stringify(getCursorPos())}`);
     sendMessage(canvas, WM_MOUSEMOVE, 0, packCoords(px, y));
+    if (!USE_NG) sendMessage(canvas, 0x0020 /* WM_SETCURSOR */, canvas, 1 | (WM_MOUSEMOVE << 16));
     await sleep(200 * SLOW_BUILD_FACTOR);
     return sample(expected);
   }
@@ -181,7 +191,7 @@ async function checkPanCursor(client: ControlClient, pid: number, mode: string):
     let fitted = await hover(x, fittedExpected);
     if (!USE_NG) {
       const cursorDeadline = Date.now() + 2000 * SLOW_BUILD_FACTOR;
-      while (fitted.desktop === open.desktop && Date.now() < cursorDeadline) {
+      while ((fitted.desktop || fitted.local) === (open.desktop || open.local) && Date.now() < cursorDeadline) {
         fitted = await hover(x, fittedExpected);
       }
     }
@@ -189,11 +199,11 @@ async function checkPanCursor(client: ControlClient, pid: number, mode: string):
     await awaitView("continuous", "fit width", false);
 
     const samples = [text, open, closed, released, fitted];
-    const sources = USE_NG ? ["desktop", "local", "global"] as const : ["desktop"] as const;
+    const sources = ["desktop", "local", "global"] as const;
     let nativeChecks = 0;
     for (const source of sources) {
       const [t, o, c, r, f] = samples.map((x) => x[source]);
-      if (USE_NG && samples.every((x) => x[source] === 0n)) {
+      if (samples.every((x) => x[source] === 0n)) {
         console.log(`mouse-mode: ${mode} ${source} native handle probe unavailable (all zero)`);
         continue;
       }
@@ -202,6 +212,8 @@ async function checkPanCursor(client: ControlClient, pid: number, mode: string):
       }
       nativeChecks++;
     }
+    if (!USE_NG && nativeChecks === 0) throw new Error(`${mode}: no usable native cursor handle in any probe; ${samples.map(x => x.raw).join(" | ")}`);
+    if (!USE_NG) console.log(`mouse-mode: ${mode} native cursor handle verification PASS (${nativeChecks} probes)`);
     if (USE_NG) {
       console.log(`mouse-mode: ${mode} NG applied cursor and custom-image checks PASS`);
       if (nativeChecks === 0) {
@@ -237,6 +249,7 @@ async function doubleClick(pid: number): Promise<void> {
 
 interface Result {
   moved: number;
+  cursorError?: string;
   dragSelection: string;
   dblClickSelection: string;
   // zoom before the drag, after it and after the double-click
@@ -264,8 +277,16 @@ async function runMode(mode: string, pdf: string): Promise<Result> {
       await client.setNotificationsEnabled(false);
       res.zooms.push(await zoom(client));
       if ((mode === "default" || mode === "hand") && process.platform === "win32" && hasInteractiveDesktop()) {
-        await checkPanCursor(client, proc.pid!, mode);
-        if (!USE_NG) console.log(`mouse-mode: ${mode} cursor checks PASS`);
+        console.log(`mouse-mode: ${mode} pointer can move: ${canMoveCursor()}`);
+        try {
+          await checkPanCursor(client, proc.pid!, mode);
+          if (!USE_NG) console.log(`mouse-mode: ${mode} native cursor checks PASS`);
+        } catch (e) {
+          res.cursorError = String(e);
+          console.log(`mouse-mode: ${mode} cursor check failed, continuing independent drag checks: ${res.cursorError}`);
+          await client.request(ControlCommand.TestInvokeCommand, ["CmdZoomFitWidthAndContinuous"]);
+          await client.waitForRenderIdle();
+        }
       } else if (mode === "default" || mode === "hand") {
         console.log(`mouse-mode: ${mode} cursor checks SKIPPED (no interactive Windows desktop)`);
       }
@@ -297,6 +318,7 @@ export async function testit(): Promise<void> {
       `mouse-mode: ${mode}: moved ${r.moved.toFixed(1)}, drag selected ${r.dragSelection.length} chars, ` +
         `double-click selected '${r.dblClickSelection.slice(0, 40)}', zoom ${r.zooms.join(" -> ")}`,
     );
+    if (r.cursorError) fails.push(r.cursorError);
     const [z0, z1, z2] = r.zooms as [number, number, number];
     if (mode === "zoom") {
       // a 150 x 200 rectangle in a 900 x 700 window: about 3x

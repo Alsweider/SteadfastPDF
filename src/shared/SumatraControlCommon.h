@@ -375,6 +375,7 @@ enum class ControlCmd : u16 {
     // [action]: "state" reports the Alt+T translation tip and the Translate
     // dialog, "accel" the command of Alt+T (TranslateTipTestResultTemp)
     TestTranslateTip = 200,
+    TestClassicCursorDiagnostic = 201,
 };
 
 enum class ControlFrameAction : u8 {
@@ -416,3 +417,5 @@ TempStr SelectedTextResultTemp(int* exitCodeOut, bool current);
 TempStr TocEditBookmarkResultTemp(Str title, Str cmdName, int* exitCodeOut);
 // implemented by each app
 TempStr TocRowsResultTemp(int* exitCodeOut);
+// Classic-only native tree geometry for GUI tests.
+TempStr TocRowsResultTemp(int* exitCodeOut, bool geometry);

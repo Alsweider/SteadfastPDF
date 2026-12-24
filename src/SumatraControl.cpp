@@ -925,6 +925,18 @@ static void ExecuteControlRequest(ControlRequest* req) {
             break;
         }
 
+        case ControlCmd::TestClassicCursorDiagnostic: {
+            CURSORINFO ci{};
+            ci.cbSize = sizeof(ci);
+            BOOL ok = GetCursorInfo(&ci);
+            POINT pt{};
+            BOOL posOk = GetCursorPos(&pt);
+            AppendTestResult(req, 0, fmt("local=%p global=%p info=%d flags=%u pos=%d,%d posOk=%d",
+                                         GetCursor(), ci.hCursor, (int)ok, (unsigned)ci.flags,
+                                         (int)pt.x, (int)pt.y, (int)posOk));
+            break;
+        }
+
         case ControlCmd::TestTabWidths: {
             MainWindow* win = len(gWindows) > 0 ? gWindows[0] : nullptr;
             TabsCtrl* tabs = win ? win->tabsCtrl : nullptr;
@@ -1265,7 +1277,7 @@ static void ExecuteControlRequest(ControlRequest* req) {
 
         case ControlCmd::TestTocRows: {
             int exitCode = 0;
-            Str res = TocRowsResultTemp(&exitCode);
+            Str res = TocRowsResultTemp(&exitCode, str::Eq(StringArg(req, 0), StrL("geometry")));
             AppendTestResult(req, exitCode, res);
             break;
         }

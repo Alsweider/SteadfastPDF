@@ -37,6 +37,14 @@ async function halfPage(frame: number, client: ControlClient, cmd: string): Prom
   return currentPage(client);
 }
 
+async function scrollPosition(client: ControlClient): Promise<number> {
+  const [code, raw] = await client.request(ControlCommand.TestScrollState, []);
+  const m = /^OK page=(\d+) x=[-\d.e]+ y=([-\d.e]+) visible=(\d+)/.exec(String(raw));
+  if (code !== 0 || !m || Number(m[3]) !== 1) throw new Error(`#3862: invalid scroll state: ${raw}`);
+  console.log(`#3862: ${raw}`);
+  return Number(m[2]);
+}
+
 function expectPage(what: string, got: number, want: number): void {
   if (got !== want) {
     throw new Error(`#3862: ${what}: page ${got}, expected ${want}`);
@@ -62,19 +70,27 @@ export async function testit(): Promise<void> {
     }
   }
 
-  // zoomed in: the first step up is at the top edge and turns the page; a
-  // step down from there scrolls within the new page
+  // Zoomed in: up at the top turns to the bottom of the previous page.
+  // Verify a half-page scroll inside that page, then down at its bottom
+  // turns back to the original page.
   {
     const args = ["-view", "single page", "-zoom", "200", "-page", String(START_PAGE), pdf];
     const { proc, client, frame } = await launchControlled(args);
     try {
       await sleep(1000);
+      expectPage("200% start", await currentPage(client), START_PAGE);
+      const top = await scrollPosition(client);
       expectPage("200%, half-page up at top", await halfPage(frame, client, "CmdScrollUpHalfPage"), START_PAGE - 1);
-      expectPage(
-        "200%, half-page down scrolls",
-        await halfPage(frame, client, "CmdScrollDownHalfPage"),
-        START_PAGE - 1,
-      );
+      const bottom = await scrollPosition(client);
+      expectPage("200%, half-page up inside previous page", await halfPage(frame, client, "CmdScrollUpHalfPage"), START_PAGE - 1);
+      const inside = await scrollPosition(client);
+      if (!(bottom > inside && inside >= top - 2)) throw new Error(`#3862: expected upward scroll within previous page: top=${top} inside=${inside} bottom=${bottom}`);
+      expectPage("200%, half-page down inside previous page", await halfPage(frame, client, "CmdScrollDownHalfPage"), START_PAGE - 1);
+      const returnedBottom = await scrollPosition(client);
+      if (Math.abs(returnedBottom - bottom) > 2) throw new Error(`#3862: did not return to bottom: ${returnedBottom} vs ${bottom}`);
+      expectPage("200%, half-page down at bottom", await halfPage(frame, client, "CmdScrollDownHalfPage"), START_PAGE);
+      const returnedTop = await scrollPosition(client);
+      if (Math.abs(returnedTop - top) > 2) throw new Error(`#3862: did not return to top: ${returnedTop} vs ${top}`);
     } finally {
       await client.quit().catch(() => {});
       await killAndWait(proc);
