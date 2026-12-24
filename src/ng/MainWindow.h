@@ -124,9 +124,12 @@ enum class NativeCursor {
     None,
     // the hand of a drag-pan (orig's gCursorDrag)
     Drag,
+    OpenHand,
     LaserPointer,
     TextAnnotationPlacement,
     InkAnnotationPlacement,
+    // MouseMode zoom
+    Magnifier,
 };
 struct AnnotationHoverOverlay;
 struct RefHoverState;
@@ -359,6 +362,10 @@ struct MainWindow {
     bool textDragPending = false;
     // true when mouse down on image, waiting for drag (Windows: OLE drag-out)
     bool imageDragPending = false;
+    // MouseMode zoom: the press started a marquee zoom rectangle; with Ctrl a
+    // click zooms out and a drag is a rectangle selection
+    bool marqueeZoomPending = false;
+    bool marqueeZoomCtrl = false;
     IPageElement* imageDragElement = nullptr;
     int imageDragElementGen = 0; // engine's elementsGeneration when it was taken
     int imageDragPageNo = -1;    // page of imageDragElement for screen-rect / hotspot

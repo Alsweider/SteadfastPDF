@@ -167,6 +167,7 @@
 #include "PerfLog.h"
 #include "CanvasCommon.h"
 #include "SumatraPDFCommon.h"
+#include "MouseMode.h"
 #include "VirtualDesktop.h"
 #include "SumatraCrashCommon.h"
 #include "OpenFileFilters.h"
@@ -12926,6 +12927,10 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             if (!RunDocColorsFollowThemeCmd(cmd)) {
                 ShowSetDocumentColorsFollowThemeDialog(win);
             }
+            break;
+
+        case CmdSetMouseMode:
+            RunSetMouseModeCmd(win, cmd);
             break;
 
         case CmdNavigateBack:

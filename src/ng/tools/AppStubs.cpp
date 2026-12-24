@@ -248,3 +248,6 @@ void ExplorerQuickLookApplyFromSettings() {}
 bool ApplyReadAloudVoiceFromSettings() {
     return false;
 }
+
+// the MouseMode commands are in SumatraPDFCommon.cpp, app-target only
+void CreateMouseModeCommands() {}

@@ -1138,6 +1138,7 @@ static const char* gEnumSettingsToolbarPosition[] = {"top", "bottom", nullptr};
 static const char* gEnumSettingsPageInfoLocation[] = {"notification", "legacy", "bottom", "bottom-overlay", nullptr};
 static const char* gEnumSettingsSidebarBottomView[] = {"", "favorites", "bookmarks", "thumbnails", nullptr};
 static const char* gEnumSettingsSidebarWindowSize[] = {"", "keep", "grow", nullptr};
+static const char* gEnumSettingsMouseMode[] = {"default", "select", "hand", "zoom", nullptr};
 static const char* gEnumSettingsScrollbars[] = {"windows", "smart", "overlay", "hidden", nullptr};
 static const char* gEnumSettingsOcrEngine[] = {"auto", "tesseract", "windows", "mac", "rapidocr", "paddleocr", nullptr};
 static const char* gEnumSettingsHelpTheme[] = {"app", "light", "dark", nullptr};
@@ -1224,7 +1225,8 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, highlightFormFields), SettingType::Bool, true},
     {offsetof(Settings, clickEdgeToTurnPage), SettingType::Bool, false},
     {offsetof(Settings, disableLinks), SettingType::Bool, false},
-    {offsetof(Settings, disableLeftDragPan), SettingType::Bool, false},
+    {offsetof(Settings, mouseMode), SettingType::String, (intptr_t)"default", false, false, gEnumSettingsMouseMode,
+     nullptr},
     {offsetof(Settings, explorerQuickLook), SettingType::Bool, false},
     {offsetof(Settings, rememberViewOffsetOnPageTurn), SettingType::Bool, false},
     {offsetof(Settings, previousPageAtBottom), SettingType::Bool, false},
@@ -1401,7 +1403,7 @@ const StructInfo gSettingsInfo = {
     "wChaptersInEbooks\0ShowTips\0CustomColors\0ShowToolbar\0Toolbar\0ToolbarPosition\0PageInfoLocation\0ReadingProgres"
     "sBarDy\0SearchUIFloating\0ShowFavorites\0SidebarBottomView\0ShowSidebarMiddle\0SortFavoritesByName\0FavoritesManua"
     "lOrder\0ShowToc\0AlwaysShowSidebar\0ShowThumbnailsIfNoToc\0SidebarOnRight\0SidebarAutoHide\0SidebarWindowSize\0Sho"
-    "wLinks\0ShowDocumentErrors\0HighlightFormFields\0ClickEdgeToTurnPage\0DisableLinks\0DisableLeftDragPan\0ExplorerQu"
+    "wLinks\0ShowDocumentErrors\0HighlightFormFields\0ClickEdgeToTurnPage\0DisableLinks\0MouseMode\0ExplorerQu"
     "ickLook\0RememberViewOffsetOnPageTurn\0PreviousPageAtBottom\0MouseWheelTurnsPage\0InvertMouseWheel\0ScrollEdgeTurn"
     "sPage\0ShowDocumentFocusIndicator\0ShowAnnotationNotification\0ShowAnnotationWindowOnOpen\0ShowFileNavigateHint\0S"
     "howAnnotationAuthorInTooltip\0ShowTocPageNumbers\0TocWrapText\0AutoGenerateTOC\0ShowStartPage\0DisableCrashReports"
@@ -1506,8 +1508,11 @@ const StructInfo gSettingsInfo = {
     "area goes to the previous page and a click on the right fifth goes to the next page (reversed in manga / "
     "right-to-left mode). Links, annotations and presentation-mode clicks are unchanged\0if true, document links are "
     "ignored so you can select and read (useful for drawings with many links); if false, clicking a link follows "
-    "it\0if true, dragging with the left mouse button where there is no text selects text instead of panning the page. "
-    "Shift + left drag, right drag and the scrollbars still pan\0if true, Space in File Explorer (or on the desktop) "
+    "it\0what dragging with the left mouse button does. default: selects text over text, pans elsewhere. select: "
+    "selects text everywhere. hand: pans everywhere. zoom: zooms to the dragged rectangle, a click zooms in, Ctrl "
+    "+ click zooms out. In every mode Shift + left drag and right drag pan and Ctrl + left drag selects a "
+    "rectangle. CmdSetMouseMode changes it (zoom only until SteadfastPDF is closed)\0if true, Space in File "
+    "Explorer (or on the desktop) "
     "previews the selected file in a popup window, like macOS Quick Look. Esc or Space closes it; Left / Right open "
     "the previous / next file in the folder. Starts a small background helper at logon so it works even when "
     "SumatraPDF is not open\0if true, next/previous page keeps the same view position on the page instead of jumping "
