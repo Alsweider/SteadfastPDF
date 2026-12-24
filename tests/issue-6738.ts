@@ -6,10 +6,18 @@ import { makePdf } from "./pdf-bookmark-indent.ts";
 import { pollUntil, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import { killAndWait, launchControlled } from "./win-automation.ts";
 import {
+  canMoveCursor,
+  clientToScreen,
   findChildWindow,
+  getCursorPos,
+  getForegroundWindow,
   MK_LBUTTON,
   packCoords,
+  raiseProcessWindows,
   sendMessage,
+  setCursorPos,
+  setForegroundWindow,
+  sleep,
   WM_LBUTTONDOWN,
   WM_LBUTTONUP,
   WM_MOUSEMOVE,
@@ -20,8 +28,15 @@ export async function testit(): Promise<void> {
   const pdf = join(dir, "bookmarks.pdf");
   writeFileSync(pdf, makePdf(), "latin1");
   const { proc, client, frame } = await launchControlled(["-appdata", dir, pdf]);
+  const originalPointer = USE_NG ? null : getCursorPos();
   try {
     await client.waitForRenderIdle();
+    const moveNativePointer = !USE_NG && canMoveCursor();
+    if (!USE_NG) {
+      raiseProcessWindows(proc.pid!);
+      setForegroundWindow(frame);
+      console.log(`issue-6738: foreground=${getForegroundWindow()} expected=${frame}, moveNativePointer=${moveNativePointer}`);
+    }
     let tree = USE_NG ? 0 : findChildWindow(frame, "SysTreeView32");
     if (!USE_NG && !tree) throw new Error("no bookmarks tree");
     const initialTree = tree;
@@ -72,7 +87,20 @@ export async function testit(): Promise<void> {
         const startX = labelX.get(from), endX = labelX.get(to);
         if (startX === undefined || endX === undefined) throw new Error(`missing label coordinates for ${from} or ${to}`);
         console.log(`issue-6738: tree=${tree}, initially found=${initialTree}, ${from}(${startX},${start}) -> ${to}(${endX},${end})`);
+        // SetCapture can cause Windows to deliver a real WM_MOUSEMOVE. Keep its
+        // pointer coordinates aligned with the synthetic down/move/up so a
+        // stationary click cannot accidentally become a drag in the test.
+        async function alignPointer(px: number, py: number) {
+          if (!moveNativePointer) return;
+          const pos = clientToScreen(tree, px, py);
+          if (!setCursorPos(pos.x, pos.y)) throw new Error("unable to align native bookmark pointer");
+          await sleep(50);
+          const actual = getCursorPos();
+          if (actual.x !== pos.x || actual.y !== pos.y) throw new Error(`bookmark pointer ${JSON.stringify(actual)} != ${JSON.stringify(pos)}`);
+        }
+        await alignPointer(startX, start);
         sendMessage(tree, WM_LBUTTONDOWN, MK_LBUTTON, packCoords(startX, start));
+        if (startX !== endX || start !== end) await alignPointer(endX, end);
         sendMessage(tree, WM_MOUSEMOVE, MK_LBUTTON, packCoords(endX, end));
         sendMessage(tree, WM_LBUTTONUP, 0, packCoords(endX, end));
       }
@@ -105,6 +133,7 @@ export async function testit(): Promise<void> {
   } finally {
     client.close();
     await killAndWait(proc);
+    if (originalPointer) setCursorPos(originalPointer.x, originalPointer.y);
   }
 }
 
