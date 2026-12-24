@@ -868,6 +868,11 @@ void TabsOnChangedDoc(MainWindow* win) {
     }
     VerifyWindowTab(win, tab);
     UpdateTabTitle(tab);
+    // Replacing a lone Home tab with a document does not insert a tab, so
+    // AddTabToWindow never updates the previously hidden tab bar.
+    if (!win->tabsVisible && !tab->IsAboutTab()) {
+        UpdateTabWidth(win);
+    }
 }
 
 // Called when we're closing an entire window (quitting)

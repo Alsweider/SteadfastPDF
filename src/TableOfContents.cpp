@@ -1434,7 +1434,7 @@ static LRESULT CALLBACK BookmarkDragProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM 
 // The Bookmarks and Thumbnails views; a sidebar panel shows them (SidebarPanel.cpp)
 // the visible bookmark rows, for tests: "OK rowDy=18 width=240 wrap=1", then
 // "row y=0 dy=36 title=..." each (#1139)
-TempStr TocRowsResultTemp(int* exitCodeOut) {
+TempStr TocRowsResultTemp(int* exitCodeOut, bool geometry) {
     *exitCodeOut = 2;
     MainWindow* win = len(gWindows) > 0 ? gWindows[0] : nullptr;
     TreeView* tv = win ? win->tocTreeView : nullptr;
@@ -1446,14 +1446,26 @@ TempStr TocRowsResultTemp(int* exitCodeOut) {
     str::Builder out;
     int width = HwndClientRect(hwnd).dx;
     out.Append(fmt("OK rowDy=%d width=%d wrap=%d\n", TreeView_GetItemHeight(hwnd), width, tv->wrapText ? 1 : 0));
+    if (geometry) {
+        out.Append(fmt("diagnostic hwnd=%p\n", hwnd));
+    }
     for (HTREEITEM h = TreeView_GetFirstVisible(hwnd); h; h = TreeView_GetNextVisible(hwnd, h)) {
         RECT rc{};
         TreeView_GetItemRect(hwnd, h, &rc, FALSE);
         TocItem* item = (TocItem*)tv->GetTreeItemByHandle(h);
+        RECT label{};
+        if (geometry && TreeView_GetItemRect(hwnd, h, &label, TRUE)) {
+            out.Append(fmt("label x=%d dx=%d title=%s\n", (int)label.left, (int)(label.right - label.left),
+                           item ? item->title : Str{}));
+        }
         out.Append(
             fmt("row y=%d dy=%d title=%s\n", (int)rc.top, (int)(rc.bottom - rc.top), item ? item->title : Str{}));
     }
     return ToStrTemp(out);
+}
+
+TempStr TocRowsResultTemp(int* exitCodeOut) {
+    return TocRowsResultTemp(exitCodeOut, false);
 }
 
 void CreateToc(MainWindow* win) {
