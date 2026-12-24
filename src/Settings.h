@@ -513,8 +513,8 @@ struct ForwardSearch {
 // options for fullscreen mode
 struct Fullscreen {
     // legacy bool for fullscreen toolbar, only read from a settings file
-    // without a nonempty Fullscreen.Toolbar (internal; use Fullscreen.Toolbar
-    // instead)
+    // without a nonempty Fullscreen.Toolbar (internal; use
+    // Fullscreen.Toolbar instead)
     bool showToolbar;
     // toolbar mode in fullscreen: show (pinned), hide (no toolbar),
     // overlay (toolbar floats over the page, only shown when the mouse is
@@ -1432,8 +1432,8 @@ struct Settings {
     // number for the whole document. the saved position stays a chapter
     // bookmark either way, and next / previous page still cross chapters
     bool showChaptersInEbooks;
-    // legacy bool for toolbar, only read from a settings file without
-    // a nonempty Toolbar (internal; use Toolbar instead)
+    // legacy bool for toolbar, only read from a settings file without a
+    // nonempty Toolbar (internal; use Toolbar instead)
     bool showToolbar;
     // if true, the find UI is a floating, movable window with a results
     // list instead of the compact toolbar overlay

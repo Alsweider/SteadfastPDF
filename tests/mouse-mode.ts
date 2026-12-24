@@ -8,8 +8,8 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type ControlClient, ControlCommand, withControlledSumatra } from "./control.ts";
-import { assemblePdf, cmdId, EXE, runStandalone, SLOW_BUILD_FACTOR, tmpPath } from "./util.ts";
-import { ensureModifierKeysUp, findCanvas, sendCommandSync, waitForFrame } from "./win-automation.ts";
+import { assemblePdf, EXE, runStandalone, SLOW_BUILD_FACTOR, tmpPath } from "./util.ts";
+import { ensureModifierKeysUp, findCanvas, waitForFrame } from "./win-automation.ts";
 import {
   clientToScreen,
   getClientRect,
@@ -97,7 +97,7 @@ async function canvasCenter(pid: number): Promise<{ canvas: number; x: number; y
 }
 
 // #6732: compare handles within one process, since custom cursors belong to the app.
-async function checkPanCursor(pid: number, mode: string): Promise<void> {
+async function checkPanCursor(client: ControlClient, pid: number, mode: string): Promise<void> {
   const { canvas, x, y } = await canvasCenter(pid);
   raiseProcessWindows(pid);
   const old = getCursorPos();
@@ -119,15 +119,38 @@ async function checkPanCursor(pid: number, mode: string): Promise<void> {
     sendMessage(canvas, WM_LBUTTONUP, 0, pt);
     await sleep(150 * SLOW_BUILD_FACTOR);
     const released = getCurrentCursor();
-    const frame = await waitForFrame(pid);
-    sendCommandSync(frame, cmdId("CmdZoomFitPageAndSinglePage"));
-    await sleep(200 * SLOW_BUILD_FACTOR);
-    const fitted = await hover(x);
-    sendCommandSync(frame, cmdId("CmdZoomFitWidthAndContinuous"));
-    await sleep(200 * SLOW_BUILD_FACTOR);
-    if (fitted === open) {
-      throw new Error(mode + ": open hand on a page that fits");
+    // NG applies display-mode and cursor updates on a UI frame. Use the
+    // command protocol, wait for the requested zoom and render, and assert
+    // the fitted page is actually displayed before checking the cursor.
+    const invoke = async (command: string) => {
+      const result = await client.request(ControlCommand.TestInvokeCommand, [command]);
+      if (result[0] !== 0) throw new Error(`${mode}: ${command} failed: ${result[1]}`);
+    };
+    const awaitView = async (target: RegExp, singlePage: boolean) => {
+      const deadline = Date.now() + 5000 * SLOW_BUILD_FACTOR;
+      let info = "", scroll = "";
+      do {
+        info = await client.waitForRenderIdle();
+        scroll = String((await client.request(ControlCommand.TestScrollState, []))[1] ?? "");
+        if (target.test(info) && (!singlePage || /visible=1(?:\s|$)/.test(scroll))) {
+          return { info, scroll };
+        }
+        await sleep(50);
+      } while (Date.now() < deadline);
+      throw new Error(`${mode}: view did not reach ${target}: ${info}; ${scroll}`);
+    };
+    await invoke("CmdZoomFitPageAndSinglePage");
+    const { info: fittedInfo, scroll } = await awaitView(/zoomV=-1\.0(?:\s|$)/, true);
+    let fitted = await hover(x);
+    const cursorDeadline = Date.now() + 2000 * SLOW_BUILD_FACTOR;
+    while (fitted === open && Date.now() < cursorDeadline) {
+      fitted = await hover(x);
     }
+    if (!fitted || fitted === open) {
+      throw new Error(`${mode}: open hand on a page that fits: cursor=${fitted}, open=${open}; ${fittedInfo}; ${scroll}`);
+    }
+    await invoke("CmdZoomFitWidthAndContinuous");
+    await awaitView(/zoomV=-2\.0(?:\s|$)/, false);
     if (!open || !closed || open === closed || released !== open || (mode === "hand") !== (text === open)) {
       throw new Error(`${mode}: text=${text} hover=${open} pressed=${closed} released=${released}`);
     }
@@ -185,7 +208,7 @@ async function runMode(mode: string, pdf: string): Promise<Result> {
       await client.setNotificationsEnabled(false);
       res.zooms.push(await zoom(client));
       if ((mode === "default" || mode === "hand") && process.platform === "win32" && hasInteractiveDesktop()) {
-        await checkPanCursor(proc.pid!, mode);
+        await checkPanCursor(client, proc.pid!, mode);
         console.log(`mouse-mode: ${mode} cursor checks PASS`);
       } else if (mode === "default" || mode === "hand") {
         console.log(`mouse-mode: ${mode} cursor checks SKIPPED (no interactive Windows desktop)`);

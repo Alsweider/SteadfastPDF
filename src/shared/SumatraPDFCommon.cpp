@@ -1960,7 +1960,9 @@ MouseMode GetMouseMode() {
 }
 
 static bool CanPanPage(DisplayModel* dm) {
-    return dm->CanScrollLeft() || dm->CanScrollRight() || dm->CanScrollUp() || dm->CanScrollDown();
+    // Pan only if the page canvas extends beyond the viewport. A transient
+    // nonzero offset during relayout is not evidence that the page can pan.
+    return dm->NeedHScroll() || dm->NeedVScroll();
 }
 
 bool ShowDragHand(MainWindow* win) {
