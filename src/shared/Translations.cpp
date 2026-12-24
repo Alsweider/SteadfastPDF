@@ -391,7 +391,7 @@ bool Translations_UnitTestLookup() {
     void* saved = AtomicPtrGet(&gCurrentCatalog);
     Str d = StrL(
         "header\nheader\n:Open\nde:Offnen\nhe:Hebrew\n:Close\nfr:Fermer\n:Change Language\nde:Sprache\n:Change "
-        "Language...\nde:Sprache...\n:Open\nde:Dup\n");
+        "Language...\nde:Sprache...\n:Open\nde:Dup\n:Product\nde:SumatraPDF\nfr:SumatraPDF Web\n");
     auto* de = ParseTranslationsTxt(d, FindLangIdx(StrL("de")));
     auto* fr = ParseTranslationsTxt(d, FindLangIdx(StrL("fr")));
     auto* he = ParseTranslationsTxt(d, FindLangIdx(StrL("he")));
@@ -426,6 +426,11 @@ bool Translations_UnitTestLookup() {
             if (!str::Eq(value, StrL("Open")) && !str::Eq(value, StrL("Offnen"))) {
                 return;
             }
+            // Exercise the fork-specific branding cache as well as catalogue lookup.
+            Str product = Tr(StrL("Product"));
+            if (!str::Eq(product, StrL(kAppName)) && !str::Eq(product, StrL("SumatraPDF Web"))) {
+                return;
+            }
         }
         *passed = true;
     };
@@ -433,8 +438,13 @@ bool Translations_UnitTestLookup() {
     ThreadHandle thread = StartThread(MkFunc0<bool>(read, &passed), StrL("TranslationLookup"));
     for (int i = 0; i < 10000; i++) {
         AtomicPtrSet(&gCurrentCatalog, i % 2 ? de : fr);
+        ok = str::Eq(Tr(StrL("Product")), i % 2 ? StrL(kAppName) : StrL("SumatraPDF Web")) && ok;
     }
     ok = JoinThread(&thread, -1) && passed && ok;
+    AtomicPtrSet(&gCurrentCatalog, de);
+    Str heldProduct = Tr(StrL("Product"));
+    AtomicPtrSet(&gCurrentCatalog, fr);
+    ok = str::Eq(heldProduct, StrL(kAppName)) && str::Eq(Tr(StrL("Product")), StrL("SumatraPDF Web")) && ok;
     return ok;
 }
 
@@ -504,12 +514,15 @@ bool Translations_UnitTestAccessKeys() {
 static Str gBrandSrc[160];
 static Str gBrandDst[160];
 static int gBrandCount = 0;
+static Mutex gBrandMutex;
 
 static Str BrandTr(Str s) {
     Str orig = StrL("SumatraPDF");
     if (!str::Contains(s, orig)) {
         return s;
     }
+    // Guard cache lookup and insertion; returned copies stay valid after unlocking.
+    ScopedMutex lock(&gBrandMutex);
     for (int i = 0; i < gBrandCount; i++) {
         if (str::Eq(gBrandSrc[i], s)) {
             return gBrandDst[i];
