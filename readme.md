@@ -2,11 +2,13 @@
 
 # SteadfastPDF Reader
 
-SteadfastPDF is a lightweight, ad-free document reader with automatic session saving, protected settings backups and a focus on privacy and user autonomy. It is an independently maintained fork of SumatraPDF.
+<img align="right" width="100" alt="SteadfastPDF" src="https://github.com/user-attachments/assets/6e1bdcda-ac3d-4596-a026-d612ff5c42e3" />
+
+SteadfastPDF is a PDF and e-book reader that saves the list of open documents and their reading positions at configurable intervals (five minutes by default). It is an independently maintained fork of SumatraPDF, with no advertising or automatic crash-report uploads. A protected settings backup helps restore the previous session if the settings file is damaged.
 
 **Download:** [Latest release](https://github.com/Alsweider/SteadfastPDF/releases/latest)
 
-<img width=auto height="150" alt="SteadfastPDF" src="https://github.com/user-attachments/assets/6e1bdcda-ac3d-4596-a026-d612ff5c42e3" />
+<br clear="right" />
 
 ![SteadfastPDF Classic displaying The Mysterious Island by Jules Verne](docs/steadfastpdf-screenshot.png)
 
@@ -39,9 +41,9 @@ SteadfastPDF is a lightweight, ad-free document reader with automatic session sa
 - **[Issue reports](https://github.com/Alsweider/SteadfastPDF/pull/22):** Open a draft in SteadfastPDF's GitHub repository without uploading logs, settings or documents.
 - **[Reduced data transmission](https://github.com/Alsweider/SteadfastPDF/commit/042a07f8c4dc2dfd035045257454d674df0e85e2):** Update checks send no additional client or system identification parameters.
 
-### For Developers
+### Offline translation catalogue
 
-The [offline translation catalogue](translations/README.md) includes preserved upstream snapshots and separate SteadfastPDF overrides. Classic and NG can be built without an AppTranslator account, API key or translation download at build time.
+The [offline translation catalogue](translations/README.md) includes preserved upstream snapshots and separate SteadfastPDF overrides. Developers can modify or extend the catalogue and build Classic and NG without an AppTranslator account, API key or translation download at build time.
 
 ### Windows SmartScreen
 
