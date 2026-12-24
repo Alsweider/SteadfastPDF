@@ -375,6 +375,7 @@ enum class ControlCmd : u16 {
     // [action]: "state" reports the Alt+T translation tip and the Translate
     // dialog, "accel" the command of Alt+T (TranslateTipTestResultTemp)
     TestTranslateTip = 200,
+    TestClassicCursorDiagnostic = 201,
 };
 
 enum class ControlFrameAction : u8 {

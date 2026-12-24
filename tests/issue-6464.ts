@@ -64,7 +64,7 @@ async function readBar(client: ControlClient): Promise<Bar> {
   };
 }
 
-async function waitForTabs(client: ControlClient, want: number): Promise<Bar> {
+async function waitForTabs(client: ControlClient, want: number, phase = "tab layout"): Promise<Bar> {
   const deadline = Date.now() + TABS_READY_MS;
   for (;;) {
     const b = await readBar(client);
@@ -72,7 +72,10 @@ async function waitForTabs(client: ControlClient, want: number): Promise<Bar> {
       return b;
     }
     if (Date.now() > deadline) {
-      throw new Error(`issue-6464: want ${want} tabs, got ${b.tabs.length}`);
+      const actual = await client.request(ControlCommand.TestSelectTab, [-1]);
+      const current = await client.request(ControlCommand.TestCurrentTab, []);
+      const widths = await client.request(ControlCommand.TestTabWidths, []);
+      throw new Error(`issue-6464: ${phase}: want ${want} visible tabs, got ${b.tabs.length}; actual=${JSON.stringify(actual)}; current=${JSON.stringify(current)}; widths=${JSON.stringify(widths)}; bar=${JSON.stringify(b)}`);
     }
     await sleep(50);
   }
@@ -150,7 +153,7 @@ async function testNoHomeTab(paths: string[], appdata: string): Promise<void> {
   const withDoc = await launchControlled(["-appdata", appdata, paths[0]!]);
   try {
     await withDoc.client.waitForRenderIdle();
-    const docDx = (await waitForTabs(withDoc.client, 1)).tabs[0]!.rect.dx;
+    const docDx = (await waitForTabs(withDoc.client, 1, "NoHomeTab: initial document")).tabs[0]!.rect.dx;
     sendCommandSync(withDoc.frame, cmdId("CmdNewTab"));
     await waitForTabs(withDoc.client, 2);
     await expectSearchFocus(withDoc.client);
@@ -175,7 +178,7 @@ async function testNoHomeTab(paths: string[], appdata: string): Promise<void> {
     await expectSearchFocus(empty.client);
     openFile(empty.frame, paths[0]!);
     await waitForDocument(empty.client);
-    await waitForTabs(empty.client, 1);
+    await waitForTabs(empty.client, 1, "NoHomeTab: open document from empty window");
   } finally {
     await killAndWait(empty.proc);
   }

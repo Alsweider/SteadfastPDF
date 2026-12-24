@@ -1453,10 +1453,16 @@ TempStr TocRowsResultTemp(int* exitCodeOut) {
     str::Builder out;
     int width = HwndClientRect(hwnd).dx;
     out.Append(fmt("OK rowDy=%d width=%d wrap=%d\n", TreeView_GetItemHeight(hwnd), width, tv->wrapText ? 1 : 0));
+    out.Append(fmt("diagnostic hwnd=%p\n", hwnd));
     for (HTREEITEM h = TreeView_GetFirstVisible(hwnd); h; h = TreeView_GetNextVisible(hwnd, h)) {
         RECT rc{};
         TreeView_GetItemRect(hwnd, h, &rc, FALSE);
         TocItem* item = (TocItem*)tv->GetTreeItemByHandle(h);
+        RECT label{};
+        if (TreeView_GetItemRect(hwnd, h, &label, TRUE)) {
+            out.Append(fmt("label x=%d dx=%d title=%s\n", (int)label.left, (int)(label.right - label.left),
+                           item ? item->title : Str{}));
+        }
         out.Append(
             fmt("row y=%d dy=%d title=%s\n", (int)rc.top, (int)(rc.bottom - rc.top), item ? item->title : Str{}));
     }
