@@ -38,5 +38,6 @@ export async function testit(opts?: SuiteOptions): Promise<void> {
 }
 
 if (import.meta.main) {
+  if (process.argv.includes("-from")) throw new Error("-from is only supported by run-all and run-almost-all");
   await runSuiteMain(testit);
 }

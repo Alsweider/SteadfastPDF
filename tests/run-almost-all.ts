@@ -6,7 +6,8 @@
 // Headless tests run in parallel before the remaining serial UI tests.
 // issue-5978 finishes before any other test starts.
 //
-// Run:  bun tests/run-almost-all.ts [--no-build] [-silent] [-ng] [-exe <SumatraPDF.exe>]
+// Run:  bun tests/run-almost-all.ts [--no-build] [-silent] [-ng] [-exe <SumatraPDF.exe>] [-from <test>]
+// -from resumes serial tests at that name; the parallel batch still runs.
 //
 // Register a new fast test here. Inherently-slow ones go in tests/run-all.ts.
 //
@@ -17,6 +18,7 @@
 
 import { finishProcessReuse, noteReuseTest, orderForReuse } from "./shared-session.ts";
 import { runParallelTests } from "./run-parallel.ts";
+import { parseResumeFrom, selectSerialTests } from "./suite-resume.ts";
 import {
   formatDuration,
   resetTestTimes,
@@ -1571,17 +1573,26 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6588", issue6588],
 ]);
 
-export async function testit(opts?: SuiteOptions): Promise<void> {
+export const fastSerialTests = tests.filter(([name]) => !parallelScripts.has(name));
+export const fastParallelCount = parallelScripts.size;
+
+type FastSuiteOptions = SuiteOptions & { serialSelection?: NamedTest[] };
+
+export async function testit(opts?: FastSuiteOptions): Promise<void> {
   const t0 = performance.now();
   const silent = opts?.silent ?? false;
   if (!opts?.keepTestTimes) resetTestTimes();
-  startSuiteProgress(tests.length);
+  const selected = opts?.serialSelection ?? fastSerialTests;
+  const runCount = selected.length + fastParallelCount;
+  const skipped = fastSerialTests.length - selected.length;
+  startSuiteProgress(runCount);
   // the right half of the screen: this suite is run by a person, so the window
   // stays out of the way (run-github-ci.ts asks for the whole work area)
   setTestWindowLayout("rightHalf");
-  const [first, ...uiTests] = tests.filter(([name]) => !parallelScripts.has(name));
   const serialOpts = { silent, keepTestTimes: true, summary: false };
-  await runNamedTests([first!], serialOpts);
+  const includesFirst = selected[0] === fastSerialTests[0];
+  const uiTests = includesFirst ? selected.slice(1) : selected;
+  if (includesFirst) await runNamedTests([selected[0]!], serialOpts);
 
   // Some UI tests enumerate or shut down processes by image name.
   await runParallelTests(parallelScripts, silent);
@@ -1592,11 +1603,12 @@ export async function testit(opts?: SuiteOptions): Promise<void> {
   }
   if (opts?.summary ?? true) {
     console.log(
-      `\n✅ ${opts?.heading ?? "run-almost-all"}: ${tests.length} tests passed in ${formatDuration(performance.now() - t0)}`,
+      `\n✅ ${opts?.heading ?? "run-almost-all"}: ${runCount} tests passed in ${formatDuration(performance.now() - t0)}${skipped ? ` (${skipped} earlier serial tests not run)` : ""}`,
     );
   }
 }
 
 if (import.meta.main) {
-  await runSuiteMain(testit);
+  const serialSelection = selectSerialTests(fastSerialTests, parseResumeFrom(process.argv.slice(2)));
+  await runSuiteMain((opts) => testit({ ...opts, serialSelection }));
 }
