@@ -2,10 +2,10 @@
 
 Maintainer reference; not a user-facing feature comparison. This register records the disposition of upstream commits, not a measure of product quality or proof of a missing feature.
 
-- Upstream: [`22dc58a8`](https://github.com/sumatrapdfreader/sumatrapdf/commit/22dc58a8f2a9b60600c44568c7a9d600b9b99241) (2026-12-24).
+- Upstream: [`6ccf3bb6`](https://github.com/sumatrapdfreader/sumatrapdf/commit/6ccf3bb6a5e279a7023ddfd3e7f3a4c28202a6e0) (2026-12-24).
 - Fork baseline: [`3e39ab07`](https://github.com/Alsweider/SteadfastPDF/commit/3e39ab0768954393905ffcedb74edf165ce4a520).
 - Common ancestor: `16952a485fb79864325066862e96df4a52642034`.
-- Input: 137 upstream-only commit identities; cherry-picks and equivalent fixes may already exist under different identities.
+- Input: 142 upstream-only commit identities; cherry-picks and equivalent fixes may already exist under different identities.
 
 ## Workflow
 
@@ -155,3 +155,8 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`a5eba464`](https://github.com/sumatrapdfreader/sumatrapdf/commit/a5eba4643da88cf63089ff8e3d9c392643836845) | Convert page pixmaps directly into GPUI image storage | review | Review GPUI dependency compatibility and image ownership. |
 | [`c5eea03b`](https://github.com/sumatrapdfreader/sumatrapdf/commit/c5eea03b43fe8ec3f4040e5fc28d2f2827d374c8) | Update GPUI for SSE2 and NEON image conversion | review | Review GPUI update and architecture-specific acceleration with preceding image conversion. |
 | [`22dc58a8`](https://github.com/sumatrapdfreader/sumatrapdf/commit/22dc58a8f2a9b60600c44568c7a9d600b9b99241) | Scale NG Home text and layout with UIFontSize | review | Review NG home layout and existing font sizing/localized labels. |
+| [`609be47c`](https://github.com/sumatrapdfreader/sumatrapdf/commit/609be47c97d2b721e1fec30f1d9caffb4227b577) | Coalesce vertical wheel steps in NG continuous view | review | Review alongside smooth scrolling; retain configured zoom and page boundaries. |
+| [`30333549`](https://github.com/sumatrapdfreader/sumatrapdf/commit/303335498a1fbe9e75f7cfdb1682b6bdb7b71cdb) | Restore maximized X11 windows and support Linux UI scaling | review | Review X11 position/scaling and GPUI dependencies. |
+| [`22d8a554`](https://github.com/sumatrapdfreader/sumatrapdf/commit/22d8a554f8c936eeb96b22498217b5759853bf3b) | Fix Advanced Settings defaults and add Apply (fixed #6773) | review | Review Advanced Settings defaults and apply/reload handling; preserve fork settings and privacy defaults. |
+| [`e3b36b26`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e3b36b269a6a7b1768a5fd1c1376d6ab22b43a38) | Group consecutive ink strokes into one annotation (fixed #6774) | review | Review ink grouping and undo behavior; preserve explicit annotation saving. |
+| [`6ccf3bb6`](https://github.com/sumatrapdfreader/sumatrapdf/commit/6ccf3bb6a5e279a7023ddfd3e7f3a4c28202a6e0) | Fix F7 caret movement across page boundaries (fixed #6775) | review | Review keyboard navigation and caret behavior across pages. |
