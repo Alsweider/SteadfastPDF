@@ -128,12 +128,6 @@ static HWND SessionWindowHwnd(MainWindow* win) {
 #endif
 
 static void RememberSessionState(Vec<SavedLazyTab>& lazyTabs) {
-#if defined(SUMATRA_NG)
-    // The last window has already saved the session.
-    if (len(gWindows) == 0) {
-        return;
-    }
-#endif
     if (!SettingsRememberOpenedFiles()) {
         FreeSessionDataVec(gSettings->sessionData);
         return;
@@ -223,6 +217,12 @@ static void RememberSessionState(Vec<SavedLazyTab>& lazyTabs) {
 }
 
 void SaveWindowSessionState() {
+    // During startup, LoadSettings() can save migrated preferences before any
+    // window exists. Preserve the loaded session until there are live windows
+    // to snapshot. The last closing window has already saved its session.
+    if (len(gWindows) == 0) {
+        return;
+    }
     // update display states for all tabs
     // we snapshot the list because SaveSettings() can be called re-entrantly
     // (e.g. from LoadDocumentFinish while other documents are still loading/closing)
