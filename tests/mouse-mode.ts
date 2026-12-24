@@ -8,7 +8,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type ControlClient, ControlCommand, withControlledSumatra } from "./control.ts";
-import { assemblePdf, EXE, runStandalone, SLOW_BUILD_FACTOR, tmpPath } from "./util.ts";
+import { assemblePdf, EXE, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG } from "./util.ts";
 import { ensureModifierKeysUp, findCanvas, waitForFrame } from "./win-automation.ts";
 import {
   clientToScreen,
@@ -101,24 +101,49 @@ async function checkPanCursor(client: ControlClient, pid: number, mode: string):
   const { canvas, x, y } = await canvasCenter(pid);
   raiseProcessWindows(pid);
   const old = getCursorPos();
-  async function hover(px: number) {
+  type CursorSample = { desktop: bigint; local: bigint; global: bigint; raw: string };
+  async function sample(expected: string[]): Promise<CursorSample> {
+    if (!USE_NG) return { desktop: getCurrentCursor(), local: 0n, global: 0n, raw: "Classic" };
+    const deadline = Date.now() + 3000 * SLOW_BUILD_FACTOR;
+    let raw = "";
+    do {
+      // The control request reads the live canvas and gpui hit-tested cursor
+      // on the UI thread, not a cursor calculated solely for the test.
+      await client.waitForRenderIdle();
+      const res = await client.request(ControlCommand.TestUiState, ["mouse-cursor"]);
+      raw = String(res[1] ?? "").trim();
+      const m = /^OK requested=(\S+) native=(\S+) applied=(\S+) custom=(\d+) hidden=(\d+) pointer=(\d+) local=(\d+) global=(\d+) info=(\d+) flags=(\d+)$/.exec(raw);
+      if (res[0] === 0 && m) {
+        const [requested, native, applied] = m.slice(1, 4);
+        const custom = requested === "open-hand" || requested === "closed-hand";
+        if (expected.includes(requested!) && applied === requested &&
+            native === (custom ? requested : "none") && m[4] === (custom ? "1" : "0") &&
+            m[5] === "0" && m[6] === "1") {
+          return { desktop: getCurrentCursor(), local: BigInt(m[7]!), global: BigInt(m[8]!), raw };
+        }
+      }
+      await sleep(50);
+    } while (Date.now() < deadline);
+    throw new Error(`${mode}: NG cursor expected ${expected.join(" or ")}: ${raw}`);
+  }
+  async function hover(px: number, expected: string[]) {
     const pos = clientToScreen(canvas, px, y);
     setCursorPos(pos.x, pos.y);
     sendMessage(canvas, WM_MOUSEMOVE, 0, packCoords(px, y));
     await sleep(200 * SLOW_BUILD_FACTOR);
-    return getCurrentCursor();
+    return sample(expected);
   }
   try {
-    const text = await hover(x);
+    const text = await hover(x, [mode === "hand" ? "open-hand" : "text"]);
     const margin = Math.floor(x / 8);
-    const open = await hover(margin);
+    const open = await hover(margin, ["open-hand"]);
     const pt = packCoords(margin, y);
     sendMessage(canvas, WM_LBUTTONDOWN, MK_LBUTTON, pt);
     await sleep(150 * SLOW_BUILD_FACTOR);
-    const closed = getCurrentCursor();
+    const closed = await sample(["closed-hand"]);
     sendMessage(canvas, WM_LBUTTONUP, 0, pt);
     await sleep(150 * SLOW_BUILD_FACTOR);
-    const released = getCurrentCursor();
+    const released = await sample(["open-hand"]);
     // NG applies display-mode and cursor updates on a UI frame. Use the
     // command protocol, wait for the requested zoom and render, and assert
     // the fitted page is actually displayed before checking the cursor.
@@ -152,18 +177,38 @@ async function checkPanCursor(client: ControlClient, pid: number, mode: string):
     };
     await invoke("CmdZoomFitPageAndSinglePage");
     const { info: fittedInfo, scroll } = await awaitView("single page", "fit page", true);
-    let fitted = await hover(x);
-    const cursorDeadline = Date.now() + 2000 * SLOW_BUILD_FACTOR;
-    while (fitted === open && Date.now() < cursorDeadline) {
-      fitted = await hover(x);
-    }
-    if (!fitted || fitted === open) {
-      throw new Error(`${mode}: open hand on a page that fits: cursor=${fitted}, open=${open}; ${fittedInfo}; ${scroll}`);
+    const fittedExpected = mode === "hand" ? ["arrow"] : ["arrow", "text"];
+    let fitted = await hover(x, fittedExpected);
+    if (!USE_NG) {
+      const cursorDeadline = Date.now() + 2000 * SLOW_BUILD_FACTOR;
+      while (fitted.desktop === open.desktop && Date.now() < cursorDeadline) {
+        fitted = await hover(x, fittedExpected);
+      }
     }
     await invoke("CmdZoomFitWidthAndContinuous");
     await awaitView("continuous", "fit width", false);
-    if (!open || !closed || open === closed || released !== open || (mode === "hand") !== (text === open)) {
-      throw new Error(`${mode}: text=${text} hover=${open} pressed=${closed} released=${released}`);
+
+    const samples = [text, open, closed, released, fitted];
+    const sources = USE_NG ? ["desktop", "local", "global"] as const : ["desktop"] as const;
+    let nativeChecks = 0;
+    for (const source of sources) {
+      const [t, o, c, r, f] = samples.map((x) => x[source]);
+      if (USE_NG && samples.every((x) => x[source] === 0n)) {
+        console.log(`mouse-mode: ${mode} ${source} native handle probe unavailable (all zero)`);
+        continue;
+      }
+      if (!t || !o || !c || !r || !f || o === c || r !== o || f === o || (mode === "hand") !== (t === o)) {
+        throw new Error(`${mode}: ${source} cursor handles text=${t} hover=${o} pressed=${c} released=${r} fitted=${f}; ${fittedInfo}; ${scroll}; ${samples.map(x => x.raw).join(" | ")}`);
+      }
+      nativeChecks++;
+    }
+    if (USE_NG) {
+      console.log(`mouse-mode: ${mode} NG applied cursor and custom-image checks PASS`);
+      if (nativeChecks === 0) {
+        console.log(`mouse-mode: ${mode} native OS handle verification SKIPPED (all three probes returned no handle)`);
+      } else {
+        console.log(`mouse-mode: ${mode} native OS handle verification PASS (${nativeChecks} probes)`);
+      }
     }
   } finally {
     setCursorPos(old.x, old.y);
@@ -220,7 +265,7 @@ async function runMode(mode: string, pdf: string): Promise<Result> {
       res.zooms.push(await zoom(client));
       if ((mode === "default" || mode === "hand") && process.platform === "win32" && hasInteractiveDesktop()) {
         await checkPanCursor(client, proc.pid!, mode);
-        console.log(`mouse-mode: ${mode} cursor checks PASS`);
+        if (!USE_NG) console.log(`mouse-mode: ${mode} cursor checks PASS`);
       } else if (mode === "default" || mode === "hand") {
         console.log(`mouse-mode: ${mode} cursor checks SKIPPED (no interactive Windows desktop)`);
       }
