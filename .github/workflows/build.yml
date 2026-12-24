@@ -104,6 +104,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/toolbar-mode-settings.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/annot-revision-cloud.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/annot-color-dropdown.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package NG Windows x64
         shell: pwsh
         run: |
@@ -251,6 +255,10 @@ jobs:
           bun tests/command-names-language.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/toolbar-mode-settings.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/annot-revision-cloud.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/annot-color-dropdown.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package Classic Windows x64
         shell: pwsh

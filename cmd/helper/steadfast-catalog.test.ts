@@ -208,3 +208,14 @@ test("toolbar mode labels cover every offline language without losing placeholde
   }
   expect(entries.get("Toolbar: %s")?.get("de")).toBe("Werkzeugleiste: %s");
 });
+
+
+test("cloudy border is translated for all offline locales", async () => {
+  const { entries } = readCatalog(await Bun.file(new URL("../../translations/catalog.txt", import.meta.url)).text());
+  const labels = entries.get("Cloudy Border");
+  expect(labels?.size).toBe(72);
+  for (const [locale] of gLangs.filter(([code]) => code !== "en")) {
+    expect(labels?.get(locale)?.length).toBeGreaterThan(0);
+  }
+  expect(labels?.get("de")).toBe("Wolkenförmiger Rand");
+});
