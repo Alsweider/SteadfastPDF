@@ -1,11 +1,14 @@
 [![Build](https://github.com/Alsweider/SteadfastPDF/actions/workflows/build.yml/badge.svg?branch=steadfastpdf)](https://github.com/Alsweider/SteadfastPDF/actions/workflows/build.yml)
 
 # SteadfastPDF Reader
+
+<img align="right" width="100" alt="SteadfastPDF" src="https://github.com/user-attachments/assets/6e1bdcda-ac3d-4596-a026-d612ff5c42e3" />
+
 SteadfastPDF is a PDF and e-book reader that saves the list of open documents and their reading positions at configurable intervals (five minutes by default). It is an independently maintained fork of SumatraPDF, with no advertising or automatic crash-report uploads. A protected settings backup helps restore the previous session if the settings file is damaged.
 
 **Download:** [Latest release](https://github.com/Alsweider/SteadfastPDF/releases/latest)
 
-<img width=auto height="150" alt="SteadfastPDF" src="https://github.com/user-attachments/assets/6e1bdcda-ac3d-4596-a026-d612ff5c42e3" />
+<br clear="right" />
 
 ![SteadfastPDF Classic displaying The Mysterious Island by Jules Verne](docs/steadfastpdf-screenshot.png)
 
