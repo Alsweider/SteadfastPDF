@@ -21,6 +21,7 @@ import {
   getWindowPid,
   getWindowRect,
   getWindowText,
+  getWorkArea,
   isWindowAbove,
   isWindowVisible,
   MK_RBUTTON,
@@ -575,6 +576,25 @@ async function closeHoverMenu(client: ControlClient, pid: number, frame: number)
   throw new Error("annot-color-dropdown: the toolbar drop-down would not close");
 }
 
+// Classic's Edit PDF row is centred but does not wrap at narrow widths.
+// These tests exercise every colour button, not clipping: use the work area's
+// width rather than the standard half-screen fixture. Keep the click bounds
+// assertion so an inaccessible button is still a failure, never a skipped test.
+function toolbarWindowArgs(): string[] {
+  if (USE_NG) {
+    parkCursorAway();
+    return [];
+  }
+  const work = getWorkArea();
+  const margin = 16;
+  const width = Math.min(1400, work.right - work.left - 2 * margin);
+  const height = Math.min(900, work.bottom - work.top - 2 * margin);
+  const x = work.left + margin;
+  const y = work.top + margin;
+  parkCursorAway([{ left: x, top: y, right: x + width, bottom: y + height }]);
+  return ["-window-pos", `${width}x${height}@${x}x${y}`];
+}
+
 async function testToolbarButtons(): Promise<void> {
   const dir = tmpPath("annot-color-dropdown-buttons");
   rmSync(dir, { recursive: true, force: true });
@@ -593,8 +613,8 @@ async function testToolbarButtons(): Promise<void> {
     "latin1",
   );
 
-  parkCursorAway();
-  const { proc, client, frame } = await launchControlled(["-appdata", appdata, pdf]);
+  const windowArgs = toolbarWindowArgs();
+  const { proc, client, frame } = await launchControlled(["-appdata", appdata, ...windowArgs, pdf]);
   const pid = proc.pid!;
   try {
     await client.waitForRenderIdle();
@@ -779,8 +799,8 @@ async function testCurrentColorAdded(): Promise<void> {
     "latin1",
   );
 
-  parkCursorAway();
-  const { proc, client, frame } = await launchControlled(["-appdata", appdata, pdf]);
+  const windowArgs = toolbarWindowArgs();
+  const { proc, client, frame } = await launchControlled(["-appdata", appdata, ...windowArgs, pdf]);
   const pid = proc.pid!;
   try {
     await client.waitForRenderIdle();
