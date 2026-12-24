@@ -18698,7 +18698,6 @@ Exit:
 
     PlatformFontDestroy();
     uitask::Destroy();
-    trans::Destroy();
 
     FreeAcceleratorTables();
 
@@ -18725,6 +18724,8 @@ Exit:
         UninstallCrashHandler();
     }
     DeleteAppTools();
+    // Free borrowed translation strings only after worker and UI shutdown.
+    trans::Destroy();
     DestroyPerfLog();
     DestroyLogging();
     DestroyTempArena();

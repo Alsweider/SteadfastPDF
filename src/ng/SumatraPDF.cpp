@@ -9197,11 +9197,12 @@ int GpuiMain(int argc, char** argv) {
     FreeExternalViewers();
     FreeAcceleratorTables();
     CleanUpSettings();
-    trans::Destroy();
     delete gFlags;
     gFlags = nullptr;
     uitask::Destroy();
     gp::AppFree(app);
+    // Free borrowed translation strings only after worker and UI shutdown.
+    trans::Destroy();
 #if OS_WIN
     if (hInstanceMutex) {
         CloseHandle(hInstanceMutex);
