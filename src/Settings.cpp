@@ -563,14 +563,14 @@ static const StructInfo gPrinterDefaultsInfo = {
     false};
 static_assert(dimof(gPrinterDefaultsFields) == 5);
 
-static const char* gEnumFullscreenToolbar[] = {"", "show", "hide", "overlay", nullptr};
+static const char* gEnumFullscreenToolbar[] = {"show", "hide", "overlay", nullptr};
 static const char* gEnumFullscreenDisplayMode[] = {
     "",           "automatic",         "single page",          "facing", "book view",
     "continuous", "continuous facing", "continuous book view", nullptr};
 static const FieldInfo gFullscreenFields[] = {
     {offsetof(Fullscreen, showToolbar), SettingType::Bool, false, true},
     {offsetof(Fullscreen, toolbar), SettingType::String, (intptr_t)"hide", false, false, gEnumFullscreenToolbar,
-     "show or hide, from Fullscreen.ShowToolbar"},
+     nullptr},
     {offsetof(Fullscreen, showMenubar), SettingType::Bool, false},
     {offsetof(Fullscreen, displayMode), SettingType::String, (intptr_t)"", false, false, gEnumFullscreenDisplayMode,
      "single page in presentation, the current layout in windowed fullscreen"},
@@ -580,9 +580,9 @@ static const StructInfo gFullscreenInfo = {
     (u16)dimof(gFullscreenFields),
     gFullscreenFields,
     "ShowToolbar\0Toolbar\0ShowMenubar\0DisplayMode",
-    "legacy bool for fullscreen toolbar; if Fullscreen.Toolbar is empty, derived as show/hide (internal; use "
-    "Fullscreen.Toolbar instead)\0toolbar mode in fullscreen: show (pinned), hide (no toolbar), overlay (toolbar "
-    "floats over the page, only shown when the mouse is near it). if empty, derived from Fullscreen.ShowToolbar\0if "
+    "legacy bool for fullscreen toolbar, only read from a settings file without a nonempty Fullscreen.Toolbar "
+    "(internal; use Fullscreen.Toolbar instead)\0toolbar mode in fullscreen: show (pinned), hide (no toolbar), "
+    "overlay (toolbar floats over the page, only shown when the mouse is near it)\0if "
     "true, show the menu bar in fullscreen mode\0page layout in presentation (Ctrl+L) and windowed fullscreen "
     "(Shift+Ctrl+L / F11). empty keeps the current behavior: presentation uses single page, windowed fullscreen keeps "
     "the existing layout",
@@ -1133,7 +1133,7 @@ static const char* gEnumSettingsThumbnailsType[] = {"legacy", "full", "lastread"
 static const char* gEnumSettingsFilePicker[] = {"", "os", "sumatrapdf", nullptr};
 static const char* gEnumSettingsPrinterUI[] = {"", "auto", "modern", "classic", nullptr};
 static const char* gEnumSettingsOpenOnOtherDesktop[] = {"switch", "move", "copy", nullptr};
-static const char* gEnumSettingsToolbar[] = {"", "show", "hide", "overlay", nullptr};
+static const char* gEnumSettingsToolbar[] = {"show", "hide", "overlay", nullptr};
 static const char* gEnumSettingsToolbarPosition[] = {"top", "bottom", nullptr};
 static const char* gEnumSettingsPageInfoLocation[] = {"notification", "legacy", "bottom", "bottom-overlay", nullptr};
 static const char* gEnumSettingsSidebarBottomView[] = {"", "favorites", "bookmarks", "thumbnails", nullptr};
@@ -1199,8 +1199,7 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, showTips), SettingType::Bool, false},
     {offsetof(Settings, customColors), SettingType::String, 0, true},
     {offsetof(Settings, showToolbar), SettingType::Bool, true, true},
-    {offsetof(Settings, toolbar), SettingType::String, (intptr_t)"show", false, false, gEnumSettingsToolbar,
-     "show or hide, from ShowToolbar"},
+    {offsetof(Settings, toolbar), SettingType::String, (intptr_t)"show", false, false, gEnumSettingsToolbar, nullptr},
     {offsetof(Settings, toolbarPosition), SettingType::String, (intptr_t)"top", false, false,
      gEnumSettingsToolbarPosition, nullptr},
     {offsetof(Settings, pageInfoLocation), SettingType::String, (intptr_t)"notification", false, false,
@@ -1480,10 +1479,10 @@ const StructInfo gSettingsInfo = {
     "within that chapter, in the toolbar, Go to Page and the page-info tip. if false, those show one page number for "
     "the whole document. the saved position stays a chapter bookmark either way, and next / previous page still cross "
     "chapters\0if true, show tips on the home page\0up to 13 custom colors for the background color picker, separated "
-    "by space (e.g. '#ff0000 #00ff00 #0000ff')\0legacy bool for toolbar; if Toolbar is empty, derived as show/hide "
-    "(internal; use Toolbar instead)\0toolbar mode: show (pinned), hide (no toolbar), overlay (toolbar floats over the "
-    "page, sized to its natural width and centered, only shown when the mouse is near it). if empty, derived from "
-    "ShowToolbar\0where the toolbar is placed: top or bottom (applies to both show and overlay modes)\0where Toggle "
+    "by space (e.g. '#ff0000 #00ff00 #0000ff')\0legacy bool for toolbar, only read from a settings file without a "
+    "nonempty Toolbar (internal; use Toolbar instead)\0toolbar mode: show (pinned), hide (no toolbar), overlay "
+    "(toolbar floats over the page, sized to its natural width and centered, only shown when the mouse is near "
+    "it)\0where the toolbar is placed: top or bottom (applies to both show and overlay modes)\0where Toggle "
     "Page Info (i) shows the page information: notification (or legacy), a tip over the document; bottom, a bar below "
     "the document with more about the file and the page; bottom-overlay, the same bar drawn over the bottom of the "
     "document\0height in points of a thin bar along the bottom of the document that shows how far into it the current "

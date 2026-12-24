@@ -107,7 +107,7 @@ void UpdateFixedPageScrollbarsVisibility() {}
 
 void ApplySettingsToWindowsUi() {}
 
-void ReloadSettingsUpdateWindows(bool) {}
+void ReloadSettingsUpdateWindows() {}
 
 void MaybeRedrawHomePage() {}
 
@@ -118,7 +118,9 @@ SettingsApplyState GetSettingsApplyState() {
 void ApplyChangedSettingsAndRelayout(const SettingsApplyState&) {}
 
 SeqStrings gScrollbarModeNames = "windows\0smart\0overlay\0hidden\0";
-SeqStrings gToolbarModeNames = "show\0hide\0overlay\0";
+void SetToolbarMode(int) {}
+void SetFullscreenToolbarMode(int) {}
+void SyncLegacyToolbarSettings() {}
 SeqStrings gToolbarPositionNames = "top\0bottom\0";
 
 // ng: bodies copied from orig SumatraPDF.cpp; the model asks for them, the
@@ -251,3 +253,4 @@ bool ApplyReadAloudVoiceFromSettings() {
 
 // the MouseMode commands are in SumatraPDFCommon.cpp, app-target only
 void CreateMouseModeCommands() {}
+void CreateToolbarModeCommands() {}

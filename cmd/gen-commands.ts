@@ -460,6 +460,7 @@ const commandsRaw = [
     "CmdTranslateSelectionTooltip", "Translate Selection in Tooltip",
     "CmdUpgradeInstalled", "Update Existing Installation...",
     "CmdSetMouseMode", "Next Mouse Mode",
+    "CmdSetToolbarMode", "Set Toolbar Mode",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them

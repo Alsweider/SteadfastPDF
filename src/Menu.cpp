@@ -67,6 +67,7 @@
 #include "MenuCommon.h"
 #include "MenuDefs.h"
 #include "MouseMode.h"
+#include "ToolbarCommon.h"
 
 // clang-format off
 static MenuDef menuDefZoomShort[] = {
@@ -320,6 +321,28 @@ static void AppendMouseModesToMenu(HMENU m) {
                        MouseModeCmdId(GetMouseMode()), MF_BYCOMMAND);
 }
 
+static void CheckToolbarMode(HMENU m, MainWindow* win) {
+    CheckMenuRadioItem(m, ToolbarModeCmdId(kToolbarShow), ToolbarModeCmdId(kToolbarHide),
+                       ToolbarModeCmdId(ToolbarModeForWindow(win)), MF_BYCOMMAND);
+}
+
+// the submenu is named Toolbar: its items are the modes and the next one
+static void AppendToolbarModesToMenu(HMENU m, BuildMenuCtx* ctx) {
+    for (int mode : kToolbarModesInMenu) {
+        int cmdId = ToolbarModeCmdId(mode);
+        TempStr s = AppendAccelKeyToMenuStringTemp(ToolbarModeDisplayName(mode), cmdId);
+        AppendMenuW(m, MF_STRING, (UINT_PTR)cmdId, CWStrTemp(s));
+    }
+    // shows F8, which goes to the next mode (#6714)
+    AppendMenuW(m, MF_SEPARATOR, 0, nullptr);
+    TempStr next = AppendAccelKeyToMenuStringTemp(Tr("&Next Mode"), CmdToggleToolbar);
+    AppendMenuW(m, MF_STRING, (UINT_PTR)CmdToggleToolbar, CWStrTemp(next));
+    // MenuUpdateStateForWindow() does the menu bar
+    if (ctx && ctx->tab && ctx->tab->win) {
+        CheckToolbarMode(m, ctx->tab->win);
+    }
+}
+
 static void AppendSelectionHandlersToMenu(HMENU m, bool isEnabled) {
     Vec<CustomCommand*> cmds;
     GetCommandsWithOrigId(cmds, CmdSelectionHandler);
@@ -529,6 +552,9 @@ HMENU BuildMenuFromDef(MenuDef* menuDef, HMENU menu, BuildMenuCtx* ctx) {
     }
     if (menuDef == menuDefMouseMode) {
         AppendMouseModesToMenu(menu);
+    }
+    if (menuDef == menuDefToolbarMode) {
+        AppendToolbarModesToMenu(menu, ctx);
     }
 
     bool addExternalViewersNext = false;
@@ -922,12 +948,7 @@ static void MenuUpdateStateForWindow(MainWindow* win) {
 
     MenuSetChecked(win->menu, CmdFavoriteToggle, IsSidebarViewShown(win, SidebarView::Favorites));
     MenuSetChecked(win->menu, CmdFavoriteShowInTab, FindFavoritesTab(win) != nullptr);
-    {
-        // checked when mode is not "hide" (show or overlay)
-        bool toolbarOn =
-            win->IsFullScreen() ? FullscreenToolbarModeFromPrefs() != kToolbarHide : !ToolbarModeIsHidden();
-        MenuSetChecked(win->menu, CmdToggleToolbar, toolbarOn);
-    }
+    CheckToolbarMode(win->menu, win);
     bool menuBarVisible = false;
     ToggleCmdState(win, nullptr, CmdToggleMenuBar, menuBarVisible);
     MenuSetChecked(win->menu, CmdToggleMenuBar, menuBarVisible);

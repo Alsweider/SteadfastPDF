@@ -509,12 +509,13 @@ struct ForwardSearch {
 
 // options for fullscreen mode
 struct Fullscreen {
-    // legacy bool for fullscreen toolbar; if Fullscreen.Toolbar is empty,
-    // derived as show/hide (internal; use Fullscreen.Toolbar instead)
+    // legacy bool for fullscreen toolbar, only read from a settings file
+    // without a nonempty Fullscreen.Toolbar (internal; use Fullscreen.Toolbar
+    // instead)
     bool showToolbar;
     // toolbar mode in fullscreen: show (pinned), hide (no toolbar),
     // overlay (toolbar floats over the page, only shown when the mouse is
-    // near it). if empty, derived from Fullscreen.ShowToolbar
+    // near it)
     Str toolbar;
     // if true, show the menu bar in fullscreen mode
     bool showMenubar;
@@ -1100,7 +1101,7 @@ struct Settings {
     Str customColors;
     // toolbar mode: show (pinned), hide (no toolbar), overlay (toolbar
     // floats over the page, sized to its natural width and centered, only
-    // shown when the mouse is near it). if empty, derived from ShowToolbar
+    // shown when the mouse is near it)
     Str toolbar;
     // where the toolbar is placed: top or bottom (applies to both show and
     // overlay modes)
@@ -1421,8 +1422,8 @@ struct Settings {
     bool showChaptersInEbooks;
     // if true, show tips on the home page
     bool showTips;
-    // legacy bool for toolbar; if Toolbar is empty, derived as show/hide
-    // (internal; use Toolbar instead)
+    // legacy bool for toolbar, only read from a settings file without
+    // a nonempty Toolbar (internal; use Toolbar instead)
     bool showToolbar;
     // if true, the find UI is a floating, movable window with a results
     // list instead of the compact toolbar overlay
