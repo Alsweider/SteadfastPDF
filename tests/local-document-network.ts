@@ -64,7 +64,7 @@ function blocked(s: string) {
   if (!m) throw new Error(`no shell launch counter: ${s}`);
   return Number(m[1]);
 }
-async function verify(path: string, appdata: string, legacy: boolean, getConnections: () => number) {
+async function verify(path: string, appdata: string, legacy: boolean, getConnections: () => number, describeConnections: () => string) {
   const app = await launchControlled(["-appdata", appdata, ...(legacy ? ["-html-backend", "ie"] : [])]);
   try {
     const initial = blocked(await state(app.client, "prepare"));
@@ -81,14 +81,14 @@ async function verify(path: string, appdata: string, legacy: boolean, getConnect
     await sleep(2200);
     const before = await state(app.client);
     if (getConnections() !== startConnections || blocked(before) !== initial || /pwned\.png/.test(before) || (!legacy && /local-script\.js/.test(before)))
-      throw new Error(`${path}: unprompted request, script or shell launch (connections ${getConnections() - startConnections}): ${before}`);
+      throw new Error(`${path}: unprompted request, script or shell launch (connections ${getConnections() - startConnections}; ${describeConnections()}): ${before}`);
     if (!legacy) {
       // Host eval simulates a navigation and a synthetic DOM click; neither is
       // a gesture. This must not be enough to hand the URI to the OS.
       await state(app.client, "eval", "document.getElementById('external').click(); location.href = document.getElementById('external').href;");
       await sleep(500);
       if (blocked(await state(app.client)) !== initial || getConnections() !== startConnections)
-        throw new Error(`${path}: synthetic navigation escaped`);
+        throw new Error(`${path}: synthetic navigation escaped: ${describeConnections()}`);
     }
     {
       const target = await pollUntil(
@@ -101,7 +101,7 @@ async function verify(path: string, appdata: string, legacy: boolean, getConnect
       await pollUntil(() => state(app.client), s => blocked(s) === initial + 1, {
         timeoutMs: 8000 * SLOW_BUILD_FACTOR, error: s => `${path}: deliberate external link did not reach the shell: ${s}`,
       });
-      if (getConnections() !== startConnections) throw new Error(`${path}: reader contacted listener during link hand-off`);
+      if (getConnections() !== startConnections) throw new Error(`${path}: reader contacted listener during link hand-off: ${describeConnections()}`);
     }
     console.log(`local-document-network: ${path.endsWith(".chm") ? "CHM" : "HTML"}${legacy ? " (legacy MSHTML)" : ""}: local data served, zero unsolicited connections/launches, deliberate link reached blocked test shell`);
   } finally { app.client.close(); await killAndWait(app.proc); }
@@ -111,26 +111,55 @@ export async function testit(): Promise<void> {
   if (process.platform !== "win32") { console.log("SKIP local-document-network: Windows browser GUI and shell probe"); return; }
   const dir = tmpPath("local-document-network");
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
-  let connections = 0;
-  const server = Bun.listen({ hostname: "127.0.0.1", port: 0, socket: {
-    open() { connections++; },
-    data(socket) { socket.end("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 2\r\nConnection: close\r\n\r\nOK"); },
-    error() {},
-  }});
+  // Give each network feature its own loopback port. Speculative connections
+  // can contain no HTTP request at all; the port still identifies the cause.
+  const seen: { feature: string; connections: number; requests: string[] }[] = [];
+  const servers: ReturnType<typeof Bun.listen>[] = [];
+  function endpoint(feature: string) {
+    const entry = { feature, connections: 0, requests: [] as string[] };
+    seen.push(entry);
+    const server = Bun.listen({ hostname: "127.0.0.1", port: 0, socket: {
+      open() { entry.connections++; },
+      data(socket, data) {
+        entry.requests.push(new TextDecoder().decode(data).split("\r\n")[0] ?? "");
+        socket.end("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 2\r\nConnection: close\r\n\r\nOK");
+      },
+      error() {},
+    }});
+    servers.push(server);
+    return `http://127.0.0.1:${server.port}`;
+  }
+  const total = () => seen.reduce((n, e) => n + e.connections, 0);
   try {
-    const url = `http://127.0.0.1:${server.port}`;
-    const probe = await fetch(`${url}/probe`);
-    if ((await probe.text()) !== "OK" || connections !== 1) throw new Error("TCP listener positive control failed");
-    const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="local.css"><link rel="stylesheet" href="${url}/remote.css"><link rel="preconnect" href="${url}"><meta http-equiv="refresh" content="1;url=${url}/refresh"><script src="local-script.js"></script><script src="${url}/remote.js"></script><script>window.open('${url}/popup'); fetch('${url}/fetch');</script></head><body><a id="external" href="${url}/clicked" style="position:fixed;top:0;left:0;width:180px;height:50px;z-index:5;display:block">External link</a><p style="margin-top:60px">Local text</p><img src="local.png"><img src="${url}/image.png"><iframe src="${url}/frame"></iframe><div style="background-image:url(${url}/style.png);width:10px;height:10px"></div></body></html>`;
+    const probe = await fetch(`${endpoint("probe")}/probe`);
+    if ((await probe.text()) !== "OK" || total() !== 1) throw new Error("TCP listener positive control failed");
+    const remoteCss = endpoint("remote-css"), preconnect = endpoint("preconnect"), refresh = endpoint("refresh"),
+      remoteJs = endpoint("remote-js"), popup = endpoint("popup"), remoteFetch = endpoint("fetch"),
+      clicked = endpoint("clicked"), image = endpoint("image"), frame = endpoint("frame"),
+      style = endpoint("style"), cssImport = endpoint("css-import");
+    const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="local.css"><link rel="stylesheet" href="${remoteCss}/remote.css"><link rel="preconnect" href="${preconnect}"><meta http-equiv="refresh" content="1;url=${refresh}/refresh"><script src="local-script.js"></script><script src="${remoteJs}/remote.js"></script><script>window.open('${popup}/popup'); fetch('${remoteFetch}/fetch');</script></head><body><a id="external" href="${clicked}/clicked" style="position:fixed;top:0;left:0;width:180px;height:50px;z-index:5;display:block">External link</a><p style="margin-top:60px">Local text</p><img src="local.png"><img src="${image}/image.png"><iframe src="${frame}/frame"></iframe><div style="background-image:url(${style}/style.png);width:10px;height:10px"></div></body></html>`;
     const pixel = Uint8Array.from(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf5sAAAAASUVORK5CYII=", "base64"));
-    const files: Record<string, Uint8Array> = { "/index.html": encoder.encode(html), "/local.css": encoder.encode(`@import url('${url}/import.css'); body {color:#000}`), "/local.png": pixel, "/local-script.js": encoder.encode("document.write('<img src=\"pwned.png\">');"), "/pwned.png": pixel };
+    const files: Record<string, Uint8Array> = { "/index.html": encoder.encode(html), "/local.css": encoder.encode(`@import url('${cssImport}/import.css'); body {color:#000}`), "/local.png": pixel, "/local-script.js": encoder.encode("document.write('<img src=\"pwned.png\">');"), "/pwned.png": pixel };
     for (const [name, data] of Object.entries(files)) writeFileSync(join(dir, name.slice(1)), data);
     const chmPath = join(dir, "local.chm"); writeFileSync(chmPath, chm({ ...files }));
     const backends = USE_NG ? [false] : [false, true];
+    const failures: string[] = [];
     for (const legacy of backends) for (const path of [join(dir, "index.html"), chmPath]) {
       const appdata = writeAppdata(`local-document-network-${path.endsWith(".chm") ? "chm" : "html"}-${legacy ? "ie" : "modern"}`, "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\nChmUI [\n UseFixedPageUI = false\n]\n");
-      await verify(path, appdata, legacy, () => connections);
+      const prev = seen.map(e => ({ connections: e.connections, requests: e.requests.length }));
+      const describe = () => JSON.stringify(seen.map((e, i) => ({
+        feature: e.feature, connections: e.connections - prev[i]!.connections,
+        requests: e.requests.slice(prev[i]!.requests),
+      })).filter(e => e.connections > 0 || e.requests.length > 0));
+      try {
+        await verify(path, appdata, legacy, total, describe);
+      } catch (err) {
+        const message = `${legacy ? "legacy MSHTML" : "modern"} ${path}: ${String(err)}`;
+        console.error(message);
+        failures.push(message);
+      }
     }
-  } finally { server.stop(true); }
+    if (failures.length) throw new Error(failures.join("\n"));
+  } finally { for (const server of servers) server.stop(true); }
 }
 if (import.meta.main) await runStandalone(testit);
