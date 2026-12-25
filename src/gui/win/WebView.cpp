@@ -1824,7 +1824,13 @@ static Microsoft::WRL::ComPtr<CoreWebView2EnvironmentOptions> CreateOfflineEnvir
         L"--disable-features=AutofillServerCommunication,MediaRouter,OptimizationHints,Translate,"
         L"CertificateTransparencyComponentUpdater "
         L"--metrics-recording-only "
-        L"--no-pings");
+        L"--no-pings "
+        // WebView2 131 can start speculative TCP before NavigationStarting.
+        // All our WebView content is provided in-process, not over HTTP.
+        // Fail name/IP resolution inside this browser environment, including
+        // preconnect, and do not resolve or use a system proxy. No OS settings
+        // or external browser settings are changed.
+        L"--no-proxy-server --host-resolver-rules=\"MAP * ^NOTFOUND\"");
     return options;
 }
 

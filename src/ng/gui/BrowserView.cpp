@@ -161,6 +161,7 @@ struct BrowserView {
     Vec<Str> history; // owned
     int historyIdx = -1;
     int historyDelta = 0;
+    bool restoringLocalPage = false;
 };
 
 static Vec<BrowserView*> gBrowserViews;
@@ -398,6 +399,23 @@ static void OnPageLoad(void* ctx, wry::PageLoadEvent ev, gp::Str url) {
         if (raw) {
             wry::WebViewSetVisible(raw, true);
         }
+    }
+    // A runtime can commit a local error page for a blocked network
+    // navigation (e.g. Connection-Allowlist) without contacting the server.
+    // Never enter that URL in the reader's history or pass it to the model.
+    // Restore the last local document once, not in an infinite reload loop.
+    if (bv->cb->LocalDocumentCsp()) {
+        TempStr nativeUrl = FromProtocolUrlTemp(FromGpui(url));
+        if (!str::StartsWith(nativeUrl, bv->virtualHost)) {
+            bv->historyDelta = 0;
+            if (bv->historyIdx >= 0 && !bv->restoringLocalPage) {
+                bv->restoringLocalPage = true;
+                logf("BrowserView: restoring local document after rejected navigation\n");
+                BrowserViewNavigate(bv, bv->history[bv->historyIdx]);
+            }
+            return;
+        }
+        bv->restoringLocalPage = false;
     }
     TempStr u = UrlForEventTemp(bv, FromGpui(url));
     if (len(u) == 0) {
@@ -991,6 +1009,13 @@ static void CreateWebView(BrowserView* bv, gp::Ctx* cx) {
     // that covers the whole window until then
     attrs.hasBounds = true;
 #if OS_WIN
+    // Keep GPUI's existing browser arguments and add the application-local
+    // resolution guard. All reader WebViews serve resources in-process; a
+    // deliberate external link is handed to the OS, not loaded in WebView2.
+    attrs.additionalBrowserArgs = ToGpui(StrL(
+        "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection "
+        "--autoplay-policy=no-user-gesture-required "
+        "--no-proxy-server --host-resolver-rules=\"MAP * ^NOTFOUND\""));
     TempStr dataDir = GetWebViewDataDirTemp();
     if (len(dataDir) > 0) {
         attrs.dataDirectory = ToGpui(dataDir);
