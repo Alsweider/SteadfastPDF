@@ -16,6 +16,7 @@
 #include "WebView2EnvironmentOptions.h"
 #include "gui/win/WebView.h"
 #include "WebViewCapture.h"
+#include "BrowserViewCommon.h"
 
 static Kind kindWebView = "webView";
 
@@ -322,6 +323,14 @@ class webview2_com_handler : public ICoreWebView2CreateCoreWebView2ControllerCom
     }
 
     HRESULT STDMETHODCALLTYPE Invoke(ICoreWebView2* /*sender*/, ICoreWebView2WebMessageReceivedEventArgs* args) {
+        auto* wnd = (WebviewWnd*)WindowBaseFromHwnd(m_window);
+        if (wnd && wnd->localDocumentCsp) {
+            WCHAR* source = nullptr;
+            HRESULT hr = args->get_Source(&source);
+            bool local = SUCCEEDED(hr) && source && wstr::StartsWith(WStr(source), wnd->resourceUriPrefix);
+            CoTaskMemFree(source);
+            if (!local) return S_OK;
+        }
         WCHAR* message = nullptr;
         args->TryGetWebMessageAsString(&message);
         if (!message) {
@@ -479,6 +488,14 @@ static void UpdateWebViewHistory(WebviewWnd* wnd) {
     wnd->events.historyChanged(wnd->events.ctx, canGoBack != FALSE, canGoForward != FALSE);
 }
 
+// Only a local virtual host or about:blank can navigate inside a document.
+// An external link is handed off only by the trusted click hook. The native
+// user-initiated flag also allowed an automatic document navigation in testing.
+static bool LocalDocumentNavigationAllowed(WebviewWnd* wnd, WStr uri) {
+    return len(wnd->localDocumentCsp) == 0 || wstr::StartsWith(uri, wnd->resourceUriPrefix) ||
+           wstr::EqI(uri, WStrL(L"about:blank"));
+}
+
 class webview2_navigation_starting_handler : public ICoreWebView2NavigationStartingEventHandler {
   public:
     explicit webview2_navigation_starting_handler(HWND hwnd) : m_hwnd(hwnd) {}
@@ -509,6 +526,11 @@ class webview2_navigation_starting_handler : public ICoreWebView2NavigationStart
         }
         WCHAR* uri = nullptr;
         if (FAILED(args->get_Uri(&uri)) || !uri) {
+            return S_OK;
+        }
+        if (!LocalDocumentNavigationAllowed(wnd, WStr(uri))) {
+            CoTaskMemFree(uri);
+            args->put_Cancel(TRUE);
             return S_OK;
         }
         TempStr url = UrlForWebViewEvent(WStr(uri), wnd->resourceUriPrefix);
@@ -645,9 +667,13 @@ class webview2_new_window_handler : public ICoreWebView2NewWindowRequestedEventH
         if (FAILED(args->get_Uri(&uri)) || !uri) {
             return S_OK;
         }
+        args->put_Handled(TRUE);
+        if (!LocalDocumentNavigationAllowed(wnd, WStr(uri))) {
+            CoTaskMemFree(uri);
+            return S_OK;
+        }
         TempStr url = UrlForWebViewEvent(WStr(uri), wnd->resourceUriPrefix);
         CoTaskMemFree(uri);
-        args->put_Handled(TRUE);
         if (url) {
             wnd->events.navigationStarting(wnd->events.ctx, url, true);
         }
@@ -717,7 +743,7 @@ class webview2_download_starting_handler : public ICoreWebView2DownloadStartingE
         auto* wnd = (WebviewWnd*)WindowBaseFromHwnd(m_hwnd);
         WStr uriW = WStr(uri);
         WStr prefix = wnd ? wnd->resourceUriPrefix : WStr{};
-        if (ShouldOpenWebViewDownloadInOsBrowser(uriW, prefix)) {
+        if ((!wnd || len(wnd->localDocumentCsp) == 0) && ShouldOpenWebViewDownloadInOsBrowser(uriW, prefix)) {
             TempStr url = ToUtf8Temp(uriW);
             logf("WebView2: routing download to OS browser: '%s'\n", url);
             LaunchBrowser(url);
@@ -808,7 +834,7 @@ static TempWStr UriPathFromPrefix(WStr uri, WStr prefix, bool keepQueryAndFragme
 }
 
 static bool CreateWebResourceResponseFromData(ICoreWebView2WebResourceRequestedEventArgs* args, Str data,
-                                              Str contentType, int statusCode) {
+                                              Str contentType, int statusCode, Str policy = {}) {
     if (!args || !gSharedEnvironment) {
         return false;
     }
@@ -834,9 +860,18 @@ static bool CreateWebResourceResponseFromData(ICoreWebView2WebResourceRequestedE
     }
 
     TempWStr headers = MimeHeaderFromContentType(contentType);
+    if (policy) {
+        // Chromium/Edge 152+ also enforce the origin before speculative TCP
+        // connections, not merely when an HTTP request reaches our filter.
+        headers =
+            ToWStrTemp(fmt("Content-Type: %s\r\nContent-Security-Policy: %s\r\nX-DNS-Prefetch-Control: "
+                           "off\r\nReferrer-Policy: no-referrer\r\nConnection-Allowlist: (response-origin)",
+                           contentType, policy));
+    }
     ICoreWebView2WebResourceResponse* response = nullptr;
     HRESULT hr = gSharedEnvironment->CreateWebResourceResponse(
-        stream, statusCode, statusCode == 200 ? L"OK" : L"Not Found", headers.s, &response);
+        stream, statusCode, statusCode == 200 ? L"OK" : (statusCode == 403 ? L"Forbidden" : L"Not Found"), headers.s,
+        &response);
     if (stream) {
         stream->Release();
     }
@@ -892,7 +927,18 @@ class webview2_resource_handler : public ICoreWebView2WebResourceRequestedEventH
             return S_OK;
         }
 
-        TempWStr pathW = UriPathFromPrefix(WStr(uri), wnd->resourceUriPrefix);
+        WStr rawUri(uri);
+        TempWStr pathW = UriPathFromPrefix(rawUri, wnd->resourceUriPrefix);
+        if (len(pathW) == 0 && wnd->localDocumentCsp) {
+            // Inline data and local blob URLs are resolved by the browser; it
+            // must not resolve any other off-origin request through the network.
+            TempStr u = ToUtf8Temp(rawUri);
+            bool inlineData = str::StartsWithI(u, StrL("data:")) || str::StartsWithI(u, StrL("blob:")) ||
+                              str::EqI(u, StrL("about:blank"));
+            if (!inlineData) {
+                CreateWebResourceResponseFromData(args, {}, StrL("text/plain"), 403, wnd->localDocumentCsp);
+            }
+        }
         CoTaskMemFree(uri);
         if (len(pathW) == 0) {
             return S_OK;
@@ -901,11 +947,12 @@ class webview2_resource_handler : public ICoreWebView2WebResourceRequestedEventH
         TempStr path = ToUtf8Temp(pathW);
         WebViewResourceResult res;
         if (!wnd->resourceProvider.getResource(wnd->resourceProvider.ctx, path, &res)) {
-            CreateWebResourceResponseFromData(args, {}, StrL("text/plain"), 404);
+            CreateWebResourceResponseFromData(args, {}, StrL("text/plain"), 404, wnd->localDocumentCsp);
             return S_OK;
         }
 
-        CreateWebResourceResponseFromData(args, Str((char*)res.data, (int)res.dataLen), res.contentType, 200);
+        CreateWebResourceResponseFromData(args, Str((char*)res.data, (int)res.dataLen), res.contentType, 200,
+                                          wnd->localDocumentCsp);
         if (res.ownsData) {
             free((void*)res.data);
         }
@@ -1241,19 +1288,24 @@ void WebviewWnd::OnControllerReady(ICoreWebView2Controller* controller) {
     }
 
     if (resourceProvider.getResource && resourceUriPrefix) {
-        TempWStr filter = str::JoinTemp(resourceUriPrefix, WStrL(L"*"));
+        TempWStr filter = localDocumentCsp ? WStrL(L"*") : str::JoinTemp(resourceUriPrefix, WStrL(L"*"));
+        HRESULT filterHr = E_FAIL;
         ICoreWebView2_22* wv22 = nullptr;
         if (SUCCEEDED(webview->QueryInterface(IID_PPV_ARGS(&wv22))) && wv22) {
-            wv22->AddWebResourceRequestedFilterWithRequestSourceKinds(
+            filterHr = wv22->AddWebResourceRequestedFilterWithRequestSourceKinds(
                 filter.s, COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL, COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_ALL);
             wv22->Release();
         } else {
-            webview->AddWebResourceRequestedFilter(filter.s, COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL);
+            filterHr = webview->AddWebResourceRequestedFilter(filter.s, COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL);
         }
         auto* resourceHandler = new webview2_resource_handler(hwnd);
         ::EventRegistrationToken resourceToken = {};
-        webview->add_WebResourceRequested(resourceHandler, &resourceToken);
+        HRESULT handlerHr = webview->add_WebResourceRequested(resourceHandler, &resourceToken);
         resourceHandler->Release();
+        if (localDocumentCsp && (FAILED(filterHr) || FAILED(handlerHr))) {
+            FailInit();
+            return;
+        }
     }
 
     if (events.navigationStarting || events.navigationCompleted || events.historyChanged) {
@@ -1766,10 +1818,19 @@ static Microsoft::WRL::ComPtr<CoreWebView2EnvironmentOptions> CreateOfflineEnvir
         L"--disable-breakpad "
         L"--disable-sync "
         L"--disable-default-apps "
+        // Request the network-layer allowlist on runtimes that implement it.
+        // Retain CSP, request filtering and the parser guard independently.
+        L"--enable-features=ConnectionAllowlists "
         L"--disable-features=AutofillServerCommunication,MediaRouter,OptimizationHints,Translate,"
         L"CertificateTransparencyComponentUpdater "
         L"--metrics-recording-only "
-        L"--no-pings");
+        L"--no-pings "
+        // WebView2 131 can start speculative TCP before NavigationStarting.
+        // All our WebView content is provided in-process, not over HTTP.
+        // Fail name/IP resolution inside this browser environment, including
+        // preconnect, and do not resolve or use a system proxy. No OS settings
+        // or external browser settings are changed.
+        L"--no-proxy-server --host-resolver-rules=\"MAP * ^NOTFOUND\"");
     return options;
 }
 

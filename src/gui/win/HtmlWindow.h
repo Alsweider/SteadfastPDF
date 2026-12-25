@@ -56,7 +56,7 @@ class HtmlWindow {
     UINT_PTR subclassId = 0;
     bool forwardingWheel = false;
 
-    bool OnBeforeNavigate(Str url, bool newWindow);
+    bool OnBeforeNavigate(Str url, bool newWindow, bool userInitiated);
     void OnDocumentComplete(Str url);
     HRESULT OnDragEnter(IDataObject* dataObj);
     HRESULT OnDragDrop(IDataObject* dataObj);

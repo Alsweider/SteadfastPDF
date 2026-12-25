@@ -110,6 +110,10 @@ class GumboHtmlParser {
     HtmlToken* Next();
 };
 
+// Heap-owned replacement when an HTML document contains automatic navigation or resource hints.
+// Empty means the original bytes need no change.
+Str RemoveUnsolicitedHtmlNavigation(Str html);
+
 Str ResolveHtmlEntity(Str str, int& rune);
 Str ResolveHtmlEntities(Str s, Arena* a);
 Str ResolveHtmlEntities(Str s);

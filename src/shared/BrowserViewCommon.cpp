@@ -3,6 +3,8 @@
 
 #include "base/Base.h"
 #include "base/GuessFileType.h"
+#include "base/HtmlTags.h"
+#include "GumboHtmlParser.h"
 
 #include "BrowserViewCommon.h"
 
@@ -24,6 +26,49 @@ TempStr ChmMimeFromPathTemp(Str path, Str data) {
     }
     return mime;
 }
+
+Str FilterLocalDocumentResponse(Str contentType, Str data) {
+    if (str::EqI(contentType, StrL("text/html")) || str::EqI(contentType, StrL("application/xhtml+xml"))) {
+        return RemoveUnsolicitedHtmlNavigation(data);
+    }
+    return {};
+}
+
+bool IsExternalDocumentLink(Str url) {
+    return str::StartsWithI(url, StrL("http://")) || str::StartsWithI(url, StrL("https://")) ||
+           str::StartsWithI(url, StrL("mailto:"));
+}
+
+// A navigation event is not proof of a user gesture. In a script-restricted local
+// document an injected host listener is the only sender of this notification.
+// Reject script-triggered events and distinguish local virtual-host links.
+const char* kTrustedDocumentLinkJs = R"JS((function(){
+  if (window.__steadfastDocumentLinkHooked) return;
+  window.__steadfastDocumentLinkHooked = true;
+  var onLink = function(e) {
+    if (e.type === "click" ? e.button !== 0 : e.button !== 1) return;
+    var el = e.target && e.target.closest && e.target.closest("a[href],area[href]");
+    if (!el) return;
+    try {
+      var dest = new URL(el.getAttribute("href"), document.baseURI);
+      if (dest.protocol !== "http:" && dest.protocol !== "https:" && dest.protocol !== "mailto:") return;
+      if (dest.protocol !== "mailto:" && (dest.origin === location.origin || (location.protocol === "sumatrapdf:" && dest.hostname === "sumatrapdf." + location.hostname))) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      // Prevent the default navigation even for synthetic clicks, but only
+      // genuine user activation may reach the external browser.
+      if (!e.isTrusted) return;
+      // A same-origin local frame uses the top document bridge as well.
+      var host = window.top;
+      var wv = host.chrome && host.chrome.webview;
+      var msg = "documentLink " + dest.href;
+      if (wv && wv.postMessage) wv.postMessage(msg);
+      else if (host.ipc && host.ipc.postMessage) host.ipc.postMessage(msg);
+    } catch (err) {}
+  };
+  window.addEventListener("click", onLink, true);
+  window.addEventListener("auxclick", onLink, true);
+})();)JS";
 
 // escape s for use inside a single-quoted JS string literal
 TempStr JsEscapeTemp(Str s) {

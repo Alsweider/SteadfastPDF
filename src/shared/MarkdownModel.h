@@ -28,6 +28,7 @@ struct MarkdownModel : BrowserDocController {
 
     void FindAllPages(Str term, bool matchCase, bool wholeWord, int gen) override;
 
+    Str LocalDocumentCsp() const override;
     bool OnBeforeNavigate(Str url, bool newWindow) override;
     void OnDocumentComplete(Str url) override;
     Str GetDataForUrl(Str url) override;

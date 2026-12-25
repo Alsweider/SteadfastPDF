@@ -63,6 +63,7 @@ struct BrowserWebviewWnd : WebviewWnd {
     // BrowserWebviewWnd is a friend of BrowserDocView, and friendship covers its
     // members, so this can reach the private state the notifications update
     static void OnJsNotifyCb(void* ctx, Str method, Str paramsJson);
+    void OnBrowserMessage(Str msg) override;
 };
 
 namespace {
@@ -131,6 +132,17 @@ void BrowserWebviewWnd::OnJsNotifyCb(void* ctx, Str method, Str paramsJson) {
     logf("BrowserOnJsNotify: unhandled '%s'\n", method);
 }
 
+void BrowserWebviewWnd::OnBrowserMessage(Str msg) {
+    if (str::TrimPrefix(msg, StrL("documentLink "))) {
+        if (owner && owner->cb && localDocumentCsp && IsExternalDocumentLink(msg) &&
+            !str::StartsWith(msg, owner->virtualHost)) {
+            owner->cb->OnBeforeNavigate(msg, false);
+        }
+        return;
+    }
+    WebviewWnd::OnBrowserMessage(msg);
+}
+
 bool BrowserDocView::ResourceGet(void* ctx, Str path, WebViewResourceResult* res) {
     auto* view = (BrowserDocView*)ctx;
     if (!view || !view->cb || !res || len(path) == 0) {
@@ -140,10 +152,12 @@ bool BrowserDocView::ResourceGet(void* ctx, Str path, WebViewResourceResult* res
     if (len(data) == 0) {
         return false;
     }
+    res->contentType = str::Dup(ChmMimeFromPathTemp(path, data));
+    Str filtered = view->cb->LocalDocumentCsp() ? FilterLocalDocumentResponse(res->contentType, data) : Str{};
+    res->ownsData = len(filtered) > 0;
+    if (filtered) data = filtered;
     res->data = (u8*)data.s;
     res->dataLen = (size_t)data.len;
-    res->contentType = str::Dup(ChmMimeFromPathTemp(path, data));
-    res->ownsData = false;
     return true;
 }
 
@@ -176,6 +190,7 @@ void BrowserDocView::NavigationCompleted(void* ctx, Str url, bool success) {
     // document, and hash navigation often never fires a 'scroll' event
     if (view->wv) {
         view->wv->Eval(Str(kReportScrollJs));
+        if (view->wv->localDocumentCsp) view->wv->Eval(Str(kTrustedDocumentLinkJs));
     }
     view->docLoaded = true;
     if (view->printPending) {
@@ -335,6 +350,7 @@ bool BrowserDocView::CreateWebView2() {
     wv->resourceUriPrefix = wstr::Dup(virtualHostW);
     wv->resourceProvider.ctx = this;
     wv->resourceProvider.getResource = ResourceGet;
+    wv->localDocumentCsp = cb->LocalDocumentCsp();
     wv->events.ctx = this;
     wv->events.navigationStarting = NavigationStarting;
     wv->events.navigationCompleted = NavigationCompleted;
@@ -368,6 +384,7 @@ bool BrowserDocView::CreateWebView2() {
     wv->Init(Str(kReportScrollJs));
     wv->Init(Str(kFindInPageJs));
     wv->Init(Str(kFindNotifyJs));
+    if (wv->localDocumentCsp) wv->Init(Str(kTrustedDocumentLinkJs));
 
     backend = Backend::WebView2;
     return true;

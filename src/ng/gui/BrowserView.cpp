@@ -161,6 +161,7 @@ struct BrowserView {
     Vec<Str> history; // owned
     int historyIdx = -1;
     int historyDelta = 0;
+    bool restoringLocalPage = false;
 };
 
 static Vec<BrowserView*> gBrowserViews;
@@ -232,14 +233,28 @@ static TempStr UriPathFromPrefixTemp(Str uri, Str prefix, bool keepQueryAndFragm
     return str::DupTemp(path);
 }
 
-static void RespondWith(wry::RequestResponder* responder, Str data, Str contentType, int status) {
-    wry::Header header;
-    header.name = GStrL("Content-Type");
-    header.value = ToGpui(contentType);
+static void RespondWith(wry::RequestResponder* responder, Str data, Str contentType, int status, Str policy = {}) {
+    wry::Header headers[5];
+    headers[0].name = GStrL("Content-Type");
+    headers[0].value = ToGpui(contentType);
+    int nHeaders = 1;
+    if (policy) {
+        headers[1].name = GStrL("Content-Security-Policy");
+        headers[1].value = ToGpui(policy);
+        headers[2].name = GStrL("X-DNS-Prefetch-Control");
+        headers[2].value = GStrL("off");
+        headers[3].name = GStrL("Referrer-Policy");
+        headers[3].value = GStrL("no-referrer");
+        // Supported by Chromium/Edge 152+; older backends retain CSP and
+        // the document response filter.
+        headers[4].name = GStrL("Connection-Allowlist");
+        headers[4].value = GStrL("(response-origin)");
+        nHeaders = 5;
+    }
     wry::Response res;
     res.status = status;
-    res.headers = &header;
-    res.headerCount = 1;
+    res.headers = headers;
+    res.headerCount = nHeaders;
     res.body = (const u8*)data.s;
     res.bodyLen = data.len;
     wry::Respond(responder, &res);
@@ -259,7 +274,11 @@ static void OnResourceRequest(void* ctx, gp::Str, const wry::Request* request, w
         RespondWith(responder, notFound, StrL("text/plain"), 404);
         return;
     }
-    RespondWith(responder, data, ChmMimeFromPathTemp(path, data), 200);
+    TempStr mime = ChmMimeFromPathTemp(path, data);
+    Str policy = bv->cb->LocalDocumentCsp();
+    Str filtered = policy ? FilterLocalDocumentResponse(mime, data) : Str{};
+    RespondWith(responder, filtered ? filtered : data, mime, 200, policy);
+    str::Free(filtered);
 }
 
 // orig's UrlForWebViewEvent: an in-document url reaches the model with the
@@ -309,7 +328,15 @@ static bool OnNavigationStarting(void* ctx, gp::Str url) {
     if (!bv || !bv->cb) {
         return true;
     }
-    TempStr u = UrlForEventTemp(bv, FromGpui(url));
+    Str raw = FromGpui(url);
+    TempStr nativeUrl = FromProtocolUrlTemp(raw);
+    if (bv->cb->LocalDocumentCsp() && !str::StartsWith(nativeUrl, bv->virtualHost) &&
+        !str::EqI(nativeUrl, StrL("about:blank"))) {
+        // Unsolicited off-document navigation must never become an OS launch.
+        // User clicks on external links go through the trusted document hook.
+        return false;
+    }
+    TempStr u = UrlForEventTemp(bv, raw);
     if (len(u) == 0) {
         return true;
     }
@@ -327,8 +354,11 @@ static bool OnNavigationStarting(void* ctx, gp::Str url) {
 static wry::NewWindowResponse OnNewWindow(void* ctx, gp::Str url, const wry::NewWindowFeatures*, wry::WebView**) {
     auto* bv = (BrowserView*)ctx;
     if (bv && bv->cb) {
-        TempStr u = UrlForEventTemp(bv, FromGpui(url));
-        bv->cb->OnBeforeNavigate(u, true);
+        TempStr raw = FromProtocolUrlTemp(FromGpui(url));
+        if (len(bv->cb->LocalDocumentCsp()) == 0 || str::StartsWith(raw, bv->virtualHost)) {
+            TempStr u = UrlForEventTemp(bv, FromGpui(url));
+            bv->cb->OnBeforeNavigate(u, true);
+        }
     }
     return wry::NewWindowResponse::Deny;
 }
@@ -369,6 +399,23 @@ static void OnPageLoad(void* ctx, wry::PageLoadEvent ev, gp::Str url) {
         if (raw) {
             wry::WebViewSetVisible(raw, true);
         }
+    }
+    // A runtime can commit a local error page for a blocked network
+    // navigation (e.g. Connection-Allowlist) without contacting the server.
+    // Never enter that URL in the reader's history or pass it to the model.
+    // Restore the last local document once, not in an infinite reload loop.
+    if (bv->cb->LocalDocumentCsp()) {
+        TempStr nativeUrl = FromProtocolUrlTemp(FromGpui(url));
+        if (!str::StartsWith(nativeUrl, bv->virtualHost)) {
+            bv->historyDelta = 0;
+            if (bv->historyIdx >= 0 && !bv->restoringLocalPage) {
+                bv->restoringLocalPage = true;
+                logf("BrowserView: restoring local document after rejected navigation\n");
+                BrowserViewNavigate(bv, bv->history[bv->historyIdx]);
+            }
+            return;
+        }
+        bv->restoringLocalPage = false;
     }
     TempStr u = UrlForEventTemp(bv, FromGpui(url));
     if (len(u) == 0) {
@@ -418,6 +465,13 @@ static void OnIpcMessage(void* ctx, gp::Str, gp::Str body) {
         return;
     }
     Str msg = FromGpui(body);
+    Str link = msg;
+    if (str::TrimPrefix(link, StrL("documentLink "))) {
+        if (bv->cb->LocalDocumentCsp() && IsExternalDocumentLink(link) && !str::StartsWith(link, bv->virtualHost)) {
+            bv->cb->OnBeforeNavigate(link, false);
+        }
+        return;
+    }
     int x = 0, y = 0;
     if (!str::IsNull(str::Parse(msg, "scroll %d %d", &x, &y))) {
         bv->scrollPos = Point(std::max(x, 0), std::max(y, 0));
@@ -819,6 +873,91 @@ bool BrowserViewCreateInProgress() {
     return gWebViewCreateDepth > 0;
 }
 
+#if OS_WIN
+// Wry's protocol handler serves only the virtual host. Add an independent
+// WebView2 request filter before navigating to the local document so CSP is
+// not the only line of defence on Windows.
+class LocalDocumentRequestFilter : public ICoreWebView2WebResourceRequestedEventHandler {
+    AtomicInt refs = 1;
+    ICoreWebView2Environment* env = nullptr;
+    WStr prefix;
+
+  public:
+    LocalDocumentRequestFilter(ICoreWebView2Environment* e, WStr p) : env(e), prefix(wstr::Dup(p)) { env->AddRef(); }
+    ~LocalDocumentRequestFilter() {
+        wstr::Free(prefix);
+        env->Release();
+    }
+    ULONG STDMETHODCALLTYPE AddRef() override { return (ULONG)AtomicIntInc(&refs); }
+    ULONG STDMETHODCALLTYPE Release() override {
+        ULONG left = (ULONG)AtomicIntDec(&refs);
+        if (!left) delete this;
+        return left;
+    }
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** out) override {
+        if (!out) return E_POINTER;
+        *out = nullptr;
+        if (iid != IID_IUnknown && iid != __uuidof(ICoreWebView2WebResourceRequestedEventHandler)) return E_NOINTERFACE;
+        *out = static_cast<ICoreWebView2WebResourceRequestedEventHandler*>(this);
+        AddRef();
+        return S_OK;
+    }
+    HRESULT STDMETHODCALLTYPE Invoke(ICoreWebView2*, ICoreWebView2WebResourceRequestedEventArgs* args) override {
+        if (!args) return E_POINTER;
+        ICoreWebView2WebResourceRequest* req = nullptr;
+        if (FAILED(args->get_Request(&req)) || !req) return E_FAIL;
+        WCHAR* uri = nullptr;
+        HRESULT hr = req->get_Uri(&uri);
+        req->Release();
+        if (FAILED(hr) || !uri) return E_FAIL;
+        bool local = wstr::StartsWith(WStr(uri), prefix);
+        TempStr u = ToUtf8Temp(WStr(uri));
+        CoTaskMemFree(uri);
+        if (local || str::StartsWithI(u, StrL("data:")) || str::StartsWithI(u, StrL("blob:")) ||
+            str::EqI(u, StrL("about:blank")))
+            return S_OK;
+        ICoreWebView2WebResourceResponse* res = nullptr;
+        hr = env->CreateWebResourceResponse(nullptr, 403, L"Forbidden", L"Content-Type: text/plain", &res);
+        if (FAILED(hr) || !res) return E_FAIL;
+        hr = args->put_Response(res);
+        res->Release();
+        return hr;
+    }
+};
+
+static bool InstallLocalDocumentRequestFilter(wry::WebView* raw, Str host) {
+    auto* controller = (ICoreWebView2Controller*)wry::WebViewControllerRaw(raw);
+    ICoreWebView2* view = nullptr;
+    if (!controller || FAILED(controller->get_CoreWebView2(&view)) || !view) return false;
+    defer {
+        view->Release();
+    };
+    ICoreWebView2_2* view2 = nullptr;
+    if (FAILED(view->QueryInterface(IID_PPV_ARGS(&view2))) || !view2) return false;
+    ICoreWebView2Environment* env = nullptr;
+    HRESULT hr = view2->get_Environment(&env);
+    view2->Release();
+    if (FAILED(hr) || !env) return false;
+    defer {
+        env->Release();
+    };
+    ICoreWebView2_22* view22 = nullptr;
+    if (SUCCEEDED(view->QueryInterface(IID_PPV_ARGS(&view22))) && view22) {
+        hr = view22->AddWebResourceRequestedFilterWithRequestSourceKinds(
+            L"*", COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL, COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_ALL);
+        view22->Release();
+    } else {
+        hr = view->AddWebResourceRequestedFilter(L"*", COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL);
+    }
+    if (FAILED(hr)) return false;
+    auto* handler = new LocalDocumentRequestFilter(env, ToWStrTemp(host));
+    EventRegistrationToken token = {};
+    hr = view->add_WebResourceRequested(handler, &token);
+    handler->Release();
+    return SUCCEEDED(hr);
+}
+#endif
+
 static void CreateWebView(BrowserView* bv, gp::Ctx* cx) {
     if (gWebViewCreateDepth > 0) {
         return;
@@ -826,12 +965,15 @@ static void CreateWebView(BrowserView* bv, gp::Ctx* cx) {
     bv->app = cx->app;
     bv->createTries++;
 
-    wry::InitializationScript scripts[5];
+    wry::InitializationScript scripts[6];
     int nScripts = 0;
     scripts[nScripts++].script = ToGpui(Str(kReportScrollJs));
     scripts[nScripts++].script = ToGpui(Str(kFindInPageJs));
     scripts[nScripts++].script = ToGpui(Str(kJsNotifyJs));
     scripts[nScripts++].script = ToGpui(Str(kFindNotifyJs));
+    if (bv->cb->LocalDocumentCsp()) {
+        scripts[nScripts++].script = ToGpui(Str(kTrustedDocumentLinkJs));
+    }
 #if OS_WIN
     scripts[nScripts++].script = ToGpui(Str(kForwardKeysJs));
 #endif
@@ -867,12 +1009,26 @@ static void CreateWebView(BrowserView* bv, gp::Ctx* cx) {
     // that covers the whole window until then
     attrs.hasBounds = true;
 #if OS_WIN
+    // Keep GPUI's existing browser arguments and add the application-local
+    // resolution guard. All reader WebViews serve resources in-process; a
+    // deliberate external link is handed to the OS, not loaded in WebView2.
+    attrs.additionalBrowserArgs = ToGpui(StrL(
+        "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection "
+        "--autoplay-policy=no-user-gesture-required "
+        "--no-proxy-server --host-resolver-rules=\"MAP * ^NOTFOUND\""));
     TempStr dataDir = GetWebViewDataDirTemp();
     if (len(dataDir) > 0) {
         attrs.dataDirectory = ToGpui(dataDir);
     }
 #endif
-    if (len(bv->pendingUrl) > 0) {
+    // On Windows a local document cannot load before the native resource
+    // filter has been installed. Other platforms enforce the response CSP.
+#if OS_WIN
+    bool deferLocalNavigation = len(bv->cb->LocalDocumentCsp()) > 0;
+#else
+    bool deferLocalNavigation = false;
+#endif
+    if (!deferLocalNavigation && len(bv->pendingUrl) > 0) {
         attrs.url = ToGpui(ToWebViewUrlTemp(bv->pendingUrl));
     }
 
@@ -901,6 +1057,17 @@ static void CreateWebView(BrowserView* bv, gp::Ctx* cx) {
         }
         return;
     }
+#if OS_WIN
+    if (deferLocalNavigation && !InstallLocalDocumentRequestFilter(gp::WebViewRaw(wv), bv->virtualHost)) {
+        // Fail closed rather than displaying a document without the filter.
+        gp::EntityDrop(bv->app, bv->view.id);
+        bv->view = {};
+        bv->created = true;
+        logf("BrowserView: could not install local-document resource filter\n");
+        str::Free(startUrl);
+        return;
+    }
+#endif
     bv->created = true;
     // ng: gpui always makes the view 0 x 0 and sizes it from its element's
     // bounds on the first paint. A WebView2 that has never had a size does not
@@ -915,6 +1082,9 @@ static void CreateWebView(BrowserView* bv, gp::Ctx* cx) {
         r.position = wry::LogicalPosition(rc.x, rc.y);
         r.size = wry::LogicalSize(rc.dx, rc.dy);
         wry::WebViewSetBounds(gp::WebViewRaw(wv), r);
+    }
+    if (deferLocalNavigation && len(startUrl) > 0) {
+        wry::WebViewLoadUrl(gp::WebViewRaw(wv), ToGpui(ToWebViewUrlTemp(startUrl)));
     }
     // a navigation asked for while it was being made is loaded on the next build
     if (str::Eq(bv->pendingUrl, startUrl)) {

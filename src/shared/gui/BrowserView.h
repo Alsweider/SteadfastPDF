@@ -16,6 +16,9 @@ struct MainWindow;
 struct BrowserView;
 
 struct BrowserViewCallback {
+    // A non-empty CSP marks a local document, not a general-purpose browser.
+    virtual Str LocalDocumentCsp() const { return {}; }
+
     // called when we're about to show a given url. Returning false will
     // stop loading this url
     virtual bool OnBeforeNavigate(Str url, bool newWindow) = 0;
