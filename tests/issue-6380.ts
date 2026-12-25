@@ -6,7 +6,7 @@
 // loads only if raw HTML and its style= survived, an <img onerror> handler would
 // request pwned.png, and a mermaid fence requests pele.min.js and mermaid-run.js.
 // A loopback listener must receive no requests for rendered remote media.
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlClient, ControlCommand, withControlledSumatra } from "./control";
 import { EXE, runStandalone, SLOW_BUILD_FACTOR, tmpPath } from "./util";
@@ -54,6 +54,7 @@ export async function testit(): Promise<void> {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const mdPath = join(dir, "raw-html.md");
+  const logPath = join(dir, "browser.log");
   let remoteHits = 0;
   const server = Bun.serve({
     hostname: "127.0.0.1",
@@ -89,8 +90,14 @@ export async function testit(): Promise<void> {
           throw new Error(`issue-6380: an onerror handler in the markdown ran; served:\n${s}`);
         }
       },
-      [mdPath],
+      ["-log-to-file", logPath, mdPath],
     );
+  } catch (error) {
+    // The local synthetic fixture is safe to log. Distinguish WebView
+    // creation/navigation problems from missing document resources without
+    // changing the existing timeout or pass criteria.
+    if (existsSync(logPath)) console.error(readFileSync(logPath, "utf8").slice(-12000));
+    throw error;
   } finally {
     server.stop(true);
   }

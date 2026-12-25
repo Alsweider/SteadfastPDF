@@ -8712,7 +8712,7 @@ static int MaybeRunCliTool(int argc, char** argv) {
     return fn(argc - 1, argv + 1);
 }
 
-#if IS_DEBUG && !OS_WASM
+#if !OS_WASM
 // -extract-text: print one page as hex and exit. Orig does this before any
 // window; leaving it to the GUI never returns. A page has no command line.
 static void TestExtractPages(const Flags& ci) {
@@ -8977,8 +8977,10 @@ int GpuiMain(int argc, char** argv) {
         }
     }
     LoadSettings();
-#if IS_DEBUG && !OS_WASM
-    if (gFlags->testExtractPage) {
+#if !OS_WASM
+    // Only debug builds or explicitly opted-in regression tests may use
+    // this diagnostic. Ordinary release command lines retain their behaviour.
+    if (gFlags->testExtractPage && (IS_DEBUG || gForTesting)) {
         TestExtractPages(*gFlags);
         uitask::Destroy();
         return 0;

@@ -17,6 +17,8 @@ import { join } from "node:path";
 import { IS_MAC, IS_WIN } from "./host.ts";
 import { assemblePdf, EXE, makeZip, runStandalone, tmpPath, type ZipEntry } from "./util.ts";
 
+import { runFontProcess } from "./font-download.ts";
+
 const name = "font-system-substitutes";
 
 // one paragraph in the default EPUB font, which has none of these characters
@@ -65,14 +67,9 @@ function makeKoreanPdf(): string {
 
 // -extract-text lays the page out, which loads its fonts
 async function extractText(path: string, fontUrlBase: string, cache: string): Promise<string> {
-  const p = Bun.spawn([EXE, "-for-testing", "-extract-text", "1", path], {
-    env: { ...process.env, SUMATRA_FONT_URL_BASE: fontUrlBase, SUMATRA_FONT_CACHE: cache },
-    stdout: "pipe",
-    stderr: "pipe",
+  return runFontProcess(EXE, ["-for-testing", "-extract-text", "1", path], {
+    ...process.env, SUMATRA_FONT_URL_BASE: fontUrlBase, SUMATRA_FONT_CACHE: cache,
   });
-  const [out, err] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
-  await p.exited;
-  return out + err;
 }
 
 // whether fontconfig has a font for the language (Linux)

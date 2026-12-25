@@ -17999,13 +17999,16 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
     }
     LogStartupTime(StrL("dll-load-end"));
 
-#if IS_DEBUG
-    if (flags.testExtractPage) {
+    // Keep this diagnostic unavailable in ordinary release invocations;
+    // release-build regression tests explicitly opt in via -for-testing.
+    if (flags.testExtractPage && (IS_DEBUG || gForTesting)) {
+        RedirectIOToExistingConsole();
+        gLogToConsole = true;
         TestExtractPage(flags);
+        fflush(stdout);
         ShutdownCommon();
         return 0;
     }
-#endif
 
     if (flags.dumpExif) {
         gLogToConsole = false;

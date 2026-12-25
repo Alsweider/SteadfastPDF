@@ -2,9 +2,9 @@
 // download; render it from the embedded font with an empty isolated cache.
 // The EPUB fixture is also used by the independent wasm download test.
 
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { EXE, loadPng, makeZip, runStandalone, tmpPath, type ZipEntry } from "./util.ts";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { EXE, loadPng, makeZip, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG, type ZipEntry } from "./util.ts";
 
 const name = "font-download";
 export const kTangutFont = "NotoSerifTangut-Regular.otf";
@@ -37,6 +37,25 @@ export function makeTangutEpub(): Buffer {
   return makeZip(entries);
 }
 
+// Shared by the other desktop font test; never wait indefinitely for a GUI
+// process (a mistaken command-line mode can open a reader window instead).
+export async function runFontProcess(exe: string, args: string[], env: Record<string, string | undefined>): Promise<string> {
+  console.log(`font test process: ${basename(exe)} ${args.slice(0, 3).join(" ")}`);
+  const p = Bun.spawn([exe, ...args], { env, stdout: "pipe", stderr: "pipe" });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const finished = Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text(), p.exited]);
+  try {
+    const [out, err, code] = await Promise.race([finished, new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        try { p.kill(); } catch { /* process may already have exited */ }
+        reject(new Error(`font test process timed out: ${args.slice(0, 3).join(" ")}`));
+      }, 45000 * SLOW_BUILD_FACTOR);
+    })]);
+    if (code !== 0) throw new Error(`font test process failed (${code}): ${out}\n${err}`);
+    return out + err;
+  } finally { if (timer !== undefined) clearTimeout(timer); }
+}
+
 export async function testit(): Promise<void> {
   const dir = tmpPath(name);
   rmSync(dir, { recursive: true, force: true });
@@ -47,19 +66,22 @@ export async function testit(): Promise<void> {
   let requests = 0;
   const server = Bun.serve({ port: 0, hostname: "127.0.0.1", fetch() { requests++; return new Response("unexpected", { status: 404 }); } });
   const env = { ...process.env, SUMATRA_FONT_URL_BASE: `http://127.0.0.1:${server.port}`, SUMATRA_FONT_CACHE: cache };
-  async function run(args: string[]) {
-    const p = Bun.spawn([EXE, ...args], { env, stdout: "pipe", stderr: "pipe" });
-    const [out, err] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
-    if (await p.exited) throw new Error(`${name}: process failed: ${out}\n${err}`);
-    return out + err;
-  }
   try {
-    const out = await run(["-for-testing", "-extract-text", "1", epub]);
+    const out = await runFontProcess(EXE, ["-for-testing", "-extract-text", "1", epub], env);
     const expected = Buffer.from(String.fromCodePoint(0x17000)).toString("hex").match(/../g)!.join(" ");
     if (!out.includes(expected) || !out.includes(`font '${kTangutFont}': using embedded font`)) {
       throw new Error(`${name}: expected the embedded Tangut font and actual text: ${out.slice(-2000)}`);
     }
-    await run(["cli", "render", epub, "--dpi", "96", "-o", png]);
+    // The Classic console front end locates the packaged SteadfastPDF.exe
+    // beside itself. CI builds may still be named SumatraPDF.exe, so use the
+    // installed name in the isolated test directory as in the actual package.
+    let cliExe = EXE;
+    if (process.platform === "win32" && !USE_NG && basename(EXE).toLowerCase() !== "steadfastpdf.exe" &&
+        existsSync(join(dirname(EXE), "sumatrapdf-tool.exe"))) {
+      cliExe = join(dirname(EXE), "SteadfastPDF.exe");
+      copyFileSync(EXE, cliExe);
+    }
+    await runFontProcess(cliExe, ["cli", "render", epub, "--dpi", "96", "-o", png], env);
     if (!existsSync(png)) throw new Error(`${name}: no rendered page`);
     const image = loadPng(png);
     let ink = 0;
