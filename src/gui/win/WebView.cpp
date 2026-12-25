@@ -861,9 +861,11 @@ static bool CreateWebResourceResponseFromData(ICoreWebView2WebResourceRequestedE
 
     TempWStr headers = MimeHeaderFromContentType(contentType);
     if (policy) {
+        // Chromium/Edge 152+ also enforce the origin before speculative TCP
+        // connections, not merely when an HTTP request reaches our filter.
         headers =
             ToWStrTemp(fmt("Content-Type: %s\r\nContent-Security-Policy: %s\r\nX-DNS-Prefetch-Control: "
-                           "off\r\nReferrer-Policy: no-referrer",
+                           "off\r\nReferrer-Policy: no-referrer\r\nConnection-Allowlist: (response-origin)",
                            contentType, policy));
     }
     ICoreWebView2WebResourceResponse* response = nullptr;

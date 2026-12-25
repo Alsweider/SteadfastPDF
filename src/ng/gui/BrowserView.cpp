@@ -233,7 +233,7 @@ static TempStr UriPathFromPrefixTemp(Str uri, Str prefix, bool keepQueryAndFragm
 }
 
 static void RespondWith(wry::RequestResponder* responder, Str data, Str contentType, int status, Str policy = {}) {
-    wry::Header headers[4];
+    wry::Header headers[5];
     headers[0].name = GStrL("Content-Type");
     headers[0].value = ToGpui(contentType);
     int nHeaders = 1;
@@ -244,7 +244,11 @@ static void RespondWith(wry::RequestResponder* responder, Str data, Str contentT
         headers[2].value = GStrL("off");
         headers[3].name = GStrL("Referrer-Policy");
         headers[3].value = GStrL("no-referrer");
-        nHeaders = 4;
+        // Supported by Chromium/Edge 152+; older backends retain CSP and
+        // the document response filter.
+        headers[4].name = GStrL("Connection-Allowlist");
+        headers[4].value = GStrL("(response-origin)");
+        nHeaders = 5;
     }
     wry::Response res;
     res.status = status;

@@ -82,13 +82,21 @@ async function verify(path: string, appdata: string, legacy: boolean, getConnect
     const before = await state(app.client);
     if (getConnections() !== startConnections || blocked(before) !== initial || /pwned\.png/.test(before) || (!legacy && /local-script\.js/.test(before)))
       throw new Error(`${path}: unprompted request, script or shell launch (connections ${getConnections() - startConnections}; ${describeConnections()}): ${before}`);
+    console.log(`local-document-network: ${path}: local image, stylesheet and frame served; no unsolicited TCP connection or shell launch`);
     if (!legacy) {
-      // Host eval simulates a navigation and a synthetic DOM click; neither is
-      // a gesture. This must not be enough to hand the URI to the OS.
-      await state(app.client, "eval", "document.getElementById('external').click(); location.href = document.getElementById('external').href;");
-      await sleep(500);
-      if (blocked(await state(app.client)) !== initial || getConnections() !== startConnections)
-        throw new Error(`${path}: synthetic navigation escaped: ${describeConnections()}`);
+      // Test synthetic DOM activation and direct script navigation separately.
+      // Neither is a user gesture, and neither may preconnect or reach the OS.
+      for (const [label, script] of [
+        ["synthetic click", "document.getElementById('external').click();"],
+        ["direct script navigation", "location.href = document.getElementById('external').href;"],
+      ]) {
+        await state(app.client, "eval", script);
+        await sleep(500);
+        const after = await state(app.client);
+        if (blocked(after) !== initial || getConnections() !== startConnections)
+          throw new Error(`${path}: ${label} escaped: ${describeConnections()}; ${after}`);
+        console.log(`local-document-network: ${path}: ${label} blocked without a TCP connection or shell launch`);
+      }
     }
     {
       const target = await pollUntil(

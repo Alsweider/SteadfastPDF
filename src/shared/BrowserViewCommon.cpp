@@ -46,7 +46,7 @@ const char* kTrustedDocumentLinkJs = R"JS((function(){
   if (window.__steadfastDocumentLinkHooked) return;
   window.__steadfastDocumentLinkHooked = true;
   var onLink = function(e) {
-    if (!e.isTrusted || (e.type === "click" ? e.button !== 0 : e.button !== 1)) return;
+    if (e.type === "click" ? e.button !== 0 : e.button !== 1) return;
     var el = e.target && e.target.closest && e.target.closest("a[href],area[href]");
     if (!el) return;
     try {
@@ -55,6 +55,9 @@ const char* kTrustedDocumentLinkJs = R"JS((function(){
       if (dest.protocol !== "mailto:" && (dest.origin === location.origin || (location.protocol === "sumatrapdf:" && dest.hostname === "sumatrapdf." + location.hostname))) return;
       e.preventDefault();
       e.stopImmediatePropagation();
+      // Prevent the default navigation even for synthetic clicks, but only
+      // genuine user activation may reach the external browser.
+      if (!e.isTrusted) return;
       // A same-origin local frame uses the top document bridge as well.
       var host = window.top;
       var wv = host.chrome && host.chrome.webview;
