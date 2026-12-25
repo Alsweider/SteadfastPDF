@@ -6,7 +6,7 @@
 //   install has (Malgun Gothic for Korean) when the classic one (Batang) isn't
 //   installed (src/shared/mupdf/mupdf_load_system_font.c). On Linux / macOS a
 //   system font only counts when it has the character: without a Korean font
-//   the text must fall back to mupdf's downloaded font, not draw boxes.
+//   the text must fall back to the bundled font, not draw boxes.
 // A local server stands in for R2 (SUMATRA_FONT_URL_BASE) and logs requests.
 // For ng on Linux pass -exe out/linux/dbg/SumatraPDF.
 //
@@ -16,6 +16,8 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { IS_MAC, IS_WIN } from "./host.ts";
 import { assemblePdf, EXE, makeZip, runStandalone, tmpPath, type ZipEntry } from "./util.ts";
+
+import { runFontProcess } from "./font-download.ts";
 
 const name = "font-system-substitutes";
 
@@ -65,14 +67,9 @@ function makeKoreanPdf(): string {
 
 // -extract-text lays the page out, which loads its fonts
 async function extractText(path: string, fontUrlBase: string, cache: string): Promise<string> {
-  const p = Bun.spawn([EXE, "-for-testing", "-extract-text", "1", path], {
-    env: { ...process.env, SUMATRA_FONT_URL_BASE: fontUrlBase, SUMATRA_FONT_CACHE: cache },
-    stdout: "pipe",
-    stderr: "pipe",
+  return runFontProcess(EXE, ["-for-testing", "-extract-text", "1", path], {
+    ...process.env, SUMATRA_FONT_URL_BASE: fontUrlBase, SUMATRA_FONT_CACHE: cache,
   });
-  const [out, err] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
-  await p.exited;
-  return out + err;
 }
 
 // whether fontconfig has a font for the language (Linux)
@@ -114,22 +111,17 @@ export async function testit(): Promise<void> {
     writeFileSync(pdf, makeKoreanPdf(), "latin1");
     const outPdf = await extractText(pdf, base, cache);
 
-    // Windows has Malgun Gothic, macOS Apple SD Gothic Neo; Linux maybe nothing
+    // Fontconfig may lack a Korean font and then the embedded full Droid
+    // fallback must render instead. Neither case may make a font request.
     const haveKoreanFont = IS_WIN || IS_MAC || linuxHasFontFor("ko");
-    const droid = requests.some((r) => r.startsWith("DroidSansFallbackFull"));
-    if (haveKoreanFont && droid) {
-      throw new Error(`${name}: downloaded a CJK font although the system has one: ${requests.join(", ")}`);
+    if (requests.length || symbolRequests.length) {
+      throw new Error(`${name}: unsolicited font requests: ${[...symbolRequests, ...requests].join(", ")}`);
     }
-    if (!haveKoreanFont && !droid) {
-      throw new Error(`${name}: no Korean system font and no CJK download: ${requests.join(", ")}`);
-    }
-    // 한국 as UTF-8 hex, as -extract-text prints it. Without a Korean font the
-    // download fails (the server has no fonts), so nothing lays the text out
-    if (haveKoreanFont && !outPdf.includes("ed 95 9c ea b5 ad")) {
+    if (!outPdf.includes("ed 95 9c ea b5 ad")) {
       throw new Error(`${name}: Korean text wasn't extracted:\n${outPdf.slice(-1200)}`);
     }
-    if (IS_WIN && symbolRequests.length > 0) {
-      throw new Error(`${name}: expected no symbol font downloads, requests: ${symbolRequests.join(", ")}`);
+    if (!haveKoreanFont && !outPdf.includes("using embedded font")) {
+      throw new Error(`${name}: missing local Korean font did not use the bundled fallback`);
     }
   } finally {
     server.stop(true);

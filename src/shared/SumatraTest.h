@@ -46,6 +46,7 @@ TempStr MarkdownTocNavigateResultTemp(int destNo, int minScrollY, int* exitCodeO
 TempStr MarkdownFollowLinkResultTemp(Str href, bool follow, int* exitCodeOut = nullptr);
 TempStr MarkdownServedResultTemp(int* exitCodeOut = nullptr);
 TempStr LocalDocumentNetworkResultTemp(Str action, Str script, int* exitCodeOut);
+TempStr OptionalHanFontResultTemp(Str action, Str path, int* exitCodeOut);
 TempStr CadEnhanceColorsResultTemp(Str path, int pageNo, int zoomPercent, int* exitCodeOut = nullptr);
 TempStr ImageRenderEdgesResultTemp(Str path, int zoomPercent, int clipKind, int* exitCodeOut = nullptr);
 TempStr ImageInsertResultTemp(Str pdfPath, Str imagePath, int* exitCodeOut = nullptr);

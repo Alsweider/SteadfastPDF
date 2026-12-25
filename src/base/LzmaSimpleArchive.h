@@ -14,7 +14,8 @@ struct FileInfo {
 };
 
 // translations + marked + pele + in-app manual assets share one LzSA
-constexpr int kMaxLzmaArchiveFiles = 256;
+// The complete desktop fallback font set alone has 180 entries.
+constexpr int kMaxLzmaArchiveFiles = 512;
 
 struct SimpleArchive {
     int filesCount;

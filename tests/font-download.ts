@@ -1,17 +1,10 @@
-// A built-in font that isn't embedded downloads on first use, into the font
-// cache, and has to match the sha1 prefix in its file name
-// (src/shared/EmbeddedResources.cpp). Offline: a local server stands in for
-// R2 (SUMATRA_FONT_URL_BASE) and the cache is a temp dir (SUMATRA_FONT_CACHE).
-//
-// Tangut text needs NotoSerifTangut, which no build embeds and Windows has no
-// system font for.
-//
-// Run: bun tests/font-download.ts [--no-build]   (or via tests/run-almost-all.ts)
+// Desktop font lookup is local-only. Tangut used to trigger an automatic
+// download; render it from the embedded font with an empty isolated cache.
+// The EPUB fixture is also used by the independent wasm download test.
 
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { remoteFontName, writeMirror } from "../cmd/upload-fonts.ts";
-import { EXE, makeZip, runStandalone, tmpPath, type ZipEntry } from "./util.ts";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { EXE, loadPng, makeZip, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG, type ZipEntry } from "./util.ts";
 
 const name = "font-download";
 export const kTangutFont = "NotoSerifTangut-Regular.otf";
@@ -44,84 +37,59 @@ export function makeTangutEpub(): Buffer {
   return makeZip(entries);
 }
 
-type Server = { url: string; requests: string[]; junk: boolean; stop: () => void };
-
-// serves the mirror's files, or junk in their place when `junk` is set
-function startServer(mirror: string): Server {
-  const s: Server = { url: "", requests: [], junk: false, stop: () => {} };
-  const server = Bun.serve({
-    port: 0,
-    hostname: "127.0.0.1",
-    fetch(req) {
-      const file = decodeURIComponent(new URL(req.url).pathname.slice(1));
-      s.requests.push(file);
-      const path = join(mirror, file);
-      if (file.includes("/") || file.includes("\\") || !existsSync(path)) {
-        return new Response("not found", { status: 404 });
-      }
-      return new Response(s.junk ? "<html>not a font</html>" : readFileSync(path));
-    },
-  });
-  s.url = `http://127.0.0.1:${server.port}`;
-  s.stop = () => server.stop(true);
-  return s;
-}
-
-// -extract-text lays the page out, which loads its fonts. Async: the server
-// runs on this thread and must answer while the app waits for it
-async function extractText(epub: string, server: Server, cache: string): Promise<string> {
-  const p = Bun.spawn([EXE, "-for-testing", "-extract-text", "1", epub], {
-    env: { ...process.env, SUMATRA_FONT_URL_BASE: server.url, SUMATRA_FONT_CACHE: cache },
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  const [out, err] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
-  await p.exited;
-  return out + err;
+// Shared by the other desktop font test; never wait indefinitely for a GUI
+// process (a mistaken command-line mode can open a reader window instead).
+export async function runFontProcess(exe: string, args: string[], env: Record<string, string | undefined>): Promise<string> {
+  console.log(`font test process: ${basename(exe)} ${args.slice(0, 3).join(" ")}`);
+  const p = Bun.spawn([exe, ...args], { env, stdout: "pipe", stderr: "pipe" });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const finished = Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text(), p.exited]);
+  try {
+    const [out, err, code] = await Promise.race([finished, new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        try { p.kill(); } catch { /* process may already have exited */ }
+        reject(new Error(`font test process timed out: ${args.slice(0, 3).join(" ")}`));
+      }, 45000 * SLOW_BUILD_FACTOR);
+    })]);
+    if (code !== 0) throw new Error(`font test process failed (${code}): ${out}\n${err}`);
+    return out + err;
+  } finally { if (timer !== undefined) clearTimeout(timer); }
 }
 
 export async function testit(): Promise<void> {
   const dir = tmpPath(name);
   rmSync(dir, { recursive: true, force: true });
-  const mirror = join(dir, "mirror");
   const cache = join(dir, "cache");
   mkdirSync(cache, { recursive: true });
-  writeMirror(mirror, [kTangutFont]);
-  const remote = remoteFontName(kTangutFont);
-  const cached = join(cache, remote);
-  const epub = join(dir, "tangut.epub");
+  const epub = join(dir, "tangut.epub"), png = join(dir, "page.png");
   writeFileSync(epub, makeTangutEpub());
-
-  const server = startServer(mirror);
+  let requests = 0;
+  const server = Bun.serve({ port: 0, hostname: "127.0.0.1", fetch() { requests++; return new Response("unexpected", { status: 404 }); } });
+  const env = { ...process.env, SUMATRA_FONT_URL_BASE: `http://127.0.0.1:${server.port}`, SUMATRA_FONT_CACHE: cache };
   try {
-    // empty cache: one download, kept under its URL name
-    let out = await extractText(epub, server, cache);
-    if (!out.includes(`font '${kTangutFont}': downloading`) || server.requests.length !== 1) {
-      throw new Error(`${name}: expected one download, requests: ${server.requests.join(", ")}\n${out.slice(-800)}`);
+    const out = await runFontProcess(EXE, ["-for-testing", "-extract-text", "1", epub], env);
+    const expected = Buffer.from(String.fromCodePoint(0x17000)).toString("hex").match(/../g)!.join(" ");
+    if (!out.includes(expected) || !out.includes(`font '${kTangutFont}': using embedded font`)) {
+      throw new Error(`${name}: expected the embedded Tangut font and actual text: ${out.slice(-2000)}`);
     }
-    if (!existsSync(cached) || statSync(cached).size !== statSync(join(mirror, remote)).size) {
-      throw new Error(`${name}: ${remote} wasn't saved whole in the cache`);
+    // The Classic console front end locates the packaged SteadfastPDF.exe
+    // beside itself. CI builds may still be named SumatraPDF.exe, so use the
+    // installed name in the isolated test directory as in the actual package.
+    let cliExe = EXE;
+    if (process.platform === "win32" && !USE_NG && basename(EXE).toLowerCase() !== "steadfastpdf.exe" &&
+        existsSync(join(dirname(EXE), "sumatrapdf-tool.exe"))) {
+      cliExe = join(dirname(EXE), "SteadfastPDF.exe");
+      copyFileSync(EXE, cliExe);
     }
-
-    // in the cache: no download
-    out = await extractText(epub, server, cache);
-    if (out.includes("downloading") || server.requests.length !== 1) {
-      throw new Error(`${name}: a cached font was downloaded again: ${server.requests.join(", ")}`);
-    }
-
-    // a download that isn't the font (a proxy's error page) is not kept
-    rmSync(cached);
-    server.junk = true;
-    out = await extractText(epub, server, cache);
-    if (!out.includes("doesn't match its sha1") || existsSync(cached)) {
-      throw new Error(`${name}: a download with the wrong sha1 was kept\n${out.slice(-800)}`);
-    }
-  } finally {
-    server.stop();
-  }
-  console.log(`PASS ${name}: downloads into the cache, reuses it, rejects a bad download`);
+    await runFontProcess(cliExe, ["cli", "render", epub, "--dpi", "96", "-o", png], env);
+    if (!existsSync(png)) throw new Error(`${name}: no rendered page`);
+    const image = loadPng(png);
+    let ink = 0;
+    for (let i = 0; i < image.data.length; i += image.nComp) if (image.data[i]! < 100 && image.data[i+1]! < 100 && image.data[i+2]! < 100) ink++;
+    if (ink < 40) throw new Error(`${name}: rendering did not paint the glyphs (${ink})`);
+    if (requests !== 0 || readdirSync(cache).length !== 0) throw new Error(`${name}: unsolicited font request or cache writes (${requests})`);
+    console.log(`PASS ${name}: embedded Tangut text and rendered glyphs, zero download requests or cache writes`);
+  } finally { server.stop(true); }
 }
 
-if (import.meta.main) {
-  await runStandalone(testit);
-}
+if (import.meta.main) await runStandalone(testit);

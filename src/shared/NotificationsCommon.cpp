@@ -16,6 +16,9 @@
 #include "WindowTab.h"
 #include "Notifications.h"
 #include "EmbeddedResources.h"
+#include "Translations.h"
+#include "SumatraPDF.h"
+#include "SumatraConfig.h"
 #include "NotificationsCommon.h"
 
 // The progress notifications of lazy and per-chapter e-book layout, which
@@ -115,6 +118,21 @@ static void ShowFontDownloadNotif(const FontDownloadMsg& m, bool repaintNow) {
     args.corner = NotifCorner::BottomLeft;
     args.plainText = true;
 
+    if (m.ev == FontDownloadEvent::Missing) {
+#if !OS_WASM
+        if (!HasPermission(Perm::DiskAccess)) return;
+        // Static, application-authored links only. The font lookup cannot
+        // open a modal dialogue or initiate a request.
+        args.plainText = false;
+        args.msg = HasPermission(Perm::InternetAccess)
+                       ? fmt("Source Han Serif: [%s](CmdDownloadOptionalHanFont) | [%s](CmdImportOptionalHanFont)",
+                             Tr("Download from website"), Tr("Install..."))
+                       : fmt("Source Han Serif: [%s](CmdImportOptionalHanFont)", Tr("Install..."));
+        args.timeoutMs = kNotif5SecsTimeOut;
+        ShowNotification(args);
+#endif
+        return;
+    }
     if (m.ev == FontDownloadEvent::Progress) {
         TempStr got = str::FormatSizeShortTemp(m.nDownloaded);
         TempStr msg = m.total > 0 ? fmt("Downloading font %s: %s of %s", m.name, got, str::FormatSizeShortTemp(m.total))
@@ -163,7 +181,7 @@ static void OnFontDownloadProgress(Str name, i64 nDownloaded, i64 total, FontDow
     m.nDownloaded = nDownloaded;
     m.total = total;
     m.ev = ev;
-    if (uitask::IsMainUIThread()) {
+    if (ev != FontDownloadEvent::Missing && uitask::IsMainUIThread()) {
         ShowFontDownloadNotif(m, true);
         return;
     }
@@ -175,6 +193,71 @@ static void OnFontDownloadProgress(Str name, i64 nDownloaded, i64 total, FontDow
 void InstallFontDownloadNotifHook() {
     SetFontDownloadProgressFn(OnFontDownloadProgress);
 }
+
+#if !OS_WASM
+struct HanFontAction {
+    MainWindow* win = nullptr;
+    Str localPath; // owned; empty only after the download has been confirmed
+    bool ok = false;
+};
+static bool gHanFontActionRunning = false; // UI thread
+
+static void HanFontActionDone(HanFontAction* action) {
+    gHanFontActionRunning = false;
+    MainWindow* win = IsMainWindowValidAndNotClosing(action->win) ? action->win : LastActiveWindow();
+    if (win) {
+        RemoveNotificationsForGroup(win, kNotifFontDownload);
+        NotificationCreateArgs args;
+        args.win = win;
+        args.corner = NotifCorner::BottomLeft;
+        args.groupId = kNotifFontDownload;
+        args.plainText = true;
+        args.warning = !action->ok;
+        args.msg = action->ok ? Tr("Source Han Serif: Restart SteadfastPDF to use it.")
+                              : fmt("Source Han Serif: %s", Tr("Installation failed!"));
+        args.timeoutMs = kNotifNoTimeout;
+        ShowNotification(args);
+    }
+    str::Free(action->localPath);
+    delete action;
+}
+
+static void HanFontActionThread(HanFontAction* action) {
+    bool download = len(action->localPath) == 0;
+    // Gate the action again immediately before opening a file or connecting.
+    if (HasPermission(Perm::DiskAccess) && (!download || HasPermission(Perm::InternetAccess))) {
+        if (download) {
+            Str url = OptionalHanFontUrl();
+            // Loopback only in the explicit test mode, never a production
+            // override of the pinned, integrity-checked repository URL.
+            if (gForTesting) {
+                TempStr testBase = GetEnvVariableTemp(StrL("SUMATRA_FONT_URL_BASE"));
+                Str port = testBase;
+                if (str::TrimPrefix(port, StrL("http://127.0.0.1:")) && len(port) > 0 && len(port) <= 5) {
+                    int n = 0;
+                    for (int i = 0; i < len(port); i++) {
+                        if (port.s[i] < '0' || port.s[i] > '9') { n = -1; break; }
+                        n = n * 10 + (port.s[i] - '0');
+                    }
+                    if (n > 0 && n <= 65535) url = str::JoinTemp(testBase, StrL("/SourceHanSerif-Regular.ttc"));
+                }
+            }
+            action->ok = DownloadOptionalHanFont(url);
+        } else {
+            action->ok = ImportOptionalHanFont(action->localPath);
+        }
+    }
+    uitask::Post(MkFunc0<HanFontAction>(HanFontActionDone, action), "HanFontActionDone");
+}
+
+void StartOptionalHanFontAction(MainWindow* win, Str localPath) {
+    if (gHanFontActionRunning || !IsMainWindowValidAndNotClosing(win) || !HasPermission(Perm::DiskAccess) ||
+        (len(localPath) == 0 && !HasPermission(Perm::InternetAccess))) return;
+    auto* a = new HanFontAction{win, str::Dup(localPath)};
+    gHanFontActionRunning = true;
+    RunAsync(MkFunc0<HanFontAction>(HanFontActionThread, a), StrL("HanFontAction"));
+}
+#endif
 
 // Notifications are drawn over the document and stay for a couple of seconds.
 // A test that reads pixels has to wait them out (which is most of the runtime

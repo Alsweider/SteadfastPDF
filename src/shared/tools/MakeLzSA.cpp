@@ -120,6 +120,10 @@ static bool AppendEntry(str::Builder& data, str::Builder& content, Str filePath,
 // may end in a colon followed by the desired path in the archive
 // (this is required for absolute paths)
 bool CreateArchive(Str archivePath, StrVec& files, Packing packing, size_t skipFiles = 0) {
+    if (len(files) - (int)skipFiles > lzma::kMaxLzmaArchiveFiles) {
+        fprintf(stderr, "Too many files for the embedded archive\n");
+        return false;
+    }
     Str prevData = file::ReadFile(archivePath);
     AutoFree<char> prevDataFree(prevData.s);
     lzma::SimpleArchive prevArchive;

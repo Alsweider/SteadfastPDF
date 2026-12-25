@@ -47,6 +47,7 @@ extern "C" {
 #include "Commands.h"
 #include "Tabs.h"
 #include "SumatraTest.h"
+#include "EmbeddedResources.h"
 #include "SelectionTranslate.h"
 #include "Accelerators.h"
 
@@ -887,6 +888,21 @@ TempStr MarkdownServedResultTemp(int* exitCodeOut) {
         out.Append(fmt("%s\n", url));
     }
     return ToStrTemp(out);
+}
+
+TempStr OptionalHanFontResultTemp(Str action, Str path, int* exitCodeOut) {
+    *exitCodeOut = 1;
+    if (!gForTesting) return StrL("test mode required");
+    *exitCodeOut = 0;
+    if (str::Eq(action, StrL("archive"))) return fmt("complete=%d", CompleteDesktopFontArchiveForTest());
+    if (str::Eq(action, StrL("probe"))) return fmt("bytes=%d", ProbeOptionalHanFontForTest());
+    if (str::Eq(action, StrL("installed"))) return fmt("installed=%d", OptionalHanFontInstalled());
+    if (str::Eq(action, StrL("import"))) {
+        if (!HasPermission(Perm::DiskAccess)) return StrL("imported=0");
+        return fmt("imported=%d", ImportOptionalHanFont(path));
+    }
+    *exitCodeOut = 1;
+    return StrL("unknown action");
 }
 
 TempStr LocalDocumentNetworkResultTemp(Str action, Str script, int* exitCodeOut) {

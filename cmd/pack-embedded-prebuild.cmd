@@ -17,7 +17,7 @@ REM   ext\temml.min.js, ext\temml.css
 REM   fonts\*                 mupdf's built-in fonts, picked from
 REM                           ext\mupdf\resources\fonts (see :fonts below).
 REM                           Skipped when SUMATRA_NO_EMBED_FONTS=1; the app
-REM                           then downloads them (cmd\upload-fonts.ts).
+REM                           then uses locally available fonts only.
 REM   .work\docs\**           (in-app manual from gen-docs.ts; skipped when missing)
 REM
 REM Only cmd + MakeLZSA so MSBuild need not have bun on PATH. The archive is kept
@@ -89,19 +89,25 @@ copy /y "%ROOT%\ext\microlighter.min.js" "%STAGING%\microlighter.min.js" >nul ||
 copy /y "%ROOT%\ext\temml.min.js" "%STAGING%\temml.min.js" >nul || exit /b 1
 copy /y "%ROOT%\ext\temml.css" "%STAGING%\temml.css" >nul || exit /b 1
 
-REM base 14 (URW), needed by most PDFs, and Charis SIL, every EPUB's font.
-REM Not packed, downloaded on first use: the CJK fallback (Droid), the Noto
-REM fallbacks and Source Han. Windows usually has a font for those first (see
-REM mupdf_load_system_font.c, EmbeddedResources.cpp). SUMATRA_NO_EMBED_FONTS=1
-REM packs none of them.
+REM Embed all desktop fonts except the optional Source Han collection and
+REM the smaller Droid variant not used with TOFU_CJK_LANG.
 if "%SUMATRA_NO_EMBED_FONTS%"=="1" goto no_fonts
 REM start empty so fonts no longer packed drop out; robocopy keeps the source
-REM times, so MakeLZSA still reuses the unchanged entries
+REM times, so MakeLZSA still reuses unchanged entries
 if exist "%STAGING%\fonts\" rmdir /s /q "%STAGING%\fonts"
-call :fonts urw Dingbats.cff NimbusMonoPS-*.cff NimbusRoman-*.cff NimbusSans-*.cff StandardSymbolsPS.cff
+call :fonts urw *.cff
 if errorlevel 1 exit /b 1
 call :fonts sil CharisSIL*.cff
 if errorlevel 1 exit /b 1
+call :fonts noto *.otf *.ttf
+if errorlevel 1 exit /b 1
+call :fonts droid DroidSansFallbackFull.ttf
+if errorlevel 1 exit /b 1
+copy /y "%FONTS%\urw\OFL.txt" "%STAGING%\fonts\license-urw.txt" >nul || exit /b 1
+copy /y "%FONTS%\sil\OFL.txt" "%STAGING%\fonts\license-sil.txt" >nul || exit /b 1
+copy /y "%FONTS%\noto\COPYING" "%STAGING%\fonts\license-noto.txt" >nul || exit /b 1
+copy /y "%FONTS%\droid\NOTICE" "%STAGING%\fonts\license-droid.txt" >nul || exit /b 1
+copy /y "%FONTS%\han\LICENSE.txt" "%STAGING%\fonts\license-han.txt" >nul || exit /b 1
 goto pack
 
 :no_fonts

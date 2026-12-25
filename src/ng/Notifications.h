@@ -124,6 +124,9 @@ NotificationWnd* GetNotificationByKey(u32 key);
 void ExpireNotifications(MainWindow* win, int elapsedMs);
 void InstallLayoutNotifHooks();
 void InstallFontDownloadNotifHook();
+#if !OS_WASM
+void StartOptionalHanFontAction(MainWindow* win, Str localPath = {});
+#endif
 
 void MaybeDelayedWarningNotification(Str msg);
 void ShowMaybeDelayedNotifications(MainWindow* win);

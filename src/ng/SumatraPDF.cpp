@@ -5574,6 +5574,15 @@ struct ImagePickCtx {
 
 static ImagePickCtx gImagePick;
 
+#if !OS_WASM
+static void OnHanFontPicked(MainWindow* win, Str path) {
+    if (len(path) > 0 && IsMainWindowValidAndNotClosing(win)) StartOptionalHanFontAction(win, path);
+}
+static void OnHanDownloadAnswer(MainWindow* win, int answer) {
+    if (answer == MbRetYes && IsMainWindowValidAndNotClosing(win)) StartOptionalHanFontAction(win);
+}
+#endif
+
 static void OnImagePicked(ImagePickCtx* ctx, Str path) {
     if (!IsMainWindowValidAndNotClosing(ctx->win) || !IsCurrentTab(ctx->win, ctx->tab)) {
         return;
@@ -7901,6 +7910,27 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             CrashMe();
             break;
 
+#if !OS_WASM
+        case CmdDownloadOptionalHanFont: {
+            if (!HasPermission(Perm::DiskAccess | Perm::InternetAccess)) break;
+            TempStr text = fmt("Source Han Serif (%s)\nGitHub: Alsweider/SteadfastPDF\n\n%s?",
+                               str::FormatSizeShortTemp(kOptionalHanFontSize), Tr("Download from website"));
+            MsgBox(win, text, Tr("Source Han Serif: Download..."), MbYesNo | MbIconQuestion,
+                   MkFunc1<MainWindow, int>(OnHanDownloadAnswer, win));
+            break;
+        }
+        case CmdImportOptionalHanFont: {
+            if (!HasPermission(Perm::DiskAccess)) break;
+            Str filter = StrL("Source Han Serif\1*.ttc\1");
+            if (AppShellPickFileAsync(win, Tr("Source Han Serif: Install..."), filter,
+                                      MkFunc1<MainWindow, Str>(OnHanFontPicked, win))) break;
+            StrVec paths;
+            if (AppShellPromptForFiles(win, filter, &paths) && len(paths) == 1) {
+                StartOptionalHanFontAction(win, paths[0]);
+            }
+            break;
+        }
+#endif
         case CmdCheckUpdate:
 #if !OS_WASM && (OS_WIN || OS_DARWIN || OS_LINUX)
             StartAsyncUpdateCheck(win, UpdateCheck::UserInitiated);
@@ -8682,7 +8712,7 @@ static int MaybeRunCliTool(int argc, char** argv) {
     return fn(argc - 1, argv + 1);
 }
 
-#if IS_DEBUG && !OS_WASM
+#if !OS_WASM
 // -extract-text: print one page as hex and exit. Orig does this before any
 // window; leaving it to the GUI never returns. A page has no command line.
 static void TestExtractPages(const Flags& ci) {
@@ -8947,8 +8977,10 @@ int GpuiMain(int argc, char** argv) {
         }
     }
     LoadSettings();
-#if IS_DEBUG && !OS_WASM
-    if (gFlags->testExtractPage) {
+#if !OS_WASM
+    // Only debug builds or explicitly opted-in regression tests may use
+    // this diagnostic. Ordinary release command lines retain their behaviour.
+    if (gFlags->testExtractPage && (IS_DEBUG || gForTesting)) {
         TestExtractPages(*gFlags);
         uitask::Destroy();
         return 0;

@@ -461,6 +461,8 @@ const CommandInfo gCommands[] = {
     {CmdUpgradeInstalled, "CmdUpgradeInstalled\0", StrL("Update Existing Installation...")},
     {CmdSetMouseMode, "CmdSetMouseMode\0", StrL("Next Mouse Mode")},
     {CmdSetToolbarMode, "CmdSetToolbarMode\0", StrL("Set Toolbar Mode")},
+    {CmdDownloadOptionalHanFont, "CmdDownloadOptionalHanFont\0", StrL("Source Han Serif: Download...")},
+    {CmdImportOptionalHanFont, "CmdImportOptionalHanFont\0", StrL("Source Han Serif: Install...")},
 };
 const int gCommandsCount = dimofi(gCommands);
 
