@@ -2,10 +2,10 @@
 
 Maintainer reference; not a user-facing feature comparison. This register records the disposition of upstream commits, not a measure of product quality or proof of a missing feature.
 
-- Upstream: [`6ccf3bb6`](https://github.com/sumatrapdfreader/sumatrapdf/commit/6ccf3bb6a5e279a7023ddfd3e7f3a4c28202a6e0) (2026-12-24).
+- Upstream: [`c19d7187`](https://github.com/sumatrapdfreader/sumatrapdf/commit/c19d71874dfc60baaa05e657a777f84d8e9629f1) (2026-12-25).
 - Fork baseline: [`3e39ab07`](https://github.com/Alsweider/SteadfastPDF/commit/3e39ab0768954393905ffcedb74edf165ce4a520).
 - Common ancestor: `16952a485fb79864325066862e96df4a52642034`.
-- Input: 142 upstream-only commit identities; cherry-picks and equivalent fixes may already exist under different identities.
+- Input: 147 upstream-only commit identities; cherry-picks and equivalent fixes may already exist under different identities.
 
 ## Workflow
 
@@ -160,3 +160,8 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`22d8a554`](https://github.com/sumatrapdfreader/sumatrapdf/commit/22d8a554f8c936eeb96b22498217b5759853bf3b) | Fix Advanced Settings defaults and add Apply (fixed #6773) | review | Review Advanced Settings defaults and apply/reload handling; preserve fork settings and privacy defaults. |
 | [`e3b36b26`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e3b36b269a6a7b1768a5fd1c1376d6ab22b43a38) | Group consecutive ink strokes into one annotation (fixed #6774) | review | Review ink grouping and undo behavior; preserve explicit annotation saving. |
 | [`6ccf3bb6`](https://github.com/sumatrapdfreader/sumatrapdf/commit/6ccf3bb6a5e279a7023ddfd3e7f3a4c28202a6e0) | Fix F7 caret movement across page boundaries (fixed #6775) | review | Review keyboard navigation and caret behavior across pages. |
+| [`f1b65e20`](https://github.com/sumatrapdfreader/sumatrapdf/commit/f1b65e202d25d54cdf01881f1057d5fc4ca44609) | Support multiline PDF text edits with Shift+Enter (fixed #6776) | review | Review multiline edit encoding, placement, undo and explicit saving in both editions. |
+| [`3d304e2a`](https://github.com/sumatrapdfreader/sumatrapdf/commit/3d304e2a74d65dfe5176c0512a7ab67ea554009c) | Center single pages with a native page scrollbar (fixed #6777) | review | Review native scrollbar layout and consistent page turning; preserve configured scrolling/zoom. |
+| [`4748eb3b`](https://github.com/sumatrapdfreader/sumatrapdf/commit/4748eb3bce978a3b95b29a19a7e5154dadd06f73) | Exit native macOS full screen from the menu and Esc (fixed #6778) | review | Review AppKit fullscreen transitions, menu state and Escape with fork shortcut policy. |
+| [`d2bf4e39`](https://github.com/sumatrapdfreader/sumatrapdf/commit/d2bf4e39f9e6e9c8c3dfb74a7769bac5c5cc82d0) | Reveal the macOS fullscreen title bar above the tabs (fixed #6778) | review | Review together with 4748eb3b; undocumented AppKit reveal property requires fallback and tests on both Mac architectures. |
+| [`c19d7187`](https://github.com/sumatrapdfreader/sumatrapdf/commit/c19d71874dfc60baaa05e657a777f84d8e9629f1) | Account for UiScalePercent in NG settings round-trip tests | review | Review with 30333549; keep fork-specific settings defaults/serialization covered. |
