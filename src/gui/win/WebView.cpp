@@ -323,6 +323,14 @@ class webview2_com_handler : public ICoreWebView2CreateCoreWebView2ControllerCom
     }
 
     HRESULT STDMETHODCALLTYPE Invoke(ICoreWebView2* /*sender*/, ICoreWebView2WebMessageReceivedEventArgs* args) {
+        auto* wnd = (WebviewWnd*)WindowBaseFromHwnd(m_window);
+        if (wnd && wnd->localDocumentCsp) {
+            WCHAR* source = nullptr;
+            HRESULT hr = args->get_Source(&source);
+            bool local = SUCCEEDED(hr) && source && wstr::StartsWith(WStr(source), wnd->resourceUriPrefix);
+            CoTaskMemFree(source);
+            if (!local) return S_OK;
+        }
         WCHAR* message = nullptr;
         args->TryGetWebMessageAsString(&message);
         if (!message) {
@@ -481,14 +489,11 @@ static void UpdateWebViewHistory(WebviewWnd* wnd) {
 }
 
 // Only a local virtual host or about:blank can navigate inside a document.
-// A user-initiated external HTTP(S)/mailto link is handed off by the model;
-// automatic redirects, new windows and unknown schemes never reach the shell.
-static bool LocalDocumentNavigationAllowed(WebviewWnd* wnd, WStr uri, BOOL userInitiated) {
-    if (len(wnd->localDocumentCsp) == 0 || wstr::StartsWith(uri, wnd->resourceUriPrefix) ||
-        wstr::EqI(uri, WStrL(L"about:blank"))) {
-        return true;
-    }
-    return userInitiated && IsExternalDocumentLink(ToUtf8Temp(uri));
+// An external link is handed off only by the trusted click hook. The native
+// user-initiated flag also allowed an automatic document navigation in testing.
+static bool LocalDocumentNavigationAllowed(WebviewWnd* wnd, WStr uri) {
+    return len(wnd->localDocumentCsp) == 0 || wstr::StartsWith(uri, wnd->resourceUriPrefix) ||
+           wstr::EqI(uri, WStrL(L"about:blank"));
 }
 
 class webview2_navigation_starting_handler : public ICoreWebView2NavigationStartingEventHandler {
@@ -523,9 +528,7 @@ class webview2_navigation_starting_handler : public ICoreWebView2NavigationStart
         if (FAILED(args->get_Uri(&uri)) || !uri) {
             return S_OK;
         }
-        BOOL userInitiated = FALSE;
-        args->get_IsUserInitiated(&userInitiated);
-        if (!LocalDocumentNavigationAllowed(wnd, WStr(uri), userInitiated)) {
+        if (!LocalDocumentNavigationAllowed(wnd, WStr(uri))) {
             CoTaskMemFree(uri);
             args->put_Cancel(TRUE);
             return S_OK;
@@ -664,10 +667,8 @@ class webview2_new_window_handler : public ICoreWebView2NewWindowRequestedEventH
         if (FAILED(args->get_Uri(&uri)) || !uri) {
             return S_OK;
         }
-        BOOL userInitiated = FALSE;
-        args->get_IsUserInitiated(&userInitiated);
         args->put_Handled(TRUE);
-        if (!LocalDocumentNavigationAllowed(wnd, WStr(uri), userInitiated)) {
+        if (!LocalDocumentNavigationAllowed(wnd, WStr(uri))) {
             CoTaskMemFree(uri);
             return S_OK;
         }

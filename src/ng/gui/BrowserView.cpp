@@ -269,7 +269,11 @@ static void OnResourceRequest(void* ctx, gp::Str, const wry::Request* request, w
         RespondWith(responder, notFound, StrL("text/plain"), 404);
         return;
     }
-    RespondWith(responder, data, ChmMimeFromPathTemp(path, data), 200, bv->cb->LocalDocumentCsp());
+    TempStr mime = ChmMimeFromPathTemp(path, data);
+    Str policy = bv->cb->LocalDocumentCsp();
+    Str filtered = policy ? FilterLocalDocumentResponse(mime, data) : Str{};
+    RespondWith(responder, filtered ? filtered : data, mime, 200, policy);
+    str::Free(filtered);
 }
 
 // orig's UrlForWebViewEvent: an in-document url reaches the model with the

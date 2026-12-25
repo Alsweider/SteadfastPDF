@@ -73,9 +73,9 @@ async function verify(path: string, appdata: string, legacy: boolean, getConnect
       ? (await app.client.request(ControlCommand.TestOpenFiles, [path]))[0] === 0
       : sendCopyDataWTimeout(app.frame, 0x44646557, `[Open("${path}", 0, 1, 0)]`, 8000 * SLOW_BUILD_FACTOR);
     if (!opened) throw new Error(`could not open ${path}`);
-    await pollUntil(() => state(app.client), s => s.includes("local.png") && s.includes("local.css"), {
+    await pollUntil(() => state(app.client), s => s.includes("local.png") && s.includes("local.css") && s.includes("local-frame.html"), {
       timeoutMs: 20000 * SLOW_BUILD_FACTOR,
-      error: s => `${path}: local image/style not served: ${s}`,
+      error: s => `${path}: local image/style/frame not served: ${s}`,
     });
     // Wait for the delayed meta refresh as well as subresources and scripts.
     await sleep(2200);
@@ -137,9 +137,9 @@ export async function testit(): Promise<void> {
       remoteJs = endpoint("remote-js"), popup = endpoint("popup"), remoteFetch = endpoint("fetch"),
       clicked = endpoint("clicked"), image = endpoint("image"), frame = endpoint("frame"),
       style = endpoint("style"), cssImport = endpoint("css-import");
-    const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="local.css"><link rel="stylesheet" href="${remoteCss}/remote.css"><link rel="preconnect" href="${preconnect}"><meta http-equiv="refresh" content="1;url=${refresh}/refresh"><script src="local-script.js"></script><script src="${remoteJs}/remote.js"></script><script>window.open('${popup}/popup'); fetch('${remoteFetch}/fetch');</script></head><body><a id="external" href="${clicked}/clicked" style="position:fixed;top:0;left:0;width:180px;height:50px;z-index:5;display:block">External link</a><p style="margin-top:60px">Local text</p><img src="local.png"><img src="${image}/image.png"><iframe src="${frame}/frame"></iframe><div style="background-image:url(${style}/style.png);width:10px;height:10px"></div></body></html>`;
+    const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="local.css"><link rel="stylesheet" href="${remoteCss}/remote.css"><link rel="preconnect" href="${preconnect}"><meta http-equiv="refresh" content="1;url=${refresh}/refresh"><script src="local-script.js"></script><script src="${remoteJs}/remote.js"></script><script>window.open('${popup}/popup'); fetch('${remoteFetch}/fetch');</script></head><body><a id="external" href="${clicked}/clicked" style="position:fixed;top:0;left:0;width:180px;height:50px;z-index:5;display:block">External link</a><p style="margin-top:60px">Local text</p><img src="local.png"><img src="${image}/image.png"><iframe src="local-frame.html"></iframe><iframe src="${frame}/frame"></iframe><div style="background-image:url(${style}/style.png);width:10px;height:10px"></div></body></html>`;
     const pixel = Uint8Array.from(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf5sAAAAASUVORK5CYII=", "base64"));
-    const files: Record<string, Uint8Array> = { "/index.html": encoder.encode(html), "/local.css": encoder.encode(`@import url('${cssImport}/import.css'); body {color:#000}`), "/local.png": pixel, "/local-script.js": encoder.encode("document.write('<img src=\"pwned.png\">');"), "/pwned.png": pixel };
+    const files: Record<string, Uint8Array> = { "/index.html": encoder.encode(html), "/local.css": encoder.encode(`@import url('${cssImport}/import.css'); body {color:#000}`), "/local.png": pixel, "/local-frame.html": encoder.encode("<!doctype html><p>Local frame</p>"), "/local-script.js": encoder.encode("document.write('<img src=\"pwned.png\">');"), "/pwned.png": pixel };
     for (const [name, data] of Object.entries(files)) writeFileSync(join(dir, name.slice(1)), data);
     const chmPath = join(dir, "local.chm"); writeFileSync(chmPath, chm({ ...files }));
     const backends = USE_NG ? [false] : [false, true];

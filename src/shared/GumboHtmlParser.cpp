@@ -480,8 +480,170 @@ HtmlToken* GumboHtmlParser::Next() {
     return nullptr;
 }
 
+// WebView2 can establish TCP connections for resource hints and navigations
+// before CSP or WebResourceRequested can cancel their actual HTTP requests.
+// Remove these automatic navigation sources from the original HTML before the
+// browser parses it. Use the HTML parser's original tag ranges, not a regex
+// over attributes or a reserialisation that changes document formatting.
+static bool IsLocalDocumentSource(Str src) {
+    // Chromium strips ASCII TAB/LF/CR anywhere in a URL and leading/trailing
+    // spaces/control characters. Backslashes can also delimit a network host.
+    str::Builder normalized;
+    for (int i = 0; i < len(src); i++) {
+        char c = src.s[i];
+        if (c != '\t' && c != '\n' && c != '\r') {
+            normalized.AppendChar(c == '\\' ? '/' : c);
+        }
+    }
+    Str url = ToStr(normalized);
+    while (len(url) > 0 && (unsigned char)url.s[0] <= 0x20) {
+        url.s++;
+        url.len--;
+    }
+    // Only relative paths (including document-root-relative paths) are allowed
+    // in automatic frame/base navigation. Explicit links are not changed.
+    return !str::StartsWith(url, StrL("//")) && !str::ContainsChar(url, ':');
+}
+
+static bool IsDocumentStylesheet(Str rel) {
+    // A stylesheet may be alternate, but must not carry a speculative hint
+    // (preconnect, prefetch, dns-prefetch, preload, prerender, etc.).
+    bool stylesheet = false;
+    auto space = [](char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f'; };
+    for (int i = 0; i < len(rel);) {
+        while (i < len(rel) && space(rel.s[i])) i++;
+        int start = i;
+        while (i < len(rel) && !space(rel.s[i])) i++;
+        if (start == i) break;
+        Str token(rel.s + start, i - start);
+        if (str::EqI(token, StrL("stylesheet"))) {
+            stylesheet = true;
+        } else if (!str::EqI(token, StrL("alternate"))) {
+            return false;
+        }
+    }
+    return stylesheet;
+}
+
+Str RemoveUnsolicitedHtmlNavigation(Str html) {
+    // Preserve legacy single/multibyte encodings byte-for-byte. The HTML
+    // tokenizer still identifies ASCII tag names and decoded attributes. A
+    // UTF-16 BOM needs explicit conversion for the tokenizer; emit a UTF-8 BOM
+    // so the browser cannot reinterpret the converted text using a stale meta.
+    bool converted = str::StartsWith(html, StrL(kUtf16Bom)) || str::StartsWith(html, StrL(kUtf16BeBom));
+    if (converted) {
+        html = strconv::UnknownToUtf8Temp(html);
+    }
+    GumboDoc doc(html, GumboMode::Html);
+    if (!doc.Document()) {
+        return str::Dup(StrL("<!doctype html><p>Document could not be parsed.</p>"));
+    }
+    struct Edit {
+        int offset;
+        int length;
+        Str replacement;
+    };
+    Vec<Edit> edits;
+    Vec<const GumboNode*> stack;
+    VecAppend(stack, doc.Document());
+    while (len(stack) > 0) {
+        const GumboNode* n = VecPop(stack);
+        GumboPushChildren(stack, n);
+        if (n->type != GUMBO_NODE_ELEMENT) continue;
+        const auto& el = n->v.element;
+        bool remove = false;
+        Str replacement;
+        switch (el.tag) {
+            case GUMBO_TAG_LINK:
+                remove = !IsDocumentStylesheet(GumboAttributeValueTemp(n, "rel"));
+                break;
+            case GUMBO_TAG_META: {
+                Str equiv = GumboAttributeValueTemp(n, "http-equiv");
+                str::TrimWsBoth(equiv);
+                remove = str::EqI(equiv, StrL("refresh"));
+                break;
+            }
+            case GUMBO_TAG_BASE:
+                remove = !IsLocalDocumentSource(GumboAttributeValueTemp(n, "href"));
+                break;
+            case GUMBO_TAG_FRAME:
+            case GUMBO_TAG_IFRAME:
+                remove = !IsLocalDocumentSource(GumboAttributeValueTemp(n, "src")) ||
+                         gumbo_get_attribute(&el.attributes, "srcdoc") != nullptr;
+                // Keep the frame element, with no navigation source. Removing
+                // an iframe start tag would reinterpret its raw fallback text.
+                replacement = el.tag == GUMBO_TAG_IFRAME ? StrL("<iframe>") : StrL("<frame>");
+                break;
+            default:
+                break;
+        }
+        const auto& raw = el.original_tag;
+        if (remove && raw.length > 0 && raw.data >= html.s && raw.data + raw.length <= html.s + html.len) {
+            VecAppend(edits, Edit{(int)(raw.data - html.s), (int)raw.length, replacement});
+        }
+    }
+    if (len(edits) == 0 && !converted) return {};
+    VecSort(edits, [](const Edit* a, const Edit* b) { return a->offset - b->offset; });
+    str::Builder out;
+    if (converted) out.Append(StrL(kUtf8Bom));
+    int pos = 0;
+    for (const Edit& e : edits) {
+        if (e.offset < pos) continue; // cloned/reconstructed formatting nodes can share a source tag
+        out.Append(Str(html.s + pos, e.offset - pos));
+        out.Append(e.replacement);
+        pos = e.offset + e.length;
+    }
+    out.Append(Str(html.s + pos, html.len - pos));
+    // An empty replacement must not mean "serve the original" to the caller.
+    if (len(out) == 0) out.Append(StrL("<!doctype html>"));
+    return out.TakeStr();
+}
+
 #if IS_DEBUG
 bool GumboHtmlParser_UnitTest() {
+    {
+        Str original = StrL(
+            "<!doctype html><html><head><link rel='stylesheet' href='local.css'>"
+            "<link REL='stylesheet preCONNECT' href='https://external.test'>"
+            "<meta http-equiv='ReFrEsH' content='0;url=https://external.test'>"
+            "<base href='//external.test/'></head><body>"
+            "<iframe src='local.html'></iframe><iframe src='&#x2f;&#x2f;external.test'>"
+            "<link rel='preconnect' href='fallback'></iframe>"
+            "<iframe srcdoc='&lt;link rel=preconnect href=x&gt;'></iframe>"
+            "<a href='https://external.test'>external link</a></body></html>");
+        Str expected = StrL(
+            "<!doctype html><html><head><link rel='stylesheet' href='local.css'></head><body>"
+            "<iframe src='local.html'></iframe><iframe>"
+            "<link rel='preconnect' href='fallback'></iframe><iframe></iframe>"
+            "<a href='https://external.test'>external link</a></body></html>");
+        Str filtered = RemoveUnsolicitedHtmlNavigation(original);
+        bool ok = str::Eq(filtered, expected);
+        str::Free(filtered);
+        if (!ok) return false;
+        filtered = RemoveUnsolicitedHtmlNavigation(expected);
+        bool unchanged = len(filtered) == 0;
+        str::Free(filtered);
+        if (!unchanged) return false;
+        filtered = RemoveUnsolicitedHtmlNavigation(StrL("<link rel=preconnect>"));
+        ok = str::Eq(filtered, StrL("<!doctype html>"));
+        str::Free(filtered);
+        if (!ok) return false;
+    }
+    {
+        // A UTF-16 document must be filtered too, with its converted encoding
+        // made unambiguous. For older byte encodings preserve non-tag bytes.
+        const u8 utf16[] = {0xff, 0xfe, '<', 0, 'l', 0, 'i', 0, 'n', 0, 'k', 0, ' ',  0, 'r', 0,
+                            'e',  0,    'l', 0, '=', 0, 'p', 0, 'r', 0, 'e', 0, 'c',  0, 'o', 0,
+                            'n',  0,    'n', 0, 'e', 0, 'c', 0, 't', 0, '>', 0, 0xe9, 0};
+        Str filtered = RemoveUnsolicitedHtmlNavigation(Str((const char*)utf16, (int)sizeof(utf16)));
+        bool ok = str::Eq(filtered, StrL(kUtf8Bom "é"));
+        str::Free(filtered);
+        if (!ok) return false;
+        filtered = RemoveUnsolicitedHtmlNavigation(StrL("<link rel=preconnect>\xe9"));
+        ok = str::Eq(filtered, StrL("\xe9"));
+        str::Free(filtered);
+        if (!ok) return false;
+    }
     {
         GumboHtmlParser parser(StrL("<div>abc<br/>b<span>c</span>d</div>"));
         str::Builder stream;
