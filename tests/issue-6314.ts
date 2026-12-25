@@ -13,7 +13,7 @@
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { ControlCommand, withControlledSumatra, type ControlClient } from "./control.ts";
-import { cmdId, EXE, runStandalone, tmpPath } from "./util.ts";
+import { cmdId, EXE, runStandalone, tmpPath, writeAppdata } from "./util.ts";
 import { paletteSetText, sendCommand, waitForFrame, waitForPalette, paletteState } from "./win-automation.ts";
 import { sleep } from "./winapi.ts";
 
@@ -103,7 +103,7 @@ async function runCase(name: string, ini: string, wantAiRows: number, wantAiBit:
       }
       console.log(`issue-6314: ${name}: aichat=${bit[1]}, ${n} AI chat rows`);
     },
-    [PDF],
+    ["-appdata", writeAppdata(`issue-6314-settings-${name}`, "EnableAI = true\n"), PDF],
     { cwd: appDir },
   );
 }

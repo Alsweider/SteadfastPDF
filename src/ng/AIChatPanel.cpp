@@ -126,6 +126,7 @@ Str AIChatResources::GetDataForUrl(Str url) {
 }
 
 bool AIChatResources::OnBeforeNavigate(Str url, bool newWindow) {
+    if (!IsAIChatAllowed()) return false;
     if (newWindow) {
         // a link in an answer opens in the user's browser, not in the panel
         SumatraLaunchBrowser(url);
@@ -448,6 +449,10 @@ static void AIChatReadThread(AIChatReadThreadCtx* ctx) {
 // provider parser while capturing the emitted text/errors. Same provider code
 // the panel uses, so it exercises the real path.
 bool RunAIChatSync(AIChatBackend backend, Str filePath, Str message, Str& outText, Str& outErr) {
+    if (!IsAIChatAllowed()) {
+        outErr = str::Dup(Tr("AI features are disabled."));
+        return false;
+    }
     if (backend == AIChatBackend::CustomAPI) return AIChatRunAPISync(message, outText, outErr);
     AIChatProvider* p = GetAIChatProvider((int)backend);
     if (!p) {
@@ -546,6 +551,7 @@ bool RunAIChatSync(AIChatBackend backend, Str filePath, Str message, Str& outTex
 // --- Sending a message ---
 
 static void SendAIChatMessage(MainWindow* win) {
+    if (!IsAIChatAllowed()) return;
     AIChatPanel* p = PanelOf(win);
     AIChatProvider* provider = CurrentProvider(win);
     if (!p || !provider || !p->input) {

@@ -1,3 +1,4 @@
+// Requires the user to explicitly enable AI features in the reader settings.
 // Exercises AI chat end-to-end through -dbg-control, using the same provider
 // code the app's chat panel does. Pick a backend, a document and a message; the
 // app builds the provider command line, runs the CLI, parses the streamed

@@ -22,6 +22,7 @@ Str EngineDisplayName(TranslateEngine engine);
 bool IsEngineAvailable(TranslateEngine engine);
 TranslateEngine EngineFromName(Str name);
 TranslateEngine ResolveEngine(TranslateEngine engine);
+TranslateEngine FirstAvailableTranslationEngine();
 TempStr BuildTranslateUrlTemp(TranslateEngine engine, Str srcLang, Str dstLang, Str text);
 
 TempStr DefaultDestinationLanguageTemp();
@@ -80,12 +81,14 @@ Str PrimaryLangIdToEnglishName(WORD primary);
 enum class TranslateRun {
     Done,
     LaunchFailed,
-    TimedOut
+    TimedOut,
+    Canceled
 };
 struct AIChatAPIRequest;
 // a translation prepared on the UI thread, which reads gSettings, to run on a worker thread
 struct TranslationJob {
     AIChatBackend backend = AIChatBackend::None;
+    int policyGeneration = 0;
     // an AI CLI
     Str cmdLine;
     Str cwd;
@@ -99,4 +102,4 @@ bool RunTranslation(AIChatBackend backend, Str srcLang, Str dstLang, Str text, S
 
 // implemented by each app
 TempStr TranslateTempDirTemp();
-TranslateRun RunTranslateCli(Str cmdLine, Str cwd, str::Builder& output);
+TranslateRun RunTranslateCli(Str cmdLine, Str cwd, str::Builder& output, int policyGeneration);

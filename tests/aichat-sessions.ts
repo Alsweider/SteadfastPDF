@@ -47,7 +47,7 @@ export async function testit(): Promise<void> {
   ];
   writeFileSync(join(dir, "history.jsonl"), history.map((h) => JSON.stringify(h)).join("\n") + "\n");
 
-  const appdata = writeAppdata("aichat-sessions-settings", "");
+  const appdata = writeAppdata("aichat-sessions-settings", "EnableAI = true\n");
   await withControlledSumatra(
     EXE,
     async (client, proc) => {

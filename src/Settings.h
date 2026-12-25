@@ -1398,6 +1398,11 @@ struct Settings {
     // if true, create an atomic .bak backup of the settings file before
     // saving changes
     bool createSettingsBackup;
+    // explicitly enable AI chat and AI selection translation; disabled by
+    // default
+    bool enableAI;
+    // allow Google and DeepL selection translation; disabled by default
+    bool enableOnlineTranslation;
     // if true, a document of the restored session that no longer exists
     // keeps its tab, which shows that the file is missing; if false, its
     // tab is dropped at startup. A file in a temporary folder (e.g. an

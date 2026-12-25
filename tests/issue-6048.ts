@@ -30,6 +30,7 @@ export async function testit(): Promise<void> {
       "RestoreSession = false",
       "CheckForUpdates = false",
       "SelectionToolbar = true",
+      "EnableOnlineTranslation = true",
       "ToolbarSize = 42",
       "SelectionToolbarLayout = | CmdCopySelection Separator CmdTranslateSelection | CmdCreateAnnotHighlight",
       "SelectionHandlers [",

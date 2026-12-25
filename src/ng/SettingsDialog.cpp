@@ -48,6 +48,8 @@ struct SettingsDlg {
     bool useTabs = false;
     bool checkUpdates = false;
     bool rememberOpened = false;
+    bool enableAI = false;
+    bool enableOnlineTranslation = false;
 };
 
 static SettingsDlg gSettingsDlg;
@@ -199,6 +201,8 @@ void ShowSettingsDialog(MainWindow* win) {
     gSettingsDlg.useTabs = gSettings->useTabs;
     gSettingsDlg.checkUpdates = gSettings->checkForUpdates;
     gSettingsDlg.rememberOpened = gSettings->rememberOpenedFiles;
+    gSettingsDlg.enableAI = gSettings->enableAI;
+    gSettingsDlg.enableOnlineTranslation = gSettings->enableOnlineTranslation;
     gSettingsDlg.scrollY = 0;
     gSettingsDlg.visible = true;
     DialogsTrackFrameDialog(IsSettingsDialogVisible, [] { return gSettingsDlg.win; }, CloseSettingsDialog);
@@ -232,6 +236,8 @@ static void SettingsOk() {
     gSettings->useTabs = gSettingsDlg.useTabs;
     gSettings->checkForUpdates = gSettingsDlg.checkUpdates;
     gSettings->rememberOpenedFiles = gSettingsDlg.rememberOpened;
+    gSettings->enableAI = gSettingsDlg.enableAI;
+    gSettings->enableOnlineTranslation = gSettingsDlg.enableOnlineTranslation;
     if (gSettingsDlg.showInverseSearch) {
         TempStr tmp = str::DupTemp(FromGpui(gp::InputValue(gSettingsDlg.editInverse)));
         str::ReplaceWithCopy(&gSettings->inverseSearchCmdLine, tmp);
@@ -276,6 +282,12 @@ void SettingsView::OnToggle(SettingsView*, gp::Ctx* cx, const gp::ClickEvent*, i
             break;
         case 4:
             gSettingsDlg.rememberOpened = !gSettingsDlg.rememberOpened;
+            break;
+        case 5:
+            gSettingsDlg.enableAI = !gSettingsDlg.enableAI;
+            break;
+        case 6:
+            gSettingsDlg.enableOnlineTranslation = !gSettingsDlg.enableOnlineTranslation;
             break;
     }
     gp::Notify(cx);
@@ -343,6 +355,10 @@ gp::El* SettingsDialogBuild(MainWindow* win, gp::Ctx* cx) {
                               !HasPermission(Perm::InternetAccess), 3));
     }
     advanced->Child(check(StrL("opt-opened"), Tr("Remember &opened files"), gSettingsDlg.rememberOpened, false, 4));
+    advanced->Child(check(StrL("opt-enable-ai"), Tr("Enable AI features"), gSettingsDlg.enableAI,
+                          !HasPermission(Perm::AIChat | Perm::InternetAccess | Perm::DiskAccess), 5));
+    advanced->Child(check(StrL("opt-enable-online-translation"), Tr("Allow online translation (Google and DeepL)"),
+                          gSettingsDlg.enableOnlineTranslation, !HasPermission(Perm::InternetAccess), 6));
     col->Child(advanced);
 
     if (gSettingsDlg.showInverseSearch) {

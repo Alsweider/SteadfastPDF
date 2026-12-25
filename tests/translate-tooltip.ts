@@ -69,7 +69,7 @@ export async function testit(): Promise<void> {
   const port = (await started).port!;
   const env = { ...(process.env as Record<string, string>), SUMATRA_CUSTOM_AI_TEST_KEY: secret };
   const customAI = `CustomAI [\n BaseURL = http://127.0.0.1:${port}/v1\n ApiKeyEnv = SUMATRA_CUSTOM_AI_TEST_KEY\n Model = fixture-model\n]\n`;
-  const settings = `TranslateToLang = Korean\nTranslateEngine = Custom AI\n${customAI}`;
+  const settings = `EnableAI = true\nTranslateToLang = Korean\nTranslateEngine = Custom AI\n${customAI}`;
 
   try {
     await runApp("translate-tooltip", settings, env, async (client, frame) => {
@@ -123,7 +123,7 @@ export async function testit(): Promise<void> {
     });
 
     // Google translates in a browser: the dialog opens instead of a tip
-    const google = `TranslateEngine = Google\n${customAI}`;
+    const google = `EnableOnlineTranslation = true\nTranslateEngine = Google\n${customAI}`;
     await runApp("translate-tooltip-google", google, env, async (client) => {
       await client.seedTextSelection(1);
       await invoke(client, "CmdTranslateSelectionTooltip");

@@ -23,7 +23,7 @@ export async function testit(): Promise<void> {
       ],
     });
   writeFileSync(cache, catalog("gpt-6.1-sol"));
-  const appdata = writeAppdata("codex-provider-settings", "CodexBuild [\n Model = gpt-6.1-sol\n]\n");
+  const appdata = writeAppdata("codex-provider-settings", "EnableAI = true\nCodexBuild [\n Model = gpt-6.1-sol\n]\n");
   const failures: string[] = [];
   await withControlledSumatra(
     EXE,

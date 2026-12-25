@@ -17,7 +17,7 @@ import {
 
 export async function testit(): Promise<void> {
   if (process.platform !== "win32" || USE_NG) return;
-  const appdata = writeAppdata("custom-ai-no-model", `CustomAI [\n ApiKeyEnv = SUMATRA_CUSTOM_AI_NO_MODEL_KEY\n]\n`);
+  const appdata = writeAppdata("custom-ai-no-model", `EnableAI = true\nCustomAI [\n ApiKeyEnv = SUMATRA_CUSTOM_AI_NO_MODEL_KEY\n]\n`);
   await withControlledSumatra(
     EXE,
     async (client, proc) => {

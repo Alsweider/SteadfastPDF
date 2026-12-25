@@ -7,7 +7,7 @@
 import { writeFileSync } from "node:fs";
 import { IS_MAC } from "./host.ts";
 import { ControlCommand } from "./control.ts";
-import { cmdId, SLOW_BUILD_FACTOR, tmpPath, USE_NG } from "./util";
+import { cmdId, SLOW_BUILD_FACTOR, tmpPath, USE_NG, writeAppdata } from "./util";
 import { launchControlled, killAndWait } from "./win-automation";
 import {
   enumWindows,
@@ -104,7 +104,7 @@ async function testTranslateEscCloses(): Promise<void> {
   const pdf = tmpPath("issue-5934-translate.pdf");
   writeFileSync(pdf, makeTextPdf());
 
-  const { proc, client, frame } = await launchControlled([pdf]);
+  const { proc, client, frame } = await launchControlled(["-appdata", writeAppdata("issue-5934-translation", "EnableOnlineTranslation = true\n"), pdf]);
   try {
     await client.waitForRenderIdle();
 

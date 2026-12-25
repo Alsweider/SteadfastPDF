@@ -656,7 +656,7 @@ static void CustomizeToolbarRebuildAvailable(CustomizeToolbarModel* m) {
         }
     }
     for (const ToolbarButtonInfo& tbi : gOptionalToolbarButtons) {
-        if (!VecContains(m->toolbar, tbi.cmdId)) {
+        if (OptionalFeatureCommandAllowed(tbi.cmdId) && !VecContains(m->toolbar, tbi.cmdId)) {
             VecAppend(m->available, tbi.cmdId);
         }
     }
@@ -669,8 +669,14 @@ static void CustomizeToolbarRebuildAvailable(CustomizeToolbarModel* m) {
 void CustomizeToolbarInit(CustomizeToolbarModel* m) {
     PopulateToolbarLayout();
     VecReset(m->toolbar);
+    m->hiddenAIIndex = -1;
     for (int i = 0; i < gLayoutButtonsCount; i++) {
-        VecAppend(m->toolbar, gLayoutButtons[i].cmdId);
+        int id = gLayoutButtons[i].cmdId;
+        if (id == CmdToggleAIChat && !OptionalFeatureCommandAllowed(id)) {
+            m->hiddenAIIndex = len(m->toolbar);
+            continue;
+        }
+        VecAppend(m->toolbar, id);
     }
     m->toolbarSel = len(m->toolbar) > 0 ? 0 : -1;
     m->availSel = 0;
@@ -682,7 +688,7 @@ static bool IsValidSel(const Vec<int>& v, int sel) {
 }
 
 bool CustomizeToolbarCanAdd(CustomizeToolbarModel* m) {
-    return IsValidSel(m->available, m->availSel) && len(m->toolbar) < kMaxLayoutButtons;
+    return IsValidSel(m->available, m->availSel) && len(m->toolbar) + (m->hiddenAIIndex >= 0 ? 1 : 0) < kMaxLayoutButtons;
 }
 
 bool CustomizeToolbarCanRemove(CustomizeToolbarModel* m) {
@@ -695,7 +701,7 @@ bool CustomizeToolbarCanMove(CustomizeToolbarModel* m, int dir) {
 
 // below the selected toolbar entry, else at the end
 static void CustomizeToolbarInsert(CustomizeToolbarModel* m, int id) {
-    if (len(m->toolbar) >= kMaxLayoutButtons) {
+    if (len(m->toolbar) + (m->hiddenAIIndex >= 0 ? 1 : 0) >= kMaxLayoutButtons) {
         return;
     }
     int pos = IsValidSel(m->toolbar, m->toolbarSel) ? m->toolbarSel + 1 : len(m->toolbar);
@@ -747,6 +753,7 @@ void CustomizeToolbarMove(CustomizeToolbarModel* m, int dir) {
 }
 
 void CustomizeToolbarReset(CustomizeToolbarModel* m) {
+    m->hiddenAIIndex = -1;
     DefaultToolbarItems(m->toolbar);
     m->toolbarSel = 0;
     m->availSel = 0;
@@ -763,20 +770,23 @@ TempStr CustomizeToolbarLayoutTemp(CustomizeToolbarModel* m) {
         isDefault = def[i] == m->toolbar[i];
     }
     VecReset(def);
-    if (isDefault) {
+    if (isDefault && m->hiddenAIIndex < 0) {
         return {};
     }
-    if (len(m->toolbar) == 0) {
+    if (len(m->toolbar) == 0 && m->hiddenAIIndex < 0) {
         // nothing at all would mean the default layout
         return str::DupTemp(StrL("|"));
     }
     str::Builder out;
+    auto append = [&](int id) {
+        if (len(out) > 0) out.Append(StrL(" "));
+        out.Append(ToolbarItemLayoutName(id));
+    };
     for (int i = 0; i < len(m->toolbar); i++) {
-        if (i > 0) {
-            out.Append(StrL(" "));
-        }
-        out.Append(ToolbarItemLayoutName(m->toolbar[i]));
+        if (i == m->hiddenAIIndex) append(CmdToggleAIChat);
+        append(m->toolbar[i]);
     }
+    if (m->hiddenAIIndex >= len(m->toolbar)) append(CmdToggleAIChat);
     return ToStrTemp(out);
 }
 

@@ -18,7 +18,7 @@ const kAntiGravity = 3;
 const kShim = '@ECHO off\r\nSETLOCAL\r\n"%dp0%\\node_modules\\agy-mock\\bin\\agy.exe"   %*\r\n';
 
 async function chat(exe: string, dir: string, prompt: string): Promise<string> {
-  const appdata = writeAppdata("agy-provider-settings", "");
+  const appdata = writeAppdata("agy-provider-settings", "EnableAI = true\n");
   let text = "";
   await withControlledSumatra(
     EXE,

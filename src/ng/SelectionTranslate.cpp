@@ -88,18 +88,19 @@ TempStr TranslateTempDirTemp() {
     return GetTempDirPathTemp();
 }
 
-TranslateRun RunTranslateCli(Str cmdLine, Str cwd, str::Builder& output) {
+TranslateRun RunTranslateCli(Str cmdLine, Str cwd, str::Builder& output, int policyGeneration) {
+    if (!IsAIChatAllowed() || policyGeneration != SettingsAIPolicyGeneration()) return TranslateRun::Canceled;
     AIChatProcessLaunchResult launch;
     if (!AIChatLaunchProcessWithStdoutPipe(cmdLine, cwd, &launch)) {
         return TranslateRun::LaunchFailed;
     }
 
-    bool exited = AIChatReadUntilExit(launch.hReadPipe, launch.hProcess, 5 * 60 * 1000, output);
+    bool exited = AIChatReadUntilExit(launch.hReadPipe, launch.hProcess, 5 * 60 * 1000, output, policyGeneration);
     launch.hReadPipe = nullptr;
     if (!exited) {
         AIChatTerminateProcess(launch.hProcess);
         AIChatCloseProcess(&launch.hProcess, false);
-        return TranslateRun::TimedOut;
+        return policyGeneration != SettingsAIPolicyGeneration() ? TranslateRun::Canceled : TranslateRun::TimedOut;
     }
     AIChatCloseProcess(&launch.hProcess, false);
     return TranslateRun::Done;
@@ -304,6 +305,7 @@ static void StartTranslation() {
     }
 
     TranslateEngine curEngine = ResolveEngine(DlgEngine());
+    if (curEngine == TranslateEngine::Unavailable) return;
     MaybeSaveTranslatePrefs(curEngine, srcLang, dstLang);
 
     if (!EngineIsAI(curEngine)) {
@@ -311,7 +313,7 @@ static void StartTranslation() {
         // user can tweak languages or pick a different engine
         TempStr url = BuildTranslateUrlTemp(curEngine, srcLang, dstLang, text);
         if (url) {
-            logf("SelectionTranslate: opening '%s'\n", url);
+            logf("SelectionTranslate: opening selected web provider\n");
             SumatraLaunchBrowser(url);
         }
         return;
@@ -383,10 +385,7 @@ static void FillEngineSelect(TranslateEngine selected) {
         items.Append(EngineDisplayName(engine));
         VecAppend(gTranslate.engines, engine);
     }
-    if (len(items) == 0) {
-        items.Append(EngineDisplayName(TranslateEngine::Google));
-        VecAppend(gTranslate.engines, TranslateEngine::Google);
-    }
+
     gTranslate.ddEngine.SetItems(items, selIdx);
 }
 
@@ -397,6 +396,10 @@ void ShowSelectionTranslateDialog(WindowTab* tab, TranslateEngine engineIn) {
     if (!HasPermission(Perm::CopySelection)) {
         return;
     }
+    TranslateEngine engine = ResolveEngine(engineIn);
+    if (engineIn == TranslateEngine::Default && engine == TranslateEngine::Unavailable)
+        engine = FirstAvailableTranslationEngine();
+    if (engine == TranslateEngine::Unavailable) return;
     bool isTextOnlySelection = false;
     TempStr selText = GetSelectedTextTemp(tab, StrL("\n"), isTextOnlySelection);
     if (str::IsEmptyOrWhiteSpace(selText)) {
@@ -414,7 +417,7 @@ void ShowSelectionTranslateDialog(WindowTab* tab, TranslateEngine engineIn) {
     CloseSelectionTranslateDialog();
     MainWindow* win = tab->win;
     gTranslate.win = win;
-    gTranslate.engine = ResolveEngine(engineIn);
+    gTranslate.engine = engine;
     gTranslate.translating = false;
     gTranslate.resultVisible = false;
     gTranslate.resultIsError = false;

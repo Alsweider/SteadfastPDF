@@ -50,6 +50,7 @@
 #include "ContentHash.h"
 #include "ServerFiles.h"
 #include "AppSettings.h"
+#include "AIChatPanel.h"
 #include "Flags.h"
 #if OS_WIN
 #include "Installer.h"
@@ -2876,6 +2877,9 @@ static void ExecuteControlRequest(ControlRequest* req) {
             AppendLayoutRect(out, StrL("sidebarTop"), topShown, sideRc);
             AppendLayoutRect(out, StrL("sidebarMiddle"), middleShown, sideRc);
             AppendLayoutRect(out, StrL("sidebarBottom"), bottomShown, sideRc);
+            int aiChatDx = AIChatPanelDx(win);
+            AppendLayoutRect(out, StrL("aiChat"), aiChatDx > 0 && win->uiState.aiChatVisible,
+                             Rect{canvas.x + canvas.dx, canvas.y, aiChatDx, canvas.dy});
             // dips per document pixel; click tests scale canvas points by this
             out.Append(fmt("canvasScale=%.3f\n", (double)CanvasScale(win)));
             // same range GetScrollInfo reads off the canvas HWND on Windows

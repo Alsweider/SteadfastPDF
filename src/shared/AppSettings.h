@@ -39,6 +39,11 @@ void SaveSettingsNow();
 void ForceReloadSettings();
 void ReloadDeferredSettings();
 void ApplySettingsToOpenWindows();
+// Thread-safe snapshots refreshed on load and on settings application.
+bool SettingsAIEnabled();
+int SettingsAIPolicyGeneration();
+bool SettingsOnlineTranslationEnabled();
+bool OptionalFeatureCommandAllowed(int cmdId);
 void CleanUpSettings();
 void RegisterSettingsForFileChanges();
 void UnregisterSettingsForFileChanges();

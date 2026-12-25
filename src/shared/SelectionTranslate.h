@@ -18,6 +18,7 @@ enum class TranslateEngine {
     Codex,
     AntiGravity,
     CustomAI,
+    Unavailable,
 };
 
 void ShowSelectionTranslateDialog(WindowTab* tab, TranslateEngine engine);

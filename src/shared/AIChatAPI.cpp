@@ -21,6 +21,7 @@
 #include "AIChatPanel.h"
 #include "AIChatPanelCommon.h"
 #include "AIChatAPI.h"
+#include "Translations.h"
 #include "SumatraLog.h"
 
 enum class APIRequestMode {
@@ -43,10 +44,21 @@ static void AppendAPIMessage(str::Builder& messages, Str role, Str text) {
     messages.Append(fmt("{\"role\":\"%s\",\"content\":\"%s\"}", role, json::EscapeStrTemp(text)));
 }
 
+// Active streaming calls include one-shot selection translations, which are
+// not attached to any tab. Opting out cancels them too.
+static Mutex gAIAPIRequestsMu;
+static Vec<HttpStreamCancel*> gAIAPIRequests;
+
+void CancelActiveAIAPIRequests() {
+    ScopedMutex lk(&gAIAPIRequestsMu);
+    for (HttpStreamCancel* request : gAIAPIRequests) request->Cancel();
+}
+
 // one Chat Completions call; runs on a worker thread, the tab state keeps a ref
 struct AIChatAPIRequest {
     AtomicRefCount refs = 1;
     HttpStreamCancel cancel;
+    int policyGeneration = SettingsAIPolicyGeneration();
     APIRequestMode mode = APIRequestMode::Sync;
     AIChatStreamCtx stream;
     Str url;
@@ -231,6 +243,10 @@ struct AIChatAPIRequest {
     }
 
     void Run() {
+        if (!IsAIChatAllowed() || policyGeneration != SettingsAIPolicyGeneration()) {
+            Fail(Tr("AI features are disabled."));
+            return;
+        }
         AppendPageText();
         BuildBody();
         str::Builder headers;
@@ -243,8 +259,21 @@ struct AIChatAPIRequest {
             [](void* ctx, int code) { ((AIChatAPIRequest*)ctx)->status = code; },
             [](void* ctx, Str bytes) { return ((AIChatAPIRequest*)ctx)->OnData(bytes); },
         };
+        {
+            ScopedMutex lk(&gAIAPIRequestsMu);
+            if (!IsAIChatAllowed() || policyGeneration != SettingsAIPolicyGeneration()) {
+                Fail(Tr("AI features are disabled."));
+                return;
+            }
+            VecAppend(gAIAPIRequests, &cancel);
+        }
         bool ok = HttpPostStream(url, ToStr(headers), body, callbacks, cancel);
-        if (IsCanceled()) {
+        {
+            ScopedMutex lk(&gAIAPIRequestsMu);
+            VecRemove(gAIAPIRequests, &cancel);
+        }
+        if (IsCanceled() || policyGeneration != SettingsAIPolicyGeneration()) {
+            if (mode == APIRequestMode::Sync) Fail(Tr("AI features are disabled."));
             return;
         }
         if (status == 0) {
@@ -456,6 +485,7 @@ static bool ReportAPIError(MainWindow* win, Str error) {
 }
 
 bool AIChatStartAPI(MainWindow* win, Str input, Str model) {
+    if (!IsAIChatAllowed()) return false;
     WindowTab* tab = win->CurrentTab();
     AIChatTabState* state = GetTabState(tab, (int)AIChatBackend::CustomAPI);
     if (!state || state->apiRequest) {
@@ -504,6 +534,10 @@ bool AIChatStartAPI(MainWindow* win, Str input, Str model) {
 // one-shot request without a panel. Reads gSettings, so call it on the UI thread;
 // the request keeps its own copies for AIChatRunAPIRequestSync on any thread.
 AIChatAPIRequest* AIChatNewAPIRequestSync(Str message, Str& error) {
+    if (!IsAIChatAllowed()) {
+        error = str::Dup(Tr("AI features are disabled."));
+        return nullptr;
+    }
     APIEndpoint ep;
     Str model = gSettings->customAI.model;
     if (!ResolveAPIEndpoint(model, ep, error)) {

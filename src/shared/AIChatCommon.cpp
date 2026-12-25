@@ -54,7 +54,7 @@
 // sumatrapdfrestrict.ini: the AIChat policy, which also needs the internet
 // (the agents talk to their services) and the disk (they run as processes)
 bool IsAIChatAllowed() {
-    return HasPermission(Perm::AIChat | Perm::InternetAccess | Perm::DiskAccess);
+    return SettingsAIEnabled() && HasPermission(Perm::AIChat | Perm::InternetAccess | Perm::DiskAccess);
 }
 
 bool IsAIChatAvailable() {
@@ -392,6 +392,7 @@ static TempStr LocalTimeStampTemp() {
 }
 
 void AIChatLog(AIChatLogger* logger, Str direction, Str text) {
+    if (!SettingsAIEnabled()) return;
     if (len(text) == 0) {
         text = StrL("");
     }
@@ -544,11 +545,11 @@ static HRESULT CALLBACK AIChatNotInstalledDialogCallback(HWND /*hwnd*/, UINT msg
     Str docUri = lpRefData ? *(Str*)lpRefData : Str{};
     switch (msg) {
         case TDN_HYPERLINK_CLICKED:
-            LaunchDocumentation(docUri);
+            if (IsAIChatAllowed()) LaunchDocumentation(docUri);
             break;
         case TDN_BUTTON_CLICKED:
             if ((int)wParam == kBtnIdAIChatLearnMore) {
-                LaunchDocumentation(docUri);
+                if (IsAIChatAllowed()) LaunchDocumentation(docUri);
                 return S_FALSE;
             }
             break;
@@ -1062,7 +1063,7 @@ void AIChatSyncPanelsToCurrentTab(MainWindow* win) {
         return;
     }
     AIChatBackend open = AIChatGetTabPanelOpen(win->CurrentTab());
-    win->uiState.aiChatVisible = open != AIChatBackend::None;
+    win->uiState.aiChatVisible = IsAIChatAllowed() && open != AIChatBackend::None;
 }
 
 void AIChatApplySavedSidebarDx(MainWindow* win) {
@@ -1111,12 +1112,16 @@ void AIChatWaitForTabProcessesToFinish(MainWindow* win, bool (*tabHasRunningProc
 // Collects the process's output until it exits and the pipe is drained. A
 // child (or a grandchild) can keep the pipe open, so a plain read to the end
 // could block forever. false if it's still running after timeoutMs. Closes the pipe.
-bool AIChatReadUntilExit(void* hReadPipe, void* hProcess, int timeoutMs, str::Builder& out) {
+bool AIChatReadUntilExit(void* hReadPipe, void* hProcess, int timeoutMs, str::Builder& out, int policyGeneration) {
     HANDLE pipe = (HANDLE)hReadPipe;
     ULONGLONG deadline = GetTickCount64() + (ULONGLONG)timeoutMs;
     bool exited = false;
     bool ok = true;
     for (;;) {
+        if (policyGeneration >= 0 && (!SettingsAIEnabled() || policyGeneration != SettingsAIPolicyGeneration())) {
+            ok = false;
+            break;
+        }
         DWORD available = 0;
         if (pipe && !PeekNamedPipe(pipe, nullptr, 0, nullptr, &available, nullptr)) {
             // every writer closed its end

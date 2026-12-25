@@ -163,9 +163,7 @@ static void PopulateEngineDropDown(DropDown* dd, TranslateEngine selected) {
         }
         items.Append(EngineDisplayName(engine));
     }
-    if (len(items) == 0) {
-        items.Append(EngineDisplayName(TranslateEngine::Google));
-    }
+
     dd->SetItems(items);
     CbSetCurrentSelection(dd, selIdx);
 }
@@ -174,18 +172,19 @@ TempStr TranslateTempDirTemp() {
     return GetTempDirTemp();
 }
 
-TranslateRun RunTranslateCli(Str cmdLine, Str cwd, str::Builder& output) {
+TranslateRun RunTranslateCli(Str cmdLine, Str cwd, str::Builder& output, int policyGeneration) {
+    if (!IsAIChatAllowed() || policyGeneration != SettingsAIPolicyGeneration()) return TranslateRun::Canceled;
     AIChatProcessLaunchResult launch;
     if (!AIChatLaunchProcessWithStdoutPipe(cmdLine, cwd, &launch)) {
         return TranslateRun::LaunchFailed;
     }
 
-    bool exited = AIChatReadUntilExit(launch.hReadPipe, launch.hProcess, 5 * 60 * 1000, output);
+    bool exited = AIChatReadUntilExit(launch.hReadPipe, launch.hProcess, 5 * 60 * 1000, output, policyGeneration);
     launch.hReadPipe = nullptr;
     if (!exited) {
         TerminateProcess(launch.hProcess, 1);
         AIChatCloseProcess(&launch.hProcess, false);
-        return TranslateRun::TimedOut;
+        return policyGeneration != SettingsAIPolicyGeneration() ? TranslateRun::Canceled : TranslateRun::TimedOut;
     }
     AIChatCloseProcess(&launch.hProcess, false);
     return TranslateRun::Done;
@@ -339,6 +338,7 @@ void SelectionTranslateWnd::StartTranslation(VirtMouseEvent*) {
     }
 
     TranslateEngine curEngine = ResolveEngine(dropEngine ? EngineFromName(dropEngine->GetTextTemp()) : engine);
+    if (curEngine == TranslateEngine::Unavailable) return;
     MaybeSaveTranslatePrefs(curEngine, srcLang, dstLang);
 
     if (!EngineIsAI(curEngine)) {
@@ -449,6 +449,10 @@ static void TeardownSelectionTranslateWnd() {
         HwndToForeground(hwndOwner);
     }
     w->ScheduleDelete();
+}
+
+void CloseSelectionTranslateDialog() {
+    TeardownSelectionTranslateWnd();
 }
 
 static void TeardownIfCurrent(void* self) {
@@ -627,6 +631,9 @@ void ShowSelectionTranslateDialog(WindowTab* tab, TranslateEngine engineIn) {
         return;
     }
     TranslateEngine engine = ResolveEngine(engineIn);
+    if (engineIn == TranslateEngine::Default && engine == TranslateEngine::Unavailable)
+        engine = FirstAvailableTranslationEngine();
+    if (engine == TranslateEngine::Unavailable) return;
     if (gSelectionTranslateWnd) {
         if (gSelectionTranslateWnd->hwnd && IsWindow(gSelectionTranslateWnd->hwnd)) {
             HwndSetFocus(gSelectionTranslateWnd->hwnd);
