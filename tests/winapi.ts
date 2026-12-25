@@ -252,6 +252,7 @@ const kernel32 = loadDll("kernel32.dll", {
   SuspendThread: { args: [FFIType.u64], returns: FFIType.u32 },
   ResumeThread: { args: [FFIType.u64], returns: FFIType.u32 },
   OpenProcess: { args: [FFIType.u32, FFIType.bool, FFIType.u32], returns: FFIType.u64 },
+  QueryFullProcessImageNameW: { args: [FFIType.u64, FFIType.u32, FFIType.ptr, FFIType.ptr], returns: FFIType.bool },
   TerminateProcess: { args: [FFIType.u64, FFIType.u32], returns: FFIType.bool },
   WaitForSingleObject: { args: [FFIType.u64, FFIType.u32], returns: FFIType.u32 },
   CloseHandle: { args: [FFIType.u64], returns: FFIType.bool },
@@ -649,6 +650,23 @@ export function getWindowPid(hwnd: number): number {
   const out = new Uint32Array(1);
   user32.symbols.GetWindowThreadProcessId(hwnd, ptr(out));
   return out[0];
+}
+
+// Only used for native test diagnostics: identify the actual executable that
+// owns a renderer window, rather than assuming the installed browser version.
+export function getProcessImagePath(pid: number): string {
+  if (!IS_WIN || !pid) return "";
+  const PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
+  const handle = kernel32.symbols.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid);
+  if (!handle) return "";
+  try {
+    const buf = new Uint16Array(32768);
+    const size = new Uint32Array([buf.length]);
+    if (!kernel32.symbols.QueryFullProcessImageNameW(handle, 0, ptr(buf), ptr(size))) return "";
+    return new TextDecoder("utf-16le").decode(buf.subarray(0, size[0]));
+  } finally {
+    kernel32.symbols.CloseHandle(handle);
+  }
 }
 
 export function getWindowThreadId(hwnd: number): number {

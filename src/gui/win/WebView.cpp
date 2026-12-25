@@ -1818,6 +1818,9 @@ static Microsoft::WRL::ComPtr<CoreWebView2EnvironmentOptions> CreateOfflineEnvir
         L"--disable-breakpad "
         L"--disable-sync "
         L"--disable-default-apps "
+        // Request the network-layer allowlist on runtimes that implement it.
+        // Retain CSP, request filtering and the parser guard independently.
+        L"--enable-features=ConnectionAllowlists "
         L"--disable-features=AutofillServerCommunication,MediaRouter,OptimizationHints,Translate,"
         L"CertificateTransparencyComponentUpdater "
         L"--metrics-recording-only "

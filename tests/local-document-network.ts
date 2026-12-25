@@ -5,8 +5,12 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand, type ControlClient } from "./control.ts";
-import { clickAt, killAndWait, launchControlled } from "./win-automation.ts";
-import { findVisibleChildWindow, sendCopyDataWTimeout, sleep } from "./winapi.ts";
+import { clickAt, killAndWait, launchControlled, prepareTouchTarget } from "./win-automation.ts";
+import {
+  clientToScreen, findVisibleChildWindow, getClassName, getProcessImagePath, getWindowPid, getWindowRect,
+  injectTouch, POINTER_FLAG_DOWN, POINTER_FLAG_UP, sendCopyDataWTimeout, setProcessDpiAware, sleep,
+  topLevelWindowFromPoint, windowFromPoint,
+} from "./winapi.ts";
 import { pollUntil, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG, writeAppdata } from "./util.ts";
 
 const encoder = new TextEncoder();
@@ -64,7 +68,7 @@ function blocked(s: string) {
   if (!m) throw new Error(`no shell launch counter: ${s}`);
   return Number(m[1]);
 }
-async function verify(path: string, appdata: string, legacy: boolean, getConnections: () => number, describeConnections: () => string) {
+async function verify(path: string, appdata: string, legacy: boolean, clickedUrl: string, getConnections: () => number, describeConnections: () => string) {
   const app = await launchControlled(["-appdata", appdata, ...(legacy ? ["-html-backend", "ie"] : [])]);
   try {
     const initial = blocked(await state(app.client, "prepare"));
@@ -83,40 +87,79 @@ async function verify(path: string, appdata: string, legacy: boolean, getConnect
     if (getConnections() !== startConnections || blocked(before) !== initial || /pwned\.png/.test(before) || (!legacy && /local-script\.js/.test(before)))
       throw new Error(`${path}: unprompted request, script or shell launch (connections ${getConnections() - startConnections}; ${describeConnections()}): ${before}`);
     console.log(`local-document-network: ${path}: local image, stylesheet and frame served; no unsolicited TCP connection or shell launch`);
-    if (!legacy) {
-      // Test synthetic DOM activation and direct script navigation separately.
-      // Neither is a user gesture, and neither may preconnect or reach the OS.
-      for (const [label, script] of [
-        ["synthetic click", "document.getElementById('external').click();"],
-        ["direct script navigation", "location.href = document.getElementById('external').href;"],
-      ]) {
-        await state(app.client, "eval", script);
-        await sleep(500);
-        const after = await state(app.client);
-        if (blocked(after) !== initial || getConnections() !== startConnections)
-          throw new Error(`${path}: ${label} escaped: ${describeConnections()}; ${after}`);
-        console.log(`local-document-network: ${path}: ${label} blocked without a TCP connection or shell launch`);
+    const renderer = () => pollUntil(
+      async () => findVisibleChildWindow(app.frame, legacy ? "Internet Explorer_Server" : "Chrome_RenderWidgetHostHWND"), n => n !== 0,
+      { timeoutMs: 8000 * SLOW_BUILD_FACTOR, error: () => "no visible browser renderer" },
+    );
+    const firstRenderer = await renderer();
+    const pid = getWindowPid(firstRenderer);
+    console.log(`local-document-network: ${path}: renderer ${getClassName(firstRenderer)} pid=${pid} executable=${getProcessImagePath(pid) || "unavailable"}`);
+    async function deliberateLink(expected: number, label: string, connectionsBefore: number) {
+      const target = await renderer();
+      if (legacy) {
+        await clickAt(target, 25, 20);
+      } else {
+        // Posting WM_LBUTTON to a Chromium child need not deliver a trusted
+        // browser gesture. Use the same native OS touch injection as the
+        // other GUI tests; ensure the point is actually in this frame first.
+        await prepareTouchTarget(app.proc.pid, app.frame);
+        const pos = clientToScreen(target, 25, 20);
+        const hit = windowFromPoint(pos.x, pos.y);
+        if (topLevelWindowFromPoint(pos.x, pos.y) !== app.frame)
+          throw new Error(`${path}: ${label}: wrong native target ${getClassName(hit)} at ${pos.x},${pos.y}`);
+        console.log(`local-document-network: ${path}: ${label} native touch at ${pos.x},${pos.y}; renderer=${JSON.stringify(getWindowRect(target))}; hit=${getClassName(hit)}`);
+        if (!injectTouch(pos.x, pos.y, POINTER_FLAG_DOWN)) throw new Error(`${path}: touch down failed`);
+        await sleep(50);
+        if (!injectTouch(pos.x, pos.y, POINTER_FLAG_UP)) throw new Error(`${path}: touch up failed`);
+      }
+      await pollUntil(() => state(app.client), s => blocked(s) === expected, {
+        timeoutMs: 8000 * SLOW_BUILD_FACTOR, error: s => `${path}: ${label}: deliberate external link did not reach the shell: ${s}`,
+      });
+      if (getConnections() !== connectionsBefore) throw new Error(`${path}: reader contacted listener during link hand-off: ${describeConnections()}`);
+      console.log(`local-document-network: ${path}: ${label}: deliberate link reached blocked test shell`);
+    }
+    async function rejectScript(label: string, script: string, expected: number, connectionsBefore: number) {
+      await state(app.client, "eval", script);
+      await sleep(500);
+      const after = await state(app.client);
+      if (blocked(after) !== expected || getConnections() !== connectionsBefore)
+        throw new Error(`${path}: ${label} escaped: ${describeConnections()}; ${after}`);
+      console.log(`local-document-network: ${path}: ${label} blocked without a TCP connection or shell launch`);
+    }
+    // Collect failures separately so one failed positive input does not hide
+    // the independent network-policy result (and vice versa). Every failed
+    // assertion still fails the test, and each step verifies its own delta.
+    const failures: string[] = [];
+    async function step(run: (count: number, connections: number) => Promise<void>) {
+      try {
+        await run(blocked(await state(app.client)), getConnections());
+      } catch (error) {
+        failures.push(String(error));
+        console.error(String(error));
       }
     }
-    {
-      const target = await pollUntil(
-        async () => findVisibleChildWindow(app.frame, legacy ? "Internet Explorer_Server" : "Chrome_RenderWidgetHostHWND"), n => n !== 0,
-        { timeoutMs: 8000 * SLOW_BUILD_FACTOR, error: () => "no visible browser renderer" },
-      );
-      // An actual native click on the visible link: test mode counts (rather
-      // than carries out) the legitimate OS browser hand-off.
-      await clickAt(target, 25, 20);
-      await pollUntil(() => state(app.client), s => blocked(s) === initial + 1, {
-        timeoutMs: 8000 * SLOW_BUILD_FACTOR, error: s => `${path}: deliberate external link did not reach the shell: ${s}`,
-      });
-      if (getConnections() !== startConnections) throw new Error(`${path}: reader contacted listener during link hand-off: ${describeConnections()}`);
+    if (!legacy) await step((count, connections) => rejectScript("synthetic click", "document.getElementById('external').click();", count, connections));
+    // Prove the trusted gesture on a freshly loaded document, then again after
+    // blocking a direct navigation. This distinguishes bad native input from
+    // a rejected navigation that unexpectedly replaced the local document.
+    await step((count, connections) => deliberateLink(count + 1, "before script navigation", connections));
+    if (!legacy) {
+      // Chromium's transient user activation can survive the preceding real
+      // gesture for several seconds; the direct test must have no activation.
+      await sleep(6000);
+      await step((count, connections) => rejectScript("direct script navigation", `location.href = ${JSON.stringify(clickedUrl)};`, count, connections));
+      await step((count, connections) => deliberateLink(count + 1, "after script navigation", connections));
     }
+    if (getConnections() !== startConnections) failures.push(`${path}: unexpected TCP connections: ${describeConnections()}`);
+    if (blocked(await state(app.client)) !== initial + (legacy ? 1 : 2)) failures.push(`${path}: unexpected total shell launches`);
+    if (failures.length) throw new Error(failures.join("\n"));
     console.log(`local-document-network: ${path.endsWith(".chm") ? "CHM" : "HTML"}${legacy ? " (legacy MSHTML)" : ""}: local data served, zero unsolicited connections/launches, deliberate link reached blocked test shell`);
   } finally { app.client.close(); await killAndWait(app.proc); }
 }
 
 export async function testit(): Promise<void> {
   if (process.platform !== "win32") { console.log("SKIP local-document-network: Windows browser GUI and shell probe"); return; }
+  setProcessDpiAware();
   const dir = tmpPath("local-document-network");
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
   // Give each network feature its own loopback port. Speculative connections
@@ -160,7 +203,7 @@ export async function testit(): Promise<void> {
         requests: e.requests.slice(prev[i]!.requests),
       })).filter(e => e.connections > 0 || e.requests.length > 0));
       try {
-        await verify(path, appdata, legacy, total, describe);
+        await verify(path, appdata, legacy, `${clicked}/clicked`, total, describe);
       } catch (err) {
         const message = `${legacy ? "legacy MSHTML" : "modern"} ${path}: ${String(err)}`;
         console.error(message);
