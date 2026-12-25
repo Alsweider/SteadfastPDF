@@ -441,9 +441,12 @@ static const char kMermaidRunJs[] = R"JS(
 
 // Raw HTML in markdown is rendered (#6380), so the page must not run the
 // document's script (e.g. <img onerror=...>): only our pele and code scripts.
+// Images and media from the document directory or inline data are fine, but
+// simply reading a local Markdown file must not contact a remote image host.
 static const char kMarkdownCsp[] =
     "<meta http-equiv=\"Content-Security-Policy\" content=\""
-    "default-src 'self' data:; img-src * data:; media-src * data:; style-src 'self' 'unsafe-inline'; "
+    "default-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; "
+    "style-src 'self' 'unsafe-inline'; connect-src 'self'; "
     "script-src " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_PELE " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_MERMAID
     " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_HIGHLIGHT " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_CODE
     " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_TEMML " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_MATH
