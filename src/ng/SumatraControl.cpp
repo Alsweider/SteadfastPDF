@@ -1874,6 +1874,13 @@ static void ExecuteControlRequest(ControlRequest* req) {
             break;
         }
 
+        case ControlCmd::TestLocalDocumentNetwork: {
+            int exitCode = 0;
+            Str res = LocalDocumentNetworkResultTemp(StringArg(req, 0), StringArg(req, 1), &exitCode);
+            AppendTestResult(req, exitCode, res);
+            break;
+        }
+
         case ControlCmd::TestMarkdownServed: {
             int exitCode = 0;
             Str res = MarkdownServedResultTemp(&exitCode);

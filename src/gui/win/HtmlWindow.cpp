@@ -10,10 +10,13 @@
 
 #include <mshtml.h>
 #include <mshtmhst.h>
+#include <mshtmdid.h>
+#include <shobjidl.h>
 #include <exdispid.h>
 
 #include "gui/BrowserView.h"
 #include "gui/win/HtmlWindow.h"
+#include "BrowserViewCommon.h"
 
 // An important (to Sumatra) use case is displaying CHM documents. First we used
 // IE's built-in support form CHM documents (using its: protocol
@@ -1527,12 +1530,21 @@ void HtmlWindow::SetScrollPos(Point pos) {
 
 // called before an url is shown. If returns false, will cancel
 // the navigation.
-bool HtmlWindow::OnBeforeNavigate(Str url, bool newWindow) {
+bool HtmlWindow::OnBeforeNavigate(Str url, bool newWindow, bool userInitiated) {
     if (!htmlWinCb) {
         return true;
     }
     if (IsBlankUrl(url)) {
         return true;
+    }
+
+    if (htmlWinCb->LocalDocumentCsp()) {
+        int protoId = 0;
+        TempStr localPath;
+        if ((!ParseProtoUrl(url, &protoId, &localPath) || protoId != windowId) &&
+            !(userInitiated && IsExternalDocumentLink(url))) {
+            return false;
+        }
     }
 
     // if it's url for our internal protocol, strip the protocol
@@ -1718,6 +1730,17 @@ HRESULT HW_DWebBrowserEvents2::DispatchPropGet(DISPID dispIdMember, VARIANT* res
             VariantSetBool(res, fs->ambientUserMode);
             break;
 
+        case DISPID_AMBIENT_DLCONTROL:
+            if (fs->htmlWindow && fs->htmlWindow->htmlWinCb && fs->htmlWindow->htmlWinCb->LocalDocumentCsp()) {
+                // MSHTML does not enforce modern CSP. Force offline mode and
+                // disable script, ActiveX, behaviours and automatic redirects.
+                VariantSetLong(res, DLCTL_DLIMAGES | DLCTL_FORCEOFFLINE | DLCTL_NO_SCRIPTS | DLCTL_NO_JAVA |
+                                        DLCTL_NO_DLACTIVEXCTLS | DLCTL_NO_RUNACTIVEXCTLS | DLCTL_NO_BEHAVIORS |
+                                        DLCTL_NO_CLIENTPULL | DLCTL_SILENT);
+                break;
+            }
+            return DISP_E_MEMBERNOTFOUND;
+
         case DISPID_AMBIENT_SHOWGRABHANDLES:
             VariantSetBool(res, fs->ambientShowGrabHandles);
             break;
@@ -1752,7 +1775,10 @@ HRESULT HW_DWebBrowserEvents2::Invoke(DISPID dispIdMember, __unused REFIID riid,
     switch (dispIdMember) {
         case DISPID_BEFORENAVIGATE2: {
             BSTR url = BstrFromVariant(pDispParams->rgvarg[5].pvarVal);
-            bool shouldCancel = !fs->htmlWindow->OnBeforeNavigate(ToUtf8Temp(url), false);
+            VARIANT* navFlags = pDispParams->rgvarg[4].pvarVal;
+            bool userInitiated =
+                navFlags && (navFlags->vt == VT_I4 || navFlags->vt == VT_UI4) && (navFlags->lVal & navHyperlink) != 0;
+            bool shouldCancel = !fs->htmlWindow->OnBeforeNavigate(ToUtf8Temp(url), false, userInitiated);
             *pDispParams->rgvarg[0].pboolVal = shouldCancel ? VARIANT_TRUE : VARIANT_FALSE;
             break;
         }
@@ -1785,7 +1811,9 @@ HRESULT HW_DWebBrowserEvents2::Invoke(DISPID dispIdMember, __unused REFIID riid,
 
         case DISPID_NEWWINDOW3: {
             BSTR url = pDispParams->rgvarg[0].bstrVal;
-            bool shouldCancel = !fs->htmlWindow->OnBeforeNavigate(ToUtf8Temp(url), true);
+            DWORD flags = pDispParams->rgvarg[2].ulVal;
+            bool userInitiated = (flags & NWMF_USERINITED) != 0;
+            bool shouldCancel = !fs->htmlWindow->OnBeforeNavigate(ToUtf8Temp(url), true, userInitiated);
             *pDispParams->rgvarg[3].pboolVal = shouldCancel ? VARIANT_TRUE : VARIANT_FALSE;
             break;
         }

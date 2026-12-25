@@ -149,5 +149,7 @@ struct WebviewWnd : WindowBase {
     // when true, cancel in-webview downloads and open external http(s) URLs in
     // the OS default browser instead of WebView2's download UI (issue #5920)
     bool routeDownloadsToOsBrowser = false;
+    // Static CSP supplied by the local document controller, empty for other views.
+    Str localDocumentCsp;
     Vec<PendingWebViewOp> pendingOps;
 };

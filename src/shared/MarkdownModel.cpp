@@ -24,6 +24,7 @@
 #include "FileThumbnails.h"
 #include "PagePosition.h"
 #include "MarkdownModel.h"
+#include "BrowserViewCommon.h"
 
 constexpr const char* kMdVirtualHost = SUMATRA_MARKDOWN_HOST;
 constexpr int kMdVirtualHostLen = LenL(SUMATRA_MARKDOWN_HOST);
@@ -429,6 +430,10 @@ TempStr MarkdownModel::NormalizeScrollUrlTemp(Str url) const {
 
 TempStr MarkdownModel::ScrollUrlForPageTemp(int pageNo) const {
     return FileToVirtualUrlTemp(pages[pageNo - 1]);
+}
+
+Str MarkdownModel::LocalDocumentCsp() const {
+    return LocalDocumentContentPolicy(!isHtml);
 }
 
 bool MarkdownModel::OnBeforeNavigate(Str url, bool newWindow) {

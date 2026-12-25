@@ -335,6 +335,7 @@ bool BrowserDocView::CreateWebView2() {
     wv->resourceUriPrefix = wstr::Dup(virtualHostW);
     wv->resourceProvider.ctx = this;
     wv->resourceProvider.getResource = ResourceGet;
+    wv->localDocumentCsp = cb->LocalDocumentCsp();
     wv->events.ctx = this;
     wv->events.navigationStarting = NavigationStarting;
     wv->events.navigationCompleted = NavigationCompleted;

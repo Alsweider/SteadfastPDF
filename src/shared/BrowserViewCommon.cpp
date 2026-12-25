@@ -5,6 +5,7 @@
 #include "base/GuessFileType.h"
 
 #include "BrowserViewCommon.h"
+#include "MarkdownToc.h"
 
 // Small helpers of the browser-backed document view that orig's
 // gui/win/BrowserDocView.cpp and ng's gui/BrowserView.cpp share.
@@ -24,6 +25,57 @@ TempStr ChmMimeFromPathTemp(Str path, Str data) {
     }
     return mime;
 }
+
+// Local files are documents, not arbitrary websites. Keep links, styles,
+// images and local frames usable, but do not execute file-supplied scripts.
+// Generated Markdown separately restricts its bundled reader scripts in its
+// own CSP; this response policy does not relax that restriction.
+Str LocalDocumentContentPolicy(bool readerScripts) {
+    // These are static strings: the resource provider retains the policy.
+    if (readerScripts) {
+        return StrL(
+            "default-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; "
+            "font-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; "
+            "frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; "
+            "script-src " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_PELE " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_MERMAID
+            " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_HIGHLIGHT " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_CODE
+            " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_TEMML " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_MATH);
+    }
+    return StrL(
+        "default-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; "
+        "font-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; "
+        "frame-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; "
+        "script-src 'none'");
+}
+
+bool IsExternalDocumentLink(Str url) {
+    return str::StartsWithI(url, StrL("http://")) || str::StartsWithI(url, StrL("https://")) ||
+           str::StartsWithI(url, StrL("mailto:"));
+}
+
+// Wry has no portable native user-gesture flag. In a script-restricted local
+// document an injected host listener is the only sender of this notification.
+// Reject script-triggered events and distinguish local virtual-host links.
+const char* kTrustedDocumentLinkJs = R"JS((function(){
+  if (window.__steadfastDocumentLinkHooked) return;
+  window.__steadfastDocumentLinkHooked = true;
+  window.addEventListener("click", function(e) {
+    if (!e.isTrusted || e.button !== 0) return;
+    var el = e.target && e.target.closest && e.target.closest("a[href],area[href]");
+    if (!el) return;
+    try {
+      var dest = new URL(el.getAttribute("href"), document.baseURI);
+      if (dest.protocol !== "http:" && dest.protocol !== "https:" && dest.protocol !== "mailto:") return;
+      if (dest.origin === location.origin || (location.protocol === "sumatrapdf:" && dest.hostname === "sumatrapdf." + location.hostname)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var wv = window.chrome && window.chrome.webview;
+      var msg = "documentLink " + dest.href;
+      if (wv && wv.postMessage) wv.postMessage(msg);
+      else if (window.ipc && window.ipc.postMessage) window.ipc.postMessage(msg);
+    } catch (err) {}
+  }, true);
+})();)JS";
 
 // escape s for use inside a single-quoted JS string literal
 TempStr JsEscapeTemp(Str s) {

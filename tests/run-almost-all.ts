@@ -166,6 +166,7 @@ import { testit as ghsa5wm7225j9qcj } from "./security-ghsa-5wm7-225j-9qcj.ts";
 import { testit as issue6365 } from "./issue-6365.ts";
 import { testit as issue6378 } from "./issue-6378.ts";
 import { testit as issue6380 } from "./issue-6380.ts";
+import { testit as localDocumentNetwork } from "./local-document-network.ts";
 import { testit as issue6379 } from "./issue-6379.ts";
 import { testit as markdownPathTraversal } from "./markdown-path-traversal.ts";
 import { testit as issue4753 } from "./issue-4753.ts";
@@ -1215,6 +1216,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6378", issue6378],
   ["issue-6379", issue6379],
   ["issue-6380", issue6380],
+  ["local-document-network", localDocumentNetwork],
   ["markdown-path-traversal", markdownPathTraversal],
   ["issue-5780", issue5780],
   ["issue-5845", issue5845],

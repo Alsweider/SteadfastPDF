@@ -211,6 +211,10 @@ bool ChmModel::Load(Str fileName) {
 
     // always make the document's homepage page 1
     TempStr page = strconv::AnsiToUtf8Temp(doc->homePath);
+    // A package must not supply a remote URL as its initial page.
+    if (IsExternalUrl(page)) {
+        return false;
+    }
     pages.Append(page);
 
     // parse the ToC here, since page numbering depends on it

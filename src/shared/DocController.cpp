@@ -10,6 +10,7 @@
 #include "AppSettings.h"
 #include "PagePosition.h"
 #include "DocController.h"
+#include "BrowserViewCommon.h"
 
 // lets the app drop raw pointers it keeps to a controller (e.g. for DDE)
 Func1<DocController*> gOnDocControllerDestroyed;
@@ -344,6 +345,10 @@ void BrowserDocController::OnLButtonDown() {
     if (cb) {
         cb->FocusFrame(true);
     }
+}
+
+Str BrowserDocController::LocalDocumentCsp() const {
+    return LocalDocumentContentPolicy(false);
 }
 
 bool BrowserDocController::SetParentWindow(MainWindow* win, HWND hwndParent) {

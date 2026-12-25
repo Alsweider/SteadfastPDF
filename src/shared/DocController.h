@@ -198,6 +198,7 @@ struct BrowserDocController : DocController, BrowserViewCallback {
     ~BrowserDocController() override;
 
     BrowserDocController* AsBrowser() override { return this; }
+    Str LocalDocumentCsp() const override;
 
     int PageCount() const override;
     int CurrentPageNo() const override;

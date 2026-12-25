@@ -3,6 +3,7 @@
 
 #include "base/Base.h"
 #include "base/File.h"
+#include "base/Launch.h"
 #include "base/Pixmap.h"
 #include "base/ByteReaderWriter.h"
 #include "base/GuessFileType.h"
@@ -884,6 +885,34 @@ TempStr MarkdownServedResultTemp(int* exitCodeOut) {
     for (Str url : urls) {
         out.Append(fmt("%s\n", url));
     }
+    return ToStrTemp(out);
+}
+
+TempStr LocalDocumentNetworkResultTemp(Str action, Str script, int* exitCodeOut) {
+    if (!gForTesting) {
+        *exitCodeOut = 1;
+        return StrL("test mode required");
+    }
+    if (str::Eq(action, StrL("prepare"))) {
+        gBlockExternalLaunch = true;
+        *exitCodeOut = 0;
+        return fmt("blocked=%d", gExternalLaunchesBlocked);
+    }
+    MainWindow* win = len(gWindows) > 0 ? gWindows[0] : nullptr;
+    BrowserDocController* doc = win && win->ctrl ? win->ctrl->AsBrowser() : nullptr;
+    if (!doc || !doc->docView) {
+        *exitCodeOut = 2;
+        return StrL("NOTREADY no browser document");
+    }
+    if (str::Eq(action, StrL("eval"))) {
+        BrowserViewEval(doc->docView, script);
+    }
+    StrVec urls;
+    doc->GetCachedUrls(urls);
+    str::Builder out;
+    out.Append(fmt("OK blocked=%d\n", gExternalLaunchesBlocked));
+    for (Str url : urls) out.Append(fmt("%s\n", url));
+    *exitCodeOut = 0;
     return ToStrTemp(out);
 }
 

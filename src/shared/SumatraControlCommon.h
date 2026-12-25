@@ -376,6 +376,7 @@ enum class ControlCmd : u16 {
     // dialog, "accel" the command of Alt+T (TranslateTipTestResultTemp)
     TestTranslateTip = 200,
     TestClassicCursorDiagnostic = 201,
+    TestLocalDocumentNetwork = 202,
 };
 
 enum class ControlFrameAction : u8 {
