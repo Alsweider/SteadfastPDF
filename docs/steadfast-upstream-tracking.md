@@ -2,10 +2,10 @@
 
 Maintainer reference; not a user-facing feature comparison. This register records the disposition of upstream commits, not a measure of product quality or proof of a missing feature.
 
-- Upstream: [`c19d7187`](https://github.com/sumatrapdfreader/sumatrapdf/commit/c19d71874dfc60baaa05e657a777f84d8e9629f1) (2026-12-25).
+- Upstream: [`33f740dc`](https://github.com/sumatrapdfreader/sumatrapdf/commit/33f740dcbb2755e4ec270c4debf0be587dc023cc) (2026-12-25).
 - Fork baseline: [`3e39ab07`](https://github.com/Alsweider/SteadfastPDF/commit/3e39ab0768954393905ffcedb74edf165ce4a520).
 - Common ancestor: `16952a485fb79864325066862e96df4a52642034`.
-- Input: 147 upstream-only commit identities; cherry-picks and equivalent fixes may already exist under different identities.
+- Input: 148 upstream-only commit identities; cherry-picks and equivalent fixes may already exist under different identities.
 
 ## Workflow
 
@@ -165,3 +165,4 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`4748eb3b`](https://github.com/sumatrapdfreader/sumatrapdf/commit/4748eb3bce978a3b95b29a19a7e5154dadd06f73) | Exit native macOS full screen from the menu and Esc (fixed #6778) | review | Review AppKit fullscreen transitions, menu state and Escape with fork shortcut policy. |
 | [`d2bf4e39`](https://github.com/sumatrapdfreader/sumatrapdf/commit/d2bf4e39f9e6e9c8c3dfb74a7769bac5c5cc82d0) | Reveal the macOS fullscreen title bar above the tabs (fixed #6778) | review | Review together with 4748eb3b; undocumented AppKit reveal property requires fallback and tests on both Mac architectures. |
 | [`c19d7187`](https://github.com/sumatrapdfreader/sumatrapdf/commit/c19d71874dfc60baaa05e657a777f84d8e9629f1) | Account for UiScalePercent in NG settings round-trip tests | review | Review with 30333549; keep fork-specific settings defaults/serialization covered. |
+| [`33f740dc`](https://github.com/sumatrapdfreader/sumatrapdf/commit/33f740dcbb2755e4ec270c4debf0be587dc023cc) | Guard macOS title bar tracking on window close (fixed #6780) | review | Review with 4748eb3b and d2bf4e39; guard title bar observers and borderless windows, test closure and fullscreen transitions. |
