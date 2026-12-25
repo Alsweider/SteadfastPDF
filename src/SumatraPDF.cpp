@@ -12258,6 +12258,29 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             ShowAboutWindow(win);
             break;
 
+        case CmdDownloadOptionalHanFont: {
+            if (!HasPermission(Perm::DiskAccess | Perm::InternetAccess)) break;
+            TempStr text = fmt("Source Han Serif (%s)\nGitHub: Alsweider/SteadfastPDF\n\n%s?",
+                               str::FormatSizeShortTemp(kOptionalHanFontSize), Tr("Download from website"));
+            if (MsgBox(win->hwndFrame, text, Tr("Source Han Serif: Download..."),
+                       MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES) {
+                StartOptionalHanFontAction(win);
+            }
+            break;
+        }
+        case CmdImportOptionalHanFont: {
+            if (!HasPermission(Perm::DiskAccess)) break;
+            WCHAR pathW[32768]{};
+            OPENFILENAME ofn{};
+            ofn.lStructSize = sizeof(ofn);
+            ofn.hwndOwner = win->hwndFrame;
+            ofn.lpstrFile = pathW;
+            ofn.nMaxFile = dimofi(pathW);
+            ofn.lpstrFilter = L"Source Han Serif\0*.ttc\0\0";
+            ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_HIDEREADONLY;
+            if (GetOpenFileNameW(&ofn)) StartOptionalHanFontAction(win, ToUtf8Temp(pathW));
+            break;
+        }
         case CmdCheckUpdate:
             StartAsyncUpdateCheck(win, UpdateCheck::UserInitiated);
             break;

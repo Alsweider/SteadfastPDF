@@ -454,8 +454,10 @@ enum {
     CmdUpgradeInstalled = 648,
     CmdSetMouseMode = 649,
     CmdSetToolbarMode = 650,
+    CmdDownloadOptionalHanFont = 651,
+    CmdImportOptionalHanFont = 652,
 
-    CmdLast = 650,
+    CmdLast = 652,
     CmdFirstCustom = CmdLast + 100,
 
     // aliases, at the end to not mess ordering

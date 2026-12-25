@@ -730,6 +730,10 @@ MenuDef menuDefSettings[] = {
         TrN("Manage Sta&mps..."),
         CmdManageStamps,
     },
+#if !OS_WASM
+    {TrN("Source Han Serif: Download..."), CmdDownloadOptionalHanFont},
+    {TrN("Source Han Serif: Install..."), CmdImportOptionalHanFont},
+#endif
     {
         TrN("&Theme"),
         menuDefThemes,

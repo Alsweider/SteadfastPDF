@@ -377,6 +377,7 @@ enum class ControlCmd : u16 {
     TestTranslateTip = 200,
     TestClassicCursorDiagnostic = 201,
     TestLocalDocumentNetwork = 202,
+    TestOptionalHanFont = 203,
 };
 
 enum class ControlFrameAction : u8 {

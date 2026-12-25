@@ -1026,7 +1026,7 @@ static fz_font* load_windows_cjk_font(fz_context* ctx, const char* fontname, int
         }
         // the fonts above are optional on Windows 10+ outside their locale; the
         // UI fonts below ship with every install. Without either mupdf falls
-        // back to Droid Sans Fallback, which is downloaded on first use
+        // back to the bundled Droid Sans Fallback
         if (!font) {
             font = load_windows_font_by_name(ctx, WindowsCjkUiFont(ros), 0);
         }
@@ -1160,6 +1160,29 @@ static fz_font* load_windows_fallback_font(fz_context* ctx, int script, int lang
 
     /* try to find a matching system font before falling back to an approximate one */
     font = load_windows_font_by_name(ctx, font_name, 0);
+    if (!font && (script == UCDN_SCRIPT_HAN || script == UCDN_SCRIPT_BOPOMOFO ||
+                  script == UCDN_SCRIPT_HIRAGANA || script == UCDN_SCRIPT_KATAKANA || script == UCDN_SCRIPT_HANGUL)) {
+        /* The normal Windows UI font can be missing. Before trying our
+           bundled fallback, look for common locally installed regional CJK
+           serif/sans families. The existing font-name index and failed-name
+           cache keep these bounded lookups cheap; do not scan every font. */
+        const char* region = "SC";
+        int ros = FZ_ADOBE_GB;
+        if (language == FZ_LANG_ja || script == UCDN_SCRIPT_HIRAGANA || script == UCDN_SCRIPT_KATAKANA) {
+            region = "JP"; ros = FZ_ADOBE_JAPAN;
+        } else if (language == FZ_LANG_ko || script == UCDN_SCRIPT_HANGUL) {
+            region = "KR"; ros = FZ_ADOBE_KOREA;
+        } else if (language == FZ_LANG_zh_Hant || script == UCDN_SCRIPT_BOPOMOFO) {
+            region = "TC"; ros = FZ_ADOBE_CNS;
+        }
+        char source[64], noto[64];
+        const char* style = bold ? "Bold" : "Regular";
+        fz_snprintf(source, sizeof(source), "SourceHan%s%s-%s", serif ? "Serif" : "Sans", region, style);
+        fz_snprintf(noto, sizeof(noto), "Noto%sCJK%s-%s", serif ? "Serif" : "Sans", region, style);
+        font = load_windows_font_by_name(ctx, source, 0);
+        if (!font) font = load_windows_font_by_name(ctx, noto, 0);
+        if (!font && !bold) font = load_windows_cjk_font(ctx, source, ros, serif);
+    }
     return font;
 }
 

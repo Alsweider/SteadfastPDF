@@ -461,6 +461,8 @@ const commandsRaw = [
     "CmdUpgradeInstalled", "Update Existing Installation...",
     "CmdSetMouseMode", "Next Mouse Mode",
     "CmdSetToolbarMode", "Set Toolbar Mode",
+    "CmdDownloadOptionalHanFont", "Source Han Serif: Download...",
+    "CmdImportOptionalHanFont", "Source Han Serif: Install...",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them

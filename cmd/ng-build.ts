@@ -49,7 +49,7 @@ Options:
                     run with -start-perf-log -log-perf-file <path>
   -clean            delete the output directory first
   -rev <n>          n-th further build of the day: version yy.mm.dd.n (1-${maxRev})
-  -no-embed-fonts   leave built-in fonts out of the archive; they download on use.
+  -no-embed-fonts   leave built-in fonts out of the archive (desktop remains offline).
                     wasm always does this
   -all              build every target for this platform
   -run              run the (single) built target afterwards; args after --

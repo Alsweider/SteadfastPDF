@@ -122,5 +122,8 @@ void MaybeDelayedWarningNotification(Str msg);
 void ShowMaybeDelayedNotifications(HWND hwndParent);
 void InstallLayoutNotifHooks();
 void InstallFontDownloadNotifHook();
+#if !OS_WASM
+void StartOptionalHanFontAction(MainWindow* win, Str localPath = {});
+#endif
 
 int CalcPerc(int current, int total);

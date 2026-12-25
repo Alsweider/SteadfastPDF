@@ -55,6 +55,8 @@ static const i32 gNoDocWhitelist[] = {
     CmdChangeLanguage,
     CmdCustomizeToolbar,
     CmdManageStamps,
+    CmdDownloadOptionalHanFont,
+    CmdImportOptionalHanFont,
     CmdChooseOcrEngine,
     CmdOcrLanguageSetup,
     CmdChangeTheme,
@@ -121,6 +123,8 @@ static const i32 gNoDocWhitelist[] = {
 // No meaning in a browser tab: hidden from menus and the palette rather than
 // showing "not supported" (docs/wasm-browser-plan.md).
 static const i32 gHiddenOnWasm[] = {
+    CmdDownloadOptionalHanFont,
+    CmdImportOptionalHanFont,
     CmdRunPDFScript,
     CmdLocateFile,
     CmdImagesToPdf,
@@ -223,6 +227,7 @@ static const i32 createAnnotFromSelection[] = {
 };
 
 static const i32 removeIfNoInternetPerms[] = {
+    CmdDownloadOptionalHanFont,
     CmdCheckUpdate,
     CmdReportBug,
     CmdRequestFeature,
@@ -312,6 +317,8 @@ static const i32 removeIfNoCopyPerms[] = {
 };
 
 static const i32 removeIfNoDiskAccessPerm[] = {
+    CmdDownloadOptionalHanFont,
+    CmdImportOptionalHanFont,
     CmdRunPDFScript,
     CmdLocateFile,
     CmdImagesToPdf,

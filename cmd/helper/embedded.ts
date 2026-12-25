@@ -18,11 +18,13 @@ const root = resolve(import.meta.dir, "../..");
 // scripts from ext/ the app embeds as is (markdown rendering, pele, code highlighting, math)
 export const extScripts = ["markdown-it.min.js", "pele.min.js", "microlighter.min.js", "temml.min.js", "temml.css"];
 
-// base 14 and Charis SIL (EPUB); the CJK and Noto fallbacks download on first use,
-// as in orig (cmd/pack-embedded-prebuild.cmd)
+// Desktop: all built-in fonts except the large Source Han collection and
+// the unused smaller Droid variant. Keep both desktop packers in sync.
 export const fontPatterns: [string, string[]][] = [
-  ["urw", ["Dingbats.cff", "NimbusMonoPS-*.cff", "NimbusRoman-*.cff", "NimbusSans-*.cff", "StandardSymbolsPS.cff"]],
+  ["urw", ["*.cff"]],
   ["sil", ["CharisSIL*.cff"]],
+  ["noto", ["*.otf", "*.ttf"]],
+  ["droid", ["DroidSansFallbackFull.ttf"]],
 ];
 
 function filesUnder(dir: string): string[] {
@@ -51,7 +53,7 @@ export type PackOptions = {
   manual: boolean;
   /** false stores the files as is, for an archive that is compressed as a whole later */
   compress: boolean;
-  /** false leaves the fonts out; the app downloads them (see cmd/upload-fonts.ts) */
+  /** false leaves the fonts out (WebAssembly or developer-only minimal build) */
   fonts: boolean;
   linuxWindowIcon?: boolean;
 };
@@ -86,6 +88,10 @@ export async function packEmbedded(
     inputs.set(icon, join(inputRoot, "src/ng/linux/icons", icon));
   }
   if (opts.fonts) {
+    for (const [forge, file] of [["urw", "OFL.txt"], ["sil", "OFL.txt"], ["noto", "COPYING"],
+                                 ["droid", "NOTICE"], ["han", "LICENSE.txt"]]) {
+      inputs.set(join("fonts", `license-${forge}.txt`), join(inputRoot, "ext/mupdf/resources/fonts", forge!, file!));
+    }
     for (const [forge, patterns] of fontPatterns) {
       const fontDir = join(inputRoot, "ext/mupdf/resources/fonts", forge);
       for (const pattern of patterns) {

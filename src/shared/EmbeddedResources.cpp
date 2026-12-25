@@ -283,19 +283,6 @@ void SetFontDownloadProgressFn(FontDownloadProgressFn fn) {
     gFontDownloadProgressFn = fn;
 }
 
-// a font's size from fonts_map.c, 0 if it isn't there
-static i64 FontMapSize(Str name) {
-    int n = sumatra_font_count();
-    for (int i = 0; i < n; i++) {
-        const char* url;
-        int size;
-        if (str::Eq(Str(sumatra_font_at(i, &url, &size)), name)) {
-            return size;
-        }
-    }
-    return 0;
-}
-
 static void ReportFontDownload(Str name, i64 nDownloaded, i64 total, FontDownloadEvent ev) {
     if (gFontDownloadProgressFn) {
         gFontDownloadProgressFn(name, nDownloaded, total, ev);
@@ -322,40 +309,83 @@ static void OnFontDownloadChunk(FontDownloadProgress* p, HttpProgress* hp) {
 #endif
 
 #if !OS_WASM
-// per process and thread: other instances, PdfPreview.dll and sumatrapdf-tool
-// share the font cache
-static TempStr UniquePartPathTemp(Str dest) {
-    return fmt("%s.%llu.%llu.part", dest, GetCurrProcessId(), (u64)GetCurrentThreadId());
-}
-#endif
+// Use the original repository file, pinned to a revision, not a mutable branch
+// or an upstream font server. The known cache name also recognises existing
+// downloads, but the complete SHA-256 digest is required before using them.
+static constexpr const char* kOptionalHanName = "SourceHanSerif-Regular.ttc";
+static constexpr const char* kOptionalHanCacheName = "SourceHanSerif-Regular-0b6b.ttc";
+static constexpr const char* kOptionalHanSha256 =
+    "726980979562d058e54c0de8feed0fef24b97262161d6fe9a48ed9beed5da887";
 
-static bool DownloadFont(Str name, Str url, Str dest) {
-    if (!dir::CreateForFile(dest)) {
-        logf("font cache: cannot create '%s'\n", dest);
-        return false;
+Str OptionalHanFontUrl() {
+    return StrL("https://raw.githubusercontent.com/Alsweider/SteadfastPDF/"
+                "afb819a0ce4c9e55bd4793445bfc9957f1b67545/ext/mupdf/resources/fonts/han/"
+                "SourceHanSerif-Regular.ttc");
+}
+
+static bool OptionalHanMatches(Str data) {
+    if (len(data) != kOptionalHanFontSize) return false;
+    u8 digest[32];
+    CalcSHA2Digest(data, digest);
+    return str::EqI(str::MemToHexTemp(Str((char*)digest, (int)sizeof(digest))), Str(kOptionalHanSha256));
+}
+
+static TempStr OptionalHanCachePathTemp() {
+    return path::JoinTemp(FontCacheDirTemp(), Str(kOptionalHanCacheName));
+}
+
+bool OptionalHanFontInstalled() {
+    TempStr path = OptionalHanCachePathTemp();
+    if (file::GetSize(path) != kOptionalHanFontSize) return false;
+    Str data = ReadKeptFont(path);
+    bool ok = OptionalHanMatches(data);
+    str::Free(data);
+    return ok;
+}
+
+bool ImportOptionalHanFont(Str path) {
+    if (file::GetSize(path) != kOptionalHanFontSize) return false;
+    Str data = ReadKeptFont(path);
+    bool ok = OptionalHanMatches(data);
+    if (ok) {
+        TempStr dest = OptionalHanCachePathTemp();
+        ok = dir::CreateForFile(dest) && file::WriteFileAtomic(dest, data);
     }
-#if OS_WASM
-    if (WasmDownloadFont(url.s, len(url), dest.s, len(dest)) <= 0) {
-        return false;
+    str::Free(data);
+    return ok;
+}
+
+bool DownloadOptionalHanFont(Str url) {
+    if (OptionalHanFontInstalled()) return true;
+    // The destination is fixed; the loader never invokes this function.
+    TempStr dest = OptionalHanCachePathTemp();
+    if (!dir::CreateForFile(dest)) return false;
+    TempStr part = fmt("%s.%llu.%llu.part", dest, GetCurrProcessId(), (u64)GetCurrentThreadId());
+    FontDownloadProgress p;
+    p.name = Str(kOptionalHanName);
+    p.total = kOptionalHanFontSize;
+    p.lastReport = TimeGet();
+    ReportFontDownload(p.name, 0, p.total, FontDownloadEvent::Progress);
+    auto progress = MkFunc1<FontDownloadProgress, HttpProgress*>(OnFontDownloadChunk, &p);
+    bool ok = HttpGetToFile(url, part, progress, kOptionalHanFontSize);
+    if (ok) {
+        Str data = ReadKeptFont(part);
+        ok = OptionalHanMatches(data);
+        str::Free(data);
+        if (ok) ok = file::RenameReplace(dest, part);
     }
+    if (!ok) file::Delete(part);
+    ReportFontDownload(p.name, ok ? p.total : 0, p.total, ok ? FontDownloadEvent::Done : FontDownloadEvent::Failed);
+    return ok;
+}
+#else
+static bool DownloadFont(Str, Str url, Str dest) {
+    if (!dir::CreateForFile(dest)) return false;
+    if (WasmDownloadFont(url.s, len(url), dest.s, len(dest)) <= 0) return false;
     WasmPersistSettings();
     return true;
-#else
-    TempStr part = UniquePartPathTemp(dest);
-    FontDownloadProgress p;
-    p.name = name;
-    p.total = FontMapSize(name);
-    p.lastReport = TimeGet();
-    ReportFontDownload(name, 0, p.total, FontDownloadEvent::Progress);
-    auto progress = MkFunc1<FontDownloadProgress, HttpProgress*>(OnFontDownloadChunk, &p);
-    bool ok = HttpGetToFile(url, part, progress) && file::RenameReplace(dest, part);
-    if (!ok) {
-        file::Delete(part);
-    }
-    ReportFontDownload(name, ok ? p.total : 0, p.total, ok ? FontDownloadEvent::Done : FontDownloadEvent::Failed);
-    return ok;
-#endif
 }
+#endif
 
 #if OS_WASM
 // The base 14 PDF fonts, which documents most often use without embedding them,
@@ -438,8 +468,8 @@ bool FontMatchesFileName(Str fileName, Str data) {
     return str::StartsWithI(sha1, hex);
 }
 
-// Embedded archive first, then the cache file named by the URL, then a download
-// into that cache. The bytes are kept for the process: mupdf holds the pointer.
+// Embedded archive first, then the cache file named by the URL. Only Wasm
+// may download during lookup. The bytes are kept for the process: mupdf holds the pointer.
 // A miss is remembered too, so a font we cannot get is not retried.
 static void LoadFontFromCacheOrNet(Str name, EmbeddedFont* f) {
     const char* url = sumatra_lookup_font_url(CStrTemp(name));
@@ -452,6 +482,21 @@ static void LoadFontFromCacheOrNet(Str name, EmbeddedFont* f) {
         return;
     }
     TempStr path = path::JoinTemp(FontCacheDirTemp(), Str(file));
+    Str data = ReadKeptFont(path);
+#if !OS_WASM
+    // Desktop rendering (including the preview DLL and command-line tools)
+    // is strictly local. A corrupt cache entry is ignored, never overwritten
+    // or downloaded again without consent. Han uses the complete digest.
+    bool han = str::Eq(name, Str(kOptionalHanName));
+    bool valid = len(data) > 0 && (han ? OptionalHanMatches(data) : FontMatchesFileName(Str(file), data));
+    if (!valid) {
+        str::Free(data);
+        logf("font '%s': not available locally\n", name);
+        if (han) ReportFontDownload(name, 0, kOptionalHanFontSize, FontDownloadEvent::Missing);
+        return;
+    }
+    logf("font '%s': using cached font\n", name);
+#else
     Str data = ReadKeptFont(path);
     if (len(data) > 0 && !FontMatchesFileName(Str(file), data)) {
         logf("font '%s': cached file is damaged, downloading again\n", name);
@@ -481,6 +526,7 @@ static void LoadFontFromCacheOrNet(Str name, EmbeddedFont* f) {
             return;
         }
     }
+#endif
     f->data = (u8*)data.s;
     f->size = len(data);
 }
@@ -546,7 +592,7 @@ static void LoadSystemSubstitute(Str name, EmbeddedFont* f) {
 
 // mupdf's built-in fonts (src/mupdf/noto_sumatra.c). Each is loaded once.
 // From the embedded archive, else a system font covering the same glyphs,
-// else the font cache or a download.
+// else the font cache (WebAssembly may download).
 static const u8* LoadEmbeddedFont(const char* fileName, int* size) {
     Str name(fileName);
     EmbeddedFont* f = nullptr;
@@ -573,9 +619,12 @@ static const u8* LoadEmbeddedFont(const char* fileName, int* size) {
     AutoUnlockMutex loadLock(&f->loadMutex);
     if (!f->loaded) {
         EmbeddedFont tmp;
-        tmp.data = GetEmbeddedFileData(fmt("fonts\\%s", name), &tmp.size);
+        // Preserve the established system substitutes for directly requested
+        // mathematical/symbol fonts; these now also have a bundled fallback.
+        LoadSystemSubstitute(name, &tmp);
         if (!tmp.data) {
-            LoadSystemSubstitute(name, &tmp);
+            tmp.data = GetEmbeddedFileData(fmt("fonts\\%s", name), &tmp.size);
+            if (tmp.data) logf("font '%s': using embedded font\n", name);
         }
         if (!tmp.data) {
             LoadFontFromCacheOrNet(name, &tmp);
@@ -588,6 +637,28 @@ static const u8* LoadEmbeddedFont(const char* fileName, int* size) {
     *size = f->size;
     return f->data;
 }
+
+#if !OS_WASM
+int ProbeOptionalHanFontForTest() {
+    int size = 0;
+    LoadEmbeddedFont(kOptionalHanName, &size);
+    return size;
+}
+
+bool CompleteDesktopFontArchiveForTest() {
+    auto* a = GetEmbeddedArchive();
+    if (!a) return false;
+    for (int i = 0; i < sumatra_font_count(); i++) {
+        const char* url;
+        int size;
+        Str name(sumatra_font_at(i, &url, &size));
+        bool expected = !str::Eq(name, Str(kOptionalHanName)) && !str::Eq(name, StrL("DroidSansFallback.ttf"));
+        int idx = lzma::GetIdxFromName(a, fmt("fonts\\%s", name));
+        if ((idx >= 0) != expected || (expected && a->files[idx].uncompressedSize != (u32)size)) return false;
+    }
+    return true;
+}
+#endif
 
 void InstallEmbeddedFontLoader() {
     fz_set_builtin_font_loader(LoadEmbeddedFont);
