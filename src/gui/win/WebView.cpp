@@ -1285,7 +1285,7 @@ void WebviewWnd::OnControllerReady(ICoreWebView2Controller* controller) {
     }
 
     if (resourceProvider.getResource && resourceUriPrefix) {
-        TempWStr filter = localDocumentCsp ? wstr::DupTemp(WStrL(L"*")) : str::JoinTemp(resourceUriPrefix, WStrL(L"*"));
+        TempWStr filter = localDocumentCsp ? WStrL(L"*") : str::JoinTemp(resourceUriPrefix, WStrL(L"*"));
         HRESULT filterHr = E_FAIL;
         ICoreWebView2_22* wv22 = nullptr;
         if (SUCCEEDED(webview->QueryInterface(IID_PPV_ARGS(&wv22))) && wv22) {

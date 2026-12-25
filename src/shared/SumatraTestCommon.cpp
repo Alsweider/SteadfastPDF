@@ -34,6 +34,7 @@ extern "C" {
 #include "TextSearch.h"
 #include "MainWindow.h"
 #include "SumatraPDF.h"
+#include "SumatraConfig.h"
 #include "AIChatTypes.h"
 #include "WindowTab.h"
 #include "PagePosition.h"

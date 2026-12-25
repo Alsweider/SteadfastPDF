@@ -1811,8 +1811,8 @@ HRESULT HW_DWebBrowserEvents2::Invoke(DISPID dispIdMember, __unused REFIID riid,
 
         case DISPID_NEWWINDOW3: {
             BSTR url = pDispParams->rgvarg[0].bstrVal;
-            DWORD flags = pDispParams->rgvarg[2].ulVal;
-            bool userInitiated = (flags & NWMF_USERINITED) != 0;
+            DWORD newWindowFlags = pDispParams->rgvarg[2].ulVal;
+            bool userInitiated = (newWindowFlags & NWMF_USERINITED) != 0;
             bool shouldCancel = !fs->htmlWindow->OnBeforeNavigate(ToUtf8Temp(url), true, userInitiated);
             *pDispParams->rgvarg[3].pboolVal = shouldCancel ? VARIANT_TRUE : VARIANT_FALSE;
             break;

@@ -11,6 +11,7 @@
 #include "PagePosition.h"
 #include "DocController.h"
 #include "BrowserViewCommon.h"
+#include "MarkdownToc.h"
 
 // lets the app drop raw pointers it keeps to a controller (e.g. for DDE)
 Func1<DocController*> gOnDocControllerDestroyed;
@@ -345,6 +346,28 @@ void BrowserDocController::OnLButtonDown() {
     if (cb) {
         cb->FocusFrame(true);
     }
+}
+
+// Local files are documents, not arbitrary websites. Keep links, styles,
+// images and local frames usable, but do not execute file-supplied scripts.
+// Generated Markdown separately restricts its bundled reader scripts in its
+// own CSP; this response policy does not relax that restriction.
+Str LocalDocumentContentPolicy(bool readerScripts) {
+    // These are static strings: the resource provider retains the policy.
+    if (readerScripts) {
+        return StrL(
+            "default-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; "
+            "font-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; "
+            "frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; "
+            "script-src " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_PELE " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_MERMAID
+            " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_HIGHLIGHT " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_CODE
+            " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_TEMML " " SUMATRA_MARKDOWN_HOST SUMATRA_MARKDOWN_MATH);
+    }
+    return StrL(
+        "default-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; "
+        "font-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; "
+        "frame-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; "
+        "script-src 'none'");
 }
 
 Str BrowserDocController::LocalDocumentCsp() const {
