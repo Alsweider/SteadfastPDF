@@ -268,6 +268,9 @@ test("the third-party web service connection is labelled in every language", asy
   expect(connect?.get("de")).toBe("Verbinden");
   for (const [locale, text] of notice ?? []) {
     expect(text, locale).toContain("SumatraPDF Web");
-    expect(text, locale).toContain("SteadfastPDF");
+    // The standalone upstream reader name must survive independently of the
+    // service name in the provider attribution.
+    expect(text.match(/SumatraPDF/g)?.length, locale).toBe(2);
+    expect(text.match(/SteadfastPDF/g)?.length, locale).toBe(1);
   }
 });

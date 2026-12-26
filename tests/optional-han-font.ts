@@ -4,9 +4,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
-import { ROOT, USE_NG, pollUntil, runStandalone, tmpPath, writeAppdata } from "./util.ts";
+import { ROOT, USE_NG, pollUntil, runPowerShell, runStandalone, tmpPath, writeAppdata } from "./util.ts";
 import { launchControlled, killAndWait, pressEnter, pressEscape } from "./win-automation.ts";
-import { WM_COMMAND, enumChildWindows, getClassName, getControlText, getWindowText, postMessage, sleep, waitForTopWindow } from "./winapi.ts";
+import { WM_COMMAND, postMessage, sleep, waitForTopWindow } from "./winapi.ts";
 
 const font = join(ROOT, "ext/mupdf/resources/fonts/han/SourceHanSerif-Regular.ttc");
 const sha = "726980979562d058e54c0de8feed0fef24b97262161d6fe9a48ed9beed5da887";
@@ -36,24 +36,53 @@ export async function testit(): Promise<void> {
     if (r[0] !== 0) throw new Error(`font probe ${action}: ${r}`);
     return String(r[1]);
   };
-  async function chooseManager(choice: string, installed: boolean) {
+  async function chooseManager(choice: "Cancel" | "Download from website", installed: boolean) {
     const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdManageOptionalFonts"]);
     if (r[0] !== 0) throw new Error("font manager command failed");
-    const dlg = await waitForTopWindow(app.proc.pid!, "#32770", 8000);
-    if (!dlg || getWindowText(dlg) !== "Additional fonts") throw new Error("font manager dialog missing");
-    let button = 0, text = "";
-    enumChildWindows(dlg, hwnd => {
-      const cls = getClassName(hwnd);
-      if (cls !== "Static" && cls !== "Button") return true;
-      const label = getControlText(hwnd);
-      text += label + "\n";
-      if (cls === "Button" && label.replaceAll("&", "").trim() === choice) button = hwnd;
-      return true;
-    });
-    if (!text.includes(installed ? "Source Han Serif is installed." : "Source Han Serif is not installed."))
-      throw new Error(`font manager status incorrect: ${text}`);
-    if (!button) throw new Error(`font manager choice missing: ${choice}: ${text}`);
-    postMessage(button, 0x00f5, 0, 0); // BM_CLICK on the observed button only.
+    // TaskDialog creates its children incrementally and can expose the content
+    // through an accessibility element rather than a Static HWND. Read the
+    // actual native dialog once its complete UI Automation tree is available.
+    const expected = installed ? "Source Han Serif is installed." : "Source Han Serif is not installed.";
+    const script = `
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$A = [System.Windows.Automation.AutomationElement]
+$S = [System.Windows.Automation.TreeScope]
+$T = [System.Windows.Automation.Condition]::TrueCondition
+$seen = @()
+$button = $null
+for ($i = 0; $i -lt 40 -and -not $button; $i++) {
+  try {
+    foreach ($dialog in $A::RootElement.FindAll($S::Children, $T)) {
+      if ($dialog.Current.ProcessId -ne ${app.proc.pid!} -or $dialog.Current.Name -ne 'Additional fonts') { continue }
+      $seen = @()
+      $buttons = @{}
+      foreach ($e in $dialog.FindAll($S::Descendants, $T)) {
+        $name = $e.Current.Name
+        if ($name) { $seen += $name }
+        if ($name -and $e.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -and $e.Current.IsEnabled) {
+          $buttons[$name.Replace('&', '').Trim()] = $e
+        }
+      }
+      if (($seen -join " ") -like '*${expected}*' -and
+          $buttons.ContainsKey('Download from website') -and $buttons.ContainsKey('Install...') -and
+          $buttons.ContainsKey('Cancel')) {
+        $button = $buttons['${choice}']
+        break
+      }
+    }
+  } catch [System.Windows.Automation.ElementNotAvailableException] { }
+  if (-not $button) { Start-Sleep -Milliseconds 250 }
+}
+if (-not $button) { throw "Font manager incomplete: $($seen -join ' | ')" }
+$button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+Write-Output 'PASS font manager status and enabled choices'
+`;
+    const result = runPowerShell(script);
+    if (!result.ok || !result.out.includes("PASS font manager status and enabled choices")) {
+      throw new Error(`font manager UI Automation failed: ${result.out}`);
+    }
+    console.log("PASS font manager status and enabled choices");
   }
   async function answerDownload(yes: boolean, fromManager = false) {
     if (fromManager) {
