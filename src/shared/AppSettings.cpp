@@ -69,10 +69,10 @@
 #include "ExplorerQuickLook.h"
 #endif
 #include "ReadAloud.h"
+#include "Notifications.h"
 #if defined(SUMATRA_NG)
 #include "gui/WasmBridge.h"
 #else
-#include "Notifications.h"
 #include "ExplorerQuickLook.h"
 #include "Tabs.h"
 #include "GlobalHotkeys.h"
@@ -147,7 +147,9 @@ static bool IsLastSavedPrefs(Str s) {
 }
 
 static void RememberLastSavedPrefs(Str s) {
-    str::ReplaceWithCopy(&gLastSavedPrefs, s);
+    Str copy = str::Dup(s);
+    FreeSecret(&gLastSavedPrefs);
+    gLastSavedPrefs = copy;
 }
 
 #if !defined(SUMATRA_NG)
@@ -671,6 +673,14 @@ static bool gSettingsBackupNeedsProtection = false;
 
 static bool gOfflinePolicyFirstLoad = false;
 
+static void WipeCredentialContextTree(SquareTreeNode* node) {
+    if (!node) return;
+    for (auto* item : node->data) {
+        if (item->child) WipeCredentialContextTree(item->child);
+        else WipeSecret(item->str);
+    }
+}
+
 #if !OS_WASM
 enum class OfflinePref : u8 {
     Missing,
@@ -681,14 +691,18 @@ enum class OfflinePref : u8 {
 
 static OfflinePref ReadOfflinePref(Str path) {
     if (!file::Exists(path)) return OfflinePref::Missing;
-    TempStr data = file::ReadFileWithArena(path, GetTempArena());
+    Str data = file::ReadFile(path);
+    defer { FreeSecret(&data); };
     // Portable installations may deliberately start with an empty settings
     // file. Treat this as an unset choice, still checking for an offline backup.
     if (len(data) == 0) return file::GetSize(path) == 0 ? OfflinePref::Missing : OfflinePref::Damaged;
     if (str::IsEmptyOrWhiteSpace(data)) return OfflinePref::Missing;
     bool unclosed = false;
     SquareTreeNode* root = ParseSquareTree(data, &unclosed);
-    AutoDelete del(root);
+    defer {
+        WipeCredentialContextTree(root);
+        delete root;
+    };
     if (!root || unclosed) return OfflinePref::Damaged;
     if (len(root->data) == 0) return OfflinePref::Missing;
     Str val = root->GetValue(StrL("OfflineMode"));
@@ -725,6 +739,7 @@ static bool SettingsBytesHaveClosedBlocks(Str data) {
     bool unclosed = false;
     SquareTreeNode* root = ParseSquareTree(data, &unclosed);
     bool ok = root && !unclosed && len(root->data) > 0;
+    WipeCredentialContextTree(root);
     delete root;
     return ok;
 }
@@ -853,12 +868,14 @@ static void RegisterSettingsProfileUse() {}
 static SettingsRecoveryResult RestoreSettingsRecoveryFiles(Str path) {
     TempStr backupPath = str::JoinTemp(path, StrL(".bak"));
     TempStr recoveryPath = str::JoinTemp(backupPath, StrL(".recovery"));
-    TempStr recovery = file::ReadFileWithArena(recoveryPath, GetTempArena());
+    Str recovery = file::ReadFile(recoveryPath);
+    defer { FreeSecret(&recovery); };
     if (!SettingsBytesHaveClosedBlocks(recovery)) {
         return SettingsRecoveryResult::Failed;
     }
     if (file::Exists(path)) {
-        TempStr current = file::ReadFileWithArena(path, GetTempArena());
+        Str current = file::ReadFile(path);
+        defer { FreeSecret(&current); };
         if (!SettingsBytesHaveClosedBlocks(current) || !file::WriteFileAtomic(backupPath, current)) {
             return SettingsRecoveryResult::Failed;
         }
@@ -866,7 +883,8 @@ static SettingsRecoveryResult RestoreSettingsRecoveryFiles(Str path) {
     if (!file::WriteFileAtomic(path, recovery)) {
         return SettingsRecoveryResult::Failed;
     }
-    TempStr written = file::ReadFileWithArena(path, GetTempArena());
+    Str written = file::ReadFile(path);
+    defer { FreeSecret(&written); };
     if (!str::Eq(written, recovery)) {
         logf("Settings restoration written; readback not verified, recovery retained\n");
         return SettingsRecoveryResult::Unverified;
@@ -1025,6 +1043,100 @@ static bool CredentialMigrationPlanUnitTest(Str path) {
     }
     return true;
 }
+
+#if OS_WIN
+static bool DetectLegacyCredential(void* context, Str, Str value, Str* replacement) {
+    if (!IsSealedLocalSecret(value)) *(bool*)context = true;
+    *replacement = str::Dup(value);
+    return len(*replacement) == len(value);
+}
+
+static bool ProfileNeedsCredentialMigration(Str path) {
+    // Avoid acquiring an exclusive lock, or showing a migration warning,
+    // for a normal profile that contains no unprotected credentials.
+    TempStr paths[] = {path, str::JoinTemp(path, StrL(".bak")), str::JoinTemp(path, StrL(".bak.recovery"))};
+    for (Str candidate : paths) {
+        if (!file::Exists(candidate)) continue;
+        Str data = file::ReadFile(candidate);
+        defer { FreeSecret(&data); };
+        bool legacy = false;
+        Str unused;
+        auto scan = RewriteSettingsSecrets(&gSettingsInfo, data, DetectLegacyCredential, &legacy, &unused);
+        FreeSecret(&unused);
+        if (legacy) return true;
+        if (scan == SecretRewriteResult::Failed) {
+            // A truncated snapshot may nevertheless contain recoverable old
+            // credentials. Do not silently overwrite such a snapshot.
+            Settings* partial = NewSettings(data);
+            if (!partial) continue;
+            defer { DeleteSettings(partial); };
+            auto isLegacy = [](Str value) { return len(value) > 0 && !IsSealedLocalSecret(value); };
+            if (isLegacy(partial->onlineApiKey) || isLegacy(partial->customAI.apiKey)) return true;
+            for (Str value : *partial->defaultPasswords) if (isLegacy(value)) return true;
+            for (FileState* fs : *partial->fileStates) if (isLegacy(fs->decryptionKey)) return true;
+        }
+    }
+    return false;
+}
+
+// DPAPI is noninteractive. This migration operates on raw snapshots before
+// settings are loaded, not on live window/session state. Other native stores
+// need a separate background/user-approved migration path.
+static CredentialMigrationResult MigrateWindowsCredentialFiles(Str path) {
+    if (!gSettingsProfileLock.locked || !gSettingsProfileLock.TryExclusive()) {
+        return CredentialMigrationResult::Conflict;
+    }
+    defer {
+        if (!gSettingsProfileLock.ReturnToShared()) {
+            logf("Settings profile coordination could not be restored after credential migration\n");
+        }
+    };
+    CredentialMigrationPlan plan;
+    if (!plan.Prepare(path, ProtectSettingsSnapshot)) return CredentialMigrationResult::Failed;
+    return plan.Commit();
+}
+
+// Native integration test: the same profile transaction, but deliberately
+// disposable settings files and a synthetic web key, with independent page
+// positions in primary, normal backup and protected recovery snapshots.
+static bool NativeWindowsCredentialMigrationTest(Str path) {
+    TempStr backup = str::JoinTemp(path, StrL(".bak"));
+    TempStr recovery = str::JoinTemp(path, StrL(".bak.recovery"));
+    constexpr Str canary = StrL("synthetic-native-migration-key");
+    Str paths[] = {path, backup, recovery};
+    for (int i = 0; i < dimofi(paths); ++i) {
+        TempStr snapshot = fmt("UiLanguage = en\nOnlineServer = http://127.0.0.1:9332\n"
+                               "OnlineApiKey = %s\nFileStates [\n [\n FilePath = C:/test/synthetic.pdf\n"
+                               " PageNo = %d\n ]\n]\n", canary, i + 17);
+        if (!file::WriteFileAtomic(paths[i], snapshot)) return false;
+    }
+    if (!ProfileNeedsCredentialMigration(path)) return false;
+    CredentialMigrationPlan plan;
+    if (!plan.Prepare(path, ProtectSettingsSnapshot) || plan.Commit() != CredentialMigrationResult::Rewritten) {
+        return false;
+    }
+    for (int i = 0; i < dimofi(paths); ++i) {
+        Str snapshot = file::ReadFile(paths[i]);
+        defer { FreeSecret(&snapshot); };
+        if (len(snapshot) == 0 || str::Contains(snapshot, canary)) return false;
+        Settings* settings = NewSettings(snapshot);
+        if (!settings) return false;
+        defer { DeleteSettings(settings); };
+        if (len(*settings->fileStates) != 1 ||
+            !str::Eq((*settings->fileStates)[0]->pageNo, fmt("%d", i + 17)) ||
+            !IsSealedLocalSecret(settings->onlineApiKey)) return false;
+        Str revealed = ReadSettingsCredential(StrL("OnlineApiKey"), settings->onlineApiKey, settings->onlineServer);
+        defer { FreeSecret(&revealed); };
+        if (!str::Eq(revealed, canary)) return false;
+        Str denied = ReadSettingsCredential(StrL("OnlineApiKey"), settings->onlineApiKey, StrL("http://localhost:9332"));
+        defer { FreeSecret(&denied); };
+        if (len(denied) != 0) return false;
+    }
+    if (ProfileNeedsCredentialMigration(path)) return false;
+    CredentialMigrationPlan again;
+    return again.Prepare(path, ProtectSettingsSnapshot) && again.Commit() == CredentialMigrationResult::Unchanged;
+}
+#endif
 #endif
 
 bool SettingsRecoveryUnitTests() {
@@ -1095,7 +1207,11 @@ bool SettingsRecoveryUnitTests() {
     }
     SettingsProfileLock migrationLock;
     if (!migrationLock.Open(lockPath) || !migrationLock.Lock(true, false)) return false;
-    return CredentialMigrationPlanUnitTest(path);
+    if (!CredentialMigrationPlanUnitTest(path)) return false;
+#if OS_WIN
+    if (!NativeWindowsCredentialMigrationTest(path)) return false;
+#endif
+    return true;
 #endif
 }
 
@@ -1129,7 +1245,8 @@ Str SettingsRecoveryErrorMessage(SettingsRecoveryResult result) {
 
 static bool HasValidSettingsRecovery() {
     TempStr path = str::JoinTemp(GetSettingsPathTemp(), StrL(".bak.recovery"));
-    TempStr data = file::ReadFileWithArena(path, GetTempArena());
+    Str data = file::ReadFile(path);
+    defer { FreeSecret(&data); };
     return SettingsBytesHaveClosedBlocks(data);
 }
 
@@ -1199,7 +1316,8 @@ SettingsRecoveryResult ResolveSettingsRecovery(bool restore, FILETIME expectedTi
 static bool ProtectSettingsBackup(Str backupPath) {
     TempStr recoveryPath = str::JoinTemp(backupPath, StrL(".recovery"));
     if (file::Exists(recoveryPath)) {
-        TempStr existing = file::ReadFileWithArena(recoveryPath, GetTempArena());
+        Str existing = file::ReadFile(recoveryPath);
+        defer { FreeSecret(&existing); };
         return len(existing) > 0 && SettingsBytesHaveClosedBlocks(existing);
     }
 
@@ -1207,7 +1325,8 @@ static bool ProtectSettingsBackup(Str backupPath) {
         // There is no previous backup to protect.
         return true;
     }
-    TempStr backup = file::ReadFileWithArena(backupPath, GetTempArena());
+    Str backup = file::ReadFile(backupPath);
+    defer { FreeSecret(&backup); };
     if (len(backup) == 0) {
         // An existing but unreadable backup must not be overwritten.
         return false;
@@ -1257,10 +1376,11 @@ static bool SaveSettings(bool force) {
     // startup save is skipped under -for-testing, so the file can be missing
     // while these bytes still match the last in-memory snapshot
     bool missing = !file::Exists(path);
-    TempStr prevPrefs = file::ReadFileWithArena(path, GetTempArena());
+    Str prevPrefs = file::ReadFile(path);
+    defer { FreeSecret(&prevPrefs); };
     bool hasUnclosedBlock = false;
     Str prefs = SerializeSettings(gSettings, prevPrefs, SerializeOpt::All, &hasUnclosedBlock);
-    AutoCall freePrefs((void (*)(Str))str::Free, prefs);
+    defer { FreeSecret(&prefs); };
     ReportIf(len(prefs) == 0);
     if (len(prefs) == 0) {
         return false;
@@ -1398,6 +1518,19 @@ bool LoadSettings() {
     Settings* gprefs = nullptr;
     TempStr settingsPath = GetSettingsPathTemp();
     bool settingsMigrated = false;
+#if OS_WIN
+    static bool credentialMigrationAttempted = false;
+    bool credentialMigrationFailed = false;
+    if (!credentialMigrationAttempted && !gForTesting && !gDontSaveSettings && HasPermission(Perm::SavePreferences) &&
+        len(gInMemoryPrefs) == 0) {
+        credentialMigrationAttempted = true;
+        if (ProfileNeedsCredentialMigration(settingsPath)) {
+            auto migration = MigrateWindowsCredentialFiles(settingsPath);
+            credentialMigrationFailed = migration != CredentialMigrationResult::Unchanged &&
+                                        migration != CredentialMigrationResult::Rewritten;
+        }
+    }
+#endif
     {
         Str prefsData = len(gInMemoryPrefs) > 0 ? gInMemoryPrefs : file::ReadFile(settingsPath);
         gInMemoryPrefs = {};
@@ -1418,7 +1551,7 @@ bool LoadSettings() {
         settingsMigrated |= MigrateToolbarSettings(prefsData);
         settingsMigrated |= MigrateLegacyFileTime(&gSettings->timeOfLastUpdateCheck);
         RememberLastSavedPrefs(prefsData);
-        str::Free(prefsData);
+        FreeSecret(&prefsData);
     }
     if (MigrateRenamedThemeNames()) {
         // the file still named a theme we dropped; save so it stops doing that
@@ -1444,6 +1577,13 @@ bool LoadSettings() {
         str::ReplaceWithCopy(&gprefs->uiLanguage, gForTesting ? StrL("en") : trans::DetectUserLang());
     }
 
+#if OS_WIN
+    if (credentialMigrationFailed) {
+        // The saved session is still readable. Never claim that existing
+        // credentials were protected when migration was unavailable or partial.
+        MaybeDelayedWarningNotification(Tr("The existing credential could not be migrated to protected storage."));
+    }
+#endif
     gprefs->lastPrefUpdate = file::GetModificationTime(settingsPath);
     // make sure that zoom levels are in the order expected by DisplayModel
     VecSort(*gprefs->zoomLevels, cmpFloat);
@@ -1617,7 +1757,7 @@ static void ReloadSettings(bool force = false) {
     bool ok = len(gInMemoryPrefs) > 0;
     Str prefsData{};
     for (int i = 0; !ok && i < 5; i++) {
-        str::Free(prefsData);
+        FreeSecret(&prefsData);
         prefsData = file::ReadFile(settingsPath);
         if (prefsData.len > 0) {
             ok = true;
@@ -1627,7 +1767,7 @@ static void ReloadSettings(bool force = false) {
         SleepInMs(200);
     }
     if (!ok) {
-        str::Free(prefsData);
+        FreeSecret(&prefsData);
         return;
     }
 
@@ -1635,16 +1775,16 @@ static void ReloadSettings(bool force = false) {
         if (gSettings) {
             gSettings->lastPrefUpdate = file::GetModificationTime(settingsPath);
         }
-        str::Free(prefsData);
+        FreeSecret(&prefsData);
         return;
     }
 
     FILETIME time = file::GetModificationTime(settingsPath);
     if (!force && gSettings && FileTimeEq(time, gSettings->lastPrefUpdate)) {
-        str::Free(prefsData);
+        FreeSecret(&prefsData);
         return;
     }
-    str::Free(prefsData);
+    FreeSecret(&prefsData);
 
     TempStr uiLanguage = str::DupTemp(gSettings->uiLanguage);
     TempStr thumbnailsType = str::DupTemp(gSettings->thumbnailsType);
@@ -1709,8 +1849,9 @@ void ForceReloadSettings() {
 
     // the file won't get the change (-for-testing, restricted): reload it from memory
     SyncSettingsForSerialize();
-    TempStr prevPrefs = file::ReadFileWithArena(GetSettingsPathTemp(), GetTempArena());
-    str::Free(gInMemoryPrefs);
+    Str prevPrefs = file::ReadFile(GetSettingsPathTemp());
+    defer { FreeSecret(&prevPrefs); };
+    FreeSecret(&gInMemoryPrefs);
     gInMemoryPrefs = SerializeSettings(gSettings, prevPrefs, SerializeOpt::All);
     ReloadSettings(true);
 }
@@ -2514,13 +2655,6 @@ bool RemoveSettingsCredential(Str fieldName, Str sealed, Str endpoint) {
 // The endpoint context must come from the snapshot being transformed, not
 // the currently selected live account. Otherwise a legacy backup could bind
 // a credential to the wrong service.
-static void WipeCredentialContextTree(SquareTreeNode* node) {
-    if (!node) return;
-    for (auto* item : node->data) {
-        if (item->child) WipeCredentialContextTree(item->child);
-        else WipeSecret(item->str);
-    }
-}
 
 // A single origin must be unambiguous in the raw snapshot. The lenient
 // settings reader can accept duplicate blocks/fields but choosing one of

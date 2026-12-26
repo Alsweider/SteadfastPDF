@@ -658,6 +658,8 @@ static void* DeserializeStructRec(const StructInfo* info, SquareTreeNode* node, 
     return base;
 }
 
+static void WipeSnapshotTree(SquareTreeNode* node);
+
 Str SerializeStruct(const StructInfo* info, const void* strct, Str prevData, SerializeOpt opt,
                     bool* hasUnclosedBlock) {
     str::Builder out;
@@ -666,6 +668,7 @@ Str SerializeStruct(const StructInfo* info, const void* strct, Str prevData, Ser
     out.Append(StrL(kUtf8Bom));
     SquareTreeNode* root = ParseSquareTree(prevData, hasUnclosedBlock);
     SerializeStructRec(out, info, strct, root, opt);
+    WipeSnapshotTree(root);
     delete root;
     return out.TakeStr();
 }
@@ -673,6 +676,7 @@ Str SerializeStruct(const StructInfo* info, const void* strct, Str prevData, Ser
 void* DeserializeStruct(const StructInfo* info, Str data, void* strct) {
     SquareTreeNode* root = ParseSquareTree(data);
     auto* res = DeserializeStructRec(info, root, (u8*)strct, !strct);
+    WipeSnapshotTree(root);
     delete root;
     return res;
 }
