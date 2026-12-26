@@ -861,6 +861,27 @@ static void RegisterSettingsProfileUse() {
 static void RegisterSettingsProfileUse() {}
 #endif
 
+struct CredentialSaveOutcome {
+    bool legacyRetained = false;
+    bool sessionOnly = false;
+};
+// Strict mode is used for backup/recovery copies. Primary saves can keep
+// only an identical legacy credential already present on disk, while a new
+// value whose store is unavailable stays in memory with a visible warning.
+static bool PrepareCredentialSaveBytes(Str* bytes, Str previous, bool retainLegacy, bool mayUseVault,
+                                       CredentialSaveOutcome& outcome);
+static void CredentialSessionOnlyWarning();
+static bool CredentialSaveBoundaryUnitTest();
+
+static bool ProtectCredentialCopy(Str* bytes) {
+#if OS_WASM
+    return true; // host-managed storage is outside the desktop vault
+#else
+    CredentialSaveOutcome outcome;
+    return PrepareCredentialSaveBytes(bytes, {}, false, OS_WIN, outcome);
+#endif
+}
+
 // Separate from the normal backup rotation. The current settings must first
 // be safely copied to .bak. A failed replacement leaves .bak.recovery intact.
 // The caller owns an exclusive profile lock and must suppress further writes
@@ -870,13 +891,14 @@ static SettingsRecoveryResult RestoreSettingsRecoveryFiles(Str path) {
     TempStr recoveryPath = str::JoinTemp(backupPath, StrL(".recovery"));
     Str recovery = file::ReadFile(recoveryPath);
     defer { FreeSecret(&recovery); };
-    if (!SettingsBytesHaveClosedBlocks(recovery)) {
+    if (!SettingsBytesHaveClosedBlocks(recovery) || !ProtectCredentialCopy(&recovery)) {
         return SettingsRecoveryResult::Failed;
     }
     if (file::Exists(path)) {
         Str current = file::ReadFile(path);
         defer { FreeSecret(&current); };
-        if (!SettingsBytesHaveClosedBlocks(current) || !file::WriteFileAtomic(backupPath, current)) {
+        if (!SettingsBytesHaveClosedBlocks(current) || !ProtectCredentialCopy(&current) ||
+            !file::WriteFileAtomic(backupPath, current)) {
             return SettingsRecoveryResult::Failed;
         }
     }
@@ -1207,7 +1229,7 @@ bool SettingsRecoveryUnitTests() {
     }
     SettingsProfileLock migrationLock;
     if (!migrationLock.Open(lockPath) || !migrationLock.Lock(true, false)) return false;
-    if (!CredentialMigrationPlanUnitTest(path)) return false;
+    if (!CredentialMigrationPlanUnitTest(path) || !CredentialSaveBoundaryUnitTest()) return false;
 #if OS_WIN
     if (!NativeWindowsCredentialMigrationTest(path)) return false;
 #endif
@@ -1337,6 +1359,10 @@ static bool ProtectSettingsBackup(Str backupPath) {
         logf("Existing settings backup has no complete structure\n");
         return true;
     }
+    if (!ProtectCredentialCopy(&backup)) {
+        logf("Settings backup contains a credential that is not yet protected; retained original backup\n");
+        return false;
+    }
     if (file::WriteFileAtomic(recoveryPath, backup, false)) {
         logf("Preserved settings backup for manual recovery\n");
         return true;
@@ -1386,6 +1412,25 @@ static bool SaveSettings(bool force) {
         return false;
     }
     CrashHandlerSetSettings(gSettings);
+#if !OS_WASM
+    CredentialSaveOutcome credentialOutcome;
+    if (!PrepareCredentialSaveBytes(&prefs, prevPrefs, true, OS_WIN, credentialOutcome)) {
+        static bool warnedBadCredentialSettings = false;
+        if (!warnedBadCredentialSettings) {
+            warnedBadCredentialSettings = true;
+            MaybeDelayedWarningNotification(Tr("Settings could not be saved because their credential configuration is ambiguous or damaged."));
+        }
+        return false;
+    }
+    if (credentialOutcome.legacyRetained) {
+        static bool warned = false;
+        if (!warned) {
+            warned = true;
+            MaybeDelayedWarningNotification(Tr("The existing credential could not be migrated to protected storage."));
+        }
+    }
+    if (credentialOutcome.sessionOnly) CredentialSessionOnlyWarning();
+#endif
 
     if (!missing && (IsLastSavedPrefs(prefs) || (prevPrefs.len == prefs.len && str::Eq(prefs, prevPrefs)))) {
         RememberLastSavedPrefs(prefs);
@@ -1409,8 +1454,15 @@ static bool SaveSettings(bool force) {
                 logf("Settings backup protection pending; ordinary backup retained\n");
             }
         }
-        if (!brokenSource && !gSettingsBackupNeedsProtection && !file::WriteFileAtomic(backupPath, prevPrefs)) {
-            logf("Failed to create settings backup\n");
+        if (!brokenSource && !gSettingsBackupNeedsProtection) {
+            // Never make another plaintext copy merely because the previous
+            // on-disk settings were readable. Existing backups stay intact
+            // if their replacement cannot be protected.
+            if (!ProtectCredentialCopy(&prevPrefs)) {
+                logf("Settings backup rotation deferred until credentials can be protected\n");
+            } else if (!file::WriteFileAtomic(backupPath, prevPrefs)) {
+                logf("Failed to create settings backup\n");
+            }
         }
     }
 
@@ -1827,6 +1879,7 @@ static void ReloadSettings(bool force = false) {
 }
 
 void CleanUpSettings() {
+    CancelPdfCredentialWork();
 #if !defined(SUMATRA_NG) && OS_WIN
     if (gSaveSessionTimerId) {
         KillTimer(nullptr, gSaveSessionTimerId);
@@ -2652,6 +2705,175 @@ bool RemoveSettingsCredential(Str fieldName, Str sealed, Str endpoint) {
     return RemoveLocalSecret(kSettingsCredentialScope, CredentialPurposeTemp(fieldName, endpoint), sealed);
 }
 
+// Do not turn an unlocked PDF into a new plaintext setting. Preserve an
+// older saved credential if a replacement cannot be protected.
+static void CredentialSessionOnlyWarning() {
+    static bool shown = false;
+    if (!shown && !gAppQuitting) {
+        shown = true;
+        MaybeDelayedWarningNotification(Tr("The credential could not be stored securely. It is available for this session only."));
+    }
+}
+
+#if !OS_WIN && !OS_WASM
+struct PendingPdfCredential {
+    Str path;
+    u8 digest[32]{};
+    u32 id = 0;
+};
+// All changes to this list and to FileState take place on the UI thread.
+static Vec<PendingPdfCredential> gPendingPdfCredentials;
+static u32 gPdfCredentialReqId = 0;
+
+static int PendingPdfCredentialIndex(Str path) {
+    for (int i = 0; i < len(gPendingPdfCredentials); ++i) {
+        if (str::EqI(gPendingPdfCredentials[i].path, path)) return i;
+    }
+    return -1;
+}
+
+static void CancelPendingPdfCredential(Str path) {
+    int i = PendingPdfCredentialIndex(path);
+    if (i < 0) return;
+    str::Free(gPendingPdfCredentials[i].path);
+    WipeSecret(Str((char*)gPendingPdfCredentials[i].digest, 32));
+    VecRemoveAt(gPendingPdfCredentials, i);
+}
+
+struct PdfCredentialRequest {
+    Str path;
+    Str previous;
+    Str value;
+    Str sealed;
+    u32 id = 0;
+    ~PdfCredentialRequest() {
+        str::Free(path);
+        FreeSecret(&previous);
+        FreeSecret(&value);
+        FreeSecret(&sealed);
+    }
+};
+
+static void DiscardPdfCredentialRequest(PdfCredentialRequest* req) {
+    AutoDelete del(req);
+    if (len(req->sealed)) RemoveSettingsCredential(StrL("DecryptionKey"), req->sealed);
+}
+
+static void PdfCredentialFinished(PdfCredentialRequest* req) {
+    int i = PendingPdfCredentialIndex(req->path);
+    bool active = i >= 0 && gPendingPdfCredentials[i].id == req->id;
+    FileState* state = active && gSettings && FileHistoryStates() && !gAppQuitting && !gDontSaveSettings &&
+                               HasPermission(Perm::SavePreferences)
+                           ? FileHistoryFindByPath(req->path)
+                           : nullptr;
+    if (!state || !str::Eq(state->decryptionKey, req->previous)) {
+        if (active) CancelPendingPdfCredential(req->path);
+        // A cancelled or superseded worker created a fresh reference, not a
+        // shared cached one. Remove that unused item off the UI thread.
+        RunAsync(MkFunc0(DiscardPdfCredentialRequest, req), StrL("DiscardPdfCredential"));
+        return;
+    }
+    AutoDelete del(req);
+    if (len(req->sealed) == 0) {
+        // Keep the attempted digest until the user clears/reopens the profile
+        // or the value changes. Autosave must not repeatedly unlock a vault.
+        CredentialSessionOnlyWarning();
+        return;
+    }
+    CancelPendingPdfCredential(req->path);
+    CredentialCacheRemember(CredentialPurposeTemp(StrL("DecryptionKey"), {}), req->value, req->sealed);
+    FreeSecret(&state->decryptionKey);
+    state->decryptionKey = req->sealed;
+    req->sealed = {};
+    ScheduleSaveSettings();
+}
+
+static void PdfCredentialWorker(PdfCredentialRequest* req) {
+    SealSettingsCredential(StrL("DecryptionKey"), req->value, {}, &req->sealed, false);
+    uitask::Post(MkFunc0(PdfCredentialFinished, req), "PdfCredentialFinished");
+}
+#endif
+
+void CancelPdfCredentialWork(Str path) {
+#if !OS_WIN && !OS_WASM
+    if (len(path) > 0) {
+        CancelPendingPdfCredential(path);
+    } else {
+        while (len(gPendingPdfCredentials) > 0) {
+            CancelPendingPdfCredential(gPendingPdfCredentials[0].path);
+        }
+    }
+#else
+    (void)path;
+#endif
+}
+
+void RecordPdfDecryptionKey(FileState* state, Str value) {
+    if (!state) return;
+#if OS_WASM
+    // The browser-hosted edition has its own existing storage model.
+    str::ReplaceWithCopy(&state->decryptionKey, value);
+#else
+    if (len(value) == 0) {
+#if !OS_WIN
+        if (FileHistoryStates() && FileHistoryFindByPath(state->filePath) == state) CancelPendingPdfCredential(state->filePath);
+#endif
+        FreeSecret(&state->decryptionKey);
+        return;
+    }
+    if (!HasPermission(Perm::SavePreferences)) return;
+    if (IsSealedLocalSecret(value)) {
+        str::ReplaceWithCopy(&state->decryptionKey, value);
+        return;
+    }
+    Str sealed = CredentialCacheFind(CredentialPurposeTemp(StrL("DecryptionKey"), {}), value);
+    if (len(sealed) > 0) {
+        FreeSecret(&state->decryptionKey);
+        state->decryptionKey = sealed;
+        return;
+    }
+#if OS_WIN
+    if (!SealSettingsCredential(StrL("DecryptionKey"), value, {}, &sealed)) {
+        CredentialSessionOnlyWarning();
+        return;
+    }
+    FreeSecret(&state->decryptionKey);
+    state->decryptionKey = sealed;
+#else
+    // Display snapshots can be temporary FileStates. Do not start a store
+    // operation from a snapshot that is not part of the actual file history.
+    if (!FileHistoryStates() || FileHistoryFindByPath(state->filePath) != state || gAppQuitting || gDontSaveSettings) return;
+    // Existing legacy credentials are migrated through the explicit migration
+    // path, not by opening a restored tab and prompting to unlock a vault.
+    if (str::Eq(state->decryptionKey, value)) return;
+    PendingPdfCredential pending;
+    pending.path = str::Dup(state->filePath);
+    CredentialCacheDigest(CredentialPurposeTemp(StrL("DecryptionKey"), {}), value, pending.digest);
+    int i = PendingPdfCredentialIndex(state->filePath);
+    if (i >= 0 && memcmp(gPendingPdfCredentials[i].digest, pending.digest, 32) == 0) {
+        str::Free(pending.path);
+        WipeSecret(Str((char*)pending.digest, 32));
+        return;
+    }
+    CancelPendingPdfCredential(state->filePath);
+    pending.id = ++gPdfCredentialReqId;
+    if (!VecAppend(gPendingPdfCredentials, pending)) {
+        str::Free(pending.path);
+        WipeSecret(Str((char*)pending.digest, 32));
+        CredentialSessionOnlyWarning();
+        return;
+    }
+    auto* req = new PdfCredentialRequest();
+    req->path = str::Dup(state->filePath);
+    req->previous = str::Dup(state->decryptionKey);
+    req->value = str::Dup(value);
+    req->id = pending.id;
+    WipeSecret(Str((char*)pending.digest, 32));
+    RunAsync(MkFunc0(PdfCredentialWorker, req), StrL("RememberPdfCredential"));
+#endif
+#endif
+}
+
 // The endpoint context must come from the snapshot being transformed, not
 // the currently selected live account. Otherwise a legacy backup could bind
 // a credential to the wrong service.
@@ -2659,14 +2881,14 @@ bool RemoveSettingsCredential(Str fieldName, Str sealed, Str endpoint) {
 // A single origin must be unambiguous in the raw snapshot. The lenient
 // settings reader can accept duplicate blocks/fields but choosing one of
 // several different provider addresses for a legacy key would be unsafe.
-static bool HasUnambiguousCredentialOrigins(Str data) {
+static bool HasUnambiguousCredentialOrigins(Str data, bool tolerateUnclosed = false) {
     bool unclosed = false;
     SquareTreeNode* root = ParseSquareTree(data, &unclosed);
     defer {
         WipeCredentialContextTree(root);
         delete root;
     };
-    if (!root || unclosed) return false;
+    if (!root || (unclosed && !tolerateUnclosed)) return false;
     int webOrigins = 0;
     int customBlocks = 0;
     for (const auto* i : root->data) {
@@ -2687,8 +2909,8 @@ struct CredentialSnapshotContext {
     Str onlineEndpoint;
     Str customEndpoint;
     bool valid = false;
-    explicit CredentialSnapshotContext(Str data) {
-        if (!HasUnambiguousCredentialOrigins(data)) return;
+    explicit CredentialSnapshotContext(Str data, bool tolerateUnclosed = false) {
+        if (!HasUnambiguousCredentialOrigins(data, tolerateUnclosed)) return;
         Settings* snapshot = NewSettings(data);
         if (!snapshot) return;
         onlineEndpoint = str::Dup(snapshot->onlineServer);
@@ -2717,6 +2939,192 @@ SecretRewriteResult ProtectSettingsSnapshot(Str data, Str* result) {
     CredentialSnapshotContext context(data);
     if (!context.valid) return SecretRewriteResult::Failed;
     return RewriteSettingsSecrets(&gSettingsInfo, data, SealSnapshotValue, &context, result);
+}
+
+// Permit just the previously persisted legacy values during a failed or
+// deferred migration, never a new/changed plaintext credential. An old
+// digest is consumed once, so duplicate values cannot multiply on disk.
+struct LegacyCredentialDigest {
+    u8 bytes[32]{};
+    bool consumed = false;
+};
+
+struct SaveCredentialPolicy {
+    CredentialSnapshotContext* current;
+    CredentialSnapshotContext* previous;
+    Vec<LegacyCredentialDigest> legacy;
+    CredentialSaveOutcome* outcome;
+    bool retainLegacy;
+    bool mayUseVault;
+    ~SaveCredentialPolicy() {
+        for (auto& entry : legacy) WipeSecret(Str((char*)entry.bytes, sizeof(entry.bytes)));
+    }
+};
+
+static bool AddLegacyDigest(SaveCredentialPolicy* policy, Str field, Str value) {
+    if (len(value) == 0 || IsSealedLocalSecret(value)) return true;
+    LegacyCredentialDigest entry;
+    CredentialCacheDigest(CredentialPurposeTemp(field, policy->previous->Endpoint(field)), value, entry.bytes);
+    bool ok = VecAppend(policy->legacy, entry);
+    WipeSecret(Str((char*)entry.bytes, sizeof(entry.bytes)));
+    return ok;
+}
+
+static bool RememberLegacyValue(void* raw, Str field, Str value, Str* replacement) {
+    auto* policy = (SaveCredentialPolicy*)raw;
+    if (!AddLegacyDigest(policy, field, value)) return false;
+    *replacement = str::Dup(value);
+    return len(*replacement) == len(value);
+}
+
+// A damaged old primary may still contain valid values read by the tolerant
+// settings parser. Preserve those exact legacy values on a failed migration;
+// do not create new plaintext backup copies of that damaged file.
+static bool CollectLegacyFromDamagedSnapshot(SaveCredentialPolicy* policy, Str previous) {
+    for (auto& entry : policy->legacy) WipeSecret(Str((char*)entry.bytes, sizeof(entry.bytes)));
+    VecReset(policy->legacy);
+    Settings* cfg = NewSettings(previous);
+    if (!cfg) return false;
+    defer { DeleteSettings(cfg); };
+    if (!AddLegacyDigest(policy, StrL("OnlineApiKey"), cfg->onlineApiKey) ||
+        !AddLegacyDigest(policy, StrL("ApiKey"), cfg->customAI.apiKey)) return false;
+    for (Str value : *cfg->defaultPasswords) {
+        if (!AddLegacyDigest(policy, StrL("DefaultPasswords"), value)) return false;
+    }
+    for (FileState* fs : *cfg->fileStates) {
+        if (!AddLegacyDigest(policy, StrL("DecryptionKey"), fs->decryptionKey)) return false;
+    }
+    return true;
+}
+
+static bool ConsumeLegacyValue(SaveCredentialPolicy* policy, Str purpose, Str value) {
+    u8 digest[32];
+    CredentialCacheDigest(purpose, value, digest);
+    defer { WipeSecret(Str((char*)digest, sizeof(digest))); };
+    for (auto& entry : policy->legacy) {
+        if (!entry.consumed && memcmp(entry.bytes, digest, sizeof(digest)) == 0) {
+            entry.consumed = true;
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool SaveCredentialValue(void* raw, Str field, Str value, Str* replacement) {
+    auto* policy = (SaveCredentialPolicy*)raw;
+    if (IsSealedLocalSecret(value)) {
+        *replacement = str::Dup(value);
+        return len(*replacement) == len(value);
+    }
+    Str endpoint = policy->current->Endpoint(field);
+    TempStr purpose = CredentialPurposeTemp(field, endpoint);
+    // POSIX never calls a vault from this synchronous disk-write path. The
+    // cache contains only previously verified envelopes prepared by workers.
+    *replacement = CredentialCacheFind(purpose, value);
+    if (len(*replacement) > 0) return true;
+    if (policy->mayUseVault && SealSettingsCredential(field, value, endpoint, replacement)) return true;
+    if (!policy->retainLegacy) return false;
+    if (ConsumeLegacyValue(policy, purpose, value)) {
+        policy->outcome->legacyRetained = true;
+        *replacement = str::Dup(value);
+        return len(*replacement) == len(value);
+    }
+    // The attempted new value remains in live settings or the open document,
+    // not in a newly written plaintext file. Report this to the user.
+    policy->outcome->sessionOnly = true;
+    *replacement = {};
+    return true;
+}
+
+static bool PrepareCredentialSaveBytes(Str* bytes, Str previous, bool retainLegacy, bool mayUseVault,
+                                       CredentialSaveOutcome& outcome) {
+    outcome = {};
+    CredentialSnapshotContext current(*bytes);
+    if (!current.valid) return false;
+    CredentialSnapshotContext old(previous, true);
+    SaveCredentialPolicy policy{&current, &old, Vec<LegacyCredentialDigest>(), &outcome, retainLegacy, mayUseVault};
+    if (retainLegacy && len(previous) > 0 && old.valid) {
+        Str unused;
+        auto scanned = RewriteSettingsSecrets(&gSettingsInfo, previous, RememberLegacyValue, &policy, &unused);
+        FreeSecret(&unused);
+        if (scanned == SecretRewriteResult::Failed && !CollectLegacyFromDamagedSnapshot(&policy, previous)) return false;
+    }
+    Str result;
+    auto rewritten = RewriteSettingsSecrets(&gSettingsInfo, *bytes, SaveCredentialValue, &policy, &result);
+    if (rewritten == SecretRewriteResult::Failed) return false;
+    if (rewritten == SecretRewriteResult::Rewritten) {
+        FreeSecret(bytes);
+        *bytes = result;
+    }
+    return true;
+}
+
+static bool CredentialSaveBoundaryUnitTest() {
+    // No OS vault calls in this deterministic failure-path test. A previously
+    // stored legacy key may survive, but a newly entered value cannot be saved.
+    constexpr Str old = StrL("OnlineServer = http://127.0.0.1:9332\nOnlineApiKey = synthetic-legacy-for-save\n");
+    Str bytes = str::Dup(StrL("OnlineServer = http://127.0.0.1:9332\nOnlineApiKey = synthetic-legacy-for-save\n"
+                              "DefaultPasswords = synthetic-new-unprotected\n"
+                              "FileStates [\n [\n FilePath = C:/test/synthetic.pdf\n PageNo = 42\n ]\n]\n"));
+    defer { FreeSecret(&bytes); };
+    CredentialSaveOutcome outcome;
+    if (!PrepareCredentialSaveBytes(&bytes, old, true, false, outcome) || !outcome.legacyRetained ||
+        !outcome.sessionOnly || str::Contains(bytes, StrL("synthetic-new-unprotected")) ||
+        !str::Contains(bytes, StrL("synthetic-legacy-for-save"))) return false;
+    Settings* cfg = NewSettings(bytes);
+    if (!cfg) return false;
+    defer { DeleteSettings(cfg); };
+    if (len(*cfg->fileStates) != 1 || !str::Eq((*cfg->fileStates)[0]->pageNo, StrL("42"))) return false;
+
+    // If the old settings were cut off after the credential, preserve that
+    // exact existing value when writing the new non-secret session state.
+    Str repaired = str::Dup(old);
+    defer { FreeSecret(&repaired); };
+    constexpr Str truncated = StrL("OnlineServer = http://127.0.0.1:9332\n"
+                                    "OnlineApiKey = synthetic-legacy-for-save\nFileStates [\n");
+    if (!PrepareCredentialSaveBytes(&repaired, truncated, true, false, outcome) || !outcome.legacyRetained ||
+        outcome.sessionOnly || !str::Eq(repaired, old)) return false;
+
+    // A backup cannot introduce a second copy of the deferred legacy secret.
+    Str copy = str::Dup(old);
+    defer { FreeSecret(&copy); };
+    if (PrepareCredentialSaveBytes(&copy, {}, false, false, outcome) || !str::Eq(copy, old)) return false;
+
+    // The same old plaintext does not count as the same credential if its
+    // intended recipient has changed. No new cleartext may be written.
+    Str moved = str::Dup(StrL("OnlineServer = http://localhost:9332\nOnlineApiKey = synthetic-legacy-for-save\n"));
+    defer { FreeSecret(&moved); };
+    if (!PrepareCredentialSaveBytes(&moved, old, true, false, outcome) || outcome.legacyRetained ||
+        !outcome.sessionOnly || str::Contains(moved, StrL("synthetic-legacy-for-save"))) return false;
+
+    // Unknown envelopes must not be interpreted as plaintext or destroyed.
+    constexpr Str unknown = StrL("OnlineApiKey = @local-secret:v99:future-format\n");
+    Str future = str::Dup(unknown);
+    defer { FreeSecret(&future); };
+    if (!PrepareCredentialSaveBytes(&future, {}, false, false, outcome) || !str::Eq(future, unknown) ||
+        outcome.legacyRetained || outcome.sessionOnly) return false;
+
+    if (!OS_WIN && !getenv("STEADFAST_TEST_NATIVE_SECRETS")) return true;
+    // Real OS storage is exercised only in the isolated native test environment.
+    Str sealed;
+    constexpr Str canary = StrL("synthetic-native-save-boundary");
+    constexpr Str endpoint = StrL("http://127.0.0.1:9332");
+    if (!SealSettingsCredential(StrL("OnlineApiKey"), canary, endpoint, &sealed)) return false;
+    defer {
+        RemoveSettingsCredential(StrL("OnlineApiKey"), sealed, endpoint);
+        FreeSecret(&sealed);
+    };
+    Str native = str::Dup(fmt("OnlineServer = %s\nOnlineApiKey = %s\n", endpoint, canary));
+    defer { FreeSecret(&native); };
+    if (!PrepareCredentialSaveBytes(&native, {}, false, false, outcome) || str::Contains(native, canary) ||
+        outcome.legacyRetained || outcome.sessionOnly) return false;
+    Settings* cfgNative = NewSettings(native);
+    if (!cfgNative) return false;
+    defer { DeleteSettings(cfgNative); };
+    if (!str::Eq(cfgNative->onlineApiKey, sealed)) return false;
+    Str revealed = ReadSettingsCredential(StrL("OnlineApiKey"), cfgNative->onlineApiKey, endpoint);
+    defer { FreeSecret(&revealed); };
+    return str::Eq(revealed, canary);
 }
 
 Settings* NewSettings(Str data) {

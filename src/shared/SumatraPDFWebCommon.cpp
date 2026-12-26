@@ -448,6 +448,9 @@ static void VerifyThread(OnlineVerifyReq* req) {
         res->token = str::Dup(req->token);
     }
     if (!IsOnlineApiKey(res->token)) {
+        // Fixed diagnostic only: never write the token, origin or native
+        // envelope to a log, including when a protected key cannot be opened.
+        logf("Saved Web credential could not be unlocked for the configured origin\n");
         res->message = str::Dup(Tr("The saved credential could not be unlocked."));
         uitask::Post(MkFunc0(VerifyDone, res), "OnlineKeyVerified");
         return;

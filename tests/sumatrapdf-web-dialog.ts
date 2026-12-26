@@ -5,6 +5,7 @@
 // Run: bun tests/sumatrapdf-web-dialog.ts [--no-build] [-ng]   (or via tests/run-almost-all.ts)
 
 import { join } from "node:path";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { ControlCommand } from "./control.ts";
 import { ROOT, USE_NG, cmdId, runStandalone, SLOW_BUILD_FACTOR, writeAppdata } from "./util.ts";
 import {
@@ -161,6 +162,34 @@ export async function testit(): Promise<void> {
     } finally {
       restarted.client.close();
       await killAndWait(restarted.proc);
+    }
+
+    // Both origins are intentionally allowed test endpoints. A previously
+    // usable protected credential must not be sent when just its configured
+    // recipient changes. The worker's fixed diagnostic confirms it tried to
+    // open the saved credential instead of merely waiting for a network error.
+    const settingsPath = join(appdata, "SumatraPDF-settings.txt");
+    const saved = readFileSync(settingsPath, "utf8");
+    if (saved.includes(kKey) || !/^OnlineApiKey = @local-secret:v1:dpapi:/m.test(saved)) {
+      throw new Error("sumatrapdf-web-dialog: saved credential is not protected");
+    }
+    const changed = saved.replace(`OnlineServer = http://127.0.0.1:${kPort}`, `OnlineServer = http://localhost:${kPort}`);
+    if (changed === saved) throw new Error("sumatrapdf-web-dialog: could not change test origin");
+    writeFileSync(settingsPath, changed);
+    const logPath = join(appdata, "wrong-origin.log");
+    auths.length = 0;
+    const wrongOrigin = await launchControlled(["-appdata", appdata, "-log-to-file", logPath], { saveSettings: true });
+    try {
+      const dlg = await openWebDialog(wrongOrigin.client, wrongOrigin.proc.pid!);
+      await connectWebDialog(wrongOrigin.client, dlg);
+      await waitFor("saved key was not rejected at the changed origin", () => existsSync(logPath) &&
+        readFileSync(logPath, "utf8").includes("Saved Web credential could not be unlocked for the configured origin"));
+      if (auths.length) throw new Error("Credential was sent to a different configured origin");
+      if (readFileSync(logPath, "utf8").includes(kKey)) throw new Error("Plaintext credential appeared in the log");
+      console.log("sumatrapdf-web-dialog: protected key was rejected at the changed origin before any request");
+    } finally {
+      wrongOrigin.client.close();
+      await killAndWait(wrongOrigin.proc);
     }
   } finally {
     server.stop(true);

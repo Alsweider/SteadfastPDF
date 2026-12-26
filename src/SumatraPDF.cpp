@@ -2605,7 +2605,7 @@ static void FinishReloadDocument(MainWindow* win, WindowTab* tab, DocController*
         if (decryptionKey) {
             FileState* fs2 = FileHistoryFindByPath(fs->filePath);
             if (fs2 && !str::Eq(fs2->decryptionKey, decryptionKey)) {
-                str::ReplaceWithCopy(&fs2->decryptionKey, decryptionKey);
+                RecordPdfDecryptionKey(fs2, decryptionKey);
             }
         }
     }

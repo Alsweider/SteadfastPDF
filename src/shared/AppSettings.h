@@ -122,6 +122,10 @@ void DeleteFavorite(Favorite* fav);
 Str ReadSettingsCredential(Str fieldName, Str value, Str endpoint = {});
 bool SealSettingsCredential(Str fieldName, Str value, Str endpoint, Str* sealed, bool reuse = true);
 bool RemoveSettingsCredential(Str fieldName, Str sealed, Str endpoint = {});
+// UI-thread entry for remembered PDF keys. Only protected references are
+// assigned to file history. A slow native store is used on a worker.
+void RecordPdfDecryptionKey(FileState* state, Str value);
+void CancelPdfCredentialWork(Str path = {});
 // Prepare a complete snapshot without changing live window/session state.
 // No output on failure. May call native vaults; use a worker on POSIX.
 enum class SecretRewriteResult;
