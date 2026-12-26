@@ -547,8 +547,8 @@ bool OptionalFeatureCommandAllowed(int cmdId) {
 
 /* Caller needs to CleanUpSettings() */
 void ApplySettingsToOpenWindows() {
-    bool ai = gSettings && gSettings->enableAI;
-    bool onlineTranslation = gSettings && gSettings->enableOnlineTranslation;
+    bool ai = gSettings && gSettings->enableAI && HasPermission(Perm::InternetAccess);
+    bool onlineTranslation = gSettings && gSettings->enableOnlineTranslation && HasPermission(Perm::InternetAccess);
     bool aiChanged = ai != SettingsAIEnabled();
     bool optionalFeaturesChanged = aiChanged || onlineTranslation != SettingsOnlineTranslationEnabled();
     if (aiChanged) AtomicIntInc(&gAIPolicyGeneration);
@@ -666,6 +666,58 @@ static void SyncSettingsForSerialize() {
 // If saving a recovery copy fails, retry before rotating the ordinary
 // backup. Never block saving current settings because a backup failed.
 static bool gSettingsBackupNeedsProtection = false;
+
+static bool gOfflinePolicyFirstLoad = false;
+
+#if !OS_WASM
+enum class OfflinePref : u8 {
+    Missing,
+    Disabled,
+    Enabled,
+    Damaged
+};
+
+static OfflinePref ReadOfflinePref(Str path) {
+    if (!file::Exists(path)) return OfflinePref::Missing;
+    TempStr data = file::ReadFileWithArena(path, GetTempArena());
+    // Portable installations may deliberately start with an empty settings
+    // file. Treat this as an unset choice, still checking for an offline backup.
+    if (len(data) == 0) return file::GetSize(path) == 0 ? OfflinePref::Missing : OfflinePref::Damaged;
+    if (str::IsEmptyOrWhiteSpace(data)) return OfflinePref::Missing;
+    bool unclosed = false;
+    SquareTreeNode* root = ParseSquareTree(data, &unclosed);
+    AutoDelete del(root);
+    if (!root || unclosed) return OfflinePref::Damaged;
+    if (len(root->data) == 0) return OfflinePref::Missing;
+    Str val = root->GetValue(StrL("OfflineMode"));
+    if (str::IsNull(val)) return OfflinePref::Missing;
+    // Match the settings parser's supported boolean spellings.
+    bool enabled = (str::StartsWithI(val, StrL("true")) && (len(val) <= 4 || str::IsWs(val.s[4]))) ||
+                   (str::StartsWithI(val, StrL("yes")) && (len(val) <= 3 || str::IsWs(val.s[3]))) || ParseInt(val) != 0;
+    if (enabled) return OfflinePref::Enabled;
+    if (str::EqI(val, StrL("false")) || str::EqI(val, StrL("no")) || str::Eq(val, StrL("0")))
+        return OfflinePref::Disabled;
+    return OfflinePref::Damaged;
+}
+#endif
+
+void InitializeOfflineModeFromPrefs() {
+#if !OS_WASM
+    TempStr path = GetSettingsPathTemp();
+    OfflinePref primary = ReadOfflinePref(path);
+    bool offline = primary == OfflinePref::Enabled || primary == OfflinePref::Damaged;
+    // A valid explicit choice wins. If the setting is absent, a recovered or
+    // older profile must not silently undo an offline choice from a backup.
+    if (primary == OfflinePref::Missing) {
+        OfflinePref backup = ReadOfflinePref(str::JoinTemp(path, StrL(".bak")));
+        OfflinePref recovery = ReadOfflinePref(str::JoinTemp(path, StrL(".bak.recovery")));
+        offline = backup == OfflinePref::Enabled || backup == OfflinePref::Damaged ||
+                  recovery == OfflinePref::Enabled || recovery == OfflinePref::Damaged;
+    }
+    SetProcessOfflineMode(offline);
+    gOfflinePolicyFirstLoad = true;
+#endif
+}
 
 static bool SettingsBytesHaveClosedBlocks(Str data) {
     bool unclosed = false;
@@ -1205,6 +1257,13 @@ bool LoadSettings() {
         settingsMigrated = MigrateDocumentColorsFollowThemeSetting(prefsData);
         settingsMigrated |= MigrateLegacyMouseModeSetting(prefsData);
         settingsMigrated |= MigrateAIOptInSettings(prefsData);
+        if (gOfflinePolicyFirstLoad) {
+            gOfflinePolicyFirstLoad = false;
+            if (ProcessOfflineMode() && !gprefs->offlineMode) {
+                gprefs->offlineMode = true;
+                settingsMigrated = true;
+            }
+        }
         settingsMigrated |= MigrateToolbarSettings(prefsData);
         settingsMigrated |= MigrateLegacyFileTime(&gSettings->timeOfLastUpdateCheck);
         RememberLastSavedPrefs(prefsData);
@@ -2019,7 +2078,9 @@ static bool FindSettingInStruct(const StructInfo* info, u8* base, Str prefix, St
 bool* FindSettingsBoolSetting(Str name) {
     // These permissions are intentionally granted in Settings, not via a
     // generic boolean toggle command or shortcut.
-    if (str::EqI(name, StrL("EnableAI")) || str::EqI(name, StrL("EnableOnlineTranslation"))) return nullptr;
+    if (str::EqI(name, StrL("EnableAI")) || str::EqI(name, StrL("EnableOnlineTranslation")) ||
+        str::EqI(name, StrL("OfflineMode")))
+        return nullptr;
     if (!gSettings || len(name) == 0) {
         return nullptr;
     }

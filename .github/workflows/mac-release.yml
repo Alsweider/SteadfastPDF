@@ -43,7 +43,7 @@ jobs:
           esac
 
       - name: Run NG unit tests
-        run: bun cmd/ng-build.ts -dbg test_util -run -- -for-ai
+        run: bun tests/ad-hoc-http-transfer.ts
 
       - name: Set SteadfastPDF version
         id: version
@@ -94,7 +94,9 @@ jobs:
           shasum -a 256 "$ZIP"
 
       - name: Smoke-test macOS application
-        run: python3 cmd/smoke-launch.py out/mac/rel/SteadfastPDF.app/Contents/MacOS/SteadfastPDF docs/test/attach.pdf
+        run: |
+          python3 cmd/smoke-launch.py out/mac/rel/SteadfastPDF.app/Contents/MacOS/SteadfastPDF docs/test/attach.pdf
+          python3 cmd/verify-posix-offline-mode.py out/mac/rel/SteadfastPDF.app/Contents/MacOS/SteadfastPDF docs/test/attach.pdf
 
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

@@ -35,37 +35,37 @@ static HttpRsp* NewHttpRsp(Str url) {
 
 HttpRsp* HttpGet(Str url, i64 maxBytes) {
     HttpRsp* rsp = NewHttpRsp(url);
-    rsp->ok = HttpGetInto(url, rsp, maxBytes);
+    rsp->ok = ProcessHttpAllowed() && HttpGetInto(url, rsp, maxBytes);
     return rsp;
 }
 
 HttpRsp* HttpPostUrl(Str url, Str contentType, Str extraHeaders, Str body) {
     HttpRsp* rsp = NewHttpRsp(url);
-    rsp->ok = HttpPostUrlInto(url, contentType, extraHeaders, body, rsp);
+    rsp->ok = ProcessHttpAllowed() && HttpPostUrlInto(url, contentType, extraHeaders, body, rsp);
     return rsp;
 }
 
 HttpRsp* HttpGetWithHeaders(Str url, Str extraHeaders) {
     HttpRsp* rsp = NewHttpRsp(url);
-    rsp->ok = HttpGetWithHeadersInto(url, extraHeaders, rsp);
+    rsp->ok = ProcessHttpAllowed() && HttpGetWithHeadersInto(url, extraHeaders, rsp);
     return rsp;
 }
 
 HttpRsp* HttpDeleteWithHeaders(Str url, Str extraHeaders) {
     HttpRsp* rsp = NewHttpRsp(url);
-    rsp->ok = HttpDeleteWithHeadersInto(url, extraHeaders, rsp);
+    rsp->ok = ProcessHttpAllowed() && HttpDeleteWithHeadersInto(url, extraHeaders, rsp);
     return rsp;
 }
 
 HttpRsp* HttpPostUrlNoRedirect(Str url, Str contentType, Str extraHeaders, Str body, HttpPostTarget target) {
     HttpRsp* rsp = NewHttpRsp(url);
-    rsp->ok = HttpPostUrlNoRedirectInto(url, contentType, extraHeaders, body, rsp, target);
+    rsp->ok = ProcessHttpAllowed() && HttpPostUrlNoRedirectInto(url, contentType, extraHeaders, body, rsp, target);
     return rsp;
 }
 
 HttpRsp* HttpDownloadWithHeaders(Str url, Str extraHeaders, Str destPath) {
     HttpRsp* rsp = NewHttpRsp(url);
-    rsp->ok = HttpDownloadWithHeadersInto(url, extraHeaders, destPath, rsp);
+    rsp->ok = ProcessHttpAllowed() && HttpDownloadWithHeadersInto(url, extraHeaders, destPath, rsp);
     return rsp;
 }
 
@@ -844,6 +844,7 @@ bool HttpGetInto(Str url, HttpRsp* rspOut, i64 maxBytes) {
 
 // Download content of a url to a file; maxSize < 0: no limit
 bool HttpGetToFile(Str url, Str destFilePath, const Func1<HttpProgress*>& cbProgress, i64 maxSize, AtomicBool* cancel) {
+    if (!ProcessHttpAllowed()) return false;
     HttpRsp rsp;
     i64 maxBytes = maxSize < 0 ? INT64_MAX : maxSize;
     return DownloadToFile("HttpGetToFile", url, Str(), destFilePath, &rsp, HttpTarget::AnyUrl, maxBytes, &cbProgress,
@@ -893,6 +894,7 @@ static bool WaitStream(AsyncStreamReq* r, HANDLE cancelEvent, DWORD want) {
 }
 
 bool HttpPostStream(Str url, Str headers, Str body, const HttpStreamCallbacks& callbacks, HttpStreamCancel& cancel) {
+    if (!ProcessHttpAllowed()) return false;
     HANDLE cancelEvent = (HANDLE)cancel.event;
     if (!cancelEvent || cancel.IsCanceled()) return false;
     URL_COMPONENTS parts{};

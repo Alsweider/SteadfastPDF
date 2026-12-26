@@ -13,6 +13,45 @@
 #endif
 #endif
 
+static AtomicBool gProcessOffline = false;
+static AtomicBool gProcessHttpDenied = false;
+
+void SetProcessOfflineMode(bool offline) {
+    AtomicBoolSet(&gProcessOffline, offline);
+}
+bool ProcessOfflineMode() {
+    return AtomicBoolGet(&gProcessOffline);
+}
+void SetProcessHttpAllowed(bool allowed) {
+    AtomicBoolSet(&gProcessHttpDenied, !allowed);
+}
+bool ProcessHttpAllowed() {
+    return !ProcessOfflineMode() && !AtomicBoolGet(&gProcessHttpDenied);
+}
+
+bool IsExternalUri(Str value) {
+    while (len(value) > 0 && str::IsWs(value.s[0])) {
+        value.s++;
+        value.len--;
+    }
+    auto alpha = [](char c) { return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'); };
+    if (len(value) < 2 || !alpha(value.s[0])) {
+        return false;
+    }
+    for (int i = 1; i < len(value); i++) {
+        char c = value.s[i];
+        if (c == ':') {
+#if OS_WIN
+            // Drive-relative and absolute local Windows paths are not URIs.
+            if (i == 1) return false;
+#endif
+            return true;
+        }
+        if (!alpha(c) && !(c >= '0' && c <= '9') && c != '+' && c != '-' && c != '.') return false;
+    }
+    return false;
+}
+
 // if > 1 we won't crash when memory allocation fails
 AtomicInt gAllowAllocFailure = 0;
 

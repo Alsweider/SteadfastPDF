@@ -153,7 +153,7 @@ static void ShellOpenArgs(Str path, StrVec& args) {
 }
 
 bool LaunchFileShell(Str path, Str, Str, bool) {
-    if (len(path) == 0 || ExternalLaunchBlocked(path)) {
+    if (len(path) == 0 || (ProcessOfflineMode() && IsExternalUri(path)) || ExternalLaunchBlocked(path)) {
         return false;
     }
     StrVec args;
@@ -180,7 +180,7 @@ bool LaunchProgram(Str exe, Str cmdLine) {
 }
 
 bool LaunchBrowser(Str url) {
-    if (len(url) == 0 || ExternalLaunchBlocked(url)) {
+    if (ProcessOfflineMode() || len(url) == 0 || ExternalLaunchBlocked(url)) {
         return false;
     }
     StrVec args;

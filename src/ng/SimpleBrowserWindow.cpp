@@ -35,6 +35,7 @@ struct SimpleBrowserCb : BrowserViewCallback {
 
     SimpleBrowserResourceProvider provider;
 
+    Str LocalDocumentCsp() const override { return ProcessOfflineMode() ? OfflineManualContentPolicy() : Str{}; }
     bool OnBeforeNavigate(Str url, bool newWindow) override;
     void OnDocumentComplete(Str url) override;
     Str GetDataForUrl(Str path) override { return provider.getData ? provider.getData(provider.ctx, path) : Str(); }

@@ -246,3 +246,13 @@ test("certificate status network consent is translated in all offline locales", 
   expect(entries.get(label)?.get("de")).toBe("Zertifikatsstatus online prüfen...");
   expect(entries.get(consent)?.get("de")).toContain("IP-Adresse");
 });
+
+test("offline mode clearly labels the restart requirement in all offline locales", async () => {
+  const { entries } = readCatalog(await Bun.file(new URL("../../translations/catalog.txt", import.meta.url)).text());
+  const rows = entries.get("Offline mode (after restart)");
+  for (const [locale] of gLangs) {
+    if (locale === "en") continue;
+    expect(rows?.get(locale), locale).toBeTruthy();
+  }
+  expect(rows?.get("de")).toBe("Offline-Modus (nach Neustart)");
+});

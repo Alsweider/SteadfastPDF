@@ -71,6 +71,7 @@ struct SettingsWnd : WindowBase {
     Checkbox* chkUseTabs = nullptr;
     Checkbox* chkCheckUpdates = nullptr;
     Checkbox* chkRememberOpened = nullptr;
+    Checkbox* chkOfflineMode = nullptr;
     Checkbox* chkEnableAI = nullptr;
     Checkbox* chkEnableOnlineTranslation = nullptr;
 
@@ -221,6 +222,9 @@ void SettingsWnd::OnOk(VirtMouseEvent*) {
     if (chkRememberOpened) {
         gSettings->rememberOpenedFiles = chkRememberOpened->IsChecked();
     }
+    if (chkOfflineMode) {
+        gSettings->offlineMode = chkOfflineMode->IsChecked();
+    }
     if (chkEnableAI) {
         gSettings->enableAI = chkEnableAI->IsChecked();
     }
@@ -349,6 +353,9 @@ bool SettingsWnd::Create(MainWindow* mainWin) {
         NewDlgCheckbox(hwnd, Tr("Remember &opened files"), fontText, sett && gSettings->rememberOpenedFiles);
     chkRememberOpened->onStateChanged = MkMethod0<SettingsWnd, &SettingsWnd::OnRememberOpenedChanged>(this);
     addCheck(advanced, chkRememberOpened);
+    chkOfflineMode = NewDlgCheckbox(hwnd, Tr("Offline mode (after restart)"), fontText, sett && gSettings->offlineMode);
+    chkOfflineMode->SetIsEnabled(HasPermission(Perm::SavePreferences));
+    addCheck(advanced, chkOfflineMode);
     chkEnableAI = NewDlgCheckbox(hwnd, Tr("Enable AI features"), fontText, sett && gSettings->enableAI);
     chkEnableAI->SetIsEnabled(HasPermission(Perm::AIChat | Perm::InternetAccess | Perm::DiskAccess));
     addCheck(advanced, chkEnableAI);

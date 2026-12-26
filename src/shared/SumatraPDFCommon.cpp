@@ -190,6 +190,9 @@ void SetCurrentLang(Str langCode) {
 }
 
 void InitializePolicies(bool restrict) {
+    defer {
+        SetProcessHttpAllowed(HasPermission(Perm::InternetAccess));
+    };
     // default configuration should be to restrict everything
     ReportIf(gPolicyRestrictions != Perm::All);
     ReportIf(len(gAllowedLinkProtocols) != 0 || len(gAllowedFileTypes) != 0);
@@ -251,10 +254,13 @@ void InitializePolicies(bool restrict) {
 
 void RestrictPolicies(Perm revokePermission) {
     gPolicyRestrictions = (gPolicyRestrictions | Perm::RestrictedUse) & ~revokePermission;
+    SetProcessHttpAllowed(HasPermission(Perm::InternetAccess));
 }
 
 bool HasPermission(Perm permission) {
-    return (permission & gPolicyRestrictions) == permission;
+    Perm effective = gPolicyRestrictions;
+    if (ProcessOfflineMode()) effective = effective & ~Perm::InternetAccess;
+    return (permission & effective) == permission;
 }
 
 bool CanAccessDisk() {

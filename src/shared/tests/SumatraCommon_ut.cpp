@@ -986,6 +986,63 @@ static void HttpStreamTest(Str base) {
     }
 }
 
+// All HTTP entry points are blocked before transport, including streamed POST
+// and downloads that otherwise could touch the destination. The local server
+// separately asserts that the probe endpoint received no request at all.
+static void OfflineHttpGateTest(Str base, Str auth) {
+    utassert(!ProcessOfflineMode() && ProcessHttpAllowed());
+    utassert(IsExternalUri(StrL(" https://127.0.0.1/")));
+    utassert(IsExternalUri(StrL("mailto:local-test@example.invalid")));
+    utassert(IsExternalUri(StrL("file://example.invalid/path")));
+    utassert(!IsExternalUri(StrL("/tmp/document.pdf")));
+#if OS_WIN
+    utassert(!IsExternalUri(StrL("C:\\Test\\document.pdf")));
+#endif
+    SetProcessOfflineMode(true);
+    defer {
+        SetProcessOfflineMode(false);
+        SetProcessHttpAllowed(true);
+    };
+    utassert(!ProcessHttpAllowed());
+    Str url = fmt("%s/offline-probe", base);
+    constexpr Str kBody = StrL("local synthetic test");
+    constexpr Str kType = StrL("text/plain");
+    TempStr dest = GetTempFilePathTemp(StrL("offline-http-"));
+    utassert(file::WriteFile(dest, kBody));
+    defer {
+        file::Delete(dest);
+    };
+    HttpRsp* rsps[] = {HttpGet(url),
+                       HttpPostUrl(url, kType, auth, kBody),
+                       HttpGetWithHeaders(url, auth),
+                       HttpDeleteWithHeaders(url, auth),
+                       HttpPostUrlNoRedirect(url, kType, auth, kBody),
+                       HttpDownloadWithHeaders(url, auth, dest)};
+    for (HttpRsp* rsp : rsps) {
+        utassert(!rsp->ok && rsp->error != 0 && rsp->httpStatusCode == (DWORD)-1);
+        delete rsp;
+    }
+    int calls = 0;
+    utassert(!HttpGetToFile(url, dest, MkFunc1(CountProgress, &calls)) && calls == 0);
+    TempStr data = file::ReadFileWithArena(dest, GetTempArena());
+    utassert(str::Eq(data, kBody));
+    utassert(!file::Exists(str::JoinTemp(dest, StrL(".part"))));
+    TestStreamReply reply;
+    HttpStreamCancel cancel;
+    utassert(!HttpPostStream(url, auth, kBody, reply.Callbacks(), cancel));
+    utassert(reply.statusCalls == 0 && reply.dataCalls == 0);
+    SetProcessOfflineMode(false);
+    SetProcessHttpAllowed(false);
+    HttpRsp* denied = HttpGet(url);
+    AutoDelete del(denied);
+    utassert(!denied->ok);
+    SetProcessHttpAllowed(true);
+    utassert(ProcessHttpAllowed());
+    HttpRsp* positive = HttpGet(fmt("%s/public", base));
+    AutoDelete delPositive(positive);
+    utassert(positive->ok && len(positive->data) == 100000);
+}
+
 // Run by tests/ad-hoc-http-transfer.ts, which serves 127.0.0.1:9332 and sets
 // SUMATRA_TEST_HTTP_SERVER; otherwise there is nothing to talk to.
 void HttpTransferTest() {
@@ -1089,6 +1146,7 @@ void HttpTransferTest() {
     file::Delete(dest);
     HttpStreamTest(kBase);
     HttpGetTest(kBase);
+    OfflineHttpGateTest(kBase, kAuth);
 }
 
 // a 2x2 RGBA PNG

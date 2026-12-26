@@ -325,6 +325,15 @@ struct Str {
     bool operator!() const = delete;
 };
 
+// The optional process-wide reader offline policy is set before startup work.
+// HTTP permission additionally respects administrator restrictions. Neither is
+// an OS firewall, and neither modifies the saved individual feature preferences.
+void SetProcessOfflineMode(bool offline);
+bool ProcessOfflineMode();
+void SetProcessHttpAllowed(bool allowed);
+bool ProcessHttpAllowed();
+bool IsExternalUri(Str value);
+
 // exists just to mark the intent, needed by both Str.h and TempAllocator.h
 using TempStr = Str;
 

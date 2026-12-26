@@ -154,6 +154,7 @@ bool HttpGetInto(Str urlA, HttpRsp* rspOut, i64 maxBytes) {
 
 bool HttpGetToFile(Str urlA, Str destFilePath, const Func1<HttpProgress*>& cbProgress, i64 maxSize,
                    AtomicBool* cancel) {
+    if (!ProcessHttpAllowed()) return false;
     logf("HttpGetToFile: url: '%s', file: '%s'\n", urlA, destFilePath);
     TempStr partPath = str::JoinTemp(destFilePath, StrL(".part"));
     FILE* file = fopen(CStrTemp(partPath), "wb");
@@ -649,7 +650,7 @@ static int CancelStream(void* context, curl_off_t, curl_off_t, curl_off_t, curl_
 }
 
 bool HttpPostStream(Str url, Str headers, Str body, const HttpStreamCallbacks& callbacks, HttpStreamCancel& cancel) {
-    if (cancel.IsCanceled()) return false;
+    if (!ProcessHttpAllowed() || cancel.IsCanceled()) return false;
     CURL* curl = curl_easy_init();
     if (!curl) return false;
     SetCurlDefaults(curl, url);

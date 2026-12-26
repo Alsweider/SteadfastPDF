@@ -12,6 +12,7 @@
 #include "gui/Gfx.h"
 #include "gui/VirtCtrl.h"
 #include "gui/win/WebView.h"
+#include "gui/BrowserView.h"
 
 #include "Settings.h"
 #include "EngineBase.h"
@@ -221,6 +222,7 @@ HWND SimpleBrowserWindow::Create(const SimpleBrowserCreateArgs& args) {
         }
         webView->dataDir = str::Dup(dataDir);
         webView->resourceProvider = args.resourceProvider;
+        if (ProcessOfflineMode()) webView->localDocumentCsp = OfflineManualContentPolicy();
         wstr::Free(webView->resourceUriPrefix);
         webView->resourceUriPrefix = wstr::Dup(args.resourceUriPrefix);
         // Match the composition surface to the page background so a resize

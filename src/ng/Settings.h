@@ -1394,6 +1394,9 @@ struct Settings {
     // if true, create an atomic .bak backup of the settings file before
     // saving changes
     bool createSettingsBackup;
+    // block application network requests and browser links after
+    // restarting; retain other preferences
+    bool offlineMode;
     // explicitly enable AI chat and AI selection translation; disabled by
     // default
     bool enableAI;

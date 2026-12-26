@@ -414,6 +414,7 @@ LoadArgs* LoadArgs::CloneForAsync() {
 // lets the shell open a URI for any supported scheme in
 // the appropriate application (web browser, mail client, etc.)
 bool SumatraLaunchBrowser(Str url) {
+    if (ProcessOfflineMode()) return false;
     if (gPluginMode) {
         // pass the URI back to the browser
         ReportIf(len(gWindows) == 0);
@@ -676,6 +677,7 @@ constexpr int kBtnIdDownloadCaj2pdf = 100;
 
 // runs on the load thread, like the password dialog
 bool HwndPasswordUI::ConfirmCaj2pdfDownload() {
+    if (!HasPermission(Perm::InternetAccess)) return false;
     if (gSettings->noCaj2pdfConverterDownload || IsStressTesting() || !hwnd || !IsWindow(hwnd)) {
         return false;
     }
@@ -9705,6 +9707,7 @@ constexpr const char* kSelectionPositionStr = "${selectionposition}";
 // https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes
 
 static void LaunchBrowserWithSelection(WindowTab* tab, Str urlPattern) {
+    if (ProcessOfflineMode()) return;
     if (!tab || !HasPermission(Perm::InternetAccess) || !HasPermission(Perm::CopySelection)) {
         return;
     }
@@ -17780,6 +17783,7 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
     }
     // must precede InstallSumatraCrashHandler(): it needs to know whether we're
     // allowed to send the report at all
+    InitializeOfflineModeFromPrefs();
     InitializePolicies(flags.restrictedUse);
     if (flags.upgradeInstalled) {
         return RunPortableUpgrade(flags.installDir);

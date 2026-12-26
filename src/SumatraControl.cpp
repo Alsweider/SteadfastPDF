@@ -1154,6 +1154,8 @@ static void ExecuteControlRequest(ControlRequest* req) {
             str::Builder out;
             out.Append(fmt("restricted=%d\n", HasPermission(Perm::RestrictedUse) ? 1 : 0));
             out.Append(fmt("internet=%d\n", HasPermission(Perm::InternetAccess) ? 1 : 0));
+            out.Append(fmt("offline=%d\n", ProcessOfflineMode() ? 1 : 0));
+            out.Append(fmt("httpAllowed=%d\n", ProcessHttpAllowed() ? 1 : 0));
             out.Append(fmt("disk=%d\n", HasPermission(Perm::DiskAccess) ? 1 : 0));
             out.Append(fmt("prefs=%d\n", HasPermission(Perm::SavePreferences) ? 1 : 0));
             out.Append(fmt("registry=%d\n", HasPermission(Perm::RegistryAccess) ? 1 : 0));

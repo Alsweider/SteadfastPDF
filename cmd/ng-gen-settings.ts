@@ -1719,6 +1719,7 @@ const globalPrefs: Field[] = [
     true,
     "if true, create an atomic .bak backup of the settings file before saving changes",
   ),
+  field("OfflineMode", Bool, false, "block application network requests and browser links after restarting; retain other preferences").internal(),
   field("EnableAI", Bool, false, "explicitly enable AI chat and AI selection translation; disabled by default").internal(),
   field("EnableOnlineTranslation", Bool, false, "allow Google and DeepL selection translation; disabled by default").internal(),
   field(
@@ -2786,6 +2787,7 @@ const globalPrefsLayout = [
   "RestoreSession",
   "SaveSessionInterval",
   "CreateSettingsBackup",
+  "OfflineMode",
   "EnableAI",
   "EnableOnlineTranslation",
   "KeepMissingSessionTabs",
