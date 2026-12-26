@@ -13,6 +13,12 @@ on:
         type: boolean
         default: false
 
+      defer_x64:
+        description: Allow Intel Mac deferral while awaiting a runner or after acquisition cancellation
+        required: false
+        type: boolean
+        default: false
+
 permissions:
   actions: read
   contents: write
@@ -30,6 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
           DEFER_ARM64: ${{ inputs.defer_arm64 }}
+          DEFER_X64: ${{ inputs.defer_x64 }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -70,7 +77,7 @@ jobs:
           done
 
           MAC_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/mac-release.yml/runs?event=push&head_sha=$TAG_COMMIT&per_page=100")"
-          MAC_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" --arg defer "$DEFER_ARM64" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and ((.status == "completed" and .conclusion == "success") or ($defer == "true" and (.status == "in_progress" or .status == "queued" or (.status == "completed" and (.conclusion == "failure" or .conclusion == "cancelled"))))))][0].id // empty' <<<"$MAC_RUNS")" || {
+          MAC_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" --arg defer_arm "$DEFER_ARM64" --arg defer_x64 "$DEFER_X64" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and ((.status == "completed" and .conclusion == "success") or (($defer_arm == "true" or $defer_x64 == "true") and (.status == "in_progress" or .status == "queued" or (.status == "completed" and (.conclusion == "failure" or .conclusion == "cancelled"))))))][0].id // empty' <<<"$MAC_RUNS")" || {
             echo "No eligible macOS build run matched tag '$TAG' at commit $TAG_COMMIT."
             echo "Available push runs for this commit (id, head_branch, status, conclusion):"
             jq -r '.workflow_runs[] | [.id, (.head_branch // "<null>"), .status, (.conclusion // "<none>")] | @tsv' <<<"$MAC_RUNS"
@@ -78,17 +85,23 @@ jobs:
           }
 
           JOBS="$(gh api "repos/$REPOSITORY/actions/runs/$MAC_RUN_ID/jobs")"
-          jq -e '.jobs[] | select(.name == "macOS NG x64 release" and .conclusion == "success")' <<<"$JOBS" >/dev/null
-          ARM_JOB="$(jq -ec '[.jobs[] | select(.name == "macOS NG arm64 release")] | if length == 1 then .[0] else error("Expected exactly one ARM64 job") end' <<<"$JOBS")"
-          ARM_READY=true
-          if [[ "$(jq -r .conclusion <<<"$ARM_JOB")" != "success" ]]; then
-            # A compiler/test/package failure must not be hidden by deferral.
-            test "$DEFER_ARM64" = true
-            jq -e '((.status == "queued" and .conclusion == null) or (.status == "completed" and .conclusion == "cancelled")) and ((.steps // []) | length == 0)' <<<"$ARM_JOB" >/dev/null
-            ARM_READY=false
-            echo "Apple Silicon deferred: no ARM64 build steps have been executed."
-          fi
-          echo "arm_ready=$ARM_READY" >> "$GITHUB_OUTPUT"
+          # Only runner acquisition failures are eligible for deferral. Require at
+          # least one tested macOS package; never waive a build or test failure.
+          check_mac_job() {
+            local name="$1" defer="$2" ready="$3" job
+            job="$(jq -ec --arg name "$name" '[.jobs[] | select(.name == $name)] | if length == 1 then .[0] else error("Expected exactly one matching macOS job") end' <<<"$JOBS")" || return 1
+            if [[ "$(jq -r .conclusion <<<"$job")" == "success" ]]; then
+              echo "$ready=true" >> "$GITHUB_OUTPUT"
+              return
+            fi
+            test "$defer" = true || return 1
+            jq -e '((.status == "queued" and .conclusion == null) or (.status == "completed" and .conclusion == "cancelled")) and ((.steps // []) | length == 0)' <<<"$job" >/dev/null || return 1
+            echo "$ready=false" >> "$GITHUB_OUTPUT"
+            echo "$name deferred: no build steps have been executed."
+          }
+          check_mac_job "macOS NG x64 release" "$DEFER_X64" x64_ready
+          check_mac_job "macOS NG arm64 release" "$DEFER_ARM64" arm_ready
+          grep -Eq '^(x64_ready|arm_ready)=true$' "$GITHUB_OUTPUT"
 
           echo "build_run_id=$BUILD_RUN_ID" >> "$GITHUB_OUTPUT"
           echo "mac_run_id=$MAC_RUN_ID" >> "$GITHUB_OUTPUT"
@@ -112,10 +125,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ steps.validate.outputs.mac_run_id }}
           ARM_READY: ${{ steps.validate.outputs.arm_ready }}
+          X64_READY: ${{ steps.validate.outputs.x64_ready }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-x64 --dir release-assets/macOS-x64
+          if [[ "$X64_READY" == true ]]; then
+            gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-x64 --dir release-assets/macOS-x64
+          fi
           if [[ "$ARM_READY" == true ]]; then
             gh run download "$RUN_ID" --repo "$REPOSITORY" --name SteadfastPDF-NG-macOS-arm64 --dir release-assets/macOS-arm64
           fi
@@ -123,14 +139,17 @@ jobs:
       - name: Verify release assets
         env:
           ARM_READY: ${{ steps.validate.outputs.arm_ready }}
+          X64_READY: ${{ steps.validate.outputs.x64_ready }}
         run: |
           set -euo pipefail
           required=(
             release-assets/SteadfastPDF-Classic-64/SteadfastPDF-Classic-64.zip
             release-assets/SteadfastPDF-NG-64/SteadfastPDF-NG-64.zip
             release-assets/SteadfastPDF-NG-Linux-x64/SteadfastPDF-NG-Linux-x64.tar.xz
-            release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip
           )
+          if [[ "$X64_READY" == true ]]; then
+            required+=(release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip)
+          fi
           if [[ "$ARM_READY" == true ]]; then
             required+=(release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip)
           fi
@@ -144,12 +163,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
           ARM_READY: ${{ steps.validate.outputs.arm_ready }}
+          X64_READY: ${{ steps.validate.outputs.x64_ready }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           notes="Add the final release notes before publishing."
           if [[ "$ARM_READY" != true ]]; then
             notes+=$'\n\n**Apple Silicon:** The native ARM64 package is unavailable in this release due to hosted runner capacity. We plan to resume native Apple Silicon builds when capacity allows.'
+          fi
+          if [[ "$X64_READY" != true ]]; then
+            notes+=$'\n\n**Intel Macs:** The native x64 package is unavailable in this release due to hosted runner capacity. We plan to supply it when capacity allows.'
           fi
           args=(--repo "$REPOSITORY" --verify-tag --draft --title "SteadfastPDF ${TAG#v}" --notes "$notes")
           if [[ "$TAG" == *-alpha.* ]]; then
@@ -159,8 +182,10 @@ jobs:
             release-assets/SteadfastPDF-Classic-64/SteadfastPDF-Classic-64.zip
             release-assets/SteadfastPDF-NG-64/SteadfastPDF-NG-64.zip
             release-assets/SteadfastPDF-NG-Linux-x64/SteadfastPDF-NG-Linux-x64.tar.xz
-            release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip
           )
+          if [[ "$X64_READY" == true ]]; then
+            files+=(release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip)
+          fi
           if [[ "$ARM_READY" == true ]]; then
             files+=(release-assets/macOS-arm64/SteadfastPDF-NG-macOS-arm64.zip)
           fi
