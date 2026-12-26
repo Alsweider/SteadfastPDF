@@ -46,6 +46,7 @@
 #include "MenuDefs.h"
 #include "TabsCommon.h"
 #include "StripGroups.h"
+#include "AnnotPlacement.h"
 
 void UpdateTabPageText(WindowTab* tab) {
     if (!tab || !tab->win || !tab->win->tabsCtrl) {
@@ -149,6 +150,12 @@ void RemoveTab(WindowTab* tab) {
     // ask before removing: afterwards CurrentTab() follows the strip's new
     // selection unless currentTabTemp happens to be set
     bool closedCurrentTab = IsCurrentTab(win, tab);
+    if (closedCurrentTab) {
+        // while win->ctrl still matches this tab: once it is nulled below, the
+        // toolbar update these do sees the next selected tab loaded but no
+        // win->ctrl (a tab dragged to another window gets here without CloseTab)
+        CancelAnnotationPlacement(win);
+    }
     WindowTab* tab2 = win->tabsCtrl->RemoveTab<WindowTab*>(idx);
     ReportIf(tab != tab2);
     if (closedCurrentTab) {

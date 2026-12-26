@@ -375,6 +375,7 @@ import { testit as lazyTabSelectPaint } from "./lazy-tab-select-paint.ts";
 import { testit as pendingTabFreedSessionState } from "./pending-tab-freed-session-state.ts";
 import { testit as formJsNoStderr } from "./form-js-no-stderr.ts";
 import { testit as closeTabDuringPlacement } from "./close-tab-during-placement.ts";
+import { testit as migrateTabDuringPlacement } from "./migrate-tab-during-placement.ts";
 import { testit as toggleZoomFailedTab } from "./toggle-zoom-failed-tab.ts";
 import { testit as restoreChmMissingTab } from "./restore-chm-missing-tab.ts";
 import { testit as restoreSessionCloseReentry } from "./restore-session-close-reentry.ts";
@@ -453,6 +454,7 @@ import { testit as pdfEditToolbarInteraction } from "./pdf-edit-toolbar-interact
 import { testit as annotCopyPaste } from "./annot-copy-paste.ts";
 import { testit as annotFilterCloseTab } from "./annot-filter-close-tab.ts";
 import { testit as annotFilterCloseWindow } from "./annot-filter-close-window.ts";
+import { testit as externalChangeAfterSave } from "./external-change-after-save.ts";
 import { testit as issue6136 } from "./issue-6136.ts";
 import { testit as issueTrimMargins } from "./issue-trim-margins.ts";
 import { testit as trimEmptyMarginsRestore } from "./trim-empty-margins-restore.ts";
@@ -859,6 +861,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6232", issue6232],
   ["text-snippets", textSnippets],
   ["close-tab-during-placement", closeTabDuringPlacement],
+  ["migrate-tab-during-placement", migrateTabDuringPlacement],
   ["app-unit-tests", appUnitTests],
   parallelTest("jbig2-resize-overflow"),
   // Start the CLI tests with the most work before shorter worker jobs.
@@ -1258,6 +1261,7 @@ export const tests: NamedTest[] = orderForReuse([
   parallelTest("issue-1293"),
   parallelTest("epub-first-page-image"),
   parallelTest("css-invalid-color"),
+  parallelTest("pdf-empty-cropbox"),
   parallelTest("epub-pre-wraps"),
   ["issue-6361", issue6361],
   ["issue-6362", issue6362],
@@ -1281,6 +1285,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["annot-note-splitter", annotNoteSplitter],
   ["annot-filter-close-tab", annotFilterCloseTab],
   ["annot-filter-close-window", annotFilterCloseWindow],
+  ["external-change-after-save", externalChangeAfterSave],
   ["issue-6136", issue6136],
   parallelTest("issue-1930"),
   ["issue-1106", issue1106],
