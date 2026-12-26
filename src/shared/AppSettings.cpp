@@ -2514,14 +2514,52 @@ bool RemoveSettingsCredential(Str fieldName, Str sealed, Str endpoint) {
 // The endpoint context must come from the snapshot being transformed, not
 // the currently selected live account. Otherwise a legacy backup could bind
 // a credential to the wrong service.
+static void WipeCredentialContextTree(SquareTreeNode* node) {
+    if (!node) return;
+    for (auto* item : node->data) {
+        if (item->child) WipeCredentialContextTree(item->child);
+        else WipeSecret(item->str);
+    }
+}
+
+// A single origin must be unambiguous in the raw snapshot. The lenient
+// settings reader can accept duplicate blocks/fields but choosing one of
+// several different provider addresses for a legacy key would be unsafe.
+static bool HasUnambiguousCredentialOrigins(Str data) {
+    bool unclosed = false;
+    SquareTreeNode* root = ParseSquareTree(data, &unclosed);
+    defer {
+        WipeCredentialContextTree(root);
+        delete root;
+    };
+    if (!root || unclosed) return false;
+    int webOrigins = 0;
+    int customBlocks = 0;
+    for (const auto* i : root->data) {
+        if (str::EqI(i->key, StrL("OnlineServer"))) {
+            if (i->child || ++webOrigins > 1) return false;
+        } else if (str::EqI(i->key, StrL("CustomAI"))) {
+            if (!i->child || ++customBlocks > 1) return false;
+            int customOrigins = 0;
+            for (const auto* j : i->child->data) {
+                if (str::EqI(j->key, StrL("BaseURL")) && (j->child || ++customOrigins > 1)) return false;
+            }
+        }
+    }
+    return true;
+}
+
 struct CredentialSnapshotContext {
     Str onlineEndpoint;
     Str customEndpoint;
+    bool valid = false;
     explicit CredentialSnapshotContext(Str data) {
+        if (!HasUnambiguousCredentialOrigins(data)) return;
         Settings* snapshot = NewSettings(data);
         if (!snapshot) return;
         onlineEndpoint = str::Dup(snapshot->onlineServer);
         customEndpoint = str::Dup(snapshot->customAI.baseURL);
+        valid = true;
         DeleteSettings(snapshot);
     }
     ~CredentialSnapshotContext() {
@@ -2541,7 +2579,9 @@ static bool SealSnapshotValue(void* raw, Str field, Str value, Str* replacement)
 }
 
 SecretRewriteResult ProtectSettingsSnapshot(Str data, Str* result) {
+    *result = {};
     CredentialSnapshotContext context(data);
+    if (!context.valid) return SecretRewriteResult::Failed;
     return RewriteSettingsSecrets(&gSettingsInfo, data, SealSnapshotValue, &context, result);
 }
 

@@ -162,6 +162,22 @@ static void SettingsSecretRewriteTest() {
 }
 
 static void NativeCredentialSnapshotTest() {
+    // Reject ambiguous endpoint configurations before asking any OS vault
+    // to store credentials, including on machines with no native keychain.
+    Str rejected;
+    utassert(ProtectSettingsSnapshot(StrL("OnlineServer = https://one.invalid\n"
+                                         "OnlineServer = https://two.invalid\n"
+                                         "OnlineApiKey = synthetic-ambiguous-web\n"), &rejected) ==
+             SecretRewriteResult::Failed);
+    utassert(len(rejected) == 0);
+    utassert(ProtectSettingsSnapshot(StrL("CustomAI [\n BaseURL = https://one.invalid\n ApiKey = synthetic-a\n]\n"
+                                         "CustomAI [\n BaseURL = https://two.invalid\n ApiKey = synthetic-b\n]\n"), &rejected) ==
+             SecretRewriteResult::Failed);
+    utassert(len(rejected) == 0);
+    utassert(ProtectSettingsSnapshot(StrL("CustomAI [\n BaseURL = https://one.invalid\n"
+                                         " BaseURL = https://two.invalid\n ApiKey = synthetic-c\n]\n"), &rejected) ==
+             SecretRewriteResult::Failed);
+    utassert(len(rejected) == 0);
     // Only the hosted CI keyring explicitly isolated for this test is used on
     // POSIX. Windows DPAPI has no separate store entry. All values are synthetic.
     if (!OS_WIN && !getenv("STEADFAST_TEST_NATIVE_SECRETS")) return;

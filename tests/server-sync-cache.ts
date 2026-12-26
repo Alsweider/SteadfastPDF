@@ -85,7 +85,7 @@ export async function testit(): Promise<void> {
       async (client, proc) => {
         const frame = await waitForFrame(proc.pid!);
         await client.request(ControlCommand.TestContentHash, ["hooks", 0, 0, "", 500]);
-        await connectWebSession(client, proc.pid!);
+        await connectWebSession(client, proc.pid!, () => requests);
         await pollUntil(
           () => homePaths(client),
           (p) => has(p, "cached.pdf"),
@@ -132,7 +132,7 @@ export async function testit(): Promise<void> {
     await withControlledSumatra(
       EXE,
       async (client, proc) => {
-        await connectWebSession(client, proc.pid!);
+        await connectWebSession(client, proc.pid!, () => requests);
         await pollUntil(
           () => homePaths(client),
           (p) => has(p, "cached.pdf") && has(p, "added.pdf"),
@@ -147,7 +147,7 @@ export async function testit(): Promise<void> {
     await withControlledSumatra(
       EXE,
       async (client, proc) => {
-        await connectWebSession(client, proc.pid!);
+        await connectWebSession(client, proc.pid!, () => requests);
         // the history row shows; give a cache that would wrongly load time to
         await pollUntil(
           () => homePaths(client),
