@@ -59,6 +59,7 @@ export async function testit(): Promise<void> {
   });
 
   try {
+    const pdf = join(ROOT, "tests", "issue-5871.pdf");
     const appdata = writeAppdata(
       "sumatrapdf-web-dialog",
       [
@@ -70,9 +71,9 @@ export async function testit(): Promise<void> {
         "CheckForUpdates = false",
         `OnlineServer = http://127.0.0.1:${kPort}`,
         `OnlineApiKey = ${kKey}`,
+        `FileStates [\n\t[\n\t\tFilePath = ${pdf}\n\t\tOpenCount = 5\n\t]\n]`,
       ].join("\n"),
     );
-    const pdf = join(ROOT, "tests", "issue-5871.pdf");
 
     const args = ["-appdata", appdata, "-window-pos", "1100x900@40x40", pdf];
     const app = await launchControlled(args, { saveSettings: true });
@@ -140,7 +141,12 @@ export async function testit(): Promise<void> {
     auths.length = 0;
     const restarted = await launchControlled(["-appdata", appdata], { saveSettings: true });
     try {
-      await restarted.client.waitForRenderIdle();
+      // WaitRenderIdle requires a loaded document. This cold start deliberately
+      // opens the home page: wait for its actual local history row instead.
+      await waitFor("home page did not show local history after restart", async () => {
+        const rows = String((await restarted.client.request(ControlCommand.TestHomeListRows, []))[1] ?? "");
+        return rows.startsWith("OK") && rows.includes(`path=${pdf}`);
+      });
       await sleep(1000);
       if (auths.length) throw new Error("The new session connected on its own");
       const dlg = await openWebDialog(restarted.client, restarted.proc.pid!);
