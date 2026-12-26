@@ -42,8 +42,42 @@ jobs:
             *) echo "Unsupported architecture: ${{ matrix.arch }}"; exit 1 ;;
           esac
 
-      - name: Run NG unit tests
-        run: bun tests/ad-hoc-http-transfer.ts
+      - name: Build NG unit test executable
+        timeout-minutes: 30
+        run: bun cmd/ng-build.ts -dbg test_util
+
+      - name: Run NG unit tests with an isolated macOS keychain
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          keychain="$RUNNER_TEMP/steadfast-test-$$.keychain-db"
+          password="$(openssl rand -hex 16)"
+          previous="$(security default-keychain -d user | sed 's/^[[:space:]]*"//;s/"[[:space:]]*$//')"
+          old_search=()
+          while IFS= read -r line; do
+            item="${line#*\"}"
+            item="${item%\"*}"
+            if [[ -n "$item" ]]; then old_search+=("$item"); fi
+          done < <(security list-keychains -d user)
+          restore_keychain() {
+            if [[ -n "$previous" ]]; then security default-keychain -d user -s "$previous" || true; fi
+            security list-keychains -d user -s "${old_search[@]}" || true
+            security delete-keychain "$keychain" || true
+          }
+          trap restore_keychain EXIT
+          echo "Creating the isolated test keychain"
+          security create-keychain -p "$password" "$keychain"
+          # Only the disposable test keychain is configured. Do not let a
+          # build or idle interval lock it before the native test can run.
+          security set-keychain-settings -lut 1800 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security show-keychain-info "$keychain"
+          # Queries must not search other, potentially locked, runner keychains.
+          security list-keychains -d user -s "$keychain"
+          security default-keychain -d user -s "$keychain"
+          echo "Test keychain ready; starting native tests"
+          STEADFAST_TEST_NATIVE_SECRETS=1 bun tests/ad-hoc-http-transfer.ts --prebuilt
 
       - name: Set SteadfastPDF version
         id: version

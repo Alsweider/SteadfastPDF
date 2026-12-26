@@ -214,4 +214,74 @@ TempStr GetExecutableSignerTemp(Str exePath) {
     return res;
 }
 
+
+// The default DPAPI scope is the current Windows user, never the whole
+// machine. Optional entropy binds a value to the app and its credential use.
+// The entropy is public context, not an embedded encryption key.
+static DATA_BLOB CredentialBlob(Str s) {
+    return DATA_BLOB{(DWORD)len(s), (BYTE*)s.s};
+}
+
+static TempStr CredentialContext(Str scope, Str purpose) {
+    return fmt("%d:%s:%s", len(scope), scope, purpose);
+}
+
+constexpr Str kDpapiSecretPrefix = StrL("@local-secret:v1:dpapi:");
+constexpr int kMaxCredentialBytes = 64 * 1024;
+
+bool SealLocalSecret(Str scope, Str purpose, Str plaintext, Str* sealed) {
+    *sealed = {};
+    if (len(scope) == 0 || len(purpose) == 0 || len(plaintext) == 0 || len(plaintext) > kMaxCredentialBytes) {
+        return false;
+    }
+    DATA_BLOB data = CredentialBlob(plaintext);
+    DATA_BLOB entropy = CredentialBlob(CredentialContext(scope, purpose));
+    DATA_BLOB encrypted{};
+    if (!CryptProtectData(&data, nullptr, &entropy, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &encrypted)) {
+        return false;
+    }
+    defer { LocalFree(encrypted.pbData); };
+    if (!encrypted.pbData || encrypted.cbData == 0 || encrypted.cbData > (DWORD)(kMaxCredentialBytes + 4096)) {
+        return false;
+    }
+    Str bytes((char*)encrypted.pbData, (int)encrypted.cbData);
+    *sealed = str::Dup(str::JoinTemp(kDpapiSecretPrefix, str::MemToHexTemp(bytes)));
+    return len(*sealed) > 0;
+}
+
+bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
+    *plaintext = {};
+    if (!str::TrimPrefix(sealed, kDpapiSecretPrefix) || len(sealed) == 0 || len(sealed) % 2 ||
+        len(sealed) > (kMaxCredentialBytes + 4096) * 2 || len(scope) == 0 || len(purpose) == 0) {
+        return false;
+    }
+    Str bytes(AllocArray<char>(len(sealed) / 2), len(sealed) / 2);
+    if (!bytes.s) return false;
+    defer { str::Free(bytes); };
+    if (!str::HexToMem(sealed, bytes)) return false;
+    DATA_BLOB encrypted = CredentialBlob(bytes);
+    DATA_BLOB entropy = CredentialBlob(CredentialContext(scope, purpose));
+    DATA_BLOB decoded{};
+    if (!CryptUnprotectData(&encrypted, nullptr, &entropy, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &decoded)) {
+        return false;
+    }
+    defer {
+        if (decoded.pbData) {
+            SecureZeroMemory(decoded.pbData, decoded.cbData);
+            LocalFree(decoded.pbData);
+        }
+    };
+    if (!decoded.pbData || decoded.cbData == 0 || decoded.cbData > (DWORD)kMaxCredentialBytes) {
+        return false;
+    }
+    *plaintext = str::Dup(Str((char*)decoded.pbData, (int)decoded.cbData));
+    return len(*plaintext) > 0;
+}
+
+bool RemoveLocalSecret(Str, Str, Str sealed) {
+    // DPAPI has no separate vault entry. The owning application must remove
+    // this envelope from all live settings/backup snapshots.
+    return str::StartsWith(sealed, kDpapiSecretPrefix);
+}
+
 #endif // OS_WIN

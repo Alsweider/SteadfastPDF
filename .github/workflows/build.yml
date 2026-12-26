@@ -197,12 +197,27 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config git unzip curl ca-certificates xz-utils binutils file \
             libx11-dev libxi-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libglib2.0-dev \
-            libfontconfig1-dev libssl-dev libcurl4-openssl-dev
+            libfontconfig1-dev libssl-dev libcurl4-openssl-dev \
+            libsecret-1-0 gnome-keyring dbus-daemon
       - name: Install command dependencies
         working-directory: cmd
         run: bun install
-      - name: Run NG unit tests
-        run: bun tests/ad-hoc-http-transfer.ts
+      - name: Run NG unit tests with an isolated Linux keyring
+        shell: bash
+        run: |
+          set -euo pipefail
+          test_home="$(mktemp -d)"
+          trap 'rm -rf -- "$test_home"' EXIT
+          export HOME="$test_home"
+          export XDG_RUNTIME_DIR="$test_home/runtime"
+          export XDG_DATA_HOME="$test_home/data"
+          export XDG_CONFIG_HOME="$test_home/config"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          dbus-run-session -- bash -c '
+            set -euo pipefail
+            printf "%s" "synthetic-ci-keyring-password" | gnome-keyring-daemon --unlock --components=secrets
+            STEADFAST_TEST_NATIVE_SECRETS=1 bun tests/ad-hoc-http-transfer.ts
+          '
       - name: Set SteadfastPDF version
         id: version
         shell: bash
