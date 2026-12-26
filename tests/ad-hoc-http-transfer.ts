@@ -7,7 +7,7 @@
 // -linux on Windows re-runs this script inside WSL (bun in ~/.bun/bin), so the
 // server and test_util share one localhost.
 
-import { IS_WIN } from "./host.ts";
+import { IS_MAC, IS_WIN } from "./host.ts";
 import { ROOT } from "./util.ts";
 
 const kPort = 9332;
@@ -145,15 +145,51 @@ export async function testit(): Promise<void> {
   }
   const server = startServer();
   try {
-    const args = [process.execPath, "cmd/ng-build.ts"];
-    args.push(process.argv.includes("--release") ? "-rel" : "-dbg", "test_util", "-run", "--", "-for-ai");
+    const release = process.argv.includes("--release");
+    const prebuilt = process.argv.includes("--prebuilt");
+    if (prebuilt && !IS_MAC) throw new Error("--prebuilt is currently supported on macOS only");
+    const args = prebuilt
+      ? [`${ROOT}/out/mac/${release ? "rel" : "dbg"}/test_util`, "-for-ai"]
+      : [process.execPath, "cmd/ng-build.ts", release ? "-rel" : "-dbg", "test_util", "-run", "--", "-for-ai"];
     const proc = Bun.spawn(args, {
       cwd: ROOT,
       env: { ...process.env, SUMATRA_TEST_HTTP_SERVER: "1" },
       stdout: "inherit",
       stderr: "inherit",
     });
-    const code = await proc.exited;
+    // If the isolated macOS test stalls, sample the actual native process
+    // before stopping it. This distinguishes a keychain UI wait from other
+    // deadlocks without printing any credential data or relaxing assertions.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let timedOut = false;
+    let sampling: Promise<void> | undefined;
+    if (prebuilt) {
+      timer = setTimeout(() => {
+        timedOut = true;
+        sampling = (async () => {
+          console.error("Native unit test timed out; sampling its call stacks");
+          try {
+            const sample = Bun.spawn(["/usr/bin/sample", String(proc.pid), "5", "1", "-file", "/dev/stdout"], {
+              stdout: "inherit",
+              stderr: "inherit",
+            });
+            await sample.exited;
+          } catch (error) {
+            console.error("Could not sample native unit test:", error);
+          } finally {
+            proc.kill("SIGKILL");
+          }
+        })();
+      }, 240_000);
+    }
+    let code: number;
+    try {
+      code = await proc.exited;
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
+    }
+    if (sampling) await sampling;
+    if (timedOut) throw new Error("ad-hoc-http-transfer: native test timed out");
     if (code !== 0) {
       throw new Error(`ad-hoc-http-transfer: test_util exited with ${code}`);
     }

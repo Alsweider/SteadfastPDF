@@ -42,8 +42,12 @@ jobs:
             *) echo "Unsupported architecture: ${{ matrix.arch }}"; exit 1 ;;
           esac
 
+      - name: Build NG unit test executable
+        timeout-minutes: 30
+        run: bun cmd/ng-build.ts -dbg test_util
+
       - name: Run NG unit tests with an isolated macOS keychain
-        timeout-minutes: 25
+        timeout-minutes: 8
         shell: bash
         run: |
           set -euo pipefail
@@ -64,12 +68,16 @@ jobs:
           trap restore_keychain EXIT
           echo "Creating the isolated test keychain"
           security create-keychain -p "$password" "$keychain"
+          # Only the disposable test keychain is configured. Do not let a
+          # build or idle interval lock it before the native test can run.
+          security set-keychain-settings -lut 1800 "$keychain"
           security unlock-keychain -p "$password" "$keychain"
+          security show-keychain-info "$keychain"
           # Queries must not search other, potentially locked, runner keychains.
           security list-keychains -d user -s "$keychain"
           security default-keychain -d user -s "$keychain"
           echo "Test keychain ready; starting native tests"
-          STEADFAST_TEST_NATIVE_SECRETS=1 bun tests/ad-hoc-http-transfer.ts
+          STEADFAST_TEST_NATIVE_SECRETS=1 bun tests/ad-hoc-http-transfer.ts --prebuilt
 
       - name: Set SteadfastPDF version
         id: version
