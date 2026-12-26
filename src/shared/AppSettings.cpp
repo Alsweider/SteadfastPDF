@@ -880,6 +880,153 @@ static SettingsRecoveryResult RestoreSettingsRecoveryFiles(Str path) {
 }
 
 
+#if !OS_WASM
+// Prepare all three raw snapshots before touching the filesystem. The
+// caller holds the exclusive profile lock during Commit(); preparation may
+// run on a worker (native secret stores can block). A partial commit is safe
+// to retry: each replacement is itself a complete, usable settings snapshot.
+// Never reconstruct session data from the currently open windows here.
+enum class CredentialMigrationResult { Unchanged, Rewritten, Failed, Conflict, Partial };
+using SnapshotProtector = SecretRewriteResult (*)(Str, Str*);
+
+struct CredentialMigrationPlan {
+    struct Snapshot {
+        Str path;
+        Str original;
+        Str replacement;
+        bool exists = false;
+        ~Snapshot() {
+            str::Free(path);
+            FreeSecret(&original);
+            FreeSecret(&replacement);
+        }
+        bool StillOriginal() const {
+            if (file::Exists(path) != exists) return false;
+            if (!exists) return true;
+            Str current = file::ReadFile(path);
+            defer { FreeSecret(&current); };
+            return str::Eq(current, original);
+        }
+    } snapshots[3];
+    bool ready = false;
+    bool changed = false;
+    CredentialMigrationPlan() = default;
+    CredentialMigrationPlan(const CredentialMigrationPlan&) = delete;
+    CredentialMigrationPlan& operator=(const CredentialMigrationPlan&) = delete;
+
+    bool Prepare(Str path, SnapshotProtector protect) {
+        // Single-use: prepare the old data, then commit exactly those bytes.
+        if (len(snapshots[0].path) != 0 || len(path) == 0 || !protect) return false;
+        snapshots[0].path = str::Dup(path);
+        snapshots[1].path = str::Dup(str::JoinTemp(path, StrL(".bak")));
+        snapshots[2].path = str::Dup(str::JoinTemp(path, StrL(".bak.recovery")));
+        for (auto& s : snapshots) {
+            if (len(s.path) == 0) return false;
+            s.exists = file::Exists(s.path);
+            if (!s.exists) continue;
+            s.original = file::ReadFile(s.path);
+            // An empty, unreadable or damaged file must never be replaced by
+            // a new default profile. Leave all snapshots intact on failure.
+            if (len(s.original) == 0 || !SettingsBytesHaveClosedBlocks(s.original)) return false;
+            auto result = protect(s.original, &s.replacement);
+            if (result == SecretRewriteResult::Failed) return false;
+            if (result == SecretRewriteResult::Rewritten) {
+                if (len(s.replacement) == 0 || !SettingsBytesHaveClosedBlocks(s.replacement)) return false;
+                changed = true;
+            } else if (len(s.replacement) != 0) {
+                return false;
+            }
+        }
+        return ready = true;
+    }
+
+    CredentialMigrationResult Commit() {
+        if (!ready) return CredentialMigrationResult::Failed;
+        ready = false;
+        for (const auto& s : snapshots) {
+            if (!s.StillOriginal()) return CredentialMigrationResult::Conflict;
+        }
+        if (!changed) return CredentialMigrationResult::Unchanged;
+        bool written = false;
+        for (auto& s : snapshots) {
+            if (len(s.replacement) == 0) continue;
+            if (!s.StillOriginal()) {
+                return written ? CredentialMigrationResult::Partial : CredentialMigrationResult::Conflict;
+            }
+            if (!file::WriteFileAtomic(s.path, s.replacement)) {
+                return written ? CredentialMigrationResult::Partial : CredentialMigrationResult::Failed;
+            }
+            written = true;
+            Str readback = file::ReadFile(s.path);
+            defer { FreeSecret(&readback); };
+            if (!str::Eq(readback, s.replacement)) return CredentialMigrationResult::Partial;
+        }
+        return CredentialMigrationResult::Rewritten;
+    }
+};
+
+// A deterministic fixture codec only checks the migration transaction, not
+// encryption. Native credential roundtrips are tested separately.
+static SecretRewriteResult ProtectMigrationFixture(Str data, Str* replacement) {
+    *replacement = {};
+    if (str::Contains(data, StrL("synthetic-fail"))) return SecretRewriteResult::Failed;
+    if (!str::Contains(data, StrL("synthetic-legacy-key"))) return SecretRewriteResult::Unchanged;
+    *replacement = str::Dup(str::ReplaceTemp(data, StrL("synthetic-legacy-key"), StrL("synthetic-protected-key")));
+    return SecretRewriteResult::Rewritten;
+}
+
+static bool CredentialMigrationPlanUnitTest(Str path) {
+    TempStr backup = str::JoinTemp(path, StrL(".bak"));
+    TempStr recovery = str::JoinTemp(path, StrL(".bak.recovery"));
+    constexpr Str current = StrL("UiLanguage = en\nOnlineApiKey = synthetic-legacy-key\n");
+    constexpr Str older = StrL("UiLanguage = de\nOnlineApiKey = synthetic-legacy-key\n");
+    constexpr Str failed = StrL("UiLanguage = fr\nOnlineApiKey = synthetic-fail\n");
+    constexpr Str protectedCurrent = StrL("UiLanguage = en\nOnlineApiKey = synthetic-protected-key\n");
+    constexpr Str protectedOlder = StrL("UiLanguage = de\nOnlineApiKey = synthetic-protected-key\n");
+    auto equals = [](Str p, Str expected) {
+        Str data = file::ReadFile(p);
+        defer { FreeSecret(&data); };
+        return str::Eq(data, expected);
+    };
+    if (!file::WriteFileAtomic(path, current) || !file::WriteFileAtomic(backup, older) ||
+        !file::WriteFileAtomic(recovery, failed)) return false;
+    {
+        CredentialMigrationPlan plan;
+        if (plan.Prepare(path, ProtectMigrationFixture) || plan.Commit() != CredentialMigrationResult::Failed ||
+            !equals(path, current) || !equals(backup, older) || !equals(recovery, failed)) return false;
+    }
+    if (!file::WriteFileAtomic(recovery, current)) return false;
+    {
+        CredentialMigrationPlan plan;
+        if (!plan.Prepare(path, ProtectMigrationFixture) || !file::WriteFileAtomic(backup, current) ||
+            plan.Commit() != CredentialMigrationResult::Conflict || !equals(path, current) ||
+            !equals(backup, current) || !equals(recovery, current)) return false;
+    }
+    if (!file::WriteFileAtomic(backup, older)) return false;
+    {
+        CredentialMigrationPlan plan;
+        if (!plan.Prepare(path, ProtectMigrationFixture) || plan.Commit() != CredentialMigrationResult::Rewritten ||
+            !equals(path, protectedCurrent) || !equals(backup, protectedOlder) ||
+            !equals(recovery, protectedCurrent)) return false;
+    }
+    {
+        CredentialMigrationPlan plan;
+        if (!plan.Prepare(path, ProtectMigrationFixture) || plan.Commit() != CredentialMigrationResult::Unchanged ||
+            !equals(path, protectedCurrent) || !equals(backup, protectedOlder) ||
+            !equals(recovery, protectedCurrent)) return false;
+    }
+    // A profile may legitimately have no recovery file. No new file is
+    // created merely to migrate credentials.
+    if (!file::Delete(recovery) || !file::WriteFileAtomic(path, current)) return false;
+    {
+        CredentialMigrationPlan plan;
+        if (!plan.Prepare(path, ProtectMigrationFixture) || plan.Commit() != CredentialMigrationResult::Rewritten ||
+            !equals(path, protectedCurrent) || !equals(backup, protectedOlder) || file::Exists(recovery)) return false;
+    }
+    return true;
+}
+#endif
+
 bool SettingsRecoveryUnitTests() {
 #if OS_WASM
     return true; // native locking and filesystem recovery are not available
@@ -946,7 +1093,9 @@ bool SettingsRecoveryUnitTests() {
         !equals(backupPath, current) || file::Exists(recoveryPath)) {
         return false;
     }
-    return true;
+    SettingsProfileLock migrationLock;
+    if (!migrationLock.Open(lockPath) || !migrationLock.Lock(true, false)) return false;
+    return CredentialMigrationPlanUnitTest(path);
 #endif
 }
 
