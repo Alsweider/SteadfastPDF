@@ -574,6 +574,34 @@ bool SealLocalSecret(Str scope, Str purpose, Str plaintext, Str* sealed) {
     return len(*sealed) > 0;
 }
 
+// The file-based keychain shim can still block when asking for data from
+// a locked keychain, even with both interaction controls disabled. Restrict
+// automatic reads to the currently unlocked, readable search-list members.
+// Do not modify the user's search list or default keychain.
+static bool RestrictToUnlockedKeychains(CFMutableDictionaryRef query) {
+    CFArrayRef searchList = nullptr;
+    OSStatus status = SecKeychainCopySearchList(&searchList);
+    if (status != errSecSuccess || !searchList) {
+        if (searchList) CFRelease(searchList);
+        return false;
+    }
+    defer { CFRelease(searchList); };
+    CFMutableArrayRef unlocked = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
+    if (!unlocked) return false;
+    defer { CFRelease(unlocked); };
+    for (CFIndex i = 0; i < CFArrayGetCount(searchList); i++) {
+        SecKeychainRef keychain = (SecKeychainRef)CFArrayGetValueAtIndex(searchList, i);
+        SecKeychainStatus state = 0;
+        if (SecKeychainGetStatus(keychain, &state) == errSecSuccess &&
+            (state & kSecUnlockStateStatus) && (state & kSecReadPermStatus)) {
+            CFArrayAppendValue(unlocked, keychain);
+        }
+    }
+    if (CFArrayGetCount(unlocked) == 0) return false;
+    CFDictionarySetValue(query, kSecMatchSearchList, unlocked);
+    return true;
+}
+
 static bool OpenKeychainSecret(Str scope, Str purpose, Str sealed, Str* plaintext, bool allowPrompt) {
     *plaintext = {};
     if (!ValidCredentialContext(scope, purpose) || !str::TrimPrefix(sealed, kKeychainSecretPrefix) ||
@@ -599,6 +627,7 @@ static bool OpenKeychainSecret(Str scope, Str purpose, Str sealed, Str* plaintex
         // keychain's process-local interaction switch. If we cannot establish
         // the non-interactive policy, do not request the secret.
         CFDictionarySetValue(query, kSecUseAuthenticationUI, kSecUseAuthenticationUIFail);
+        if (!RestrictToUnlockedKeychains(query)) return false;
         if (SecKeychainGetUserInteractionAllowed(&priorInteraction) != errSecSuccess) return false;
         if (priorInteraction) {
             if (SecKeychainSetUserInteractionAllowed(false) != errSecSuccess) return false;
