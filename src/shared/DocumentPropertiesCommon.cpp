@@ -787,7 +787,7 @@ void RefreshSignatureStatuses(EngineBase* engine) {
 // Use the native viewer's cache-only mode rather than the unconfigurable
 // CryptUIDlgViewContext. Do not expose issuer-supplied links implicitly.
 void ViewCertDer(HWND parent, Str der) {
-    if (!der) {
+    if (len(der) == 0) {
         return;
     }
     PCCERT_CONTEXT cert = CertCreateCertificateContext(X509_ASN_ENCODING | PKCS_7_ASN_ENCODING,
