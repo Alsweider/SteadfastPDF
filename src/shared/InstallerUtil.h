@@ -49,10 +49,5 @@ int RestartElevatedForAllUsers(Flags* cli);
 // --- shared by InstallerUtil_win.cpp and each app's Uninstaller.cpp ---
 
 void RemoveInstalledFiles();
-bool IsRevealingLettersAnimRunning();
-void RevealingLettersAnim();
 
 constexpr int kInstallerWinMargin = 8;
-
-// how long the animation lasts, in seconds
-constexpr double kRevealingAnimDur = 2;

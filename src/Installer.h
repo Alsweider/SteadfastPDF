@@ -3,7 +3,7 @@
 
 struct VirtRoot;
 
-constexpr int kInstallerWinDy = 340;
+constexpr int kInstallerWinDy = 420;
 
 // DWORD 0|1 in the uninstall key: whether the install created a desktop shortcut
 #define kRegDesktopShortcut "DesktopShortcut"
@@ -49,20 +49,11 @@ extern Gdiplus::Color kColorMsgWelcome;
 extern Gdiplus::Color kColorMsgOk;
 extern Gdiplus::Color kColorMsgInstallation;
 extern Gdiplus::Color kColorMsgFailed;
-extern Gdiplus::Color gCol1;
-extern Gdiplus::Color gCol1Shadow;
-extern Gdiplus::Color gCol2;
-extern Gdiplus::Color gCol2Shadow;
-extern Gdiplus::Color gCol3;
-extern Gdiplus::Color gCol3Shadow;
-extern Gdiplus::Color gCol4;
-extern Gdiplus::Color gCol4Shadow;
-extern Gdiplus::Color gCol5;
-extern Gdiplus::Color gCol5Shadow;
-
 // virt: the window's virtual controls, painted on top of the frame (can be null)
 void OnPaintFrame(HWND hwnd, bool skipMessage, VirtRoot* virt = nullptr);
 void AnimStep();
+void ResetInstallerBridge();
+constexpr Color kInstallerWinBgColor = MkRgb(250, 245, 232);
 
 void NotifyFailed(Str msg);
 

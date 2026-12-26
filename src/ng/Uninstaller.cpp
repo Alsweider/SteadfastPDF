@@ -111,8 +111,7 @@ struct UninstallerView {
 static gp::Entity<UninstallerView> gUninstallerView;
 
 void UninstallerView::OnTick(UninstallerView*, gp::Ctx* cx, const gp::TickEvent*) {
-    bool needsRedraw = IsRevealingLettersAnimRunning();
-    AnimStep();
+    bool needsRedraw = InstallerBridgeDue();
     if (gWnd && gWnd->uninstalling && InterlockedCompareExchange(&gUninstallFinished, 0, 1) == 1) {
         OnUninstallationFinished(gWnd);
         needsRedraw = true;
@@ -136,7 +135,7 @@ gp::El* UninstallerView::Render(UninstallerView*, gp::Ctx* cx) {
     float margin = 8;
 
     gp::El* root = gp::Div(cx->a)->FlexCol()->W(gp::kFill)->H(gp::kFill)->Bg(ToGpui(kInstallerWinBgColor));
-    root->Child(gp::Div(cx->a)->W(gp::kFill)->PadT(18)->Child(BuildInstallerLogo(cx)));
+    root->Child(gp::Div(cx->a)->W(gp::kFill)->PadT(10)->Shrink0()->Child(BuildInstallerLogo(cx)));
     root->Child(gp::Div(cx->a)->Flex1()->W(gp::kFill)->FlexCol()->JustifyCenter()->Pad(margin)->Child(
         BuildInstallerMessage(cx)));
 
@@ -178,7 +177,6 @@ static bool CreateUninstallerWindow() {
     }
     gp::WindowSetInterval(gWnd->win, 33, gp::ListenTo(gUninstallerView, &UninstallerView::OnTick));
     SetDefaultMsg();
-    RevealingLettersAnimStart();
     return true;
 }
 
@@ -243,6 +241,7 @@ int RunUninstaller(Flags* cli) {
         return ret;
     }
     ret = gp::AppRun(gWnd->app);
+    ResetInstallerBridge();
 
     InitSelfDelete();
     LaunchFileIfExists(gUninstallerLogPath);

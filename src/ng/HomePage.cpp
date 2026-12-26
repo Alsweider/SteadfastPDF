@@ -55,6 +55,8 @@
 #include "ServerFiles.h"
 #include "HomePage.h"
 #include "HomePageCommon.h"
+#include "base/Timer.h"
+#include "BridgeView.h"
 
 #include "SumatraLog.h"
 
@@ -926,13 +928,17 @@ static gp::El* AboutLinkEl(MainWindow* win, gp::Ctx* cx, Str text, Str url, Str 
 
 // the About box, the same in the About window, the home page's dropdown and
 // the About page
-static gp::El* AboutBoxEl(MainWindow* win, gp::Ctx* cx, bool withBorder) {
+static BridgeView gAboutBridge;
+constexpr int kAboutBridgeDx = 396;
+constexpr int kAboutWindowDx = kAboutBridgeDx + 2 * kAboutPadSide;
+
+static gp::El* AboutBoxEl(MainWindow* win, gp::Ctx* cx, bool withBorder, int bridgeDx = 0) {
     Color colText = ThemeWindowTextColor();
     Color colMuted = ThemeWindowTextDisabledColor();
     Color colEdge = ThemeEdgeColor();
     gp::El* box = gp::Div(cx->a)
                       ->FlexCol()
-                      ->W((float)kAboutBoxDx)
+                      ->W((float)(bridgeDx ? bridgeDx + 2 * kAboutPadSide : kAboutBoxDx))
                       ->Shrink0()
                       ->Bg(ToGpui(ThemeMainWindowBackgroundColor()))
                       ->PadT((float)kAboutPadTop)
@@ -944,8 +950,12 @@ static gp::El* AboutBoxEl(MainWindow* win, gp::Ctx* cx, bool withBorder) {
     }
 
     gp::El* head = gp::Div(cx->a)->FlexCol()->Gap((float)kAboutVersionGap);
-    head->Child(
-        gp::Div(cx->a)->FlexRow()->ItemsCenter()->H((float)kAboutBrandDy)->Child(HomeBrandEl(cx, StrL(kAppName))));
+    if (bridgeDx) {
+        head->ItemsCenter()->Child(gAboutBridge.Build(cx, bridgeDx, true));
+    } else {
+        head->Child(
+            gp::Div(cx->a)->FlexRow()->ItemsCenter()->H((float)kAboutBrandDy)->Child(HomeBrandEl(cx, StrL(kAppName))));
+    }
     head->Child(gp::TextEl(cx->a, GpuiDup(cx->a, AboutVersionLineTemp()))
                     ->Font((float)kAboutMetaFontPx)
                     ->Fg(ToGpui(colMuted))
@@ -983,7 +993,7 @@ static gp::El* AboutBoxEl(MainWindow* win, gp::Ctx* cx, bool withBorder) {
 // the box's height in dips, from the fixed row heights
 static int AboutBoxDy() {
     int n = kAboutSoftwareRow;
-    int dy = kAboutPadTop + kAboutBrandDy + kAboutVersionGap + kAboutMetaDy;
+    int dy = kAboutPadTop + kAboutBridgeDx * 4 / 9 + kAboutVersionGap + kAboutMetaDy;
     dy += kAboutGroupGap + (n * kAboutRowDy) + ((n - 1) * kAboutRowGap);
     int nSoftware = kAboutSoftwareEnd - kAboutSoftwareRow;
     dy += kAboutGroupGap + kAboutMetaDy + (nSoftware * (kAboutSoftwareGap + kAboutRowDy)) + kAboutPadBottom;
@@ -1013,6 +1023,7 @@ void CloseAboutWindow() {
         return;
     }
     gAboutVisible = false;
+    gAboutBridge.Reset();
     if (gAboutTw) {
         ToolWindowClose(gAboutTw);
         gAboutTw = nullptr;
@@ -1094,7 +1105,7 @@ static gp::El* AboutToolBuild(MainWindow* win, gp::Ctx* cx) {
     EnsureHomeView(win, cx);
     gp::El* root = gp::Div(cx->a)->W(gp::kFill)->Flex1()->MinH(0)->FlexCol()->ItemsCenter()->JustifyCenter()->Bg(
         ToGpui(ThemeMainWindowBackgroundColor()));
-    root->Child(AboutBoxEl(win, cx, false));
+    root->Child(AboutBoxEl(win, cx, false, kAboutBridgeDx));
     return root;
 }
 
@@ -1119,7 +1130,7 @@ static void AboutOpenToolWindow(MainWindow* win) {
         return;
     }
     ToolWindowDesc desc = AboutToolDesc();
-    Size outer = ToolWindowOuterSize(desc, win, Size(kAboutBoxDx, AboutBoxDy()));
+    Size outer = ToolWindowOuterSize(desc, win, Size(kAboutWindowDx, AboutBoxDy()));
     Rect frame = AppShellWindowScreenRect(win);
     Rect r{frame.x + (frame.dx - outer.dx) / 2, frame.y + (frame.dy - outer.dy) / 2, outer.dx, outer.dy};
     gAboutTw = ToolWindowOpen(desc, win, AppShellShiftToWorkArea(r, win, true));
@@ -1130,12 +1141,15 @@ gp::El* AboutDialogBuild(MainWindow* win, gp::Ctx* cx) {
         return nullptr;
     }
     EnsureHomeView(win, cx);
-    gp::El* body = gp::Div(cx->a)->FlexCol()->ItemsCenter()->W(gp::kFill)->Child(AboutBoxEl(win, cx, false));
+    auto size = gp::WindowSize(cx->win);
+    int dx = limitValue((int)size.dipW - 2 * kAboutPadSide - 64, 234, kAboutBridgeDx);
+    dx -= dx % 9;
+    gp::El* body = gp::Div(cx->a)->FlexCol()->ItemsCenter()->W(gp::kFill)->Child(AboutBoxEl(win, cx, false, dx));
     return gpc::Dialog::New(cx)
         ->Open(true)
         ->Title(ToGpui(Tr("About SteadfastPDF")))
         ->Body(body)
-        ->W((float)kAboutBoxDx + 40)
+        ->W((float)(dx + 2 * kAboutPadSide + 40))
         ->OkText(ToGpui(Tr("Close")))
         ->ShowCancel(false)
         ->OnOk(gp::ListenTo(Ui(win)->view, &HomeView::OnAboutClose))

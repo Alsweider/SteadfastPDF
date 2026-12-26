@@ -160,7 +160,7 @@ static LRESULT CALLBACK WndProcUninstallerFrame(HWND hwnd, UINT msg, WPARAM wp, 
     switch (msg) {
         case WM_CTLCOLORSTATIC: {
             if (ghbrBackground == nullptr) {
-                ghbrBackground = CreateSolidBrush(MkRgb(0xff, 0xf2, 0));
+                ghbrBackground = CreateSolidBrush(kInstallerWinBgColor);
             }
             HDC hdc = (HDC)wp;
             SetTextColor(hdc, kColBlack);
@@ -176,6 +176,7 @@ static LRESULT CALLBACK WndProcUninstallerFrame(HWND hwnd, UINT msg, WPARAM wp, 
             return DefWindowProc(hwnd, msg, wp, lp);
 
         case WM_DESTROY:
+            ResetInstallerBridge();
             PostQuitMessage(0);
             break;
 

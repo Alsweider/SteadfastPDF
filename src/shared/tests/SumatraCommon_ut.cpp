@@ -40,6 +40,7 @@
 #include "Print.h"
 #endif
 #include "SumatraLog.h"
+#include "BridgeAnimation.h"
 
 struct OpenDdeArgs {
     bool parsed = false;
@@ -60,6 +61,38 @@ TempStr ForwardSearchFailTextTemp(int ret, Str fileName, int line, int page);
 
 // App-level unit tests that run in both orig and ng. Each app's Sumatra_ut.cpp
 // calls them from its driver.
+
+// The gate opens only once the bridge is finished. A delayed tick may
+// jump directly to the last frame, which must survive later repaints.
+void BridgeAnimationTest() {
+    BridgeAnimation player;
+    for (bool full : {false, true}) {
+        int duration = full ? 7000 : 4200;
+        int completion = full ? 5000 : 3000;
+        utassert(player.Update(324, full));
+        utassert(player.Running());
+        utassert(player.width == 324 && player.height == 144);
+        utassert(player.FrameAt(duration - 1) == player.LastFrame() - 1);
+        utassert(player.FrameAt(duration + 100) == player.LastFrame());
+        int pier = 111 + 115 * player.width;
+        int gate = 262 + 56 * player.width;
+        unsigned before = player.pixels[pier];
+        utassert(player.DrawFrame(player.FrameAt(completion)));
+        utassert(player.pixels[pier] != before);
+        unsigned closed = player.pixels[gate];
+        utassert(player.DrawFrame(player.LastFrame()));
+        utassert(player.pixels[gate] != closed);
+        utassert(!player.Running() && !player.Due() && !player.background);
+        utassert(!player.Update(324, full));
+        auto* expected = player.pixels;
+        BridgeAnimation skipped;
+        utassert(skipped.Update(324, full));
+        utassert(skipped.DrawFrame(skipped.LastFrame()));
+        utassert(memcmp(expected, skipped.pixels, player.width * player.height * sizeof(unsigned)) == 0);
+        player.Reset();
+        utassert(!player.pixels && !player.Running());
+    }
+}
 
 void RestrictedUseConfigTest() {
     RestrictedUseConfig cfg;
