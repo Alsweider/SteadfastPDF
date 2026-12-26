@@ -109,7 +109,7 @@ static Str ServerToken() {
 }
 
 static bool CanUseServer() {
-    if (!HasPermission(Perm::InternetAccess)) {
+    if (!HasPermission(Perm::InternetAccess) || !OnlineSessionConnected()) {
         return false;
     }
     return OS_WASM || (gSettings && IsOnlineApiKey(gSettings->onlineApiKey));
@@ -215,8 +215,14 @@ static void FinishList(OnlineJobResult* res) {
         logf("ServerFiles: list failed: %s\n", msg);
         // a rejected key: what we had is not ours to show; otherwise (offline)
         // keep showing the last list
-        if (lastStatus == kHttpStatusUnauthorized) {
+        if (OnlineAccessDenied(lastStatus)) {
             ClearServerList();
+            for (MainWindow* win : gWindows) {
+                if (IsMainWindowValidAndNotClosing(win)) {
+                    Notify(win, msg);
+                    break;
+                }
+            }
         }
         ServerFilesChanged();
         return;

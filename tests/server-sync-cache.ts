@@ -8,6 +8,7 @@
 //
 // Run: bun tests/server-sync-cache.ts [-ng] [--no-build]
 
+import { connectWebSession } from "./web-session-helper.ts";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand, withControlledSumatra, type ControlClient } from "./control.ts";
@@ -55,12 +56,16 @@ export async function testit(): Promise<void> {
   const bytes = readFileSync(join(ROOT, "tests", "issue-5871.pdf"));
   let names = ["cached.pdf"];
   let failing = false;
+  let forbidden = false;
+  let requests = 0;
   const server = Bun.serve({
     port: kPort,
     hostname: "127.0.0.1",
     fetch(req) {
       const url = new URL(req.url);
       if (url.pathname === "/api/files" && req.method === "GET") {
+        requests++;
+        if (forbidden) return new Response("denied", { status: 403 });
         if (failing) {
           return new Response("unavailable", { status: 503 });
         }
@@ -80,6 +85,7 @@ export async function testit(): Promise<void> {
       async (client, proc) => {
         const frame = await waitForFrame(proc.pid!);
         await client.request(ControlCommand.TestContentHash, ["hooks", 0, 0, "", 500]);
+        await connectWebSession(client, proc.pid!);
         await pollUntil(
           () => homePaths(client),
           (p) => has(p, "cached.pdf"),
@@ -95,15 +101,38 @@ export async function testit(): Promise<void> {
           (p) => has(p, "added.pdf"),
           { intervalMs: 250, error: (p) => `${name}: not listed again:\n${p.join("\n")}` },
         );
+        // The server can decline access (e.g. account/application policy).
+        // Refusal must not cause repeated background attempts or a stale remote row.
+        forbidden = true;
+        await pollUntil(
+          () => {
+            postMessage(frame, WM_ACTIVATE, WA_ACTIVE, 0);
+            postMessage(frame, WM_MOUSEMOVE, 0, 0);
+            return homePaths(client);
+          },
+          (p) => has(p, "issue-5871.pdf") && !has(p, "cached.pdf") && !has(p, "added.pdf"),
+          { intervalMs: 250, error: (p) => `${name}: inaccessible server list still shown: ${p.join(", ")}` },
+        );
+        await Bun.sleep(350);
+        const afterDenial = requests;
+        for (let i = 0; i < 4; i++) {
+          postMessage(frame, WM_ACTIVATE, WA_ACTIVE, 0);
+          postMessage(frame, WM_MOUSEMOVE, 0, 0);
+          await Bun.sleep(600);
+        }
+        if (requests !== afterDenial) throw new Error(`${name}: automatic request after HTTP 403`);
+        console.log("server-sync-cache: HTTP 403 ended automatic requests; local history retained");
       },
       args,
     );
 
     // 2. the server fails: the cached list shows
+    forbidden = false;
     failing = true;
     await withControlledSumatra(
       EXE,
-      async (client) => {
+      async (client, proc) => {
+        await connectWebSession(client, proc.pid!);
         await pollUntil(
           () => homePaths(client),
           (p) => has(p, "cached.pdf") && has(p, "added.pdf"),
@@ -117,7 +146,8 @@ export async function testit(): Promise<void> {
     writeFileSync(join(appdata, "SumatraPDF-settings.txt"), `${settings(kOtherKey)}\n`);
     await withControlledSumatra(
       EXE,
-      async (client) => {
+      async (client, proc) => {
+        await connectWebSession(client, proc.pid!);
         // the history row shows; give a cache that would wrongly load time to
         await pollUntil(
           () => homePaths(client),

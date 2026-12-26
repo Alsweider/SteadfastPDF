@@ -256,3 +256,18 @@ test("offline mode clearly labels the restart requirement in all offline locales
   }
   expect(rows?.get("de")).toBe("Offline-Modus (nach Neustart)");
 });
+
+test("the third-party web service connection is labelled in every language", async () => {
+  const { entries } = readCatalog(await Bun.file(new URL("../../translations/catalog.txt", import.meta.url)).text());
+  const connect = entries.get("Connect");
+  const notice = entries.get(
+    "SumatraPDF Web is provided by the SumatraPDF developer. Connecting allows file list updates until you close SteadfastPDF.",
+  );
+  expect(connect?.size).toBe(72);
+  expect(notice?.size).toBe(72);
+  expect(connect?.get("de")).toBe("Verbinden");
+  for (const [locale, text] of notice ?? []) {
+    expect(text, locale).toContain("SumatraPDF Web");
+    expect(text, locale).toContain("SteadfastPDF");
+  }
+});

@@ -826,6 +826,45 @@ void HexViewTest() {
 }
 
 void SumatraPDFWebTest() {
+#if !OS_WASM
+    utassert(!OnlineSessionConnected());
+    u32 reqId = 0;
+    TempStr err;
+    constexpr Str key = StrL("so_abcdefghij_0123456789abcdef0123456789abcdef");
+    utassert(!StartOnlineList(key, &reqId, {}, &err) && reqId == 0);
+    utassert(!StartOnlineUpload(key, StrL("local.pdf"), &reqId, {}, &err) && reqId == 0);
+    utassert(!StartOnlineDownload(key, StrL("remote.pdf"), 1, &reqId, {}, &err) && reqId == 0);
+    utassert(!StartOnlineDelete(key, StrL("remote.pdf"), &reqId, {}, &err) && reqId == 0);
+    SetOnlineSessionConnected(true);
+    utassert(OnlineSessionConnected());
+    SetProcessOfflineMode(true);
+    utassert(!OnlineSessionConnected());
+    utassert(!StartOnlineVerify(key, &reqId, {}, &err) && reqId == 0);
+    utassert(len(OnlineLoginUrlTemp()) == 0);
+    SetProcessOfflineMode(false);
+    // An unsupported, explicitly configured server must not fall through
+    // to the production service. No network request or worker is started.
+    Settings* previous = gSettings;
+    gSettings = NewSettings(StrL("OnlineServer = https://wrong.invalid\nOnlineApiKey = so_abcdefghij_0123456789abcdef0123456789abcdef\n"));
+    utassert(len(OnlineLoginUrlTemp()) == 0);
+    utassert(len(OnlineAccountTemp()) == 0);
+    utassert(!StartOnlineList(key, &reqId, {}, &err) && reqId == 0);
+    utassert(!StartOnlineVerify(key, &reqId, {}, &err) && reqId == 0);
+    DeleteSettings(gSettings);
+    gSettings = previous;
+    OnlineVerifyResult forbidden;
+    forbidden.status = kHttpStatusForbidden;
+    utassert(str::Contains(OnlineVerifyMsgTemp(&forbidden), StrL("HTTP 403")));
+    OnlineJobResult denied;
+    denied.status = kHttpStatusForbidden;
+    DWORD lastStatus = 0;
+    TempStr msg;
+    utassert(OnlineJobFailed(&denied, &lastStatus, &msg) && lastStatus == kHttpStatusForbidden);
+    utassert(str::Contains(msg, StrL("HTTP 403")));
+    utassert(!OnlineSessionConnected());
+    // Refusal must not turn a missing permission into an automatic retry.
+    utassert(!StartOnlineList(key, &reqId, {}, &err) && reqId == 0);
+#endif
     utassert(IsOnlineApiKey(StrL("so_abcdefghij_0123456789abcdef0123456789abcdef")));
     utassert(!IsOnlineApiKey(StrL("")));
     utassert(!IsOnlineApiKey(StrL("so_abcdefghij_0123456789abcdef0123456789abcde")));

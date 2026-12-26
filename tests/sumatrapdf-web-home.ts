@@ -6,6 +6,7 @@
 //
 // Run: bun tests/sumatrapdf-web-home.ts [-ng] [--no-build]   (or via tests/run-almost-all.ts)
 
+import { connectWebSession } from "./web-session-helper.ts";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -173,6 +174,7 @@ export async function testit(): Promise<void> {
       async (client, proc) => {
         const frame = await waitForFrame(proc.pid!);
         await client.setNotificationsEnabled(false);
+        await connectWebSession(client, proc.pid!);
 
         const waitState = (want: ServerState, what: string) =>
           pollUntil(

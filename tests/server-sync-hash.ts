@@ -8,6 +8,7 @@
 //
 // Run: bun tests/server-sync-hash.ts [-ng] [--no-build]
 
+import { connectWebSession } from "./web-session-helper.ts";
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -118,8 +119,9 @@ export async function testit(): Promise<void> {
 
     await withControlledSumatra(
       EXE,
-      async (client) => {
+      async (client, proc) => {
         await client.request(ControlCommand.TestContentHash, ["hooks", 500, 10_000, "stall-share"]);
+        await connectWebSession(client, proc.pid!);
         releaseList();
 
         const want = new Map([
