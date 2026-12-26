@@ -197,7 +197,9 @@ Write-Output ("BUTTON_HWND=" + $button.Handle.ToInt64())
         timeoutMs: 8000, error: "no explicit NG in-frame download confirmation"
       });
       if (requests !== before) throw new Error("font downloaded before explicit consent");
-      await app.client.waitForRenderIdle();
+      // No document is open on Home, so WaitRenderIdle cannot succeed here.
+      // The visible-state log above is the readiness condition for this dialog.
+      await sleep(350);
       // The overlay handles explicit Y/N mnemonics (not whichever button
       // happens to be the default). Verify the real dialog recorded the answer.
       await pressKey(app.frame, yes ? 0x59 : 0x4e);
