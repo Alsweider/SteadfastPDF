@@ -3340,6 +3340,49 @@ static SecretRewriteResult ReplaceWebSnapshotValue(Str data, Str replacement, St
     return len(*output) > 0 ? SecretRewriteResult::Rewritten : SecretRewriteResult::Failed;
 }
 
+// Protect the saved legacy Web credential that the user just used. This is
+// not account rotation: a different key or origin in an older backup must
+// remain available for the separate, explicit profile-wide migration.
+struct PromoteWebSnapshotContext {
+    Str legacy;
+    Str replacement;
+    bool sameOrigin;
+    int keyCount = 0;
+    bool matched = false;
+};
+
+static bool PromoteWebSnapshotCredential(void* raw, Str field, Str value, Str* output) {
+    auto* context = (PromoteWebSnapshotContext*)raw;
+    if (str::Eq(field, StrL("OnlineApiKey"))) {
+        ++context->keyCount;
+        if (context->sameOrigin && str::Eq(value, context->legacy)) {
+            context->matched = true;
+            *output = str::Dup(context->replacement);
+            return len(*output) == len(context->replacement);
+        }
+    }
+    *output = str::Dup(value);
+    return len(*output) == len(value);
+}
+
+static SecretRewriteResult PromoteWebSnapshotValue(Str data, Str legacy, Str replacement, Str requestedOrigin,
+                                                 bool requireMatch, Str* output) {
+    *output = {};
+    CredentialSnapshotContext origin(data);
+    if (!origin.valid || len(legacy) == 0 || IsSealedLocalSecret(legacy) || !IsSealedLocalSecret(replacement))
+        return SecretRewriteResult::Failed;
+    bool sameOrigin = str::Eq(CredentialPurposeTemp(StrL("OnlineApiKey"), origin.onlineEndpoint),
+                              CredentialPurposeTemp(StrL("OnlineApiKey"), requestedOrigin));
+    if (!sameOrigin) return requireMatch ? SecretRewriteResult::Failed : SecretRewriteResult::Unchanged;
+    PromoteWebSnapshotContext context{legacy, replacement, sameOrigin};
+    auto result = RewriteSettingsSecrets(&gSettingsInfo, data, PromoteWebSnapshotCredential, &context, output);
+    if (requireMatch && (!context.matched || context.keyCount != 1)) {
+        FreeSecret(output);
+        return SecretRewriteResult::Failed;
+    }
+    return result;
+}
+
 static void ReportWebCredentialCleanupFailure() {
     if (!gAppQuitting) {
         MaybeDelayedWarningNotification(Tr("The key was removed from settings, but could not be removed from the system credential store."));
@@ -3438,6 +3481,53 @@ bool ReplaceOnlineSettingsCredential(Str replacement, Str requestedOrigin, bool*
 #endif
 }
 
+bool PromoteOnlineSettingsCredential(Str legacy, Str replacement, Str requestedOrigin, bool* writeAttempted) {
+    if (writeAttempted) *writeAttempted = false;
+#if OS_WASM
+    (void)legacy;
+    (void)replacement;
+    (void)requestedOrigin;
+    return false;
+#else
+    if (!gSettings || gDontSaveSettings || !HasPermission(Perm::SavePreferences) ||
+        len(legacy) == 0 || IsSealedLocalSecret(legacy) || !IsSealedLocalSecret(replacement) ||
+        !str::Eq(gSettings->onlineApiKey, legacy)) return false;
+    TempStr path = GetSettingsPathTemp();
+    if (!file::Exists(path) || file::GetSize(path) <= 0 ||
+        !gSettingsProfileLock.locked || !gSettingsProfileLock.TryExclusive()) return false;
+    defer {
+        if (!gSettingsProfileLock.ReturnToShared()) logf("Settings profile lock could not be restored after Web credential protection\n");
+    };
+    CredentialMigrationPlan plan;
+    auto protect = [path, legacy, replacement, requestedOrigin](Str snapshot, Str data, Str* result) {
+        return PromoteWebSnapshotValue(data, legacy, replacement, requestedOrigin, str::Eq(snapshot, path), result);
+    };
+    if (!plan.PrepareWithPaths(path, protect) || len(plan.snapshots[0].replacement) == 0) return false;
+    WatchedFileSetIgnore(gWatchedSettingsFile, true);
+    defer { WatchedFileSetIgnore(gWatchedSettingsFile, false); };
+    // Retain a possibly committed native reference even after uncertain I/O.
+    if (writeAttempted) *writeAttempted = true;
+    if (plan.Commit(true) != CredentialMigrationResult::Rewritten) return false;
+    Str current = file::ReadFile(path);
+    defer { FreeSecret(&current); };
+    if (!str::Eq(current, plan.snapshots[0].replacement)) return false;
+    Settings* cfg = NewSettings(current);
+    if (!cfg) return false;
+    defer { DeleteSettings(cfg); };
+    if (!str::Eq(cfg->onlineApiKey, replacement)) return false;
+    CredentialCacheRemember(CredentialPurposeTemp(StrL("OnlineApiKey"), requestedOrigin), legacy, replacement);
+    FreeSecret(&gSettings->onlineApiKey);
+    gSettings->onlineApiKey = str::Dup(replacement);
+    RememberLastSavedPrefs(current);
+    gSettings->lastPrefUpdate = file::GetModificationTime(path);
+    CrashHandlerSetSettings(gSettings);
+    gLegacyMigrationPending = ProfileNeedsCredentialMigration(path);
+    if (gLegacyMigrationPending) ShowLegacyCredentialMigrationWarning();
+    ScheduleSaveSettings();
+    return true;
+#endif
+}
+
 bool ForgetOnlineSettingsCredential() {
     return ReplaceOnlineSettingsCredential({}, {});
 }
@@ -3460,6 +3550,33 @@ static bool CredentialForgetPlanUnitTest(Str path) {
         if (!file::WriteFileAtomic(paths[i], text)) return false;
     }
     constexpr Str replacement = StrL("@local-secret:v99:synthetic-replacement-envelope");
+    // Promoting a saved legacy key is not changing accounts. A matching
+    // raw key in the same origin is protected; a prior unrelated key is
+    // retained rather than erased or rebound to a different server.
+    {
+        constexpr Str primary = StrL("OnlineServer = http://127.0.0.1:9332\n"
+                                     "OnlineApiKey = synthetic-old-web-key-forget\n");
+        constexpr Str foreign = StrL("OnlineServer = http://localhost:9332\n"
+                                     "OnlineApiKey = synthetic-old-web-key-forget\n");
+        constexpr Str another = StrL("OnlineServer = http://127.0.0.1:9332\n"
+                                     "OnlineApiKey = synthetic-other-web-key\n");
+        Str promoted;
+        defer { FreeSecret(&promoted); };
+        if (PromoteWebSnapshotValue(primary, raw, replacement, StrL("http://127.0.0.1:9332"), true, &promoted) !=
+                SecretRewriteResult::Rewritten ||
+            str::Contains(promoted, raw) || !str::Contains(promoted, replacement)) return false;
+        FreeSecret(&promoted);
+        if (PromoteWebSnapshotValue(foreign, raw, replacement, StrL("http://127.0.0.1:9332"), false, &promoted) !=
+                SecretRewriteResult::Unchanged || len(promoted)) return false;
+        if (PromoteWebSnapshotValue(another, raw, replacement, StrL("http://127.0.0.1:9332"), false, &promoted) !=
+                SecretRewriteResult::Unchanged || len(promoted)) return false;
+        if (PromoteWebSnapshotValue(another, raw, replacement, StrL("http://127.0.0.1:9332"), true, &promoted) !=
+                SecretRewriteResult::Failed || len(promoted)) return false;
+        Str duplicate = str::Dup(str::JoinTemp(primary, StrL("OnlineApiKey = synthetic-other-web-key\n")));
+        defer { FreeSecret(&duplicate); };
+        if (PromoteWebSnapshotValue(duplicate, raw, replacement, StrL("http://127.0.0.1:9332"), true, &promoted) !=
+                SecretRewriteResult::Failed || len(promoted)) return false;
+    }
     {
         RetiredWebCredentials replaced;
         CredentialMigrationPlan plan;

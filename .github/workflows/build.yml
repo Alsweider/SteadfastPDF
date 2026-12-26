@@ -217,9 +217,23 @@ jobs:
           mkdir -m 700 "$XDG_RUNTIME_DIR"
           dbus-run-session -- bash -c '
             set -euo pipefail
-            printf "%s" "synthetic-ci-keyring-password" | gnome-keyring-daemon --unlock --components=secrets
-            STEADFAST_TEST_NATIVE_SECRETS=1 STEADFAST_TEST_LOCKED_SECRETS=1 STEADFAST_TEST_KEYRING_HOME="$HOME" \
-              bun tests/ad-hoc-http-transfer.ts
+            export STEADFAST_TEST_NATIVE_SECRETS=1 STEADFAST_TEST_KEYRING_HOME="$HOME"
+            export GNOME_KEYRING_CONTROL="$XDG_RUNTIME_DIR/keyring"
+            mkdir -m 700 "$GNOME_KEYRING_CONTROL"
+            printf "%s" "synthetic-ci-keyring-password" | gnome-keyring-daemon --unlock --components=secrets --control-directory "$GNOME_KEYRING_CONTROL"
+            bun tests/ad-hoc-http-transfer.ts
+            # The full suite uses an unlocked fixture. Lock and reopen the same
+            # synthetic item separately: --unlock alone starts a daemon; it
+            # does not unlock the running one (GNOME Keyring 42.1 source).
+            out/linux/dbg/test_util -for-ai -credential-lock-fixture
+            printf "%s" "synthetic-ci-keyring-password" | gnome-keyring-daemon --replace --unlock --components=secrets --control-directory "$GNOME_KEYRING_CONTROL"
+            for attempt in {1..20}; do
+              if gdbus call --session --dest org.freedesktop.secrets --object-path /org/freedesktop/secrets/aliases/default --method org.freedesktop.DBus.Properties.Get org.freedesktop.Secret.Collection Locked | grep -q "<false>"; then
+                break
+              fi
+              sleep 0.25
+            done
+            out/linux/dbg/test_util -for-ai -credential-reopen-fixture
           '
       - name: Set SteadfastPDF version
         id: version

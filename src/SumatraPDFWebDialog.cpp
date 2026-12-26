@@ -230,6 +230,12 @@ void SumatraPDFWebWnd::FinishVerify(OnlineVerifyResult* res) {
             bool writeAttempted = false;
             canAdopt = ReplaceOnlineSettingsCredential(res->stored, res->origin, &writeAttempted);
             if (writeAttempted) res->newEnvelope = false;
+        } else if (canAdopt && res->newEnvelope && !IsSealedLocalSecret(res->savedInput)) {
+            // A legacy saved key must be verified on disk, including matching
+            // backups. Do not remove a different historical account's key.
+            bool writeAttempted = false;
+            canAdopt = PromoteOnlineSettingsCredential(res->savedInput, res->stored, res->origin, &writeAttempted);
+            if (writeAttempted) res->newEnvelope = false;
         }
         if (canAdopt) {
             FreeSecret(&gSettings->onlineApiKey);

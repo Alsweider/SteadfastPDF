@@ -3,6 +3,7 @@
 
 #include "base/Base.h"
 #include "base/Crypto.h"
+#include "base/File.h"
 
 #if OS_DARWIN
 #include "base/MacTypesHide.h"
@@ -37,13 +38,12 @@ static bool TestDigestSHA2(Str data, Str verify) {
 // Only the explicitly provisioned disposable CI stores may be locked by
 // this test. Never lock the developer's normal login keyring.
 static void TestLockedCredentialBackend(Str scope, Str purpose, Str sealed, Str secret) {
-#if OS_DARWIN || OS_LINUX
+#if OS_DARWIN
     if (!getenv("STEADFAST_TEST_LOCKED_SECRETS")) return;
     printf("Native credential test: locked store must not prompt\n");
     fflush(stdout);
     Str plaintext;
     defer { FreeSecret(&plaintext); };
-#if OS_DARWIN
     const char* path = getenv("STEADFAST_TEST_KEYCHAIN");
     const char* password = getenv("STEADFAST_TEST_KEYCHAIN_PASSWORD");
     utassert(path && password && *path && *password);
@@ -68,32 +68,6 @@ static void TestLockedCredentialBackend(Str scope, Str purpose, Str sealed, Str 
     bool unlocked = unlock();
     utassert(refused && stillLocked && unlocked);
     if (!refused || !stillLocked || !unlocked) return;
-#else
-    // The test runner creates a private D-Bus session and temporary HOME
-    // before setting this flag. Lock its default collection via the standard
-    // Secret Service interface, and prove that the collection is locked.
-    const char* home = getenv("HOME");
-    const char* testHome = getenv("STEADFAST_TEST_KEYRING_HOME");
-    utassert(home && testHome && strcmp(home, testHome) == 0 && getenv("DBUS_SESSION_BUS_ADDRESS"));
-    if (!home || !testHome || strcmp(home, testHome) != 0 || !getenv("DBUS_SESSION_BUS_ADDRESS")) return;
-    constexpr const char* lockedCheck =
-        "gdbus call --session --dest org.freedesktop.secrets "
-        "--object-path /org/freedesktop/secrets/aliases/default "
-        "--method org.freedesktop.DBus.Properties.Get org.freedesktop.Secret.Collection Locked "
-        "| grep -q '<true>'";
-    int locked = system("gdbus call --session --dest org.freedesktop.secrets "
-                        "--object-path /org/freedesktop/secrets --method org.freedesktop.Secret.Service.Lock "
-                        R"cmd("['/org/freedesktop/secrets/aliases/default']" >/dev/null)cmd");
-    utassert(locked == 0 && system(lockedCheck) == 0);
-    bool refused = !OpenLocalSecretWithoutPrompt(scope, purpose, sealed, &plaintext) && len(plaintext) == 0;
-    FreeSecret(&plaintext);
-    bool stillLocked = system(lockedCheck) == 0;
-    // The password belongs only to the fixture in build.yml.
-    bool unlocked = system("printf '%s' 'synthetic-ci-keyring-password' | "
-                           "gnome-keyring-daemon --unlock --components=secrets >/dev/null") == 0;
-    utassert(refused && stillLocked && unlocked);
-    if (!refused || !stillLocked || !unlocked) return;
-#endif
     bool reopened = OpenLocalSecretWithoutPrompt(scope, purpose, sealed, &plaintext) && str::Eq(plaintext, secret);
     utassert(reopened);
     if (reopened) printf("Native credential test: locked store rejected, unlock verified\n");
@@ -105,6 +79,61 @@ static void TestLockedCredentialBackend(Str scope, Str purpose, Str sealed, Str 
     (void)secret;
 #endif
 }
+
+#if OS_LINUX
+// Run these two phases as separate test_util invocations in the same private
+// CI keyring, with the daemon restarted and unlocked between them. The
+// gnome-keyring --unlock option is a startup operation, not a way to unlock
+// an already running daemon. This also proves persistence across a restart
+// without reusing a libsecret proxy or its cached service session.
+bool TestLinuxLockedCredentialFixture(bool reopen) {
+    const char* home = getenv("HOME");
+    const char* testHome = getenv("STEADFAST_TEST_KEYRING_HOME");
+    if (!getenv("STEADFAST_TEST_NATIVE_SECRETS") || !home || !testHome ||
+        strcmp(home, testHome) != 0 || !getenv("DBUS_SESSION_BUS_ADDRESS")) return false;
+    TempStr path = path::JoinTemp(Str(home), StrL("credential-lock-reference"));
+    constexpr Str scope = StrL("org.example.SteadfastPDF.LockFixture");
+    constexpr Str purpose = StrL("synthetic-locked-key");
+    constexpr Str secret = StrL("synthetic-locked-store-canary");
+    constexpr const char* lockedCheck =
+        "gdbus call --session --dest org.freedesktop.secrets "
+        "--object-path /org/freedesktop/secrets/aliases/default "
+        "--method org.freedesktop.DBus.Properties.Get org.freedesktop.Secret.Collection Locked "
+        "| grep -q '<true>'";
+    constexpr const char* unlockedCheck =
+        "gdbus call --session --dest org.freedesktop.secrets "
+        "--object-path /org/freedesktop/secrets/aliases/default "
+        "--method org.freedesktop.DBus.Properties.Get org.freedesktop.Secret.Collection Locked "
+        "| grep -q '<false>'";
+    Str sealed, plaintext;
+    defer { FreeSecret(&sealed); FreeSecret(&plaintext); };
+    if (system(unlockedCheck) != 0) return false;
+    if (reopen) {
+        sealed = file::ReadFile(path);
+        if (!IsSealedLocalSecret(sealed) ||
+            !OpenLocalSecretWithoutPrompt(scope, purpose, sealed, &plaintext) ||
+            !str::Eq(plaintext, secret)) return false;
+        FreeSecret(&plaintext);
+        if (!RemoveLocalSecret(scope, purpose, sealed) ||
+            OpenLocalSecretWithoutPrompt(scope, purpose, sealed, &plaintext) || len(plaintext) != 0 ||
+            !file::Delete(path)) return false;
+        printf("Native credential test: original secret reopened after isolated daemon restart and unlock\n");
+        return true;
+    }
+    if (!SealLocalSecret(scope, purpose, secret, &sealed) || !IsSealedLocalSecret(sealed) ||
+        str::Contains(sealed, secret) || !OpenLocalSecretWithoutPrompt(scope, purpose, sealed, &plaintext) ||
+        !str::Eq(plaintext, secret) || !file::WriteFile(path, sealed)) return false;
+    FreeSecret(&plaintext);
+    int locked = system("gdbus call --session --dest org.freedesktop.secrets "
+                        "--object-path /org/freedesktop/secrets --method org.freedesktop.Secret.Service.Lock "
+                        R"cmd("['/org/freedesktop/secrets/aliases/default']" >/dev/null)cmd");
+    if (locked != 0 || system(lockedCheck) != 0 ||
+        OpenLocalSecretWithoutPrompt(scope, purpose, sealed, &plaintext) || len(plaintext) != 0 ||
+        system(lockedCheck) != 0) return false;
+    printf("Native credential test: locked Secret Service refused access without unlocking\n");
+    return true;
+}
+#endif
 
 static void TestLocalCredentialBackend() {
     constexpr Str scope = StrL("org.example.SteadfastPDF.CredentialTest");

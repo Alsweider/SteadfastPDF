@@ -136,6 +136,7 @@ bool ForgetOnlineSettingsCredential();
 // Atomically commit a verified replacement to the primary snapshot last,
 // after removing the old key from both managed backups.
 bool ReplaceOnlineSettingsCredential(Str replacement, Str origin, bool* writeAttempted = nullptr);
+bool PromoteOnlineSettingsCredential(Str legacy, Str replacement, Str origin, bool* writeAttempted = nullptr);
 bool CanProtectSavedCredentials();
 void StartProtectSavedCredentials();
 // Prepare a complete snapshot without changing live window/session state.

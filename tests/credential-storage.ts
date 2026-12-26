@@ -86,6 +86,19 @@ async function expectPage(client: ControlClient, path: string, page: number): Pr
   );
 }
 
+function savedSessionPage(settings: string, document: string): number | undefined {
+  const part = /^SessionData\s*\[\s*([\s\S]*?)^\]/m.exec(readFileSync(settings, "utf8"))?.[1] ?? "";
+  const lines = part.split(/\r?\n/).map((line) => line.trim());
+  const idx = lines.indexOf(`FilePath = ${document}`);
+  if (idx < 0) return undefined;
+  for (const line of lines.slice(idx + 1)) {
+    if (line === "]" || line === "[") break;
+    const match = /^PageNo\s*=\s*(\d+)$/.exec(line);
+    if (match) return Number(match[1]);
+  }
+  return undefined;
+}
+
 function checkProfile(dir: string, settings: string, canaries: string[]): void {
   for (const path of [settings, `${settings}.bak`, `${settings}.bak.recovery`]) {
     assert(existsSync(path), `${kName}: managed snapshot missing`);
@@ -129,6 +142,39 @@ export async function testit(): Promise<void> {
   writeFileSync(`${settings}.bak`, seed(encrypted, plain, pdfKey, 1, 1));
   writeFileSync(`${settings}.bak.recovery`, seed(encrypted, plain, pdfKey, 1, 2));
 
+  // The actual recovery offer is intentionally suppressed by both editions
+  // whenever -dbg-control is supplied. Exercise it with a genuinely ordinary
+  // startup first, then inspect the same migrated profile with control-based
+  // page assertions and a cold restart. No test-only recovery path is enabled.
+  const ordinary = Bun.spawn([EXE, "-appdata", profile, "-log-to-file", join(profile, "ordinary.log")], {
+    stdout: "ignore",
+    stderr: "ignore",
+  });
+  try {
+    const later = await pollUntil(
+      () => findLater(ordinary.pid),
+      (h) => h !== 0,
+      { timeoutMs: 30000, error: () => `${kName}: ordinary startup recovery dialog missing (exit=${ordinary.exitCode})` },
+    );
+    checkProfile(profile, settings, canaries);
+    assert.equal(savedSessionPage(settings, encrypted), 2, "Migration changed the encrypted tab's page");
+    assert.equal(savedSessionPage(settings, plain), 3, "Migration changed the plain tab's page");
+    const recoveryBefore = readFileSync(`${settings}.bak.recovery`);
+    postMessage(later, BM_CLICK, 0, 0);
+    await pollUntil(() => findLater(ordinary.pid), (h) => h === 0);
+    const frame = await waitForFrame(ordinary.pid, 30000);
+    sendCommand(frame, cmdId("CmdExit"));
+    assert(await waitForExit(ordinary), `${kName}: ordinary reader did not quit`);
+    assert.equal(ordinary.exitCode, 0);
+    assert(readFileSync(`${settings}.bak.recovery`).equals(recoveryBefore), "Decide later changed the protected recovery copy");
+    checkProfile(profile, settings, canaries);
+    assert.equal(savedSessionPage(settings, encrypted), 2);
+    assert.equal(savedSessionPage(settings, plain), 3);
+    console.log(`${kName}: ordinary startup protected all three snapshots, recovery retained, both saved pages intact`);
+  } finally {
+    await killAndWait(ordinary);
+  }
+
   for (let run = 0; run < 2; run++) {
     const pipe = uniquePipeName(kName);
     const proc = Bun.spawn(
@@ -137,18 +183,6 @@ export async function testit(): Promise<void> {
     );
     let client: ControlClient | undefined;
     try {
-      // Startup must preserve the recovery snapshot; decide later, never
-      // restore it over today's two open tabs.
-      const later = await pollUntil(
-        () => findLater(proc.pid),
-        (h) => h !== 0,
-        { error: `${kName}: missing settings recovery dialog` },
-      );
-      postMessage(later, BM_CLICK, 0, 0);
-      await pollUntil(
-        () => findLater(proc.pid),
-        (h) => h === 0,
-      );
       client = await ControlClient.connect(pipe);
       const frame = await waitForFrame(proc.pid);
       await client.waitForSessionRestored(30000);
@@ -164,6 +198,9 @@ export async function testit(): Promise<void> {
         sendCommand(frame, cmdId("CmdGoToPrevPage"));
         await expectPage(client, plain, 2);
         sendCopyDataW(frame, kCopyDataDdeW, "[CmdDebugSaveSettings]");
+        await pollUntil(() => savedSessionPage(settings, plain), (page) => page === 2, {
+          error: `${kName}: explicit session save did not persist page 2`,
+        });
       }
       await client.quit();
       assert(await waitForExit(proc), `${kName}: reader did not quit`);
