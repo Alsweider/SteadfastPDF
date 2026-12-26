@@ -57,6 +57,7 @@ static const i32 gNoDocWhitelist[] = {
     CmdManageStamps,
     CmdDownloadOptionalHanFont,
     CmdImportOptionalHanFont,
+    CmdManageOptionalFonts,
     CmdProtectSavedCredentials,
     CmdChooseOcrEngine,
     CmdOcrLanguageSetup,
@@ -126,6 +127,7 @@ static const i32 gNoDocWhitelist[] = {
 static const i32 gHiddenOnWasm[] = {
     CmdDownloadOptionalHanFont,
     CmdImportOptionalHanFont,
+    CmdManageOptionalFonts,
     CmdProtectSavedCredentials,
     CmdRunPDFScript,
     CmdLocateFile,
@@ -321,6 +323,7 @@ static const i32 removeIfNoCopyPerms[] = {
 static const i32 removeIfNoDiskAccessPerm[] = {
     CmdDownloadOptionalHanFont,
     CmdImportOptionalHanFont,
+    CmdManageOptionalFonts,
     CmdRunPDFScript,
     CmdLocateFile,
     CmdImagesToPdf,
@@ -429,6 +432,9 @@ static const i32 removeIfChm[] = {
 };
 
 static const i32 gBlacklistCommandsFromPalette[] = {
+    // Keep the individual actions available to notifications and shortcuts.
+    CmdDownloadOptionalHanFont,
+    CmdImportOptionalHanFont,
     CmdNone,
     CmdCommandPalette,
     CmdNavigateTableOfContents,

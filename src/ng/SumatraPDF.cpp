@@ -5591,6 +5591,11 @@ static void OnHanFontPicked(MainWindow* win, Str path) {
 static void OnHanDownloadAnswer(MainWindow* win, int answer) {
     if (answer == MbRetYes && IsMainWindowValidAndNotClosing(win)) StartOptionalHanFontAction(win);
 }
+static void OnAdditionalFontsChoice(MainWindow* win, int answer) {
+    if (!IsMainWindowValidAndNotClosing(win)) return;
+    if (answer == MbRetYes) ExecuteCmd(win, CmdDownloadOptionalHanFont);
+    if (answer == MbRetNo) ExecuteCmd(win, CmdImportOptionalHanFont);
+}
 #endif
 
 static void OnImagePicked(ImagePickCtx* ctx, Str path) {
@@ -7925,6 +7930,15 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
         case CmdProtectSavedCredentials:
             StartProtectSavedCredentials();
             break;
+        case CmdManageOptionalFonts: {
+            if (!HasPermission(Perm::DiskAccess)) break;
+            bool installed = OptionalHanFontInstalled();
+            TempStr status = installed ? Tr("Source Han Serif is installed.") : Tr("Source Han Serif is not installed.");
+            TempStr detail = fmt("Source Han Serif (%s)\n\n%s", str::FormatSizeShortTemp(kOptionalHanFontSize), status);
+            ShowAdditionalFontsChoice(win, detail, HasPermission(Perm::InternetAccess),
+                                      MkFunc1<MainWindow, int>(OnAdditionalFontsChoice, win));
+            break;
+        }
         case CmdDownloadOptionalHanFont: {
             if (!HasPermission(Perm::DiskAccess | Perm::InternetAccess)) break;
             TempStr text = fmt("Source Han Serif (%s)\nGitHub: Alsweider/SteadfastPDF\n\n%s?",

@@ -372,6 +372,7 @@ void AdvancedSettingsWnd::DrawListBoxItem(VirtListBox::DrawItemEvent* ev) {
         gfx->FillRoundedRect(rc, DpiScale(kAdvRadius), colBg);
     }
 
+    if (!CanChangeAdvancedSetting(item)) colText = colMuted;
     PlatformFont* font = lb->font;
     Rect rcName{};
     Rect rcVal{};
@@ -727,7 +728,7 @@ void AdvancedSettingsWnd::CommitEditValue() {
 // happens on double-click or Enter.
 void AdvancedSettingsWnd::ActivateItem(int lbIdx) {
     SettingItem* item = model->ItemAt(lbIdx);
-    if (!item) {
+    if (!CanChangeAdvancedSetting(item)) {
         return;
     }
     if (item->type == SettingType::Bool) {
@@ -754,7 +755,7 @@ void AdvancedSettingsWnd::ApplyChangesAndSave() {
     SettingsApplyState before = GetSettingsApplyState();
     bool didChange = false;
     for (SettingItem* item : items) {
-        if (!item->changed) {
+        if (!item->changed || !CanChangeAdvancedSetting(item)) {
             continue;
         }
         didChange = true;
@@ -889,7 +890,7 @@ bool AdvancedSettingsWnd::RestoreSelectedDefault(bool isEditingValue, bool isEdi
     }
     int lbIdx = listBox->GetCurrentSelection();
     SettingItem* item = model->ItemAt(lbIdx);
-    if (!item) {
+    if (!CanChangeAdvancedSetting(item)) {
         return false;
     }
     if (isEditingEnum) {
@@ -1420,6 +1421,34 @@ TempStr AdvSettingsRowsResultTemp(Str action, int arg, int* exitCodeOut) {
         }
         return finish(0);
     }
+    if (str::StartsWith(action, StrL("filter:"))) {
+        StrVec words;
+        SplitFilterToWords(Str(action.s + 7, len(action) - 7), words);
+        Vec<SettingRow> filtered;
+        CollectFilteredSettings(wnd->items, words, filtered);
+        for (const SettingRow& row : filtered) {
+            if (row.itemIdx < 0) continue;
+            out.Append(wnd->items[row.itemIdx]->name);
+            out.AppendChar('\n');
+        }
+        return finish(0);
+    }
+    if (str::StartsWith(action, StrL("privacy-toggle:"))) {
+        Str name(action.s + 15, len(action) - 15);
+        if (!str::Eq(name, StrL("OfflineMode")) && !str::Eq(name, StrL("EnableAI")) &&
+            !str::Eq(name, StrL("EnableOnlineTranslation"))) return finish(1);
+        for (int i = 0; i < len(wnd->items); i++) {
+            SettingItem* item = wnd->items[i];
+            if (!str::Eq(item->name, name) || item->type != SettingType::Bool) continue;
+            int row = FindSettingRow(wnd->model->rows, i);
+            if (row < 0) return finish(1);
+            bool editable = CanChangeAdvancedSetting(item);
+            wnd->ActivateItem(row);
+            out.Append(fmt("editable=%d value=%s\n", (int)editable, FormatSettingValueTemp(item)));
+            return finish(0);
+        }
+        return finish(1);
+    }
     if (str::Eq(action, StrL("nondefault"))) {
         int n = 0;
         for (SettingItem* item : wnd->items) {
@@ -1456,7 +1485,7 @@ TempStr AdvSettingsRowsResultTemp(Str action, int arg, int* exitCodeOut) {
             out.Append(StrL("ERROR no-bool\n"));
             return finish(1);
         }
-        target->boolVal = !target->boolVal;
+        if (CanChangeAdvancedSetting(target)) target->boolVal = !target->boolVal;
         wnd->NoteItemEdited(target);
         if (wnd->listBox) {
             wnd->listBox->Invalidate();

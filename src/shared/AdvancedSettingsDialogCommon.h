@@ -78,6 +78,7 @@ TempStr FormatSettingDefaultTemp(SettingItem* item);
 void PreviewSettingChange(SettingItem* item);
 void EndPreviewSettingChange();
 void SetItemChanged(SettingItem* item);
+bool CanChangeAdvancedSetting(const SettingItem* item);
 void RestoreSettingDefault(SettingItem* item);
 void CollectSettings(Vec<SettingItem*>& items, Vec<SettingSection*>& sections);
 void CollectFilteredSettings(Vec<SettingItem*>& items, const StrVec& words, Vec<SettingRow>& rows);

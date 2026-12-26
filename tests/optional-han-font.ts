@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
 import { ROOT, USE_NG, pollUntil, runStandalone, tmpPath, writeAppdata } from "./util.ts";
 import { launchControlled, killAndWait, pressEnter, pressEscape } from "./win-automation.ts";
-import { WM_COMMAND, postMessage, sleep, waitForTopWindow } from "./winapi.ts";
+import { WM_COMMAND, enumChildWindows, getClassName, getControlText, getWindowText, postMessage, sleep, waitForTopWindow } from "./winapi.ts";
 
 const font = join(ROOT, "ext/mupdf/resources/fonts/han/SourceHanSerif-Regular.ttc");
 const sha = "726980979562d058e54c0de8feed0fef24b97262161d6fe9a48ed9beed5da887";
@@ -36,9 +36,32 @@ export async function testit(): Promise<void> {
     if (r[0] !== 0) throw new Error(`font probe ${action}: ${r}`);
     return String(r[1]);
   };
-  async function answerDownload(yes: boolean) {
-    const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdDownloadOptionalHanFont"]);
-    if (r[0] !== 0) throw new Error("download command failed");
+  async function chooseManager(choice: string, installed: boolean) {
+    const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdManageOptionalFonts"]);
+    if (r[0] !== 0) throw new Error("font manager command failed");
+    const dlg = await waitForTopWindow(app.proc.pid!, "#32770", 8000);
+    if (!dlg || getWindowText(dlg) !== "Additional fonts") throw new Error("font manager dialog missing");
+    let button = 0, text = "";
+    enumChildWindows(dlg, hwnd => {
+      const cls = getClassName(hwnd);
+      if (cls !== "Static" && cls !== "Button") return true;
+      const label = getControlText(hwnd);
+      text += label + "\n";
+      if (cls === "Button" && label.replaceAll("&", "").trim() === choice) button = hwnd;
+      return true;
+    });
+    if (!text.includes(installed ? "Source Han Serif is installed." : "Source Han Serif is not installed."))
+      throw new Error(`font manager status incorrect: ${text}`);
+    if (!button) throw new Error(`font manager choice missing: ${choice}: ${text}`);
+    postMessage(button, 0x00f5, 0, 0); // BM_CLICK on the observed button only.
+  }
+  async function answerDownload(yes: boolean, fromManager = false) {
+    if (fromManager) {
+      await chooseManager("Download from website", false);
+    } else {
+      const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdDownloadOptionalHanFont"]);
+      if (r[0] !== 0) throw new Error("download command failed");
+    }
     if (USE_NG) {
       await sleep(350);
       if (yes) await pressEnter(app.frame); else await pressEscape(app.frame);
@@ -60,15 +83,18 @@ export async function testit(): Promise<void> {
     if (await probe("archive") !== "complete=1") throw new Error("embedded font catalogue incomplete");
     if (await probe("probe") !== "bytes=0" || requests !== 0 || existsSync(dest)) throw new Error("missing Han automatically fetched");
     console.log("PASS missing optional font: no automatic request");
-    await answerDownload(false); await sleep(700);
+    await chooseManager("Cancel", false); await sleep(400);
+    if (requests !== 0 || existsSync(dest)) throw new Error("closing font manager initiated download");
+    await answerDownload(false, true); await sleep(700);
     if (requests !== 0 || existsSync(dest)) throw new Error("cancelled consent initiated download");
-    await answerDownload(true); await waitRequest(1); await waitPartsGone();
+    await answerDownload(true, true); await waitRequest(1); await waitPartsGone();
     if (existsSync(dest) || await probe("installed") !== "installed=0") throw new Error("same-size corrupt font was installed");
     console.log("PASS explicit cancellation and same-size corrupted response rejection");
     served = good;
     await answerDownload(true); await waitRequest(2);
     await pollUntil(async () => await probe("installed"), s=>s === "installed=1", { timeoutMs: 25000, error: s=>`verified font not installed: ${s}` });
     if (digest(readFileSync(dest)) !== sha) throw new Error("downloaded font digest mismatch");
+    await chooseManager("Cancel", true); await sleep(400);
     // New process proves the verified cache serves the actual loader, no network.
     app.client.close(); await killAndWait(app.proc); app = await launch();
     if (await probe("probe") !== "bytes=24810724" || requests !== 2) throw new Error("verified cache wasn't used offline");

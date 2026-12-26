@@ -98,7 +98,7 @@ struct SettingField {
     const FieldInfo* field = nullptr;
     int offset = 0;
 };
-void CollectSettingFields(Vec<SettingField>& out);
+void CollectSettingFields(Vec<SettingField>& out, bool forAdvancedDialog = false);
 u8* SettingFieldPtr(int offset);
 
 FileState* NewFileState(Str);

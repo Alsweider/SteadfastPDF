@@ -116,6 +116,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/offline-mode.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/advanced-privacy-settings.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/sumatrapdf-web-dialog.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/sumatrapdf-web-home.ts -ng --no-build
@@ -366,6 +368,8 @@ jobs:
           bun tests/ai-opt-in.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/offline-mode.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/advanced-privacy-settings.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/sumatrapdf-web-dialog.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

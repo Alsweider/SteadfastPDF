@@ -265,6 +265,34 @@ TempStr AdvSettingsRowsResultTemp(Str action, int arg, int* exitCodeOut) {
         }
         return finish(0);
     }
+    if (str::StartsWith(action, StrL("filter:"))) {
+        StrVec words;
+        SplitFilterToWords(Str(action.s + 7, len(action) - 7), words);
+        Vec<SettingRow> filtered;
+        CollectFilteredSettings(gAdv.items, words, filtered);
+        for (const SettingRow& row : filtered) {
+            if (row.itemIdx < 0) continue;
+            out.Append(gAdv.items[row.itemIdx]->name);
+            out.AppendChar('\n');
+        }
+        return finish(0);
+    }
+    if (str::StartsWith(action, StrL("privacy-toggle:"))) {
+        Str name(action.s + 15, len(action) - 15);
+        if (!str::Eq(name, StrL("OfflineMode")) && !str::Eq(name, StrL("EnableAI")) &&
+            !str::Eq(name, StrL("EnableOnlineTranslation"))) return finish(1);
+        for (int i = 0; i < len(gAdv.items); i++) {
+            SettingItem* item = gAdv.items[i];
+            if (!str::Eq(item->name, name) || item->type != SettingType::Bool) continue;
+            int row = FindSettingRow(gAdv.rows, i);
+            if (row < 0) return finish(1);
+            bool editable = CanChangeAdvancedSetting(item);
+            ActivateItem(row);
+            out.Append(fmt("editable=%d value=%s\n", (int)editable, FormatSettingValueTemp(item)));
+            return finish(0);
+        }
+        return finish(1);
+    }
     if (str::Eq(action, StrL("nondefault"))) {
         int n = 0;
         for (SettingItem* item : gAdv.items) {
@@ -300,7 +328,7 @@ TempStr AdvSettingsRowsResultTemp(Str action, int arg, int* exitCodeOut) {
             out.Append(StrL("ERROR no-bool\n"));
             return finish(1);
         }
-        target->boolVal = !target->boolVal;
+        if (CanChangeAdvancedSetting(target)) target->boolVal = !target->boolVal;
         SetItemChanged(target);
         AppShellInvalidate(gAdv.win);
         int n = CountChangedSettings();
@@ -450,7 +478,7 @@ static void ApplyChangesAndSave() {
     SettingsApplyState before = GetSettingsApplyState();
     bool didChange = false;
     for (SettingItem* item : gAdv.items) {
-        if (!item->changed) {
+        if (!item->changed || !CanChangeAdvancedSetting(item)) {
             continue;
         }
         didChange = true;
@@ -500,7 +528,7 @@ static void ApplyChangesAndSave() {
 // orig's ActivateItem: toggle a bool, or begin editing a value
 static void ActivateItem(int lbIdx) {
     SettingItem* item = RowItem(lbIdx);
-    if (!item) {
+    if (!CanChangeAdvancedSetting(item)) {
         return;
     }
     int idx = gAdv.rows[lbIdx].itemIdx;
@@ -782,6 +810,7 @@ static gp::El* AdvSettingRow(gp::Ctx* cx, int i, float valDx, Color colBg, Color
     if (i == gAdv.sel) {
         row->Bg(ToGpui(AccentColor(colBg, kAdvSelShift)));
     }
+    if (!CanChangeAdvancedSetting(item)) colText = colMuted;
     Str name = SettingRowName(gAdv.items, r);
     row->Child(
         FilterHighlightText(cx, name, gAdv.filterWords, ToGpui(colText), kAdvTextFontPx)->Flex1()->MinW(0)->ClipX());
@@ -1398,7 +1427,7 @@ static bool AdvIsRestoreDefaultKey(const gp::KeyEvent* ev) {
 
 static bool AdvRestoreDefault() {
     SettingItem* item = RowItem(gAdv.sel);
-    if (!item) {
+    if (!CanChangeAdvancedSetting(item)) {
         return false;
     }
     // typing a value: Delete edits that text

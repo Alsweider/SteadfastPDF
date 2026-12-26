@@ -27,7 +27,7 @@
 
 #include "SumatraLog.h"
 
-#include <RestartManager.h>
+#include "UpgradeThumbnailPolicy.h"
 
 // The parts of the installer and uninstaller that orig and ng have in common:
 // finding and checking the installation directory, shortcuts, and PATH management,
@@ -450,9 +450,86 @@ static void ShowPortableUpgradeMsg(HWND hwnd, Str message, UINT flags) {
     MessageBoxW(hwnd, CWStrTemp(message), CWStrTemp(Tr("SteadfastPDF Update")), flags);
 }
 
-// Restart Manager is used only to identify applications with the failed file open.
-// Never call RmShutdown or RmRestart: applications are left under the user's control.
-static TempStr UpgradeFileUsersTemp(Str target) {
+// Allow only the Windows Thumbnail Cache COM surrogate, never another
+// dllhost instance, a service, an application or a process from another user.
+// If the command line cannot be obtained, the ordinary manual Retry remains.
+static bool UpgradeThumbnailCommandLine(HANDLE process) {
+    // Match the existing Windows 10+ diagnostic query in SumatraLog.cpp,
+    // but fail closed on unsupported systems, malformed data or access denial.
+    using QueryProcessFn = LONG(WINAPI*)(HANDLE, ULONG, PVOID, ULONG, PULONG);
+    auto query = reinterpret_cast<QueryProcessFn>(
+        GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "NtQueryInformationProcess"));
+    if (!query) return false;
+    constexpr ULONG kProcessCommandLineInformation = 60;
+    ULONG needed = 0;
+    query(process, kProcessCommandLineInformation, nullptr, 0, &needed);
+    if (needed < sizeof(void*) * 2 || needed > 65536) return false;
+    ULONG capacity = needed;
+    auto* buf = (u8*)malloc(capacity);
+    if (!buf) return false;
+    defer { free(buf); };
+    if (query(process, kProcessCommandLineInformation, buf, capacity, &needed) < 0) return false;
+    struct CommandLine { USHORT length, maximumLength; PWSTR buffer; };
+    if (needed < sizeof(CommandLine) || needed > capacity) return false;
+    auto* line = (CommandLine*)buf;
+    uintptr_t base = (uintptr_t)buf;
+    uintptr_t start = (uintptr_t)line->buffer;
+    if (start < base + sizeof(CommandLine) || start - base > needed ||
+        line->length == 0 || line->length % sizeof(WCHAR) != 0 ||
+        line->length > line->maximumLength || start % alignof(WCHAR) != 0 ||
+        line->length > needed - (start - base)) return false;
+    int chars = line->length / sizeof(WCHAR);
+    // Reject embedded NULs so parsing cannot accept a misleading prefix.
+    for (int i = 0; i < chars; i++) if (line->buffer[i] == 0) return false;
+    WCHAR* copy = AllocArrayTemp<WCHAR>(chars + 1);
+    memcpy(copy, line->buffer, line->length);
+    copy[chars] = 0;
+    return IsThumbnailCacheCommandLine(copy);
+}
+
+static bool UpgradeSameUser(HANDLE process) {
+    HANDLE other = nullptr, self = nullptr;
+    if (!OpenProcessToken(process, TOKEN_QUERY, &other)) return false;
+    defer { CloseHandle(other); };
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &self)) return false;
+    defer { CloseHandle(self); };
+    alignas(TOKEN_USER) BYTE otherUser[sizeof(TOKEN_USER) + SECURITY_MAX_SID_SIZE]{};
+    alignas(TOKEN_USER) BYTE selfUser[sizeof(TOKEN_USER) + SECURITY_MAX_SID_SIZE]{};
+    DWORD size = 0;
+    if (!GetTokenInformation(other, TokenUser, otherUser, sizeof(otherUser), &size) ||
+        !GetTokenInformation(self, TokenUser, selfUser, sizeof(selfUser), &size)) return false;
+    return EqualSid(((TOKEN_USER*)otherUser)->User.Sid, ((TOKEN_USER*)selfUser)->User.Sid) != FALSE;
+}
+
+static bool IsUpgradeThumbnailHelper(HANDLE process, const RM_UNIQUE_PROCESS& expected) {
+    if (!process || expected.dwProcessId == 0 || expected.dwProcessId == GetCurrentProcessId()) return false;
+    FILETIME created{}, exited{}, kernel{}, user{};
+    if (!GetProcessTimes(process, &created, &exited, &kernel, &user) ||
+        CompareFileTime(&created, &expected.ProcessStartTime) != 0) return false;
+    DWORD currentSession = 0, otherSession = 0;
+    if (!ProcessIdToSessionId(GetCurrentProcessId(), &currentSession) ||
+        !ProcessIdToSessionId(expected.dwProcessId, &otherSession) ||
+        currentSession == 0 || currentSession != otherSession || !UpgradeSameUser(process)) return false;
+    WCHAR image[32768]{};
+    DWORD imageLen = dimofi(image);
+    WCHAR system[MAX_PATH]{};
+    UINT systemLen = GetSystemDirectoryW(system, dimofi(system));
+    if (systemLen == 0 || systemLen >= dimof(system) ||
+        !QueryFullProcessImageNameW(process, 0, image, &imageLen)) return false;
+    TempStr expectedPath = path::JoinTemp(ToUtf8Temp(system), StrL("dllhost.exe"));
+    if (!str::EqI(ToUtf8Temp(image), expectedPath)) return false;
+    // Do not rely on a process name alone, or close a critical process.
+    using CriticalFn = BOOL(WINAPI*)(HANDLE, PBOOL);
+    auto critical = reinterpret_cast<CriticalFn>(
+        GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "IsProcessCritical"));
+    BOOL isCritical = TRUE;
+    return critical && critical(process, &isCritical) && !isCritical && UpgradeThumbnailCommandLine(process);
+}
+
+// Restart Manager identifies applications with the failed file open. Offer
+// explicit closure ONLY for a single verified Thumbnail Cache surrogate.
+static TempStr UpgradeFileUsersTemp(Str target, RM_UNIQUE_PROCESS* thumbnail = nullptr) {
+    if (thumbnail) *thumbnail = {};
     HMODULE rm = LoadLibraryExW(L"Rstrtmgr.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
     if (!rm) {
         return {};
@@ -510,7 +587,49 @@ static TempStr UpgradeFileUsersTemp(Str target) {
         }
         result.Append(fmt("%s (PID %u)", path::GetBaseNameTemp(ToUtf8Temp(image)), (u32)user.dwProcessId));
     }
+    if (thumbnail && count == 1 && len(result) > 0) {
+        const auto& user = users[0].Process;
+        AutoCloseHandle process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, user.dwProcessId);
+        if (IsUpgradeThumbnailHelper(process, user)) *thumbnail = user;
+    }
     return str::DupTemp(ToStr(result));
+}
+
+// After the user chooses the labelled action, query the exact failed file
+// again, reopen and verify the same process identity on the terminating handle.
+// A stale PID or any newly reported holder prevents termination.
+static void CloseUpgradeThumbnailHelper(Str target, const RM_UNIQUE_PROCESS& expected) {
+    RM_UNIQUE_PROCESS current{};
+    UpgradeFileUsersTemp(target, &current);
+    if (!SameUpgradeProcess(current, expected)) return;
+    AutoCloseHandle process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE | SYNCHRONIZE,
+                                          FALSE, expected.dwProcessId);
+    if (!IsUpgradeThumbnailHelper(process, expected)) return;
+    if (TerminateProcess(process, 0)) {
+        WaitForSingleObject(process, 2000);
+    }
+}
+
+static int OfferUpgradeThumbnailRetry(Str message) {
+    TempStr detail = fmt("%s\n\n%s", message,
+                         Tr("The Windows thumbnail helper is using this file. You can close it and retry. "
+                            "Windows will restart it when needed."));
+    TASKDIALOG_BUTTON buttons[] = {
+        {100, CWStrTemp(Tr("Close thumbnail helper and retry"))},
+    };
+    TASKDIALOGCONFIG cfg{};
+    cfg.cbSize = sizeof(cfg);
+    cfg.pszWindowTitle = CWStrTemp(Tr("SteadfastPDF Update"));
+    cfg.pszContent = CWStrTemp(detail);
+    cfg.pszMainIcon = TD_WARNING_ICON;
+    cfg.dwFlags = (TASKDIALOG_FLAGS)(TDF_ALLOW_DIALOG_CANCELLATION | (trans::IsCurrLangRtl() ? TDF_RTL_LAYOUT : 0));
+    cfg.dwCommonButtons = TDCBF_RETRY_BUTTON | TDCBF_CANCEL_BUTTON;
+    cfg.cButtons = dimof(buttons);
+    cfg.pButtons = buttons;
+    cfg.nDefaultButton = IDCANCEL;
+    int result = IDCANCEL;
+    if (TaskDialogIndirect(&cfg, &result, nullptr, nullptr) != S_OK) return IDCANCEL;
+    return result;
 }
 
 static TempStr FormatUpgradeFailure(Str message, const UpgradeFailure& failure) {
@@ -618,15 +737,24 @@ int RunPortableUpgrade(Str expectedDir) {
             return 1;
         }
         TempStr message = FormatUpgradeFailure(Tr("Error"), failure);
-        TempStr users = UpgradeFileUsersTemp(path::JoinTemp(dir, failure.file));
+        TempStr target = path::JoinTemp(dir, failure.file);
+        RM_UNIQUE_PROCESS thumbnail{};
+        TempStr users = UpgradeFileUsersTemp(target, &thumbnail);
         if (len(users) > 0) {
             // Restart Manager reports users of the file, not proof of which is
             // denying replacement. Let the user decide what to close.
             message = fmt("%s\n\n%s\n%s %s", message, Tr("The file is in use by another program"),
                           Tr("Application:"), users);
         }
-        if (MessageBoxW(nullptr, CWStrTemp(message), CWStrTemp(Tr("SteadfastPDF Update")),
-                        MB_RETRYCANCEL | MB_DEFBUTTON2 | MB_ICONWARNING) != IDRETRY) {
+        if (thumbnail.dwProcessId != 0) {
+            int choice = OfferUpgradeThumbnailRetry(message);
+            if (choice == 100) {
+                CloseUpgradeThumbnailHelper(target, thumbnail);
+            } else if (choice != IDRETRY) {
+                return 1;
+            }
+        } else if (MessageBoxW(nullptr, CWStrTemp(message), CWStrTemp(Tr("SteadfastPDF Update")),
+                               MB_RETRYCANCEL | MB_DEFBUTTON2 | MB_ICONWARNING) != IDRETRY) {
             return 1;
         }
     }
