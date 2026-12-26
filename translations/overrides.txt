@@ -34968,3 +34968,149 @@ tw:離線模式（重新啟動後生效）
 uk:Автономний режим (після перезапуску)
 uz:Oflayn rejim (qayta ishga tushirilgandan so‘ng)
 vn:Chế độ ngoại tuyến (sau khi khởi động lại)
+:Connect
+af:Verbind
+am:Միանալ
+ar:اتصال
+az:Qoşul
+bg:Свързване
+bn:সংযোগ করুন
+br:Conectar
+bs:Poveži se
+by:Падключыцца
+ca:Connecta
+ca-xv:Connecta
+cn:连接
+co:Cunnette
+cy:Cysylltu
+cz:Připojit
+de:Verbinden
+dk:Opret forbindelse
+el:Σύνδεση
+es:Conectar
+et:Ühenda
+eu:Konektatu
+fa:اتصال
+fi:Yhdistä
+fo:Bind í
+fr:Se connecter
+fy-nl:Ferbine
+ga:Ceangail
+gl:Conectar
+he:התחברות
+hi:कनेक्ट करें
+hr:Poveži se
+hu:Kapcsolódás
+id:Hubungkan
+it:Connetti
+ja:接続
+jv:Sambungake
+ka:დაკავშირება
+kr:연결
+ku:پەیوەندی
+kw:Junya
+lt:Prisijungti
+lv:Savienoties
+mk:Поврзи се
+ml:ബന്ധിപ്പിക്കുക
+mm:ချိတ်ဆက်ရန်
+my:Sambung
+ne:जडान गर्नुहोस्
+nl:Verbinden
+nn:Kople til
+no:Koble til
+pa:ਕਨੈਕਟ ਕਰੋ
+pl:Połącz
+pt:Ligar
+ro:Conectare
+ru:Подключиться
+sat:ᱡᱚᱲᱟᱣ
+si:සම්බන්ධ වන්න
+sk:Pripojiť
+sl:Poveži se
+sn:Batanidza
+sp-rs:Poveži se
+sq:Lidhu
+sr-rs:Повежи се
+sv:Anslut
+ta:இணைக்கவும்
+th:เชื่อมต่อ
+tl:Kumonekta
+tr:Bağlan
+tw:連線
+uk:Підключитися
+uz:Ulanish
+vn:Kết nối
+:SumatraPDF Web is provided by the SumatraPDF developer. Connecting allows file list updates until you close SteadfastPDF.
+af:SumatraPDF Web word deur die ontwikkelaar van SumatraPDF verskaf. Deur te verbind, laat jy opdaterings van die lêerlys toe totdat jy SteadfastPDF sluit.
+am:SumatraPDF Web-ը տրամադրում է SumatraPDF-ի մշակողը։ Միանալով՝ թույլ եք տալիս թարմացնել ֆայլերի ցանկը, մինչև փակեք SteadfastPDF-ը։
+ar:يوفر مطور SumatraPDF خدمة SumatraPDF Web. يتيح الاتصال تحديث قائمة الملفات حتى تغلق SteadfastPDF.
+az:SumatraPDF Web SumatraPDF tərtibatçısı tərəfindən təqdim olunur. Qoşulmaq SteadfastPDF proqramını bağlayanadək fayl siyahısının yenilənməsinə imkan verir.
+bg:SumatraPDF Web се предоставя от разработчика на SumatraPDF. Свързването позволява обновяване на списъка с файлове до затваряне на SteadfastPDF.
+bn:SumatraPDF Web পরিষেবাটি SumatraPDF-এর নির্মাতা প্রদান করেন। সংযোগ করলে SteadfastPDF বন্ধ করা পর্যন্ত ফাইলের তালিকা হালনাগাদ করা যাবে।
+br:SumatraPDF Web é fornecido pelo desenvolvedor do SumatraPDF. A conexão permite atualizar a lista de arquivos até você fechar o SteadfastPDF.
+bs:SumatraPDF Web pruža razvojni programer SumatraPDF-a. Povezivanjem se omogućava ažuriranje popisa datoteka dok ne zatvorite SteadfastPDF.
+by:SumatraPDF Web прадастаўляецца распрацоўшчыкам SumatraPDF. Падключэнне дазваляе абнаўляць спіс файлаў да закрыцця SteadfastPDF.
+ca:SumatraPDF Web és un servei del desenvolupador de SumatraPDF. En connectar-t'hi, permets actualitzar la llista de fitxers fins que tanquis SteadfastPDF.
+ca-xv:SumatraPDF Web és un servei del desenvolupador de SumatraPDF. En connectar-t'hi, permets actualitzar la llista de fitxers fins que tanques SteadfastPDF.
+cn:SumatraPDF Web 由 SumatraPDF 的开发者提供。连接后，文件列表可持续更新，直至关闭 SteadfastPDF。
+co:SumatraPDF Web hè furnitu da u sviluppatore di SumatraPDF. A cunnessione permette d'aghjurnà a lista di i schedarii fin'à a chjusura di SteadfastPDF.
+cy:Darperir SumatraPDF Web gan ddatblygwr SumatraPDF. Mae cysylltu yn caniatáu diweddaru'r rhestr ffeiliau nes cau SteadfastPDF.
+cz:SumatraPDF Web poskytuje vývojář SumatraPDF. Připojení umožní aktualizovat seznam souborů až do zavření SteadfastPDF.
+de:SumatraPDF Web wird vom Entwickler von SumatraPDF angeboten. Durch das Verbinden erlauben Sie Aktualisierungen der Dateiliste, bis Sie SteadfastPDF schließen.
+dk:SumatraPDF Web leveres af udvikleren af SumatraPDF. Ved at oprette forbindelse tillader du opdateringer af fillisten, indtil du lukker SteadfastPDF.
+el:Το SumatraPDF Web παρέχεται από τον προγραμματιστή του SumatraPDF. Η σύνδεση επιτρέπει ενημερώσεις της λίστας αρχείων μέχρι να κλείσετε το SteadfastPDF.
+es:SumatraPDF Web es un servicio del desarrollador de SumatraPDF. Al conectarse, se permite actualizar la lista de archivos hasta cerrar SteadfastPDF.
+et:SumatraPDF Webi pakub SumatraPDF-i arendaja. Ühenduse loomine lubab faililoendit uuendada kuni SteadfastPDF-i sulgemiseni.
+eu:SumatraPDF Web SumatraPDF-ren garatzaileak eskaintzen du. Konektatzeak fitxategien zerrenda eguneratzeko aukera ematen du SteadfastPDF itxi arte.
+fa:SumatraPDF Web توسط توسعه‌دهنده SumatraPDF ارائه می‌شود. اتصال اجازه می‌دهد فهرست پرونده‌ها تا زمان بستن SteadfastPDF به‌روز شود.
+fi:SumatraPDF Webin tarjoaa SumatraPDF:n kehittäjä. Yhdistäminen sallii tiedostoluettelon päivitykset, kunnes suljet SteadfastPDF:n.
+fo:Menningin av SumatraPDF veitir SumatraPDF Web. Sambandið loyvir dagføring av fílulistanum, til SteadfastPDF verður latið aftur.
+fr:SumatraPDF Web est fourni par le développeur de SumatraPDF. La connexion autorise les mises à jour de la liste des fichiers jusqu’à la fermeture de SteadfastPDF.
+fy-nl:SumatraPDF Web wurdt oanbean troch de ûntwikkelder fan SumatraPDF. Troch te ferbinen steane jo fernijingen fan de bestânslist ta oant jo SteadfastPDF slute.
+ga:Is é forbróir SumatraPDF a sholáthraíonn SumatraPDF Web. Ceadaíonn ceangal nuashonrú ar liosta na gcomhad go dtí go ndúnann tú SteadfastPDF.
+gl:SumatraPDF Web é un servizo do desenvolvedor de SumatraPDF. Ao conectar, permítese actualizar a lista de ficheiros ata pechar SteadfastPDF.
+he:SumatraPDF Web מסופק על ידי המפתח של SumatraPDF. ההתחברות מאפשרת לעדכן את רשימת הקבצים עד לסגירת SteadfastPDF.
+hi:SumatraPDF Web, SumatraPDF के डेवलपर द्वारा प्रदान किया जाता है। कनेक्ट करने से SteadfastPDF बंद करने तक फ़ाइल सूची अपडेट हो सकती है।
+hr:SumatraPDF Web pruža razvojni programer SumatraPDF-a. Povezivanjem se omogućuje ažuriranje popisa datoteka do zatvaranja SteadfastPDF-a.
+hu:A SumatraPDF Web szolgáltatást a SumatraPDF fejlesztője biztosítja. A kapcsolódás engedélyezi a fájllista frissítését a SteadfastPDF bezárásáig.
+id:SumatraPDF Web disediakan oleh pengembang SumatraPDF. Menghubungkannya mengizinkan pembaruan daftar berkas hingga Anda menutup SteadfastPDF.
+it:SumatraPDF Web è fornito dallo sviluppatore di SumatraPDF. La connessione consente di aggiornare l'elenco dei file fino alla chiusura di SteadfastPDF.
+ja:SumatraPDF Web は SumatraPDF の開発者が提供するサービスです。接続すると、SteadfastPDF を閉じるまでファイル一覧の更新が許可されます。
+jv:SumatraPDF Web disedhiyakake déning pangembang SumatraPDF. Sambungan ngidini dhaptar berkas dianyari nganti SteadfastPDF ditutup.
+ka:SumatraPDF Web-ს SumatraPDF-ის შემქმნელი გვთავაზობს. დაკავშირება ფაილების სიის განახლებას SteadfastPDF-ის დახურვამდე დაუშვებს.
+kr:SumatraPDF Web은 SumatraPDF 개발자가 제공하는 서비스입니다. 연결하면 SteadfastPDF를 닫을 때까지 파일 목록을 업데이트할 수 있습니다.
+ku:SumatraPDF Web لەلایەن پەرەپێدەری SumatraPDF دابین دەکرێت. پەیوەستبوون ڕێگە بە نوێکردنەوەی لیستی پەڕگەکان دەدات تا SteadfastPDF دادەخەیت.
+kw:SumatraPDF Web yw proviys gans displegyer SumatraPDF. Junya a alow nowedhe rol an restrennow bys may hwre'ta degea SteadfastPDF.
+lt:SumatraPDF Web teikia SumatraPDF kūrėjas. Prisijungus leidžiama atnaujinti failų sąrašą, kol uždarysite SteadfastPDF.
+lv:SumatraPDF Web nodrošina SumatraPDF izstrādātājs. Savienojums ļauj atjaunināt failu sarakstu līdz SteadfastPDF aizvēršanai.
+mk:SumatraPDF Web е услуга на развивачот на SumatraPDF. Поврзувањето овозможува ажурирање на списокот со датотеки до затворање на SteadfastPDF.
+ml:SumatraPDF Web നൽകുന്നത് SumatraPDF-ന്റെ ഡെവലപ്പറാണ്. ബന്ധിപ്പിച്ചാൽ SteadfastPDF അടയ്ക്കുന്നതുവരെ ഫയൽ പട്ടിക പുതുക്കാൻ അനുവദിക്കും.
+mm:SumatraPDF Web ကို SumatraPDF ဖန်တီးသူက ပံ့ပိုးပေးသည်။ ချိတ်ဆက်ပါက SteadfastPDF ကို ပိတ်သည်အထိ ဖိုင်စာရင်းကို အပ်ဒိတ်လုပ်နိုင်သည်။
+my:SumatraPDF Web disediakan oleh pembangun SumatraPDF. Sambungan membenarkan kemas kini senarai fail sehingga SteadfastPDF ditutup.
+ne:SumatraPDF Web, SumatraPDF का विकासकर्ताले उपलब्ध गराउँछन्। जडान गर्दा SteadfastPDF बन्द नगरेसम्म फाइल सूची अद्यावधिक गर्न अनुमति मिल्छ।
+nl:SumatraPDF Web wordt aangeboden door de ontwikkelaar van SumatraPDF. Door verbinding te maken staat u updates van de bestandslijst toe totdat u SteadfastPDF afsluit.
+nn:SumatraPDF Web blir levert av utviklaren av SumatraPDF. Tilkopling tillèt oppdatering av fillista til du lukkar SteadfastPDF.
+no:SumatraPDF Web leveres av utvikleren av SumatraPDF. Tilkobling tillater oppdateringer av fillisten til du lukker SteadfastPDF.
+pa:SumatraPDF Web, SumatraPDF ਦੇ ਵਿਕਾਸਕਾਰ ਵੱਲੋਂ ਮੁਹੱਈਆ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਕਨੈਕਟ ਕਰਨ ਨਾਲ SteadfastPDF ਬੰਦ ਕਰਨ ਤੱਕ ਫ਼ਾਈਲ ਸੂਚੀ ਅੱਪਡੇਟ ਹੋ ਸਕਦੀ ਹੈ।
+pl:SumatraPDF Web udostępnia twórca SumatraPDF. Połączenie zezwala na aktualizowanie listy plików do chwili zamknięcia SteadfastPDF.
+pt:O SumatraPDF Web é disponibilizado pelo programador do SumatraPDF. A ligação permite atualizar a lista de ficheiros até fechar o SteadfastPDF.
+ro:SumatraPDF Web este furnizat de dezvoltatorul SumatraPDF. Conectarea permite actualizarea listei de fișiere până la închiderea SteadfastPDF.
+ru:SumatraPDF Web предоставляется разработчиком SumatraPDF. Подключение разрешает обновление списка файлов до закрытия SteadfastPDF.
+sat:SumatraPDF Web ᱫᱚ SumatraPDF ᱨᱮᱱ ᱵᱮᱱᱟᱣᱤᱡ ᱮ ᱮᱢᱟᱭ᱾ ᱡᱚᱲᱟᱣ ᱞᱮᱠᱷᱟᱱ SteadfastPDF ᱵᱚᱱᱫᱚ ᱦᱟᱹᱵᱤᱡ ᱨᱮᱫ ᱛᱟᱞᱠᱟ ᱱᱟᱶᱟ ᱦᱚᱪᱚ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+si:SumatraPDF Web සපයන්නේ SumatraPDF සංවර්ධකයා විසිනි. සම්බන්ධ වීමෙන් SteadfastPDF වසන තෙක් ගොනු ලැයිස්තුව යාවත්කාලීන කිරීමට ඉඩ ලැබේ.
+sk:SumatraPDF Web poskytuje vývojár SumatraPDF. Pripojenie umožňuje aktualizovať zoznam súborov až do zatvorenia SteadfastPDF.
+sl:SumatraPDF Web zagotavlja razvijalec SumatraPDF. Povezava omogoča posodabljanje seznama datotek do zaprtja SteadfastPDF.
+sn:SumatraPDF Web inopiwa nemugadziri weSumatraPDF. Kubatanidza kunobvumira kuvandudza runyorwa rwemafaira kusvikira wavhara SteadfastPDF.
+sp-rs:SumatraPDF Web pruža programer SumatraPDF-a. Povezivanje omogućava ažuriranje spiska datoteka dok ne zatvorite SteadfastPDF.
+sq:SumatraPDF Web ofrohet nga zhvilluesi i SumatraPDF. Lidhja lejon përditësimin e listës së skedarëve derisa ta mbyllni SteadfastPDF.
+sr-rs:SumatraPDF Web пружа програмер SumatraPDF-а. Повезивање омогућава ажурирање списка датотека док не затворите SteadfastPDF.
+sv:SumatraPDF Web tillhandahålls av utvecklaren av SumatraPDF. Anslutning tillåter uppdateringar av fillistan tills du stänger SteadfastPDF.
+ta:SumatraPDF Web என்பது SumatraPDF உருவாக்குநர் வழங்கும் சேவை. இணைப்பதன் மூலம் SteadfastPDF-ஐ மூடும் வரை கோப்புப் பட்டியலைப் புதுப்பிக்க அனுமதிக்கப்படுகிறது.
+th:SumatraPDF Web เป็นบริการของผู้พัฒนา SumatraPDF การเชื่อมต่อจะอนุญาตให้อัปเดตรายการไฟล์จนกว่าคุณจะปิด SteadfastPDF
+tl:Ang SumatraPDF Web ay ibinibigay ng developer ng SumatraPDF. Ang pagkonekta ay nagpapahintulot na i-update ang listahan ng file hanggang sa isara mo ang SteadfastPDF.
+tr:SumatraPDF Web, SumatraPDF geliştiricisi tarafından sağlanır. Bağlanmak, SteadfastPDF kapatılana kadar dosya listesinin güncellenmesine izin verir.
+tw:SumatraPDF Web 由 SumatraPDF 的開發者提供。連線後可更新檔案清單，直到關閉 SteadfastPDF。
+uk:SumatraPDF Web надає розробник SumatraPDF. Підключення дозволяє оновлювати список файлів до закриття SteadfastPDF.
+uz:SumatraPDF Web SumatraPDF dasturchisi tomonidan taqdim etiladi. Ulanish SteadfastPDF yopilguncha fayllar roʻyxatini yangilashga ruxsat beradi.
+vn:SumatraPDF Web do nhà phát triển SumatraPDF cung cấp. Kết nối cho phép cập nhật danh sách tệp cho đến khi bạn đóng SteadfastPDF.

@@ -9,6 +9,7 @@
 //
 // Run: bun tests/server-sync-match.ts [-ng] [--no-build]
 
+import { connectWebSession } from "./web-session-helper.ts";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -135,6 +136,7 @@ export async function testit(): Promise<void> {
       async (client, proc) => {
         const frame = await waitForFrame(proc.pid!);
         await client.setNotificationsEnabled(false);
+        await connectWebSession(client, proc.pid!);
 
         // once hashed: the copy is notes.pdf, same-name.pdf differs, and
         // notes.pdf isn't a server-only row

@@ -7,6 +7,10 @@
 constexpr int kOnlineApiKeyLen = 46;
 constexpr DWORD kHttpStatusOk = 200;
 constexpr DWORD kHttpStatusUnauthorized = 401;
+constexpr DWORD kHttpStatusForbidden = 403;
+inline bool OnlineAccessDenied(DWORD status) {
+    return status == kHttpStatusUnauthorized || status == kHttpStatusForbidden;
+}
 
 constexpr i64 kOnlineMaxBytes = (i64)50 << 20;
 constexpr int kOnlineFileLines = 6;
@@ -89,6 +93,9 @@ struct OnlineVerifyResult {
 
 bool ValidUploadName(Str name);
 bool IsOnlineApiKey(Str s);
+// Desktop consent is session-local; the hosting website already owns the WASM session.
+bool OnlineSessionConnected();
+void SetOnlineSessionConnected(bool connected);
 TempStr OnlineAccountTemp();
 void FreeOnlineFiles(Vec<OnlineListedFile>& v);
 bool ParseOnlineFiles(Str body, Vec<OnlineListedFile>& out);

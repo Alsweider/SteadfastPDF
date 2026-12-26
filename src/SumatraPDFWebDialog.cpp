@@ -131,8 +131,8 @@ void SumatraPDFWebWnd::UpdateFileButtons() {
     bool busy = inFlight;
     SetOkEnabled(!busy);
     bool keyOk = gSettings && IsOnlineApiKey(gSettings->onlineApiKey);
-    bool blocked = lastHttpStatus == kHttpStatusUnauthorized;
-    bool can = !busy && keyOk && !blocked;
+    bool blocked = OnlineAccessDenied(lastHttpStatus);
+    bool can = OnlineSessionConnected() && !busy && keyOk && !blocked;
     if (btnUpload) {
         SetDlgButtonEnabled(btnUpload, DlgButtonStyle::Ghost, can);
     }
@@ -183,6 +183,7 @@ void SumatraPDFWebWnd::OnForget(VirtMouseEvent*) {
         return;
     }
     // local only; the website's revoke button is what invalidates the key
+    SetOnlineSessionConnected(false);
     str::ReplaceWithCopy(&gSettings->onlineApiKey, Str{});
     ScheduleSaveSettings();
     reqId = 0;
@@ -220,14 +221,15 @@ void SumatraPDFWebWnd::FinishVerify(OnlineVerifyResult* res) {
         if (!same) {
             ClearFileList();
         }
+        SetOnlineSessionConnected(true);
         ServerFilesReset();
         lastHttpStatus = kHttpStatusOk;
         if (edit) {
             edit->SetText(res->token);
         }
         SetForgetEnabled(true);
-        // Verify does not draw the file list. Listing happens when the dialog opens with a saved key.
         SetStatus(Tr("Key saved."));
+        StartList();
         UpdateFileButtons();
         return;
     }
@@ -252,6 +254,14 @@ void SumatraPDFWebWnd::OnOk(VirtMouseEvent*) {
         SetStatus(Tr("That is not a SumatraPDF Web API key."));
         return;
     }
+    if (gSettings && str::Eq(token, gSettings->onlineApiKey)) {
+        lastHttpStatus = 0;
+        SetStatus({});
+        SetOnlineSessionConnected(true);
+        ServerFilesReset();
+        StartList();
+        return;
+    }
     TempStr err;
     if (!StartOnlineVerify(token, &reqId, MkFunc1Void<OnlineVerifyResult*>(VerifyOnlineKeyDone), &err)) {
         SetStatus(err);
@@ -264,7 +274,7 @@ void SumatraPDFWebWnd::OnOk(VirtMouseEvent*) {
 static void OnlineJobDone(OnlineJobResult* res);
 
 void SumatraPDFWebWnd::StartList() {
-    if (inFlight || !gSettings || !IsOnlineApiKey(gSettings->onlineApiKey)) {
+    if (!OnlineSessionConnected() || inFlight || !gSettings || !IsOnlineApiKey(gSettings->onlineApiKey)) {
         return;
     }
     bool hadStatus = status && len(status->s) > 0;
@@ -420,8 +430,10 @@ void SumatraPDFWebWnd::BeginUpload(Str localPath) {
     if (inFlight) {
         return;
     }
-    if (lastHttpStatus == kHttpStatusUnauthorized) {
-        SetStatus(Tr("The server rejected the saved API key. It may have been revoked."));
+    if (OnlineAccessDenied(lastHttpStatus)) {
+        SetStatus(lastHttpStatus == kHttpStatusForbidden
+                      ? fmt("SumatraPDF Web: %s (HTTP 403)", Tr("Access denied"))
+                      : Tr("The server rejected the saved API key. It may have been revoked."));
         return;
     }
     if (!gSettings || !IsOnlineApiKey(gSettings->onlineApiKey)) {
@@ -447,9 +459,11 @@ void SumatraPDFWebWnd::BeginUpload(Str localPath) {
     if (answer != IDYES) {
         return;
     }
-    if (inFlight || lastHttpStatus == kHttpStatusUnauthorized) {
-        if (lastHttpStatus == kHttpStatusUnauthorized) {
-            SetStatus(Tr("The server rejected the saved API key. It may have been revoked."));
+    if (inFlight || OnlineAccessDenied(lastHttpStatus)) {
+        if (OnlineAccessDenied(lastHttpStatus)) {
+            SetStatus(lastHttpStatus == kHttpStatusForbidden
+                          ? fmt("SumatraPDF Web: %s (HTTP 403)", Tr("Access denied"))
+                          : Tr("The server rejected the saved API key. It may have been revoked."));
         }
         return;
     }
@@ -487,8 +501,10 @@ void SumatraPDFWebWnd::OnOpen(VirtMouseEvent*) {
     if (inFlight || !listBox || !fileModel) {
         return;
     }
-    if (lastHttpStatus == kHttpStatusUnauthorized) {
-        SetStatus(Tr("The server rejected the saved API key. It may have been revoked."));
+    if (OnlineAccessDenied(lastHttpStatus)) {
+        SetStatus(lastHttpStatus == kHttpStatusForbidden
+                      ? fmt("SumatraPDF Web: %s (HTTP 403)", Tr("Access denied"))
+                      : Tr("The server rejected the saved API key. It may have been revoked."));
         return;
     }
     if (!gSettings || !IsOnlineApiKey(gSettings->onlineApiKey)) {
@@ -539,6 +555,9 @@ bool SumatraPDFWebWnd::Create(MainWindow* mainWin) {
 
     auto* vbox = new VBox();
     vbox->alignCross = CrossAxisAlign::Stretch;
+    vbox->AddChild(NewOnlineNote(Tr("SumatraPDF Web is provided by the SumatraPDF developer. Connecting allows file "
+                                    "list updates until you close SteadfastPDF."),
+                                 fontText, colMuted));
     vbox->AddChild(NewOnlineNote(Tr("Log in in the browser, then paste the API key here."), fontText, colMuted));
     vbox->AddChild(NewOnlineNote(Tr("The key is a password for the files on the account."), fontText, colMuted));
     vbox->AddChild(
@@ -578,7 +597,7 @@ bool SumatraPDFWebWnd::Create(MainWindow* mainWin) {
     btnOpen->onClick = MkMethod1<SumatraPDFWebWnd, VirtMouseEvent*, &SumatraPDFWebWnd::OnOpen>(this);
     btnCancel = NewDlgButton(hwnd, Tr("Cancel"), fontText, DlgButtonStyle::Outline, false);
     btnCancel->onClick = MkMethod1<SumatraPDFWebWnd, VirtMouseEvent*, &SumatraPDFWebWnd::OnCancel>(this);
-    btnOk = NewDlgButton(hwnd, Tr("OK"), fontText, DlgButtonStyle::Filled, true);
+    btnOk = NewDlgButton(hwnd, Tr("Connect"), fontText, DlgButtonStyle::Filled, true);
     btnOk->onClick = MkMethod1<SumatraPDFWebWnd, VirtMouseEvent*, &SumatraPDFWebWnd::OnOk>(this);
     SetForgetEnabled(len(saved) > 0);
 

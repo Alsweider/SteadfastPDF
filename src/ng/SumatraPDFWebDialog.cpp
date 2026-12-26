@@ -1,9 +1,9 @@
 /* Copyright 2026 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-// ng: orig's SumatraPDFWebDialog.cpp is a modal popup: four notes, the API key
+// ng: orig's SumatraPDFWebDialog.cpp is a modal popup: notes, the API key
 // field, the account's files, a status line, Upload... / Upload this document /
-// Open, and Log in... / Forget key / Cancel / OK. Here it is the same column of
+// Open, and Log in... / Forget key / Cancel / Connect. Here it is the same column of
 // gpui elements, in a window of its own where the platform has one, else in a
 // card over the frame. The key check and the transfers are in
 // SumatraPDFWebCommon.cpp, shared with orig.
@@ -141,6 +141,8 @@ void CloseSumatraPDFWebDialog() {
     AppShellInvalidate(win);
 }
 
+static void StartList();
+
 static void FinishVerify(OnlineVerifyResult* res) {
     gWeb.reqId = 0;
     gWeb.inFlight = false;
@@ -158,13 +160,14 @@ static void FinishVerify(OnlineVerifyResult* res) {
     if (!same) {
         ClearFileList();
     }
+    SetOnlineSessionConnected(true);
     ServerFilesReset();
     gWeb.lastHttpStatus = kHttpStatusOk;
     if (gWeb.editKey) {
         gp::InputSetValue(gWeb.editKey, ToGpui(res->token));
     }
-    // Verify does not draw the file list. Listing happens when the dialog opens with a saved key.
     SetStatus(Tr("Key saved."));
+    StartList();
 }
 
 static void VerifyDone(OnlineVerifyResult* res) {
@@ -203,7 +206,7 @@ static void FinishList(OnlineJobResult* res) {
 static void OnlineJobDone(OnlineJobResult* res);
 
 static void StartList() {
-    if (gWeb.inFlight || !KeySaved()) {
+    if (!OnlineSessionConnected() || gWeb.inFlight || !KeySaved()) {
         return;
     }
     bool hadStatus = len(gWeb.status) > 0;
@@ -280,6 +283,14 @@ static void OkClicked() {
         SetStatus(Tr("That is not a SumatraPDF Web API key."));
         return;
     }
+    if (gSettings && str::Eq(token, gSettings->onlineApiKey)) {
+        gWeb.lastHttpStatus = 0;
+        SetStatus({});
+        SetOnlineSessionConnected(true);
+        ServerFilesReset();
+        StartList();
+        return;
+    }
     TempStr err;
     if (!StartOnlineVerify(token, &gWeb.reqId, MkFunc1Void<OnlineVerifyResult*>(VerifyDone), &err)) {
         SetStatus(err);
@@ -320,6 +331,7 @@ void WebView::OnLogin(WebView*, gp::Ctx* cx, const gp::ClickEvent*) {
 void WebView::OnForget(WebView*, gp::Ctx* cx, const gp::ClickEvent*) {
     if (gSettings) {
         // local only; the website's revoke button is what invalidates the key
+        SetOnlineSessionConnected(false);
         str::ReplaceWithCopy(&gSettings->onlineApiKey, Str{});
         ScheduleSaveSettings();
         gWeb.reqId = 0;
@@ -347,8 +359,10 @@ static void UploadAnswered(UploadAsk* ask, int answer) {
     if (answer != MbRetYes || !gWeb.visible || gWeb.inFlight || !KeySaved()) {
         return;
     }
-    if (gWeb.lastHttpStatus == kHttpStatusUnauthorized) {
-        SetStatus(Tr("The server rejected the saved API key. It may have been revoked."));
+    if (OnlineAccessDenied(gWeb.lastHttpStatus)) {
+        SetStatus(gWeb.lastHttpStatus == kHttpStatusForbidden
+                      ? fmt("SumatraPDF Web: %s (HTTP 403)", Tr("Access denied"))
+                      : Tr("The server rejected the saved API key. It may have been revoked."));
         return;
     }
     TempStr err;
@@ -365,8 +379,10 @@ static void BeginUpload(Str localPath) {
     if (gWeb.inFlight) {
         return;
     }
-    if (gWeb.lastHttpStatus == kHttpStatusUnauthorized) {
-        SetStatus(Tr("The server rejected the saved API key. It may have been revoked."));
+    if (OnlineAccessDenied(gWeb.lastHttpStatus)) {
+        SetStatus(gWeb.lastHttpStatus == kHttpStatusForbidden
+                      ? fmt("SumatraPDF Web: %s (HTTP 403)", Tr("Access denied"))
+                      : Tr("The server rejected the saved API key. It may have been revoked."));
         return;
     }
     if (!KeySaved()) {
@@ -414,8 +430,10 @@ void WebView::OnOpen(WebView*, gp::Ctx* cx, const gp::ClickEvent*) {
     if (gWeb.inFlight || !KeySaved()) {
         return;
     }
-    if (gWeb.lastHttpStatus == kHttpStatusUnauthorized) {
-        SetStatus(Tr("The server rejected the saved API key. It may have been revoked."));
+    if (OnlineAccessDenied(gWeb.lastHttpStatus)) {
+        SetStatus(gWeb.lastHttpStatus == kHttpStatusForbidden
+                      ? fmt("SumatraPDF Web: %s (HTTP 403)", Tr("Access denied"))
+                      : Tr("The server rejected the saved API key. It may have been revoked."));
         return;
     }
     int sel = gWeb.sel;
@@ -482,9 +500,9 @@ void ShowSumatraPDFWebDialog(MainWindow* win) {
     AppShellInvalidate(win);
 }
 
-// orig's layout: four notes, the key over a hairline, the files, the status,
+// orig's layout: notes, the key over a hairline, the files, the status,
 // Upload... / Upload this document / Open, then Log in... / Forget key and
-// Cancel / OK
+// Cancel / Connect
 gp::El* SumatraPDFWebDialogBuild(MainWindow* win, gp::Ctx* cx) {
     if (!gWeb.visible || gWeb.win != win) {
         return nullptr;
@@ -501,6 +519,8 @@ gp::El* SumatraPDFWebDialogBuild(MainWindow* win, gp::Ctx* cx) {
     DlgSetDefault(cx, onOk);
 
     gp::El* col = gp::Div(cx->a)->FlexCol()->W(gp::kFill);
+    col->Child(DlgCaption(cx, Tr("SumatraPDF Web is provided by the SumatraPDF developer. Connecting allows file list "
+                                 "updates until you close SteadfastPDF.")));
     col->Child(DlgCaption(cx, Tr("Log in in the browser, then paste the API key here.")));
     col->Child(DlgCaption(cx, Tr("The key is a password for the files on the account.")));
     col->Child(
@@ -526,7 +546,7 @@ gp::El* SumatraPDFWebDialogBuild(MainWindow* win, gp::Ctx* cx) {
     col->Child(DlgListBox(cx, list));
     col->Child(DlgCaption(cx, gWeb.status));
 
-    bool can = !gWeb.inFlight && KeySaved() && gWeb.lastHttpStatus != kHttpStatusUnauthorized;
+    bool can = OnlineSessionConnected() && !gWeb.inFlight && KeySaved() && !OnlineAccessDenied(gWeb.lastHttpStatus);
     gp::El* fileRow = DlgFieldRow(cx)->Gap(kWebBtnGap);
     fileRow->Child(
         DlgGhostButton(cx, GStrL("web-upload"), Tr("Upload..."), gp::ListenTo(gWebView, &WebView::OnUpload), !can));
@@ -540,7 +560,7 @@ gp::El* SumatraPDFWebDialogBuild(MainWindow* win, gp::Ctx* cx) {
     extra->Child(DlgGhostButton(cx, GStrL("web-login"), Tr("Log in..."), gp::ListenTo(gWebView, &WebView::OnLogin)));
     extra->Child(DlgGhostButton(cx, GStrL("web-forget"), Tr("Forget key"), gp::ListenTo(gWebView, &WebView::OnForget),
                                 !KeySaved()));
-    col->Child(DlgFooter(cx, Tr("OK"), onOk, onCancel, extra, gWeb.inFlight));
+    col->Child(DlgFooter(cx, Tr("Connect"), onOk, onCancel, extra, gWeb.inFlight));
     gp::El* content = DlgToolContent(cx, col, WebDlgTitle(), kWebDlgDx, onCancel);
 
     if (gWeb.wantFocus) {

@@ -63,7 +63,7 @@ static void SetCurlDefaults(CURL* curl, Str url) {
     curl_easy_setopt(curl, CURLOPT_MAXREDIRS, 5L);
     curl_easy_setopt(curl, CURLOPT_TIMEOUT, kHttpTimeoutSecs);
     curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
-    curl_easy_setopt(curl, CURLOPT_USERAGENT, "SumatraPdfHTTP");
+    curl_easy_setopt(curl, CURLOPT_USERAGENT, "SteadfastPDFHTTP");
 }
 
 static curl_slist* AppendHeaders(curl_slist* list, Str headers) {

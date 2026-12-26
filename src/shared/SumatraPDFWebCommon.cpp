@@ -40,6 +40,15 @@ constexpr Str kOnlineLoopbackOrigin = StrL("http://127.0.0.1:9332");
 
 // 0: nothing in flight. A finished request whose id does not match is dropped.
 static u32 gOnlineReqSeq = 0;
+static AtomicBool gOnlineSessionConnected = 0;
+
+bool OnlineSessionConnected() {
+    return ProcessHttpAllowed() && (OS_WASM || AtomicBoolGet(&gOnlineSessionConnected));
+}
+
+void SetOnlineSessionConnected(bool connected) {
+    AtomicBoolSet(&gOnlineSessionConnected, connected);
+}
 
 // The server's validUploadName: empty, "." and "..", / \ and control characters.
 // The server stores files by content, so the name is only metadata; older servers
@@ -171,17 +180,18 @@ bool IsOnlineApiKey(Str s) {
     return true;
 }
 
-// Empty onlineServer is production. Anything that is not one of the three
-// origins is not used, even when it would pass a prefix check.
+// Empty onlineServer is production. An unsupported nonempty origin must
+// fail closed, not silently send a key to the production service.
 // wasm: the site hosting the app, so URLs are relative.
 static Str OnlineOrigin() {
     if (OS_WASM) {
         return {};
     }
     Str server = (gSettings && len(gSettings->onlineServer) > 0) ? gSettings->onlineServer : Str{};
+    if (len(server) == 0) return kOnlineProdOrigin;
     bool known = str::Eq(server, kOnlineProdOrigin) || str::Eq(server, kOnlineLocalOrigin) ||
                  str::Eq(server, kOnlineLoopbackOrigin);
-    return known ? server : kOnlineProdOrigin;
+    return known ? server : Str{};
 }
 
 // "<origin> <user id>" of the saved key, which a cached file list belongs to;
@@ -191,8 +201,10 @@ TempStr OnlineAccountTemp() {
         return {};
     }
     // so_<10 char user id>_<secret>
+    Str origin = OnlineOrigin();
+    if (len(origin) == 0) return {};
     Str userId = Str(gSettings->onlineApiKey.s + 3, 10);
-    return fmt("%s %s", OnlineOrigin(), userId);
+    return fmt("%s %s", origin, userId);
 }
 
 // The origins above and nothing else: no user info, no other host or port.
@@ -201,12 +213,13 @@ static bool UrlAllowed(Str url) {
 }
 
 TempStr OnlineLoginUrlTemp() {
+    if (!ProcessHttpAllowed()) return {};
     TempStr url = fmt("%s/desktop-link", OnlineOrigin());
     return UrlAllowed(url) ? url : TempStr{};
 }
 
-static TempStr OnlineUrlTemp(Str pathAndQuery) {
-    if (!ProcessHttpAllowed()) return {};
+static TempStr OnlineUrlTemp(Str pathAndQuery, bool explicitKeyCheck = false) {
+    if (!ProcessHttpAllowed() || (!explicitKeyCheck && !OnlineSessionConnected())) return {};
     TempStr url = fmt("%s%s", OnlineOrigin(), pathAndQuery);
     return UrlAllowed(url) ? url : TempStr{};
 }
@@ -229,6 +242,9 @@ static void NoteHttpError(Str* msgOut, DWORD err) {
 TempStr OnlineVerifyMsgTemp(const OnlineVerifyResult* res) {
     if (res->status == kHttpStatusUnauthorized) {
         return str::DupTemp(Tr("That key was rejected. Create a new key on the website and paste it again."));
+    }
+    if (res->status == kHttpStatusForbidden) {
+        return fmt("SumatraPDF Web: %s (HTTP 403)", Tr("Access denied"));
     }
     if (res->status >= 100 && res->status < 600) {
         return fmt("HTTP %d", (int)res->status);
@@ -269,9 +285,14 @@ bool OnlineJobFailed(const OnlineJobResult* res, DWORD* lastHttpStatus, TempStr*
         }
         return true;
     }
-    if (res->status == kHttpStatusUnauthorized) {
-        *lastHttpStatus = kHttpStatusUnauthorized;
-        *msg = str::DupTemp(Tr("The server rejected the saved API key. It may have been revoked."));
+    if (OnlineAccessDenied(res->status)) {
+        *lastHttpStatus = res->status;
+        // A server refusal is not a transient transfer failure. Stop automatic
+        // listing and keep the key so the user can decide whether to reconnect.
+        SetOnlineSessionConnected(false);
+        *msg = res->status == kHttpStatusUnauthorized
+                   ? str::DupTemp(Tr("The server rejected the saved API key. It may have been revoked."))
+                   : fmt("SumatraPDF Web: %s (HTTP 403)", Tr("Access denied"));
         return true;
     }
     if (res->status == kHttpStatusOk && res->error != 0) {
@@ -365,7 +386,8 @@ static void VerifyThread(OnlineVerifyReq* req) {
 }
 
 bool StartOnlineVerify(Str token, u32* idOut, Func1<OnlineVerifyResult*> onDone, TempStr* err) {
-    TempStr url = OnlineUrlTemp(StrL("/api/files"));
+    // Only the explicit Connect action verifies an entered key before opening a session.
+    TempStr url = OnlineUrlTemp(StrL("/api/files"), true);
     if (len(url) == 0) {
         *err = str::DupTemp(NotAllowedMsg());
         return false;
@@ -439,12 +461,20 @@ static void UploadJob(OnlineJobReq* req, OnlineJobResult* res, Str hdr) {
     res->hashedSize = stamp.size;
     res->hashedMtime = stamp.mtime;
     TempStr url = fmt("%s&sha1=%s", req->url, str::MemToHexTemp(Str((const char*)digest, dimofi(digest))));
+    if (!OnlineSessionConnected()) {
+        res->urlRejected = true;
+        return;
+    }
     HttpRsp* linkRsp = HttpPostUrlNoRedirect(url, StrL("application/octet-stream"), hdr, Str{});
     defer {
         delete linkRsp;
     };
-    if (linkRsp->httpStatusCode == kHttpStatusOk || linkRsp->httpStatusCode == kHttpStatusUnauthorized) {
+    if (linkRsp->httpStatusCode == kHttpStatusOk || OnlineAccessDenied(linkRsp->httpStatusCode)) {
         NoteHttp(res, linkRsp);
+        return;
+    }
+    if (!OnlineSessionConnected()) {
+        res->urlRejected = true;
         return;
     }
     HttpRsp* rsp = HttpPostUrlNoRedirect(url, StrL("application/octet-stream"), hdr, body);
@@ -475,7 +505,7 @@ static void JobThread(OnlineJobReq* req) {
     res->id = req->id;
     res->job = req->job;
     res->onDone = req->onDone;
-    res->urlRejected = !UrlAllowed(req->url);
+    res->urlRejected = !OnlineSessionConnected() || !UrlAllowed(req->url);
     if (res->urlRejected) {
         res->error = kErrInvalidParam;
         uitask::Post(MkFunc0(JobDone, res), "OnlineJobDone");
@@ -568,14 +598,14 @@ bool StartOnlineDownload(Str token, Str name, i64 size, u32* idOut, Func1<Online
         *err = str::DupTemp(Tr("That file name cannot be downloaded."));
         return false;
     }
-    TempStr cachePath = OnlineDownloadPathTemp(name);
-    if (len(cachePath) == 0 || !dir::CreateAll(path::GetDirTemp(cachePath))) {
-        *err = str::DupTemp(Tr("Could not save the download."));
-        return false;
-    }
     TempStr url = OnlineUrlTemp(fmt("/api/file?name=%s", url::EncodeTemp(name)));
     if (len(url) == 0) {
         *err = str::DupTemp(NotAllowedMsg());
+        return false;
+    }
+    TempStr cachePath = OnlineDownloadPathTemp(name);
+    if (len(cachePath) == 0 || !dir::CreateAll(path::GetDirTemp(cachePath))) {
+        *err = str::DupTemp(Tr("Could not save the download."));
         return false;
     }
     auto* req = new OnlineJobReq();
