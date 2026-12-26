@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { ControlCommand, withControlledSumatra } from "./control.ts";
 import { IS_WIN } from "./host.ts";
-import { appendPdfRevision, days, makeCert, makeTimestampToken, writeEutlCache, writeSignedPdf } from "./pki-chain.ts";
+import { appendPdfRevision, days, makeCert, makeCrl, makeTimestampToken, writeEutlCache, writeSignedPdf } from "./pki-chain.ts";
 import { EXE, pollUntil, runStandalone, tmpPath, writeAppdata } from "./util.ts";
 
 const placeholder = "0".repeat(16000);
@@ -24,7 +24,7 @@ export async function testit(): Promise<void> {
     { cert: tsaCa, kind: "TSA", granted: [{ from: days(-100) }] },
   ]);
   const basePath = tmpPath("issue-6639-signed.pdf");
-  writeSignedPdf(basePath, { signer, extraCerts: [ca] });
+  writeSignedPdf(basePath, { signer, extraCerts: [ca], crls: [makeCrl({ issuer: ca })] });
   const base = readFileSync(basePath);
 
   function addTimestamp(annots: string, pageBox = "300", widgetPage = 3) {
@@ -53,7 +53,7 @@ export async function testit(): Promise<void> {
     const range = `0 ${[start, end, draft.length - end].map((n) => String(n).padStart(10, "0")).join(" ")}`;
     const sized = revision(range, placeholder);
     const hash = createHash("sha256").update(sized.subarray(0, start)).update(sized.subarray(end)).digest();
-    const token = makeTimestampToken(tsa, [tsa, tsaCa], hash, new Date());
+    const token = makeTimestampToken(tsa, [tsa, tsaCa], hash, new Date(), [makeCrl({ issuer: tsaCa })]);
     if (token.length * 2 > placeholder.length) throw new Error("Timestamp exceeds the placeholder");
     return revision(range, token.toString("hex").padEnd(placeholder.length, "0"));
   }

@@ -115,6 +115,8 @@ export type CertSpec = {
   qualified?: Qualified;
   notBefore?: Date;
   notAfter?: Date;
+  issuerUrl?: string;
+  crlUrl?: string;
 };
 
 export type Cert = {
@@ -156,6 +158,16 @@ export function makeCert(spec: CertSpec): Cert {
   }
   if (spec.qualified) {
     exts.push(qcStatements(spec.qualified));
+  }
+
+  if (spec.issuerUrl) {
+    // Authority Information Access: caIssuers, URI GeneralName.
+    exts.push(seq(oid("1.3.6.1.5.5.7.1.1"),
+      octets(seq(seq(oid("1.3.6.1.5.5.7.48.2"), tlv(0x86, Buffer.from(spec.issuerUrl)))))));
+  }
+  if (spec.crlUrl) {
+    exts.push(seq(oid("2.5.29.31"),
+      octets(seq(seq(ctx(0, ctx(0, tlv(0x86, Buffer.from(spec.crlUrl)))))))));
   }
 
   const tbs = seq(
@@ -322,7 +334,7 @@ function readDer(buf: Buffer, pos: number): { body: Buffer; raw: Buffer } {
 }
 
 // RFC 3161 token over a signature value, as a TSA issues it
-export function makeTimestampToken(tsa: Cert, chain: Cert[], imprintOf: Buffer, genTime: Date): Buffer {
+export function makeTimestampToken(tsa: Cert, chain: Cert[], imprintOf: Buffer, genTime: Date, crls?: Buffer[]): Buffer {
   const tstInfo = seq(
     int(1),
     oid(OID_TSA_POLICY),
@@ -337,6 +349,7 @@ export function makeTimestampToken(tsa: Cert, chain: Cert[], imprintOf: Buffer, 
     digest: sha256(tstInfo),
     content: tstInfo,
     signingTime: genTime,
+    crls,
   }).cms;
 }
 
@@ -352,7 +365,7 @@ export type PdfSignSpec = {
   extraCerts?: Cert[];
   signingTime?: Date;
   certify?: 1 | 2 | 3;
-  timestamp?: { tsa: Cert; chain: Cert[]; time: Date; forgeImprint?: boolean };
+  timestamp?: { tsa: Cert; chain: Cert[]; time: Date; forgeImprint?: boolean; crls?: Buffer[] };
   // in the signature's SignedData
   crls?: Buffer[];
   // in Adobe's revocation archive, signed along with the signature
@@ -445,7 +458,7 @@ export function makePdfSignature(signedBytes: Buffer, spec: PdfSignSpec): Buffer
   }
   const { tsa, chain, time, forgeImprint } = spec.timestamp;
   const imprint = forgeImprint ? sha256(Buffer.from("not the signature")) : sha256(sign().signature);
-  const token = makeTimestampToken(tsa, chain, imprint, time);
+  const token = makeTimestampToken(tsa, chain, imprint, time, spec.timestamp.crls);
   return sign([attr(OID_TIMESTAMP_TOKEN, token)]).cms;
 }
 

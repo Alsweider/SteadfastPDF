@@ -80,8 +80,12 @@ export async function testit(): Promise<void> {
   if (!/Signature time:\s*2026\/09\/04 06:07:41 UTC/.test(sig2Text)) {
     throw new Error(`issue-6132: Signature 2 missing or wrong signature time:\n${sig2Text}`);
   }
-  if (!/The time and date displayed is from the secure time & date server\./.test(sig2Text)) {
-    throw new Error(`issue-6132: Signature 2 missing secure time server notice:\n${sig2Text}`);
+  // The token supplies the time even when its trust/revocation evidence is
+  // insufficient. Do not claim secure time in that case.
+  const verified = sig2Text.includes("Status: Valid document timestamp.");
+  const secure = sig2Text.includes("The time and date displayed is from the secure time & date server.");
+  if (verified !== secure || (!verified && !sig2Text.includes("This timestamp couldn't be verified."))) {
+    throw new Error(`issue-6132: timestamp trust and time notice disagree:\n${sig2Text}`);
   }
   if (!/Policy ID:\s*0\.4\.0\.2023\.1\.1/.test(sig2Text)) {
     throw new Error(`issue-6132: Signature 2 missing Policy ID:\n${sig2Text}`);

@@ -203,22 +203,23 @@ TempStr SignatureDialogTextTemp(const PdfSigEntry* e, Str nl) {
 struct SigStatusJob {
     WindowTab* tab = nullptr;
     EngineBase* engine = nullptr;
-    // only PDF signatures are checked against the EU trusted list
-    bool needsEutl = false;
     // OfdTrustedCertificates, copied: the check runs on a thread
     StrVec trustedCerts;
     PdfSigResult* res = nullptr;
+    u64 generation = 0;
 };
 
 static void OnSigStatusDone(SigStatusJob* job) {
     WindowTab* tab = job->tab;
     EngineBase* engine = job->engine;
     PdfSigResult* res = job->res;
+    u64 generation = job->generation;
     delete job;
     defer {
         engine->Release();
     };
-    if (!IsWindowTabValid(tab) || !tab->AsFixed() || tab->AsFixed()->GetEngine() != engine) {
+    if (!IsWindowTabValid(tab) || tab->signatureCheckGeneration != generation || !tab->AsFixed() ||
+        tab->AsFixed()->GetEngine() != engine) {
         delete res;
         return;
     }
@@ -236,9 +237,6 @@ static void OnSigStatusDone(SigStatusJob* job) {
 }
 
 static void SigStatusThread(SigStatusJob* job) {
-    if (job->needsEutl && EutlNeedsUpdate()) {
-        EutlUpdate(nullptr);
-    }
     Vec<Str> trusted;
     for (int i = 0; i < len(job->trustedCerts); i++) {
         VecAppend(trusted, job->trustedCerts.At(i));
@@ -249,13 +247,14 @@ static void SigStatusThread(SigStatusJob* job) {
 #endif
 
 // checks a signed document's signatures, for the bar, the sidebar view and the
-// marks. On a thread: it hashes the file and may update the EU list.
+// marks. On a thread: hash the file and use only already available trust data.
 void CheckTabSignatures(WindowTab* tab) {
 #if OS_WIN
     if (gPluginMode || !tab || !tab->AsFixed()) {
         return;
     }
     EngineBase* engine = tab->AsFixed()->GetEngine();
+    ++tab->signatureCheckGeneration;
     bool isPdf = EngineMupdfIsPdf(engine);
     bool hasSignatures = isPdf ? EngineMupdfCountSignedSignatures(engine) > 0 : EngineMupdfHasOfdSignatures(engine);
     if (!hasSignatures) {
@@ -267,7 +266,7 @@ void CheckTabSignatures(WindowTab* tab) {
     auto* job = new SigStatusJob;
     job->tab = tab;
     job->engine = engine;
-    job->needsEutl = isPdf;
+    job->generation = tab->signatureCheckGeneration;
     if (gSettings->ofdTrustedCertificates) {
         for (Str path : *gSettings->ofdTrustedCertificates) {
             job->trustedCerts.Append(path);

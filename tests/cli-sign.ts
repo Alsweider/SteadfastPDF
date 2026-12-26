@@ -93,6 +93,7 @@ export async function testit(): Promise<void> {
   const sig = v.signatures[0];
   expect(`verify ${r.out}`, v.count === 1 && sig.page === 2 && sig.signer.includes("SumatraPDF Test Signer"), r);
   expect("the signed bytes are intact", sig.digestOk === true && sig.verdict === "untrusted", r);
+  expect("CLI explicitly identifies its limited verification scope", v.revocationChecked === false, r);
   expect("a self-signed signer isn't trusted: exit 1", r.code === 1 && v.valid === false, r);
 
   // a byte of the header's binary comment: the file still opens, the digest doesn't hold

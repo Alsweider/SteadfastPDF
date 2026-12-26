@@ -38,7 +38,7 @@ export async function testit(): Promise<void> {
     signer,
     extraCerts: [ca],
     pageContent,
-    timestamp: { tsa, chain: [tsa, tsaCa], time: new Date() },
+    timestamp: { tsa, chain: [tsa, tsaCa], time: new Date(), crls: [makeCrl({ issuer: tsaCa })] },
   });
   const base = readFileSync(basePath);
   const crl = makeCrl({ issuer: ca });
@@ -102,7 +102,7 @@ export async function testit(): Promise<void> {
     const range = `0 ${[at, after, draft.length - after].map((n) => String(n).padStart(10, "0")).join(" ")}`;
     const sized = withTimestamp(range, placeholder, changePage);
     const stamped = Buffer.concat([sized.subarray(0, at), sized.subarray(after)]);
-    const token = makeTimestampToken(tsa, [tsa, tsaCa], createHash("sha256").update(stamped).digest(), new Date());
+    const token = makeTimestampToken(tsa, [tsa, tsaCa], createHash("sha256").update(stamped).digest(), new Date(), [makeCrl({ issuer: tsaCa })]);
     if (token.length * 2 > placeholder.length) throw new Error("Timestamp exceeds the placeholder");
     return withTimestamp(range, token.toString("hex").padEnd(placeholder.length, "0"), changePage);
   };

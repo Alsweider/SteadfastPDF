@@ -30,16 +30,21 @@ struct EutlUpdateJob {
     HWND hwnd = nullptr;
     MainWindow* win = nullptr;
     bool ok = false;
-    // started by itself: says nothing to the user, the text just gets refreshed
-    bool silent = false;
     bool update = true;
     bool refreshed = false;
-    // also ask the CAs about its signatures
+    // deliberate certificate status check, with a retained reference to the document
     EngineBase* engine = nullptr;
     Str msg;
     // set on the ui thread by the Cancel link, read by the downloads
     AtomicBool cancel = 0;
 };
+#if OS_WIN
+void ViewCertDer(HWND parent, Str der);
+bool SignatureNetworkAllowed();
+bool ConfirmCertificateStatusOnline(HWND parent);
+bool FetchCertificateStatusOnline(EngineBase* engine, AtomicBool* cancel = nullptr);
+void RefreshSignatureStatuses(EngineBase* engine);
+#endif
 void EutlUpdateThread(EutlUpdateJob* job);
 // implemented by each app
 void OnEutlUpdateDone(EutlUpdateJob* job);

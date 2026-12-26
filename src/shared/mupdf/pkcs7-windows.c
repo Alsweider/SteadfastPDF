@@ -240,8 +240,10 @@ static pdf_signature_error windows_check_certificate(fz_context* ctx, pdf_pkcs7_
     CERT_CHAIN_PARA chainPara;
     ZeroMemory(&chainPara, sizeof(chainPara));
     chainPara.cbSize = sizeof(chainPara);
-    // No revocation check: matches openssl helper behavior (and Adobe)
-    if (!CertGetCertificateChain(NULL, cert, NULL, hStore, &chainPara, 0, NULL, &chain)) {
+    // This basic verifier checks certificate trust, not revocation.
+    // Also restrict chain building and root updates to existing local data.
+    DWORD chain_flags = CERT_CHAIN_CACHE_ONLY_URL_RETRIEVAL | CERT_CHAIN_DISABLE_AUTH_ROOT_AUTO_UPDATE;
+    if (!CertGetCertificateChain(NULL, cert, NULL, hStore, &chainPara, chain_flags, NULL, &chain)) {
         warn_gle(ctx, "check_certificate CertGetCertificateChain", GetLastError());
         goto done;
     }
@@ -1411,7 +1413,8 @@ void pkcs7_windows_check_chain(fz_context* ctx, unsigned char* sig, size_t sig_l
     CERT_CHAIN_PARA para;
     FILETIME when;
     DWORD status, i;
-    DWORD chain_flags = kChainRevocationFlags | CERT_CHAIN_REVOCATION_CHECK_CACHE_ONLY;
+    DWORD chain_flags = kChainRevocationFlags | CERT_CHAIN_REVOCATION_CHECK_CACHE_ONLY |
+                        CERT_CHAIN_CACHE_ONLY_URL_RETRIEVAL | CERT_CHAIN_DISABLE_AUTH_ROOT_AUTO_UPDATE;
     pkcs7_windows_rev_data* sig_rev = NULL;
 
     memset(out, 0, sizeof(*out));
@@ -1522,7 +1525,8 @@ void pkcs7_windows_check_chain(fz_context* ctx, unsigned char* sig, size_t sig_l
                 }
                 if (st != PKCS7_REV_GOOD) {
                     all_embedded = 0;
-                    if (err & (CERT_TRUST_REVOCATION_STATUS_UNKNOWN | CERT_TRUST_IS_OFFLINE_REVOCATION)) {
+                    if (!el->pRevocationInfo || el->pRevocationInfo->dwRevocationResult != 0 ||
+                        (err & (CERT_TRUST_REVOCATION_STATUS_UNKNOWN | CERT_TRUST_IS_OFFLINE_REVOCATION))) {
                         all_good = 0;
                     }
                 }
@@ -1588,7 +1592,8 @@ void pkcs7_windows_fetch_revocation(unsigned char* sig, size_t sig_len, int64_t 
     } else {
         GetSystemTimeAsFileTime(&when);
     }
-    if (CertGetCertificateChain(NULL, cert, &when, hAll, &para, kChainRevocationFlags, NULL, &chain)) {
+    DWORD flags = kChainRevocationFlags | CERT_CHAIN_DISABLE_AUTH_ROOT_AUTO_UPDATE;
+    if (CertGetCertificateChain(NULL, cert, &when, hAll, &para, flags, NULL, &chain)) {
         CertFreeCertificateChain(chain);
     }
 

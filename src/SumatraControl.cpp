@@ -966,10 +966,11 @@ static void ExecuteControlRequest(ControlRequest* req) {
 
         case ControlCmd::TestFetchRevocation: {
             DisplayModel* dm = len(gWindows) > 0 && gWindows[0] ? gWindows[0]->AsFixed() : nullptr;
-            if (dm) {
+            bool ok = dm && HasPermission(Perm::InternetAccess) && HasPermission(Perm::DiskAccess);
+            if (ok) {
                 EngineMupdfFetchRevocation(dm->GetEngine());
             }
-            AppendTestResult(req, dm ? 0 : 1, StrL("done"));
+            AppendTestResult(req, ok ? 0 : 1, ok ? StrL("done") : StrL("disabled"));
             break;
         }
 
@@ -1492,6 +1493,8 @@ static void ExecuteControlRequest(ControlRequest* req) {
                 res = PropertiesDialogButtonsTemp(&exitCode);
             } else if (str::Eq(action, StrL("update-eutl"))) {
                 res = PropertiesDialogClickUpdateEutlTemp(&exitCode);
+            } else if (str::Eq(action, StrL("check-cert-status"))) {
+                res = PropertiesDialogClickCheckCertStatusTemp(&exitCode);
             } else if (str::Eq(action, StrL("cancel-eutl"))) {
                 res = PropertiesDialogClickCancelEutlTemp(&exitCode);
             } else {
