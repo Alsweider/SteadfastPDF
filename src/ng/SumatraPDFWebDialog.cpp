@@ -11,6 +11,7 @@
 #include "gui/GpuiBridge.h"
 
 #include "base/File.h"
+#include "base/Crypto.h"
 #include "gui/Dpi.h"
 #include "gui/UIModels.h"
 
@@ -101,7 +102,7 @@ static void SetStatus(Str s) {
 }
 
 static bool KeySaved() {
-    return gSettings && IsOnlineApiKey(gSettings->onlineApiKey);
+    return HasSavedOnlineCredential() || OnlineSessionConnected();
 }
 
 static void ClearFileList() {
@@ -153,20 +154,39 @@ static void FinishVerify(OnlineVerifyResult* res) {
         SetStatus(OnlineVerifyMsgTemp(res));
         return;
     }
-    // A different key must not keep the previous account's names for the replace prompt.
-    bool same = str::Eq(gSettings->onlineApiKey, res->token);
-    str::ReplaceWithCopy(&gSettings->onlineApiKey, res->token);
-    ScheduleSaveSettings();
-    if (!same) {
-        ClearFileList();
+    if ((len(res->savedInput) > 0 && !str::Eq(gSettings->onlineApiKey, res->savedInput)) ||
+        !SetOnlineSessionKey(res->token, res->origin)) {
+        SetStatus(Tr("The server address is not allowed."));
+        return;
     }
-    SetOnlineSessionConnected(true);
+    bool canAdopt = len(res->stored) > 0;
+    if (canAdopt && len(res->savedInput) == 0) {
+        bool writeAttempted = false;
+        canAdopt = ReplaceOnlineSettingsCredential(res->stored, res->origin, &writeAttempted);
+        if (writeAttempted) res->newEnvelope = false;
+    } else if (canAdopt && res->newEnvelope && !IsSealedLocalSecret(res->savedInput)) {
+        // A legacy saved key must be verified on disk, including matching
+        // backups. Do not remove a different historical account's key.
+        bool writeAttempted = false;
+        canAdopt = PromoteOnlineSettingsCredential(res->savedInput, res->stored, res->origin, &writeAttempted);
+        if (writeAttempted) res->newEnvelope = false;
+    }
+    if (canAdopt) {
+        FreeSecret(&gSettings->onlineApiKey);
+        gSettings->onlineApiKey = res->stored;
+        res->stored = {};
+        res->newEnvelope = false;
+        ScheduleSaveSettings();
+        SetStatus(Tr("Key saved."));
+    } else if (len(res->savedInput) > 0) {
+        SetStatus(Tr("The existing credential could not be migrated to protected storage."));
+    } else {
+        SetStatus(Tr("The credential could not be stored securely. It is available for this session only."));
+    }
+    ClearFileList();
     ServerFilesReset();
     gWeb.lastHttpStatus = kHttpStatusOk;
-    if (gWeb.editKey) {
-        gp::InputSetValue(gWeb.editKey, ToGpui(res->token));
-    }
-    SetStatus(Tr("Key saved."));
+    if (gWeb.editKey) gp::InputSetValue(gWeb.editKey, GStrL(""));
     StartList();
 }
 
@@ -211,7 +231,7 @@ static void StartList() {
     }
     bool hadStatus = len(gWeb.status) > 0;
     TempStr err;
-    if (!StartOnlineList(gSettings->onlineApiKey, &gWeb.reqId, MkFunc1Void<OnlineJobResult*>(OnlineJobDone), &err)) {
+    if (!StartOnlineList(OnlineSessionKey(), &gWeb.reqId, MkFunc1Void<OnlineJobResult*>(OnlineJobDone), &err)) {
         SetStatus(err);
         return;
     }
@@ -279,20 +299,15 @@ static void OkClicked() {
         return;
     }
     TempStr token = str::DupTemp(FromGpui(gp::InputValue(gWeb.editKey)));
-    if (!IsOnlineApiKey(token)) {
+    defer { WipeSecret(token); };
+    bool saved = len(token) == 0 && HasSavedOnlineCredential();
+    if (!saved && !IsOnlineApiKey(token)) {
         SetStatus(Tr("That is not a SumatraPDF Web API key."));
         return;
     }
-    if (gSettings && str::Eq(token, gSettings->onlineApiKey)) {
-        gWeb.lastHttpStatus = 0;
-        SetStatus({});
-        SetOnlineSessionConnected(true);
-        ServerFilesReset();
-        StartList();
-        return;
-    }
     TempStr err;
-    if (!StartOnlineVerify(token, &gWeb.reqId, MkFunc1Void<OnlineVerifyResult*>(VerifyDone), &err)) {
+    Str value = saved ? gSettings->onlineApiKey : token;
+    if (!StartOnlineVerify(value, &gWeb.reqId, MkFunc1Void<OnlineVerifyResult*>(VerifyDone), &err, saved)) {
         SetStatus(err);
         return;
     }
@@ -332,8 +347,7 @@ void WebView::OnForget(WebView*, gp::Ctx* cx, const gp::ClickEvent*) {
     if (gSettings) {
         // local only; the website's revoke button is what invalidates the key
         SetOnlineSessionConnected(false);
-        str::ReplaceWithCopy(&gSettings->onlineApiKey, Str{});
-        ScheduleSaveSettings();
+        bool forgotten = ForgetOnlineSettingsCredential();
         gWeb.reqId = 0;
         gWeb.inFlight = false;
         gWeb.lastHttpStatus = 0;
@@ -343,7 +357,8 @@ void WebView::OnForget(WebView*, gp::Ctx* cx, const gp::ClickEvent*) {
         if (gWeb.editKey) {
             gp::InputSetValue(gWeb.editKey, GStrL(""));
         }
-        SetStatus(Tr("Key removed from this computer."));
+        SetStatus(forgotten ? Tr("Key removed from saved settings.")
+                            : Tr("The key could not be removed from all settings backups. Close other instances and try again."));
     }
     gp::Notify(cx);
 }
@@ -366,7 +381,7 @@ static void UploadAnswered(UploadAsk* ask, int answer) {
         return;
     }
     TempStr err;
-    if (!StartOnlineUpload(gSettings->onlineApiKey, path, &gWeb.reqId, MkFunc1Void<OnlineJobResult*>(OnlineJobDone),
+    if (!StartOnlineUpload(OnlineSessionKey(), path, &gWeb.reqId, MkFunc1Void<OnlineJobResult*>(OnlineJobDone),
                            &err)) {
         SetStatus(err);
         return;
@@ -441,7 +456,7 @@ void WebView::OnOpen(WebView*, gp::Ctx* cx, const gp::ClickEvent*) {
         return;
     }
     TempStr err;
-    if (!StartOnlineDownload(gSettings->onlineApiKey, gWeb.names[sel], gWeb.sizes[sel], &gWeb.reqId,
+    if (!StartOnlineDownload(OnlineSessionKey(), gWeb.names[sel], gWeb.sizes[sel], &gWeb.reqId,
                              MkFunc1Void<OnlineJobResult*>(OnlineJobDone), &err)) {
         SetStatus(err);
         return;
@@ -479,10 +494,9 @@ void ShowSumatraPDFWebDialog(MainWindow* win) {
     gWeb.win = win;
     gWeb.lastHttpStatus = 0;
     gWeb.sel = -1;
-    Str saved = (gSettings && len(gSettings->onlineApiKey) > 0) ? gSettings->onlineApiKey : Str{};
     auto* edit = new gp::InputState();
     edit->focus = gp::FocusHandleNew(win->gpuiWin ? win->gpuiWin->app : nullptr);
-    gp::InputSetValue(edit, ToGpui(saved));
+    gp::InputSetValue(edit, GStrL(""));
     gWeb.editKey = edit;
     gWeb.visible = true;
     DialogsTrackFrameDialog(IsSumatraPDFWebDialogVisible, [] { return gWeb.win; }, CloseSumatraPDFWebDialog);
@@ -527,6 +541,7 @@ gp::El* SumatraPDFWebDialogBuild(MainWindow* win, gp::Ctx* cx) {
         DlgCaption(cx, Tr("Forget key removes it from this computer. To revoke it, use the button on the website.")));
     col->Child(DlgCaption(cx, Tr("This is a copy. Edits stay on this computer until you upload again. Save does not "
                                  "update SumatraPDF Web.")));
+    col->Child(DlgCaption(cx, Tr("Leave the field empty to use the saved key.")));
     col->Child(DlgLine(cx, {}, 0, StrL("web-key"), gWeb.editKey, DlgField::Underlined));
 
     gp::El* list = gp::Div(cx->a)

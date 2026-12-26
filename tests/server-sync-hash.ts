@@ -80,12 +80,14 @@ export async function testit(): Promise<void> {
   // the list waits for the test hooks, so hashing starts after them
   let releaseList: () => void = () => {};
   const listReady = new Promise<void>((resolve) => (releaseList = resolve));
+  let listRequests = 0;
   const server = Bun.serve({
     port: kPort,
     hostname: "127.0.0.1",
     async fetch(req) {
       const url = new URL(req.url);
       if (url.pathname === "/api/files" && req.method === "GET") {
+        listRequests++;
         await listReady;
         return Response.json({ files: [{ name: "on-server.pdf", size: bytes.length, sha1: sha1(bytes) }] });
       }
@@ -121,7 +123,7 @@ export async function testit(): Promise<void> {
       EXE,
       async (client, proc) => {
         await client.request(ControlCommand.TestContentHash, ["hooks", 500, 10_000, "stall-share"]);
-        await connectWebSession(client, proc.pid!);
+        await connectWebSession(client, proc.pid!, () => listRequests);
         releaseList();
 
         const want = new Map([

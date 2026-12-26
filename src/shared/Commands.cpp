@@ -463,6 +463,7 @@ const CommandInfo gCommands[] = {
     {CmdSetToolbarMode, "CmdSetToolbarMode\0", StrL("Set Toolbar Mode")},
     {CmdDownloadOptionalHanFont, "CmdDownloadOptionalHanFont\0", StrL("Source Han Serif: Download...")},
     {CmdImportOptionalHanFont, "CmdImportOptionalHanFont\0", StrL("Source Han Serif: Install...")},
+    {CmdProtectSavedCredentials, "CmdProtectSavedCredentials\0", StrL("Protect saved credentials...")},
 };
 const int gCommandsCount = dimofi(gCommands);
 

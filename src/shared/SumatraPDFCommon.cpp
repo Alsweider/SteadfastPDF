@@ -3442,7 +3442,7 @@ void CreateThumbnailForFile(MainWindow* win, FileState* ds) {
             }
             // save decryption key to file history so the thumbnail thread can use it
             if (decrKey && !str::Eq(ds->decryptionKey, decrKey)) {
-                str::ReplaceWithCopy(&ds->decryptionKey, decrKey);
+                RecordPdfDecryptionKey(ds, decrKey);
             }
         }
     }
@@ -3498,7 +3498,7 @@ void RefreshThumbnailOnClose(DocController* ctrl, bool skipHistory) {
         return;
     }
     if (len(engine->decryptionKey) > 0 && !str::Eq(fs->decryptionKey, engine->decryptionKey)) {
-        str::ReplaceWithCopy(&fs->decryptionKey, engine->decryptionKey);
+        RecordPdfDecryptionKey(fs, engine->decryptionKey);
     }
     engine->AddRef();
     CreateThumbnailFromFileAsync(fs, engine, pageNo);

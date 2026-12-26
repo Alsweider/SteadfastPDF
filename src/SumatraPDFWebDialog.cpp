@@ -130,7 +130,7 @@ bool SumatraPDFWebWnd::CanUploadDoc() const {
 void SumatraPDFWebWnd::UpdateFileButtons() {
     bool busy = inFlight;
     SetOkEnabled(!busy);
-    bool keyOk = gSettings && IsOnlineApiKey(gSettings->onlineApiKey);
+    bool keyOk = IsOnlineApiKey(OnlineSessionKey());
     bool blocked = OnlineAccessDenied(lastHttpStatus);
     bool can = OnlineSessionConnected() && !busy && keyOk && !blocked;
     if (btnUpload) {
@@ -184,19 +184,19 @@ void SumatraPDFWebWnd::OnForget(VirtMouseEvent*) {
     }
     // local only; the website's revoke button is what invalidates the key
     SetOnlineSessionConnected(false);
-    str::ReplaceWithCopy(&gSettings->onlineApiKey, Str{});
-    ScheduleSaveSettings();
+    bool forgotten = ForgetOnlineSettingsCredential();
     reqId = 0;
     inFlight = false;
     lastHttpStatus = 0;
     clearListStatus = false;
     ClearFileList();
     ServerFilesReset();
-    SetForgetEnabled(false);
+    SetForgetEnabled(!forgotten && HasSavedOnlineCredential());
     if (edit) {
         edit->SetText(Str{});
     }
-    SetStatus(Tr("Key removed from this computer."));
+    SetStatus(forgotten ? Tr("Key removed from saved settings.")
+                        : Tr("The key could not be removed from all settings backups. Close other instances and try again."));
     UpdateFileButtons();
 }
 
@@ -214,21 +214,46 @@ void SumatraPDFWebWnd::FinishVerify(OnlineVerifyResult* res) {
         return;
     }
     if (res->status == kHttpStatusOk) {
-        // A different key must not keep the previous account's names for the replace prompt.
-        bool same = str::Eq(gSettings->onlineApiKey, res->token);
-        str::ReplaceWithCopy(&gSettings->onlineApiKey, res->token);
-        ScheduleSaveSettings();
-        if (!same) {
-            ClearFileList();
+        if ((len(res->savedInput) > 0 && !str::Eq(gSettings->onlineApiKey, res->savedInput)) ||
+            !SetOnlineSessionKey(res->token, res->origin)) {
+            SetStatus(Tr("The server address is not allowed."));
+            UpdateFileButtons();
+            return;
         }
-        SetOnlineSessionConnected(true);
+        // Only a protected value may become the newly saved key. If the
+        // OS store is unavailable the explicit connection remains session-only,
+        // and any previous saved credential is left untouched.
+        bool canAdopt = len(res->stored) > 0;
+        if (canAdopt && len(res->savedInput) == 0) {
+            // A verified replacement may be saved only if the previous key
+            // cannot be resurrected by restoring an older snapshot.
+            bool writeAttempted = false;
+            canAdopt = ReplaceOnlineSettingsCredential(res->stored, res->origin, &writeAttempted);
+            if (writeAttempted) res->newEnvelope = false;
+        } else if (canAdopt && res->newEnvelope && !IsSealedLocalSecret(res->savedInput)) {
+            // A legacy saved key must be verified on disk, including matching
+            // backups. Do not remove a different historical account's key.
+            bool writeAttempted = false;
+            canAdopt = PromoteOnlineSettingsCredential(res->savedInput, res->stored, res->origin, &writeAttempted);
+            if (writeAttempted) res->newEnvelope = false;
+        }
+        if (canAdopt) {
+            FreeSecret(&gSettings->onlineApiKey);
+            gSettings->onlineApiKey = res->stored;
+            res->stored = {};
+            res->newEnvelope = false;
+            ScheduleSaveSettings();
+            SetStatus(Tr("Key saved."));
+        } else if (len(res->savedInput) > 0) {
+            SetStatus(Tr("The existing credential could not be migrated to protected storage."));
+        } else {
+            SetStatus(Tr("The credential could not be stored securely. It is available for this session only."));
+        }
+        ClearFileList();
         ServerFilesReset();
         lastHttpStatus = kHttpStatusOk;
-        if (edit) {
-            edit->SetText(res->token);
-        }
-        SetForgetEnabled(true);
-        SetStatus(Tr("Key saved."));
+        if (edit) edit->SetText({});
+        SetForgetEnabled(HasSavedOnlineCredential() || OnlineSessionConnected());
         StartList();
         UpdateFileButtons();
         return;
@@ -249,21 +274,16 @@ void SumatraPDFWebWnd::OnOk(VirtMouseEvent*) {
     if (inFlight || !edit) {
         return;
     }
-    Str token = edit->GetTextTemp();
-    if (!IsOnlineApiKey(token)) {
+    TempStr token = edit->GetTextTemp();
+    defer { WipeSecret(token); };
+    bool saved = len(token) == 0 && HasSavedOnlineCredential();
+    if (!saved && !IsOnlineApiKey(token)) {
         SetStatus(Tr("That is not a SumatraPDF Web API key."));
         return;
     }
-    if (gSettings && str::Eq(token, gSettings->onlineApiKey)) {
-        lastHttpStatus = 0;
-        SetStatus({});
-        SetOnlineSessionConnected(true);
-        ServerFilesReset();
-        StartList();
-        return;
-    }
     TempStr err;
-    if (!StartOnlineVerify(token, &reqId, MkFunc1Void<OnlineVerifyResult*>(VerifyOnlineKeyDone), &err)) {
+    Str value = saved ? gSettings->onlineApiKey : token;
+    if (!StartOnlineVerify(value, &reqId, MkFunc1Void<OnlineVerifyResult*>(VerifyOnlineKeyDone), &err, saved)) {
         SetStatus(err);
         return;
     }
@@ -274,12 +294,12 @@ void SumatraPDFWebWnd::OnOk(VirtMouseEvent*) {
 static void OnlineJobDone(OnlineJobResult* res);
 
 void SumatraPDFWebWnd::StartList() {
-    if (!OnlineSessionConnected() || inFlight || !gSettings || !IsOnlineApiKey(gSettings->onlineApiKey)) {
+    if (!OnlineSessionConnected() || inFlight || !gSettings || !IsOnlineApiKey(OnlineSessionKey())) {
         return;
     }
     bool hadStatus = status && len(status->s) > 0;
     TempStr err;
-    if (!StartOnlineList(gSettings->onlineApiKey, &reqId, MkFunc1Void<OnlineJobResult*>(OnlineJobDone), &err)) {
+    if (!StartOnlineList(OnlineSessionKey(), &reqId, MkFunc1Void<OnlineJobResult*>(OnlineJobDone), &err)) {
         SetStatus(err);
         return;
     }
@@ -436,7 +456,7 @@ void SumatraPDFWebWnd::BeginUpload(Str localPath) {
                       : Tr("The server rejected the saved API key. It may have been revoked."));
         return;
     }
-    if (!gSettings || !IsOnlineApiKey(gSettings->onlineApiKey)) {
+    if (!gSettings || !IsOnlineApiKey(OnlineSessionKey())) {
         SetStatus(Tr("That is not a SumatraPDF Web API key."));
         return;
     }
@@ -469,7 +489,7 @@ void SumatraPDFWebWnd::BeginUpload(Str localPath) {
     }
 
     TempStr err;
-    if (!StartOnlineUpload(gSettings->onlineApiKey, pathOwned, &reqId, MkFunc1Void<OnlineJobResult*>(OnlineJobDone),
+    if (!StartOnlineUpload(OnlineSessionKey(), pathOwned, &reqId, MkFunc1Void<OnlineJobResult*>(OnlineJobDone),
                            &err)) {
         SetStatus(err);
         return;
@@ -507,7 +527,7 @@ void SumatraPDFWebWnd::OnOpen(VirtMouseEvent*) {
                       : Tr("The server rejected the saved API key. It may have been revoked."));
         return;
     }
-    if (!gSettings || !IsOnlineApiKey(gSettings->onlineApiKey)) {
+    if (!gSettings || !IsOnlineApiKey(OnlineSessionKey())) {
         return;
     }
     int sel = listBox->GetCurrentSelection();
@@ -516,7 +536,7 @@ void SumatraPDFWebWnd::OnOpen(VirtMouseEvent*) {
     }
     Str name = fileModel->Item(sel);
     TempStr err;
-    if (!StartOnlineDownload(gSettings->onlineApiKey, name, fileSizes[sel], &reqId,
+    if (!StartOnlineDownload(OnlineSessionKey(), name, fileSizes[sel], &reqId,
                              MkFunc1Void<OnlineJobResult*>(OnlineJobDone), &err)) {
         SetStatus(err);
         return;
@@ -551,7 +571,7 @@ bool SumatraPDFWebWnd::Create(MainWindow* mainWin) {
         return false;
     }
 
-    Str saved = (gSettings && len(gSettings->onlineApiKey) > 0) ? gSettings->onlineApiKey : Str{};
+    bool saved = HasSavedOnlineCredential();
 
     auto* vbox = new VBox();
     vbox->alignCross = CrossAxisAlign::Stretch;
@@ -567,7 +587,8 @@ bool SumatraPDFWebWnd::Create(MainWindow* mainWin) {
         Tr("This is a copy. Edits stay on this computer until you upload again. Save does not update SumatraPDF Web."),
         fontText, colMuted));
 
-    edit = NewDlgEdit(hwnd, fontText, saved, kOnlineApiKeyLen);
+    vbox->AddChild(NewOnlineNote(Tr("Leave the field empty to use the saved key."), fontText, colMuted));
+    edit = NewDlgEdit(hwnd, fontText, {}, kOnlineApiKeyLen);
     Insets fieldPad = DpiScaledInsets(8, kToolDlgPadDx, 4, kToolDlgPadDx);
     vbox->AddChild(new Padding(NewDlgUnderlined(edit), fieldPad));
 
@@ -599,7 +620,7 @@ bool SumatraPDFWebWnd::Create(MainWindow* mainWin) {
     btnCancel->onClick = MkMethod1<SumatraPDFWebWnd, VirtMouseEvent*, &SumatraPDFWebWnd::OnCancel>(this);
     btnOk = NewDlgButton(hwnd, Tr("Connect"), fontText, DlgButtonStyle::Filled, true);
     btnOk->onClick = MkMethod1<SumatraPDFWebWnd, VirtMouseEvent*, &SumatraPDFWebWnd::OnOk>(this);
-    SetForgetEnabled(len(saved) > 0);
+    SetForgetEnabled(saved || OnlineSessionConnected());
 
     HBox* fileRow = NewDlgRow();
     fileRow->AddChild(btnUpload);

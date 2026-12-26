@@ -122,6 +122,7 @@ export async function testit(): Promise<void> {
     [kOnServer, sha1(srcBytes.subarray(0, srcBytes.length - 1))],
     [kServerOnly, sha1(serverOnlyBytes)],
   ]);
+  let listRequests = 0;
   const server = Bun.serve({
     port: kPort,
     hostname: "127.0.0.1",
@@ -129,6 +130,7 @@ export async function testit(): Promise<void> {
       const url = new URL(req.url);
       const name = url.searchParams.get("name") ?? "";
       if (url.pathname === "/api/files" && req.method === "GET") {
+        listRequests++;
         return Response.json({ files: [...files].map(([n, size]) => ({ name: n, size, sha1: sha1s.get(n) })) });
       }
       if (url.pathname === "/api/files" && req.method === "POST") {
@@ -174,7 +176,7 @@ export async function testit(): Promise<void> {
       async (client, proc) => {
         const frame = await waitForFrame(proc.pid!);
         await client.setNotificationsEnabled(false);
-        await connectWebSession(client, proc.pid!);
+        await connectWebSession(client, proc.pid!, () => listRequests);
 
         const waitState = (want: ServerState, what: string) =>
           pollUntil(

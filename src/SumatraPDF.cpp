@@ -724,7 +724,9 @@ Str HwndPasswordUI::GetPassword(Str path, u8* fileDigest, u8 decryptionKeyOut[32
     FileState* fileFromHistory = FileHistoryFindByPath(path);
     if (fileFromHistory && fileFromHistory->decryptionKey && fileDigest && decryptionKeyOut) {
         TempStr fingerprint = str::MemToHexTemp(Str((const char*)fileDigest, 16));
-        Str decryptionKey = fileFromHistory->decryptionKey;
+        Str opened = ReadSettingsCredential(StrL("DecryptionKey"), fileFromHistory->decryptionKey);
+        defer { FreeSecret(&opened); };
+        Str decryptionKey = opened;
         *saveKey = str::TrimPrefix(decryptionKey, fingerprint);
         if (*saveKey && str::HexToMem(decryptionKey, Str((char*)decryptionKeyOut, 32))) {
             return {};
@@ -739,9 +741,10 @@ Str HwndPasswordUI::GetPassword(Str path, u8* fileDigest, u8 decryptionKeyOut[32
     }
 
     // try the list of default passwords before asking the user
-    if (pwdIdx < len(*gSettings->defaultPasswords)) {
-        Str pwd = (*gSettings->defaultPasswords)[pwdIdx++];
-        return str::Dup(pwd);
+    while (pwdIdx < len(*gSettings->defaultPasswords)) {
+        Str pwd = ReadSettingsCredential(StrL("DefaultPasswords"), (*gSettings->defaultPasswords)[pwdIdx++]);
+        if (len(pwd) > 0) return pwd;
+        FreeSecret(&pwd);
     }
 
     if (IsStressTesting()) {
@@ -2602,7 +2605,7 @@ static void FinishReloadDocument(MainWindow* win, WindowTab* tab, DocController*
         if (decryptionKey) {
             FileState* fs2 = FileHistoryFindByPath(fs->filePath);
             if (fs2 && !str::Eq(fs2->decryptionKey, decryptionKey)) {
-                str::ReplaceWithCopy(&fs2->decryptionKey, decryptionKey);
+                RecordPdfDecryptionKey(fs2, decryptionKey);
             }
         }
     }
@@ -12268,6 +12271,9 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             ShowAboutWindow(win);
             break;
 
+        case CmdProtectSavedCredentials:
+            StartProtectSavedCredentials();
+            break;
         case CmdDownloadOptionalHanFont: {
             if (!HasPermission(Perm::DiskAccess | Perm::InternetAccess)) break;
             TempStr text = fmt("Source Han Serif (%s)\nGitHub: Alsweider/SteadfastPDF\n\n%s?",

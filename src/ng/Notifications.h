@@ -128,6 +128,7 @@ void InstallFontDownloadNotifHook();
 void StartOptionalHanFontAction(MainWindow* win, Str localPath = {});
 #endif
 
+void ShowAppTemporaryNotification(Str msg);
 void MaybeDelayedWarningNotification(Str msg);
 void ShowMaybeDelayedNotifications(MainWindow* win);
 

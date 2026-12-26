@@ -2,6 +2,7 @@
    License: GPLv3 */
 
 #include "base/Base.h"
+#include "base/Crypto.h"
 #include "base/File.h"
 #include "base/Http.h"
 #include "base/JsonParser.h"
@@ -63,6 +64,8 @@ struct AIChatAPIRequest {
     AIChatStreamCtx stream;
     Str url;
     Str key;
+    Str credentialEndpoint;
+    bool keyNeedsOpen = false;
     Str model;
     Str history; // prior turns, serialized JSON messages
     Str prompt;  // the user turn as sent; page text is appended on the worker
@@ -82,7 +85,8 @@ struct AIChatAPIRequest {
 
     ~AIChatAPIRequest() {
         str::Free(url);
-        str::Free(key);
+        FreeSecret(&key);
+        str::Free(credentialEndpoint);
         str::Free(model);
         str::Free(history);
         str::Free(prompt);
@@ -247,13 +251,40 @@ struct AIChatAPIRequest {
             Fail(Tr("AI features are disabled."));
             return;
         }
+        // Open a native credential only on the already-authorised worker,
+        // never merely by restoring settings or showing a UI panel.
+        if (keyNeedsOpen) {
+            Str decoded = ReadSettingsCredential(StrL("ApiKey"), key, credentialEndpoint);
+            FreeSecret(&key);
+            key = decoded;
+            if (str::IsEmptyOrWhiteSpace(key) || IsSealedLocalSecret(key)) {
+                Fail(Tr("The saved credential could not be unlocked."));
+                if (mode == APIRequestMode::Async) {
+                    AIChatPostUpdate(&stream, AIChatUpdateType::Error, error);
+                    AIChatPostUpdate(&stream, AIChatUpdateType::Finished, {});
+                }
+                return;
+            }
+        }
+        for (int i = 0; i < len(key); i++) {
+            if ((u8)key.s[i] < ' ' || key.s[i] == 127) {
+                Fail(StrL("The API key contains an invalid header character."));
+                if (mode == APIRequestMode::Async) {
+                    AIChatPostUpdate(&stream, AIChatUpdateType::Error, error);
+                    AIChatPostUpdate(&stream, AIChatUpdateType::Finished, {});
+                }
+                return;
+            }
+        }
         AppendPageText();
         BuildBody();
         str::Builder headers;
         headers.Append(StrL("Content-Type: application/json\r\nAccept: text/event-stream"));
         if (len(key) > 0) {
-            headers.Append(fmt("\r\nAuthorization: Bearer %s", key));
+            headers.Append(StrL("\r\nAuthorization: Bearer "));
+            headers.Append(key);
         }
+        defer { WipeSecret(ToStr(headers)); };
         HttpStreamCallbacks callbacks{
             this,
             [](void* ctx, int code) { ((AIChatAPIRequest*)ctx)->status = code; },
@@ -420,6 +451,8 @@ static TempStr ChatCompletionsURLTemp(Str base) {
 struct APIEndpoint {
     TempStr url;
     TempStr key;
+    TempStr credentialEndpoint;
+    bool keyNeedsOpen = false;
 };
 
 // validates the CustomAI settings; error is set when it returns false
@@ -435,11 +468,13 @@ static bool ResolveAPIEndpoint(Str model, APIEndpoint& ep, Str& error) {
         return false;
     }
     Str key = gSettings->customAI.apiKey;
+    bool fromEnvironment = false;
     Str env = gSettings->customAI.apiKeyEnv;
     if (len(env) > 0) {
         TempStr value = GetEnvVariableTemp(env);
         if (!str::IsEmptyOrWhiteSpace(value)) {
             key = value;
+            fromEnvironment = true;
         }
     }
     if (str::IsEmptyOrWhiteSpace(key)) {
@@ -455,6 +490,8 @@ static bool ResolveAPIEndpoint(Str model, APIEndpoint& ep, Str& error) {
     }
     ep.url = ChatCompletionsURLTemp(base);
     ep.key = str::DupTemp(key);
+    ep.credentialEndpoint = str::DupTemp(base);
+    ep.keyNeedsOpen = !fromEnvironment && IsSealedLocalSecret(key);
     return true;
 }
 
@@ -466,6 +503,8 @@ static AIChatAPIRequest* NewAPIRequest(const APIEndpoint& ep, Str model, Str his
     auto* request = new AIChatAPIRequest();
     request->url = str::Dup(ep.url);
     request->key = str::Dup(ep.key);
+    request->credentialEndpoint = str::Dup(ep.credentialEndpoint);
+    request->keyNeedsOpen = ep.keyNeedsOpen;
     request->model = str::Dup(model);
     request->history = str::Dup(history);
     request->prompt = str::Dup(input);
@@ -496,8 +535,11 @@ bool AIChatStartAPI(MainWindow* win, Str input, Str model) {
     if (!ResolveAPIEndpoint(model, ep, error)) {
         return ReportAPIError(win, error);
     }
+    defer { WipeSecret(ep.key); };
     // a conversation doesn't follow a change of endpoint or credentials
-    TempStr identity = fmt("%s\n%s\n%s", ep.url, model, ep.key);
+    u8 keyHash[32];
+    CalcSHA2Digest(ep.key, keyHash);
+    TempStr identity = fmt("%s\n%s\n%s", ep.url, model, str::MemToHexTemp(Str((char*)keyHash, sizeof(keyHash))));
     if (!str::Eq(state->apiIdentity, identity)) {
         state->apiMessages.Reset();
         str::ReplaceWithCopy(&state->apiIdentity, identity);
@@ -543,6 +585,7 @@ AIChatAPIRequest* AIChatNewAPIRequestSync(Str message, Str& error) {
     if (!ResolveAPIEndpoint(model, ep, error)) {
         return nullptr;
     }
+    defer { WipeSecret(ep.key); };
     return NewAPIRequest(ep, model, {}, message, error);
 }
 

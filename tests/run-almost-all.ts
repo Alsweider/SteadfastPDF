@@ -705,6 +705,7 @@ import { testit as issue6184 } from "./issue-6184.ts";
 import { testit as issue6220 } from "./issue-6220.ts";
 import { testit as sessionRestoreTabState } from "./session-restore-tab-state.ts";
 import { testit as sessionMigrationRestore } from "./session-migration-restore.ts";
+import { testit as credentialStorage } from "./credential-storage.ts";
 import { testit as issue6239 } from "./issue-6239.ts";
 import { testit as issue6312 } from "./issue-6312.ts";
 import { testit as insertImageReload } from "./insert-image-reload.ts";
@@ -997,6 +998,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["toolbar-hover-dropdown", toolbarHoverDropdown],
   ["session-restore-tab-state", sessionRestoreTabState],
   ["session-migration-restore", sessionMigrationRestore],
+  ["credential-storage", credentialStorage],
   ["exit-edit-pdf-deselects", exitEditPdfDeselects],
   ["issue-5933", issue5933],
   ["issue-6117", issue6117],

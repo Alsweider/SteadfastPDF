@@ -733,6 +733,7 @@ MenuDef menuDefSettings[] = {
 #if !OS_WASM
     {TrN("Source Han Serif: Download..."), CmdDownloadOptionalHanFont},
     {TrN("Source Han Serif: Install..."), CmdImportOptionalHanFont},
+    {TrN("Protect saved credentials..."), CmdProtectSavedCredentials},
 #endif
     {
         TrN("&Theme"),

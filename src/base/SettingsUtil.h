@@ -98,3 +98,6 @@ enum class SecretRewriteResult { Unchanged, Rewritten, Failed };
 using SecretRewriteFn = bool (*)(void* context, Str fieldName, Str value, Str* replacement);
 SecretRewriteResult RewriteSettingsSecrets(const StructInfo* info, Str data, SecretRewriteFn rewrite,
                                            void* context, Str* result);
+// Inspect the parsed credential fields without copying/serialising a whole
+// settings snapshot. A damaged snapshot is never certified as clean.
+bool HasUnprotectedSettingsSecrets(const StructInfo* info, Str data, bool* damaged);

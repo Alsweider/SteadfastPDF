@@ -278,6 +278,11 @@ bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
     return len(*plaintext) > 0;
 }
 
+bool OpenLocalSecretWithoutPrompt(Str scope, Str purpose, Str sealed, Str* plaintext) {
+    // DPAPI already uses CRYPTPROTECT_UI_FORBIDDEN.
+    return OpenLocalSecret(scope, purpose, sealed, plaintext);
+}
+
 bool RemoveLocalSecret(Str, Str, Str sealed) {
     // DPAPI has no separate vault entry. The owning application must remove
     // this envelope from all live settings/backup snapshots.

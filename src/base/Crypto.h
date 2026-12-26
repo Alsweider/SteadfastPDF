@@ -26,6 +26,9 @@ inline bool IsSealedLocalSecret(Str value) {
 }
 bool SealLocalSecret(Str scope, Str purpose, Str plaintext, Str* sealed);
 bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext);
+// Read without asking to unlock or grant access to the OS store. May still
+// involve IPC; native callers must not wait indefinitely on a UI thread.
+bool OpenLocalSecretWithoutPrompt(Str scope, Str purpose, Str sealed, Str* plaintext);
 bool RemoveLocalSecret(Str scope, Str purpose, Str sealed);
 inline void WipeSecret(Str plaintext) {
     // Volatile writes must not be optimised away when freeing a secret.

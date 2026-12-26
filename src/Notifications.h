@@ -118,6 +118,7 @@ NotificationWnd* ShowWarningNotification(MainWindow* win, Str msg, int timeoutMs
 NotificationWnd* ShowPlainNotification(MainWindow* win, Str msg, int timeoutMs = kNotifDefaultTimeOut);
 NotificationWnd* ShowPlainWarningNotification(MainWindow* win, Str msg, int timeoutMs);
 
+void ShowAppTemporaryNotification(Str msg);
 void MaybeDelayedWarningNotification(Str msg);
 void ShowMaybeDelayedNotifications(HWND hwndParent);
 void InstallLayoutNotifHooks();
