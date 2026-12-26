@@ -184,19 +184,19 @@ void SumatraPDFWebWnd::OnForget(VirtMouseEvent*) {
     }
     // local only; the website's revoke button is what invalidates the key
     SetOnlineSessionConnected(false);
-    FreeSecret(&gSettings->onlineApiKey);
-    ScheduleSaveSettings();
+    bool forgotten = ForgetOnlineSettingsCredential();
     reqId = 0;
     inFlight = false;
     lastHttpStatus = 0;
     clearListStatus = false;
     ClearFileList();
     ServerFilesReset();
-    SetForgetEnabled(false);
+    SetForgetEnabled(!forgotten && HasSavedOnlineCredential());
     if (edit) {
         edit->SetText(Str{});
     }
-    SetStatus(Tr("Key removed from this computer."));
+    SetStatus(forgotten ? Tr("Key removed from saved settings.")
+                        : Tr("The key could not be removed from all settings backups. Close other instances and try again."));
     UpdateFileButtons();
 }
 
@@ -223,7 +223,15 @@ void SumatraPDFWebWnd::FinishVerify(OnlineVerifyResult* res) {
         // Only a protected value may become the newly saved key. If the
         // OS store is unavailable the explicit connection remains session-only,
         // and any previous saved credential is left untouched.
-        if (len(res->stored) > 0) {
+        bool canAdopt = len(res->stored) > 0;
+        if (canAdopt && len(res->savedInput) == 0) {
+            // A verified replacement may be saved only if the previous key
+            // cannot be resurrected by restoring an older snapshot.
+            bool writeAttempted = false;
+            canAdopt = ReplaceOnlineSettingsCredential(res->stored, res->origin, &writeAttempted);
+            if (writeAttempted) res->newEnvelope = false;
+        }
+        if (canAdopt) {
             FreeSecret(&gSettings->onlineApiKey);
             gSettings->onlineApiKey = res->stored;
             res->stored = {};

@@ -872,6 +872,7 @@ static bool PrepareCredentialSaveBytes(Str* bytes, Str previous, bool retainLega
                                        CredentialSaveOutcome& outcome);
 static void CredentialSessionOnlyWarning();
 static bool CredentialSaveBoundaryUnitTest();
+static bool CredentialForgetPlanUnitTest(Str path);
 
 static bool ProtectCredentialCopy(Str* bytes) {
 #if OS_WASM
@@ -927,7 +928,6 @@ static SettingsRecoveryResult RestoreSettingsRecoveryFiles(Str path) {
 // to retry: each replacement is itself a complete, usable settings snapshot.
 // Never reconstruct session data from the currently open windows here.
 enum class CredentialMigrationResult { Unchanged, Rewritten, Failed, Conflict, Partial };
-using SnapshotProtector = SecretRewriteResult (*)(Str, Str*);
 
 struct CredentialMigrationPlan {
     struct Snapshot {
@@ -945,6 +945,7 @@ struct CredentialMigrationPlan {
             if (!exists) return true;
             Str current = file::ReadFile(path);
             defer { FreeSecret(&current); };
+            if (len(current) == 0 && file::GetSize(path) != 0) return false;
             return str::Eq(current, original);
         }
     } snapshots[3];
@@ -954,9 +955,15 @@ struct CredentialMigrationPlan {
     CredentialMigrationPlan(const CredentialMigrationPlan&) = delete;
     CredentialMigrationPlan& operator=(const CredentialMigrationPlan&) = delete;
 
-    bool Prepare(Str path, SnapshotProtector protect) {
+    template <typename Protector>
+    bool Prepare(Str path, Protector protect) {
+        return PrepareWithPaths(path, [protect](Str, Str data, Str* output) { return protect(data, output); });
+    }
+
+    template <typename Protector>
+    bool PrepareWithPaths(Str path, Protector protect) {
         // Single-use: prepare the old data, then commit exactly those bytes.
-        if (len(snapshots[0].path) != 0 || len(path) == 0 || !protect) return false;
+        if (len(snapshots[0].path) != 0 || len(path) == 0) return false;
         snapshots[0].path = str::Dup(path);
         snapshots[1].path = str::Dup(str::JoinTemp(path, StrL(".bak")));
         snapshots[2].path = str::Dup(str::JoinTemp(path, StrL(".bak.recovery")));
@@ -965,10 +972,14 @@ struct CredentialMigrationPlan {
             s.exists = file::Exists(s.path);
             if (!s.exists) continue;
             s.original = file::ReadFile(s.path);
-            // An empty, unreadable or damaged file must never be replaced by
-            // a new default profile. Leave all snapshots intact on failure.
-            if (len(s.original) == 0 || !SettingsBytesHaveClosedBlocks(s.original)) return false;
-            auto result = protect(s.original, &s.replacement);
+            // A deliberate zero-byte settings file contains no credentials.
+            // Do not create defaults or overwrite unreadable/damaged files.
+            if (len(s.original) == 0) {
+                if (file::GetSize(s.path) != 0) return false;
+                continue;
+            }
+            if (!SettingsBytesHaveClosedBlocks(s.original)) return false;
+            auto result = protect(s.path, s.original, &s.replacement);
             if (result == SecretRewriteResult::Failed) return false;
             if (result == SecretRewriteResult::Rewritten) {
                 if (len(s.replacement) == 0 || !SettingsBytesHaveClosedBlocks(s.replacement)) return false;
@@ -980,7 +991,7 @@ struct CredentialMigrationPlan {
         return ready = true;
     }
 
-    CredentialMigrationResult Commit() {
+    CredentialMigrationResult Commit(bool primaryLast = false) {
         if (!ready) return CredentialMigrationResult::Failed;
         ready = false;
         for (const auto& s : snapshots) {
@@ -988,7 +999,8 @@ struct CredentialMigrationPlan {
         }
         if (!changed) return CredentialMigrationResult::Unchanged;
         bool written = false;
-        for (auto& s : snapshots) {
+        for (int i = 0; i < dimofi(snapshots); ++i) {
+            auto& s = snapshots[primaryLast ? (i + 1) % dimofi(snapshots) : i];
             if (len(s.replacement) == 0) continue;
             if (!s.StillOriginal()) {
                 return written ? CredentialMigrationResult::Partial : CredentialMigrationResult::Conflict;
@@ -1233,7 +1245,7 @@ bool SettingsRecoveryUnitTests() {
 #if OS_WIN
     if (!NativeWindowsCredentialMigrationTest(path)) return false;
 #endif
-    return true;
+    return CredentialForgetPlanUnitTest(path);
 #endif
 }
 
@@ -3125,6 +3137,262 @@ static bool CredentialSaveBoundaryUnitTest() {
     Str revealed = ReadSettingsCredential(StrL("OnlineApiKey"), cfgNative->onlineApiKey, endpoint);
     defer { FreeSecret(&revealed); };
     return str::Eq(revealed, canary);
+}
+
+#if !OS_WASM
+struct RetiredWebCredential {
+    Str value;
+    Str endpoint;
+};
+struct RetiredWebCredentials {
+    Vec<RetiredWebCredential> items;
+    ~RetiredWebCredentials() {
+        for (auto& item : items) {
+            FreeSecret(&item.value);
+            str::Free(item.endpoint);
+        }
+    }
+    bool Add(Str value, Str endpoint) {
+        if (!IsSealedLocalSecret(value)) return true;
+        for (const auto& item : items) {
+            if (str::Eq(item.value, value) && str::Eq(item.endpoint, endpoint)) return true;
+        }
+        RetiredWebCredential added{str::Dup(value), str::Dup(endpoint)};
+        if (len(added.value) != len(value) || len(added.endpoint) != len(endpoint) || !VecAppend(items, added)) {
+            FreeSecret(&added.value);
+            str::Free(added.endpoint);
+            return false;
+        }
+        return true;
+    }
+};
+
+struct ForgetWebSnapshotContext {
+    RetiredWebCredentials* retired;
+    Str endpoint;
+    Str keep;
+};
+
+static bool ForgetWebSnapshotValue(void* raw, Str field, Str value, Str* replacement) {
+    auto* context = (ForgetWebSnapshotContext*)raw;
+    if (!str::Eq(field, StrL("OnlineApiKey"))) {
+        *replacement = str::Dup(value);
+        return len(*replacement) == len(value);
+    }
+    *replacement = {};
+    return str::Eq(value, context->keep) || context->retired->Add(value, context->endpoint);
+}
+
+static SecretRewriteResult ReplaceWebSnapshotValue(Str data, Str replacement, Str requestedOrigin,
+                                                   RetiredWebCredentials* retired, Str* output) {
+    *output = {};
+    CredentialSnapshotContext origin(data);
+    if (!origin.valid) return SecretRewriteResult::Failed;
+    if (len(replacement) > 0) {
+        if (!IsSealedLocalSecret(replacement) ||
+            !str::Eq(CredentialPurposeTemp(StrL("OnlineApiKey"), origin.onlineEndpoint),
+                     CredentialPurposeTemp(StrL("OnlineApiKey"), requestedOrigin))) return SecretRewriteResult::Failed;
+    }
+    ForgetWebSnapshotContext context{retired, origin.onlineEndpoint, replacement};
+    Str stripped;
+    auto result = RewriteSettingsSecrets(&gSettingsInfo, data, ForgetWebSnapshotValue, &context, &stripped);
+    if (result == SecretRewriteResult::Failed) return result;
+    if (len(replacement) == 0) {
+        *output = stripped;
+        return result;
+    }
+    defer { FreeSecret(&stripped); };
+    // The secret rewriter doesn't invoke callbacks for empty fields. Replace
+    // the root key explicitly in the parsed raw snapshot, without serialising
+    // the live Settings instance or changing any tab/session values.
+    Str source = len(stripped) ? stripped : data;
+    SquareTreeNode* root = ParseSquareTree(source);
+    if (!root) return SecretRewriteResult::Failed;
+    defer {
+        WipeCredentialContextTree(root);
+        delete root;
+    };
+    for (int i = len(root->data) - 1; i >= 0; --i) {
+        auto* item = root->data[i];
+        if (!str::EqI(item->key, StrL("OnlineApiKey"))) continue;
+        if (item->child) WipeCredentialContextTree(item->child);
+        else WipeSecret(item->str);
+        root->RemoveDataAt(i);
+    }
+    str::Builder out;
+    out.Append(StrL("\xef\xbb\xbf"));
+    SerializeSquareTreeNode(out, root, StrL("\t"), StrL("\r\n"), 0);
+    out.Append(StrL("OnlineApiKey = "));
+    out.Append(replacement);
+    out.Append(StrL("\r\n"));
+    *output = out.TakeStr();
+    return len(*output) > 0 ? SecretRewriteResult::Rewritten : SecretRewriteResult::Failed;
+}
+
+static void ReportWebCredentialCleanupFailure() {
+    if (!gAppQuitting) {
+        MaybeDelayedWarningNotification(Tr("The key was removed from settings, but could not be removed from the system credential store."));
+    }
+}
+
+static void RemoveRetiredWebCredentials(RetiredWebCredentials* retired) {
+    AutoDelete del(retired);
+    bool ok = true;
+    for (const auto& item : retired->items) {
+        if (!RemoveSettingsCredential(StrL("OnlineApiKey"), item.value, item.endpoint)) ok = false;
+    }
+    if (!ok) uitask::Post(MkFunc0Void(ReportWebCredentialCleanupFailure), "ReportWebCredentialCleanupFailure");
+}
+#endif
+
+bool ReplaceOnlineSettingsCredential(Str replacement, Str requestedOrigin, bool* writeAttempted) {
+    if (writeAttempted) *writeAttempted = false;
+    if (!gSettings || gDontSaveSettings || !HasPermission(Perm::SavePreferences)) return false;
+#if OS_WASM
+    (void)requestedOrigin;
+    FreeSecret(&gSettings->onlineApiKey);
+    gSettings->onlineApiKey = str::Dup(replacement);
+    ScheduleSaveSettings();
+    return true;
+#else
+    TempStr path = GetSettingsPathTemp();
+    if (len(replacement) > 0) {
+        if (!IsSealedLocalSecret(replacement)) return false;
+        // For a new, empty profile create a normal saved profile first. Do
+        // not discard a previous backup until a primary can be written.
+        if ((!file::Exists(path) || file::GetSize(path) == 0) && !SaveSettings()) return false;
+        if (!file::Exists(path) || file::GetSize(path) <= 0) return false;
+    }
+    if (!gSettingsProfileLock.locked || !gSettingsProfileLock.TryExclusive()) return false;
+    defer {
+        if (!gSettingsProfileLock.ReturnToShared()) logf("Settings profile lock could not be restored after replacing Web credentials\n");
+    };
+    auto* retired = new RetiredWebCredentials();
+    AutoDelete cleanup(retired);
+    if (!str::Eq(gSettings->onlineApiKey, replacement) &&
+        !retired->Add(gSettings->onlineApiKey, gSettings->onlineServer)) return false;
+    CredentialMigrationPlan plan;
+    auto protect = [retired, path, replacement, requestedOrigin](Str snapshot, Str data, Str* result) {
+        return ReplaceWebSnapshotValue(data, str::Eq(snapshot, path) ? replacement : Str{}, requestedOrigin, retired, result);
+    };
+    if (!plan.PrepareWithPaths(path, protect)) return false;
+    WatchedFileSetIgnore(gWatchedSettingsFile, true);
+    defer { WatchedFileSetIgnore(gWatchedSettingsFile, false); };
+    // Remove old references in both backups first. If one fails, do not
+    // claim that forgetting the account succeeded or remove a vault item.
+    // A write can end in an uncertain state (e.g. a failed readback after
+    // rename). The caller must not delete a new native reference that may
+    // have reached disk, even if the operation cannot be verified.
+    if (writeAttempted) *writeAttempted = true;
+    auto result = plan.Commit(true);
+    if (result != CredentialMigrationResult::Unchanged && result != CredentialMigrationResult::Rewritten) return false;
+    FreeSecret(&gSettings->onlineApiKey);
+    gSettings->onlineApiKey = str::Dup(replacement);
+    Str current = file::ReadFile(path);
+    defer { FreeSecret(&current); };
+    if (len(replacement) > 0) {
+        Settings* verify = NewSettings(current);
+        if (!verify) return false;
+        defer { DeleteSettings(verify); };
+        if (!str::Eq(verify->onlineApiKey, replacement)) return false;
+    }
+    RememberLastSavedPrefs(current);
+    gSettings->lastPrefUpdate = file::GetModificationTime(path);
+    // Check that no retired envelope remains in any current snapshot. Never
+    // delete a native item whose reference is still in a managed file.
+    for (const auto& snapshot : plan.snapshots) {
+        if (!file::Exists(snapshot.path)) continue;
+        Str bytes = file::ReadFile(snapshot.path);
+        defer { FreeSecret(&bytes); };
+        if (len(bytes) == 0 && file::GetSize(snapshot.path) != 0) return false;
+        for (const auto& item : retired->items) {
+            if (str::Contains(bytes, item.value)) return false;
+        }
+    }
+    for (const auto& item : retired->items) CredentialCacheInvalidate(item.value);
+    // Transfer ownership only after all referenced files have been verified.
+    cleanup.o = nullptr;
+    if (len(retired->items) == 0) {
+        delete retired;
+        ScheduleSaveSettings();
+        return true;
+    }
+#if OS_WIN
+    RemoveRetiredWebCredentials(retired); // DPAPI has no separate vault entry
+#else
+    RunAsync(MkFunc0(RemoveRetiredWebCredentials, retired), StrL("ForgetWebCredential"));
+#endif
+    ScheduleSaveSettings();
+    return true;
+#endif
+}
+
+bool ForgetOnlineSettingsCredential() {
+    return ReplaceOnlineSettingsCredential({}, {});
+}
+
+static bool CredentialForgetPlanUnitTest(Str path) {
+#if OS_WASM
+    return true;
+#else
+    TempStr backup = str::JoinTemp(path, StrL(".bak"));
+    TempStr recovery = str::JoinTemp(path, StrL(".bak.recovery"));
+    Str paths[] = {path, backup, recovery};
+    constexpr Str raw = StrL("synthetic-old-web-key-forget");
+    constexpr Str other = StrL("@local-secret:v99:unrelated-ai-envelope");
+    constexpr Str opaque = StrL("@local-secret:v99:synthetic-web-envelope");
+    for (int i = 0; i < dimofi(paths); ++i) {
+        TempStr text = fmt("UiLanguage = en\nOnlineServer = http://127.0.0.1:9332\nOnlineApiKey = %s\n"
+                           "CustomAI [\n BaseURL = https://provider.example.invalid/v1\n ApiKey = %s\n]\n"
+                           "FileStates [\n [\n FilePath = C:/test/synthetic.pdf\n PageNo = %d\n ]\n]\n",
+                           i == 0 ? opaque : raw, other, i + 21);
+        if (!file::WriteFileAtomic(paths[i], text)) return false;
+    }
+    constexpr Str replacement = StrL("@local-secret:v99:synthetic-replacement-envelope");
+    {
+        RetiredWebCredentials replaced;
+        CredentialMigrationPlan plan;
+        auto rotate = [&](Str file, Str data, Str* output) {
+            return ReplaceWebSnapshotValue(data, str::Eq(file, path) ? replacement : Str{},
+                                           StrL("http://127.0.0.1:9332"), &replaced, output);
+        };
+        if (!plan.PrepareWithPaths(path, rotate) || plan.Commit(true) != CredentialMigrationResult::Rewritten ||
+            len(replaced.items) != 1 || !str::Eq(replaced.items[0].value, opaque)) return false;
+        for (const Str file : paths) {
+            Str snapshot = file::ReadFile(file);
+            defer { FreeSecret(&snapshot); };
+            if (str::Contains(snapshot, raw) || str::Contains(snapshot, opaque) ||
+                str::Contains(snapshot, replacement) != str::Eq(file, path)) return false;
+        }
+    }
+    RetiredWebCredentials retired;
+    auto forget = [&retired](Str data, Str* output) {
+        CredentialSnapshotContext origin(data);
+        if (!origin.valid) return SecretRewriteResult::Failed;
+        ForgetWebSnapshotContext context{&retired, origin.onlineEndpoint, {}};
+        return RewriteSettingsSecrets(&gSettingsInfo, data, ForgetWebSnapshotValue, &context, output);
+    };
+    {
+        CredentialMigrationPlan plan;
+        if (!plan.Prepare(path, forget) || plan.Commit(true) != CredentialMigrationResult::Rewritten ||
+            len(retired.items) != 1 || !str::Eq(retired.items[0].value, replacement)) return false;
+    }
+    auto verify = [&](Str file, int page) {
+        Str bytes = file::ReadFile(file);
+        defer { FreeSecret(&bytes); };
+        if (len(bytes) == 0 || str::Contains(bytes, raw) || str::Contains(bytes, opaque) || str::Contains(bytes, replacement)) return false;
+        Settings* cfg = NewSettings(bytes);
+        if (!cfg) return false;
+        defer { DeleteSettings(cfg); };
+        return len(cfg->onlineApiKey) == 0 && str::Eq(cfg->customAI.apiKey, other) &&
+               len(*cfg->fileStates) == 1 && str::Eq((*cfg->fileStates)[0]->pageNo, fmt("%d", page));
+    };
+    for (int i = 0; i < dimofi(paths); ++i) if (!verify(paths[i], i + 21)) return false;
+    // Restoring an older reading session must not resurrect the forgotten key
+    // or change an unrelated, possibly newer-format native envelope.
+    return RestoreSettingsRecoveryFiles(path) == SettingsRecoveryResult::Ok &&
+           verify(path, 23) && verify(backup, 21) && !file::Exists(recovery);
+#endif
 }
 
 Settings* NewSettings(Str data) {

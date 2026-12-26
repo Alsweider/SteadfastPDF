@@ -159,7 +159,13 @@ static void FinishVerify(OnlineVerifyResult* res) {
         SetStatus(Tr("The server address is not allowed."));
         return;
     }
-    if (len(res->stored) > 0) {
+    bool canAdopt = len(res->stored) > 0;
+    if (canAdopt && len(res->savedInput) == 0) {
+        bool writeAttempted = false;
+        canAdopt = ReplaceOnlineSettingsCredential(res->stored, res->origin, &writeAttempted);
+        if (writeAttempted) res->newEnvelope = false;
+    }
+    if (canAdopt) {
         FreeSecret(&gSettings->onlineApiKey);
         gSettings->onlineApiKey = res->stored;
         res->stored = {};
@@ -335,8 +341,7 @@ void WebView::OnForget(WebView*, gp::Ctx* cx, const gp::ClickEvent*) {
     if (gSettings) {
         // local only; the website's revoke button is what invalidates the key
         SetOnlineSessionConnected(false);
-        FreeSecret(&gSettings->onlineApiKey);
-        ScheduleSaveSettings();
+        bool forgotten = ForgetOnlineSettingsCredential();
         gWeb.reqId = 0;
         gWeb.inFlight = false;
         gWeb.lastHttpStatus = 0;
@@ -346,7 +351,8 @@ void WebView::OnForget(WebView*, gp::Ctx* cx, const gp::ClickEvent*) {
         if (gWeb.editKey) {
             gp::InputSetValue(gWeb.editKey, GStrL(""));
         }
-        SetStatus(Tr("Key removed from this computer."));
+        SetStatus(forgotten ? Tr("Key removed from saved settings.")
+                            : Tr("The key could not be removed from all settings backups. Close other instances and try again."));
     }
     gp::Notify(cx);
 }

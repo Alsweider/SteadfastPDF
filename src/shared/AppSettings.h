@@ -126,6 +126,13 @@ bool RemoveSettingsCredential(Str fieldName, Str sealed, Str endpoint = {});
 // assigned to file history. A slow native store is used on a worker.
 void RecordPdfDecryptionKey(FileState* state, Str value);
 void CancelPdfCredentialWork(Str path = {});
+// Remove the Web key from all managed snapshots before updating live state.
+// True means no saved settings snapshot can restore it. POSIX vault item
+// cleanup is performed separately on a worker.
+bool ForgetOnlineSettingsCredential();
+// Atomically commit a verified replacement to the primary snapshot last,
+// after removing the old key from both managed backups.
+bool ReplaceOnlineSettingsCredential(Str replacement, Str origin, bool* writeAttempted = nullptr);
 // Prepare a complete snapshot without changing live window/session state.
 // No output on failure. May call native vaults; use a worker on POSIX.
 enum class SecretRewriteResult;
