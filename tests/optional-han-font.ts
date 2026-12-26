@@ -4,9 +4,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
-import { ROOT, USE_NG, pollUntil, runStandalone, tmpPath, writeAppdata } from "./util.ts";
-import { launchControlled, killAndWait, pressEnter, pressEscape } from "./win-automation.ts";
-import { WM_COMMAND, captureWindowToPng, getWindowText, postMessage, sleep, waitForTopWindow } from "./winapi.ts";
+import { ROOT, pollUntil, runStandalone, tmpPath, writeAppdata } from "./util.ts";
+import { clickAt, launchControlled, killAndWait } from "./win-automation.ts";
+import { captureWindowToPng, enumWindows, getClassName, getClientRect, getWindowPid, getWindowText, sleep } from "./winapi.ts";
 
 const font = join(ROOT, "ext/mupdf/resources/fonts/han/SourceHanSerif-Regular.ttc");
 const sha = "726980979562d058e54c0de8feed0fef24b97262161d6fe9a48ed9beed5da887";
@@ -29,22 +29,32 @@ export async function testit(): Promise<void> {
   }});
   const env = { SUMATRA_FONT_URL_BASE: `http://127.0.0.1:${server.port}`, SUMATRA_FONT_CACHE: cache };
   const appdata = writeAppdata("optional-han-font", "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\n");
-  async function launch() { return launchControlled(["-appdata", appdata], { env }); }
+  const logPath = join(dir, "reader.log");
+  async function launch() { return launchControlled(["-appdata", appdata, "-log-to-file", logPath], { env }); }
   let app = await launch();
   const probe = async (action: string, path = "") => {
     const r = await app.client.request(ControlCommand.TestOptionalHanFont, [action,path]);
     if (r[0] !== 0) throw new Error(`font probe ${action}: ${r}`);
     return String(r[1]);
   };
-  async function chooseManager(choice: "Cancel" | "Download from website", installed: boolean) {
-    const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdManageOptionalFonts"]);
-    if (r[0] !== 0) throw new Error("font manager command failed");
-    const dlg = await waitForTopWindow(app.proc.pid!, "#32770", 8000);
-    if (!dlg || getWindowText(dlg) !== "Additional fonts") throw new Error("font manager dialog missing");
+  function findDialog(title: string): number {
+    let found = 0;
+    enumWindows(hwnd => {
+      if (getWindowPid(hwnd) === app.proc.pid! && getClassName(hwnd) === "#32770" && getWindowText(hwnd) === title) {
+        found = hwnd;
+        return false;
+      }
+      return true;
+    });
+    return found;
+  }
+  async function answerNativeDialog(title: string, expected: string, labels: string[], choice: string) {
+    const dlg = await pollUntil(() => findDialog(title), hwnd => hwnd !== 0, {
+      timeoutMs: 8000, error: `no explicit ${title} dialog`
+    });
     // Query the actual native HWND, not the UIA desktop root (which can be
     // inaccessible in a headless Windows agent). Native TaskDialog text can
     // be a SysLink or another control; enumerate the entire hierarchy.
-    const expected = installed ? "Source Han Serif is installed." : "Source Han Serif is not installed.";
     const script = `
 $ErrorActionPreference = 'Stop'
 Add-Type -TypeDefinition @'
@@ -67,7 +77,6 @@ public static class FontDialogProbe {
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern IntPtr SendMessageTimeout(IntPtr hwnd, uint message, IntPtr wparam, StringBuilder text, uint flags, uint timeout, out IntPtr result);
     [DllImport("user32.dll")] private static extern int GetDlgCtrlID(IntPtr hwnd);
     [DllImport("user32.dll")] private static extern bool IsWindowEnabled(IntPtr hwnd);
-    [DllImport("user32.dll", SetLastError=true)] public static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wParam, IntPtr lParam);
     public static Element[] Read(IntPtr dialog) {
         var result = new List<Element>();
         EnumChildWindows(dialog, (child, unused) => {
@@ -110,20 +119,20 @@ for ($i = 0; $i -lt 40 -and -not $button; $i++) {
       $seen += $names
     } catch { $seen += $_.Exception.Message }
   }
-  if ($text.Contains('${expected}') -and $buttons.ContainsKey('Download from website') -and
-      $buttons.ContainsKey('Install...') -and $buttons.ContainsKey('Cancel')) {
+  $allFound = $true
+  foreach ($label in @(${labels.map(label => "'" + label + "'").join(", ")})) {
+    if (-not $buttons.ContainsKey($label)) { $allFound = $false }
+  }
+  if ($text.Contains('${expected}') -and $allFound) {
     $button = $buttons['${choice}']
     break
   }
   Start-Sleep -Milliseconds 250
 }
 if (-not $button) { throw "Font manager incomplete: $($seen -join ' | ')" }
-# TDM_CLICK_BUTTON invokes the actual observed TaskDialog button ID, including
-# the negative custom IDs used by the NG native prompt implementation.
-if (-not [FontDialogProbe]::PostMessage($handle, 0x0466, [IntPtr]$button.Id, [IntPtr]::Zero)) {
-  throw 'Could not click the verified native TaskDialog button'
-}
-Write-Output 'PASS font manager status and enabled choices'
+# Report the actual child HWND, not an assumed logical TaskDialog button ID.
+Write-Output ($seen -join ' | ')
+Write-Output ("BUTTON_HWND=" + $button.Handle.ToInt64())
 `;
     const child = Bun.spawn(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
       { stdout: "pipe", stderr: "pipe" });
@@ -134,32 +143,51 @@ Write-Output 'PASS font manager status and enabled choices'
       child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()
     ]).finally(() => clearTimeout(timeout));
     const output = stdout + stderr;
-    if (timedOut || exit !== 0 || !output.includes("PASS font manager status and enabled choices")) {
+    const match = /BUTTON_HWND=(\d+)/.exec(output);
+    if (timedOut || exit !== 0 || !match) {
       const screenshot = join(dir, "font-dialog-diagnostic.png");
       if (captureWindowToPng(dlg, screenshot)) {
         const png = readFileSync(screenshot);
         // Only this synthetic test dialog, not the desktop or personal data.
         if (png.length <= 48000) console.log("FONT_DIALOG_PNG_BASE64=" + png.toString("base64"));
       }
-      throw new Error(`font manager native control inspection failed: ${timedOut ? "timed out: " : ""}${output}`);
+      throw new Error(`${title} native control inspection failed: ${timedOut ? "timed out: " : ""}${output}`);
     }
-    console.log("PASS font manager status and enabled choices");
+    const button = Number(match[1]);
+    if (getWindowPid(button) !== app.proc.pid! || getClassName(button) !== "Button" || findDialog(title) !== dlg) {
+      throw new Error(`${title} button identity changed before click`);
+    }
+    console.log(`PASS ${title}: ${expected}; buttons ${labels.join(", ")}; choosing ${choice}`);
+    console.log(output.trim());
+    const rect = getClientRect(button);
+    if (rect.right <= rect.left || rect.bottom <= rect.top) throw new Error(`${title} button has no bounds`);
+    // Drive the observed button the same way as other GUI tests. Posting a
+    // TaskDialog command ID from another process can be ignored; in NG,
+    // sending Enter to the gpui frame does not target a native prompt.
+    await clickAt(button, Math.floor((rect.right + rect.left) / 2), Math.floor((rect.bottom + rect.top) / 2));
+    await pollUntil(() => findDialog(title), hwnd => hwnd === 0, {
+      timeoutMs: 8000, error: `${title} did not close after clicking ${choice}`
+    });
+  }
+  async function chooseManager(choice: "Cancel" | "Download from website", installed: boolean) {
+    const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdManageOptionalFonts"]);
+    if (r[0] !== 0) throw new Error("font manager command failed");
+    await answerNativeDialog("Additional fonts", installed ? "Source Han Serif is installed." : "Source Han Serif is not installed.",
+      ["Download from website", "Install...", "Cancel"], choice);
   }
   async function answerDownload(yes: boolean, fromManager = false) {
+    const before = requests;
     if (fromManager) {
       await chooseManager("Download from website", false);
     } else {
       const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdDownloadOptionalHanFont"]);
       if (r[0] !== 0) throw new Error("download command failed");
     }
-    if (USE_NG) {
-      await sleep(350);
-      if (yes) await pressEnter(app.frame); else await pressEscape(app.frame);
-    } else {
-      const dlg = await waitForTopWindow(app.proc.pid!, "#32770", 6000);
-      if (!dlg) throw new Error("no explicit download confirmation");
-      postMessage(dlg, WM_COMMAND, yes ? 6 : 7, 0);
-    }
+    // Prove the genuine consent dialogue was shown before allowing a request.
+    const title = "Source Han Serif: Download...";
+    await pollUntil(() => findDialog(title), h => h !== 0, { timeoutMs: 8000, error: "no explicit download confirmation" });
+    if (requests !== before) throw new Error("font downloaded before explicit consent");
+    await answerNativeDialog(title, "GitHub: Alsweider/SteadfastPDF", ["Yes", "No"], yes ? "Yes" : "No");
   }
   async function waitRequest(n: number) {
     await pollUntil(async () => requests, v => v === n, { timeoutMs: 20000, error: v => `requests ${v}, expected ${n}` });
@@ -194,6 +222,9 @@ Write-Output 'PASS font manager status and enabled choices'
     app.client.close(); await killAndWait(app.proc); app = await launch();
     if (await probe("probe") !== "bytes=24810724" || requests !== 2) throw new Error("offline imported font not usable by loader");
     console.log("PASS confirmed download, SHA-256, offline import, and subsequent local font lookup");
+  } catch (error) {
+    if (existsSync(logPath)) console.log(readFileSync(logPath, "utf8").split(/\r?\n/).filter(line => /NativePrompt|ExecuteCmd|OptionalHanFont|Source Han Serif/i.test(line)).slice(-40).join("\n"));
+    throw error;
   } finally { app.client.close(); await killAndWait(app.proc); server.stop(true); }
 }
 if (import.meta.main) await runStandalone(testit);
