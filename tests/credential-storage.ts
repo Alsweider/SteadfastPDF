@@ -3,11 +3,11 @@
 // in all three managed snapshots while both tabs keep their reading positions.
 // This also exercises a real cold restart and a later explicit session save.
 import { strict as assert } from "node:assert";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlClient, ControlCommand, uniquePipeName } from "./control.ts";
 import { IS_WIN } from "./host.ts";
-import { EXE, cmdId, makeTopBottomPdf, pollUntil, runStandalone, tmpPath } from "./util.ts";
+import { EXE, ROOT, cmdId, makeTopBottomPdf, pollUntil, runStandalone, tmpPath } from "./util.ts";
 import { killAndWait, sendCommand, waitForFrame, waitForExit } from "./win-automation.ts";
 import {
   enumWindows,
@@ -20,7 +20,7 @@ import {
   postMessage,
   sendCopyDataW,
 } from "./winapi.ts";
-import { kPassword, rememberedKey } from "./pdf-decrypt-remembered-key.ts";
+import { rememberedKey } from "./pdf-decrypt-remembered-key.ts";
 
 const kName = "credential-storage";
 const kWeb = "so_abcdefghij_0123456789abcdef0123456789abcdef";
@@ -118,8 +118,10 @@ export async function testit(): Promise<void> {
   const plain = join(dir, "plain.pdf");
   const encrypted = join(dir, "remembered.pdf");
   writeFileSync(plain, makeTopBottomPdf(3), "latin1");
-  const enc = Bun.spawnSync([EXE, "clean", "-E", "rc4-40", "-U", kPassword, "-O", "owner", plain, encrypted]);
-  assert.equal(enc.exitCode, 0, `${kName}: could not generate synthetic encrypted PDF`);
+  // Use an independently generated, password-protected three-page fixture.
+  // Both desktop editions must open the unchanged bytes using the remembered
+  // key; the test does not depend on the availability of their CLI PDF tools.
+  copyFileSync(join(ROOT, "tests", "credential-storage-rc4.pdf"), encrypted);
   const pdfKey = rememberedKey(encrypted);
   const canaries = [kWeb, kAi, kDefault, pdfKey];
   const settings = join(profile, "SumatraPDF-settings.txt");

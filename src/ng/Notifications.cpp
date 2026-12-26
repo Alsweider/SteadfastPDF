@@ -302,6 +302,11 @@ TempStr NotificationGetMessageTemp(NotificationWnd* wnd) {
     return IsLiveNotification(wnd) ? str::DupTemp(wnd->msg) : TempStr{};
 }
 
+void ShowAppTemporaryNotification(Str msg) {
+    MainWindow* win = gWindows.len > 0 ? gWindows[0] : nullptr;
+    if (win) ShowTemporaryNotification(win, msg);
+}
+
 // a warning raised before there is a window to show it in waits here
 void MaybeDelayedWarningNotification(Str msg) {
     log(msg);

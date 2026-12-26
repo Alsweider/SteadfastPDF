@@ -77,7 +77,9 @@ jobs:
           security list-keychains -d user -s "$keychain"
           security default-keychain -d user -s "$keychain"
           echo "Test keychain ready; starting native tests"
-          STEADFAST_TEST_NATIVE_SECRETS=1 bun tests/ad-hoc-http-transfer.ts --prebuilt
+          STEADFAST_TEST_NATIVE_SECRETS=1 STEADFAST_TEST_LOCKED_SECRETS=1 \
+            STEADFAST_TEST_KEYCHAIN="$keychain" STEADFAST_TEST_KEYCHAIN_PASSWORD="$password" \
+            bun tests/ad-hoc-http-transfer.ts --prebuilt
 
       - name: Set SteadfastPDF version
         id: version

@@ -3147,6 +3147,13 @@ static bool PrepareCredentialSaveBytes(Str* bytes, Str previous, bool retainLega
     CredentialSnapshotContext current(*bytes);
     if (!current.valid) return false;
     CredentialSnapshotContext old(previous, true);
+    if (retainLegacy && len(previous) > 0 && !old.valid) {
+        // Do not guess which origin a legacy credential in an ambiguous
+        // previous snapshot belonged to. Leave that file intact instead of
+        // silently dropping its credential on a failed/deferred migration.
+        bool oldDamaged = false;
+        if (HasUnprotectedSettingsSecrets(&gSettingsInfo, previous, &oldDamaged) || oldDamaged) return false;
+    }
     SaveCredentialPolicy policy{&current, &old, Vec<LegacyCredentialDigest>(), &outcome, retainLegacy, mayUseVault};
     if (retainLegacy && len(previous) > 0 && old.valid) {
         Str unused;
@@ -3201,6 +3208,17 @@ static bool CredentialSaveBoundaryUnitTest() {
     defer { FreeSecret(&moved); };
     if (!PrepareCredentialSaveBytes(&moved, old, true, false, outcome) || outcome.legacyRetained ||
         !outcome.sessionOnly || str::Contains(moved, StrL("synthetic-legacy-for-save"))) return false;
+
+    // If an older profile contains conflicting origins, a normal save must
+    // not silently discard its still-unprotected credential. A warning at
+    // the persistence boundary explains why the original file was retained.
+    constexpr Str ambiguous = StrL("OnlineServer = http://127.0.0.1:9332\n"
+                                    "OnlineServer = http://localhost:9332\n"
+                                    "OnlineApiKey = synthetic-legacy-for-save\n");
+    Str ambiguousSave = str::Dup(old);
+    defer { FreeSecret(&ambiguousSave); };
+    if (PrepareCredentialSaveBytes(&ambiguousSave, ambiguous, true, false, outcome) ||
+        !str::Eq(ambiguousSave, old)) return false;
 
     // Unknown envelopes must not be interpreted as plaintext or destroyed.
     constexpr Str unknown = StrL("OnlineApiKey = @local-secret:v99:future-format\n");
@@ -3675,10 +3693,7 @@ static void InteractiveCredentialMigrationDone(InteractiveCredentialMigration* m
     gLegacyMigrationPending = result != CredentialMigrationResult::Rewritten && result != CredentialMigrationResult::Unchanged;
     if (!gLegacyMigrationPending) gLegacyMigrationPending = ProfileNeedsCredentialMigration(migration->path);
     if (gLegacyMigrationPending) ShowLegacyCredentialMigrationWarning();
-    else {
-        extern Vec<MainWindow*> gWindows;
-        if (len(gWindows) > 0) ShowTemporaryNotification(gWindows[0], Tr("Saved credentials have been protected."));
-    }
+    else ShowAppTemporaryNotification(Tr("Saved credentials have been protected."));
 }
 
 static void InteractiveCredentialMigrationWorker(InteractiveCredentialMigration* migration) {
