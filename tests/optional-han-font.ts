@@ -4,8 +4,8 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
-import { ROOT, pollUntil, runStandalone, tmpPath, writeAppdata } from "./util.ts";
-import { clickAt, launchControlled, killAndWait } from "./win-automation.ts";
+import { ROOT, USE_NG, pollUntil, runStandalone, tmpPath, writeAppdata } from "./util.ts";
+import { clickAt, launchControlled, killAndWait, pressKey } from "./win-automation.ts";
 import { captureWindowToPng, enumWindows, getClassName, getClientRect, getWindowPid, getWindowText, sleep } from "./winapi.ts";
 
 const font = join(ROOT, "ext/mupdf/resources/fonts/han/SourceHanSerif-Regular.ttc");
@@ -175,8 +175,10 @@ Write-Output ("BUTTON_HWND=" + $button.Handle.ToInt64())
     await answerNativeDialog("Additional fonts", installed ? "Source Han Serif is installed." : "Source Han Serif is not installed.",
       ["Download from website", "Install...", "Cancel"], choice);
   }
+  const readLog = () => existsSync(logPath) ? readFileSync(logPath, "utf8") : "";
   async function answerDownload(yes: boolean, fromManager = false) {
     const before = requests;
+    const logStart = readLog().length;
     if (fromManager) {
       await chooseManager("Download from website", false);
     } else {
@@ -185,9 +187,29 @@ Write-Output ("BUTTON_HWND=" + $button.Handle.ToInt64())
     }
     // Prove the genuine consent dialogue was shown before allowing a request.
     const title = "Source Han Serif: Download...";
-    await pollUntil(() => findDialog(title), h => h !== 0, { timeoutMs: 8000, error: "no explicit download confirmation" });
-    if (requests !== before) throw new Error("font downloaded before explicit consent");
-    await answerNativeDialog(title, "GitHub: Alsweider/SteadfastPDF", ["Yes", "No"], yes ? "Yes" : "No");
+    if (USE_NG) {
+      // StartSumatraControl deliberately disables the native MsgBox on NG.
+      // ShowMsgBox logs this only after installing the real in-frame dialog.
+      // The manager itself uses a native prompt, so both paths are exercised.
+      const currentLog = () => readLog().slice(logStart);
+      await pollUntil(currentLog, log => log.includes(`MsgBox: '${title}' / 'Source Han Serif`) &&
+        log.includes("GitHub: Alsweider/SteadfastPDF"), {
+        timeoutMs: 8000, error: "no explicit NG in-frame download confirmation"
+      });
+      if (requests !== before) throw new Error("font downloaded before explicit consent");
+      await app.client.waitForRenderIdle();
+      // The overlay handles explicit Y/N mnemonics (not whichever button
+      // happens to be the default). Verify the real dialog recorded the answer.
+      await pressKey(app.frame, yes ? 0x59 : 0x4e);
+      await pollUntil(currentLog, log => log.includes(`MsgBox: result ${yes ? 6 : 7}`), {
+        timeoutMs: 8000, error: "NG download confirmation did not record the selected answer"
+      });
+      console.log(`PASS NG in-frame download confirmation: ${yes ? "Yes" : "No"}`);
+    } else {
+      await pollUntil(() => findDialog(title), h => h !== 0, { timeoutMs: 8000, error: "no explicit download confirmation" });
+      if (requests !== before) throw new Error("font downloaded before explicit consent");
+      await answerNativeDialog(title, "GitHub: Alsweider/SteadfastPDF", ["Yes", "No"], yes ? "Yes" : "No");
+    }
   }
   async function waitRequest(n: number) {
     await pollUntil(async () => requests, v => v === n, { timeoutMs: 20000, error: v => `requests ${v}, expected ${n}` });
