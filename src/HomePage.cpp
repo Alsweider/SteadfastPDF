@@ -123,6 +123,9 @@ static ATOM gAtomAbout;
 static HWND gHwndAbout;
 static VirtRoot* gAboutRoot = nullptr;
 static BridgeAnimation gAboutBridge;
+static Rect gBridgeRect;
+static Rect gAboutRestore;
+static bool gBridgePressed = false;
 constexpr UINT_PTR kBridgeTimer = 1;
 static Tooltip* gAboutTooltip = nullptr;
 
@@ -530,19 +533,7 @@ static void DrawAbout(Gfx* gfx, VirtRoot* root, Rect clientRc) {
     root->Paint(gfx, clientRc);
 }
 
-static void OnPaintAbout(HWND hwnd) {
-    PAINTSTRUCT ps;
-    HDC hdc = BeginPaint(hwnd, &ps);
-    SetLayout(hdc, kLayoutLtr);
-    Rect clientRc = HwndClientRect(hwnd);
-    auto* about = UpdateAboutLayout(&gAboutRoot, hwnd, clientRc);
-    Gfx* gfx = GfxCreate(hdc);
-    DrawAbout(gfx, gAboutRoot, clientRc);
-    delete gfx;
-
-    // Gfx may submit its drawing on destruction. Blit afterwards, in LTR
-    // coordinates like the rest of the About contents.
-    Rect r = about->bridgeRect;
+static void DrawBridge(HWND hwnd, HDC hdc, Rect r) {
     auto& a = gAboutBridge;
     bool wasRunning = a.Running();
     a.Update(r.dx, true);
@@ -561,6 +552,33 @@ static void OnPaintAbout(HWND hwnd) {
         SetTimer(hwnd, kBridgeTimer, 1000 / 24, nullptr);
     } else if (wasRunning && !a.Running()) {
         KillTimer(hwnd, kBridgeTimer);
+    }
+}
+
+static void OnPaintAbout(HWND hwnd) {
+    PAINTSTRUCT ps;
+    HDC hdc = BeginPaint(hwnd, &ps);
+    SetLayout(hdc, kLayoutLtr);
+    Rect client = HwndClientRect(hwnd);
+    RECT dirty = ps.rcPaint;
+    Rect r = gBridgeRect;
+    if (!gAboutRestore.IsEmpty()) {
+        gBridgeRect = client;
+        DrawBridge(hwnd, hdc, client);
+    } else if (!r.IsEmpty() && dirty.left >= r.x && dirty.top >= r.y && dirty.right <= r.x + r.dx &&
+               dirty.bottom <= r.y + r.dy) {
+        // Animation ticks only replace the scene. Never clear a visible frame.
+        DrawBridge(hwnd, hdc, r);
+    } else if (!client.IsEmpty()) {
+        auto* about = UpdateAboutLayout(&gAboutRoot, hwnd, client);
+        gBridgeRect = about->bridgeRect;
+        DoubleBuffer buffer(hwnd, client);
+        HDC dc = buffer.GetDC();
+        Gfx* gfx = GfxCreate(dc);
+        DrawAbout(gfx, gAboutRoot, client);
+        delete gfx;
+        DrawBridge(hwnd, dc, gBridgeRect);
+        buffer.Flush(hdc);
     }
     EndPaint(hwnd, &ps);
 }
@@ -591,12 +609,56 @@ static void DeleteInfotip() {
     gAboutTooltip = nullptr;
 }
 
+static void ToggleAboutBridge(HWND hwnd) {
+    DeleteInfotip();
+    Rect target = gAboutRestore;
+    if (target.IsEmpty()) {
+        Rect outer = HwndWindowRect(hwnd);
+        Rect client = HwndClientRect(hwnd);
+        Rect work = GetWorkAreaRect(outer, hwnd);
+        int borderX = outer.dx - client.dx, borderY = outer.dy - client.dy;
+        int dx = BridgeAnimation::FitWidth(work.dx * 9 / 10 - borderX, work.dy * 9 / 10 - borderY);
+        target = {0, 0, dx + borderX, dx * 4 / 9 + borderY};
+        target.x = outer.x + (outer.dx - target.dx) / 2;
+        target.y = outer.y + (outer.dy - target.dy) / 2;
+        target = ShiftRectToWorkArea(target, nullptr, true);
+        gAboutRestore = outer;
+        gAboutBridge.Reset();
+    } else {
+        gAboutRestore = {};
+    }
+    gBridgeRect = {};
+    MoveWindow(hwnd, target.x, target.y, target.dx, target.dy, FALSE);
+    RedrawWindow(hwnd, nullptr, nullptr, RDW_INVALIDATE | RDW_FRAME | RDW_UPDATENOW);
+}
+
 static LRESULT CALLBACK WndProcAbout(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     Point pt;
 
+    if (msg == WM_LBUTTONDOWN && gBridgeRect.Contains(Point{GET_X_LPARAM(lp), GET_Y_LPARAM(lp)})) {
+        gBridgePressed = true;
+        SetCapture(hwnd);
+        return 0;
+    }
+    if (msg == WM_CAPTURECHANGED) {
+        gBridgePressed = false;
+    }
+    if (msg == WM_LBUTTONUP && gBridgePressed) {
+        ReleaseCapture();
+        if (gBridgeRect.Contains(Point{GET_X_LPARAM(lp), GET_Y_LPARAM(lp)})) {
+            ToggleAboutBridge(hwnd);
+        }
+        return 0;
+    }
+    if (msg == WM_SETCURSOR && LOWORD(lp) == HTCLIENT && gBridgeRect.Contains(HwndGetCursorPos(hwnd))) {
+        DeleteInfotip();
+        SetCursorCached(IDC_HAND);
+        return TRUE;
+    }
+
     // the links are VirtLinks: let the tree hit-test, click and set the
     // cursor. Its GetTooltipTemp() drives this window's own Tooltip
-    if (gAboutRoot && gAboutRoot->owned) {
+    if (gAboutRestore.IsEmpty() && gAboutRoot && gAboutRoot->owned) {
         LRESULT res = 0;
         switch (msg) {
             case WM_MOUSEMOVE:
@@ -638,7 +700,8 @@ static LRESULT CALLBACK WndProcAbout(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) 
 
         case WM_TIMER:
             if (wp == kBridgeTimer && gAboutBridge.Due()) {
-                InvalidateRect(hwnd, nullptr, FALSE);
+                RECT dirty = ToRECT(gBridgeRect);
+                InvalidateRect(hwnd, &dirty, FALSE);
             }
             break;
 
@@ -651,7 +714,9 @@ static LRESULT CALLBACK WndProcAbout(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) 
             return DefWindowProc(hwnd, msg, wp, lp);
 
         case WM_CHAR:
-            if (VK_ESCAPE == wp) {
+            if (VK_ESCAPE == wp && !gAboutRestore.IsEmpty()) {
+                ToggleAboutBridge(hwnd);
+            } else if (VK_ESCAPE == wp) {
                 DestroyWindow(hwnd);
             }
             break;
@@ -672,6 +737,9 @@ static LRESULT CALLBACK WndProcAbout(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) 
             DeleteInfotip();
             KillTimer(hwnd, kBridgeTimer);
             gAboutBridge.Reset();
+            gAboutRestore = {};
+            gBridgeRect = {};
+            gBridgePressed = false;
             delete gAboutRoot;
             gAboutRoot = nullptr;
             ReportIf(!gHwndAbout);

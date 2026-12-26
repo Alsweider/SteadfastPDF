@@ -41,9 +41,15 @@ struct BridgeAnimation {
 
     bool Due() const { return Running() && FrameAt(TimeSinceInMs(started)) > frame; }
 
+    // Fit a 9:4 scene inside the available client area.
+    static int FitWidth(int dx, int dy) { return Burg::hi(1, Burg::lo(dx / 9, dy / 4)) * 9; }
+
     bool Update(int targetWidth, bool full) {
-        int dx = limitValue(targetWidth / 9, 10, 100) * 9;
+        int dx = limitValue(targetWidth / 9, 10, full ? 160 : 100) * 9;
         if (width != dx || extended != full) {
+            // Resizing or moving between monitors must not restart playback.
+            bool resume = frame >= 0 && extended == full;
+            int previous = frame;
             Reset();
             extended = full;
             width = dx;
@@ -56,6 +62,9 @@ struct BridgeAnimation {
                 return false;
             }
             scene = Burg::Scene(width, extended, background);
+            if (resume) {
+                return DrawFrame(Burg::hi(previous, FrameAt(TimeSinceInMs(started))));
+            }
             started = TimeGet();
         }
         return DrawFrame(frame < 0 ? 0 : FrameAt(TimeSinceInMs(started)));
