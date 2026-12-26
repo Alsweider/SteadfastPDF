@@ -1063,6 +1063,9 @@ bool IsStressTesting();
 
 struct SumatraPasswordUI : PasswordUI {
     Str path;
+    // Native keyring IPC may be slow. Across all saved passwords tried for
+    // this load, wait at most 150 ms, never ask the OS to unlock in background.
+    int credentialReadBudgetMs = 150;
     int pwdIdx = 0;
     bool triedCliPwd = false;
     bool triedSessionPwd = false;
@@ -1122,7 +1125,7 @@ Str SumatraPasswordUI::GetPassword(Str filePath, u8* fileDigest, u8 decryptionKe
     FileState* fileFromHistory = FileHistoryFindByPath(filePath);
     if (fileFromHistory && fileFromHistory->decryptionKey && fileDigest && decryptionKeyOut) {
         TempStr fingerprint = str::MemToHexTemp(Str((const char*)fileDigest, 16));
-        Str opened = ReadSettingsCredential(StrL("DecryptionKey"), fileFromHistory->decryptionKey);
+        Str opened = ReadPdfSettingsCredential(StrL("DecryptionKey"), fileFromHistory->decryptionKey, &credentialReadBudgetMs);
         defer { FreeSecret(&opened); };
         Str decryptionKey = opened;
         *saveKey = str::TrimPrefix(decryptionKey, fingerprint);
@@ -1149,7 +1152,7 @@ Str SumatraPasswordUI::GetPassword(Str filePath, u8* fileDigest, u8 decryptionKe
 
     // try the list of default passwords before asking the user
     while (pwdIdx < len(*gSettings->defaultPasswords)) {
-        Str pwd = ReadSettingsCredential(StrL("DefaultPasswords"), (*gSettings->defaultPasswords)[pwdIdx++]);
+        Str pwd = ReadPdfSettingsCredential(StrL("DefaultPasswords"), (*gSettings->defaultPasswords)[pwdIdx++], &credentialReadBudgetMs);
         if (len(pwd) > 0) return pwd;
         FreeSecret(&pwd);
     }
@@ -7918,6 +7921,9 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             break;
 
 #if !OS_WASM
+        case CmdProtectSavedCredentials:
+            StartProtectSavedCredentials();
+            break;
         case CmdDownloadOptionalHanFont: {
             if (!HasPermission(Perm::DiskAccess | Perm::InternetAccess)) break;
             TempStr text = fmt("Source Han Serif (%s)\nGitHub: Alsweider/SteadfastPDF\n\n%s?",

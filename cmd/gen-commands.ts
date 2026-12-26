@@ -463,6 +463,7 @@ const commandsRaw = [
     "CmdSetToolbarMode", "Set Toolbar Mode",
     "CmdDownloadOptionalHanFont", "Source Han Serif: Download...",
     "CmdImportOptionalHanFont", "Source Han Serif: Install...",
+    "CmdProtectSavedCredentials", "Protect saved credentials...",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them

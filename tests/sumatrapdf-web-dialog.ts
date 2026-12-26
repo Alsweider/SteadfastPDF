@@ -173,7 +173,10 @@ export async function testit(): Promise<void> {
     if (saved.includes(kKey) || !/^OnlineApiKey = @local-secret:v1:dpapi:/m.test(saved)) {
       throw new Error("sumatrapdf-web-dialog: saved credential is not protected");
     }
-    const changed = saved.replace(`OnlineServer = http://127.0.0.1:${kPort}`, `OnlineServer = http://localhost:${kPort}`);
+    const changed = saved.replace(
+      `OnlineServer = http://127.0.0.1:${kPort}`,
+      `OnlineServer = http://localhost:${kPort}`,
+    );
     if (changed === saved) throw new Error("sumatrapdf-web-dialog: could not change test origin");
     writeFileSync(settingsPath, changed);
     const logPath = join(appdata, "wrong-origin.log");
@@ -182,8 +185,14 @@ export async function testit(): Promise<void> {
     try {
       const dlg = await openWebDialog(wrongOrigin.client, wrongOrigin.proc.pid!);
       await connectWebDialog(wrongOrigin.client, dlg);
-      await waitFor("saved key was not rejected at the changed origin", () => existsSync(logPath) &&
-        readFileSync(logPath, "utf8").includes("Saved Web credential could not be unlocked for the configured origin"));
+      await waitFor(
+        "saved key was not rejected at the changed origin",
+        () =>
+          existsSync(logPath) &&
+          readFileSync(logPath, "utf8").includes(
+            "Saved Web credential could not be unlocked for the configured origin",
+          ),
+      );
       if (auths.length) throw new Error("Credential was sent to a different configured origin");
       if (readFileSync(logPath, "utf8").includes(kKey)) throw new Error("Plaintext credential appeared in the log");
       console.log("sumatrapdf-web-dialog: protected key was rejected at the changed origin before any request");
@@ -192,14 +201,27 @@ export async function testit(): Promise<void> {
         // actual Forget button. None may subsequently restore that key.
         writeFileSync(`${settingsPath}.bak`, saved);
         writeFileSync(`${settingsPath}.bak.recovery`, saved);
-        const forget = await pollUntil(async () => {
-          const layout = String((await wrongOrigin.client.request(ControlCommand.TestToolWindow, ["layout", kToolName]))[1] ?? "");
-          return layout.split("\n").find((l) => l.startsWith("node ") && l.includes("label='Forget key'"));
-        }, (row) => !!row, { error: "No Forget key button" });
+        const forget = await pollUntil(
+          async () => {
+            const layout = String(
+              (await wrongOrigin.client.request(ControlCommand.TestToolWindow, ["layout", kToolName]))[1] ?? "",
+            );
+            return layout.split("\n").find((l) => l.startsWith("node ") && l.includes("label='Forget key'"));
+          },
+          (row) => !!row,
+          { error: "No Forget key button" },
+        );
         const rect = /rect=(-?\d+),(-?\d+),(\d+),(\d+)/.exec(forget!);
         if (!rect) throw new Error("No Forget key rectangle");
-        await wrongOrigin.client.request(ControlCommand.TestToolWindow, ["input", kToolName, "click",
-          +rect[1]! + Math.floor(+rect[3]! / 2), +rect[2]! + Math.floor(+rect[4]! / 2), 0, 0]);
+        await wrongOrigin.client.request(ControlCommand.TestToolWindow, [
+          "input",
+          kToolName,
+          "click",
+          +rect[1]! + Math.floor(+rect[3]! / 2),
+          +rect[2]! + Math.floor(+rect[4]! / 2),
+          0,
+          0,
+        ]);
         await waitFor("forgotten key still present in a settings snapshot", () => {
           return [settingsPath, `${settingsPath}.bak`, `${settingsPath}.bak.recovery`].every((p) => {
             if (!existsSync(p)) return false;

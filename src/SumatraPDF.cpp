@@ -12264,6 +12264,9 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             ShowAboutWindow(win);
             break;
 
+        case CmdProtectSavedCredentials:
+            StartProtectSavedCredentials();
+            break;
         case CmdDownloadOptionalHanFont: {
             if (!HasPermission(Perm::DiskAccess | Perm::InternetAccess)) break;
             TempStr text = fmt("Source Han Serif (%s)\nGitHub: Alsweider/SteadfastPDF\n\n%s?",

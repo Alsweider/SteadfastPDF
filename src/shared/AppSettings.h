@@ -120,6 +120,9 @@ void DeleteFavorite(Favorite* fav);
 // an empty result if it cannot be opened); wipe and free with FreeSecret().
 // Never pass an opaque envelope to a document or remote service.
 Str ReadSettingsCredential(Str fieldName, Str value, Str endpoint = {});
+// PDF opening can occur on the UI thread, including automatic session loads.
+// A native lookup must neither prompt nor block the caller indefinitely.
+Str ReadPdfSettingsCredential(Str fieldName, Str value, int* remainingMs);
 bool SealSettingsCredential(Str fieldName, Str value, Str endpoint, Str* sealed, bool reuse = true);
 bool RemoveSettingsCredential(Str fieldName, Str sealed, Str endpoint = {});
 // UI-thread entry for remembered PDF keys. Only protected references are
@@ -133,6 +136,8 @@ bool ForgetOnlineSettingsCredential();
 // Atomically commit a verified replacement to the primary snapshot last,
 // after removing the old key from both managed backups.
 bool ReplaceOnlineSettingsCredential(Str replacement, Str origin, bool* writeAttempted = nullptr);
+bool CanProtectSavedCredentials();
+void StartProtectSavedCredentials();
 // Prepare a complete snapshot without changing live window/session state.
 // No output on failure. May call native vaults; use a worker on POSIX.
 enum class SecretRewriteResult;

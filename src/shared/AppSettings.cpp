@@ -13,6 +13,9 @@
 #include "base/Win.h"
 #elif !OS_WASM
 #include <cerrno>
+#include <chrono>
+#include <condition_variable>
+#include <mutex>
 #include <fcntl.h>
 #include <sys/file.h>
 #include <sys/stat.h>
@@ -672,6 +675,16 @@ static void SyncSettingsForSerialize() {
 static bool gSettingsBackupNeedsProtection = false;
 
 static bool gOfflinePolicyFirstLoad = false;
+static bool gLegacyMigrationPending = false;
+static bool gCredentialMigrationInFlight = false;
+static u32 gCredentialProfileGeneration = 0;
+
+static void ShowLegacyCredentialMigrationWarning() {
+    if (!gLegacyMigrationPending || gAppQuitting) return;
+    MaybeDelayedWarningNotification(fmt("%s [%s](CmdProtectSavedCredentials)",
+        Tr("Saved credentials are not yet protected. The system credential store may ask to be unlocked."),
+        Tr("Protect saved credentials...")));
+}
 
 static void WipeCredentialContextTree(SquareTreeNode* node) {
     if (!node) return;
@@ -1078,41 +1091,19 @@ static bool CredentialMigrationPlanUnitTest(Str path) {
     return true;
 }
 
-#if OS_WIN
-static bool DetectLegacyCredential(void* context, Str, Str value, Str* replacement) {
-    if (!IsSealedLocalSecret(value)) *(bool*)context = true;
-    *replacement = str::Dup(value);
-    return len(*replacement) == len(value);
-}
-
 static bool ProfileNeedsCredentialMigration(Str path) {
-    // Avoid acquiring an exclusive lock, or showing a migration warning,
-    // for a normal profile that contains no unprotected credentials.
     TempStr paths[] = {path, str::JoinTemp(path, StrL(".bak")), str::JoinTemp(path, StrL(".bak.recovery"))};
     for (Str candidate : paths) {
         if (!file::Exists(candidate)) continue;
         Str data = file::ReadFile(candidate);
         defer { FreeSecret(&data); };
-        bool legacy = false;
-        Str unused;
-        auto scan = RewriteSettingsSecrets(&gSettingsInfo, data, DetectLegacyCredential, &legacy, &unused);
-        FreeSecret(&unused);
-        if (legacy) return true;
-        if (scan == SecretRewriteResult::Failed) {
-            // A truncated snapshot may nevertheless contain recoverable old
-            // credentials. Do not silently overwrite such a snapshot.
-            Settings* partial = NewSettings(data);
-            if (!partial) continue;
-            defer { DeleteSettings(partial); };
-            auto isLegacy = [](Str value) { return len(value) > 0 && !IsSealedLocalSecret(value); };
-            if (isLegacy(partial->onlineApiKey) || isLegacy(partial->customAI.apiKey)) return true;
-            for (Str value : *partial->defaultPasswords) if (isLegacy(value)) return true;
-            for (FileState* fs : *partial->fileStates) if (isLegacy(fs->decryptionKey)) return true;
-        }
+        bool damaged = false;
+        if (HasUnprotectedSettingsSecrets(&gSettingsInfo, data, &damaged)) return true;
     }
     return false;
 }
 
+#if OS_WIN
 // DPAPI is noninteractive. This migration operates on raw snapshots before
 // settings are loaded, not on live window/session state. Other native stores
 // need a separate background/user-approved migration path.
@@ -1435,10 +1426,11 @@ static bool SaveSettings(bool force) {
         return false;
     }
     if (credentialOutcome.legacyRetained) {
+        gLegacyMigrationPending = true;
         static bool warned = false;
         if (!warned) {
             warned = true;
-            MaybeDelayedWarningNotification(Tr("The existing credential could not be migrated to protected storage."));
+            ShowLegacyCredentialMigrationWarning();
         }
     }
     if (credentialOutcome.sessionOnly) CredentialSessionOnlyWarning();
@@ -1582,17 +1574,22 @@ bool LoadSettings() {
     Settings* gprefs = nullptr;
     TempStr settingsPath = GetSettingsPathTemp();
     bool settingsMigrated = false;
-#if OS_WIN
+#if !OS_WASM
     static bool credentialMigrationAttempted = false;
-    bool credentialMigrationFailed = false;
-    if (!credentialMigrationAttempted && !gForTesting && !gDontSaveSettings && HasPermission(Perm::SavePreferences) &&
-        len(gInMemoryPrefs) == 0) {
+    bool offerCredentialMigration = false;
+    if (!gForTesting && !gDontSaveSettings && HasPermission(Perm::SavePreferences) && len(gInMemoryPrefs) == 0) {
+        bool firstMigration = !credentialMigrationAttempted;
         credentialMigrationAttempted = true;
-        if (ProfileNeedsCredentialMigration(settingsPath)) {
+        bool previouslyPending = gLegacyMigrationPending;
+        gLegacyMigrationPending = ProfileNeedsCredentialMigration(settingsPath);
+#if OS_WIN
+        if (firstMigration && gLegacyMigrationPending) {
             auto migration = MigrateWindowsCredentialFiles(settingsPath);
-            credentialMigrationFailed = migration != CredentialMigrationResult::Unchanged &&
-                                        migration != CredentialMigrationResult::Rewritten;
+            gLegacyMigrationPending = migration != CredentialMigrationResult::Unchanged &&
+                                      migration != CredentialMigrationResult::Rewritten;
         }
+#endif
+        offerCredentialMigration = gLegacyMigrationPending && (firstMigration || !previouslyPending);
     }
 #endif
     {
@@ -1641,12 +1638,8 @@ bool LoadSettings() {
         str::ReplaceWithCopy(&gprefs->uiLanguage, gForTesting ? StrL("en") : trans::DetectUserLang());
     }
 
-#if OS_WIN
-    if (credentialMigrationFailed) {
-        // The saved session is still readable. Never claim that existing
-        // credentials were protected when migration was unavailable or partial.
-        MaybeDelayedWarningNotification(Tr("The existing credential could not be migrated to protected storage."));
-    }
+#if !OS_WASM
+    if (offerCredentialMigration) ShowLegacyCredentialMigrationWarning();
 #endif
     gprefs->lastPrefUpdate = file::GetModificationTime(settingsPath);
     // make sure that zoom levels are in the order expected by DisplayModel
@@ -1891,6 +1884,7 @@ static void ReloadSettings(bool force = false) {
 }
 
 void CleanUpSettings() {
+    ++gCredentialProfileGeneration;
     CancelPdfCredentialWork();
 #if !defined(SUMATRA_NG) && OS_WIN
     if (gSaveSessionTimerId) {
@@ -2637,6 +2631,7 @@ static void CredentialCacheDigest(Str purpose, Str value, u8 digest[32]) {
 static Str CredentialCacheFind(Str purpose, Str value) {
     u8 digest[32];
     CredentialCacheDigest(purpose, value, digest);
+    defer { WipeSecret(Str((char*)digest, sizeof(digest))); };
     ScopedMutex lock(&gCredentialCacheMu);
     for (const CredentialCacheEntry& entry : gCredentialCache) {
         if (memcmp(entry.digest, digest, sizeof(digest)) == 0) return str::Dup(entry.sealed);
@@ -2644,9 +2639,10 @@ static Str CredentialCacheFind(Str purpose, Str value) {
     return {};
 }
 
-static void CredentialCacheRemember(Str purpose, Str value, Str sealed) {
+static void CredentialCacheRememberDigest(const u8 digest[32], Str sealed) {
     CredentialCacheEntry entry;
-    CredentialCacheDigest(purpose, value, entry.digest);
+    memcpy(entry.digest, digest, sizeof(entry.digest));
+    defer { WipeSecret(Str((char*)entry.digest, sizeof(entry.digest))); };
     ScopedMutex lock(&gCredentialCacheMu);
     for (CredentialCacheEntry& old : gCredentialCache) {
         if (memcmp(old.digest, entry.digest, sizeof(entry.digest)) == 0) {
@@ -2656,10 +2652,18 @@ static void CredentialCacheRemember(Str purpose, Str value, Str sealed) {
     }
     if (len(gCredentialCache) >= 1024) {
         str::Free(gCredentialCache[0].sealed);
+        WipeSecret(Str((char*)gCredentialCache[0].digest, sizeof(gCredentialCache[0].digest)));
         VecRemoveAt(gCredentialCache, 0);
     }
     entry.sealed = str::Dup(sealed);
-    VecAppend(gCredentialCache, entry);
+    if (!VecAppend(gCredentialCache, entry)) str::Free(entry.sealed);
+}
+
+static void CredentialCacheRemember(Str purpose, Str value, Str sealed) {
+    u8 digest[32];
+    CredentialCacheDigest(purpose, value, digest);
+    CredentialCacheRememberDigest(digest, sealed);
+    WipeSecret(Str((char*)digest, sizeof(digest)));
 }
 
 static void CredentialCacheInvalidate(Str sealed) {
@@ -2667,6 +2671,7 @@ static void CredentialCacheInvalidate(Str sealed) {
     for (int i = len(gCredentialCache) - 1; i >= 0; i--) {
         if (str::Eq(gCredentialCache[i].sealed, sealed)) {
             str::Free(gCredentialCache[i].sealed);
+            WipeSecret(Str((char*)gCredentialCache[i].digest, sizeof(gCredentialCache[i].digest)));
             VecRemoveAt(gCredentialCache, i);
         }
     }
@@ -2683,6 +2688,87 @@ Str ReadSettingsCredential(Str fieldName, Str value, Str endpoint) {
     }
     CredentialCacheRemember(purpose, result, value);
     return result;
+}
+
+#if !OS_WIN && !OS_WASM
+struct PdfCredentialReadRequest {
+    Str field;
+    Str envelope;
+    Str result;
+    std::mutex mutex;
+    std::condition_variable done;
+    bool finished = false;
+    AtomicInt refs = 2; // waiting caller and worker
+    void Release() {
+        if (AtomicIntDec(&refs) == 0) delete this;
+    }
+    ~PdfCredentialReadRequest() {
+        str::Free(field);
+        FreeSecret(&envelope);
+        FreeSecret(&result);
+    }
+};
+static AtomicInt gPdfCredentialReadsActive = 0;
+
+static void PdfCredentialReadWorker(PdfCredentialReadRequest* req) {
+    defer {
+        AtomicIntDec(&gPdfCredentialReadsActive);
+        req->Release();
+    };
+    Str revealed;
+    TempStr purpose = CredentialPurposeTemp(req->field, {});
+    if (OpenLocalSecretWithoutPrompt(kSettingsCredentialScope, purpose, req->envelope, &revealed)) {
+        CredentialCacheRemember(purpose, revealed, req->envelope);
+    } else {
+        FreeSecret(&revealed);
+    }
+    {
+        std::lock_guard<std::mutex> lock(req->mutex);
+        req->result = revealed;
+        req->finished = true;
+    }
+    req->done.notify_one();
+}
+#endif
+
+Str ReadPdfSettingsCredential(Str fieldName, Str value, int* remainingMs) {
+    if (!IsSealedLocalSecret(value)) return str::Dup(value);
+#if OS_WIN
+    (void)remainingMs;
+    return ReadSettingsCredential(fieldName, value);
+#elif OS_WASM
+    (void)fieldName;
+    (void)remainingMs;
+    return {};
+#else
+    if (!remainingMs || *remainingMs <= 0) return {};
+    // Do not allow a broken Secret Service/Keychain to accumulate a worker for
+    // every restored tab or tried default password. No native lookup here is
+    // allowed to prompt. The UI can offer the regular PDF password instead.
+    if (AtomicIntInc(&gPdfCredentialReadsActive) > 4) {
+        AtomicIntDec(&gPdfCredentialReadsActive);
+        *remainingMs = 0;
+        return {};
+    }
+    auto* req = new PdfCredentialReadRequest();
+    defer { req->Release(); };
+    req->field = str::Dup(fieldName);
+    req->envelope = str::Dup(value);
+    auto start = std::chrono::steady_clock::now();
+    RunAsync(MkFunc0(PdfCredentialReadWorker, req), StrL("ReadPdfCredential"));
+    std::unique_lock<std::mutex> lock(req->mutex);
+    bool ready = req->done.wait_for(lock, std::chrono::milliseconds(*remainingMs), [&req] { return req->finished; });
+    int elapsed = (int)std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::steady_clock::now() - start).count();
+    *remainingMs = std::max(0, *remainingMs - std::max(1, elapsed));
+    if (!ready) {
+        *remainingMs = 0;
+        return {};
+    }
+    Str valueOut = req->result;
+    req->result = {};
+    return valueOut;
+#endif
 }
 
 bool SealSettingsCredential(Str fieldName, Str value, Str endpoint, Str* sealed, bool reuse) {
@@ -3051,6 +3137,13 @@ static bool SaveCredentialValue(void* raw, Str field, Str value, Str* replacemen
 static bool PrepareCredentialSaveBytes(Str* bytes, Str previous, bool retainLegacy, bool mayUseVault,
                                        CredentialSaveOutcome& outcome) {
     outcome = {};
+    bool damaged = false;
+    bool hasPlaintext = HasUnprotectedSettingsSecrets(&gSettingsInfo, *bytes, &damaged);
+    if (damaged) return false;
+    // This is the ordinary-save path: avoid extra copies, vault calls,
+    // settings deserialisation and reserialisation when all credential values
+    // are empty or protected. No new ciphertext or native items on autosave.
+    if (!hasPlaintext) return true;
     CredentialSnapshotContext current(*bytes);
     if (!current.valid) return false;
     CredentialSnapshotContext old(previous, true);
@@ -3392,6 +3485,225 @@ static bool CredentialForgetPlanUnitTest(Str path) {
     // or change an unrelated, possibly newer-format native envelope.
     return RestoreSettingsRecoveryFiles(path) == SettingsRecoveryResult::Ok &&
            verify(path, 23) && verify(backup, 21) && !file::Exists(recovery);
+#endif
+}
+
+bool CanProtectSavedCredentials() {
+    return !OS_WASM && gSettings && gLegacyMigrationPending && !gCredentialMigrationInFlight &&
+           !gForTesting && !gDontSaveSettings && HasPermission(Perm::SavePreferences);
+}
+
+#if !OS_WASM
+struct MigrationCredentialEntry {
+    Str field;
+    Str endpoint;
+    Str sealed;
+    u8 digest[32]{};
+    bool owned = false; // a new, unshared OS item created by this worker
+    bool keep = false; // referenced or potentially referenced after a write
+};
+
+struct InteractiveCredentialMigration {
+    Str path;
+    u32 generation = 0;
+    CredentialMigrationPlan plan;
+    Vec<MigrationCredentialEntry> credentials;
+    bool prepared = false;
+    ~InteractiveCredentialMigration() {
+        str::Free(path);
+        for (auto& entry : credentials) {
+            str::Free(entry.field);
+            str::Free(entry.endpoint);
+            FreeSecret(&entry.sealed);
+            WipeSecret(Str((char*)entry.digest, sizeof(entry.digest)));
+        }
+    }
+};
+
+struct TrackedMigrationContext {
+    InteractiveCredentialMigration* migration;
+    CredentialSnapshotContext* origins;
+};
+
+static bool SealTrackedMigrationValue(void* raw, Str field, Str value, Str* output) {
+    auto* ctx = (TrackedMigrationContext*)raw;
+    if (IsSealedLocalSecret(value)) {
+        *output = str::Dup(value);
+        return len(*output) == len(value);
+    }
+    Str endpoint = ctx->origins->Endpoint(field);
+    TempStr purpose = CredentialPurposeTemp(field, endpoint);
+    MigrationCredentialEntry entry;
+    CredentialCacheDigest(purpose, value, entry.digest);
+    defer { WipeSecret(Str((char*)entry.digest, sizeof(entry.digest))); };
+    for (const auto& saved : ctx->migration->credentials) {
+        if (memcmp(saved.digest, entry.digest, sizeof(entry.digest)) == 0) {
+            *output = str::Dup(saved.sealed);
+            return len(*output) == len(saved.sealed);
+        }
+    }
+    entry.sealed = CredentialCacheFind(purpose, value);
+    if (len(entry.sealed) == 0) {
+        // Do not publish a new reference in the process-wide cache until it
+        // is actually committed. Otherwise a simultaneous autosave could
+        // keep the item alive even if this migration later fails.
+        if (!SealSettingsCredential(field, value, endpoint, &entry.sealed, false)) return false;
+        entry.owned = true;
+    }
+    entry.field = str::Dup(field);
+    entry.endpoint = str::Dup(endpoint);
+    *output = str::Dup(entry.sealed);
+    if (len(entry.field) != len(field) || len(entry.endpoint) != len(endpoint) ||
+        len(*output) != len(entry.sealed) || !VecAppend(ctx->migration->credentials, entry)) {
+        if (entry.owned) RemoveSettingsCredential(field, entry.sealed, endpoint);
+        str::Free(entry.field);
+        str::Free(entry.endpoint);
+        FreeSecret(&entry.sealed);
+        FreeSecret(output);
+        return false;
+    }
+    return true;
+}
+
+static void DisposeInteractiveMigration(InteractiveCredentialMigration* migration) {
+    AutoDelete del(migration);
+    for (auto& entry : migration->credentials) {
+        if (entry.owned && !entry.keep) RemoveSettingsCredential(entry.field, entry.sealed, entry.endpoint);
+    }
+}
+
+static void RetainCommittedMigrationReferences(InteractiveCredentialMigration* migration) {
+    // Called with the exclusive profile lock after an attempted commit. A
+    // failed read or unverified write is not proof that a reference is absent.
+    for (const auto& snapshot : migration->plan.snapshots) {
+        if (!file::Exists(snapshot.path)) continue;
+        Str bytes = file::ReadFile(snapshot.path);
+        defer { FreeSecret(&bytes); };
+        if (len(bytes) == 0 && file::GetSize(snapshot.path) != 0) {
+            for (auto& entry : migration->credentials) entry.keep = true;
+            continue;
+        }
+        for (auto& entry : migration->credentials) {
+            if (str::Contains(bytes, entry.sealed)) {
+                entry.keep = true;
+                CredentialCacheRememberDigest(entry.digest, entry.sealed);
+            }
+        }
+    }
+}
+
+static void AdoptMigratedValue(Str* live, Str before, Str after) {
+    // Never replace a live value the user edited while a worker was active.
+    if (len(before) == 0 || !IsSealedLocalSecret(after) || !str::Eq(*live, before)) return;
+    Str copy = str::Dup(after);
+    if (len(copy) != len(after)) return;
+    FreeSecret(live);
+    *live = copy;
+}
+
+static void AdoptMigratedPrimaryCredentials(Str before, Str after) {
+    if (!gSettings || len(before) == 0 || len(after) == 0) return;
+    Settings* old = NewSettings(before);
+    Settings* now = NewSettings(after);
+    defer {
+        DeleteSettings(old);
+        DeleteSettings(now);
+    };
+    if (!old || !now) return;
+    // Match origins as well as saved values, and update only the credential
+    // fields. Do not reload or regenerate any tab, favourite or reading state.
+    if (str::Eq(CredentialPurposeTemp(StrL("OnlineApiKey"), old->onlineServer),
+                CredentialPurposeTemp(StrL("OnlineApiKey"), gSettings->onlineServer))) {
+        AdoptMigratedValue(&gSettings->onlineApiKey, old->onlineApiKey, now->onlineApiKey);
+    }
+    if (str::Eq(CredentialPurposeTemp(StrL("ApiKey"), old->customAI.baseURL),
+                CredentialPurposeTemp(StrL("ApiKey"), gSettings->customAI.baseURL))) {
+        AdoptMigratedValue(&gSettings->customAI.apiKey, old->customAI.apiKey, now->customAI.apiKey);
+    }
+    auto& livePasswords = *gSettings->defaultPasswords;
+    if (len(livePasswords) == len(*old->defaultPasswords) && len(livePasswords) == len(*now->defaultPasswords)) {
+        for (int i = 0; i < len(livePasswords); ++i) {
+            AdoptMigratedValue(&livePasswords[i], (*old->defaultPasswords)[i], (*now->defaultPasswords)[i]);
+        }
+    }
+    if (FileHistoryStates()) {
+        for (FileState* prev : *old->fileStates) {
+            FileState* live = FileHistoryFindByPath(prev->filePath);
+            if (!live || !str::Eq(live->decryptionKey, prev->decryptionKey)) continue;
+            for (FileState* migrated : *now->fileStates) {
+                if (!str::Eq(migrated->filePath, prev->filePath)) continue;
+                AdoptMigratedValue(&live->decryptionKey, prev->decryptionKey, migrated->decryptionKey);
+                break;
+            }
+        }
+    }
+}
+
+static void InteractiveCredentialMigrationDone(InteractiveCredentialMigration* migration) {
+    defer { RunAsync(MkFunc0(DisposeInteractiveMigration, migration), StrL("DiscardUnusedMigrationCredentials")); };
+    gCredentialMigrationInFlight = false;
+    if (!gSettings || gAppQuitting || gDontSaveSettings || migration->generation != gCredentialProfileGeneration ||
+        !HasPermission(Perm::SavePreferences)) return;
+    if (!migration->prepared || !gSettingsProfileLock.locked || !gSettingsProfileLock.TryExclusive()) {
+        gLegacyMigrationPending = true;
+        ShowLegacyCredentialMigrationWarning();
+        return;
+    }
+    defer {
+        if (!gSettingsProfileLock.ReturnToShared()) {
+            logf("Settings profile lock could not be restored after credential migration\n");
+        }
+    };
+    WatchedFileSetIgnore(gWatchedSettingsFile, true);
+    defer { WatchedFileSetIgnore(gWatchedSettingsFile, false); };
+    auto result = migration->plan.Commit();
+    RetainCommittedMigrationReferences(migration);
+    // Even a partial migration may already have protected the primary. Adopt
+    // only a verified exact replacement, so a later save cannot bring old
+    // plaintext back because the native-reference cache was evicted.
+    auto& primary = migration->plan.snapshots[0];
+    if (len(primary.replacement) > 0) {
+        Str current = file::ReadFile(migration->path);
+        defer { FreeSecret(&current); };
+        if (str::Eq(current, primary.replacement)) {
+            AdoptMigratedPrimaryCredentials(primary.original, primary.replacement);
+            RememberLastSavedPrefs(current);
+            gSettings->lastPrefUpdate = file::GetModificationTime(migration->path);
+            CrashHandlerSetSettings(gSettings);
+        }
+    }
+    gLegacyMigrationPending = result != CredentialMigrationResult::Rewritten && result != CredentialMigrationResult::Unchanged;
+    if (!gLegacyMigrationPending) gLegacyMigrationPending = ProfileNeedsCredentialMigration(migration->path);
+    if (gLegacyMigrationPending) ShowLegacyCredentialMigrationWarning();
+    else {
+        extern Vec<MainWindow*> gWindows;
+        if (len(gWindows) > 0) ShowTemporaryNotification(gWindows[0], Tr("Saved credentials have been protected."));
+    }
+}
+
+static void InteractiveCredentialMigrationWorker(InteractiveCredentialMigration* migration) {
+    // This worker may ask the OS to unlock its store, but it never touches
+    // live Settings or writes profile files. Only the UI callback can commit.
+    auto protect = [migration](Str data, Str* output) {
+        *output = {};
+        CredentialSnapshotContext origins(data);
+        if (!origins.valid) return SecretRewriteResult::Failed;
+        TrackedMigrationContext context{migration, &origins};
+        return RewriteSettingsSecrets(&gSettingsInfo, data, SealTrackedMigrationValue, &context, output);
+    };
+    migration->prepared = migration->plan.Prepare(migration->path, protect);
+    uitask::Post(MkFunc0(InteractiveCredentialMigrationDone, migration), "CredentialMigrationDone");
+}
+#endif
+
+void StartProtectSavedCredentials() {
+#if !OS_WASM
+    if (!CanProtectSavedCredentials()) return;
+    gCredentialMigrationInFlight = true;
+    auto* migration = new InteractiveCredentialMigration();
+    migration->path = str::Dup(GetSettingsPathTemp());
+    migration->generation = gCredentialProfileGeneration;
+    RunAsync(MkFunc0(InteractiveCredentialMigrationWorker, migration), StrL("ProtectSavedCredentials"));
 #endif
 }
 

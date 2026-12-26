@@ -125,6 +125,13 @@ static void SettingsSecretRewriteTest() {
                              "FutureSetting = preserve-this\n");
     SecretRewriteFixture fixture;
     Str transformed;
+    bool damagedSnapshot = false;
+    utassert(HasUnprotectedSettingsSecrets(&gSettingsInfo, raw, &damagedSnapshot) && !damagedSnapshot);
+    utassert(!HasUnprotectedSettingsSecrets(&gSettingsInfo, StrL("OnlineApiKey = @local-secret:v99:future\n"
+                                                               "DefaultPasswords = \nUiLanguage = en\n"), &damagedSnapshot) &&
+             !damagedSnapshot);
+    utassert(HasUnprotectedSettingsSecrets(&gSettingsInfo, StrL("OnlineApiKey = old-key\nSessionData [\n"), &damagedSnapshot) &&
+             damagedSnapshot);
     auto result = RewriteSettingsSecrets(&gSettingsInfo, raw, RewriteFixtureSecret, &fixture, &transformed);
     defer { FreeSecret(&transformed); };
     utassert(result == SecretRewriteResult::Rewritten && fixture.calls == 6);

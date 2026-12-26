@@ -782,6 +782,57 @@ static void WipeSnapshotTree(SquareTreeNode* node) {
     }
 }
 
+static bool HasUnprotectedSecretTree(SquareTreeNode* node, const Vec<SecretFieldName>& names, bool* damaged) {
+    for (auto* item : node->data) {
+        if (item->child) {
+            if (FindSecretFieldName(names, item->key)) *damaged = true;
+            if (HasUnprotectedSecretTree(item->child, names, damaged)) return true;
+            continue;
+        }
+        const auto* field = FindSecretFieldName(names, item->key);
+        if (!field || len(item->str) == 0) continue;
+        Str value = UnescapeStr(item->str);
+        defer { FreeSecret(&value); };
+        if (len(value) == 0 && len(item->str) != 0) {
+            *damaged = true;
+            continue;
+        }
+        if (field->type == SettingType::String) {
+            if (len(value) > 0 && !IsSealedLocalSecret(value)) return true;
+        } else if (field->type == SettingType::StringArray) {
+            Vec<Str> values;
+            DeserializeUtf8StringArray(&values, value, true);
+            defer { for (Str& s : values) FreeSecret(&s); };
+            for (Str s : values) if (len(s) > 0 && !IsSealedLocalSecret(s)) return true;
+        } else {
+            *damaged = true; // new credential metadata requires explicit support
+        }
+    }
+    return false;
+}
+
+bool HasUnprotectedSettingsSecrets(const StructInfo* info, Str data, bool* damaged) {
+    *damaged = false;
+    if (!info) {
+        *damaged = true;
+        return false;
+    }
+    bool unclosed = false;
+    SquareTreeNode* root = ParseSquareTree(data, &unclosed);
+    defer {
+        WipeSnapshotTree(root);
+        delete root;
+    };
+    if (!root) {
+        *damaged = len(data) > 0;
+        return false;
+    }
+    *damaged = unclosed;
+    Vec<SecretFieldName> names;
+    CollectSecretFieldNames(info, names);
+    return HasUnprotectedSecretTree(root, names, damaged);
+}
+
 static bool RewriteOneSecret(Str fieldName, Str* value, SecretRewriteFn rewrite, void* context, bool& changed) {
     if (len(*value) == 0) return true;
     Str replacement;

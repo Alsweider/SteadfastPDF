@@ -10,8 +10,15 @@ import { IS_WIN } from "./host.ts";
 import { EXE, cmdId, makeTopBottomPdf, pollUntil, runStandalone, tmpPath } from "./util.ts";
 import { killAndWait, sendCommand, waitForFrame, waitForExit } from "./win-automation.ts";
 import {
-  enumWindows, enumChildWindows, getWindowPid, getWindowText, getWindowTextFull, getClassName,
-  isWindowVisible, postMessage, sendCopyDataW,
+  enumWindows,
+  enumChildWindows,
+  getWindowPid,
+  getWindowText,
+  getWindowTextFull,
+  getClassName,
+  isWindowVisible,
+  postMessage,
+  sendCopyDataW,
 } from "./winapi.ts";
 import { kPassword, rememberedKey } from "./pdf-decrypt-remembered-key.ts";
 
@@ -25,10 +32,14 @@ const BM_CLICK = 0x00f5;
 function findLater(pid: number): number {
   let button = 0;
   enumWindows((hwnd) => {
-    if (getWindowPid(hwnd) !== pid || !isWindowVisible(hwnd) || getWindowText(hwnd) !== "Settings recovery") return true;
+    if (getWindowPid(hwnd) !== pid || !isWindowVisible(hwnd) || getWindowText(hwnd) !== "Settings recovery")
+      return true;
     enumChildWindows(hwnd, (child) => {
-      if (getClassName(child) === "Button" && isWindowVisible(child) &&
-          getWindowTextFull(child).replaceAll("&", "").trim() === "Decide later") {
+      if (
+        getClassName(child) === "Button" &&
+        isWindowVisible(child) &&
+        getWindowTextFull(child).replaceAll("&", "").trim() === "Decide later"
+      ) {
         button = child;
         return false;
       }
@@ -68,8 +79,11 @@ ${tab(encrypted, a)}${tab(plain, b)}    ]
 async function expectPage(client: ControlClient, path: string, page: number): Promise<void> {
   await client.waitForRenderIdle(30000);
   const want = `path=${path} page=${page}`;
-  await pollUntil(async () => String((await client.request(ControlCommand.TestCurrentTab, []))[1] ?? ""),
-    (s) => s.startsWith(want), { error: () => `${kName}: restored tab did not reach page ${page}` });
+  await pollUntil(
+    async () => String((await client.request(ControlCommand.TestCurrentTab, []))[1] ?? ""),
+    (s) => s.startsWith(want),
+    { error: () => `${kName}: restored tab did not reach page ${page}` },
+  );
 }
 
 function checkProfile(dir: string, settings: string, canaries: string[]): void {
@@ -77,7 +91,10 @@ function checkProfile(dir: string, settings: string, canaries: string[]): void {
     assert(existsSync(path), `${kName}: managed snapshot missing`);
     const text = readFileSync(path, "utf8");
     for (const field of ["OnlineApiKey", "DefaultPasswords", "ApiKey", "DecryptionKey"]) {
-      assert(new RegExp(`^\\s*${field} = .*@local-secret:v1:dpapi:`, "m").test(text), `${kName}: ${field} was not protected`);
+      assert(
+        new RegExp(`^\\s*${field} = .*@local-secret:v1:dpapi:`, "m").test(text),
+        `${kName}: ${field} was not protected`,
+      );
     }
   }
   // Check all files in this disposable profile, including logs/temporary files;
@@ -86,7 +103,8 @@ function checkProfile(dir: string, settings: string, canaries: string[]): void {
     const path = join(dir, file);
     if (!statSync(path).isFile()) continue;
     const bytes = readFileSync(path);
-    for (const canary of canaries) assert(!bytes.includes(Buffer.from(canary)), `${kName}: plaintext canary in ${file}`);
+    for (const canary of canaries)
+      assert(!bytes.includes(Buffer.from(canary)), `${kName}: plaintext canary in ${file}`);
   }
 }
 
@@ -111,16 +129,24 @@ export async function testit(): Promise<void> {
 
   for (let run = 0; run < 2; run++) {
     const pipe = uniquePipeName(kName);
-    const proc = Bun.spawn([EXE, "-appdata", profile, "-dbg-control", pipe,
-      "-log-to-file", join(profile, `run-${run}.log`)], { stdout: "ignore", stderr: "ignore" });
+    const proc = Bun.spawn(
+      [EXE, "-appdata", profile, "-dbg-control", pipe, "-log-to-file", join(profile, `run-${run}.log`)],
+      { stdout: "ignore", stderr: "ignore" },
+    );
     let client: ControlClient | undefined;
     try {
       // Startup must preserve the recovery snapshot; decide later, never
       // restore it over today's two open tabs.
-      const later = await pollUntil(() => findLater(proc.pid), (h) => h !== 0,
-        { error: `${kName}: missing settings recovery dialog` });
+      const later = await pollUntil(
+        () => findLater(proc.pid),
+        (h) => h !== 0,
+        { error: `${kName}: missing settings recovery dialog` },
+      );
       postMessage(later, BM_CLICK, 0, 0);
-      await pollUntil(() => findLater(proc.pid), (h) => h === 0);
+      await pollUntil(
+        () => findLater(proc.pid),
+        (h) => h === 0,
+      );
       client = await ControlClient.connect(pipe);
       const frame = await waitForFrame(proc.pid);
       await client.waitForSessionRestored(30000);
@@ -147,7 +173,9 @@ export async function testit(): Promise<void> {
     }
   }
   rmSync(dir, { recursive: true, force: true });
-  console.log(`${kName}: protected primary, both backups and logs; real remembered PDF reopened, two restored tabs and pages preserved`);
+  console.log(
+    `${kName}: protected primary, both backups and logs; real remembered PDF reopened, two restored tabs and pages preserved`,
+  );
 }
 
 if (import.meta.main) await runStandalone(testit);

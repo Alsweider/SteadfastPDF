@@ -64,6 +64,9 @@ static void TestLocalCredentialBackend() {
     fflush(stdout);
     utassert(OpenLocalSecret(scope, purpose, a, &plaintext) && str::Eq(plaintext, secret));
     FreeSecret(&plaintext);
+    utassert(OpenLocalSecretWithoutPrompt(scope, purpose, a, &plaintext) && str::Eq(plaintext, secret));
+    FreeSecret(&plaintext);
+    utassert(!OpenLocalSecretWithoutPrompt(scope, StrL("other-purpose"), a, &plaintext) && len(plaintext) == 0);
     utassert(!OpenLocalSecret(scope, StrL("other-purpose"), a, &plaintext) && len(plaintext) == 0);
     utassert(!OpenLocalSecret(StrL("org.example.OtherApplication"), purpose, a, &plaintext) && len(plaintext) == 0);
     Str tampered = str::Dup(a);
