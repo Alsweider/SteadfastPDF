@@ -10586,7 +10586,8 @@ static void AppendTrustSource(str::Builder& s, const pkcs7_windows_chain_info& c
 }
 
 // a timestamp only proves a time if its own signer is trusted at that time
-static bool TimestampIsTrusted(fz_context* ctx, unsigned char* tok, size_t tokLen, i64 genTime, void* eutlList) {
+static bool TimestampIsTrusted(fz_context* ctx, unsigned char* tok, size_t tokLen, i64 genTime, void* eutlList,
+                               pkcs7_windows_rev_data* docRev) {
     if (genTime <= 0) {
         return false;
     }
@@ -10596,8 +10597,8 @@ static bool TimestampIsTrusted(fz_context* ctx, unsigned char* tok, size_t tokLe
     anchor.kind = EutlKind::TSA;
     void* store = (gEutlLookup && eutlList) ? gEutlLookup->store(eutlList) : nullptr;
     pkcs7_windows_chain_info chain{};
-    pkcs7_windows_check_chain(ctx, tok, tokLen, genTime, store, nullptr, EutlAnchorStatus, &anchor, &chain);
-    return chain.os_trusted || chain.eu_chain_ok;
+    pkcs7_windows_check_chain(ctx, tok, tokLen, genTime, store, docRev, EutlAnchorStatus, &anchor, &chain);
+    return (chain.os_trusted || chain.eu_chain_ok) && chain.revocation == PKCS7_REV_GOOD;
 }
 
 // where in the file what the signature covers ends
@@ -10613,7 +10614,7 @@ static i64 SigCoveredEnd(fz_context* ctx, pdf_obj* vDict) {
 // A trusted document timestamp also proves when the signatures it covers
 // existed (PAdES B-LTA). Returns 0 if none does.
 static i64 DocTimestampCovering(fz_context* ctx, pdf_document* pdfdoc, const Vec<pdf_obj*>& fields, pdf_obj* sigV,
-                                void* eutlList) {
+                                void* eutlList, pkcs7_windows_rev_data* docRev) {
     i64 sigEnd = SigCoveredEnd(ctx, sigV);
     i64 earliest = 0;
     for (pdf_obj* field : fields) {
@@ -10634,7 +10635,7 @@ static i64 DocTimestampCovering(fz_context* ctx, pdf_document* pdfdoc, const Vec
             i64 genTime = 0;
             bool ok = n > 0 &&
                       pkcs7_windows_verify_ts(ctx, (unsigned char*)contents, n, stamped->data, stamped->len, &genTime);
-            if (ok && TimestampIsTrusted(ctx, (unsigned char*)contents, n, genTime, eutlList) &&
+            if (ok && TimestampIsTrusted(ctx, (unsigned char*)contents, n, genTime, eutlList, docRev) &&
                 (earliest == 0 || genTime < earliest)) {
                 earliest = genTime;
             }
@@ -10746,7 +10747,10 @@ static void AppendVerdict(str::Builder& s, PdfSigSummary* sum, PdfSigEntry* entr
     bool unknown = false;
     bool qualified = false;
     if (isDocTs) {
-        if (provenTime > 0 && trusted) {
+        if (chain.revocation == PKCS7_REV_REVOKED) {
+            status = StrL("Invalid: the timestamp certificate was revoked.");
+            invalid = true;
+        } else if (provenTime > 0 && trusted && chain.revocation == PKCS7_REV_GOOD) {
             status = StrL("Valid document timestamp.");
         } else {
             status = StrL("Validity unknown: the document timestamp couldn't be verified.");
@@ -10763,6 +10767,9 @@ static void AppendVerdict(str::Builder& s, PdfSigSummary* sum, PdfSigEntry* entr
         unknown = true;
     } else if (unexpectedEdit) {
         status = StrL("Validity unknown: the document was changed after this signature.");
+        unknown = true;
+    } else if (chain.revocation != PKCS7_REV_GOOD) {
+        status = StrL("Validity unknown: certificate revocation could not be checked.");
         unknown = true;
     } else if (level == SigLevel::QualifiedESig) {
         status = StrL("Valid qualified electronic signature.");
@@ -10892,7 +10899,7 @@ static void AppendSignatureFieldInfo(fz_context* ctx, str::Builder& s, pdf_pkcs7
             pkcs7_windows_inspect(ctx, (unsigned char*)contents, contentsLen, &info);
             for (int ti = 0; ti < info.n_ts; ti++) {
                 pkcs7_windows_ts_info& ts = info.ts[ti];
-                if (ts.verified && TimestampIsTrusted(ctx, ts.token, ts.token_len, ts.gen_time_unix, eutlList)) {
+                if (ts.verified && TimestampIsTrusted(ctx, ts.token, ts.token_len, ts.gen_time_unix, eutlList, docRev)) {
                     if (provenTime == 0 || ts.gen_time_unix < provenTime) {
                         provenTime = ts.gen_time_unix;
                     }
@@ -10901,7 +10908,7 @@ static void AppendSignatureFieldInfo(fz_context* ctx, str::Builder& s, pdf_pkcs7
                 }
             }
             if (provenTime == 0 && !isDocTs) {
-                provenTime = DocTimestampCovering(ctx, pdfdoc, fields, vDict, eutlList);
+                provenTime = DocTimestampCovering(ctx, pdfdoc, fields, vDict, eutlList, docRev);
             }
             if (isDocTs) {
                 // a document timestamp's own time, once checked
@@ -10982,7 +10989,7 @@ static void AppendSignatureFieldInfo(fz_context* ctx, str::Builder& s, pdf_pkcs7
     }
     if (signedAt) {
         s.Append(fmt("  Signature time: %s\n", signedAt));
-        if (isDocTs && provenTime > 0) {
+        if (isDocTs && provenTime > 0 && (chain.os_trusted || chain.eu_chain_ok) && chain.revocation == PKCS7_REV_GOOD) {
             s.Append(StrL("  The time and date displayed is from the secure time & date server.\n"));
         } else if (isDocTs) {
             s.Append(StrL("  This timestamp couldn't be verified.\n"));
@@ -11351,7 +11358,7 @@ PdfSigResult* EngineMupdfCheckSignatures(EngineBase* engine, const Vec<Str>* tru
 
 // Asks the CAs about this document's signers: slow, and leaves the answers in
 // Windows' cache, where the next look at the signatures finds them.
-void EngineMupdfFetchRevocation(EngineBase* engine) {
+void EngineMupdfFetchRevocation(EngineBase* engine, AtomicBool* cancel) {
     EngineMupdf* e = AsEngineMupdf(engine);
     if (!e || !e->pdfdoc) {
         return;
@@ -11368,6 +11375,16 @@ void EngineMupdfFetchRevocation(EngineBase* engine) {
                 size_t n = pdf_signature_contents(ctx, e->pdfdoc, field, &contents);
                 if (n > 0) {
                     blobs.Append(Str(contents, (int)n));
+                    // Included timestamps have their own certificate authorities.
+                    pkcs7_windows_sig_info info{};
+                    pkcs7_windows_inspect(ctx, (unsigned char*)contents, n, &info);
+                    for (int i = 0; i < info.n_ts; ++i) {
+                        const auto& ts = info.ts[i];
+                        if (ts.token && ts.token_len > 0) {
+                            blobs.Append(Str((char*)ts.token, ts.token_len));
+                        }
+                    }
+                    pkcs7_windows_sig_info_free(ctx, &info);
                 }
                 fz_free(ctx, contents);
             }
@@ -11384,6 +11401,9 @@ void EngineMupdfFetchRevocation(EngineBase* engine) {
     void* list = gEutlLookup ? gEutlLookup->open() : nullptr;
     void* store = (gEutlLookup && list) ? gEutlLookup->store(list) : nullptr;
     for (Str blob : blobs) {
+        if (cancel && AtomicBoolGet(cancel)) {
+            break;
+        }
         pkcs7_windows_fetch_revocation((unsigned char*)blob.s, (size_t)len(blob), 0, store);
     }
     if (gEutlLookup && list) {

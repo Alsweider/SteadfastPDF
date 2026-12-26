@@ -2,6 +2,12 @@
    License: GPLv3 */
 
 #include "base/Base.h"
+#if OS_WIN
+#include "base/Win.h"
+#include "base/WinDynCalls.h"
+#include <wincrypt.h>
+#include <cryptuiapi.h>
+#endif
 #include <locale.h>
 #include "base/File.h"
 #include "gui/Dpi.h"
@@ -27,6 +33,9 @@
 #include "EutlTrust.h"
 #include "DocumentProperties.h"
 #include "DocumentPropertiesCommon.h"
+#include "AIChatTypes.h"
+#include "WindowTab.h"
+#include "SignatureUICommon.h"
 
 // One "W x H unit" fragment for FormatPageSizeTemp (size.dx/dy are inches).
 static TempStr FormatPageSizeUnitTemp(SizeF sizeInches, double unitsPerInch, Str unit) {
@@ -742,6 +751,68 @@ void AppendCertsText(str::Builder& out, PdfSigCert* certs) {
 #endif // OS_WIN
 
 #if OS_WIN
+bool SignatureNetworkAllowed() {
+    return HasPermission(Perm::InternetAccess) && HasPermission(Perm::DiskAccess);
+}
+
+bool ConfirmCertificateStatusOnline(HWND parent) {
+    if (!SignatureNetworkAllowed()) {
+        return false;
+    }
+    Str msg = Tr("Check certificate status online? The certificate authorities named in this document may receive certificate identifiers and your IP address.");
+    return MessageBoxW(parent, CWStrTemp(msg), CWStrTemp(Tr("Check Certificate Status Online...")),
+                       MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES;
+}
+
+// The only application-level entry to the network-enabled CA lookup.
+bool FetchCertificateStatusOnline(EngineBase* engine, AtomicBool* cancel) {
+    if (!engine || !SignatureNetworkAllowed() || (cancel && AtomicBoolGet(cancel))) {
+        return false;
+    }
+    EngineMupdfFetchRevocation(engine, cancel);
+    return true;
+}
+
+void RefreshSignatureStatuses(EngineBase* engine) {
+    for (MainWindow* win : gWindows) {
+        for (WindowTab* tab : win->Tabs()) {
+            DisplayModel* dm = tab->AsFixed();
+            if (dm && EngineMupdfIsPdf(dm->GetEngine()) && (!engine || dm->GetEngine() == engine)) {
+                CheckTabSignatures(tab);
+            }
+        }
+    }
+}
+
+// Use the native viewer's cache-only mode rather than the unconfigurable
+// CryptUIDlgViewContext. Do not expose issuer-supplied links implicitly.
+void ViewCertDer(HWND parent, Str der) {
+    if (!der) {
+        return;
+    }
+    PCCERT_CONTEXT cert = CertCreateCertificateContext(X509_ASN_ENCODING | PKCS_7_ASN_ENCODING,
+                                                        (const BYTE*)der.s, (DWORD)len(der));
+    if (!cert) {
+        return;
+    }
+    using Fn = BOOL(WINAPI*)(PCRYPTUI_VIEWCERTIFICATE_STRUCTW, BOOL*);
+    HMODULE dll = SafeLoadLibrary(StrL("cryptui.dll"));
+    Fn view = dll ? (Fn)GetProcAddress(dll, "CryptUIDlgViewCertificateW") : nullptr;
+    if (view) {
+        CRYPTUI_VIEWCERTIFICATE_STRUCTW info{};
+        info.dwSize = sizeof(info);
+        info.hwndParent = parent;
+        info.dwFlags = CRYPTUI_CACHE_ONLY_URL_RETRIEVAL | CRYPTUI_DISABLE_ISSUERSTATEMENT | CRYPTUI_DISABLE_HTMLLINK;
+        info.szTitle = L"Certificate";
+        info.pCertContext = cert;
+        view(&info, nullptr);
+    }
+    if (dll) {
+        FreeLibrary(dll);
+    }
+    CertFreeCertificateContext(cert);
+}
+
 static void PostEutlProgress() {
     uitask::Post(MkFunc0Void(OnEutlUpdateProgress), "EutlUpdateProgress");
 }
@@ -774,19 +845,20 @@ void EutlUpdateCancel(EutlUpdateJob* job) {
 }
 
 void EutlUpdateThread(EutlUpdateJob* job) {
-    EutlSetOnProgress(PostEutlProgress);
     Str err;
     if (job->update) {
+        EutlSetOnProgress(PostEutlProgress);
         job->ok = EutlUpdate(&err, &job->cancel);
     }
     if (job->engine) {
-        EngineMupdfFetchRevocation(job->engine);
-        job->engine->Release();
-        job->engine = nullptr;
+        job->refreshed = FetchCertificateStatusOnline(job->engine, &job->cancel);
+    } else {
+        job->refreshed = job->ok;
     }
-    job->refreshed = job->ok || job->silent;
-    TempStr msg = job->ok ? EutlCacheInfoTemp() : (err ? str::DupTemp(err) : StrL("update failed"));
-    job->msg = str::Dup(msg);
+    if (job->update) {
+        TempStr msg = job->ok ? EutlCacheInfoTemp() : (err ? str::DupTemp(err) : StrL("update failed"));
+        job->msg = str::Dup(msg);
+    }
     str::Free(err);
     auto fn = MkFunc0<EutlUpdateJob>(OnEutlUpdateDone, job);
     uitask::Post(fn, "EutlUpdateDone");

@@ -124,6 +124,20 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/optional-han-font.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/signature-network.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-5993.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/sig-validation.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6631.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6639.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6653.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6132.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/custom-ai-translate.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/translate-tooltip.ts -ng --no-build
@@ -307,6 +321,20 @@ jobs:
           bun tests/font-system-substitutes.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/optional-han-font.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/signature-network.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-5993.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/sig-validation.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6631.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6639.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6653.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6132.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/custom-ai-translate.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

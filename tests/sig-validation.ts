@@ -181,13 +181,18 @@ async function testSigningTime(): Promise<void> {
   const listCa: EutlEntry = { cert: ca, granted: [{ from: days(-1500) }] };
   const listTsa: EutlEntry = { cert: ca, kind: "TSA", granted: [{ from: days(-1500) }] };
   const spec = { signer: expired, extraCerts: [ca], signingTime: signedAt };
-  const stamp = { tsa, chain: [tsa, ca], time: signedAt };
+  const stamp = { tsa, chain: [tsa, ca], time: signedAt, crls: [makeCrl({ issuer: ca, thisUpdate: days(-101), nextUpdate: days(-90) })] };
 
   // expired since, but a trusted timestamp proves it was valid when signed
   let raw = await propsFor({ ...spec, timestamp: stamp }, [listCa, listTsa]);
   expectHas(raw, QUALIFIED_SIG, "expired, with a timestamp");
   expectHas(raw, AS_OF_TIMESTAMP, "expired, with a timestamp");
   expectNot(raw, UNTRUSTED, "expired, with a timestamp");
+
+  // An otherwise trusted timestamp without revocation evidence is not proof.
+  raw = await propsFor({ ...spec, timestamp: { ...stamp, crls: [] } }, [listCa, listTsa]);
+  expectHas(raw, BAD_TIMESTAMP, "timestamp without revocation evidence");
+  expectHas(raw, EXPIRED_NO_PROOF, "timestamp without revocation evidence");
 
   // without proof the signer's clock counts for nothing
   raw = await propsFor(spec, [listCa, listTsa]);
@@ -243,11 +248,13 @@ async function testRevocation(): Promise<void> {
   ];
   const spec = { signer: leaf, extraCerts: [ca] };
   const signedAt = days(-100);
-  const stamped = { ...spec, signingTime: signedAt, timestamp: { tsa, chain: [tsa, ca], time: signedAt } };
+  const stamped = { ...spec, signingTime: signedAt, timestamp: { tsa, chain: [tsa, ca], time: signedAt, crls: [makeCrl({ issuer: ca, thisUpdate: days(-101), nextUpdate: days(-90) })] } };
 
   let raw = await propsFor(spec, list);
   expectHas(raw, REV_NOT_CHECKED, "no revocation data");
   expectHas(raw, QUALIFIED_SIG, "no revocation data");
+  expectHas(raw, /Status: Validity unknown: certificate revocation could not be checked/, "no revocation data");
+  expectNot(raw, /Status: Valid qualified/, "no revocation data");
   expectNot(raw, LTV, "no revocation data");
 
   const clean = makeCrl({ issuer: ca });
@@ -416,15 +423,18 @@ async function testVerdict(): Promise<void> {
   const spec = { signer: leaf, extraCerts: [ca] };
 
   let res = await barFor(spec, list);
+  expectHas(res.props, /Status: Validity unknown: certificate revocation could not be checked/, "trusted chain but no revocation evidence");
+  expectHas(res.bar, /At least one signature has problems/, "unknown revocation bar");
+  res = await barFor({ ...spec, crls: [makeCrl({ issuer: ca })] }, list);
   expectHas(res.props, STATUS_QUALIFIED, "qualified");
   expectHas(res.bar, /Signed with a qualified signature\. All signatures are valid\./, "qualified bar");
 
   const seal = makePki("eseal");
-  res = await barFor({ signer: seal.leaf, extraCerts: [seal.ca] }, [{ cert: seal.ca, granted: [{ from: LONG_AGO }] }]);
+  res = await barFor({ signer: seal.leaf, extraCerts: [seal.ca], crls: [makeCrl({ issuer: seal.ca })] }, [{ cert: seal.ca, granted: [{ from: LONG_AGO }] }]);
   expectHas(res.props, STATUS_SEAL, "seal");
 
   const plain = makePki();
-  res = await barFor({ signer: plain.leaf, extraCerts: [plain.ca] }, [
+  res = await barFor({ signer: plain.leaf, extraCerts: [plain.ca], crls: [makeCrl({ issuer: plain.ca })] }, [
     { cert: plain.ca, granted: [{ from: LONG_AGO }] },
   ]);
   expectHas(res.props, STATUS_VALID, "trusted, not qualified");
@@ -449,7 +459,7 @@ async function testVerdict(): Promise<void> {
 async function testUi(): Promise<void> {
   const { ca, leaf } = makePki("esign");
   const pdf = tmpPath("sig-validation-ui.pdf");
-  writeSignedPdf(pdf, { signer: leaf, extraCerts: [ca], rect: [50, 50, 200, 100], leadingPage: true });
+  writeSignedPdf(pdf, { signer: leaf, extraCerts: [ca], crls: [makeCrl({ issuer: ca })], rect: [50, 50, 200, 100], leadingPage: true });
   const appdata = writeAppdata("sig-validation-ui", SETTINGS);
   writeEutlCache(appdata, [{ cert: ca, granted: [{ from: LONG_AGO }] }]);
   const unsigned = join(ROOT, "ext", "a-zlib", "zlib.3.pdf");

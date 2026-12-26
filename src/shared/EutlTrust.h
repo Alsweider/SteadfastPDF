@@ -21,7 +21,6 @@ struct EutlLookup {
 };
 
 bool EutlCertIsListed(const u8* der, int derLen);
-bool EutlNeedsUpdate();
 TempStr EutlCacheInfoTemp();
 // cancel: set from another thread to stop it, leaving the cache as it was
 bool EutlUpdate(Str* errOut, AtomicBool* cancel = nullptr);

@@ -105,7 +105,7 @@ export async function testit(): Promise<void> {
     8,
   );
   const stamp = (bytes: Buffer) =>
-    makeTimestampToken(tsa, [tsa, tsaCa], createHash("sha256").update(bytes).digest(), time);
+    makeTimestampToken(tsa, [tsa, tsaCa], createHash("sha256").update(bytes).digest(), time, [makeCrl({ issuer: tsaCa })]);
   const approve = (bytes: Buffer) => makePdfSignature(bytes, { signer: second, extraCerts: [ca], signingTime: time });
   const stamped = addSignature(withDss, [4], 8, 6, true, stamp);
   const renewDss = (crlBytes: Buffer) =>

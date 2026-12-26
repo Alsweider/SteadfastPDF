@@ -86,6 +86,9 @@ struct PropertiesDlg {
     float toolLineDy = 0;
 #if OS_WIN
     PdfSigCert* certs = nullptr;
+    EngineBase* signatureEngine = nullptr;
+    str::Builder fontsText;
+    bool fontsReady = false;
     DialogSelect certSelect;
 #endif
 };
@@ -97,6 +100,7 @@ struct PropertiesView {
 #if OS_WIN
     static void OnViewCert(PropertiesView* self, gp::Ctx* cx, const gp::ClickEvent*);
     static void OnUpdateEutl(PropertiesView* self, gp::Ctx* cx, const gp::ClickEvent*);
+    static void OnCheckCertStatus(PropertiesView* self, gp::Ctx* cx, const gp::ClickEvent*);
     static void OnCancelEutl(PropertiesView* self, gp::Ctx* cx, const gp::ClickEvent*);
 #endif
     static void OnClose(PropertiesView* self, gp::Ctx* cx, const gp::ClickEvent*);
@@ -104,29 +108,7 @@ struct PropertiesView {
 
 static gp::Entity<PropertiesView> gPropertiesView;
 
-#if OS_WIN
-void ViewCertDer(HWND parent, Str der) {
-    if (len(der) == 0) {
-        return;
-    }
-    PCCERT_CONTEXT cert =
-        CertCreateCertificateContext(X509_ASN_ENCODING | PKCS_7_ASN_ENCODING, (const BYTE*)der.s, (DWORD)len(der));
-    if (!cert) {
-        return;
-    }
-    using Fn = BOOL(WINAPI*)(DWORD, const void*, HWND, LPCWSTR, DWORD, void*);
-    HMODULE dll = SafeLoadLibrary(StrL("cryptui.dll"));
-    Fn view = dll ? (Fn)GetProcAddress(dll, "CryptUIDlgViewContext") : nullptr;
-    if (view) {
-        view(CERT_STORE_CERTIFICATE_CONTEXT, cert, parent, L"Certificate", 0, nullptr);
-    }
-    if (dll) {
-        FreeLibrary(dll);
-    }
-    CertFreeCertificateContext(cert);
-}
 
-#endif
 
 // --- the dialog -------------------------------------------------------------
 
@@ -158,12 +140,17 @@ TempStr PropertiesDialogButtonsTemp(int* exitCodeOut) {
     str::Builder out;
     out.Append(fmt("copy=1 viewCert=%d updateEutl=%d", viewCert, updateEutl));
 #if OS_WIN
+    out.Append(fmt(" checkCertStatus=%d checkCertEnabled=%d", updateEutl,
+                   updateEutl && !gProps.eutlJob && SignatureNetworkAllowed() ? 1 : 0));
     if (updateEutl) {
         // the label last: it has spaces
         bool cancelShown = gProps.eutlJob && !EutlUpdateIsCanceled(gProps.eutlJob);
-        out.Append(fmt(" eutlEnabled=%d eutlCancel=%d eutlLabel=%s", gProps.eutlJob ? 0 : 1, cancelShown ? 1 : 0,
-                       EutlUpdateButtonLabelTemp(gProps.eutlJob)));
+        out.Append(fmt(" eutlEnabled=%d eutlCancel=%d eutlLabel=%s",
+                       !gProps.eutlJob && SignatureNetworkAllowed() ? 1 : 0, cancelShown ? 1 : 0,
+                       EutlUpdateButtonLabelTemp(gProps.eutlJob && gProps.eutlJob->update ? gProps.eutlJob : nullptr)));
     }
+#else
+    out.Append(StrL(" checkCertStatus=0 checkCertEnabled=0"));
 #endif
     return ToStrTemp(out);
 }
@@ -171,12 +158,13 @@ TempStr PropertiesDialogButtonsTemp(int* exitCodeOut) {
 #if OS_WIN
 static void StartEutlUpdate();
 static void CancelEutlUpdate();
+static void StartCertificateStatusCheck(HWND parent);
 #endif
 
 TempStr PropertiesDialogClickUpdateEutlTemp(int* exitCodeOut) {
 #if OS_WIN
     if (gProps.visible && gProps.certs) {
-        if (gProps.eutlJob) {
+        if (gProps.eutlJob || !SignatureNetworkAllowed()) {
             *exitCodeOut = 1;
             return str::DupTemp(StrL("disabled"));
         }
@@ -188,6 +176,25 @@ TempStr PropertiesDialogClickUpdateEutlTemp(int* exitCodeOut) {
 #endif
     *exitCodeOut = 2;
     return str::DupTemp(StrL("NOTREADY no-update-eutl-button"));
+}
+
+TempStr PropertiesDialogClickCheckCertStatusTemp(int* exitCodeOut) {
+#if OS_WIN
+    if (gProps.visible && gProps.certs && !gProps.eutlJob && SignatureNetworkAllowed()) {
+        uitask::Post(MkFunc0Void([] {
+            if (gProps.visible && gProps.certs && IsMainWindowValid(gProps.win)) {
+                gp::Window* host = gProps.tw ? ToolWindowGpui(gProps.tw) : gProps.win->gpuiWin;
+                if (host) {
+                    StartCertificateStatusCheck((HWND)gp::PlatWindowHandle(host));
+                }
+            }
+        }), "TestCheckCertStatus");
+        *exitCodeOut = 0;
+        return str::DupTemp(StrL("clicked"));
+    }
+#endif
+    *exitCodeOut = 1;
+    return str::DupTemp(StrL("disabled"));
 }
 
 TempStr PropertiesDialogClickCancelEutlTemp(int* exitCodeOut) {
@@ -248,9 +255,16 @@ void DeletePropertiesWindow(MainWindow* win) {
     gProps.textEdit = nullptr;
     gProps.propsText.Reset();
 #if OS_WIN
+    EutlUpdateCancel(gProps.eutlJob);
     gProps.certSelect.Free();
     FreePdfSigCerts(gProps.certs);
     gProps.certs = nullptr;
+    if (gProps.signatureEngine) {
+        gProps.signatureEngine->Release();
+        gProps.signatureEngine = nullptr;
+    }
+    gProps.fontsText.Reset();
+    gProps.fontsReady = false;
 #endif
     AppShellInvalidate(owner);
 }
@@ -281,34 +295,49 @@ void OnEutlUpdateProgress() {
 }
 
 void OnEutlUpdateDone(EutlUpdateJob* job) {
-    if (job->silent) {
-        // reopening Properties shows what the new list says
-        str::Free(job->msg);
-        delete job;
-        return;
+    if (job->refreshed) {
+        RefreshSignatureStatuses(job->engine);
+        if (gProps.visible && IsMainWindowValid(gProps.win) && gProps.win->AsFixed() &&
+            gProps.win->AsFixed()->GetEngine() == gProps.signatureEngine &&
+            (!job->engine || job->engine == gProps.signatureEngine)) {
+            gProps.propsText.Reset();
+            GetPropsText(gProps.win->ctrl, gProps.propsText);
+            AppendCertsText(gProps.propsText, gProps.certs);
+            AlignPropertiesText(gProps.propsText);
+            EndWithSingleNewline(gProps.propsText);
+            if (gProps.fontsReady) {
+                gProps.propsText.Append(ToStr(gProps.fontsText));
+            } else {
+                gProps.propsText.Append(StrL("\n"));
+                gProps.propsText.Append(Tr("Getting font information..."));
+            }
+            gp::InputSetValue(gProps.textEdit, ToGpui(ToStr(gProps.propsText)));
+            gProps.remeasure = true;
+            AppShellInvalidate(gProps.win);
+        }
     }
-    // only the one the button started: a silent one finishing first mustn't
-    // turn the button back on while that is still downloading
     if (gProps.eutlJob == job) {
         gProps.eutlJob = nullptr;
     }
-    // canceled: the user knows, and the list stays as it was
-    if (EutlUpdateIsCanceled(job)) {
-        AppShellInvalidate(job->win);
-    } else if (IsMainWindowValidAndNotClosing(job->win)) {
-        if (job->ok) {
-            ShowTemporaryNotification(job->win, job->msg, kNotif5SecsTimeOut);
-        } else {
-            ShowWarningNotification(job->win, job->msg, kNotif5SecsTimeOut);
+    if (IsMainWindowValidAndNotClosing(job->win)) {
+        if (job->update && !EutlUpdateIsCanceled(job)) {
+            if (job->ok) {
+                ShowTemporaryNotification(job->win, job->msg, kNotif5SecsTimeOut);
+            } else {
+                ShowWarningNotification(job->win, job->msg, kNotif5SecsTimeOut);
+            }
         }
         AppShellInvalidate(job->win);
+    }
+    if (job->engine) {
+        job->engine->Release();
     }
     str::Free(job->msg);
     delete job;
 }
 
 static void StartEutlUpdate() {
-    if (gProps.eutlJob) {
+    if (gProps.eutlJob || !SignatureNetworkAllowed()) {
         return;
     }
     auto* job = new EutlUpdateJob;
@@ -327,6 +356,31 @@ void PropertiesView::OnUpdateEutl(PropertiesView*, gp::Ctx* cx, const gp::ClickE
     gp::Notify(cx);
 }
 
+static void StartCertificateStatusCheck(HWND parent) {
+    if (gProps.eutlJob || !gProps.signatureEngine || !gProps.visible) {
+        return;
+    }
+    EngineBase* engine = gProps.signatureEngine;
+    int showNo = gProps.showNo;
+    engine->AddRef();
+    if (!ConfirmCertificateStatusOnline(parent) || !gProps.visible || gProps.showNo != showNo ||
+        gProps.signatureEngine != engine || gProps.eutlJob || !SignatureNetworkAllowed()) {
+        engine->Release();
+        return;
+    }
+    auto* job = new EutlUpdateJob;
+    job->win = gProps.win;
+    job->update = false;
+    job->engine = engine;
+    gProps.eutlJob = job;
+    RunAsync(MkFunc0<EutlUpdateJob>(EutlUpdateThread, job), StrL("SigOnlineCheck"));
+    AppShellInvalidate(gProps.win);
+}
+
+void PropertiesView::OnCheckCertStatus(PropertiesView*, gp::Ctx* cx, const gp::ClickEvent*) {
+    StartCertificateStatusCheck((HWND)gp::PlatWindowHandle(cx->win));
+}
+
 void PropertiesView::OnCancelEutl(PropertiesView*, gp::Ctx* cx, const gp::ClickEvent*) {
     CancelEutlUpdate();
     gp::Notify(cx);
@@ -335,8 +389,13 @@ void PropertiesView::OnCancelEutl(PropertiesView*, gp::Ctx* cx, const gp::ClickE
 // orig's VirtLink next to Update EU Trusted List, while the update it started runs
 static void AddEutlButtons(gp::Ctx* cx, gp::El* row, float fontPx) {
     EutlUpdateJob* job = gProps.eutlJob;
-    row->Child(DlgGhostButton(cx, GStrL("props-update-eutl"), EutlUpdateButtonLabelTemp(job),
-                              gp::ListenTo(gPropertiesView, &PropertiesView::OnUpdateEutl), job != nullptr, fontPx));
+    bool disabled = job || !SignatureNetworkAllowed();
+    row->Child(DlgGhostButton(cx, GStrL("props-update-eutl"),
+                              EutlUpdateButtonLabelTemp(job && job->update ? job : nullptr),
+                              gp::ListenTo(gPropertiesView, &PropertiesView::OnUpdateEutl), disabled, fontPx));
+    row->Child(DlgGhostButton(cx, GStrL("props-check-cert-status"),
+                              job && !job->update ? Tr("Updating...") : Tr("Check Certificate Status Online..."),
+                              gp::ListenTo(gPropertiesView, &PropertiesView::OnCheckCertStatus), disabled, fontPx));
     if (job && !EutlUpdateIsCanceled(job)) {
         row->Child(gp::TextEl(cx->a, ToGpui(Tr("Cancel")))
                        ->Font(fontPx)
@@ -368,6 +427,11 @@ void OnGetFontsFinished(GetFontsResult* result) {
         // fontsText starts with "\n" to separate it with a single empty line
         EndWithSingleNewline(gProps.propsText);
         gProps.propsText.Append(ToStr(result->fontsText));
+#if OS_WIN
+        gProps.fontsText.Reset();
+        gProps.fontsText.Append(ToStr(result->fontsText));
+        gProps.fontsReady = true;
+#endif
         gp::InputSetValue(gProps.textEdit, ToGpui(ToStr(gProps.propsText)));
         gProps.remeasure = true;
         PropsToolSizeToContent();
@@ -398,15 +462,9 @@ void ShowProperties(MainWindow* win, DocController* ctrl) {
     if (EngineMupdfIsPdf(engine)) {
         EutlRegisterLookup();
         gProps.certs = EngineMupdfGetSignatureCerts(engine);
-        if (gProps.certs && !gForTesting && HasPermission(Perm::InternetAccess)) {
-            auto* eutlJob = new EutlUpdateJob;
-            eutlJob->silent = true;
-            eutlJob->update = EutlNeedsUpdate();
-            eutlJob->engine = engine;
-            engine->AddRef();
-            RunAsync(MkFunc0<EutlUpdateJob>(EutlUpdateThread, eutlJob), StrL("SigOnlineChecks"));
-        }
         if (gProps.certs) {
+            gProps.signatureEngine = engine;
+            engine->AddRef();
             StrVec labels;
             for (PdfSigCert* cert = gProps.certs; cert; cert = cert->next) {
                 labels.Append(cert->label);
@@ -612,7 +670,8 @@ static Size PropsToolWindowSize(MainWindow* win) {
     if (gProps.certs) {
         // and room for the Cancel link that shows while it updates
         footerDx +=
-            btnDx(Tr("View Certificate...")) + btnDx(Tr("Update EU Trusted List")) + btnDx(Tr("Cancel")) + (3 * gap);
+            btnDx(Tr("View Certificate...")) + btnDx(Tr("Update EU Trusted List")) +
+            btnDx(Tr("Check Certificate Status Online...")) + btnDx(Tr("Cancel")) + (4 * gap);
     }
 #endif
 

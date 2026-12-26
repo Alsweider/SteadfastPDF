@@ -2955,8 +2955,11 @@ static int CmdVerify(CliCtx& cx) {
     DeleteVecMembers(checks);
     bool ok = n > 0 && allValid;
     if (cx.json) {
-        Out(fmt("{\"count\":%d,\"valid\":%s,\"signatures\":[%s]}\n", n, ok ? StrL("true") : StrL("false"), ToStr(out)));
+        Out(fmt("{\"count\":%d,\"valid\":%s,\"revocationChecked\":false,\"signatures\":[%s]}\n", n, ok ? StrL("true") : StrL("false"), ToStr(out)));
     } else {
+        if (n > 0) {
+            out.Append(StrL("Certificate revocation was not checked.\n"));
+        }
         Out(n > 0 ? ToStrTemp(out) : str::DupTemp(StrL("no signatures\n")));
     }
     return ok ? kCliOk : kCliFailed;
@@ -3013,7 +3016,8 @@ Page ranges: `1-3,7,10-N` (N is the last page). Page numbers are 1-based.
 - `encrypt <file.pdf> -o locked.pdf --new-password-env NAME`
 - `sign <file.pdf> --key me.pfx --key-password-env NAME [--pages 2 --rect x,y,w,h] -o signed.pdf`
 - `verify <file.pdf>`: each signature valid, untrusted (intact, signer not
-  trusted here) or invalid; exit 0 only if all are valid
+  trusted here) or invalid; checks integrity and local certificate trust only,
+  not revocation; exit 0 only if all pass those limited checks
 - `decrypt <file.pdf> -o open.pdf --password-env NAME`
 - `watermark <file.pdf> DRAFT -o out.pdf [--opacity 0.25] [--color #808080]`
 - `number <file.pdf> -o out.pdf [--format "Page {n} of {total}"] [--position bottom-center]`
@@ -3164,7 +3168,7 @@ static const CliCmd gCmds[] = {
      CmdSign},
     {"verify", "<file.pdf>",
      "the signatures and whether each holds: valid, untrusted (intact, signer not trusted) or invalid; exit 0 "
-     "only if all are valid",
+     "only if all pass the integrity and local trust checks; revocation is not checked",
      "", "verify signed.pdf\nverify contract.pdf --json", CmdVerify},
     {"agent-skill", "[--install claude|codex|agents|<dir>]",
      "the SKILL.md that tells an AI agent when and how to use these commands",

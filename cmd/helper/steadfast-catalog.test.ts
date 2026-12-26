@@ -232,3 +232,17 @@ test("optional font actions are translated in all offline locales", async () => 
   }
   expect(entries.get("Source Han Serif: Download...")?.get("de")).toBe("Source Han Serif: Herunterladen...");
 });
+
+test("certificate status network consent is translated in all offline locales", async () => {
+  const { entries } = readCatalog(await Bun.file(new URL("../../translations/catalog.txt", import.meta.url)).text());
+  const label = "Check Certificate Status Online...";
+  const consent = "Check certificate status online? The certificate authorities named in this document may receive certificate identifiers and your IP address.";
+  for (const key of [label, consent]) {
+    expect(entries.get(key)?.size, key).toBe(72);
+  }
+  for (const [locale] of gLangs.filter(([code]) => code !== "en")) {
+    expect(entries.get(consent)?.get(locale)?.includes("IP"), locale).toBe(true);
+  }
+  expect(entries.get(label)?.get("de")).toBe("Zertifikatsstatus online prüfen...");
+  expect(entries.get(consent)?.get("de")).toContain("IP-Adresse");
+});

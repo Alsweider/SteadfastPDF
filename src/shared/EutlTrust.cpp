@@ -25,7 +25,6 @@ void SetEutlLookup(const EutlLookup* lookup);
 constexpr const char* kLotlUrl = "https://ec.europa.eu/tools/lotl/eu-lotl.xml";
 constexpr int kMaxTslLists = 64;
 constexpr int kMaxXmlBytes = 64 * 1024 * 1024;
-constexpr i64 kUpdateAfterSecs = 7 * 24 * 60 * 60;
 
 // ---- parsing the Trust Service Lists (ETSI TS 119 612) ---------------------
 
@@ -276,6 +275,9 @@ static bool IsCanceled(AtomicBool* cancel) {
 // Through a temp file, not HttpGet(): that stops at 1 MB and still says it
 // worked, and DE's list is 6.5 MB (#6670)
 static bool HttpGetBounded(Str url, str::Builder& out, AtomicBool* cancel) {
+    if (!HasPermission(Perm::InternetAccess) || !HasPermission(Perm::DiskAccess) || IsCanceled(cancel)) {
+        return false;
+    }
     TempStr tmpPath = GetTempFilePathTemp(StrL("eutl"));
     if (len(tmpPath) == 0) {
         return false;
@@ -458,28 +460,6 @@ bool EutlCertIsListed(const u8* der, int derLen) {
     return len(hex) > 0 && IsListedInFile(path, hex);
 }
 
-// downloads by itself, from the EU's server only, when a signature needs it
-bool EutlNeedsUpdate() {
-    if (!HasPermission(Perm::InternetAccess) || gForTesting) {
-        return false;
-    }
-    TempStr path = EutlCachePathTemp();
-    if (len(path) == 0 || !file::Exists(path)) {
-        return true;
-    }
-#if OS_WIN
-    FILETIME ft = file::GetModificationTime(path);
-    ULARGE_INTEGER u;
-    u.LowPart = ft.dwLowDateTime;
-    u.HighPart = ft.dwHighDateTime;
-    const u64 kEpochDiffSecs = 11644473600ULL;
-    i64 modified = (i64)(u.QuadPart / 10000000ULL - kEpochDiffSecs);
-    return time(nullptr) - modified > kUpdateAfterSecs;
-#else
-    return false;
-#endif
-}
-
 TempStr EutlCacheInfoTemp() {
     void* list = EutlListOpen();
     if (!list) {
@@ -491,8 +471,8 @@ TempStr EutlCacheInfoTemp() {
     return res;
 }
 
-// One update at a time: the dialog's button, opening Properties and checking a
-// tab's signatures can all ask together, and they write the same file. One that
+// One deliberate update at a time: different Properties windows may ask
+// together, and they write the same file. One that
 // waited behind an update that worked takes its result instead of downloading
 // again.
 static Mutex gUpdateMu;
@@ -529,6 +509,9 @@ static bool FailUpdate(Str* errOut, Str msg) {
 }
 
 bool EutlUpdate(Str* errOut, AtomicBool* cancel) {
+    if (!HasPermission(Perm::InternetAccess) || !HasPermission(Perm::DiskAccess)) {
+        return FailUpdate(errOut, StrL("network or disk access disabled"));
+    }
     int gen = AtomicIntGet(&gUpdateGen);
     // not a plain Lock(): one waiting behind another update can still be canceled
     while (!gUpdateMu.TryLock()) {

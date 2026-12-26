@@ -462,7 +462,10 @@ static pdf_signature_error verifier_check_certificate(fz_context* ctx, pdf_pkcs7
         }
     }
     if (trust) {
-        if (SecTrustEvaluateWithError(trust, NULL)) {
+        // Local document inspection must not retrieve issuer certificates or revocation data.
+        if (SecTrustSetNetworkFetchAllowed(trust, false) != errSecSuccess) {
+            res = PDF_SIGNATURE_ERROR_UNKNOWN;
+        } else if (SecTrustEvaluateWithError(trust, NULL)) {
             res = PDF_SIGNATURE_ERROR_OKAY;
         } else if (cert_is_self_signed(cert)) {
             res = PDF_SIGNATURE_ERROR_SELF_SIGNED;

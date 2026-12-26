@@ -220,6 +220,7 @@ struct WindowTab {
 #endif
     // what checking the signatures found; set by a background job. Owned
     PdfSigResult* signatures = nullptr;
+    u64 signatureCheckGeneration = 0;
     // whether to auto-reload the document when the tab is selected
     bool reloadOnFocus = false;
     // opened via CmdOpenFileNoHistory: do not write File History / Windows Recent

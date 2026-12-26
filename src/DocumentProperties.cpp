@@ -51,6 +51,7 @@ struct PropertiesWnd : WindowBase {
     VirtButton* btnCopyToClipboard = nullptr;
     VirtButton* btnViewCert = nullptr;
     VirtButton* btnUpdateEutl = nullptr;
+    VirtButton* btnCheckCertStatus = nullptr;
     // shown while the update the button started runs
     VirtLink* linkCancelEutl = nullptr;
     // the update the button started, until it's done
@@ -62,6 +63,7 @@ struct PropertiesWnd : WindowBase {
     str::Builder propsText;
     Point initialPos;
     PdfSigCert* certs = nullptr;
+    EngineBase* signatureEngine = nullptr;
     HWND parentHwnd = nullptr;
     // kept apart so a rebuilt text can put it back
     str::Builder fontsText;
@@ -75,6 +77,7 @@ struct PropertiesWnd : WindowBase {
     void CopyToClipboard(VirtMouseEvent* ev = nullptr);
     void ViewCertificate(VirtMouseEvent* ev = nullptr);
     void UpdateEutl(VirtMouseEvent* ev = nullptr);
+    void CheckCertStatus(VirtMouseEvent* ev = nullptr);
     void CancelEutl(VirtMouseEvent* ev = nullptr);
     void SyncEutlButton();
     void OnCommand(WindowBase::CommandEvent* ev);
@@ -110,6 +113,8 @@ TempStr PropertiesDialogButtonsTemp(int* exitCodeOut) {
     PropertiesWnd* w = gPropertiesWindows[0];
     out.Append(fmt("copy=%d viewCert=%d updateEutl=%d", w->btnCopyToClipboard ? 1 : 0, w->btnViewCert ? 1 : 0,
                    w->btnUpdateEutl ? 1 : 0));
+    out.Append(fmt(" checkCertStatus=%d checkCertEnabled=%d", w->btnCheckCertStatus ? 1 : 0,
+                   w->btnCheckCertStatus && w->btnCheckCertStatus->IsEnabled() ? 1 : 0));
     if (w->btnUpdateEutl) {
         // the label last: it has spaces
         bool cancelShown = w->linkCancelEutl && w->linkCancelEutl->IsVisible();
@@ -130,6 +135,23 @@ TempStr PropertiesDialogClickUpdateEutlTemp(int* exitCodeOut) {
         return str::DupTemp(StrL("disabled"));
     }
     w->btnUpdateEutl->Click();
+    *exitCodeOut = 0;
+    return str::DupTemp(StrL("clicked"));
+}
+
+TempStr PropertiesDialogClickCheckCertStatusTemp(int* exitCodeOut) {
+    PropertiesWnd* w = len(gPropertiesWindows) > 0 ? gPropertiesWindows[0] : nullptr;
+    if (!w || !w->btnCheckCertStatus || !w->btnCheckCertStatus->IsEnabled()) {
+        *exitCodeOut = 1;
+        return str::DupTemp(StrL("disabled"));
+    }
+    // Post so the harness can answer the actual modal dialog.
+    uitask::Post(MkFunc0Void([] {
+        PropertiesWnd* w = len(gPropertiesWindows) > 0 ? gPropertiesWindows[0] : nullptr;
+        if (w && w->btnCheckCertStatus && w->btnCheckCertStatus->IsEnabled()) {
+            w->btnCheckCertStatus->Click();
+        }
+    }), "TestCheckCertStatus");
     *exitCodeOut = 0;
     return str::DupTemp(StrL("clicked"));
 }
@@ -184,30 +206,12 @@ void PropertiesWnd::CopyToClipboard(VirtMouseEvent*) {
 }
 
 PropertiesWnd::~PropertiesWnd() {
+    EutlUpdateCancel(eutlJob);
     FreePdfSigCerts(certs);
     certs = nullptr;
-}
-
-// CryptUIDlgViewContext lives in cryptui.dll, loaded only when a certificate is viewed
-void ViewCertDer(HWND parent, Str der) {
-    if (len(der) == 0) {
-        return;
+    if (signatureEngine) {
+        signatureEngine->Release();
     }
-    PCCERT_CONTEXT cert =
-        CertCreateCertificateContext(X509_ASN_ENCODING | PKCS_7_ASN_ENCODING, (const BYTE*)der.s, (DWORD)len(der));
-    if (!cert) {
-        return;
-    }
-    using Fn = BOOL(WINAPI*)(DWORD, const void*, HWND, LPCWSTR, DWORD, void*);
-    HMODULE h = SafeLoadLibrary(StrL("cryptui.dll"));
-    Fn fn = h ? (Fn)GetProcAddress(h, "CryptUIDlgViewContext") : nullptr;
-    if (fn) {
-        fn(CERT_STORE_CERTIFICATE_CONTEXT, cert, parent, L"Certificate", 0, nullptr);
-    }
-    if (h) {
-        FreeLibrary(h);
-    }
-    CertFreeCertificateContext(cert);
 }
 
 void PropertiesWnd::ViewCertificate(VirtMouseEvent*) {
@@ -242,7 +246,7 @@ void PropertiesWnd::ViewCertificate(VirtMouseEvent*) {
 // the signatures' text depends on the list, the fonts part doesn't
 static void RebuildPropsText(PropertiesWnd* w) {
     MainWindow* win = FindMainWindowByHwnd(w->parentHwnd);
-    if (!win || !win->ctrl) {
+    if (!win || !win->ctrl || !win->AsFixed() || win->AsFixed()->GetEngine() != w->signatureEngine) {
         return;
     }
     str::Builder text;
@@ -264,8 +268,13 @@ void PropertiesWnd::SyncEutlButton() {
     if (!btnUpdateEutl) {
         return;
     }
-    btnUpdateEutl->SetText(EutlUpdateButtonLabelTemp(eutlJob));
-    SetDlgButtonEnabled(btnUpdateEutl, DlgButtonStyle::Ghost, !eutlJob);
+    btnUpdateEutl->SetText(EutlUpdateButtonLabelTemp(eutlJob && eutlJob->update ? eutlJob : nullptr));
+    SetDlgButtonEnabled(btnUpdateEutl, DlgButtonStyle::Ghost, !eutlJob && SignatureNetworkAllowed());
+    if (btnCheckCertStatus) {
+        btnCheckCertStatus->SetText(eutlJob && !eutlJob->update ? Tr("Updating...")
+                                                            : Tr("Check Certificate Status Online..."));
+        SetDlgButtonEnabled(btnCheckCertStatus, DlgButtonStyle::Ghost, !eutlJob && SignatureNetworkAllowed());
+    }
     if (linkCancelEutl) {
         // Hidden keeps its room, so the row doesn't shift when it shows
         bool show = eutlJob && !EutlUpdateIsCanceled(eutlJob);
@@ -285,8 +294,9 @@ void OnEutlUpdateProgress() {
 
 void OnEutlUpdateDone(EutlUpdateJob* job) {
     if (job->refreshed) {
+        RefreshSignatureStatuses(job->engine);
         for (PropertiesWnd* w : gPropertiesWindows) {
-            if (w->certs) {
+            if (w->certs && (!job->engine || w->signatureEngine == job->engine)) {
                 RebuildPropsText(w);
             }
         }
@@ -298,16 +308,19 @@ void OnEutlUpdateDone(EutlUpdateJob* job) {
         }
     }
     // canceled: the user knows, and the list stays as it was
-    if (!job->silent && !EutlUpdateIsCanceled(job) && job->hwnd && IsWindow(job->hwnd)) {
+    if (job->update && !EutlUpdateIsCanceled(job) && job->hwnd && IsWindow(job->hwnd)) {
         MessageBoxW(job->hwnd, CWStrTemp(job->msg), L"EU Trusted List",
                     MB_OK | (job->ok ? MB_ICONINFORMATION : MB_ICONWARNING));
+    }
+    if (job->engine) {
+        job->engine->Release();
     }
     str::Free(job->msg);
     delete job;
 }
 
 void PropertiesWnd::UpdateEutl(VirtMouseEvent*) {
-    if (eutlJob) {
+    if (eutlJob || !SignatureNetworkAllowed()) {
         return;
     }
     auto* job = new EutlUpdateJob;
@@ -316,6 +329,28 @@ void PropertiesWnd::UpdateEutl(VirtMouseEvent*) {
     SyncEutlButton();
     auto fn = MkFunc0<EutlUpdateJob>(EutlUpdateThread, job);
     RunAsync(fn, StrL("EutlUpdate"));
+}
+
+void PropertiesWnd::CheckCertStatus(VirtMouseEvent*) {
+    if (eutlJob || !signatureEngine) {
+        return;
+    }
+    HWND parent = hwnd;
+    EngineBase* engine = signatureEngine;
+    engine->AddRef();
+    // The modal dialog processes messages, including document/window closure.
+    if (!ConfirmCertificateStatusOnline(parent) || FindPropertyWindowByHwnd(parent) != this ||
+        signatureEngine != engine || eutlJob || !SignatureNetworkAllowed()) {
+        engine->Release();
+        return;
+    }
+    auto* job = new EutlUpdateJob;
+    job->hwnd = parent;
+    job->update = false;
+    job->engine = engine;
+    eutlJob = job;
+    SyncEutlButton();
+    RunAsync(MkFunc0<EutlUpdateJob>(EutlUpdateThread, job), StrL("SigOnlineCheck"));
 }
 
 // the job finishes on its own: OnEutlUpdateDone() puts the button back
@@ -511,6 +546,12 @@ bool PropertiesWnd::Create(HWND parent) {
             btnUpdateEutl = NewDlgButton(hwnd, Tr("Update EU Trusted List"), fontText, DlgButtonStyle::Ghost, false);
             btnUpdateEutl->onClick = MkMethod1<PropertiesWnd, VirtMouseEvent*, &PropertiesWnd::UpdateEutl>(this);
             footer->AddChild(btnUpdateEutl);
+            btnCheckCertStatus = NewDlgButton(hwnd, Tr("Check Certificate Status Online..."), fontText,
+                                               DlgButtonStyle::Ghost, false);
+            btnCheckCertStatus->onClick = MkMethod1<PropertiesWnd, VirtMouseEvent*, &PropertiesWnd::CheckCertStatus>(this);
+            footer->AddChild(btnCheckCertStatus);
+            SetDlgButtonEnabled(btnUpdateEutl, DlgButtonStyle::Ghost, SignatureNetworkAllowed());
+            SetDlgButtonEnabled(btnCheckCertStatus, DlgButtonStyle::Ghost, SignatureNetworkAllowed());
             linkCancelEutl = new VirtLink(Tr("Cancel"), fontText);
             linkCancelEutl->withUnderline = true;
             linkCancelEutl->onClick = MkMethod1<PropertiesWnd, VirtMouseEvent*, &PropertiesWnd::CancelEutl>(this);
@@ -571,15 +612,10 @@ void ShowProperties(HWND parent, DocController* ctrl) {
     if (EngineMupdfIsPdf(engine)) {
         EutlRegisterLookup();
         wnd->certs = EngineMupdfGetSignatureCerts(engine);
-    }
-    if (wnd->certs && !gForTesting && HasPermission(Perm::InternetAccess)) {
-        // both only refresh what the text says: it's there already
-        auto* job = new EutlUpdateJob;
-        job->silent = true;
-        job->update = EutlNeedsUpdate();
-        job->engine = engine;
-        engine->AddRef();
-        RunAsync(MkFunc0<EutlUpdateJob>(EutlUpdateThread, job), StrL("SigOnlineChecks"));
+        if (wnd->certs) {
+            wnd->signatureEngine = engine;
+            engine->AddRef();
+        }
     }
     GetPropsText(ctrl, wnd->propsText);
     AppendCertsText(wnd->propsText, wnd->certs);

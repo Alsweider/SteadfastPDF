@@ -404,7 +404,7 @@ struct PdfSigResult {
 #if OS_WIN
 struct EutlLookup;
 void SetEutlLookup(const EutlLookup* lookup);
-void EngineMupdfFetchRevocation(EngineBase* engine);
+void EngineMupdfFetchRevocation(EngineBase* engine, AtomicBool* cancel = nullptr);
 PdfSigResult* EngineMupdfCheckSignatures(EngineBase* engine, const Vec<Str>* trustedCerts = nullptr);
 struct PdfSigCert {
     PdfSigCert* next = nullptr;
