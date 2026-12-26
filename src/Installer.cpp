@@ -1709,7 +1709,7 @@ static LRESULT CALLBACK WndProcInstallerFrame(HWND hwnd, UINT msg, WPARAM wp, LP
     switch (msg) {
         case WM_CTLCOLORSTATIC: {
             if (gWnd->hbrBackground == nullptr) {
-                gWnd->hbrBackground = CreateSolidBrush(MkRgb(0xff, 0xf2, 0));
+                gWnd->hbrBackground = CreateSolidBrush(kInstallerWinBgColor);
             }
             HDC hdc = (HDC)wp;
             SetTextColor(hdc, kColBlack);
@@ -1718,6 +1718,7 @@ static LRESULT CALLBACK WndProcInstallerFrame(HWND hwnd, UINT msg, WPARAM wp, LP
         }
 
         case WM_DESTROY:
+            ResetInstallerBridge();
             gWnd->staticInstDir = nullptr;
             gWnd->optionsBox = nullptr;
             gWnd->optionsBtnSlot = nullptr;

@@ -7,7 +7,7 @@
 #include "base/AutoWin.h"
 #include "base/File.h"
 #include "base/Win.h"
-#include "base/FrameTimeoutCalculator.h"
+#include "base/Timer.h"
 
 #include "Translations.h"
 
@@ -28,42 +28,26 @@
 
 #include "Installer.h"
 #include "InstallerUtil.h"
+#include "BridgeAnimation.h"
 
 // set to true to enable shadow effect
-constexpr bool kDrawTextShadow = true;
 constexpr bool kDrawMsgTextShadow = false;
 
-constexpr Color kInstallerWinBgColor = MkRgb(0xff, 0xf2, 0); // yellow
-
 using Gdiplus::Bitmap;
-using Gdiplus::CompositingQualityHighQuality;
 using Gdiplus::Font;
 using Gdiplus::FontStyleRegular;
 using Gdiplus::Graphics;
 using Gdiplus::Image;
-using Gdiplus::MatrixOrderAppend;
-using Gdiplus::SmoothingModeAntiAlias;
 using Gdiplus::SolidBrush;
 using Gdiplus::StringAlignmentCenter;
 using Gdiplus::StringFormat;
 using Gdiplus::StringFormatFlagsDirectionRightToLeft;
 using Gdiplus::UnitPixel;
 
-Gdiplus::Color gCol1(196, 64, 50);
-Gdiplus::Color gCol1Shadow(134, 48, 39);
-Gdiplus::Color gCol2(227, 107, 35);
-Gdiplus::Color gCol2Shadow(155, 77, 31);
-Gdiplus::Color gCol3(93, 160, 40);
-Gdiplus::Color gCol3Shadow(51, 87, 39);
-Gdiplus::Color gCol4(69, 132, 190);
-Gdiplus::Color gCol4Shadow(47, 89, 127);
-Gdiplus::Color gCol5(112, 115, 207);
-Gdiplus::Color gCol5Shadow(66, 71, 118);
-
-Gdiplus::Color kColorMsgWelcome(gCol5);
-Gdiplus::Color kColorMsgOk(gCol5);
-Gdiplus::Color kColorMsgInstallation(gCol5);
-Gdiplus::Color kColorMsgFailed(gCol1);
+Gdiplus::Color kColorMsgWelcome(51, 65, 77);
+Gdiplus::Color kColorMsgOk(42, 87, 67);
+Gdiplus::Color kColorMsgInstallation(51, 65, 77);
+Gdiplus::Color kColorMsgFailed(155, 54, 41);
 
 HWND gHwndFrame = nullptr;
 int gBottomPartDy = 0;
@@ -358,140 +342,31 @@ void ProcessesUsingInstallation(StrVec& names) {
 
 // clang-format on
 
-static void InvalidateFrame() {
-    HwndRepaintNow(gHwndFrame);
-}
-
 // shows a changed message before a long operation blocks the message loop
 void InstallerRepaintNow() {
     HwndRepaintNow(gHwndFrame);
 }
 
-// This display is inspired by http://letteringjs.com/
-typedef struct {
-    // part that doesn't change
-    char c;
-    Gdiplus::Color col, colShadow;
-    float rotation;
-    float dyOff; // displacement
+static BridgeAnimation gInstallerBridge;
 
-    // part calculated during layout
-    float dx, dy;
-    float x;
-} LetterInfo;
+void ResetInstallerBridge() {
+    gInstallerBridge.Reset();
+}
 
-// clang-format off
-static LetterInfo gLetters[] = {
-    {'S', gCol1, gCol1Shadow, -3.f, 0, 0, 0},
-    {'T', gCol2, gCol2Shadow, 0.f, 0, 0, 0},
-    {'E', gCol3, gCol3Shadow, 2.f, -2.f, 0, 0},
-    {'A', gCol4, gCol4Shadow, 0.f, -2.4f, 0, 0},
-    {'D', gCol5, gCol5Shadow, 0.f, 0, 0, 0},
-    {'F', gCol5, gCol5Shadow, 2.3f, -1.4f, 0, 0},
-    {'A', gCol4, gCol4Shadow, 0.f, 0, 0, 0},
-    {'S', gCol3, gCol3Shadow, 0.f, -2.3f, 0, 0},
-    {'T', gCol2, gCol2Shadow, 0.f, 3.f, 0, 0}
-};
-// clang-format on
-
-constexpr int kSteadfastLettersCount = dimofi(gLetters);
-
-static void SetLettersSteadfastUpTo(size_t n) {
-    Str s = StrL("STEADFAST");
-    for (size_t i = 0; i < kSteadfastLettersCount; i++) {
-        char c = ' ';
-        if (i < n) {
-            c = s.s[i];
-        }
-        gLetters[i].c = c;
+void AnimStep() {
+    if (gHwndFrame && gInstallerBridge.Due()) {
+        InvalidateRect(gHwndFrame, nullptr, FALSE);
     }
 }
 
-static void SetLettersSteadfast() {
-    SetLettersSteadfastUpTo(kSteadfastLettersCount);
-}
-
-// an animation that reveals letters one by one
-
-static FrameTimeoutCalculator* gRevealingLettersAnim = nullptr;
-
-static int gRevealingLettersAnimLettersToShow;
-
-static void RevealingLettersAnimStart() {
-    int framesPerSec = (int)(double(kSteadfastLettersCount) / kRevealingAnimDur);
-    gRevealingLettersAnim = new FrameTimeoutCalculator(framesPerSec);
-    gRevealingLettersAnimLettersToShow = 0;
-    SetLettersSteadfastUpTo(0);
-}
-
-static void RevealingLettersAnimStop() {
-    delete gRevealingLettersAnim;
-    gRevealingLettersAnim = nullptr;
-    SetLettersSteadfast();
-    InvalidateFrame();
-}
-
-bool IsRevealingLettersAnimRunning() {
-    return gRevealingLettersAnim != nullptr;
-}
-
-void RevealingLettersAnim() {
-    if (gRevealingLettersAnim->ElapsedTotal() > kRevealingAnimDur) {
-        RevealingLettersAnimStop();
-        return;
-    }
-    DWORD timeOut = gRevealingLettersAnim->GetTimeoutInMilliseconds();
-    if (timeOut != 0) {
-        return;
-    }
-    SetLettersSteadfastUpTo(++gRevealingLettersAnimLettersToShow);
-    gRevealingLettersAnim->Step();
-    InvalidateFrame();
-}
-
-// GDI+ Font(name, emSize) defaults to UnitPoint and converts with the Graphics
-// DPI. The installer window is already DpiScale'd; on Windows 7 GDI+ may still
-// use the real screen DPI while the process is 96-DPI virtualized, so the logo
-// is scaled twice (issue #6025). Draw in pixels at our layout DPI.
-static float ImpactPx(int sizePt) {
+static float MessagePx(int sizePt) {
     return (float)DpiGet() * (float)sizePt / 72.f;
-}
-
-static void CalcLettersLayout(Graphics& g, Font* f, int dx) {
-    static int laidOutDx = 0;
-    if (laidOutDx == dx) {
-        return;
-    }
-    laidOutDx = dx;
-
-    StringFormat sfmt;
-    const float letterSpacing = -(float)DpiScale(12);
-    float totalDx = -letterSpacing; // counter last iteration of the loop
-    WCHAR s[2]{};
-    Gdiplus::PointF origin(0.f, 0.f);
-    Gdiplus::RectF bbox;
-    for (LetterInfo& li : gLetters) {
-        s[0] = li.c;
-        g.MeasureString(s, 1, f, origin, &sfmt, &bbox);
-        li.dx = bbox.Width;
-        li.dy = bbox.Height;
-        totalDx += li.dx;
-        totalDx += letterSpacing;
-    }
-
-    float x = ((float)dx - totalDx) / 2.f;
-    for (LetterInfo& li : gLetters) {
-        li.x = x;
-        x += li.dx;
-        x += letterSpacing;
-    }
-    RevealingLettersAnimStart();
 }
 
 static float DrawMessage(Graphics& g, Str msg, float y, float dx, Gdiplus::Color color) {
     WCHAR* s = CWStrTemp(msg);
 
-    Font f(L"Impact", ImpactPx(16), FontStyleRegular, UnitPixel);
+    Font f(L"Segoe UI", MessagePx(13), FontStyleRegular, UnitPixel);
     Gdiplus::RectF maxbox(0, y, dx, 0);
     Gdiplus::RectF bbox;
     g.MeasureString(s, -1, &f, maxbox, &bbox);
@@ -518,70 +393,33 @@ static float DrawMessage(Graphics& g, Str msg, float y, float dx, Gdiplus::Color
     return bbox.Height;
 }
 
-static void DrawSteadfastLetters(Graphics& g, Font* f, Font* fVer, float y) {
-    WCHAR s[2]{};
-    for (const LetterInfo& li : gLetters) {
-        s[0] = li.c;
-        if (s[0] == ' ') {
-            return;
-        }
-
-        g.RotateTransform(li.rotation, MatrixOrderAppend);
-        float dyOff = li.dyOff * (float)DpiGet() / 96.f;
-        if (kDrawTextShadow) {
-            // draw shadow first
-            SolidBrush b2(li.colShadow);
-            Gdiplus::PointF o2(li.x - (float)DpiScale(3), y + (float)DpiScale(4) + dyOff);
-            g.DrawString(s, 1, f, o2, &b2);
-        }
-
-        SolidBrush b1(li.col);
-        Gdiplus::PointF o1(li.x, y + dyOff);
-        g.DrawString(s, 1, f, o1, &b1);
-        g.RotateTransform(li.rotation, MatrixOrderAppend);
-        g.ResetTransform();
-    }
-
-    // draw version number
-    float x = gLetters[dimof(gLetters) - 1].x;
-    g.TranslateTransform(x, y);
-    g.RotateTransform(45.f);
-    float x2 = (float)DpiScale(15);
-    float y2 = -(float)DpiScale(34);
-
-    const WCHAR* ver_s = L"v" CURR_VERSION_STR;
-    if (kDrawTextShadow) {
-        SolidBrush b1(Gdiplus::Color(0, 0, 0));
-        g.DrawString(ver_s, -1, fVer, Gdiplus::PointF(x2 - (float)DpiScale(2), y2 - (float)DpiScale(1)), &b1);
-    }
-    SolidBrush b2(Gdiplus::Color(0xff, 0xff, 0xff));
-    g.DrawString(ver_s, -1, fVer, Gdiplus::PointF(x2, y2), &b2);
-    g.ResetTransform();
-}
-
 static void DrawFrame2(Graphics& g, Rect r, bool skipMessage) {
-    g.SetCompositingQuality(CompositingQualityHighQuality);
-    g.SetSmoothingMode(SmoothingModeAntiAlias);
-    g.SetPageUnit(Gdiplus::UnitPixel);
+    g.SetPageUnit(UnitPixel);
+    Gdiplus::Color bg;
+    bg.SetFromCOLORREF(kInstallerWinBgColor);
+    g.Clear(bg);
 
-    Font f(L"Impact", ImpactPx(40), FontStyleRegular, UnitPixel);
-    CalcLettersLayout(g, &f, r.dx);
-
-    Gdiplus::Color bgCol;
-    bgCol.SetFromCOLORREF(kInstallerWinBgColor);
-    SolidBrush bgBrush(bgCol);
-    Gdiplus::Rect r2(ToGdipRect(r));
-    r2.Inflate(1, 1);
-    g.FillRectangle(&bgBrush, r2);
-
-    Font f2(L"Impact", ImpactPx(16), FontStyleRegular, UnitPixel);
-    DrawSteadfastLetters(g, &f, &f2, (float)DpiScale(18));
+    int dx = std::min(DpiScale(360), r.dx);
+    int dy = dx * 4 / 9;
+    int y = DpiScale(10);
+    gInstallerBridge.Update(dx, false);
+    auto& a = gInstallerBridge;
+    if (a.pixels) {
+        Bitmap bridge(a.width, a.height, a.width * 4, PixelFormat32bppPARGB, (BYTE*)a.pixels);
+        g.DrawImage(&bridge, (r.dx - dx) / 2, y, dx, dy);
+    }
+    y += dy + DpiScale(4);
+    Font version(L"Segoe UI", MessagePx(10), FontStyleRegular, UnitPixel);
+    SolidBrush muted(Gdiplus::Color(90, 75, 65));
+    StringFormat format;
+    format.SetAlignment(StringAlignmentCenter);
+    g.DrawString(L"v" CURR_VERSION_STR, -1, &version, Gdiplus::PointF(r.dx * 0.5f, (float)y), &format, &muted);
 
     if (skipMessage) {
         return;
     }
 
-    float msgY = (float)(r.dy / 2);
+    float msgY = (float)(y + DpiScale(36));
     if (gMsg) {
         msgY += DrawMessage(g, gMsg, msgY, (float)r.dx, gMsgColor) + (float)DpiScale(5);
     }

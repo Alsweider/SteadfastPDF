@@ -8,7 +8,7 @@
 // copying ourselves plus the registry work. The window is gpui
 // (Installer.cpp / Uninstaller.cpp), everything here is Windows-only.
 
-constexpr int kInstallerWinDy = 340;
+constexpr int kInstallerWinDy = 400;
 
 // DWORD 0|1 in the uninstall key: whether the install created a desktop shortcut
 #define kRegDesktopShortcut "DesktopShortcut"
@@ -54,23 +54,9 @@ extern Color kColorMsgOk;
 extern Color kColorMsgInstallation;
 extern Color kColorMsgFailed;
 
-constexpr Color kInstallerWinBgColor = MkRgb(0xff, 0xf2, 0); // yellow
-
-// This display is inspired by http://letteringjs.com/
-struct LetterInfo {
-    // part that doesn't change
-    char c;
-    Color col, colShadow;
-    float rotation;
-    float dyOff; // displacement
-};
-
-constexpr int kSteadfastLettersCount = 9;
-extern LetterInfo gLetters[kSteadfastLettersCount];
-
-void RevealingLettersAnimStart();
-void AnimStep();
-bool IsRevealingLettersAnimRunning();
+constexpr Color kInstallerWinBgColor = MkRgb(250, 245, 232);
+bool InstallerBridgeDue();
+void ResetInstallerBridge();
 
 void NotifyFailed(Str msg);
 

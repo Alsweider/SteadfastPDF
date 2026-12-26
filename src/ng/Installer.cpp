@@ -1,7 +1,7 @@
 /* Copyright 2022 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-// ng: orig's installer window is win32 (a yellow frame it paints with GDI+,
+// ng: orig's installer window is win32 (a frame it paints with GDI+,
 // real Button / Edit / Checkbox controls over it). Here it is a gpui window of
 // the same size with the same rows, texts and behaviour. Gone with the
 // features they installed (step 17a): the lzsa payload, the "Let Windows show
@@ -33,6 +33,8 @@
 #include "SumatraLog.h"
 
 #if OS_WIN
+
+#include "BridgeView.h"
 
 bool CanInstallPortable() {
     return CanConvertPortable();
@@ -319,48 +321,22 @@ struct InstallerView {
 
 static gp::Entity<InstallerView> gInstallerView;
 
-// one letter of the logo: the shadow behind and the letter itself, rotated
-static gp::El* BuildLetter(gp::Ctx* cx, const LetterInfo& li, float fontSize, float scale) {
-    char buf[2] = {li.c == ' ' ? 'X' : li.c, 0};
-    gp::Str s = gp::StrDup(cx->a, gp::Str{buf, 1});
-    gp::El* d = gp::Div(cx->a);
-    if (li.c == ' ') {
-        // keeps the layout stable while the reveal animation runs
-        d->Opacity(0);
-    }
-    d->Child(gp::TextEl(cx->a, s)
-                 ->Absolute()
-                 ->Left(-3)
-                 ->Top(4)
-                 ->Font(fontSize)
-                 ->FontFamily(GStrL("Impact"))
-                 ->Weight(gp::FontWeight::Black)
-                 ->Fg(ToGpui(li.colShadow)));
-    d->Child(gp::TextEl(cx->a, s)
-                 ->Font(fontSize)
-                 ->FontFamily(GStrL("Impact"))
-                 ->Weight(gp::FontWeight::Black)
-                 ->Fg(ToGpui(li.col)));
-    d->MarginT(li.dyOff * scale);
-    return d->Rotate(li.rotation / 360.f);
+static BridgeView gInstallerBridge;
+
+bool InstallerBridgeDue() {
+    return gInstallerBridge.animation.Due();
+}
+
+void ResetInstallerBridge() {
+    gInstallerBridge.Reset();
 }
 
 gp::El* BuildInstallerLogo(gp::Ctx* cx) {
-    // orig draws 40pt in pixels of the frame DPI. This frame is 1 dip = 1 px,
-    // so the logo takes the same scale the window size does.
-    float scale = (float)DpiGet() / 96.f;
-    float fontSize = 40.f * scale * 96.f / 72.f;
-    gp::El* row = gp::Div(cx->a)->FlexRow()->W(gp::kFill)->JustifyCenter()->ItemsStart();
-    for (const LetterInfo& li : gLetters) {
-        row->Child(BuildLetter(cx, li, fontSize, scale));
-    }
+    auto* head = gp::Div(cx->a)->FlexCol()->W(gp::kFill)->ItemsCenter()->Shrink0()->Gap(4);
+    head->Child(gInstallerBridge.Build(cx, 360, false));
     TempStr ver = fmt("v%s", currentVersion);
-    row->Child(
-        gp::Div(cx->a)->Absolute()->Right(8)->Top(2)->Rotate(0.125f)->Child(gp::TextEl(cx->a, GpuiDup(cx->a, ver))
-                                                                                ->Font(16.f * scale * 96.f / 72.f)
-                                                                                ->Weight(gp::FontWeight::Black)
-                                                                                ->Fg(ToGpui(kColWhite))));
-    return row;
+    head->Child(gp::TextEl(cx->a, GpuiDup(cx->a, ver))->Font(13)->Fg(ToGpui(MkRgb(90, 75, 65))));
+    return head;
 }
 
 // the message under the logo, plus the error line orig draws below it
@@ -368,7 +344,7 @@ gp::El* BuildInstallerMessage(gp::Ctx* cx) {
     float maxW = (float)GetInstallerWinDx() - 2 * (float)kInstallerWinMargin;
     auto line = [&](Str s, Color col) {
         return gp::TextEl(cx->a, GpuiDup(cx->a, s))
-            ->Font(16.f * 96.f / 72.f)
+            ->Font(13.f * 96.f / 72.f)
             ->Weight(gp::FontWeight::Bold)
             ->Fg(ToGpui(col))
             ->Wrap()
@@ -484,8 +460,7 @@ static void InstallerAttachProbe(gp::Window* win) {
 }
 
 void InstallerView::OnTick(InstallerView*, gp::Ctx* cx, const gp::TickEvent*) {
-    bool needsRedraw = IsRevealingLettersAnimRunning();
-    AnimStep();
+    bool needsRedraw = InstallerBridgeDue();
     if (gWnd && gWnd->installing && InterlockedCompareExchange(&gInstallFinished, 0, 1) == 1) {
         OnInstallationFinished(gWnd, &gCliNew);
         needsRedraw = true;
@@ -563,7 +538,7 @@ gp::El* InstallerView::Render(InstallerView*, gp::Ctx* cx) {
                        ->H(gp::kFill)
                        ->Bg(ToGpui(kInstallerWinBgColor))
                        ->OnKeyDown(gp::Listen(cx, &InstallerView::OnKeyDown));
-    root->Child(gp::Div(cx->a)->W(gp::kFill)->PadT(18)->Child(BuildInstallerLogo(cx)));
+    root->Child(gp::Div(cx->a)->W(gp::kFill)->PadT(10)->Shrink0()->Child(BuildInstallerLogo(cx)));
     root->Child(gp::Div(cx->a)->Flex1()->W(gp::kFill)->FlexCol()->JustifyCenter()->Pad(margin)->Child(
         BuildInstallerMessage(cx)));
 
@@ -675,7 +650,6 @@ static bool CreateInstallerWindow(Flags* cli) {
         HwndResizeClientSize(gInstallerHwnd, dx, dy);
     }
     SetDefaultMsg();
-    RevealingLettersAnimStart();
 
     auto autoStartInstall = cli->runInstallNow || cli->fastInstall;
     if (autoStartInstall) {
@@ -777,6 +751,7 @@ int RunInstaller(Flags* cli) {
             return 1;
         }
         ret = gp::AppRun(gWnd->app);
+        ResetInstallerBridge();
         logf("AppRun() returned %d\n", ret);
     }
 

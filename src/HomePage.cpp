@@ -41,6 +41,8 @@
 #include "ServerFiles.h"
 #include "HomePage.h"
 #include "HomePageCommon.h"
+#include "base/Timer.h"
+#include "BridgeAnimation.h"
 
 // Opens a URL from tip markup.
 static void OpenTipUrl(Str url) {
@@ -120,6 +122,8 @@ constexpr int kLayoutLtr = 0;
 static ATOM gAtomAbout;
 static HWND gHwndAbout;
 static VirtRoot* gAboutRoot = nullptr;
+static BridgeAnimation gAboutBridge;
+constexpr UINT_PTR kBridgeTimer = 1;
 static Tooltip* gAboutTooltip = nullptr;
 
 // one row of the About screen's two-column table
@@ -167,6 +171,8 @@ struct AboutCtrl : VirtCtrl {
 
     // geometry, computed by UpdateLayout()
     Rect aboutRect;
+    bool showBridge = false;
+    Rect bridgeRect;
 
     AboutCtrl();
     void Sync();
@@ -357,6 +363,9 @@ void AboutCtrl::UpdateLayout(Rect clientRc) {
     int colGap = DpiScale(kAboutColGap);
 
     Size logoSz = logo->GetIdealSize();
+    if (showBridge) {
+        logoSz = Size(DpiScale(396), DpiScale(176));
+    }
     version->sz = {};
     Size verSz = version->GetIdealSize(true);
     int n = len(labels);
@@ -382,6 +391,7 @@ void AboutCtrl::UpdateLayout(Rect clientRc) {
 
     Rect r;
     int contentDx = std::max(labelDx + colGap + valueDx, verSz.dx);
+    contentDx = std::max(contentDx, logoSz.dx);
     r.dx = std::max(DpiScale(kAboutBoxDx), contentDx + (2 * padSide));
     r.dy = padTop + logoSz.dy + DpiScale(kAboutVersionGap) + verSz.dy + groupGap + rowsDy;
     r.dy += groupGap + hdrSz.dy + linksDy + padBottom;
@@ -392,9 +402,14 @@ void AboutCtrl::UpdateLayout(Rect clientRc) {
     int x = r.x + padSide;
     int innerDx = r.dx - (2 * padSide);
     int y = r.y + padTop;
-    logo->SetBounds({x, y, logoSz.dx, logoSz.dy});
+    if (showBridge) {
+        bridgeRect = Rect(x + (innerDx - logoSz.dx) / 2, y, logoSz.dx, logoSz.dy);
+    } else {
+        logo->SetBounds({x, y, logoSz.dx, logoSz.dy});
+    }
     y += logoSz.dy + DpiScale(kAboutVersionGap);
-    version->SetBounds({x, y, verSz.dx, verSz.dy});
+    int versionX = showBridge ? x + (innerDx - verSz.dx) / 2 : x;
+    version->SetBounds({versionX, y, verSz.dx, verSz.dy});
     y += verSz.dy + groupGap;
 
     int valueX = x + labelDx + colGap;
@@ -503,6 +518,8 @@ static AboutCtrl* UpdateAboutLayout(VirtRoot** rootPtr, HWND hwnd, Rect clientRc
     DpiScope dpiScope(hwnd);
     AboutCtrl* about = EnsureAboutCtrl(rootPtr, hwnd, clientRc);
     about->withBorder = hover;
+    about->showBridge = rootPtr == &gAboutRoot;
+    about->logo->SetVisibility(about->showBridge ? Visibility::Collapse : Visibility::Visible);
     about->Sync();
     about->UpdateLayout(clientRc);
     return about;
@@ -518,10 +535,33 @@ static void OnPaintAbout(HWND hwnd) {
     HDC hdc = BeginPaint(hwnd, &ps);
     SetLayout(hdc, kLayoutLtr);
     Rect clientRc = HwndClientRect(hwnd);
-    UpdateAboutLayout(&gAboutRoot, hwnd, clientRc);
+    auto* about = UpdateAboutLayout(&gAboutRoot, hwnd, clientRc);
     Gfx* gfx = GfxCreate(hdc);
     DrawAbout(gfx, gAboutRoot, clientRc);
     delete gfx;
+
+    // Gfx may submit its drawing on destruction. Blit afterwards, in LTR
+    // coordinates like the rest of the About contents.
+    Rect r = about->bridgeRect;
+    auto& a = gAboutBridge;
+    bool wasRunning = a.Running();
+    a.Update(r.dx, true);
+    if (a.pixels) {
+        BITMAPINFO info{};
+        auto& hdr = info.bmiHeader;
+        hdr.biSize = sizeof(hdr);
+        hdr.biWidth = a.width;
+        hdr.biHeight = -a.height;
+        hdr.biPlanes = 1;
+        hdr.biBitCount = 32;
+        hdr.biCompression = BI_RGB;
+        StretchDIBits(hdc, r.x, r.y, r.dx, r.dy, 0, 0, a.width, a.height, a.pixels, &info, DIB_RGB_COLORS, SRCCOPY);
+    }
+    if (!wasRunning && a.Running()) {
+        SetTimer(hwnd, kBridgeTimer, 1000 / 24, nullptr);
+    } else if (wasRunning && !a.Running()) {
+        KillTimer(hwnd, kBridgeTimer);
+    }
     EndPaint(hwnd, &ps);
 }
 
@@ -596,6 +636,12 @@ static LRESULT CALLBACK WndProcAbout(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) 
             // do nothing, helps to avoid flicker
             return TRUE;
 
+        case WM_TIMER:
+            if (wp == kBridgeTimer && gAboutBridge.Due()) {
+                InvalidateRect(hwnd, nullptr, FALSE);
+            }
+            break;
+
         case WM_PAINT:
             OnPaintAbout(hwnd);
             break;
@@ -624,6 +670,8 @@ static LRESULT CALLBACK WndProcAbout(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) 
 
         case WM_DESTROY:
             DeleteInfotip();
+            KillTimer(hwnd, kBridgeTimer);
+            gAboutBridge.Reset();
             delete gAboutRoot;
             gAboutRoot = nullptr;
             ReportIf(!gHwndAbout);

@@ -2,11 +2,7 @@
    License: GPLv3 */
 
 // code used in both Installer.cpp and Uninstaller.cpp
-// ng: orig also draws the installer frame here (GDI+ Impact letters). The
-// drawing moved to the gpui views in Installer.cpp / Uninstaller.cpp; what is
-// left is the model those views paint (gLetters, gMsg) and the file / process
-// helpers. The previewer and the search filter were dropped in step 17a, so
-// everything that registered or unregistered their DLLs is gone.
+// The GPUI installer and uninstaller share the bridge view in Installer.cpp.
 
 #include "base/Base.h"
 #include "base/File.h"
@@ -32,24 +28,13 @@
 
 #include <tlhelp32.h>
 
-constexpr Color gCol1 = MkRgb(196, 64, 50);
-constexpr Color gCol1Shadow = MkRgb(134, 48, 39);
-constexpr Color gCol2 = MkRgb(227, 107, 35);
-constexpr Color gCol2Shadow = MkRgb(155, 77, 31);
-constexpr Color gCol3 = MkRgb(93, 160, 40);
-constexpr Color gCol3Shadow = MkRgb(51, 87, 39);
-constexpr Color gCol4 = MkRgb(69, 132, 190);
-constexpr Color gCol4Shadow = MkRgb(47, 89, 127);
-constexpr Color gCol5 = MkRgb(112, 115, 207);
-constexpr Color gCol5Shadow = MkRgb(66, 71, 118);
-
-Color kColorMsgWelcome = gCol5;
-Color kColorMsgOk = gCol5;
-Color kColorMsgInstallation = gCol5;
-Color kColorMsgFailed = gCol1;
+Color kColorMsgWelcome = MkRgb(51, 65, 77);
+Color kColorMsgOk = MkRgb(42, 87, 67);
+Color kColorMsgInstallation = MkRgb(51, 65, 77);
+Color kColorMsgFailed = MkRgb(155, 54, 41);
 
 Str gMsg;
-Color gMsgColor = gCol5;
+Color gMsgColor = kColorMsgWelcome;
 
 void SetMsg(Str msg, Color color) {
     str::ReplaceWithCopy(&gMsg, msg);
@@ -141,70 +126,5 @@ void ProcessesUsingInstallation(StrVec& names) {
 
 // ng repaints on its next frame
 void InstallerRepaintNow() {}
-
-// clang-format off
-LetterInfo gLetters[kSteadfastLettersCount] = {
-    {'S', gCol1, gCol1Shadow, -3.f, 0},
-    {'T', gCol2, gCol2Shadow, 0.f, 0},
-    {'E', gCol3, gCol3Shadow, 2.f, -2.f},
-    {'A', gCol4, gCol4Shadow, 0.f, -2.4f},
-    {'D', gCol5, gCol5Shadow, 0.f, 0},
-    {'F', gCol5, gCol5Shadow, 2.3f, -1.4f},
-    {'A', gCol4, gCol4Shadow, 0.f, 0},
-    {'S', gCol3, gCol3Shadow, 0.f, -2.3f},
-    {'T', gCol2, gCol2Shadow, 0.f, 3.f}
-};
-// clang-format on
-
-static void SetLettersSteadfastUpTo(int n) {
-    Str s = StrL("STEADFAST");
-    for (int i = 0; i < kSteadfastLettersCount; i++) {
-        char c = ' ';
-        if (i < n) {
-            c = s.s[i];
-        }
-        gLetters[i].c = c;
-    }
-}
-
-static void SetLettersSteadfast() {
-    SetLettersSteadfastUpTo(kSteadfastLettersCount);
-}
-
-// an animation that reveals letters one by one
-
-static bool gRevealingLettersAnim = false;
-static TimeStamp gRevealingAnimStart{};
-static int gRevealingLettersAnimLettersToShow;
-
-void RevealingLettersAnimStart() {
-    gRevealingLettersAnim = true;
-    gRevealingAnimStart = TimeGet();
-    gRevealingLettersAnimLettersToShow = 0;
-    SetLettersSteadfastUpTo(0);
-}
-
-bool IsRevealingLettersAnimRunning() {
-    return gRevealingLettersAnim;
-}
-
-static void RevealingLettersAnimStop() {
-    gRevealingLettersAnim = false;
-    SetLettersSteadfast();
-}
-
-void RevealingLettersAnim() {
-    double elapsed = TimeSinceInMs(gRevealingAnimStart) / 1000.0;
-    if (elapsed > kRevealingAnimDur) {
-        RevealingLettersAnimStop();
-        return;
-    }
-    int want = (int)(elapsed * (double)kSteadfastLettersCount / kRevealingAnimDur) + 1;
-    if (want <= gRevealingLettersAnimLettersToShow) {
-        return;
-    }
-    gRevealingLettersAnimLettersToShow = want;
-    SetLettersSteadfastUpTo(want);
-}
 
 #endif // OS_WIN

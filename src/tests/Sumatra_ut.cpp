@@ -82,6 +82,7 @@ void JsMenuTest();
 void HtmlImageCacheTest();
 void HtmlFormatterNarrowPageTest();
 void PrintAdvancedDefaultsTest();
+void BridgeAnimationTest();
 void ParseFileArgsTest();
 void ParseCommandLineTest();
 void RestrictedUseConfigTest();
@@ -1197,6 +1198,7 @@ static void SumatraPDF_UnitTests() {
     HtmlImageCacheTest();
     HtmlFormatterNarrowPageTest();
     PrintAdvancedDefaultsTest();
+    BridgeAnimationTest();
     parseCommandsTest();
     colorTest();
     PngSizeTest();

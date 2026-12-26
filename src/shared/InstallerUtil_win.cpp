@@ -1618,12 +1618,6 @@ void RemoveInstalledFiles() {
     logf("RemoveInstalledFiles(): removed dir '%s', ok = %d\n", dir, (int)ok);
 }
 
-void AnimStep() {
-    if (IsRevealingLettersAnimRunning()) {
-        RevealingLettersAnim();
-    }
-}
-
 Str gMsgError;
 Flags* gCli = nullptr;
 
