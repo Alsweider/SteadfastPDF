@@ -4,9 +4,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
-import { ROOT, USE_NG, pollUntil, runPowerShell, runStandalone, tmpPath, writeAppdata } from "./util.ts";
+import { ROOT, USE_NG, pollUntil, runStandalone, tmpPath, writeAppdata } from "./util.ts";
 import { launchControlled, killAndWait, pressEnter, pressEscape } from "./win-automation.ts";
-import { WM_COMMAND, postMessage, sleep, waitForTopWindow } from "./winapi.ts";
+import { WM_COMMAND, captureWindowToPng, getWindowText, postMessage, sleep, waitForTopWindow } from "./winapi.ts";
 
 const font = join(ROOT, "ext/mupdf/resources/fonts/han/SourceHanSerif-Regular.ttc");
 const sha = "726980979562d058e54c0de8feed0fef24b97262161d6fe9a48ed9beed5da887";
@@ -39,48 +39,108 @@ export async function testit(): Promise<void> {
   async function chooseManager(choice: "Cancel" | "Download from website", installed: boolean) {
     const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdManageOptionalFonts"]);
     if (r[0] !== 0) throw new Error("font manager command failed");
-    // TaskDialog creates its children incrementally and can expose the content
-    // through an accessibility element rather than a Static HWND. Read the
-    // actual native dialog once its complete UI Automation tree is available.
+    const dlg = await waitForTopWindow(app.proc.pid!, "#32770", 8000);
+    if (!dlg || getWindowText(dlg) !== "Additional fonts") throw new Error("font manager dialog missing");
+    // Query the actual native HWND, not the UIA desktop root (which can be
+    // inaccessible in a headless Windows agent). Native TaskDialog text can
+    // be a SysLink or another control; enumerate the entire hierarchy.
     const expected = installed ? "Source Han Serif is installed." : "Source Han Serif is not installed.";
     const script = `
 $ErrorActionPreference = 'Stop'
+Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class FontDialogProbe {
+    public class Element {
+        public IntPtr Handle;
+        public string Class;
+        public string Text;
+        public int Id;
+        public bool Enabled;
+    }
+    private delegate bool Visit(IntPtr hwnd, IntPtr context);
+    [DllImport("user32.dll")] private static extern bool EnumChildWindows(IntPtr hwnd, Visit cb, IntPtr context);
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder name, int max);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern IntPtr SendMessageTimeout(IntPtr hwnd, uint message, IntPtr wparam, StringBuilder text, uint flags, uint timeout, out IntPtr result);
+    [DllImport("user32.dll")] private static extern int GetDlgCtrlID(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern bool IsWindowEnabled(IntPtr hwnd);
+    [DllImport("user32.dll", SetLastError=true)] public static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wParam, IntPtr lParam);
+    public static Element[] Read(IntPtr dialog) {
+        var result = new List<Element>();
+        EnumChildWindows(dialog, (child, unused) => {
+            var cls = new StringBuilder(128);
+            GetClassName(child, cls, cls.Capacity);
+            var text = new StringBuilder(4096);
+            SendMessageTimeout(child, 0x000D, (IntPtr)text.Capacity, text, 2, 200, out _);
+            result.Add(new Element { Handle=child, Class=cls.ToString(), Text=text.ToString(),
+                                     Id=GetDlgCtrlID(child), Enabled=IsWindowEnabled(child) });
+            return true;
+        }, IntPtr.Zero);
+        return result.ToArray();
+    }
+}
+'@
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $A = [System.Windows.Automation.AutomationElement]
-$S = [System.Windows.Automation.TreeScope]
-$T = [System.Windows.Automation.Condition]::TrueCondition
+$handle = [IntPtr]${dlg}
+[uint32]$owner = 0
+[void][FontDialogProbe]::GetWindowThreadProcessId($handle, [ref]$owner)
+if ($owner -ne ${app.proc.pid!}) { throw 'Font manager window belongs to a different process' }
 $seen = @()
 $button = $null
 for ($i = 0; $i -lt 40 -and -not $button; $i++) {
-  try {
-    foreach ($dialog in $A::RootElement.FindAll($S::Children, $T)) {
-      if ($dialog.Current.ProcessId -ne ${app.proc.pid!} -or $dialog.Current.Name -ne 'Additional fonts') { continue }
-      $seen = @()
-      $buttons = @{}
-      foreach ($e in $dialog.FindAll($S::Descendants, $T)) {
-        $name = $e.Current.Name
-        if ($name) { $seen += $name }
-        if ($name -and $e.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -and $e.Current.IsEnabled) {
-          $buttons[$name.Replace('&', '').Trim()] = $e
-        }
-      }
-      if (($seen -join " ") -like '*${expected}*' -and
-          $buttons.ContainsKey('Download from website') -and $buttons.ContainsKey('Install...') -and
-          $buttons.ContainsKey('Cancel')) {
-        $button = $buttons['${choice}']
-        break
-      }
+  $controls = [FontDialogProbe]::Read($handle)
+  $seen = @($controls | ForEach-Object { "$($_.Class) id=$($_.Id) [$($_.Text)]" })
+  $text = ($controls | ForEach-Object { $_.Text }) -join " "
+  $buttons = @{}
+  foreach ($e in $controls) {
+    if ($e.Class -eq 'Button' -and $e.Enabled -and $e.Text) {
+      $buttons[$e.Text.Replace('&', '').Trim()] = $e
     }
-  } catch [System.Windows.Automation.ElementNotAvailableException] { }
-  if (-not $button) { Start-Sleep -Milliseconds 250 }
+  }
+  if (-not $text.Contains('${expected}')) {
+    try {
+      $root = $A::FromHandle($handle)
+      $names = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name })
+      $text += " " + ($names -join " ")
+      $seen += $names
+    } catch { $seen += $_.Exception.Message }
+  }
+  if ($text.Contains('${expected}') -and $buttons.ContainsKey('Download from website') -and
+      $buttons.ContainsKey('Install...') -and $buttons.ContainsKey('Cancel')) {
+    $button = $buttons['${choice}']
+    break
+  }
+  Start-Sleep -Milliseconds 250
 }
 if (-not $button) { throw "Font manager incomplete: $($seen -join ' | ')" }
-$button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+# TDM_CLICK_BUTTON invokes the actual observed TaskDialog button ID, including
+# the negative custom IDs used by the NG native prompt implementation.
+if (-not [FontDialogProbe]::PostMessage($handle, 0x0466, [IntPtr]$button.Id, [IntPtr]::Zero)) {
+  throw 'Could not click the verified native TaskDialog button'
+}
 Write-Output 'PASS font manager status and enabled choices'
 `;
-    const result = runPowerShell(script);
-    if (!result.ok || !result.out.includes("PASS font manager status and enabled choices")) {
-      throw new Error(`font manager UI Automation failed: ${result.out}`);
+    const child = Bun.spawn(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+      { stdout: "pipe", stderr: "pipe" });
+    // Do not allow an unresponsive automation provider to hang a CI job.
+    let timedOut = false;
+    const timeout = setTimeout(() => { timedOut = true; child.kill(); }, 40_000);
+    const [exit, stdout, stderr] = await Promise.all([
+      child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()
+    ]).finally(() => clearTimeout(timeout));
+    const output = stdout + stderr;
+    if (timedOut || exit !== 0 || !output.includes("PASS font manager status and enabled choices")) {
+      const screenshot = join(dir, "font-dialog-diagnostic.png");
+      if (captureWindowToPng(dlg, screenshot)) {
+        const png = readFileSync(screenshot);
+        // Only this synthetic test dialog, not the desktop or personal data.
+        if (png.length <= 48000) console.log("FONT_DIALOG_PNG_BASE64=" + png.toString("base64"));
+      }
+      throw new Error(`font manager native control inspection failed: ${timedOut ? "timed out: " : ""}${output}`);
     }
     console.log("PASS font manager status and enabled choices");
   }
