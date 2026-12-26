@@ -53,6 +53,8 @@ static void TestLockedCredentialBackend(Str scope, Str purpose, Str sealed, Str 
     utassert(opened == errSecSuccess && keychain);
     if (opened != errSecSuccess || !keychain) return;
     defer { CFRelease(keychain); };
+    Boolean originalInteraction = false;
+    utassert(SecKeychainGetUserInteractionAllowed(&originalInteraction) == errSecSuccess);
     SecKeychainStatus state = 0;
     utassert(SecKeychainGetStatus(keychain, &state) == errSecSuccess && (state & kSecUnlockStateStatus));
     OSStatus locked = SecKeychainLock(keychain);
@@ -64,12 +66,36 @@ static void TestLockedCredentialBackend(Str scope, Str purpose, Str sealed, Str 
     utassert(SecKeychainGetStatus(keychain, &state) == errSecSuccess && !(state & kSecUnlockStateStatus));
     bool refused = !OpenLocalSecretWithoutPrompt(scope, purpose, sealed, &plaintext) && len(plaintext) == 0;
     FreeSecret(&plaintext);
+    Boolean afterRefusal = !originalInteraction;
+    utassert(SecKeychainGetUserInteractionAllowed(&afterRefusal) == errSecSuccess &&
+             afterRefusal == originalInteraction);
     bool stillLocked = SecKeychainGetStatus(keychain, &state) == errSecSuccess && !(state & kSecUnlockStateStatus);
     bool unlocked = unlock();
     utassert(refused && stillLocked && unlocked);
     if (!refused || !stillLocked || !unlocked) return;
     bool reopened = OpenLocalSecretWithoutPrompt(scope, purpose, sealed, &plaintext) && str::Eq(plaintext, secret);
     utassert(reopened);
+    Boolean afterReopen = !originalInteraction;
+    utassert(SecKeychainGetUserInteractionAllowed(&afterReopen) == errSecSuccess &&
+             afterReopen == originalInteraction);
+    FreeSecret(&plaintext);
+    // A caller which has already disabled interaction must not have it
+    // re-enabled by a successful or missing non-interactive lookup.
+    OSStatus disabled = SecKeychainSetUserInteractionAllowed(false);
+    utassert(disabled == errSecSuccess);
+    if (disabled == errSecSuccess) {
+        defer { utassert(SecKeychainSetUserInteractionAllowed(originalInteraction) == errSecSuccess); };
+        bool openedWithoutInteraction = OpenLocalSecretWithoutPrompt(scope, purpose, sealed, &plaintext) &&
+                                        str::Eq(plaintext, secret);
+        FreeSecret(&plaintext);
+        Boolean afterDisabled = true;
+        utassert(openedWithoutInteraction &&
+                 SecKeychainGetUserInteractionAllowed(&afterDisabled) == errSecSuccess && !afterDisabled);
+        utassert(!OpenLocalSecretWithoutPrompt(scope, StrL("other-purpose"), sealed, &plaintext) &&
+                 len(plaintext) == 0);
+        afterDisabled = true;
+        utassert(SecKeychainGetUserInteractionAllowed(&afterDisabled) == errSecSuccess && !afterDisabled);
+    }
     if (reopened) printf("Native credential test: locked store rejected, unlock verified\n");
     fflush(stdout);
 #else
