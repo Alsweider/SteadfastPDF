@@ -43,6 +43,7 @@ jobs:
           esac
 
       - name: Run NG unit tests with an isolated macOS keychain
+        timeout-minutes: 25
         shell: bash
         run: |
           set -euo pipefail
@@ -61,10 +62,13 @@ jobs:
             security delete-keychain "$keychain" || true
           }
           trap restore_keychain EXIT
+          echo "Creating the isolated test keychain"
           security create-keychain -p "$password" "$keychain"
           security unlock-keychain -p "$password" "$keychain"
-          security list-keychains -d user -s "$keychain" "${old_search[@]}"
+          # Queries must not search other, potentially locked, runner keychains.
+          security list-keychains -d user -s "$keychain"
           security default-keychain -d user -s "$keychain"
+          echo "Test keychain ready; starting native tests"
           STEADFAST_TEST_NATIVE_SECRETS=1 bun tests/ad-hoc-http-transfer.ts
 
       - name: Set SteadfastPDF version

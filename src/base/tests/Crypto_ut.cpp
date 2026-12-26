@@ -51,6 +51,8 @@ static void TestLocalCredentialBackend() {
         FreeSecret(&plaintext);
     };
     defer { cleanup(); };
+    printf("Native credential test: sealing synthetic data\n");
+    fflush(stdout);
     bool okA = SealLocalSecret(scope, purpose, secret, &a);
     bool okB = SealLocalSecret(scope, purpose, secret, &b);
     utassert(okA && okB);
@@ -58,6 +60,8 @@ static void TestLocalCredentialBackend() {
     utassert(IsSealedLocalSecret(a) && IsSealedLocalSecret(b));
     utassert(!str::Contains(a, secret) && !str::Contains(b, secret));
     utassert(!str::Eq(a, b));
+    printf("Native credential test: opening stored data\n");
+    fflush(stdout);
     utassert(OpenLocalSecret(scope, purpose, a, &plaintext) && str::Eq(plaintext, secret));
     FreeSecret(&plaintext);
     utassert(!OpenLocalSecret(scope, StrL("other-purpose"), a, &plaintext) && len(plaintext) == 0);
@@ -66,12 +70,15 @@ static void TestLocalCredentialBackend() {
     defer { str::Free(tampered); };
     tampered.s[len(tampered) - 1] = '!';
     utassert(!OpenLocalSecret(scope, purpose, tampered, &plaintext) && len(plaintext) == 0);
+    printf("Native credential test: removing synthetic item\n");
+    fflush(stdout);
     utassert(RemoveLocalSecret(scope, purpose, b));
     if (!OS_WIN) {
         utassert(!OpenLocalSecret(scope, purpose, b, &plaintext) && len(plaintext) == 0);
     }
     str::FreePtr(&b);
-    logf("Native credential backend exercised with synthetic data\n");
+    printf("Native credential backend exercised with synthetic data\n");
+    fflush(stdout);
 }
 
 void CryptoUtilTest() {
