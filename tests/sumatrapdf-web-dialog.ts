@@ -5,8 +5,9 @@
 // Run: bun tests/sumatrapdf-web-dialog.ts [--no-build] [-ng]   (or via tests/run-almost-all.ts)
 
 import { join } from "node:path";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { ControlCommand } from "./control.ts";
-import { ROOT, USE_NG, cmdId, runStandalone, SLOW_BUILD_FACTOR, writeAppdata } from "./util.ts";
+import { ROOT, USE_NG, cmdId, pollUntil, runStandalone, SLOW_BUILD_FACTOR, writeAppdata } from "./util.ts";
 import {
   closeToolWindow,
   ngToolWindow,
@@ -161,6 +162,80 @@ export async function testit(): Promise<void> {
     } finally {
       restarted.client.close();
       await killAndWait(restarted.proc);
+    }
+
+    // Both origins are intentionally allowed test endpoints. A previously
+    // usable protected credential must not be sent when just its configured
+    // recipient changes. The worker's fixed diagnostic confirms it tried to
+    // open the saved credential instead of merely waiting for a network error.
+    const settingsPath = join(appdata, "SumatraPDF-settings.txt");
+    const saved = readFileSync(settingsPath, "utf8");
+    if (saved.includes(kKey) || !/^OnlineApiKey = @local-secret:v1:dpapi:/m.test(saved)) {
+      throw new Error("sumatrapdf-web-dialog: saved credential is not protected");
+    }
+    const changed = saved.replace(
+      `OnlineServer = http://127.0.0.1:${kPort}`,
+      `OnlineServer = http://localhost:${kPort}`,
+    );
+    if (changed === saved) throw new Error("sumatrapdf-web-dialog: could not change test origin");
+    writeFileSync(settingsPath, changed);
+    const logPath = join(appdata, "wrong-origin.log");
+    auths.length = 0;
+    const wrongOrigin = await launchControlled(["-appdata", appdata, "-log-to-file", logPath], { saveSettings: true });
+    try {
+      const dlg = await openWebDialog(wrongOrigin.client, wrongOrigin.proc.pid!);
+      await connectWebDialog(wrongOrigin.client, dlg);
+      await waitFor(
+        "saved key was not rejected at the changed origin",
+        () =>
+          existsSync(logPath) &&
+          readFileSync(logPath, "utf8").includes(
+            "Saved Web credential could not be unlocked for the configured origin",
+          ),
+      );
+      if (auths.length) throw new Error("Credential was sent to a different configured origin");
+      if (readFileSync(logPath, "utf8").includes(kKey)) throw new Error("Plaintext credential appeared in the log");
+      console.log("sumatrapdf-web-dialog: protected key was rejected at the changed origin before any request");
+      if (USE_NG) {
+        // Put the previously saved key in both older snapshots, then use the
+        // actual Forget button. None may subsequently restore that key.
+        writeFileSync(`${settingsPath}.bak`, saved);
+        writeFileSync(`${settingsPath}.bak.recovery`, saved);
+        const forget = await pollUntil(
+          async () => {
+            const layout = String(
+              (await wrongOrigin.client.request(ControlCommand.TestToolWindow, ["layout", kToolName]))[1] ?? "",
+            );
+            return layout.split("\n").find((l) => l.startsWith("node ") && l.includes("label='Forget key'"));
+          },
+          (row) => !!row,
+          { error: "No Forget key button" },
+        );
+        const rect = /rect=(-?\d+),(-?\d+),(\d+),(\d+)/.exec(forget!);
+        if (!rect) throw new Error("No Forget key rectangle");
+        await wrongOrigin.client.request(ControlCommand.TestToolWindow, [
+          "input",
+          kToolName,
+          "click",
+          +rect[1]! + Math.floor(+rect[3]! / 2),
+          +rect[2]! + Math.floor(+rect[4]! / 2),
+          0,
+          0,
+        ]);
+        await waitFor("forgotten key still present in a settings snapshot", () => {
+          return [settingsPath, `${settingsPath}.bak`, `${settingsPath}.bak.recovery`].every((p) => {
+            if (!existsSync(p)) return false;
+            const bytes = readFileSync(p, "utf8");
+            // Every occurrence must be absent or empty.
+            return [...bytes.matchAll(/^\s*OnlineApiKey\s*=([^\r\n]*)/gm)].every((m) => !m[1]!.trim());
+          });
+        });
+        if (auths.length) throw new Error("Forgetting the saved key contacted the service");
+        console.log("sumatrapdf-web-dialog: actual Forget action removed the key from all three snapshots");
+      }
+    } finally {
+      wrongOrigin.client.close();
+      await killAndWait(wrongOrigin.proc);
     }
   } finally {
     server.stop(true);

@@ -566,7 +566,7 @@ bool SealLocalSecret(Str scope, Str purpose, Str plaintext, Str* sealed) {
     return len(*sealed) > 0;
 }
 
-bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
+static bool OpenKeychainSecret(Str scope, Str purpose, Str sealed, Str* plaintext, bool allowPrompt) {
     *plaintext = {};
     if (!ValidCredentialContext(scope, purpose) || !str::TrimPrefix(sealed, kKeychainSecretPrefix) ||
         !ValidCredentialId(sealed)) return false;
@@ -575,6 +575,12 @@ bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
     defer { CFRelease(query); };
     CFDictionarySetValue(query, kSecReturnData, kCFBooleanTrue);
     CFDictionarySetValue(query, kSecMatchLimit, kSecMatchLimitOne);
+    if (!allowPrompt) {
+        // Per-query policy, not the global SecKeychainSetUserInteractionAllowed.
+        // This documented Security framework flag returns errSecInteractionNotAllowed
+        // when authentication is required. No prompt during automatic PDF loading.
+        CFDictionarySetValue(query, kSecUseAuthenticationUI, kSecUseAuthenticationUIFail);
+    }
     CFTypeRef value = nullptr;
     if (SecItemCopyMatching(query, &value) != errSecSuccess || !value) {
         if (value) CFRelease(value);
@@ -587,6 +593,14 @@ bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
     if (n <= 0 || n > kMaxCredentialBytes) return false;
     *plaintext = str::Dup(Str((const char*)CFDataGetBytePtr(data), (int)n));
     return len(*plaintext) > 0;
+}
+
+bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
+    return OpenKeychainSecret(scope, purpose, sealed, plaintext, true);
+}
+
+bool OpenLocalSecretWithoutPrompt(Str scope, Str purpose, Str sealed, Str* plaintext) {
+    return OpenKeychainSecret(scope, purpose, sealed, plaintext, false);
 }
 
 bool RemoveLocalSecret(Str scope, Str purpose, Str sealed) {
@@ -612,7 +626,17 @@ struct SecretServiceFns {
     char* (*lookup)(const void*, void*, void**, ...) = nullptr;
     int (*clear)(const void*, void*, void**, ...) = nullptr;
     void (*passwordFree)(char*) = nullptr;
+    void* (*attributesBuild)(const void*, ...) = nullptr;
+    void* (*search)(void*, const void*, void*, int, void*, void**) = nullptr;
+    void* (*listNthData)(void*, unsigned int) = nullptr;
+    void (*listFreeFull)(void*, void (*)(void*)) = nullptr;
+    void (*objectUnref)(void*) = nullptr;
+    void (*hashTableUnref)(void*) = nullptr;
+    void* (*itemSecret)(void*) = nullptr;
+    const char* (*valueText)(void*) = nullptr;
+    void (*valueUnref)(void*) = nullptr;
     bool ok = false;
+    bool noPromptOk = false;
 
     SecretServiceFns() {
         lib = dlopen("libsecret-1.so.0", RTLD_NOW | RTLD_LOCAL);
@@ -624,6 +648,17 @@ struct SecretServiceFns {
         clear = (decltype(clear))dlsym(lib, "secret_password_clear_sync");
         passwordFree = (decltype(passwordFree))dlsym(lib, "secret_password_free");
         ok = schemaNew && schemaUnref && store && lookup && clear && passwordFree;
+        attributesBuild = (decltype(attributesBuild))dlsym(lib, "secret_attributes_build");
+        search = (decltype(search))dlsym(lib, "secret_service_search_sync");
+        listNthData = (decltype(listNthData))dlsym(lib, "g_list_nth_data");
+        listFreeFull = (decltype(listFreeFull))dlsym(lib, "g_list_free_full");
+        objectUnref = (decltype(objectUnref))dlsym(lib, "g_object_unref");
+        hashTableUnref = (decltype(hashTableUnref))dlsym(lib, "g_hash_table_unref");
+        itemSecret = (decltype(itemSecret))dlsym(lib, "secret_item_get_secret");
+        valueText = (decltype(valueText))dlsym(lib, "secret_value_get_text");
+        valueUnref = (decltype(valueUnref))dlsym(lib, "secret_value_unref");
+        noPromptOk = ok && attributesBuild && search && listNthData && listFreeFull && objectUnref &&
+                     hashTableUnref && itemSecret && valueText && valueUnref;
         // Leave the library loaded: GLib may have registered types globally.
     }
 };
@@ -672,20 +707,8 @@ bool SealLocalSecret(Str scope, Str purpose, Str plaintext, Str* sealed) {
     return len(*sealed) > 0;
 }
 
-bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
-    *plaintext = {};
-    if (!ValidCredentialContext(scope, purpose) || !str::TrimPrefix(sealed, kSecretServicePrefix) ||
-        !ValidCredentialId(sealed)) return false;
-    SecretServiceFns& service = SecretService();
-    if (!service.ok) return false;
-    void* schema = SecretServiceSchema(service, scope);
-    if (!schema) return false;
-    defer { service.schemaUnref(schema); };
-    TempStr id = str::DupTemp(sealed);
-    TempStr context = NativeSecretPurposeTemp(purpose);
-    char* encoded = service.lookup(schema, nullptr, nullptr, "id", id.s, "purpose", context.s, (const char*)nullptr);
+static bool DecodeSecretServiceValue(const char* encoded, Str* plaintext) {
     if (!encoded) return false;
-    defer { service.passwordFree(encoded); };
     size_t n = strlen(encoded);
     if (n == 0 || n > kMaxCredentialBytes * 2 || n % 2) return false;
     Str decoded(AllocArray<char>((int)n / 2 + 1), (int)n / 2);
@@ -697,6 +720,48 @@ bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
     }
     *plaintext = decoded;
     return true;
+}
+
+static bool OpenSecretServiceValue(Str scope, Str purpose, Str sealed, Str* plaintext, bool allowPrompt) {
+    *plaintext = {};
+    if (!ValidCredentialContext(scope, purpose) || !str::TrimPrefix(sealed, kSecretServicePrefix) ||
+        !ValidCredentialId(sealed)) return false;
+    SecretServiceFns& service = SecretService();
+    if (!service.ok || (!allowPrompt && !service.noPromptOk)) return false;
+    void* schema = SecretServiceSchema(service, scope);
+    if (!schema) return false;
+    defer { service.schemaUnref(schema); };
+    TempStr id = str::DupTemp(sealed);
+    TempStr context = NativeSecretPurposeTemp(purpose);
+    if (allowPrompt) {
+        char* encoded = service.lookup(schema, nullptr, nullptr, "id", id.s, "purpose", context.s, (const char*)nullptr);
+        if (!encoded) return false;
+        defer { service.passwordFree(encoded); };
+        return DecodeSecretServiceValue(encoded, plaintext);
+    }
+    void* attrs = service.attributesBuild(schema, "id", id.s, "purpose", context.s, (const char*)nullptr);
+    if (!attrs) return false;
+    defer { service.hashTableUnref(attrs); };
+    // libsecret documents LOAD_SECRETS=8 and UNLOCK=4. Never include
+    // UNLOCK for automatic PDF loads. A locked item has no loaded value.
+    constexpr int kLoadUnlockedSecrets = 8;
+    void* list = service.search(nullptr, schema, attrs, kLoadUnlockedSecrets, nullptr, nullptr);
+    if (!list) return false;
+    defer { service.listFreeFull(list, service.objectUnref); };
+    void* item = service.listNthData(list, 0);
+    if (!item) return false;
+    void* secret = service.itemSecret(item);
+    if (!secret) return false;
+    defer { service.valueUnref(secret); };
+    return DecodeSecretServiceValue(service.valueText(secret), plaintext);
+}
+
+bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
+    return OpenSecretServiceValue(scope, purpose, sealed, plaintext, true);
+}
+
+bool OpenLocalSecretWithoutPrompt(Str scope, Str purpose, Str sealed, Str* plaintext) {
+    return OpenSecretServiceValue(scope, purpose, sealed, plaintext, false);
 }
 
 bool RemoveLocalSecret(Str scope, Str purpose, Str sealed) {
@@ -719,6 +784,10 @@ bool SealLocalSecret(Str, Str, Str, Str* sealed) {
     return false;
 }
 bool OpenLocalSecret(Str, Str, Str, Str* plaintext) {
+    *plaintext = {};
+    return false;
+}
+bool OpenLocalSecretWithoutPrompt(Str, Str, Str, Str* plaintext) {
     *plaintext = {};
     return false;
 }

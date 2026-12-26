@@ -57,6 +57,7 @@ static const i32 gNoDocWhitelist[] = {
     CmdManageStamps,
     CmdDownloadOptionalHanFont,
     CmdImportOptionalHanFont,
+    CmdProtectSavedCredentials,
     CmdChooseOcrEngine,
     CmdOcrLanguageSetup,
     CmdChangeTheme,
@@ -125,6 +126,7 @@ static const i32 gNoDocWhitelist[] = {
 static const i32 gHiddenOnWasm[] = {
     CmdDownloadOptionalHanFont,
     CmdImportOptionalHanFont,
+    CmdProtectSavedCredentials,
     CmdRunPDFScript,
     CmdLocateFile,
     CmdImagesToPdf,
@@ -591,6 +593,9 @@ CommandVisibility GetCommandVisibility(int cmdId, const AppCommandCtx& ctx, Comm
     if (!HasPermission(Perm::InternetAccess) && origCmdId &&
         (CmdIdInList(origCmdId, removeIfNoInternetPerms) ||
          (origCmdId == CmdSelectionHandler && len(GetCommandStringArg(cmd, kCmdArgURL, {})) > 0))) {
+        return CommandVisibility::Hide;
+    }
+    if ((origCmdId ? origCmdId : cmdId) == CmdProtectSavedCredentials && !CanProtectSavedCredentials()) {
         return CommandVisibility::Hide;
     }
     if (!OptionalFeatureCommandAllowed(origCmdId ? origCmdId : cmdId)) {

@@ -105,14 +105,14 @@ static Str ServerToken() {
     if (OS_WASM || !gSettings) {
         return {};
     }
-    return gSettings->onlineApiKey;
+    return OnlineSessionKey();
 }
 
 static bool CanUseServer() {
     if (!HasPermission(Perm::InternetAccess) || !OnlineSessionConnected()) {
         return false;
     }
-    return OS_WASM || (gSettings && IsOnlineApiKey(gSettings->onlineApiKey));
+    return OS_WASM || IsOnlineApiKey(OnlineSessionKey());
 }
 
 static void Notify(MainWindow* win, Str msg) {

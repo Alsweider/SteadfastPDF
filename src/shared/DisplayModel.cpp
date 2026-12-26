@@ -1058,8 +1058,7 @@ void DisplayModel::GetDisplayState(FileState* fs) {
     fs->contrast = contrast;
     str::ReplaceWithCopy(&fs->layerStates, EngineMupdfChangedLayerStatesTemp(engine));
 
-    str::Free(fs->decryptionKey);
-    fs->decryptionKey = engine->decryptionKey ? str::Dup(engine->decryptionKey) : Str();
+    RecordPdfDecryptionKey(fs, engine->decryptionKey);
 }
 
 // Display rotation of an already-known rectangle. Engine::Transform also

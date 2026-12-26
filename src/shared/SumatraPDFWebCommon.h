@@ -68,27 +68,22 @@ struct OnlineJobReq {
     Str destPath;
     Str displayName;
     Func1<OnlineJobResult*> onDone;
-    ~OnlineJobReq() {
-        str::Free(url);
-        str::Free(token);
-        str::Free(filePath);
-        str::Free(destPath);
-        str::Free(displayName);
-    }
+    ~OnlineJobReq();
 };
 
 struct OnlineVerifyResult {
     u32 id = 0;
     DWORD status = (DWORD)-1;
     DWORD error = 0;
-    Str token;
+    Str token; // opened only for this explicitly requested connection
+    Str origin;
+    Str stored; // sealed setting, or empty when secure storage failed
+    Str savedInput; // original saved representation, if used
     Str message;
+    bool newEnvelope = false;
     bool urlRejected = false;
     Func1<OnlineVerifyResult*> onDone;
-    ~OnlineVerifyResult() {
-        str::Free(token);
-        str::Free(message);
-    }
+    ~OnlineVerifyResult();
 };
 
 bool ValidUploadName(Str name);
@@ -96,6 +91,10 @@ bool IsOnlineApiKey(Str s);
 // Desktop consent is session-local; the hosting website already owns the WASM session.
 bool OnlineSessionConnected();
 void SetOnlineSessionConnected(bool connected);
+// UI-thread views; only populated after an explicit Connect action.
+Str OnlineSessionKey();
+bool SetOnlineSessionKey(Str token, Str origin);
+bool HasSavedOnlineCredential();
 TempStr OnlineAccountTemp();
 void FreeOnlineFiles(Vec<OnlineListedFile>& v);
 bool ParseOnlineFiles(Str body, Vec<OnlineListedFile>& out);
@@ -104,7 +103,7 @@ TempStr OnlineVerifyMsgTemp(const OnlineVerifyResult* res);
 bool OnlineJobFailed(const OnlineJobResult* res, DWORD* lastHttpStatus, TempStr* msg);
 void RememberOnlineJobHash(const OnlineJobResult* res);
 TempStr CheckOnlineUploadTemp(Str path);
-bool StartOnlineVerify(Str token, u32* idOut, Func1<OnlineVerifyResult*> onDone, TempStr* err);
+bool StartOnlineVerify(Str token, u32* idOut, Func1<OnlineVerifyResult*> onDone, TempStr* err, bool saved = false);
 bool StartOnlineList(Str token, u32* idOut, Func1<OnlineJobResult*> onDone, TempStr* err);
 bool StartOnlineUpload(Str token, Str path, u32* idOut, Func1<OnlineJobResult*> onDone, TempStr* err);
 TempStr OnlineDownloadPathTemp(Str name);

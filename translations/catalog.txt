@@ -72416,6 +72416,79 @@ tw:保留整頁
 uk:Залишити всю сторінку
 uz:Butun sahifani saqlash
 vn:Giữ nguyên toàn bộ trang
+:Key removed from saved settings.
+af:Sleutel uit gestoorde instellings verwyder.
+am:Բանալին հեռացվել է պահպանված կարգավորումներից։
+ar:أزيل المفتاح من الإعدادات المحفوظة.
+az:Açar saxlanmış parametrlərdən silindi.
+bg:Ключът е премахнат от запазените настройки.
+bn:সংরক্ষিত সেটিংস থেকে কী সরানো হয়েছে।
+br:Chave removida das configurações salvas.
+bs:Ključ je uklonjen iz sačuvanih postavki.
+by:Ключ выдалены з захаваных налад.
+ca:S'ha suprimit la clau de la configuració desada.
+ca-xv:S'ha suprimit la clau de la configuració desada.
+cn:密钥已从保存的设置中移除。
+co:A chjave hè stata cacciata da e preferenze arregistrate.
+cy:Tynnwyd yr allwedd o'r gosodiadau a gadwyd.
+cz:Klíč byl odstraněn z uloženého nastavení.
+de:Der Schlüssel wurde aus den gespeicherten Einstellungen entfernt.
+dk:Nøglen er fjernet fra de gemte indstillinger.
+el:Το κλειδί αφαιρέθηκε από τις αποθηκευμένες ρυθμίσεις.
+es:Clave eliminada de los ajustes guardados.
+et:Võti eemaldati salvestatud sätetest.
+eu:Gakoa gordetako ezarpenetatik kendu da.
+fa:کلید از تنظیمات ذخیره‌شده حذف شد.
+fi:Avain poistettiin tallennetuista asetuksista.
+fo:Lykilin er tikin úr goymdu stillingunum.
+fr:Clé supprimée des paramètres enregistrés.
+fy-nl:De kaai is út de bewarre ynstellingen fuortsmiten.
+ga:Baineadh an eochair de na socruithe sábháilte.
+gl:Eliminouse a chave dos axustes gardados.
+he:המפתח הוסר מההגדרות השמורות.
+hi:कुंजी सहेजी गई सेटिंग्स से हटा दी गई है।
+hr:Ključ je uklonjen iz spremljenih postavki.
+hu:A kulcs eltávolítva a mentett beállításokból.
+id:Kunci telah dihapus dari pengaturan yang tersimpan.
+it:Chiave rimossa dalle impostazioni salvate.
+ja:保存された設定からキーを削除しました。
+jv:Kunci wis dibusak saka setelan sing disimpen.
+ka:გასაღები წაიშალა შენახული პარამეტრებიდან.
+kr:저장된 설정에서 키를 제거했습니다.
+ku:کلیل لە ڕێکخستنە پاشەکەوتکراوەکان سڕایەوە.
+kw:An alhwedh re beu remwithys dhyworth an settyansow gwithys.
+lt:Raktas pašalintas iš išsaugotų nuostatų.
+lv:Atslēga ir noņemta no saglabātajiem iestatījumiem.
+mk:Клучот е отстранет од зачуваните поставки.
+ml:സംരക്ഷിച്ച ക്രമീകരണങ്ങളിൽ നിന്ന് കീ നീക്കം ചെയ്തു.
+mm:သိမ်းဆည်းထားသော ဆက်တင်များမှ သော့ကို ဖယ်ရှားပြီးပါပြီ။
+my:Kunci telah dikeluarkan daripada tetapan yang disimpan.
+ne:सुरक्षित गरिएका सेटिङहरूबाट कुञ्जी हटाइएको छ।
+nl:Sleutel verwijderd uit de opgeslagen instellingen.
+nn:Nøkkelen er fjerna frå dei lagra innstillingane.
+no:Nøkkelen er fjernet fra de lagrede innstillingene.
+pa:ਸੰਭਾਲੀਆਂ ਸੈਟਿੰਗਾਂ ਤੋਂ ਕੁੰਜੀ ਹਟਾ ਦਿੱਤੀ ਗਈ ਹੈ।
+pl:Klucz usunięto z zapisanych ustawień.
+pt:Chave removida das definições guardadas.
+ro:Cheia a fost eliminată din setările salvate.
+ru:Ключ удалён из сохранённых настроек.
+sat:ᱥᱟᱧᱪᱟᱣᱟᱠᱟᱱ ᱥᱮᱴᱤᱝ ᱠᱷᱚᱱ ᱪᱟᱹᱵᱤ ᱚᱪᱚᱜ ᱮᱱᱟ᱾
+si:යතුර සුරැකි සැකසුම්වලින් ඉවත් කරන ලදී.
+sk:Kľúč bol odstránený z uložených nastavení.
+sl:Ključ je bil odstranjen iz shranjenih nastavitev.
+sn:Kiyi yabviswa mumarongero akachengetwa.
+sp-rs:Ključ je uklonjen iz sačuvanih podešavanja.
+sq:Çelësi u hoq nga cilësimet e ruajtura.
+sr-rs:Кључ је уклоњен из сачуваних подешавања.
+sv:Nyckeln har tagits bort från de sparade inställningarna.
+ta:சேமித்த அமைப்புகளிலிருந்து விசை நீக்கப்பட்டது.
+th:นำคีย์ออกจากการตั้งค่าที่บันทึกไว้แล้ว
+tl:Inalis ang susi sa naka-save na mga setting.
+tr:Anahtar kaydedilmiş ayarlardan kaldırıldı.
+tw:已從儲存的設定中移除金鑰。
+uk:Ключ видалено зі збережених налаштувань.
+uz:Kalit saqlangan sozlamalardan olib tashlandi.
+vn:Đã xoá khoá khỏi cài đặt đã lưu.
 :Key removed from this computer.
 af:Sleutel verwyder van hierdie rekenaar.
 am:Բանալին հեռացվել է այս համակարգչից։
@@ -73292,6 +73365,79 @@ tw:深入了解
 uk:Дізнатися більше
 uz:Batafsil ma'lumot
 vn:Tìm hiểu thêm
+:Leave the field empty to use the saved key.
+af:Laat die veld leeg om die gestoorde sleutel te gebruik.
+am:Դաշտը դատարկ թողեք՝ պահպանված բանալին օգտագործելու համար։
+ar:اترك الحقل فارغًا لاستخدام المفتاح المحفوظ.
+az:Saxlanmış açardan istifadə etmək üçün xananı boş saxlayın.
+bg:Оставете полето празно, за да използвате запазения ключ.
+bn:সংরক্ষিত কী ব্যবহার করতে ঘরটি খালি রাখুন।
+br:Deixe o campo vazio para usar a chave salva.
+bs:Ostavite polje prazno da biste koristili sačuvani ključ.
+by:Пакіньце поле пустым, каб выкарыстаць захаваны ключ.
+ca:Deixeu el camp buit per utilitzar la clau desada.
+ca-xv:Deixeu el camp buit per a utilitzar la clau desada.
+cn:将字段留空以使用已保存的密钥。
+co:Lasciate u campu viotu per impiegà a chjave arregistrata.
+cy:Gadewch y maes yn wag i ddefnyddio'r allwedd a gadwyd.
+cz:Chcete-li použít uložený klíč, ponechte pole prázdné.
+de:Lassen Sie das Feld leer, um den gespeicherten Schlüssel zu verwenden.
+dk:Lad feltet stå tomt for at bruge den gemte nøgle.
+el:Αφήστε το πεδίο κενό για να χρησιμοποιήσετε το αποθηκευμένο κλειδί.
+es:Deje el campo vacío para utilizar la clave guardada.
+et:Salvestatud võtme kasutamiseks jätke väli tühjaks.
+eu:Utzi eremua hutsik gordetako gakoa erabiltzeko.
+fa:برای استفاده از کلید ذخیره‌شده، کادر را خالی بگذارید.
+fi:Jätä kenttä tyhjäksi, jos haluat käyttää tallennettua avainta.
+fo:Lat teigin standa tóman fyri at nýta goymda lykilin.
+fr:Laissez le champ vide pour utiliser la clé enregistrée.
+fy-nl:Lit it fjild leech om de bewarre kaai te brûken.
+ga:Fág an réimse folamh chun an eochair shábháilte a úsáid.
+gl:Deixe o campo baleiro para utilizar a chave gardada.
+he:יש להשאיר את השדה ריק כדי להשתמש במפתח השמור.
+hi:सहेजी गई कुंजी का उपयोग करने के लिए फ़ील्ड खाली छोड़ें।
+hr:Ostavite polje praznim kako biste upotrijebili spremljeni ključ.
+hu:A mentett kulcs használatához hagyja üresen a mezőt.
+id:Kosongkan kolom untuk menggunakan kunci yang tersimpan.
+it:Lasciare vuoto il campo per usare la chiave salvata.
+ja:保存されたキーを使用するには、欄を空白のままにしてください。
+jv:Kothak iki kosongna kanggo nggunakake kunci sing disimpen.
+ka:შენახული გასაღების გამოსაყენებლად ველი ცარიელი დატოვეთ.
+kr:저장된 키를 사용하려면 이 필드를 비워 두세요.
+ku:خانەکە بەتاڵ بهێڵەوە بۆ بەکارهێنانی کلیلی پاشەکەوتکراو.
+kw:Gwith an le gwag rag devnydhya an alhwedh gwithys.
+lt:Palikite lauką tuščią, jei norite naudoti išsaugotą raktą.
+lv:Atstājiet lauku tukšu, lai izmantotu saglabāto atslēgu.
+mk:Оставете го полето празно за да го користите зачуваниот клуч.
+ml:സംരക്ഷിച്ച കീ ഉപയോഗിക്കാൻ ഫീൽഡ് ശൂന്യമായി വിടുക.
+mm:သိမ်းထားသည့် သော့ကို အသုံးပြုရန် အကွက်ကို ဗလာထားပါ။
+my:Biarkan medan kosong untuk menggunakan kunci yang disimpan.
+ne:सुरक्षित गरिएको कुञ्जी प्रयोग गर्न फिल्ड खाली छोड्नुहोस्।
+nl:Laat het veld leeg om de opgeslagen sleutel te gebruiken.
+nn:Lat feltet stå tomt for å bruke den lagra nøkkelen.
+no:La feltet stå tomt for å bruke den lagrede nøkkelen.
+pa:ਸੰਭਾਲੀ ਹੋਈ ਕੁੰਜੀ ਵਰਤਣ ਲਈ ਖੇਤਰ ਖਾਲੀ ਛੱਡੋ।
+pl:Pozostaw pole puste, aby użyć zapisanego klucza.
+pt:Deixe o campo vazio para utilizar a chave guardada.
+ro:Lăsați câmpul gol pentru a utiliza cheia salvată.
+ru:Оставьте поле пустым, чтобы использовать сохранённый ключ.
+sat:ᱥᱟᱧᱪᱟᱣᱟᱠᱟᱱ ᱪᱟᱹᱵᱤ ᱵᱮᱵᱦᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱦᱚᱨᱮᱛ ᱮᱠᱟᱞ ᱫᱚᱦᱚᱭ ᱢᱮ᱾
+si:සුරැකි යතුර භාවිතා කිරීමට මෙම ක්ෂේත්‍රය හිස්ව තබන්න.
+sk:Ak chcete použiť uložený kľúč, nechajte pole prázdne.
+sl:Pustite polje prazno, da uporabite shranjeni ključ.
+sn:Siya nzvimbo iyi isina chinhu kuti ushandise kiyi yakachengetwa.
+sp-rs:Ostavite polje prazno da biste koristili sačuvani ključ.
+sq:Lëreni fushën bosh për të përdorur çelësin e ruajtur.
+sr-rs:Оставите поље празно да бисте користили сачувани кључ.
+sv:Lämna fältet tomt för att använda den sparade nyckeln.
+ta:சேமித்த விசையைப் பயன்படுத்த புலத்தைக் காலியாக விடவும்.
+th:เว้นช่องนี้ว่างไว้เพื่อใช้คีย์ที่บันทึกไว้
+tl:Iwanang blangko ang patlang upang gamitin ang naka-save na susi.
+tr:Kaydedilmiş anahtarı kullanmak için alanı boş bırakın.
+tw:將欄位留空以使用已儲存的金鑰。
+uk:Залиште поле порожнім, щоб використати збережений ключ.
+uz:Saqlangan kalitdan foydalanish uchun maydonni boʻsh qoldiring.
+vn:Để trống trường này để sử dụng khoá đã lưu.
 :Left to right
 af:Links na regs
 am:Ձախից աջ
@@ -95806,6 +95952,79 @@ tr:Özellikler...
 tw:內容...
 uk:Властивості...
 uz:Xususiyatlar...
+:Protect saved credentials...
+af:Beskerm gestoorde aanmeldbesonderhede...
+am:Պաշտպանել պահպանված մուտքի տվյալները...
+ar:حماية بيانات الاعتماد المحفوظة...
+az:Saxlanmış giriş məlumatlarını qoru...
+bg:Защита на запазените данни за достъп...
+bn:সংরক্ষিত প্রবেশ-তথ্য সুরক্ষিত করুন...
+br:Proteger credenciais salvas...
+bs:Zaštiti sačuvane podatke za pristup...
+by:Абараніць захаваныя даныя для доступу...
+ca:Protegeix les credencials desades...
+ca-xv:Protegix les credencials desades...
+cn:保护已保存的凭据...
+co:Prutege i dati d'accessu arregistrati...
+cy:Diogelu manylion mynediad a gadwyd...
+cz:Chránit uložené přihlašovací údaje...
+de:Gespeicherte Zugangsdaten schützen...
+dk:Beskyt gemte adgangsoplysninger...
+el:Προστασία αποθηκευμένων διαπιστευτηρίων...
+es:Proteger credenciales guardadas...
+et:Kaitse salvestatud juurdepääsuandmeid...
+eu:Babestu gordetako sarbide-datuak...
+fa:محافظت از اطلاعات دسترسی ذخیره‌شده...
+fi:Suojaa tallennetut tunnistetiedot...
+fo:Verj goymdar atgongdarupplýsingar...
+fr:Protéger les identifiants enregistrés...
+fy-nl:Bewarre oanmeldgegevens beskermje...
+ga:Cosain na dintiúir shábháilte...
+gl:Protexer credenciais gardadas...
+he:הגנה על פרטי גישה שמורים...
+hi:सहेजे गए प्रवेश-प्रमाणों की सुरक्षा करें...
+hr:Zaštiti spremljene podatke za pristup...
+hu:Mentett hitelesítő adatok védelme...
+id:Lindungi kredensial tersimpan...
+it:Proteggi le credenziali salvate...
+ja:保存された認証情報を保護...
+jv:Lindhungi kredensial sing disimpen...
+ka:შენახული წვდომის მონაცემების დაცვა...
+kr:저장된 자격 증명 보호...
+ku:پاراستنی زانیارییە پاشەکەوتکراوەکانی چوونەژوورەوە...
+kw:Difres an kedhlow entrea gwithys...
+lt:Apsaugoti išsaugotus prisijungimo duomenis...
+lv:Aizsargāt saglabātos piekļuves datus...
+mk:Заштити ги зачуваните податоци за пристап...
+ml:സംരക്ഷിച്ച പ്രവേശനവിവരങ്ങൾ സുരക്ഷിതമാക്കുക...
+mm:သိမ်းဆည်းထားသော ဝင်ရောက်ခွင့်အချက်အလက်ကို ကာကွယ်ရန်...
+my:Lindungi bukti kelayakan yang disimpan...
+ne:सुरक्षित गरिएका पहुँच प्रमाणहरू संरक्षित गर्नुहोस्...
+nl:Opgeslagen toegangsgegevens beschermen...
+nn:Vern lagra tilgangsopplysningar...
+no:Beskytt lagrede tilgangsopplysninger...
+pa:ਸੰਭਾਲੇ ਪਹੁੰਚ ਪ੍ਰਮਾਣ ਸੁਰੱਖਿਅਤ ਕਰੋ...
+pl:Chroń zapisane dane dostępowe...
+pt:Proteger credenciais guardadas...
+ro:Protejați datele de acces salvate...
+ru:Защитить сохранённые учётные данные...
+sat:ᱥᱟᱧᱪᱟᱣᱟᱠᱟᱱ ᱵᱚᱞᱚ ᱮᱱᱟᱢ ᱠᱚ ᱦᱮᱯᱟᱡᱟᱛ ᱢᱮ...
+si:සුරැකි පිවිසුම් තොරතුරු ආරක්ෂා කරන්න...
+sk:Chrániť uložené prihlasovacie údaje...
+sl:Zaščiti shranjene poverilnice...
+sn:Dzivirira zvibvumirano zvekupinda zvakachengetwa...
+sp-rs:Zaštiti sačuvane podatke za pristup...
+sq:Mbroj kredencialet e ruajtura...
+sr-rs:Заштити сачуване податке за приступ...
+sv:Skydda sparade autentiseringsuppgifter...
+ta:சேமித்த அணுகல் சான்றுகளைப் பாதுகாக்கவும்...
+th:ปกป้องข้อมูลรับรองที่บันทึกไว้...
+tl:Protektahan ang naka-save na mga kredensyal...
+tr:Kaydedilmiş kimlik bilgilerini koru...
+tw:保護已儲存的憑證...
+uk:Захистити збережені облікові дані...
+uz:Saqlangan kirish maʼlumotlarini himoyalash...
+vn:Bảo vệ thông tin xác thực đã lưu...
 :Publisher:
 af:Uitgewer:
 am:Հրատարակիչ՝
@@ -107838,6 +108057,152 @@ tw:儲存註解至 '%s'
 uk:Анотації збережені до '%s'
 uz:Izohlar '%s' ga saqlandi
 vn:Đã lưu chú thích tới '%s'
+:Saved credentials are not yet protected. The system credential store may ask to be unlocked.
+af:Gestoorde aanmeldbesonderhede is nog nie beskerm nie. Die stelsel se sleutelberging moet dalk ontsluit word.
+am:Պահպանված մուտքի տվյալները դեռ պաշտպանված չեն։ Հնարավոր է՝ անհրաժեշտ լինի ապակողպել համակարգի պահոցը։
+ar:بيانات الاعتماد المحفوظة غير محمية بعد. قد يطلب النظام فتح مخزن بيانات الاعتماد.
+az:Saxlanmış giriş məlumatları hələ qorunmur. Sistem saxlanacağının kilidini açmaq tələb oluna bilər.
+bg:Запазените данни за достъп още не са защитени. Може да се наложи да отключите системното хранилище.
+bn:সংরক্ষিত প্রবেশ-তথ্য এখনো সুরক্ষিত নয়। সিস্টেমের ভান্ডার আনলক করতে বলা হতে পারে।
+br:As credenciais salvas ainda não estão protegidas. Talvez seja necessário desbloquear o armazenamento de credenciais do sistema.
+bs:Sačuvani podaci za pristup još nisu zaštićeni. Možda ćete morati otključati sistemsko spremište.
+by:Захаваныя даныя для доступу яшчэ не абароненыя. Магчыма, спатрэбіцца разблакіраваць сістэмнае сховішча.
+ca:Les credencials desades encara no estan protegides. Pot ser que calgui desbloquejar el magatzem de credencials del sistema.
+ca-xv:Les credencials desades encara no estan protegides. Pot ser que calga desbloquejar el magatzem de credencials del sistema.
+cn:已保存的凭据尚未受到保护。系统可能会要求解锁凭据存储。
+co:I dati d'accessu arregistrati ùn sò ancu prutetti. Pò esse necessariu di sbluccà u magazinu di u sistema.
+cy:Nid yw'r manylion mynediad a gadwyd wedi'u diogelu eto. Efallai y bydd angen datgloi storfa'r system.
+cz:Uložené přihlašovací údaje ještě nejsou chráněné. Může být nutné odemknout systémové úložiště.
+de:Gespeicherte Zugangsdaten sind noch nicht geschützt. Möglicherweise müssen Sie den Systemschlüsselspeicher entsperren.
+dk:Gemte adgangsoplysninger er endnu ikke beskyttet. Systemets lager til adgangsoplysninger skal muligvis låses op.
+el:Τα αποθηκευμένα διαπιστευτήρια δεν προστατεύονται ακόμη. Ίσως χρειαστεί να ξεκλειδώσετε τον χώρο αποθήκευσης του συστήματος.
+es:Las credenciales guardadas aún no están protegidas. Es posible que deba desbloquear el almacén de credenciales del sistema.
+et:Salvestatud juurdepääsuandmed pole veel kaitstud. Vajalikuks võib osutuda süsteemi hoidla avamine.
+eu:Gordetako sarbide-datuak ez daude babestuta oraindik. Baliteke sistemaren biltegia desblokeatu behar izatea.
+fa:اطلاعات دسترسی ذخیره‌شده هنوز محافظت نشده است. ممکن است لازم باشد مخزن اطلاعات دسترسی سیستم را باز کنید.
+fi:Tallennettuja tunnistetietoja ei ole vielä suojattu. Järjestelmän tunnistetietosäilön lukitus on ehkä avattava.
+fo:Goymdu atgongdarupplýsingarnar eru enn ikki vardar. Neyðugt kann verða at lata upp goymslu kervisins.
+fr:Les identifiants enregistrés ne sont pas encore protégés. Il peut être nécessaire de déverrouiller le magasin d’identifiants du système.
+fy-nl:De bewarre oanmeldgegevens binne noch net beskerme. Mooglik moatte jo de opslach fan it systeem ûntskoattelje.
+ga:Níl na dintiúir shábháilte cosanta fós. Seans go mbeidh ort stór dintiúr an chórais a dhíghlasáil.
+gl:As credenciais gardadas aínda non están protexidas. Pode ser necesario desbloquear o almacén de credenciais do sistema.
+he:פרטי הגישה השמורים עדיין אינם מוגנים. ייתכן שיהיה צורך לבטל את נעילת המאגר של המערכת.
+hi:सहेजे गए प्रवेश-प्रमाण अभी संरक्षित नहीं हैं। सिस्टम के भंडार को अनलॉक करने के लिए कहा जा सकता है।
+hr:Spremljeni podaci za pristup još nisu zaštićeni. Možda ćete morati otključati spremište sustava.
+hu:A mentett hitelesítő adatok még nincsenek védve. Lehet, hogy fel kell oldania a rendszer hitelesítőadat-tárolóját.
+id:Kredensial tersimpan belum dilindungi. Anda mungkin diminta membuka kunci penyimpanan kredensial sistem.
+it:Le credenziali salvate non sono ancora protette. Potrebbe essere necessario sbloccare l'archivio delle credenziali del sistema.
+ja:保存された認証情報はまだ保護されていません。システムの認証情報ストアのロック解除を求められる場合があります。
+jv:Kredensial sing disimpen durung dilindhungi. Sampeyan bisa dijaluk mbukak kunci panyimpenan kredensial sistem.
+ka:შენახული წვდომის მონაცემები ჯერ არ არის დაცული. შესაძლოა სისტემის საცავის განბლოკვა მოგიწიოთ.
+kr:저장된 자격 증명이 아직 보호되지 않았습니다. 시스템 자격 증명 저장소의 잠금 해제가 필요할 수 있습니다.
+ku:زانیارییە پاشەکەوتکراوەکانی چوونەژوورەوە هێشتا پارێزراو نین. ڕەنگە پێویست بێت قوفڵی هەڵگری سیستەم بکەیتەوە.
+kw:An kedhlow entrea gwithys nyns yns diogel hwath. Res martesen yw digelmi gwithva an system.
+lt:Išsaugoti prisijungimo duomenys dar neapsaugoti. Gali reikėti atrakinti sistemos saugyklą.
+lv:Saglabātie piekļuves dati vēl nav aizsargāti. Iespējams, būs jāatbloķē sistēmas krātuve.
+mk:Зачуваните податоци за пристап сè уште не се заштитени. Можеби ќе треба да го отклучите системското складиште.
+ml:സംരക്ഷിച്ച പ്രവേശനവിവരങ്ങൾ ഇതുവരെ സുരക്ഷിതമാക്കിയിട്ടില്ല. സിസ്റ്റം സംഭരണത്തിന്റെ പൂട്ട് തുറക്കേണ്ടി വന്നേക്കാം.
+mm:သိမ်းဆည်းထားသည့် ဝင်ရောက်ခွင့်အချက်အလက်များကို မကာကွယ်ရသေးပါ။ စနစ်သိုလှောင်ရာ၏ လော့ခ်ကို ဖွင့်ရန် တောင်းဆိုနိုင်ပါသည်။
+my:Bukti kelayakan yang disimpan belum dilindungi. Anda mungkin diminta membuka kunci stor bukti kelayakan sistem.
+ne:सुरक्षित गरिएका पहुँच प्रमाणहरू अझै संरक्षित छैनन्। प्रणालीको भण्डार अनलक गर्न भनिन सक्छ।
+nl:Opgeslagen toegangsgegevens zijn nog niet beschermd. Mogelijk moet u de opslag voor toegangsgegevens van het systeem ontgrendelen.
+nn:Lagra tilgangsopplysningar er enno ikkje verna. Det kan vere nødvendig å låse opp systemlageret.
+no:Lagrede tilgangsopplysninger er ennå ikke beskyttet. Systemets lager må kanskje låses opp.
+pa:ਸੰਭਾਲੇ ਪਹੁੰਚ ਪ੍ਰਮਾਣ ਹਾਲੇ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹਨ। ਸਿਸਟਮ ਦੇ ਭੰਡਾਰ ਨੂੰ ਅਨਲੌਕ ਕਰਨ ਲਈ ਕਿਹਾ ਜਾ ਸਕਦਾ ਹੈ।
+pl:Zapisane dane dostępowe nie są jeszcze chronione. Może być konieczne odblokowanie systemowego magazynu danych dostępowych.
+pt:As credenciais guardadas ainda não estão protegidas. Poderá ser necessário desbloquear o repositório de credenciais do sistema.
+ro:Datele de acces salvate nu sunt încă protejate. Este posibil să fie necesară deblocarea depozitului sistemului.
+ru:Сохранённые учётные данные ещё не защищены. Может потребоваться разблокировать системное хранилище.
+sat:ᱥᱟᱧᱪᱟᱣᱟᱠᱟᱱ ᱵᱚᱞᱚ ᱮᱱᱟᱢ ᱠᱚ ᱱᱤᱡ ᱦᱚᱸ ᱦᱮᱯᱟᱡᱟᱛ ᱵᱟᱝ ᱟᱠᱟᱱᱟ᱾ ᱥᱤᱥᱴᱮᱢ ᱨᱮᱱ ᱥᱟᱧᱪᱟᱣ ᱴᱷᱟᱶ ᱡᱷᱤᱡ ᱞᱟᱹᱜᱤᱫ ᱫᱚ ᱠᱩᱞᱤ ᱫᱟᱲᱮᱭᱟᱣᱟᱭ᱾
+si:සුරැකි පිවිසුම් තොරතුරු තවමත් ආරක්ෂා කර නොමැත. පද්ධතියේ තොරතුරු ගබඩාවේ අගුළු හැරීමට සිදු විය හැකිය.
+sk:Uložené prihlasovacie údaje ešte nie sú chránené. Možno budete musieť odomknúť systémové úložisko.
+sl:Shranjene poverilnice še niso zaščitene. Morda boste morali odkleniti sistemsko shrambo poverilnic.
+sn:Zvibvumirano zvekupinda zvakachengetwa hazvisati zvadzivirirwa. Ungafanira kuvhura nzvimbo inochengeterwa zvibvumirano zvekupinda yesistimu.
+sp-rs:Sačuvani podaci za pristup još nisu zaštićeni. Možda ćete morati da otključate sistemsko skladište.
+sq:Kredencialet e ruajtura nuk janë ende të mbrojtura. Mund të duhet të zhbllokoni depon e kredencialeve të sistemit.
+sr-rs:Сачувани подаци за приступ још нису заштићени. Можда ћете морати да откључате системско складиште.
+sv:Sparade autentiseringsuppgifter är ännu inte skyddade. Du kan behöva låsa upp systemets lagring.
+ta:சேமித்த அணுகல் சான்றுகள் இன்னும் பாதுகாக்கப்படவில்லை. முறைமைச் சேமிப்பகத்தைத் திறக்க வேண்டியிருக்கலாம்.
+th:ข้อมูลรับรองที่บันทึกไว้ยังไม่ได้รับการป้องกัน ระบบอาจขอให้ปลดล็อกที่เก็บข้อมูลรับรองของระบบ
+tl:Hindi pa protektado ang naka-save na mga kredensyal. Maaaring kailanganing i-unlock ang imbakan ng kredensyal ng sistema.
+tr:Kaydedilmiş kimlik bilgileri henüz korunmuyor. Sistemin kimlik bilgileri deposunun kilidini açmanız gerekebilir.
+tw:已儲存的憑證尚未受到保護。系統可能要求解鎖憑證存放區。
+uk:Збережені облікові дані ще не захищено. Можливо, потрібно буде розблокувати системне сховище.
+uz:Saqlangan kirish maʼlumotlari hali himoyalanmagan. Tizimning kirish maʼlumotlari omborini qulfdan chiqarish talab qilinishi mumkin.
+vn:Thông tin xác thực đã lưu chưa được bảo vệ. Có thể cần mở khoá kho lưu trữ thông tin xác thực của hệ thống.
+:Saved credentials have been protected.
+af:Gestoorde aanmeldbesonderhede is beskerm.
+am:Պահպանված մուտքի տվյալները պաշտպանված են։
+ar:تمت حماية بيانات الاعتماد المحفوظة.
+az:Saxlanmış giriş məlumatları qorundu.
+bg:Запазените данни за достъп са защитени.
+bn:সংরক্ষিত প্রবেশ-তথ্য সুরক্ষিত হয়েছে।
+br:As credenciais salvas foram protegidas.
+bs:Sačuvani podaci za pristup su zaštićeni.
+by:Захаваныя даныя для доступу абароненыя.
+ca:S'han protegit les credencials desades.
+ca-xv:S'han protegit les credencials desades.
+cn:已保护保存的凭据。
+co:I dati d'accessu arregistrati sò stati prutetti.
+cy:Mae'r manylion mynediad a gadwyd wedi'u diogelu.
+cz:Uložené přihlašovací údaje byly ochráněny.
+de:Die gespeicherten Zugangsdaten wurden geschützt.
+dk:De gemte adgangsoplysninger er beskyttet.
+el:Τα αποθηκευμένα διαπιστευτήρια προστατεύτηκαν.
+es:Las credenciales guardadas están protegidas.
+et:Salvestatud juurdepääsuandmed on kaitstud.
+eu:Gordetako sarbide-datuak babestu dira.
+fa:اطلاعات دسترسی ذخیره‌شده محافظت شد.
+fi:Tallennetut tunnistetiedot on suojattu.
+fo:Goymdu atgongdarupplýsingarnar eru vardar.
+fr:Les identifiants enregistrés ont été protégés.
+fy-nl:De bewarre oanmeldgegevens binne beskerme.
+ga:Tá na dintiúir shábháilte cosanta.
+gl:Protexéronse as credenciais gardadas.
+he:פרטי הגישה השמורים מוגנים כעת.
+hi:सहेजे गए प्रवेश-प्रमाणों को संरक्षित कर दिया गया है।
+hr:Spremljeni podaci za pristup su zaštićeni.
+hu:A mentett hitelesítő adatok védve vannak.
+id:Kredensial tersimpan telah dilindungi.
+it:Le credenziali salvate sono state protette.
+ja:保存された認証情報を保護しました。
+jv:Kredensial sing disimpen wis dilindhungi.
+ka:შენახული წვდომის მონაცემები დაცულია.
+kr:저장된 자격 증명을 보호했습니다.
+ku:زانیارییە پاشەکەوتکراوەکانی چوونەژوورەوە پارێزران.
+kw:An kedhlow entrea gwithys re beu difresys.
+lt:Išsaugoti prisijungimo duomenys apsaugoti.
+lv:Saglabātie piekļuves dati ir aizsargāti.
+mk:Зачуваните податоци за пристап се заштитени.
+ml:സംരക്ഷിച്ച പ്രവേശനവിവരങ്ങൾ സുരക്ഷിതമാക്കി.
+mm:သိမ်းဆည်းထားသော ဝင်ရောက်ခွင့်အချက်အလက်ကို ကာကွယ်ပြီးပါပြီ။
+my:Bukti kelayakan yang disimpan telah dilindungi.
+ne:सुरक्षित गरिएका पहुँच प्रमाणहरू संरक्षित भएका छन्।
+nl:De opgeslagen toegangsgegevens zijn beschermd.
+nn:Dei lagra tilgangsopplysningane er verna.
+no:De lagrede tilgangsopplysningene er beskyttet.
+pa:ਸੰਭਾਲੇ ਪਹੁੰਚ ਪ੍ਰਮਾਣ ਸੁਰੱਖਿਅਤ ਕਰ ਦਿੱਤੇ ਗਏ ਹਨ।
+pl:Zapisane dane dostępowe są chronione.
+pt:As credenciais guardadas foram protegidas.
+ro:Datele de acces salvate au fost protejate.
+ru:Сохранённые учётные данные защищены.
+sat:ᱥᱟᱧᱪᱟᱣᱟᱠᱟᱱ ᱵᱚᱞᱚ ᱮᱱᱟᱢ ᱠᱚ ᱦᱮᱯᱟᱡᱟᱛ ᱮᱱᱟ᱾
+si:සුරැකි පිවිසුම් තොරතුරු ආරක්ෂා කරන ලදී.
+sk:Uložené prihlasovacie údaje boli ochránené.
+sl:Shranjene poverilnice so zaščitene.
+sn:Zvibvumirano zvekupinda zvakachengetwa zvadzivirirwa.
+sp-rs:Sačuvani podaci za pristup su zaštićeni.
+sq:Kredencialet e ruajtura u mbrojtën.
+sr-rs:Сачувани подаци за приступ су заштићени.
+sv:De sparade autentiseringsuppgifterna har skyddats.
+ta:சேமித்த அணுகல் சான்றுகள் பாதுகாக்கப்பட்டன.
+th:ปกป้องข้อมูลรับรองที่บันทึกไว้แล้ว
+tl:Protektado na ang naka-save na mga kredensyal.
+tr:Kaydedilmiş kimlik bilgileri korundu.
+tw:已保護儲存的憑證。
+uk:Збережені облікові дані захищено.
+uz:Saqlangan kirish maʼlumotlari himoyalandi.
+vn:Thông tin xác thực đã lưu đã được bảo vệ.
 :Saved screenshot to '%s'
 af:Skermskoot gestoor na '%s'
 am:Էկրանի լուսանկարը պահպանվել է '%s'
@@ -113772,6 +114137,79 @@ tw:設定(S)...
 uk:Налаштування
 uz:Moslamalar
 vn:Cài đặt
+:Settings could not be saved because their credential configuration is ambiguous or damaged.
+af:Die instellings kon nie gestoor word nie omdat die aanmeldbesonderhede se opstelling dubbelsinnig of beskadig is.
+am:Կարգավորումները չհաջողվեց պահպանել, քանի որ մուտքի տվյալների կազմաձևումը երկիմաստ է կամ վնասված։
+ar:تعذر حفظ الإعدادات لأن تكوين بيانات الاعتماد ملتبس أو تالف.
+az:Giriş məlumatlarının konfiqurasiyası qeyri-müəyyən və ya zədələnmiş olduğu üçün parametrlər saxlanmadı.
+bg:Настройките не можаха да бъдат запазени поради нееднозначна или повредена конфигурация на данните за достъп.
+bn:প্রবেশ-তথ্যের বিন্যাস অস্পষ্ট বা ক্ষতিগ্রস্ত হওয়ায় সেটিংস সংরক্ষণ করা যায়নি।
+br:Não foi possível salvar as configurações porque a configuração de credenciais é ambígua ou está corrompida.
+bs:Postavke nisu mogle biti sačuvane jer je konfiguracija podataka za pristup nejasna ili oštećena.
+by:Не ўдалося захаваць налады праз неадназначную або пашкоджаную канфігурацыю даных для доступу.
+ca:No s'ha pogut desar la configuració perquè la configuració de credencials és ambigua o està malmesa.
+ca-xv:No s'ha pogut desar la configuració perquè la configuració de credencials és ambigua o està malmesa.
+cn:凭据配置不明确或已损坏，无法保存设置。
+co:E preferenze ùn anu pussutu esse arregistrate perchè a cunfigurazione di i dati d'accessu hè ambigua o dannighjata.
+cy:Ni ellid cadw'r gosodiadau oherwydd bod ffurfweddiad y manylion mynediad yn amwys neu wedi'i ddifrodi.
+cz:Nastavení se nepodařilo uložit, protože konfigurace přihlašovacích údajů je nejednoznačná nebo poškozená.
+de:Die Einstellungen konnten wegen einer mehrdeutigen oder beschädigten Zugangsdaten-Konfiguration nicht gespeichert werden.
+dk:Indstillingerne kunne ikke gemmes, fordi konfigurationen af adgangsoplysninger er tvetydig eller beskadiget.
+el:Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων επειδή η διαμόρφωση των διαπιστευτηρίων είναι ασαφής ή κατεστραμμένη.
+es:No se pudieron guardar los ajustes porque la configuración de credenciales es ambigua o está dañada.
+et:Sätteid ei õnnestunud salvestada, sest juurdepääsuandmete konfiguratsioon on mitmetähenduslik või rikutud.
+eu:Ezin izan dira ezarpenak gorde, sarbide-datuen konfigurazioa anbiguoa edo hondatuta dagoelako.
+fa:تنظیمات ذخیره نشد، زیرا پیکربندی اطلاعات دسترسی مبهم یا خراب است.
+fi:Asetuksia ei voitu tallentaa, koska tunnistetietojen määritykset ovat epäselvät tai vioittuneet.
+fo:Stillingarnar kundu ikki goymast, tí uppsetingin av atgongdarupplýsingunum er ógreið ella skadd.
+fr:Impossible d’enregistrer les paramètres, car la configuration des identifiants est ambiguë ou endommagée.
+fy-nl:De ynstellingen koene net bewarre wurde omdat de konfiguraasje fan de oanmeldgegevens ûndúdlik of skansearre is.
+ga:Níorbh fhéidir na socruithe a shábháil toisc go bhfuil cumraíocht na ndintiúr débhríoch nó truaillithe.
+gl:Non se puideron gardar os axustes porque a configuración das credenciais é ambigua ou está danada.
+he:לא ניתן היה לשמור את ההגדרות מכיוון שתצורת פרטי הגישה אינה חד־משמעית או פגומה.
+hi:प्रवेश-प्रमाणों का विन्यास अस्पष्ट या क्षतिग्रस्त होने के कारण सेटिंग्स सहेजी नहीं जा सकीं।
+hr:Postavke se nisu mogle spremiti jer je konfiguracija podataka za pristup nejasna ili oštećena.
+hu:A beállításokat nem sikerült menteni, mert a hitelesítő adatok konfigurációja kétértelmű vagy sérült.
+id:Pengaturan tidak dapat disimpan karena konfigurasi kredensial ambigu atau rusak.
+it:Impossibile salvare le impostazioni perché la configurazione delle credenziali è ambigua o danneggiata.
+ja:認証情報の設定が曖昧または破損しているため、設定を保存できませんでした。
+jv:Setelan ora bisa disimpen amarga konfigurasi kredensial ora cetha utawa rusak.
+ka:პარამეტრების შენახვა ვერ მოხერხდა, რადგან წვდომის მონაცემების კონფიგურაცია ორაზროვანი ან დაზიანებულია.
+kr:자격 증명 구성이 모호하거나 손상되어 설정을 저장할 수 없습니다.
+ku:ڕێکخستنەکان پاشەکەوت نەکران چونکە ڕێکخستنی زانیارییەکانی چوونەژوورەوە ناڕوون یان تێکچووە.
+kw:Ny yllir gwitha an settyansow drefen bos an argerdh kedhlow entrea amstyrys po drogys.
+lt:Nepavyko išsaugoti nuostatų, nes prisijungimo duomenų konfigūracija yra dviprasmiška arba pažeista.
+lv:Neizdevās saglabāt iestatījumus, jo piekļuves datu konfigurācija ir neskaidra vai bojāta.
+mk:Поставките не можеа да се зачуваат бидејќи конфигурацијата на податоците за пристап е нејасна или оштетена.
+ml:പ്രവേശനവിവരങ്ങളുടെ ക്രമീകരണം അവ്യക്തമോ തകരാറിലായതോ ആയതിനാൽ ക്രമീകരണങ്ങൾ സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല.
+mm:ဝင်ရောက်ခွင့်အချက်အလက် ဖွဲ့စည်းပုံ မရှင်းလင်းခြင်း သို့မဟုတ် ပျက်စီးခြင်းကြောင့် ဆက်တင်များကို သိမ်းဆည်း၍ မရပါ။
+my:Tetapan tidak dapat disimpan kerana konfigurasi bukti kelayakan kabur atau rosak.
+ne:पहुँच प्रमाणको कन्फिगरेसन अस्पष्ट वा बिग्रिएको हुनाले सेटिङहरू सुरक्षित गर्न सकिएन।
+nl:De instellingen konden niet worden opgeslagen omdat de configuratie van de toegangsgegevens dubbelzinnig of beschadigd is.
+nn:Innstillingane kunne ikkje lagrast fordi oppsettet for tilgangsopplysningane er tvitydig eller skadd.
+no:Innstillingene kunne ikke lagres fordi oppsettet for tilgangsopplysningene er tvetydig eller skadet.
+pa:ਪਹੁੰਚ ਪ੍ਰਮਾਣਾਂ ਦੀ ਸੰਰਚਨਾ ਅਸਪਸ਼ਟ ਜਾਂ ਖਰਾਬ ਹੋਣ ਕਾਰਨ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ।
+pl:Nie udało się zapisać ustawień, ponieważ konfiguracja danych dostępowych jest niejednoznaczna lub uszkodzona.
+pt:Não foi possível guardar as definições porque a configuração das credenciais é ambígua ou está danificada.
+ro:Setările nu au putut fi salvate deoarece configurația datelor de acces este ambiguă sau deteriorată.
+ru:Не удалось сохранить настройки из-за неоднозначной или повреждённой конфигурации учётных данных.
+sat:ᱵᱚᱞᱚ ᱮᱱᱟᱢ ᱠᱚᱨᱮᱱ ᱥᱮᱴᱤᱝ ᱵᱟᱝ ᱯᱷᱟᱹᱨᱪᱟ ᱥᱮ ᱨᱟᱹᱯᱩᱫᱟᱠᱟᱱ ᱛᱮ ᱥᱮᱴᱤᱝ ᱠᱚ ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ ᱫᱟᱲᱮᱭᱟᱱᱟ᱾
+si:පිවිසුම් තොරතුරු වින්‍යාසය අපැහැදිලි හෝ හානි වී ඇති නිසා සැකසුම් සුරැකීමට නොහැකි විය.
+sk:Nastavenia sa nepodarilo uložiť, pretože konfigurácia prihlasovacích údajov je nejednoznačná alebo poškodená.
+sl:Nastavitev ni bilo mogoče shraniti, ker je konfiguracija poverilnic dvoumna ali poškodovana.
+sn:Marongero haana kukwanisa kuchengetwa nekuti marongero ezvibvumirano zvekupinda haana kujeka kana kuti akakuvadzwa.
+sp-rs:Podešavanja nisu mogla biti sačuvana jer je konfiguracija podataka za pristup nejasna ili oštećena.
+sq:Cilësimet nuk mund të ruheshin, sepse konfigurimi i kredencialeve është i paqartë ose i dëmtuar.
+sr-rs:Подешавања нису могла бити сачувана јер је конфигурација података за приступ нејасна или оштећена.
+sv:Inställningarna kunde inte sparas eftersom konfigurationen av autentiseringsuppgifterna är tvetydig eller skadad.
+ta:அணுகல் சான்றுகளின் அமைப்பு தெளிவற்றதாகவோ சேதமடைந்ததாகவோ இருப்பதால் அமைப்புகளைச் சேமிக்க முடியவில்லை.
+th:ไม่สามารถบันทึกการตั้งค่าได้ เนื่องจากการกำหนดค่าข้อมูลรับรองไม่ชัดเจนหรือเสียหาย
+tl:Hindi ma-save ang mga setting dahil malabo o sira ang kumpigurasyon ng mga kredensyal.
+tr:Kimlik bilgileri yapılandırması belirsiz veya bozuk olduğundan ayarlar kaydedilemedi.
+tw:憑證組態含糊不清或已損毀，無法儲存設定。
+uk:Не вдалося зберегти налаштування, оскільки конфігурація облікових даних неоднозначна або пошкоджена.
+uz:Kirish maʼlumotlari sozlamalari noaniq yoki buzilgan, shu sababli sozlamalarni saqlab boʻlmadi.
+vn:Không thể lưu cài đặt vì cấu hình thông tin xác thực không rõ ràng hoặc bị hỏng.
 :Settings recovery
 af:Herstel van instellings
 am:Կարգավորումների վերականգնում
@@ -126024,6 +126462,79 @@ tw:您的帳戶無法使用所設定的 AI 模型。
 uk:Налаштована модель ШІ недоступна для вашого облікового запису.
 uz:Sozlangan AI modeli sizning hisobingiz uchun mavjud emas.
 vn:Mô hình AI đã cấu hình không khả dụng cho tài khoản của bạn.
+:The credential could not be stored securely. It is available for this session only.
+af:Die aanmeldbesonderhede kon nie veilig gestoor word nie. Dit is slegs vir hierdie sessie beskikbaar.
+am:Մուտքի տվյալները չհաջողվեց անվտանգ պահպանել։ Դրանք հասանելի են միայն այս աշխատաշրջանում։
+ar:تعذر تخزين بيانات الاعتماد بأمان. وهي متاحة لهذه الجلسة فقط.
+az:Giriş məlumatlarını təhlükəsiz saxlamaq mümkün olmadı. Onlar yalnız bu seans üçün əlçatandır.
+bg:Данните за достъп не можаха да бъдат запазени сигурно. Те са достъпни само за тази сесия.
+bn:প্রবেশ-তথ্য নিরাপদে সংরক্ষণ করা যায়নি। এটি শুধু এই সেশনের জন্য উপলব্ধ।
+br:Não foi possível armazenar a credencial com segurança. Ela está disponível apenas nesta sessão.
+bs:Podaci za pristup nisu mogli biti sigurno sačuvani. Dostupni su samo za ovu sesiju.
+by:Не ўдалося бяспечна захаваць даныя для доступу. Яны даступныя толькі ў гэтым сеансе.
+ca:No s'han pogut desar les credencials de manera segura. Només estan disponibles durant aquesta sessió.
+ca-xv:No s'han pogut desar les credencials de manera segura. Només estan disponibles durant esta sessió.
+cn:无法安全存储凭据。该凭据仅在本次会话中可用。
+co:Ùn hè statu pussibule d'arregistrà i dati d'accessu in securità. Sò dispunibuli solu per sta sessione.
+cy:Ni ellid storio'r manylion mynediad yn ddiogel. Maent ar gael ar gyfer y sesiwn hon yn unig.
+cz:Přihlašovací údaje se nepodařilo bezpečně uložit. Jsou dostupné pouze pro tuto relaci.
+de:Die Zugangsdaten konnten nicht sicher gespeichert werden. Sie stehen nur für diese Sitzung zur Verfügung.
+dk:Adgangsoplysningerne kunne ikke gemmes sikkert. De er kun tilgængelige i denne session.
+el:Δεν ήταν δυνατή η ασφαλής αποθήκευση των διαπιστευτηρίων. Είναι διαθέσιμα μόνο για αυτήν την περίοδο λειτουργίας.
+es:No se pudieron guardar las credenciales de forma segura. Solo están disponibles durante esta sesión.
+et:Juurdepääsuandmeid ei õnnestunud turvaliselt salvestada. Need on saadaval ainult selle seansi jooksul.
+eu:Ezin izan dira sarbide-datuak modu seguruan gorde. Saio honetarako soilik daude erabilgarri.
+fa:ذخیرهٔ امن اطلاعات دسترسی ممکن نبود. این اطلاعات فقط در این نشست در دسترس است.
+fi:Tunnistetietoja ei voitu tallentaa turvallisesti. Ne ovat käytettävissä vain tämän istunnon ajan.
+fo:Atgongdarupplýsingarnar kundu ikki goymast trygt. Tær eru bert tøkar í hesi setu.
+fr:Impossible de stocker les identifiants de manière sécurisée. Ils sont disponibles uniquement pour cette session.
+fy-nl:De oanmeldgegevens koene net feilich bewarre wurde. Se binne allinnich foar dizze sesje beskikber.
+ga:Níorbh fhéidir na dintiúir a stóráil go slán. Níl siad ar fáil ach don seisiún seo.
+gl:Non se puideron gardar as credenciais de forma segura. Só están dispoñíbeis durante esta sesión.
+he:לא ניתן היה לאחסן את פרטי הגישה בצורה מאובטחת. הם זמינים להפעלה זו בלבד.
+hi:प्रवेश-प्रमाणों को सुरक्षित रूप से सहेजा नहीं जा सका। वे केवल इस सत्र के लिए उपलब्ध हैं।
+hr:Podaci za pristup nisu se mogli sigurno spremiti. Dostupni su samo za ovu sesiju.
+hu:A hitelesítő adatot nem sikerült biztonságosan tárolni. Csak ebben a munkamenetben érhető el.
+id:Kredensial tidak dapat disimpan dengan aman. Kredensial hanya tersedia untuk sesi ini.
+it:Impossibile memorizzare le credenziali in modo sicuro. Sono disponibili soltanto per questa sessione.
+ja:認証情報を安全に保存できませんでした。このセッション中のみ使用できます。
+jv:Kredensial ora bisa disimpen kanthi aman. Mung kasedhiya kanggo sesi iki.
+ka:წვდომის მონაცემების უსაფრთხოდ შენახვა ვერ მოხერხდა. ისინი მხოლოდ ამ სესიაშია ხელმისაწვდომი.
+kr:자격 증명을 안전하게 저장할 수 없습니다. 이 세션에서만 사용할 수 있습니다.
+ku:نەتوانرا زانیارییەکانی چوونەژوورەوە بە شێوەیەکی پارێزراو پاشەکەوت بکرێن. تەنها بۆ ئەم دانیشتنە بەردەستن.
+kw:Ny yllir gwitha an kedhlow entrea yn tiogel. Yn esedhek ma hepken ymons kavadow.
+lt:Nepavyko saugiai išsaugoti prisijungimo duomenų. Jie prieinami tik šio seanso metu.
+lv:Neizdevās droši saglabāt piekļuves datus. Tie ir pieejami tikai šajā sesijā.
+mk:Податоците за пристап не можеа безбедно да се зачуваат. Достапни се само за оваа сесија.
+ml:പ്രവേശനവിവരങ്ങൾ സുരക്ഷിതമായി സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല. ഈ സെഷനിൽ മാത്രമേ അവ ലഭ്യമാകൂ.
+mm:ဝင်ရောက်ခွင့်အချက်အလက်ကို လုံခြုံစွာ သိမ်းဆည်း၍ မရပါ။ ဤလုပ်ဆောင်မှုကာလအတွင်းသာ အသုံးပြုနိုင်ပါသည်။
+my:Bukti kelayakan tidak dapat disimpan dengan selamat. Ia hanya tersedia untuk sesi ini.
+ne:पहुँच प्रमाणहरू सुरक्षित रूपमा भण्डारण गर्न सकिएन। ती यस सत्रका लागि मात्र उपलब्ध छन्।
+nl:De toegangsgegevens konden niet veilig worden opgeslagen. Ze zijn alleen beschikbaar tijdens deze sessie.
+nn:Tilgangsopplysningane kunne ikkje lagrast trygt. Dei er berre tilgjengelege i denne økta.
+no:Tilgangsopplysningene kunne ikke lagres sikkert. De er bare tilgjengelige i denne økten.
+pa:ਪਹੁੰਚ ਪ੍ਰਮਾਣਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਉਹ ਸਿਰਫ਼ ਇਸ ਸੈਸ਼ਨ ਲਈ ਉਪਲਬਧ ਹਨ।
+pl:Nie udało się bezpiecznie zapisać danych dostępowych. Są dostępne tylko w tej sesji.
+pt:Não foi possível armazenar a credencial de forma segura. Está disponível apenas nesta sessão.
+ro:Datele de acces nu au putut fi stocate în siguranță. Sunt disponibile numai pentru această sesiune.
+ru:Не удалось безопасно сохранить учётные данные. Они доступны только в текущем сеансе.
+sat:ᱵᱚᱞᱚ ᱮᱱᱟᱢ ᱠᱚ ᱦᱮᱯᱟᱡᱟᱛ ᱛᱮ ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ ᱫᱟᱲᱮᱭᱟᱱᱟ᱾ ᱱᱚᱶᱟ ᱥᱮᱥᱚᱱ ᱞᱟᱹᱜᱤᱫ ᱜᱮ ᱧᱟᱢᱚᱜᱼᱟ᱾
+si:පිවිසුම් තොරතුරු ආරක්ෂිතව සුරැකීමට නොහැකි විය. ඒවා මෙම සැසිය සඳහා පමණක් ලබාගත හැකිය.
+sk:Prihlasovacie údaje sa nepodarilo bezpečne uložiť. Sú dostupné iba v tejto relácii.
+sl:Poverilnic ni bilo mogoče varno shraniti. Na voljo so le v tej seji.
+sn:Zvibvumirano zvekupinda hazvina kukwanisa kuchengetwa zvakachengeteka. Zvinowanikwa muchikamu chino chete.
+sp-rs:Podaci za pristup nisu mogli biti bezbedno sačuvani. Dostupni su samo za ovu sesiju.
+sq:Kredencialet nuk mund të ruheshin në mënyrë të sigurt. Janë të disponueshme vetëm për këtë sesion.
+sr-rs:Подаци за приступ нису могли бити безбедно сачувани. Доступни су само за ову сесију.
+sv:Autentiseringsuppgifterna kunde inte lagras säkert. De är endast tillgängliga under den här sessionen.
+ta:அணுகல் சான்றுகளைப் பாதுகாப்பாகச் சேமிக்க முடியவில்லை. அவை இந்த அமர்வில் மட்டுமே கிடைக்கும்.
+th:ไม่สามารถบันทึกข้อมูลรับรองอย่างปลอดภัยได้ ข้อมูลนี้ใช้ได้เฉพาะในเซสชันนี้เท่านั้น
+tl:Hindi ligtas na maiimbak ang mga kredensyal. Magagamit lamang ang mga ito sa sesyong ito.
+tr:Kimlik bilgileri güvenli biçimde saklanamadı. Yalnızca bu oturumda kullanılabilir.
+tw:無法安全地儲存憑證。憑證僅在本次工作階段可用。
+uk:Не вдалося безпечно зберегти облікові дані. Вони доступні лише в цьому сеансі.
+uz:Kirish maʼlumotlarini xavfsiz saqlab boʻlmadi. Ular faqat ushbu seansda mavjud.
+vn:Không thể lưu thông tin xác thực một cách an toàn. Thông tin này chỉ có sẵn trong phiên này.
 :The document changed before OCR finished.
 af:Die dokument het verander voordat OCR voltooi is.
 am:Փաստաթուղթը փոխվեց մինչև OCR-ի ավարտը։
@@ -126170,6 +126681,79 @@ tw:使用文件本身的樣式。
 uk:Використовується власне стилювання документа.
 uz:Hujjatning o'z uslubi qo'llaniladi.
 vn:Kiểu dáng riêng của tài liệu được sử dụng.
+:The existing credential could not be migrated to protected storage.
+af:Die bestaande aanmeldbesonderhede kon nie na beskermde berging oorgedra word nie.
+am:Չհաջողվեց առկա մուտքի տվյալները տեղափոխել պաշտպանված պահոց։
+ar:تعذر نقل بيانات الاعتماد الحالية إلى تخزين محمي.
+az:Mövcud giriş məlumatlarını qorunan saxlanacağa köçürmək mümkün olmadı.
+bg:Съществуващите данни за достъп не можаха да бъдат прехвърлени в защитено хранилище.
+bn:বিদ্যমান প্রবেশ-তথ্য সুরক্ষিত ভান্ডারে স্থানান্তর করা যায়নি।
+br:Não foi possível transferir a credencial existente para o armazenamento protegido.
+bs:Postojeći podaci za pristup nisu mogli biti preneseni u zaštićeno spremište.
+by:Не ўдалося перанесці наяўныя даныя для доступу ў абароненае сховішча.
+ca:No s'han pogut traslladar les credencials existents a un magatzem protegit.
+ca-xv:No s'han pogut traslladar les credencials existents a un magatzem protegit.
+cn:无法将现有凭据迁移到受保护的存储中。
+co:Ùn hè statu pussibule di trasferisce i dati d'accessu esistenti in un magazinu prutettu.
+cy:Ni ellid symud y manylion mynediad presennol i storfa ddiogel.
+cz:Stávající přihlašovací údaje se nepodařilo přesunout do chráněného úložiště.
+de:Die vorhandenen Zugangsdaten konnten nicht in den geschützten Speicher übertragen werden.
+dk:De eksisterende adgangsoplysninger kunne ikke overføres til beskyttet lagring.
+el:Δεν ήταν δυνατή η μεταφορά των υπαρχόντων διαπιστευτηρίων σε προστατευμένο χώρο αποθήκευσης.
+es:No se pudieron trasladar las credenciales existentes al almacenamiento protegido.
+et:Olemasolevaid juurdepääsuandmeid ei õnnestunud kaitstud hoidlasse üle kanda.
+eu:Ezin izan dira lehendik dauden sarbide-datuak biltegi babestura eraman.
+fa:انتقال اطلاعات دسترسی موجود به فضای ذخیره‌سازی محافظت‌شده ممکن نبود.
+fi:Olemassa olevia tunnistetietoja ei voitu siirtää suojattuun säilöön.
+fo:Tað bar ikki til at flyta verandi atgongdarupplýsingar í vardu goymsluna.
+fr:Impossible de transférer les identifiants existants vers un stockage protégé.
+fy-nl:De besteande oanmeldgegevens koene net nei beskerme opslach oerbrocht wurde.
+ga:Níorbh fhéidir na dintiúir atá ann a aistriú go stóras cosanta.
+gl:Non se puideron trasladar as credenciais existentes ao almacenamento protexido.
+he:לא ניתן היה להעביר את פרטי הגישה הקיימים לאחסון מוגן.
+hi:मौजूदा प्रवेश-प्रमाणों को संरक्षित भंडार में स्थानांतरित नहीं किया जा सका।
+hr:Postojeći podaci za pristup nisu se mogli prenijeti u zaštićenu pohranu.
+hu:A meglévő hitelesítő adatot nem sikerült védett tárolóba áthelyezni.
+id:Kredensial yang sudah ada tidak dapat dipindahkan ke penyimpanan terlindungi.
+it:Impossibile trasferire le credenziali esistenti nell'archivio protetto.
+ja:既存の認証情報を保護されたストレージに移行できませんでした。
+jv:Kredensial sing wis ana ora bisa dipindhah menyang panyimpenan sing dilindhungi.
+ka:არსებული წვდომის მონაცემების დაცულ საცავში გადატანა ვერ მოხერხდა.
+kr:기존 자격 증명을 보호된 저장소로 이전할 수 없습니다.
+ku:نەتوانرا زانیارییە هەنووکەییەکانی چوونەژوورەوە بگوازرێنەوە بۆ هەڵگری پارێزراو.
+kw:Ny yllir treusworra an kedhlow entrea a-lemmyn dhe wias diogel.
+lt:Nepavyko perkelti esamų prisijungimo duomenų į apsaugotą saugyklą.
+lv:Neizdevās pārvietot esošos piekļuves datus uz aizsargātu krātuvi.
+mk:Постојните податоци за пристап не можеа да се пренесат во заштитено складиште.
+ml:നിലവിലുള്ള പ്രവേശനവിവരങ്ങൾ സുരക്ഷിത സംഭരണത്തിലേക്ക് മാറ്റാൻ കഴിഞ്ഞില്ല.
+mm:ရှိပြီးသား ဝင်ရောက်ခွင့်အချက်အလက်ကို ကာကွယ်ထားသည့် သိုလှောင်ရာသို့ ရွှေ့ပြောင်း၍ မရပါ။
+my:Bukti kelayakan sedia ada tidak dapat dipindahkan ke storan terlindung.
+ne:विद्यमान पहुँच प्रमाणहरूलाई संरक्षित भण्डारमा सार्न सकिएन।
+nl:De bestaande toegangsgegevens konden niet naar beveiligde opslag worden overgezet.
+nn:Dei eksisterande tilgangsopplysningane kunne ikkje flyttast til verna lagring.
+no:De eksisterende tilgangsopplysningene kunne ikke flyttes til beskyttet lagring.
+pa:ਮੌਜੂਦਾ ਪਹੁੰਚ ਪ੍ਰਮਾਣਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਭੰਡਾਰ ਵਿੱਚ ਨਹੀਂ ਲਿਜਾਇਆ ਜਾ ਸਕਿਆ।
+pl:Nie udało się przenieść istniejących danych dostępowych do chronionego magazynu.
+pt:Não foi possível transferir a credencial existente para o armazenamento protegido.
+ro:Datele de acces existente nu au putut fi transferate într-un spațiu de stocare protejat.
+ru:Не удалось перенести существующие учётные данные в защищённое хранилище.
+sat:ᱢᱮᱱᱟᱜ ᱵᱚᱞᱚ ᱮᱱᱟᱢ ᱠᱚ ᱦᱮᱯᱟᱡᱟᱛ ᱥᱟᱧᱪᱟᱣ ᱴᱷᱟᱶ ᱨᱮ ᱵᱟᱝ ᱩᱪᱟᱹᱲ ᱫᱟᱲᱮᱭᱟᱱᱟ᱾
+si:පවතින පිවිසුම් තොරතුරු ආරක්ෂිත ගබඩාවකට මාරු කිරීමට නොහැකි විය.
+sk:Existujúce prihlasovacie údaje sa nepodarilo presunúť do chráneného úložiska.
+sl:Obstoječih poverilnic ni bilo mogoče prenesti v zaščiteno shrambo.
+sn:Zvibvumirano zvekupinda zviripo hazvina kukwanisa kutamisirwa kunzvimbo yakachengetedzwa.
+sp-rs:Postojeći podaci za pristup nisu mogli biti prebačeni u zaštićeno skladište.
+sq:Kredencialet ekzistuese nuk mund të kaloheshin në një depo të mbrojtur.
+sr-rs:Постојећи подаци за приступ нису могли бити пребачени у заштићено складиште.
+sv:De befintliga autentiseringsuppgifterna kunde inte flyttas till skyddad lagring.
+ta:ஏற்கெனவே உள்ள அணுகல் சான்றுகளைப் பாதுகாக்கப்பட்ட சேமிப்பகத்திற்கு மாற்ற முடியவில்லை.
+th:ไม่สามารถย้ายข้อมูลรับรองเดิมไปยังที่เก็บข้อมูลที่มีการป้องกันได้
+tl:Hindi mailipat ang mga umiiral na kredensyal sa protektadong imbakan.
+tr:Mevcut kimlik bilgileri korumalı depolamaya aktarılamadı.
+tw:無法將現有憑證移轉至受保護的儲存空間。
+uk:Не вдалося перенести наявні облікові дані до захищеного сховища.
+uz:Mavjud kirish maʼlumotlarini himoyalangan omborga koʻchirib boʻlmadi.
+vn:Không thể chuyển thông tin xác thực hiện có vào kho lưu trữ được bảo vệ.
 :The file could not be read
 af:Die lêer kon nie gelees word nie
 am:Ֆայլը հնարավոր չէ կարդալ
@@ -126819,6 +127403,79 @@ tw:安裝程式已損壞。請重新下載。\n很抱歉給您帶來不便！
 uk:Інсталятор було пошкоджено. Будь ласка завантажте його знову.\nВибачте за незручності!
 uz:O'rnatuvchi buzilgan. Qaytadan yuklab oling. \nNoqulayliklar uchun uzr so'raymiz!
 vn:Trình cài đặt đã bị lỗi. Xin vui lòng tải về lần nữa.\nRất tiếc về sự bất tiện này!
+:The key could not be removed from all settings backups. Close other instances and try again.
+af:Die sleutel kon nie uit alle rugsteunkopieë van die instellings verwyder word nie. Sluit ander instansies en probeer weer.
+am:Բանալին չհաջողվեց հեռացնել կարգավորումների բոլոր պահուստային պատճեններից։ Փակեք մյուս օրինակները և կրկին փորձեք։
+ar:تعذر إزالة المفتاح من جميع نسخ الإعدادات الاحتياطية. أغلق مثيلات البرنامج الأخرى وحاول مجددًا.
+az:Açarı parametrlərin bütün ehtiyat nüsxələrindən silmək mümkün olmadı. Digər proqram nüsxələrini bağlayın və yenidən cəhd edin.
+bg:Ключът не можа да бъде премахнат от всички резервни копия на настройките. Затворете другите екземпляри и опитайте отново.
+bn:সেটিংসের সব ব্যাকআপ থেকে কী সরানো যায়নি। প্রোগ্রামের অন্য ইনস্ট্যান্সগুলো বন্ধ করে আবার চেষ্টা করুন।
+br:Não foi possível remover a chave de todas as cópias de segurança das configurações. Feche outras instâncias e tente novamente.
+bs:Ključ nije mogao biti uklonjen iz svih sigurnosnih kopija postavki. Zatvorite ostale instance i pokušajte ponovo.
+by:Не ўдалося выдаліць ключ з усіх рэзервовых копій налад. Закрыйце іншыя асобнікі праграмы і паспрабуйце зноў.
+ca:No s'ha pogut suprimir la clau de totes les còpies de seguretat de la configuració. Tanqueu les altres instàncies i torneu-ho a provar.
+ca-xv:No s'ha pogut suprimir la clau de totes les còpies de seguretat de la configuració. Tanqueu les altres instàncies i torneu-ho a provar.
+cn:无法从所有设置备份中移除密钥。请关闭其他程序实例后重试。
+co:Ùn hè statu pussibule di caccià a chjave da tutte e copie di salvezza di e preferenze. Chjudite l'altre istanze è ripruvate.
+cy:Ni ellid tynnu'r allwedd o bob copi wrth gefn o'r gosodiadau. Caewch yr achosion eraill a rhowch gynnig arall arni.
+cz:Klíč se nepodařilo odstranit ze všech záloh nastavení. Zavřete ostatní instance programu a zkuste to znovu.
+de:Der Schlüssel konnte nicht aus allen Einstellungssicherungen entfernt werden. Schließen Sie die anderen Programminstanzen und versuchen Sie es erneut.
+dk:Nøglen kunne ikke fjernes fra alle sikkerhedskopier af indstillingerne. Luk andre instanser, og prøv igen.
+el:Δεν ήταν δυνατή η αφαίρεση του κλειδιού από όλα τα αντίγραφα ασφαλείας των ρυθμίσεων. Κλείστε τις υπόλοιπες παρουσίες του προγράμματος και δοκιμάστε ξανά.
+es:No se pudo eliminar la clave de todas las copias de seguridad de los ajustes. Cierre las demás instancias y vuelva a intentarlo.
+et:Võtit ei õnnestunud eemaldada kõigist sätete varukoopiatest. Sulgege teised programmi eksemplarid ja proovige uuesti.
+eu:Ezin izan da gakoa ezarpenen segurtasun-kopia guztietatik kendu. Itxi gainerako instantziak eta saiatu berriro.
+fa:کلید از همهٔ نسخه‌های پشتیبان تنظیمات حذف نشد. نمونه‌های دیگر برنامه را ببندید و دوباره تلاش کنید.
+fi:Avainta ei voitu poistaa kaikista asetusten varmuuskopioista. Sulje muut ohjelman ilmentymät ja yritä uudelleen.
+fo:Lykilin kundi ikki takast úr øllum trygdaravritunum av stillingunum. Lat hini forritsvindeyguni aftur og royn aftur.
+fr:Impossible de supprimer la clé de toutes les sauvegardes des paramètres. Fermez les autres instances et réessayez.
+fy-nl:De kaai koe net út alle reservekopyen fan de ynstellingen fuortsmiten wurde. Slút oare eksimplaren en besykje it opnij.
+ga:Níorbh fhéidir an eochair a bhaint de gach cúltaca de na socruithe. Dún na cóipeanna eile den ríomhchlár agus bain triail eile as.
+gl:Non se puido eliminar a chave de todas as copias de seguridade dos axustes. Peche as outras instancias e ténteo de novo.
+he:לא ניתן היה להסיר את המפתח מכל גיבויי ההגדרות. יש לסגור מופעים אחרים ולנסות שוב.
+hi:सेटिंग्स की सभी बैकअप प्रतियों से कुंजी नहीं हटाई जा सकी। प्रोग्राम के अन्य इंस्टेंस बंद करें और फिर प्रयास करें।
+hr:Ključ se nije mogao ukloniti iz svih sigurnosnih kopija postavki. Zatvorite ostale instance i pokušajte ponovno.
+hu:A kulcsot nem sikerült eltávolítani a beállítások összes biztonsági másolatából. Zárja be a többi példányt, és próbálja újra.
+id:Kunci tidak dapat dihapus dari semua cadangan pengaturan. Tutup instans lain dan coba lagi.
+it:Impossibile rimuovere la chiave da tutte le copie di riserva delle impostazioni. Chiudere le altre istanze e riprovare.
+ja:設定のすべてのバックアップからキーを削除できませんでした。他のインスタンスを閉じて再試行してください。
+jv:Kunci ora bisa dibusak saka kabeh salinan cadangan setelan. Tutup instans liyane lan coba maneh.
+ka:გასაღების პარამეტრების ყველა სარეზერვო ასლიდან წაშლა ვერ მოხერხდა. დახურეთ პროგრამის სხვა ინსტანციები და თავიდან სცადეთ.
+kr:모든 설정 백업에서 키를 제거할 수 없습니다. 다른 프로그램 인스턴스를 닫고 다시 시도하세요.
+ku:نەتوانرا کلیل لە هەموو کۆپییە پاشەکەوتەکانی ڕێکخستن بسڕدرێتەوە. نمونەکانی تری بەرنامەکە دابخە و دووبارە هەوڵ بدەوە.
+kw:Ny yllir remwitha an alhwedh dhyworth pub dasskrif an settyansow. Degea an esemplow erel ha assay arta.
+lt:Nepavyko pašalinti rakto iš visų nuostatų atsarginių kopijų. Užverkite kitus programos egzempliorius ir bandykite dar kartą.
+lv:Neizdevās noņemt atslēgu no visām iestatījumu dublējumkopijām. Aizveriet citus programmas eksemplārus un mēģiniet vēlreiz.
+mk:Клучот не можеше да се отстрани од сите резервни копии на поставките. Затворете ги другите инстанци и обидете се повторно.
+ml:ക്രമീകരണങ്ങളുടെ എല്ലാ ബാക്കപ്പുകളിൽ നിന്നും കീ നീക്കം ചെയ്യാൻ കഴിഞ്ഞില്ല. പ്രോഗ്രാമിന്റെ മറ്റ് ഇൻസ്റ്റൻസുകൾ അടച്ച് വീണ്ടും ശ്രമിക്കുക.
+mm:ဆက်တင်အရန်ကူးယူမှုအားလုံးမှ သော့ကို ဖယ်ရှား၍ မရပါ။ ပရိုဂရမ်၏ အခြားအင်စတန့်များကို ပိတ်ပြီး ထပ်မံကြိုးစားပါ။
+my:Kunci tidak dapat dikeluarkan daripada semua sandaran tetapan. Tutup tika program yang lain dan cuba lagi.
+ne:सेटिङका सबै ब्याकअपबाट कुञ्जी हटाउन सकिएन। प्रोग्रामका अन्य इन्स्ट्यान्सहरू बन्द गरेर फेरि प्रयास गर्नुहोस्।
+nl:De sleutel kon niet uit alle reservekopieën van de instellingen worden verwijderd. Sluit andere instanties en probeer het opnieuw.
+nn:Nøkkelen kunne ikkje fjernast frå alle tryggleikskopiane av innstillingane. Lukk andre instansar og prøv igjen.
+no:Nøkkelen kunne ikke fjernes fra alle sikkerhetskopiene av innstillingene. Lukk andre instanser og prøv igjen.
+pa:ਸੈਟਿੰਗਾਂ ਦੇ ਸਾਰੇ ਬੈਕਅੱਪਾਂ ਤੋਂ ਕੁੰਜੀ ਨਹੀਂ ਹਟਾਈ ਜਾ ਸਕੀ। ਪ੍ਰੋਗਰਾਮ ਦੀਆਂ ਹੋਰ ਚੱਲ ਰਹੀਆਂ ਕਾਪੀਆਂ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+pl:Nie udało się usunąć klucza ze wszystkich kopii zapasowych ustawień. Zamknij pozostałe instancje i spróbuj ponownie.
+pt:Não foi possível remover a chave de todas as cópias de segurança das definições. Feche as outras instâncias e tente novamente.
+ro:Cheia nu a putut fi eliminată din toate copiile de siguranță ale setărilor. Închideți celelalte instanțe și încercați din nou.
+ru:Не удалось удалить ключ из всех резервных копий настроек. Закройте другие экземпляры программы и повторите попытку.
+sat:ᱥᱮᱴᱤᱝ ᱨᱮᱱ ᱥᱟᱱᱟᱢ ᱵᱮᱠᱟᱯ ᱠᱷᱚᱱ ᱪᱟᱹᱵᱤ ᱵᱟᱝ ᱚᱪᱚᱜ ᱫᱟᱲᱮᱭᱟᱱᱟ᱾ ᱮᱴᱟᱜ ᱯᱨᱚᱜᱨᱟᱢ ᱠᱚ ᱵᱚᱱᱫᱚ ᱠᱮᱛᱮ ᱟᱨᱦᱚᱸ ᱪᱮᱥᱴᱟᱭ ᱢᱮ᱾
+si:සැකසුම්වල සියලු උපස්ථවලින් යතුර ඉවත් කිරීමට නොහැකි විය. අනෙකුත් වැඩසටහන් අවස්ථා වසා නැවත උත්සාහ කරන්න.
+sk:Kľúč sa nepodarilo odstrániť zo všetkých záloh nastavení. Zatvorte ostatné inštancie a skúste to znova.
+sl:Ključa ni bilo mogoče odstraniti iz vseh varnostnih kopij nastavitev. Zaprite druge primerke programa in poskusite znova.
+sn:Kiyi haina kukwanisa kubviswa mumakopi ese emarongero. Vhara zvimwe zvikamu zvepurogiramu woedzazve.
+sp-rs:Ključ nije mogao biti uklonjen iz svih rezervnih kopija podešavanja. Zatvorite ostale instance i pokušajte ponovo.
+sq:Çelësi nuk mund të hiqej nga të gjitha kopjet rezervë të cilësimeve. Mbyllni instancat e tjera dhe provoni përsëri.
+sr-rs:Кључ није могао бити уклоњен из свих резервних копија подешавања. Затворите остале инстанце и покушајте поново.
+sv:Nyckeln kunde inte tas bort från alla säkerhetskopior av inställningarna. Stäng andra instanser och försök igen.
+ta:அமைப்புகளின் எல்லாக் காப்புப் பிரதிகளிலிருந்தும் விசையை நீக்க முடியவில்லை. நிரலின் மற்ற நிகழ்வுகளை மூடிவிட்டு மீண்டும் முயலவும்.
+th:ไม่สามารถนำคีย์ออกจากข้อมูลสำรองการตั้งค่าทั้งหมดได้ ปิดอินสแตนซ์อื่นแล้วลองอีกครั้ง
+tl:Hindi maalis ang susi sa lahat ng backup ng mga setting. Isara ang ibang mga instansiya at subukang muli.
+tr:Anahtar tüm ayar yedeklerinden kaldırılamadı. Diğer program örneklerini kapatıp yeniden deneyin.
+tw:無法從所有設定備份中移除金鑰。請關閉其他程式執行個體後重試。
+uk:Не вдалося видалити ключ з усіх резервних копій налаштувань. Закрийте інші примірники програми та спробуйте ще раз.
+uz:Kalitni sozlamalarning barcha zaxira nusxalaridan olib tashlab boʻlmadi. Dasturning boshqa nusxalarini yoping va qayta urinib koʻring.
+vn:Không thể xoá khoá khỏi tất cả bản sao lưu cài đặt. Hãy đóng các phiên bản đang chạy khác rồi thử lại.
 :The key is a password for the files on the account.
 af:Die sleutel is 'n wagwoord vir die lêers op die rekening.
 am:Բանալին հաշվի ֆայլերի համար գաղտնաբառ է:
@@ -126892,6 +127549,79 @@ tw:該金鑰是帳戶中檔案的密碼。
 uk:Ключ є паролем для файлів у цьому обліковому записі.
 uz:Kalit hisobdagi fayllar uchun parol hisoblanadi.
 vn:Khóa này là mật khẩu cho các tệp trên tài khoản.
+:The key was removed from settings, but could not be removed from the system credential store.
+af:Die sleutel is uit instellings verwyder, maar kon nie uit die stelsel se sleutelberging verwyder word nie.
+am:Բանալին հեռացվել է կարգավորումներից, բայց չհաջողվեց այն հեռացնել համակարգի գաղտնի տվյալների պահոցից։
+ar:أزيل المفتاح من الإعدادات، لكن تعذرت إزالته من مخزن بيانات الاعتماد في النظام.
+az:Açar parametrlərdən silindi, lakin sistemin giriş məlumatları saxlanacağından silinmədi.
+bg:Ключът е премахнат от настройките, но не можа да бъде премахнат от системното хранилище за данни за достъп.
+bn:সেটিংস থেকে কী সরানো হয়েছে, কিন্তু সিস্টেমের প্রবেশ-তথ্যের ভান্ডার থেকে সরানো যায়নি।
+br:A chave foi removida das configurações, mas não pôde ser removida do armazenamento de credenciais do sistema.
+bs:Ključ je uklonjen iz postavki, ali nije mogao biti uklonjen iz sistemskog spremišta podataka za pristup.
+by:Ключ выдалены з налад, але не ўдалося выдаліць яго з сістэмнага сховішча даных для доступу.
+ca:S'ha suprimit la clau de la configuració, però no s'ha pogut suprimir del magatzem de credencials del sistema.
+ca-xv:S'ha suprimit la clau de la configuració, però no s'ha pogut suprimir del magatzem de credencials del sistema.
+cn:密钥已从设置中移除，但无法从系统凭据存储中移除。
+co:A chjave hè stata cacciata da e preferenze, ma micca da u magazinu di dati d'accessu di u sistema.
+cy:Tynnwyd yr allwedd o'r gosodiadau, ond ni ellid ei thynnu o storfa manylion mynediad y system.
+cz:Klíč byl odstraněn z nastavení, ale nepodařilo se ho odstranit ze systémového úložiště přihlašovacích údajů.
+de:Der Schlüssel wurde aus den Einstellungen entfernt, konnte aber nicht aus dem Systemschlüsselspeicher gelöscht werden.
+dk:Nøglen er fjernet fra indstillingerne, men kunne ikke fjernes fra systemets lager til adgangsoplysninger.
+el:Το κλειδί αφαιρέθηκε από τις ρυθμίσεις, αλλά όχι από τον χώρο αποθήκευσης διαπιστευτηρίων του συστήματος.
+es:La clave se eliminó de los ajustes, pero no se pudo eliminar del almacén de credenciales del sistema.
+et:Võti eemaldati sätetest, kuid seda ei õnnestunud eemaldada süsteemi juurdepääsuandmete hoidlast.
+eu:Gakoa ezarpenetatik kendu da, baina ezin izan da sistemaren sarbide-datuen biltegitik kendu.
+fa:کلید از تنظیمات حذف شد، اما حذف آن از مخزن اطلاعات دسترسی سیستم ممکن نبود.
+fi:Avain poistettiin asetuksista, mutta sitä ei voitu poistaa järjestelmän tunnistetietosäilöstä.
+fo:Lykilin er tikin úr stillingunum, men kundi ikki takast úr atgongdargoymslu kervisins.
+fr:La clé a été supprimée des paramètres, mais pas du magasin d’identifiants du système.
+fy-nl:De kaai is út de ynstellingen fuortsmiten, mar koe net út de oanmeldgegevensopslach fan it systeem fuortsmiten wurde.
+ga:Baineadh an eochair de na socruithe, ach níorbh fhéidir í a bhaint as stór dintiúr an chórais.
+gl:Eliminouse a chave dos axustes, mais non se puido eliminar do almacén de credenciais do sistema.
+he:המפתח הוסר מההגדרות, אך לא ניתן היה להסירו ממאגר פרטי הגישה של המערכת.
+hi:कुंजी सेटिंग्स से हटा दी गई है, लेकिन सिस्टम के प्रवेश-प्रमाण भंडार से नहीं हटाई जा सकी।
+hr:Ključ je uklonjen iz postavki, ali se nije mogao ukloniti iz sustavnog spremišta podataka za pristup.
+hu:A kulcsot eltávolítottuk a beállításokból, de a rendszer hitelesítőadat-tárolójából nem sikerült eltávolítani.
+id:Kunci telah dihapus dari pengaturan, tetapi tidak dapat dihapus dari penyimpanan kredensial sistem.
+it:La chiave è stata rimossa dalle impostazioni, ma non è stato possibile rimuoverla dall'archivio delle credenziali del sistema.
+ja:設定からキーを削除しましたが、システムの認証情報ストアからは削除できませんでした。
+jv:Kunci wis dibusak saka setelan, nanging ora bisa dibusak saka panyimpenan kredensial sistem.
+ka:გასაღები პარამეტრებიდან წაიშალა, მაგრამ სისტემის წვდომის მონაცემების საცავიდან ვერ წაიშალა.
+kr:설정에서 키를 제거했지만 시스템 자격 증명 저장소에서는 제거할 수 없습니다.
+ku:کلیل لە ڕێکخستنەکان سڕایەوە، بەڵام نەتوانرا لە هەڵگری زانیارییەکانی چوونەژوورەوەی سیستەم بسڕدرێتەوە.
+kw:An alhwedh re beu remwithys dhyworth an settyansow, mes ny yllir y remwitha dhyworth gwithva kedhlow entrea an system.
+lt:Raktas pašalintas iš nuostatų, bet nepavyko jo pašalinti iš sistemos prisijungimo duomenų saugyklos.
+lv:Atslēga ir noņemta no iestatījumiem, bet to neizdevās noņemt no sistēmas piekļuves datu krātuves.
+mk:Клучот е отстранет од поставките, но не можеше да се отстрани од системското складиште за податоци за пристап.
+ml:ക്രമീകരണങ്ങളിൽ നിന്ന് കീ നീക്കം ചെയ്തു, എന്നാൽ സിസ്റ്റത്തിന്റെ പ്രവേശനവിവര സംഭരണത്തിൽ നിന്ന് നീക്കം ചെയ്യാൻ കഴിഞ്ഞില്ല.
+mm:ဆက်တင်များမှ သော့ကို ဖယ်ရှားပြီးသော်လည်း စနစ်၏ ဝင်ရောက်ခွင့်အချက်အလက် သိုလှောင်ရာမှ ဖယ်ရှား၍ မရပါ။
+my:Kunci telah dikeluarkan daripada tetapan, tetapi tidak dapat dikeluarkan daripada stor bukti kelayakan sistem.
+ne:कुञ्जी सेटिङहरूबाट हटाइयो, तर प्रणालीको पहुँच प्रमाण भण्डारबाट हटाउन सकिएन।
+nl:De sleutel is uit de instellingen verwijderd, maar kon niet uit de opslag voor toegangsgegevens van het systeem worden verwijderd.
+nn:Nøkkelen er fjerna frå innstillingane, men kunne ikkje fjernast frå tilgangsopplysningslageret i systemet.
+no:Nøkkelen er fjernet fra innstillingene, men kunne ikke fjernes fra systemets lager for tilgangsopplysninger.
+pa:ਕੁੰਜੀ ਸੈਟਿੰਗਾਂ ਤੋਂ ਹਟਾ ਦਿੱਤੀ ਗਈ ਹੈ, ਪਰ ਸਿਸਟਮ ਦੇ ਪਹੁੰਚ ਪ੍ਰਮਾਣ ਭੰਡਾਰ ਤੋਂ ਨਹੀਂ ਹਟਾਈ ਜਾ ਸਕੀ।
+pl:Klucz usunięto z ustawień, ale nie udało się go usunąć z systemowego magazynu danych dostępowych.
+pt:A chave foi removida das definições, mas não foi possível removê-la do repositório de credenciais do sistema.
+ro:Cheia a fost eliminată din setări, dar nu a putut fi eliminată din depozitul de date de acces al sistemului.
+ru:Ключ удалён из настроек, но не удалось удалить его из системного хранилища учётных данных.
+sat:ᱥᱮᱴᱤᱝ ᱠᱷᱚᱱ ᱪᱟᱹᱵᱤ ᱚᱪᱚᱜ ᱮᱱᱟ, ᱢᱮᱱᱠᱷᱟᱱ ᱥᱤᱥᱴᱮᱢ ᱨᱮᱱ ᱵᱚᱞᱚ ᱮᱱᱟᱢ ᱥᱟᱧᱪᱟᱣ ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱵᱟᱝ ᱚᱪᱚᱜ ᱫᱟᱲᱮᱭᱟᱱᱟ᱾
+si:යතුර සැකසුම්වලින් ඉවත් කළ නමුත් පද්ධතියේ පිවිසුම් තොරතුරු ගබඩාවෙන් ඉවත් කිරීමට නොහැකි විය.
+sk:Kľúč bol odstránený z nastavení, no nepodarilo sa ho odstrániť zo systémového úložiska prihlasovacích údajov.
+sl:Ključ je bil odstranjen iz nastavitev, vendar ga ni bilo mogoče odstraniti iz sistemske shrambe poverilnic.
+sn:Kiyi yabviswa mumarongero, asi haina kukwanisa kubviswa munzvimbo inochengeterwa zvibvumirano zvekupinda yesistimu.
+sp-rs:Ključ je uklonjen iz podešavanja, ali nije mogao biti uklonjen iz sistemskog skladišta podataka za pristup.
+sq:Çelësi u hoq nga cilësimet, por nuk mund të hiqej nga depoja e kredencialeve të sistemit.
+sr-rs:Кључ је уклоњен из подешавања, али није могао бити уклоњен из системског складишта података за приступ.
+sv:Nyckeln har tagits bort från inställningarna men kunde inte tas bort från systemets lagring av autentiseringsuppgifter.
+ta:அமைப்புகளிலிருந்து விசை நீக்கப்பட்டது, ஆனால் முறைமையின் அணுகல் சான்றுச் சேமிப்பகத்திலிருந்து நீக்க முடியவில்லை.
+th:นำคีย์ออกจากการตั้งค่าแล้ว แต่ไม่สามารถนำออกจากที่เก็บข้อมูลรับรองของระบบได้
+tl:Inalis ang susi sa mga setting, ngunit hindi ito maalis sa imbakan ng kredensyal ng sistema.
+tr:Anahtar ayarlardan kaldırıldı, ancak sistemin kimlik bilgileri deposundan kaldırılamadı.
+tw:已從設定中移除金鑰，但無法從系統憑證存放區中移除。
+uk:Ключ видалено з налаштувань, але не вдалося видалити його із системного сховища облікових даних.
+uz:Kalit sozlamalardan olib tashlandi, lekin tizimning kirish maʼlumotlari omboridan oʻchirib boʻlmadi.
+vn:Đã xoá khoá khỏi cài đặt nhưng không thể xoá khoá khỏi kho lưu trữ thông tin xác thực của hệ thống.
 :The program files could not be updated. Close any PDF previews and try again.
 af:Die programlêers kon nie bygewerk word nie. Sluit alle PDF-voorskoue en probeer weer.
 am:Չհաջողվեց թարմացնել ծրագրի ֆայլերը։ Փակեք PDF-ի նախադիտումները և կրկին փորձեք։
@@ -127111,6 +127841,79 @@ tw:無法驗證還原後的檔案。已保留備份。
 uk:Не вдалося перевірити відновлений файл. Резервну копію збережено.
 uz:Tiklangan faylni tekshirib bo‘lmadi. Zaxira nusxa saqlandi.
 vn:Không thể xác minh tệp đã khôi phục. Bản sao lưu được giữ lại.
+:The saved credential could not be unlocked.
+af:Die gestoorde aanmeldbesonderhede kon nie ontsluit word nie.
+am:Պահպանված մուտքի տվյալները չհաջողվեց ապակողպել։
+ar:تعذر فتح بيانات الاعتماد المحفوظة.
+az:Saxlanmış giriş məlumatlarının kilidini açmaq mümkün olmadı.
+bg:Запазените данни за достъп не можаха да бъдат отключени.
+bn:সংরক্ষিত প্রবেশ-তথ্য আনলক করা যায়নি।
+br:Não foi possível desbloquear a credencial salva.
+bs:Sačuvani podaci za pristup nisu mogli biti otključani.
+by:Не ўдалося разблакіраваць захаваныя даныя для доступу.
+ca:No s'han pogut desbloquejar les credencials desades.
+ca-xv:No s'han pogut desbloquejar les credencials desades.
+cn:无法解锁已保存的凭据。
+co:Ùn hè statu pussibule di sbluccà i dati d'accessu arregistrati.
+cy:Ni ellid datgloi'r manylion mynediad a gadwyd.
+cz:Uložené přihlašovací údaje se nepodařilo odemknout.
+de:Die gespeicherten Zugangsdaten konnten nicht entschlüsselt werden.
+dk:De gemte adgangsoplysninger kunne ikke låses op.
+el:Δεν ήταν δυνατό το ξεκλείδωμα των αποθηκευμένων διαπιστευτηρίων.
+es:No se pudieron desbloquear las credenciales guardadas.
+et:Salvestatud juurdepääsuandmeid ei õnnestunud avada.
+eu:Ezin izan dira gordetako sarbide-datuak desblokeatu.
+fa:باز کردن اطلاعات دسترسی ذخیره‌شده ممکن نبود.
+fi:Tallennettujen tunnistetietojen lukitusta ei voitu avata.
+fo:Goymdu atgongdarupplýsingarnar kundu ikki latast upp.
+fr:Impossible de déverrouiller les identifiants enregistrés.
+fy-nl:De bewarre oanmeldgegevens koene net ûntskoattele wurde.
+ga:Níorbh fhéidir na dintiúir shábháilte a dhíghlasáil.
+gl:Non se puideron desbloquear as credenciais gardadas.
+he:לא ניתן היה לבטל את נעילת פרטי הגישה השמורים.
+hi:सहेजे गए प्रवेश-प्रमाणों को अनलॉक नहीं किया जा सका।
+hr:Spremljeni podaci za pristup nisu se mogli otključati.
+hu:A mentett hitelesítő adatot nem sikerült feloldani.
+id:Kredensial yang tersimpan tidak dapat dibuka kuncinya.
+it:Impossibile sbloccare le credenziali salvate.
+ja:保存された認証情報のロックを解除できませんでした。
+jv:Kredensial sing disimpen ora bisa dikunci-bukak.
+ka:შენახული წვდომის მონაცემების განბლოკვა ვერ მოხერხდა.
+kr:저장된 자격 증명의 잠금을 해제할 수 없습니다.
+ku:نەتوانرا زانیارییە پاشەکەوتکراوەکانی چوونەژوورەوە بکرێنەوە.
+kw:Ny yllir digelmi an kedhlow entrea gwithys.
+lt:Nepavyko atrakinti išsaugotų prisijungimo duomenų.
+lv:Neizdevās atbloķēt saglabātos piekļuves datus.
+mk:Зачуваните податоци за пристап не можеа да се отклучат.
+ml:സംരക്ഷിച്ച പ്രവേശനവിവരങ്ങൾ തുറക്കാൻ കഴിഞ്ഞില്ല.
+mm:သိမ်းဆည်းထားသော ဝင်ရောက်ခွင့်အချက်အလက်ကို လော့ခ်ဖွင့်၍ မရပါ။
+my:Bukti kelayakan yang disimpan tidak dapat dibuka kunci.
+ne:सुरक्षित गरिएका पहुँच प्रमाणहरू अनलक गर्न सकिएन।
+nl:De opgeslagen toegangsgegevens konden niet worden ontgrendeld.
+nn:Dei lagra tilgangsopplysningane kunne ikkje låsast opp.
+no:De lagrede tilgangsopplysningene kunne ikke låses opp.
+pa:ਸੰਭਾਲੇ ਹੋਏ ਪਹੁੰਚ ਪ੍ਰਮਾਣਾਂ ਨੂੰ ਅਨਲੌਕ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।
+pl:Nie udało się odblokować zapisanych danych dostępowych.
+pt:Não foi possível desbloquear a credencial guardada.
+ro:Datele de acces salvate nu au putut fi deblocate.
+ru:Не удалось разблокировать сохранённые учётные данные.
+sat:ᱥᱟᱧᱪᱟᱣᱟᱠᱟᱱ ᱵᱚᱞᱚ ᱮᱱᱟᱢ ᱠᱚ ᱠᱩᱞᱦᱤ ᱵᱟᱝ ᱡᱷᱤᱡ ᱫᱟᱲᱮᱭᱟᱱᱟ᱾
+si:සුරැකි පිවිසුම් තොරතුරුවල අගුළු හැරීමට නොහැකි විය.
+sk:Uložené prihlasovacie údaje sa nepodarilo odomknúť.
+sl:Shranjenih poverilnic ni bilo mogoče odkleniti.
+sn:Zvibvumirano zvekupinda zvakachengetwa hazvina kukwanisa kuvhurwa.
+sp-rs:Sačuvani podaci za pristup nisu mogli biti otključani.
+sq:Kredencialet e ruajtura nuk mund të zhbllokoheshin.
+sr-rs:Сачувани подаци за приступ нису могли бити откључани.
+sv:De sparade autentiseringsuppgifterna kunde inte låsas upp.
+ta:சேமித்த அணுகல் சான்றுகளைத் திறக்க முடியவில்லை.
+th:ไม่สามารถปลดล็อกข้อมูลรับรองที่บันทึกไว้ได้
+tl:Hindi ma-unlock ang naka-save na mga kredensyal.
+tr:Kaydedilmiş kimlik bilgileri açılamadı.
+tw:無法解鎖已儲存的憑證。
+uk:Не вдалося розблокувати збережені облікові дані.
+uz:Saqlangan kirish maʼlumotlarini qulfdan chiqarib boʻlmadi.
+vn:Không thể mở khoá thông tin xác thực đã lưu.
 :The selected AI CLI is not installed.
 af:Die geselekteerde KI CLI is nie geïnstalleer nie.
 am:Ընտրված ԱԲ-ի հրամանային միջերեսը տեղադրված չէ։

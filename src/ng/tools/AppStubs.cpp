@@ -189,6 +189,10 @@ bool IsMenuFontSizeDefault() {
 }
 
 // Notifications.cpp (step 6)
+void ShowAppTemporaryNotification(Str msg) {
+    logf("info: %s\n", msg);
+}
+
 void MaybeDelayedWarningNotification(Str msg) {
     logf("warning: %s\n", msg);
 }

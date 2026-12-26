@@ -2,6 +2,7 @@
    License: Simplified BSD (see COPYING.BSD) */
 
 #include "base/Base.h"
+#include "base/Crypto.h"
 #include "base/SquareTreeParser.h"
 
 /*
@@ -423,6 +424,11 @@ SquareTreeNode* ParseSquareTree(Str s, bool* hasUnclosedBlock) {
     if (str::IsNull(data)) {
         return nullptr;
     }
+    // DataItem owns copies of all parsed keys and values. The mutable UTF-8
+    // working buffer can contain credentials; clear the original extent,
+    // including bytes beyond the length shortened by newline normalisation.
+    Str workingCopy = data;
+    defer { WipeSecret(workingCopy); };
     // on disk the file is CRLF; older builds wrote LF, and a hand edit can be CR
     str::NormalizeNewlinesToLFInPlace(data);
     int off = 0;

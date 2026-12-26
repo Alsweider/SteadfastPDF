@@ -41,6 +41,8 @@ constexpr Str kOnlineLoopbackOrigin = StrL("http://127.0.0.1:9332");
 // 0: nothing in flight. A finished request whose id does not match is dropped.
 static u32 gOnlineReqSeq = 0;
 static AtomicBool gOnlineSessionConnected = 0;
+static Str gOnlineSessionToken;
+static Str gOnlineSessionOrigin;
 
 bool OnlineSessionConnected() {
     return ProcessHttpAllowed() && (OS_WASM || AtomicBoolGet(&gOnlineSessionConnected));
@@ -48,6 +50,10 @@ bool OnlineSessionConnected() {
 
 void SetOnlineSessionConnected(bool connected) {
     AtomicBoolSet(&gOnlineSessionConnected, connected);
+    if (!connected) {
+        FreeSecret(&gOnlineSessionToken);
+        str::FreePtr(&gOnlineSessionOrigin);
+    }
 }
 
 // The server's validUploadName: empty, "." and "..", / \ and control characters.
@@ -194,16 +200,42 @@ static Str OnlineOrigin() {
     return known ? server : Str{};
 }
 
+bool HasSavedOnlineCredential() {
+    return gSettings && (IsOnlineApiKey(gSettings->onlineApiKey) || IsSealedLocalSecret(gSettings->onlineApiKey));
+}
+
+Str OnlineSessionKey() {
+    if (!OnlineSessionConnected()) return {};
+    if (!str::Eq(gOnlineSessionOrigin, OnlineOrigin())) {
+        SetOnlineSessionConnected(false);
+        return {};
+    }
+    return gOnlineSessionToken;
+}
+
+bool SetOnlineSessionKey(Str token, Str origin) {
+    if (!ProcessHttpAllowed() || !IsOnlineApiKey(token) || len(origin) == 0 || !str::Eq(origin, OnlineOrigin())) {
+        SetOnlineSessionConnected(false);
+        return false;
+    }
+    FreeSecret(&gOnlineSessionToken);
+    gOnlineSessionToken = str::Dup(token);
+    str::ReplaceWithCopy(&gOnlineSessionOrigin, origin);
+    SetOnlineSessionConnected(len(gOnlineSessionToken) > 0);
+    return OnlineSessionConnected();
+}
+
 // "<origin> <user id>" of the saved key, which a cached file list belongs to;
 // empty without a key (and in wasm, which uses its host site's session)
 TempStr OnlineAccountTemp() {
-    if (OS_WASM || !gSettings || !IsOnlineApiKey(gSettings->onlineApiKey)) {
+    Str token = OnlineSessionKey();
+    if (OS_WASM || !IsOnlineApiKey(token)) {
         return {};
     }
     // so_<10 char user id>_<secret>
     Str origin = OnlineOrigin();
     if (len(origin) == 0) return {};
-    Str userId = Str(gSettings->onlineApiKey.s + 3, 10);
+    Str userId = Str(token.s + 3, 10);
     return fmt("%s %s", origin, userId);
 }
 
@@ -346,12 +378,47 @@ struct OnlineVerifyReq {
     u32 id = 0;
     Str url;
     Str token;
+    Str origin;
+    bool saved = false;
     Func1<OnlineVerifyResult*> onDone;
     ~OnlineVerifyReq() {
         str::Free(url);
-        str::Free(token);
+        FreeSecret(&token);
+        str::Free(origin);
     }
 };
+
+struct UnusedOnlineEnvelope {
+    Str sealed;
+    Str origin;
+    ~UnusedOnlineEnvelope() { str::Free(sealed); str::Free(origin); }
+};
+
+static void RemoveUnusedOnlineEnvelope(UnusedOnlineEnvelope* unused) {
+    AutoDelete del(unused);
+    RemoveSettingsCredential(StrL("OnlineApiKey"), unused->sealed, unused->origin);
+}
+
+OnlineVerifyResult::~OnlineVerifyResult() {
+    if (newEnvelope && len(stored)) {
+        auto* unused = new UnusedOnlineEnvelope{stored, str::Dup(origin)};
+        stored = {};
+        RunAsync(MkFunc0(RemoveUnusedOnlineEnvelope, unused), StrL("DiscardUnusedCredential"));
+    }
+    FreeSecret(&token);
+    FreeSecret(&savedInput);
+    str::Free(stored);
+    str::Free(origin);
+    str::Free(message);
+}
+
+OnlineJobReq::~OnlineJobReq() {
+    str::Free(url);
+    FreeSecret(&token);
+    str::Free(filePath);
+    str::Free(destPath);
+    str::Free(displayName);
+}
 
 static void VerifyDone(OnlineVerifyResult* res) {
     AutoDelete del(res);
@@ -367,35 +434,66 @@ static void VerifyThread(OnlineVerifyReq* req) {
     AutoDelete del(req);
     auto* res = new OnlineVerifyResult();
     res->id = req->id;
-    res->token = str::Dup(req->token);
+    res->origin = str::Dup(req->origin);
     res->onDone = req->onDone;
-    res->urlRejected = !UrlAllowed(req->url);
+    res->urlRejected = !ProcessHttpAllowed() || !UrlAllowed(req->url);
     if (res->urlRejected) {
         uitask::Post(MkFunc0(VerifyDone, res), "OnlineKeyVerified");
         return;
     }
-    HttpRsp* rsp = HttpGetWithHeaders(req->url, AuthHeaderTemp(req->token));
-    res->status = rsp->httpStatusCode;
-    res->error = rsp->error;
-    // ERROR_INVALID_PARAMETER is also a WinHTTP failure after the session opens
-    if (!res->urlRejected && rsp->httpStatusCode == (DWORD)-1 && rsp->error != 0) {
-        NoteHttpError(&res->message, rsp->error);
+    if (req->saved) {
+        res->savedInput = str::Dup(req->token);
+        res->token = ReadSettingsCredential(StrL("OnlineApiKey"), req->token, req->origin);
+    } else {
+        res->token = str::Dup(req->token);
     }
-    delete rsp;
+    if (!IsOnlineApiKey(res->token)) {
+        // Fixed diagnostic only: never write the token, origin or native
+        // envelope to a log, including when a protected key cannot be opened.
+        logf("Saved Web credential could not be unlocked for the configured origin\n");
+        res->message = str::Dup(Tr("The saved credential could not be unlocked."));
+        uitask::Post(MkFunc0(VerifyDone, res), "OnlineKeyVerified");
+        return;
+    }
+    if (req->saved) {
+        // The user explicitly requested reconnection. Opening a saved token
+        // locally must also allow cached lists when the server is unavailable.
+        // List permission is granted only by the UI callback, which then
+        // sends the request to the server as before.
+        res->status = kHttpStatusOk;
+    } else {
+        TempStr header = AuthHeaderTemp(res->token);
+        HttpRsp* rsp = HttpGetWithHeaders(req->url, header);
+        WipeSecret(header);
+        res->status = rsp->httpStatusCode;
+        res->error = rsp->error;
+        if (rsp->httpStatusCode == (DWORD)-1 && rsp->error != 0) NoteHttpError(&res->message, rsp->error);
+        delete rsp;
+    }
+    if (res->status == kHttpStatusOk && !OS_WASM) {
+        if (req->saved && IsSealedLocalSecret(req->token)) {
+            res->stored = str::Dup(req->token);
+        } else if (SealSettingsCredential(StrL("OnlineApiKey"), res->token, req->origin, &res->stored, false)) {
+            res->newEnvelope = len(res->stored) > 0;
+        }
+    }
     uitask::Post(MkFunc0(VerifyDone, res), "OnlineKeyVerified");
 }
 
-bool StartOnlineVerify(Str token, u32* idOut, Func1<OnlineVerifyResult*> onDone, TempStr* err) {
-    // Only the explicit Connect action verifies an entered key before opening a session.
+bool StartOnlineVerify(Str token, u32* idOut, Func1<OnlineVerifyResult*> onDone, TempStr* err, bool saved) {
+    // Only the explicit Connect action opens or verifies a credential.
     TempStr url = OnlineUrlTemp(StrL("/api/files"), true);
-    if (len(url) == 0) {
+    Str origin = OnlineOrigin();
+    if (len(url) == 0 || len(origin) == 0) {
         *err = str::DupTemp(NotAllowedMsg());
         return false;
     }
     auto* req = new OnlineVerifyReq();
     req->id = *idOut = ++gOnlineReqSeq;
     req->url = str::Dup(url);
+    req->origin = str::Dup(origin);
     req->token = str::Dup(token);
+    req->saved = saved;
     req->onDone = onDone;
     RunAsync(MkFunc0(VerifyThread, req), StrL("SumatraPDFWebKey"));
     return true;
@@ -520,6 +618,7 @@ static void JobThread(OnlineJobReq* req) {
         res->filePath = str::Dup(req->filePath);
     }
     TempStr hdr = AuthHeaderTemp(req->token);
+    defer { WipeSecret(hdr); };
     if (req->job == OnlineJob::Upload) {
         UploadJob(req, res, hdr);
     } else if (req->job == OnlineJob::Delete) {

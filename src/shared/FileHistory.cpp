@@ -41,11 +41,13 @@ void FileHistoryAppend(FileState* fs) {
 // be dropped whenever an entry leaves it (the caller usually frees the
 // FileState right after; crash 8c7b045cb). It is rebuilt on the next paint
 void FileHistoryRemove(FileState* fs) {
+    CancelPdfCredentialWork(fs->filePath);
     HomePageInvalidateLayoutCache();
     VecRemove(*gStates, fs);
 }
 
 void FileHistoryClear(bool keepFavorites) {
+    CancelPdfCredentialWork();
     if (!gStates) {
         return;
     }
@@ -266,6 +268,7 @@ void FileHistoryPurge(bool alwaysUseDefaultState) {
         // SaveSettings() purges on every document load / tab close, so this
         // can run while the home page is up and pointing at `state`
         HomePageInvalidateLayoutCache();
+        CancelPdfCredentialWork(state->filePath);
         DeleteFileState(state);
     }
 }

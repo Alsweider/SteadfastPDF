@@ -96,6 +96,7 @@ export async function testit(): Promise<void> {
     ["same-name.pdf", other],
   ]);
   const deleted: string[] = [];
+  let listRequests = 0;
   const server = Bun.serve({
     port: kPort,
     hostname: "127.0.0.1",
@@ -103,6 +104,7 @@ export async function testit(): Promise<void> {
       const url = new URL(req.url);
       const fileName = url.searchParams.get("name") ?? "";
       if (url.pathname === "/api/files" && req.method === "GET") {
+        listRequests++;
         const list = [...files].map(([n, b]) => ({ name: n, size: b.length, sha1: sha1(b) }));
         return Response.json({ files: list });
       }
@@ -136,7 +138,7 @@ export async function testit(): Promise<void> {
       async (client, proc) => {
         const frame = await waitForFrame(proc.pid!);
         await client.setNotificationsEnabled(false);
-        await connectWebSession(client, proc.pid!);
+        await connectWebSession(client, proc.pid!, () => listRequests);
 
         // once hashed: the copy is notes.pdf, same-name.pdf differs, and
         // notes.pdf isn't a server-only row

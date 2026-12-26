@@ -456,8 +456,9 @@ enum {
     CmdSetToolbarMode = 650,
     CmdDownloadOptionalHanFont = 651,
     CmdImportOptionalHanFont = 652,
+    CmdProtectSavedCredentials = 653,
 
-    CmdLast = 652,
+    CmdLast = 653,
     CmdFirstCustom = CmdLast + 100,
 
     // aliases, at the end to not mess ordering

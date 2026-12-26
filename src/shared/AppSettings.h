@@ -115,6 +115,34 @@ Favorite* NewFavorite(Str pageNo, Str name = {}, Str pageLabel = {});
 Favorite* NewFavorite(int pageNo, Str name = {}, Str pageLabel = {});
 void DeleteFavorite(Favorite* fav);
 
+// Credentials loaded from settings may be opaque native-store envelopes.
+// A caller explicitly using a credential gets an owned plaintext copy (or
+// an empty result if it cannot be opened); wipe and free with FreeSecret().
+// Never pass an opaque envelope to a document or remote service.
+Str ReadSettingsCredential(Str fieldName, Str value, Str endpoint = {});
+// PDF opening can occur on the UI thread, including automatic session loads.
+// A native lookup must neither prompt nor block the caller indefinitely.
+Str ReadPdfSettingsCredential(Str fieldName, Str value, int* remainingMs);
+bool SealSettingsCredential(Str fieldName, Str value, Str endpoint, Str* sealed, bool reuse = true);
+bool RemoveSettingsCredential(Str fieldName, Str sealed, Str endpoint = {});
+// UI-thread entry for remembered PDF keys. Only protected references are
+// assigned to file history. A slow native store is used on a worker.
+void RecordPdfDecryptionKey(FileState* state, Str value);
+void CancelPdfCredentialWork(Str path = {});
+// Remove the Web key from all managed snapshots before updating live state.
+// True means no saved settings snapshot can restore it. POSIX vault item
+// cleanup is performed separately on a worker.
+bool ForgetOnlineSettingsCredential();
+// Atomically commit a verified replacement to the primary snapshot last,
+// after removing the old key from both managed backups.
+bool ReplaceOnlineSettingsCredential(Str replacement, Str origin, bool* writeAttempted = nullptr);
+bool PromoteOnlineSettingsCredential(Str legacy, Str replacement, Str origin, bool* writeAttempted = nullptr);
+bool CanProtectSavedCredentials();
+void StartProtectSavedCredentials();
+// Prepare a complete snapshot without changing live window/session state.
+// No output on failure. May call native vaults; use a worker on POSIX.
+enum class SecretRewriteResult;
+SecretRewriteResult ProtectSettingsSnapshot(Str data, Str* result);
 Settings* NewSettings(Str);
 enum class SerializeOpt;
 Str SerializeSettings(Settings* prefs, Str prevData, SerializeOpt opt, bool* hasUnclosedBlock = nullptr);

@@ -1009,6 +1009,11 @@ NotificationWnd* ShowPlainWarningNotification(MainWindow* win, Str msg, int time
     return ShowPlainWarningNotification(CanvasOf(win), msg, timeoutMs);
 }
 
+void ShowAppTemporaryNotification(Str msg) {
+    HWND hwnd = GetHwndForNotification();
+    if (hwnd) ShowTemporaryNotification(hwnd, msg);
+}
+
 void MaybeDelayedWarningNotification(Str msg) {
     log(msg);
 

@@ -2,6 +2,7 @@
    License: GPLv3 */
 
 #include "base/Base.h"
+#include "base/Crypto.h"
 #include "base/Archive.h"
 #if defined(SUMATRA_NG)
 #if OS_WIN
@@ -5704,7 +5705,7 @@ bool EngineMupdf::LoadFromStream(fz_stream* stm, Str nameHint, PasswordUI* pwdUI
             ok = fz_authenticate_password(ctx, _doc, pwdA.s);
         }
 #endif
-        str::Free(pwd);
+        FreeSecret(&pwd);
     }
 
     if (pdfdoc && ok && saveKey) {

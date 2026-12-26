@@ -47,9 +47,16 @@ export async function connectWebDialog(client: ControlClient, dlg: number) {
   ]);
 }
 
-export async function connectWebSession(client: ControlClient, pid: number) {
+export async function connectWebSession(client: ControlClient, pid: number, listRequests: () => number) {
   const dlg = await openWebDialog(client, pid);
+  const before = listRequests();
   await connectWebDialog(client, dlg);
+  // The keychain read can complete asynchronously. Closing before a real
+  // list request reaches the mock server would cancel the consent callback.
+  // Wait for the request, not the response (the hash regression holds it).
+  await pollUntil(listRequests, (count) => count > before, {
+    error: () => "Connect did not initiate a file list request",
+  });
   await closeToolWindow(client, webTool, dlg);
   await pollUntil(
     () => waitToolWindow(client, pid, webTool, { timeoutMs: 0 }),
