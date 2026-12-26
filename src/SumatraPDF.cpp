@@ -5495,7 +5495,7 @@ bool SaveAnnotationsToExistingFile(WindowTab* tab) {
     engine->AddRef();
     AutoCall releaseEngine(SafeEngineRelease<EngineBase>, &engine);
     Str path = engine->FilePath();
-    tab->ignoreNextAutoReload = true;
+    BeginOwnSave(tab);
     ShowErrorData data{tab, path};
     auto fn = MkFunc1(ShowSaveAnnotationError, &data);
     bool ok = EngineMupdfSaveUpdated(engine, {}, fn);
@@ -5506,6 +5506,7 @@ bool SaveAnnotationsToExistingFile(WindowTab* tab) {
         tab->ignoreNextAutoReload = false;
         return false;
     }
+    EndOwnSave(tab);
     ShowSavedAnnotationsNotification(win->hwndCanvas, path);
 
     ReloadDocument(win, false);
@@ -5855,9 +5856,15 @@ bool ResolveUnsavedChanges(WindowTab* tab, UnsavedChangesAction action, Str newP
         case UnsavedChangesAction::Discard:
             tab->askedToSaveAnnotations = true;
             return true;
-        case UnsavedChangesAction::SaveExisting:
-            tab->ignoreNextAutoReload = true;
-            return EngineMupdfSaveUpdated(engine, {}, {});
+        case UnsavedChangesAction::SaveExisting: {
+            BeginOwnSave(tab);
+            bool ok = EngineMupdfSaveUpdated(engine, {}, {});
+            if (GetLiveTabEngine(tab, nullptr) == engine) {
+                if (ok) EndOwnSave(tab);
+                else tab->ignoreNextAutoReload = false;
+            }
+            return ok;
+        }
         case UnsavedChangesAction::SaveNew:
             return EngineMupdfSaveUpdated(engine, newPath, {});
     }
@@ -15108,7 +15115,8 @@ static LRESULT CALLBACK WndProcSumatraFrame(HWND hwnd, UINT msg, WPARAM wp, LPAR
             break;
 
         case WM_ACTIVATE:
-            if (wp != WA_INACTIVE) {
+            // the high word is set when the window is minimized
+            if (LOWORD(wp) != WA_INACTIVE) {
                 gLastActiveFrameHwnd = hwnd;
                 GlobalHotkeysOnActivate(hwnd);
                 // restore home-page keyboard-selection tooltip if applicable

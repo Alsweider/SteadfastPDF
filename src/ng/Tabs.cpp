@@ -356,6 +356,10 @@ void RemoveTab(WindowTab* tab) {
     RemoveNotificationsForTab(tab);
     VecRemove(*win->tabSelectionHistory, tab);
     bool closedCurrentTab = IsCurrentTab(win, tab);
+    if (closedCurrentTab) {
+        // Keep the controller and current tab valid while cancelling placement.
+        CancelAnnotationPlacement(win);
+    }
     VecRemoveAt(win->tabs, idx);
     if (closedCurrentTab) {
         win->ctrl = nullptr;

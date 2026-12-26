@@ -2204,7 +2204,7 @@ static PdfToolJob* NewMergeSaveJob(Str destPath, MergeSavePages mode) {
         job->done = PdfToolDone::KeepOpen;
     } else if (WindowTab* tab = FindTabByFilePath(destPath)) {
         // it's reloaded after; the file watcher needn't
-        tab->ignoreNextAutoReload = true;
+        BeginOwnSave(tab);
     }
     return job;
 }
@@ -2227,6 +2227,7 @@ static void MergeAfterSave(Str path) {
     WindowTab* tab = FindTabByFilePath(savedPath);
     if (tab) {
         SelectTabInWindow(tab);
+        EndOwnSave(tab);
         ReloadDocument(tab->win, false);
         return;
     }
