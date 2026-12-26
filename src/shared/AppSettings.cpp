@@ -5,6 +5,7 @@
 #include "base/File.h"
 #include "base/Pixmap.h"
 #include "base/SettingsUtil.h"
+#include "base/Crypto.h"
 #include "base/FileWatcher.h"
 #include "base/SquareTreeParser.h"
 #include "base/UITask.h"
@@ -27,6 +28,7 @@
 #include "gui/UIModels.h"
 
 #include "Settings.h"
+#include "Version.h"
 #include "Commands.h"
 #include "DisplayMode.h"
 #include "DocController.h"
@@ -2244,6 +2246,154 @@ Favorite* NewFavorite(int pageNo, Str name, Str pageLabel) {
 
 void DeleteFavorite(Favorite* fav) {
     FreeStruct(&gFavoriteInfo, fav);
+}
+
+// Namespace is product-specific but common to Classic and NG. A purpose
+// includes the exact configured endpoint for credentials sent to a service.
+// No protected token may be silently reused with a different endpoint.
+constexpr Str kSettingsCredentialScope = StrL("org.reader." kAppName);
+
+static TempStr CredentialPurposeTemp(Str fieldName, Str endpoint) {
+    str::TrimWsBoth(endpoint);
+    if (str::Eq(fieldName, StrL("OnlineApiKey")) && len(endpoint) == 0) {
+        endpoint = StrL("https://web.sumatrapdfreader.org");
+    }
+    return fmt("%d:%s:%s", len(fieldName), fieldName, endpoint);
+}
+
+// Keep only hashes of plaintext and opaque envelopes in this bounded
+// process-local cache. Reusing an already verified envelope avoids repeated
+// native-store writes during autosave or when a PDF's history is refreshed.
+struct CredentialCacheEntry {
+    u8 digest[32]{};
+    Str sealed;
+};
+static Mutex gCredentialCacheMu;
+static Vec<CredentialCacheEntry> gCredentialCache;
+
+static void CredentialCacheDigest(Str purpose, Str value, u8 digest[32]) {
+    str::Builder input;
+    input.Append(fmt("%d:%s:", len(purpose), purpose));
+    input.Append(value);
+    CalcSHA2Digest(ToStr(input), digest);
+    WipeSecret(ToStr(input));
+}
+
+static Str CredentialCacheFind(Str purpose, Str value) {
+    u8 digest[32];
+    CredentialCacheDigest(purpose, value, digest);
+    ScopedMutex lock(&gCredentialCacheMu);
+    for (const CredentialCacheEntry& entry : gCredentialCache) {
+        if (memcmp(entry.digest, digest, sizeof(digest)) == 0) return str::Dup(entry.sealed);
+    }
+    return {};
+}
+
+static void CredentialCacheRemember(Str purpose, Str value, Str sealed) {
+    CredentialCacheEntry entry;
+    CredentialCacheDigest(purpose, value, entry.digest);
+    ScopedMutex lock(&gCredentialCacheMu);
+    for (CredentialCacheEntry& old : gCredentialCache) {
+        if (memcmp(old.digest, entry.digest, sizeof(entry.digest)) == 0) {
+            str::ReplaceWithCopy(&old.sealed, sealed);
+            return;
+        }
+    }
+    if (len(gCredentialCache) >= 1024) {
+        str::Free(gCredentialCache[0].sealed);
+        VecRemoveAt(gCredentialCache, 0);
+    }
+    entry.sealed = str::Dup(sealed);
+    VecAppend(gCredentialCache, entry);
+}
+
+static void CredentialCacheInvalidate(Str sealed) {
+    ScopedMutex lock(&gCredentialCacheMu);
+    for (int i = len(gCredentialCache) - 1; i >= 0; i--) {
+        if (str::Eq(gCredentialCache[i].sealed, sealed)) {
+            str::Free(gCredentialCache[i].sealed);
+            VecRemoveAt(gCredentialCache, i);
+        }
+    }
+}
+
+Str ReadSettingsCredential(Str fieldName, Str value, Str endpoint) {
+    if (!IsSealedLocalSecret(value)) return str::Dup(value);
+    Str result;
+    TempStr purpose = CredentialPurposeTemp(fieldName, endpoint);
+    if (!OpenLocalSecret(kSettingsCredentialScope, purpose, value, &result)) {
+        CredentialCacheInvalidate(value);
+        FreeSecret(&result);
+        return {};
+    }
+    CredentialCacheRemember(purpose, result, value);
+    return result;
+}
+
+bool SealSettingsCredential(Str fieldName, Str value, Str endpoint, Str* sealed, bool reuse) {
+    *sealed = {};
+    if (len(value) == 0) return true;
+    if (IsSealedLocalSecret(value)) {
+        // Retain inaccessible or newer-format envelopes instead of losing
+        // existing user data. The consumer may not be able to open it.
+        *sealed = str::Dup(value);
+        return len(*sealed) > 0;
+    }
+    TempStr purpose = CredentialPurposeTemp(fieldName, endpoint);
+    if (reuse) {
+        *sealed = CredentialCacheFind(purpose, value);
+        if (len(*sealed) > 0) return true;
+    }
+    if (!SealLocalSecret(kSettingsCredentialScope, purpose, value, sealed)) return false;
+    Str verified;
+    bool ok = OpenLocalSecret(kSettingsCredentialScope, purpose, *sealed, &verified) && str::Eq(verified, value);
+    FreeSecret(&verified);
+    if (!ok) {
+        RemoveLocalSecret(kSettingsCredentialScope, purpose, *sealed);
+        str::FreePtr(sealed);
+    } else if (reuse) {
+        CredentialCacheRemember(purpose, value, *sealed);
+    }
+    return ok;
+}
+
+bool RemoveSettingsCredential(Str fieldName, Str sealed, Str endpoint) {
+    CredentialCacheInvalidate(sealed);
+    return RemoveLocalSecret(kSettingsCredentialScope, CredentialPurposeTemp(fieldName, endpoint), sealed);
+}
+
+// The endpoint context must come from the snapshot being transformed, not
+// the currently selected live account. Otherwise a legacy backup could bind
+// a credential to the wrong service.
+struct CredentialSnapshotContext {
+    Str onlineEndpoint;
+    Str customEndpoint;
+    explicit CredentialSnapshotContext(Str data) {
+        Settings* snapshot = NewSettings(data);
+        if (!snapshot) return;
+        onlineEndpoint = str::Dup(snapshot->onlineServer);
+        customEndpoint = str::Dup(snapshot->customAI.baseURL);
+        DeleteSettings(snapshot);
+    }
+    ~CredentialSnapshotContext() {
+        FreeSecret(&onlineEndpoint);
+        FreeSecret(&customEndpoint);
+    }
+    Str Endpoint(Str fieldName) const {
+        if (str::Eq(fieldName, StrL("ApiKey"))) return customEndpoint;
+        if (str::Eq(fieldName, StrL("OnlineApiKey"))) return onlineEndpoint;
+        return {};
+    }
+};
+
+static bool SealSnapshotValue(void* raw, Str field, Str value, Str* replacement) {
+    auto* context = (CredentialSnapshotContext*)raw;
+    return SealSettingsCredential(field, value, context->Endpoint(field), replacement);
+}
+
+SecretRewriteResult ProtectSettingsSnapshot(Str data, Str* result) {
+    CredentialSnapshotContext context(data);
+    return RewriteSettingsSecrets(&gSettingsInfo, data, SealSnapshotValue, &context, result);
 }
 
 Settings* NewSettings(Str data) {

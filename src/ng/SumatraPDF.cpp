@@ -27,6 +27,7 @@
 
 #include "Settings.h"
 #include "AppSettings.h"
+#include "base/Crypto.h"
 #include "DocProperties.h"
 #include "DisplayMode.h"
 #include "DocController.h"
@@ -1121,7 +1122,9 @@ Str SumatraPasswordUI::GetPassword(Str filePath, u8* fileDigest, u8 decryptionKe
     FileState* fileFromHistory = FileHistoryFindByPath(filePath);
     if (fileFromHistory && fileFromHistory->decryptionKey && fileDigest && decryptionKeyOut) {
         TempStr fingerprint = str::MemToHexTemp(Str((const char*)fileDigest, 16));
-        Str decryptionKey = fileFromHistory->decryptionKey;
+        Str opened = ReadSettingsCredential(StrL("DecryptionKey"), fileFromHistory->decryptionKey);
+        defer { FreeSecret(&opened); };
+        Str decryptionKey = opened;
         *saveKey = str::TrimPrefix(decryptionKey, fingerprint);
         if (*saveKey && str::HexToMem(decryptionKey, Str((char*)decryptionKeyOut, 32))) {
             return {};
@@ -1145,9 +1148,10 @@ Str SumatraPasswordUI::GetPassword(Str filePath, u8* fileDigest, u8 decryptionKe
     }
 
     // try the list of default passwords before asking the user
-    if (pwdIdx < len(*gSettings->defaultPasswords)) {
-        Str pwd = (*gSettings->defaultPasswords)[pwdIdx++];
-        return str::Dup(pwd);
+    while (pwdIdx < len(*gSettings->defaultPasswords)) {
+        Str pwd = ReadSettingsCredential(StrL("DefaultPasswords"), (*gSettings->defaultPasswords)[pwdIdx++]);
+        if (len(pwd) > 0) return pwd;
+        FreeSecret(&pwd);
     }
 
     if (IsStressTesting() || !canAsk) {

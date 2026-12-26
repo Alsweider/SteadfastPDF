@@ -109,13 +109,15 @@ static Str UnescapeStr(Str s) {
                 break;
         }
     }
-    return ret.TakeStr();
+    Str result = ret.TakeStr();
+    WipeSecret(Str(retScratch, s.len + 1));
+    return result;
 }
 
 // string arrays are serialized by quoting strings containing spaces
 // or quotation marks (doubling quotation marks within quotes);
 // this is simpler than full command line serialization as read by ParseCmdLine
-static Str SerializeUtf8StringArray(const Vec<Str>* strArray) {
+static Str SerializeUtf8StringArray(const Vec<Str>* strArray, bool sensitive = false) {
     // Typical open-file history / recent lists fit in a few KB; grow if not.
     char serializedScratch[1024]{};
     str::Builder serialized;
@@ -146,7 +148,9 @@ static Str SerializeUtf8StringArray(const Vec<Str>* strArray) {
         }
     }
 
-    return serialized.TakeStr();
+    Str result = serialized.TakeStr();
+    if (sensitive) WipeSecret(Str(serializedScratch, sizeofi(serializedScratch)));
+    return result;
 }
 
 static int SkipNonWhitespaceOff(Str s, int off) {
@@ -159,7 +163,7 @@ static int SkipWhitespaceOff(Str s, int off) {
     return off + str::TrimWs(rest);
 }
 
-static void DeserializeUtf8StringArray(Vec<Str>* strArray, Str serialized) {
+static void DeserializeUtf8StringArray(Vec<Str>* strArray, Str serialized, bool sensitive = false) {
     int off = 0;
 
     for (;;) {
@@ -183,6 +187,7 @@ static void DeserializeUtf8StringArray(Vec<Str>* strArray, Str serialized) {
                 off++;
             }
             VecAppend(*strArray, part.TakeStr());
+            if (sensitive) WipeSecret(Str(partScratch, sizeofi(partScratch)));
             if (off < serialized.len && '"' == serialized.s[off]) {
                 off++;
             }
@@ -194,11 +199,12 @@ static void DeserializeUtf8StringArray(Vec<Str>* strArray, Str serialized) {
     }
 }
 
-static void FreeUtf8StringArray(Vec<Str>* strArray) {
+static void FreeUtf8StringArray(Vec<Str>* strArray, bool sensitive = false) {
     if (!strArray) {
         return;
     }
     for (int i = 0; i < len(*strArray); i++) {
+        if (sensitive) WipeSecret((*strArray)[i]);
         str::Free((*strArray)[i]);
     }
     delete strArray;
@@ -284,12 +290,13 @@ static bool SerializeField(str::Builder& out, const u8* base, const FieldInfo& f
         }
         case SettingType::ColorArray:
         case SettingType::StringArray: {
-            Str serialized = SerializeUtf8StringArray(*(Vec<Str>**)fieldPtr);
+            Str serialized = SerializeUtf8StringArray(*(Vec<Str>**)fieldPtr, field.secret);
             if (!NeedsEscaping(serialized)) {
                 out.Append(serialized);
             } else {
                 EscapeStr(out, serialized);
             }
+            if (field.secret) WipeSecret(serialized);
             str::Free(serialized);
             // prevent empty arrays from being replaced with the defaults
             return len(**(Vec<Str>**)fieldPtr) > 0 || field.value != 0;
@@ -377,6 +384,7 @@ static void deserializeField(const FieldInfo& field, u8* base, Str value) {
 
         case SettingType::String: {
             Str* strPtr = (Str*)fieldPtr;
+            if (field.secret) WipeSecret(*strPtr);
             str::Free(*strPtr);
             if (!str::IsNull(value)) {
                 Str s = UnescapeStr(value);
@@ -439,12 +447,13 @@ static void deserializeField(const FieldInfo& field, u8* base, Str value) {
         case SettingType::ColorArray:
         case SettingType::StringArray: {
             Vec<Str>* v = *(Vec<Str>**)fieldPtr;
-            FreeUtf8StringArray(v);
+            FreeUtf8StringArray(v, field.secret);
             v = new Vec<Str>();
             *(Vec<Str>**)fieldPtr = v;
             if (!str::IsNull(value)) {
                 Str unescaped = UnescapeStr(value);
-                DeserializeUtf8StringArray(v, unescaped);
+                DeserializeUtf8StringArray(v, unescaped, field.secret);
+                if (field.secret) WipeSecret(unescaped);
                 str::Free(unescaped);
             } else if (field.value) {
                 DeserializeUtf8StringArray(v, FieldDefaultStr(field));
@@ -704,6 +713,7 @@ static void FreeStructData(const StructInfo* info, u8* base) {
             }
             case SettingType::String: {
                 Str* str = (Str*)fieldPtr;
+                if (field.secret) WipeSecret(*str);
                 str::Free(*str);
                 str->s = nullptr;
                 str->len = 0;
@@ -718,7 +728,7 @@ static void FreeStructData(const StructInfo* info, u8* base) {
             case SettingType::StringArray:
             case SettingType::ColorArray: {
                 Vec<Str>* strArray = *(Vec<Str>**)fieldPtr;
-                FreeUtf8StringArray(strArray);
+                FreeUtf8StringArray(strArray, field.secret);
                 break;
             }
             default:
@@ -806,7 +816,7 @@ static bool RewriteSecretTree(str::Builder& out, SquareTreeNode* node, const Vec
         } else if (field->type == SettingType::StringArray) {
             Vec<Str> values;
             Str unescaped = UnescapeStr(item->str);
-            DeserializeUtf8StringArray(&values, unescaped);
+            DeserializeUtf8StringArray(&values, unescaped, true);
             FreeSecret(&unescaped);
             defer {
                 for (Str& value : values) FreeSecret(&value);
@@ -814,7 +824,7 @@ static bool RewriteSecretTree(str::Builder& out, SquareTreeNode* node, const Vec
             for (Str& value : values) {
                 if (!RewriteOneSecret(field->name, &value, rewrite, context, changed)) return false;
             }
-            Str encoded = SerializeUtf8StringArray(&values);
+            Str encoded = SerializeUtf8StringArray(&values, true);
             defer { FreeSecret(&encoded); };
             if (NeedsEscaping(encoded)) EscapeStr(out, encoded);
             else out.Append(encoded);

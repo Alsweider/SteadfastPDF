@@ -161,8 +161,57 @@ static void SettingsSecretRewriteTest() {
     utassert(damaged.calls == 0 && len(failed) == 0);
 }
 
+static void NativeCredentialSnapshotTest() {
+    // Only the hosted CI keyring explicitly isolated for this test is used on
+    // POSIX. Windows DPAPI has no separate store entry. All values are synthetic.
+    if (!OS_WIN && !getenv("STEADFAST_TEST_NATIVE_SECRETS")) return;
+    if (OS_WASM) return;
+    constexpr Str raw = StrL("OnlineServer = http://127.0.0.1:9332\n"
+                             "OnlineApiKey = synthetic-web-key\n"
+                             "CustomAI [\n BaseURL = https://provider.example.invalid/v1\n ApiKey = synthetic-ai-key\n]\n"
+                             "DefaultPasswords = \"synthetic default password\"\n"
+                             "FileStates [\n [\n FilePath = C:/test/synthetic.pdf\n PageNo = 17\n"
+                             " DecryptionKey = synthetic-pdf-key\n ]\n]\n");
+    Str protectedBytes;
+    auto outcome = ProtectSettingsSnapshot(raw, &protectedBytes);
+    defer { FreeSecret(&protectedBytes); };
+    utassert(outcome == SecretRewriteResult::Rewritten);
+    if (outcome != SecretRewriteResult::Rewritten) return;
+    utassert(!str::Contains(protectedBytes, StrL("synthetic-web-key")));
+    utassert(!str::Contains(protectedBytes, StrL("synthetic-ai-key")));
+    utassert(!str::Contains(protectedBytes, StrL("synthetic default password")));
+    utassert(!str::Contains(protectedBytes, StrL("synthetic-pdf-key")));
+    Settings* cfg = NewSettings(protectedBytes);
+    defer { DeleteSettings(cfg); };
+    utassert(len(*cfg->defaultPasswords) == 1 && len(*cfg->fileStates) == 1);
+    struct Check { Str field; Str value; Str endpoint; Str clear; };
+    Check checks[] = {
+        {StrL("OnlineApiKey"), cfg->onlineApiKey, cfg->onlineServer, StrL("synthetic-web-key")},
+        {StrL("ApiKey"), cfg->customAI.apiKey, cfg->customAI.baseURL, StrL("synthetic-ai-key")},
+        {StrL("DefaultPasswords"), (*cfg->defaultPasswords)[0], {}, StrL("synthetic default password")},
+        {StrL("DecryptionKey"), (*cfg->fileStates)[0]->decryptionKey, {}, StrL("synthetic-pdf-key")},
+    };
+    defer {
+        for (const Check& c : checks) RemoveSettingsCredential(c.field, c.value, c.endpoint);
+    };
+    for (const Check& c : checks) {
+        utassert(IsSealedLocalSecret(c.value));
+        Str opened = ReadSettingsCredential(c.field, c.value, c.endpoint);
+        utassert(str::Eq(opened, c.clear));
+        FreeSecret(&opened);
+        Str denied = ReadSettingsCredential(c.field, c.value, StrL("https://different-provider.invalid"));
+        utassert(len(denied) == 0);
+        FreeSecret(&denied);
+    }
+    utassert(str::Eq((*cfg->fileStates)[0]->pageNo, StrL("17")));
+    Str unchanged;
+    utassert(ProtectSettingsSnapshot(protectedBytes, &unchanged) == SecretRewriteResult::Unchanged);
+    utassert(len(unchanged) == 0);
+}
+
 void CrashReportSettingsTest() {
     SettingsSecretRewriteTest();
+    NativeCredentialSnapshotTest();
     Settings* settings =
         NewSettings(StrL("OnlineApiKey = test-web-key\nDefaultPasswords = test-password\n"
                          "CustomAI [\n  ApiKey = test-custom-ai-key\n  ApiKeyEnv = TEST_CUSTOM_AI_KEY\n]\n"
