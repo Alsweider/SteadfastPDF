@@ -74,7 +74,8 @@ public static class FontDialogProbe {
             var cls = new StringBuilder(128);
             GetClassName(child, cls, cls.Capacity);
             var text = new StringBuilder(4096);
-            SendMessageTimeout(child, 0x000D, (IntPtr)text.Capacity, text, 2, 200, out _);
+            IntPtr ignored; // Windows PowerShell 5.1 uses the older C# compiler.
+            SendMessageTimeout(child, 0x000D, (IntPtr)text.Capacity, text, 2, 200, out ignored);
             result.Add(new Element { Handle=child, Class=cls.ToString(), Text=text.ToString(),
                                      Id=GetDlgCtrlID(child), Enabled=IsWindowEnabled(child) });
             return true;
