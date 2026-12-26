@@ -10,7 +10,14 @@
 #elif OS_DARWIN
 #include "base/MacTypesHide.h"
 #include <Security/CMSDecoder.h>
+#include <Security/SecItem.h>
+#include <Security/SecRandom.h>
 #include "base/MacTypesShow.h"
+#endif
+#if OS_LINUX
+#include <dlfcn.h>
+#include <sys/random.h>
+#include <errno.h>
 #endif
 
 #if OS_DARWIN
@@ -467,3 +474,255 @@ bool IsPEFileSigned(Str /*filePath*/) {
 TempStr GetExecutableSignerTemp(Str /*exePath*/) {
     return {};
 }
+
+// A keychain/Secret Service reference contains only a randomly generated ID.
+// The OS stores the secret, and the app and purpose are part of its identity.
+// Do not use any deterministic ID derived from the secret itself.
+#if OS_DARWIN || OS_LINUX
+constexpr int kMaxCredentialBytes = 64 * 1024;
+static bool ValidCredentialContext(Str scope, Str purpose) {
+    return len(scope) > 0 && len(scope) <= 256 && len(purpose) > 0 && len(purpose) <= 4096;
+}
+
+static TempStr NativeSecretPurposeTemp(Str purpose) {
+    u8 hash[32];
+    CalcSHA2Digest(purpose, hash);
+    return str::MemToHexTemp(Str((char*)hash, sizeof(hash)));
+}
+
+static TempStr NewCredentialIdTemp() {
+    u8 random[16]{};
+#if OS_DARWIN
+    if (SecRandomCopyBytes(kSecRandomDefault, sizeof(random), random) != errSecSuccess) {
+        return {};
+    }
+#elif OS_LINUX
+    size_t off = 0;
+    while (off < sizeof(random)) {
+        ssize_t n = getrandom(random + off, sizeof(random) - off, 0);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) return {};
+        off += (size_t)n;
+    }
+#endif
+    return str::MemToHexTemp(Str((char*)random, sizeof(random)));
+}
+
+static bool ValidCredentialId(Str id) {
+    u8 bytes[16];
+    return len(id) == sizeof(bytes) * 2 && str::HexToMem(id, Str((char*)bytes, sizeof(bytes)));
+}
+#endif
+
+#if OS_DARWIN
+constexpr Str kKeychainSecretPrefix = StrL("@local-secret:v1:keychain:");
+
+static CFStringRef CredentialCFString(Str value) {
+    return CFStringCreateWithBytes(kCFAllocatorDefault, (const UInt8*)value.s, len(value),
+                                   kCFStringEncodingUTF8, false);
+}
+
+// Each operation constructs exactly one service/account query. Synchronisation
+// is disabled; this is a local credential, not an iCloud entitlement.
+static CFMutableDictionaryRef KeychainSecretQuery(Str scope, Str purpose, Str id) {
+    TempStr service = fmt("%s.credentials.%s", scope, NativeSecretPurposeTemp(purpose));
+    CFStringRef name = CredentialCFString(service);
+    CFStringRef account = CredentialCFString(id);
+    if (!name || !account) {
+        if (name) CFRelease(name);
+        if (account) CFRelease(account);
+        return nullptr;
+    }
+    CFMutableDictionaryRef query = CFDictionaryCreateMutable(kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks,
+                                                              &kCFTypeDictionaryValueCallBacks);
+    if (query) {
+        CFDictionarySetValue(query, kSecClass, kSecClassGenericPassword);
+        CFDictionarySetValue(query, kSecAttrService, name);
+        CFDictionarySetValue(query, kSecAttrAccount, account);
+        CFDictionarySetValue(query, kSecAttrSynchronizable, kCFBooleanFalse);
+    }
+    CFRelease(name);
+    CFRelease(account);
+    return query;
+}
+
+bool SealLocalSecret(Str scope, Str purpose, Str plaintext, Str* sealed) {
+    *sealed = {};
+    if (!ValidCredentialContext(scope, purpose) || len(plaintext) == 0 || len(plaintext) > kMaxCredentialBytes) {
+        return false;
+    }
+    TempStr id = NewCredentialIdTemp();
+    if (len(id) == 0) return false;
+    CFMutableDictionaryRef query = KeychainSecretQuery(scope, purpose, id);
+    if (!query) return false;
+    defer { CFRelease(query); };
+    CFDataRef value = CFDataCreateWithBytesNoCopy(kCFAllocatorDefault, (const UInt8*)plaintext.s, len(plaintext),
+                                                 kCFAllocatorNull);
+    if (!value) return false;
+    defer { CFRelease(value); };
+    CFDictionarySetValue(query, kSecValueData, value);
+    if (SecItemAdd(query, nullptr) != errSecSuccess) return false;
+    *sealed = str::Dup(str::JoinTemp(kKeychainSecretPrefix, id));
+    return len(*sealed) > 0;
+}
+
+bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
+    *plaintext = {};
+    if (!ValidCredentialContext(scope, purpose) || !str::TrimPrefix(sealed, kKeychainSecretPrefix) ||
+        !ValidCredentialId(sealed)) return false;
+    CFMutableDictionaryRef query = KeychainSecretQuery(scope, purpose, sealed);
+    if (!query) return false;
+    defer { CFRelease(query); };
+    CFDictionarySetValue(query, kSecReturnData, kCFBooleanTrue);
+    CFDictionarySetValue(query, kSecMatchLimit, kSecMatchLimitOne);
+    CFTypeRef value = nullptr;
+    if (SecItemCopyMatching(query, &value) != errSecSuccess || !value) {
+        if (value) CFRelease(value);
+        return false;
+    }
+    defer { CFRelease(value); };
+    if (CFGetTypeID(value) != CFDataGetTypeID()) return false;
+    CFDataRef data = (CFDataRef)value;
+    CFIndex n = CFDataGetLength(data);
+    if (n <= 0 || n > kMaxCredentialBytes) return false;
+    *plaintext = str::Dup(Str((const char*)CFDataGetBytePtr(data), (int)n));
+    return len(*plaintext) > 0;
+}
+
+bool RemoveLocalSecret(Str scope, Str purpose, Str sealed) {
+    if (!ValidCredentialContext(scope, purpose) || !str::TrimPrefix(sealed, kKeychainSecretPrefix) ||
+        !ValidCredentialId(sealed)) return false;
+    CFMutableDictionaryRef query = KeychainSecretQuery(scope, purpose, sealed);
+    if (!query) return false;
+    defer { CFRelease(query); };
+    OSStatus status = SecItemDelete(query);
+    return status == errSecSuccess || status == errSecItemNotFound;
+}
+
+#elif OS_LINUX
+// libsecret is optional at runtime. Use its public opaque schema constructor
+// and functions rather than copying the SecretSchema ABI or linking a new
+// mandatory shared library. There is deliberately no plaintext fallback.
+constexpr Str kSecretServicePrefix = StrL("@local-secret:v1:secretservice:");
+struct SecretServiceFns {
+    void* lib = nullptr;
+    void* (*schemaNew)(const char*, int, ...) = nullptr;
+    void (*schemaUnref)(void*) = nullptr;
+    int (*store)(const void*, const char*, const char*, const char*, void*, void**, ...) = nullptr;
+    char* (*lookup)(const void*, void*, void**, ...) = nullptr;
+    int (*clear)(const void*, void*, void**, ...) = nullptr;
+    void (*passwordFree)(char*) = nullptr;
+    bool ok = false;
+
+    SecretServiceFns() {
+        lib = dlopen("libsecret-1.so.0", RTLD_NOW | RTLD_LOCAL);
+        if (!lib) return;
+        schemaNew = (decltype(schemaNew))dlsym(lib, "secret_schema_new");
+        schemaUnref = (decltype(schemaUnref))dlsym(lib, "secret_schema_unref");
+        store = (decltype(store))dlsym(lib, "secret_password_store_sync");
+        lookup = (decltype(lookup))dlsym(lib, "secret_password_lookup_sync");
+        clear = (decltype(clear))dlsym(lib, "secret_password_clear_sync");
+        passwordFree = (decltype(passwordFree))dlsym(lib, "secret_password_free");
+        ok = schemaNew && schemaUnref && store && lookup && clear && passwordFree;
+        // Leave the library loaded: GLib may have registered types globally.
+    }
+};
+
+static SecretServiceFns& SecretService() {
+    static SecretServiceFns service;
+    return service;
+}
+
+static void* SecretServiceSchema(SecretServiceFns& service, Str scope) {
+    // SECRET_SCHEMA_NONE, SECRET_SCHEMA_ATTRIBUTE_STRING (official libsecret API).
+    // Only the random ID and a hash of the purpose are public attributes.
+    TempStr schemaName = fmt("%s.credentials", scope);
+    return service.schemaNew(schemaName.s, 0, "id", 0, "purpose", 0, (const char*)nullptr);
+}
+
+bool SealLocalSecret(Str scope, Str purpose, Str plaintext, Str* sealed) {
+    *sealed = {};
+    if (!ValidCredentialContext(scope, purpose) || len(plaintext) == 0 || len(plaintext) > kMaxCredentialBytes) {
+        return false;
+    }
+    SecretServiceFns& service = SecretService();
+    if (!service.ok) return false;
+    TempStr id = NewCredentialIdTemp();
+    if (len(id) == 0) return false;
+    void* schema = SecretServiceSchema(service, scope);
+    if (!schema) return false;
+    defer { service.schemaUnref(schema); };
+    // libsecret's string API requires a NUL-terminated UTF-8 string.
+    // Encode arbitrary bytes as hex inside the protected store, not on disk.
+    Str encoded(AllocArray<char>(len(plaintext) * 2 + 1), len(plaintext) * 2);
+    if (!encoded.s) return false;
+    defer { FreeSecret(&encoded); };
+    constexpr char kHex[] = "0123456789abcdef";
+    for (int i = 0; i < len(plaintext); i++) {
+        u8 byte = (u8)plaintext.s[i];
+        encoded.s[2 * i] = kHex[byte >> 4];
+        encoded.s[2 * i + 1] = kHex[byte & 15];
+    }
+    encoded.s[len(encoded)] = 0;
+    TempStr context = NativeSecretPurposeTemp(purpose);
+    TempStr label = fmt("%s credential", scope);
+    if (!service.store(schema, nullptr, label.s, encoded.s, nullptr, nullptr, "id", id.s, "purpose", context.s,
+                       (const char*)nullptr)) return false;
+    *sealed = str::Dup(str::JoinTemp(kSecretServicePrefix, id));
+    return len(*sealed) > 0;
+}
+
+bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext) {
+    *plaintext = {};
+    if (!ValidCredentialContext(scope, purpose) || !str::TrimPrefix(sealed, kSecretServicePrefix) ||
+        !ValidCredentialId(sealed)) return false;
+    SecretServiceFns& service = SecretService();
+    if (!service.ok) return false;
+    void* schema = SecretServiceSchema(service, scope);
+    if (!schema) return false;
+    defer { service.schemaUnref(schema); };
+    TempStr id = str::DupTemp(sealed);
+    TempStr context = NativeSecretPurposeTemp(purpose);
+    char* encoded = service.lookup(schema, nullptr, nullptr, "id", id.s, "purpose", context.s, (const char*)nullptr);
+    if (!encoded) return false;
+    defer { service.passwordFree(encoded); };
+    size_t n = strlen(encoded);
+    if (n == 0 || n > kMaxCredentialBytes * 2 || n % 2) return false;
+    Str decoded(AllocArray<char>((int)n / 2 + 1), (int)n / 2);
+    if (!decoded.s) return false;
+    decoded.s[len(decoded)] = 0;
+    if (!str::HexToMem(Str(encoded, (int)n), decoded)) {
+        FreeSecret(&decoded);
+        return false;
+    }
+    *plaintext = decoded;
+    return true;
+}
+
+bool RemoveLocalSecret(Str scope, Str purpose, Str sealed) {
+    if (!ValidCredentialContext(scope, purpose) || !str::TrimPrefix(sealed, kSecretServicePrefix) ||
+        !ValidCredentialId(sealed)) return false;
+    SecretServiceFns& service = SecretService();
+    if (!service.ok) return false;
+    void* schema = SecretServiceSchema(service, scope);
+    if (!schema) return false;
+    defer { service.schemaUnref(schema); };
+    TempStr id = str::DupTemp(sealed);
+    TempStr context = NativeSecretPurposeTemp(purpose);
+    return service.clear(schema, nullptr, nullptr, "id", id.s, "purpose", context.s, (const char*)nullptr) != 0;
+}
+
+#else
+// The browser-hosted reader has a separate storage and session model.
+bool SealLocalSecret(Str, Str, Str, Str* sealed) {
+    *sealed = {};
+    return false;
+}
+bool OpenLocalSecret(Str, Str, Str, Str* plaintext) {
+    *plaintext = {};
+    return false;
+}
+bool RemoveLocalSecret(Str, Str, Str) {
+    return false;
+}
+#endif

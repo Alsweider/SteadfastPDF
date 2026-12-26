@@ -16,3 +16,25 @@ Str ExtractP7m(Str d);
 
 bool IsPEFileSigned(Str filePath);
 TempStr GetExecutableSignerTemp(Str exePath);
+
+// Native local credential protection. Call on a worker when the OS can need
+// to unlock its credential store. A backend failure never returns plaintext
+// as a substitute for protected storage. All nonempty output strings are
+// owned by the caller; wipe and free revealed plaintext with FreeSecret().
+inline bool IsSealedLocalSecret(Str value) {
+    return str::StartsWith(value, StrL("@local-secret:"));
+}
+bool SealLocalSecret(Str scope, Str purpose, Str plaintext, Str* sealed);
+bool OpenLocalSecret(Str scope, Str purpose, Str sealed, Str* plaintext);
+bool RemoveLocalSecret(Str scope, Str purpose, Str sealed);
+inline void WipeSecret(Str plaintext) {
+    // Volatile writes must not be optimised away when freeing a secret.
+    volatile char* p = plaintext.s;
+    for (int i = 0; i < len(plaintext); i++) {
+        p[i] = 0;
+    }
+}
+inline void FreeSecret(Str* plaintext) {
+    WipeSecret(*plaintext);
+    str::FreePtr(plaintext);
+}

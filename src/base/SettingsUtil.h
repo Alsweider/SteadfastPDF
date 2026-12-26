@@ -87,3 +87,14 @@ Str SerializeStruct(const StructInfo* info, const void* strct, Str prevData = {}
                     bool* hasUnclosedBlock = nullptr);
 void* DeserializeStruct(const StructInfo* info, Str data, void* strct = nullptr);
 void FreeStruct(const StructInfo* info, void* strct);
+
+
+// Rewrite only credential values in a structurally intact settings snapshot.
+// The callback receives the setting name and an unescaped value; on success
+// it returns an owned replacement. No plaintext fallback is permitted by a
+// caller that uses this for protection. A failed rewrite yields no new bytes.
+// An unchanged snapshot can retain its original file bytes.
+enum class SecretRewriteResult { Unchanged, Rewritten, Failed };
+using SecretRewriteFn = bool (*)(void* context, Str fieldName, Str value, Str* replacement);
+SecretRewriteResult RewriteSettingsSecrets(const StructInfo* info, Str data, SecretRewriteFn rewrite,
+                                           void* context, Str* result);

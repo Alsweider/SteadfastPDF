@@ -2,6 +2,7 @@
    License: GPLv3 */
 
 #include "base/Base.h"
+#include "base/Crypto.h"
 #include "base/CmdLineArgs.h"
 #include "base/File.h"
 #include "base/Http.h"
@@ -94,14 +95,85 @@ void RestrictedUseConfigTest() {
     utassert(cfg.items[0].enabled && cfg.items[crashIdx].enabled);
 }
 
+// A deterministic fixture codec tests the settings transformation without
+// touching any OS keyring. It is not a storage backend and is never used by
+// the application.
+struct SecretRewriteFixture {
+    int calls = 0;
+    int failAt = 0;
+};
+static bool RewriteFixtureSecret(void* context, Str field, Str value, Str* replacement) {
+    auto* fixture = (SecretRewriteFixture*)context;
+    fixture->calls++;
+    if (fixture->failAt == fixture->calls) return false;
+    if (str::StartsWith(value, StrL("@fixture-only:"))) {
+        *replacement = str::Dup(value);
+        return true;
+    }
+    *replacement = str::Dup(fmt("@fixture-only:%s:%s", field, str::MemToHexTemp(value)));
+    return len(*replacement) > 0;
+}
+
+static void SettingsSecretRewriteTest() {
+    constexpr Str raw = StrL("OnlineApiKey = old-web-key\nDefaultPasswords = \"two words\" old-password\n"
+                             "CustomAI [\n ApiKey = old-ai-key\n Model = local-test\n]\n"
+                             "CustomAI [\n ApiKey = duplicate-key\n]\n"
+                             "FileStates [\n [\n FilePath = C:/test/session.pdf\n PageNo = 17\n"
+                             " DecryptionKey = test-pdf-key\n ]\n]\n"
+                             "SessionData [\n [\n TabStates [\n [\n FilePath = C:/test/session.pdf\n"
+                             " PageNo = 17\n ]\n ]\n ]\n]\n"
+                             "FutureSetting = preserve-this\n");
+    SecretRewriteFixture fixture;
+    Str transformed;
+    auto result = RewriteSettingsSecrets(&gSettingsInfo, raw, RewriteFixtureSecret, &fixture, &transformed);
+    defer { FreeSecret(&transformed); };
+    utassert(result == SecretRewriteResult::Rewritten && fixture.calls == 6);
+    utassert(!str::Contains(transformed, StrL("old-web-key")));
+    utassert(!str::Contains(transformed, StrL("old-ai-key")));
+    utassert(!str::Contains(transformed, StrL("duplicate-key")));
+    utassert(!str::Contains(transformed, StrL("old-password")));
+    utassert(!str::Contains(transformed, StrL("two words")));
+    utassert(!str::Contains(transformed, StrL("test-pdf-key")));
+    utassert(str::Contains(transformed, StrL("FutureSetting = preserve-this")));
+    // Only the independently reviewed credential values change, not the
+    // parsed history, session window, document path or reading position.
+    Settings* before = NewSettings(raw);
+    Settings* after = NewSettings(transformed);
+    defer { DeleteSettings(before); DeleteSettings(after); };
+    utassert(len(*before->fileStates) == 1 && len(*after->fileStates) == 1);
+    utassert(str::Eq((*before->fileStates)[0]->filePath, (*after->fileStates)[0]->filePath));
+    utassert(str::Eq((*before->fileStates)[0]->pageNo, (*after->fileStates)[0]->pageNo));
+    utassert(len(*before->sessionData) == len(*after->sessionData));
+    utassert(len(*after->defaultPasswords) == 2);
+    utassert(str::Eq(after->customAI.model, before->customAI.model));
+    Str unchanged;
+    utassert(RewriteSettingsSecrets(&gSettingsInfo, transformed, RewriteFixtureSecret, &fixture, &unchanged) ==
+             SecretRewriteResult::Unchanged);
+    utassert(len(unchanged) == 0);
+    SecretRewriteFixture failing{0, 3};
+    Str failed;
+    utassert(RewriteSettingsSecrets(&gSettingsInfo, raw, RewriteFixtureSecret, &failing, &failed) ==
+             SecretRewriteResult::Failed);
+    utassert(len(failed) == 0);
+    SecretRewriteFixture damaged;
+    utassert(RewriteSettingsSecrets(&gSettingsInfo, StrL("OnlineApiKey = old-key\nSessionData [\n"),
+                                    RewriteFixtureSecret, &damaged, &failed) == SecretRewriteResult::Failed);
+    utassert(damaged.calls == 0 && len(failed) == 0);
+}
+
 void CrashReportSettingsTest() {
+    SettingsSecretRewriteTest();
     Settings* settings =
         NewSettings(StrL("OnlineApiKey = test-web-key\nDefaultPasswords = test-password\n"
                          "CustomAI [\n  ApiKey = test-custom-ai-key\n  ApiKeyEnv = TEST_CUSTOM_AI_KEY\n]\n"
                          "SessionData [\n  [\n    TabStates [\n      [\n"
                          "        FilePath = C:/test/session.pdf\n      ]\n    ]\n  ]\n]\n"));
     Str all = SerializeSettings(settings, {}, SerializeOpt::All);
-    Str report = SerializeSettings(settings, {}, SerializeOpt::NoSecrets);
+    constexpr Str unknown = StrL("FutureSecret = synthetic-unknown-credential\nCustomAI [\n ApiKey = synthetic-duplicate-key\n]\nCustomAI [\n ApiKey = synthetic-other-key\n]\n");
+    Str report = SerializeSettings(settings, unknown, SerializeOpt::NoSecrets);
+    utassert(!str::Contains(report, StrL("synthetic-unknown-credential")));
+    utassert(!str::Contains(report, StrL("synthetic-duplicate-key")));
+    utassert(!str::Contains(report, StrL("synthetic-other-key")));
     utassert(str::Contains(all, StrL("test-web-key")));
     utassert(str::Contains(all, StrL("test-password")));
     utassert(str::Contains(all, StrL("test-custom-ai-key")));

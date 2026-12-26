@@ -4,6 +4,7 @@
 #include "base/Base.h"
 #include "base/SquareTreeParser.h"
 #include "base/SettingsUtil.h"
+#include "base/Crypto.h"
 
 static inline const StructInfo* GetSubstruct(const FieldInfo& field) {
     return (const StructInfo*)field.value;
@@ -579,7 +580,11 @@ static void SerializeStructRec(str::Builder& out, const StructInfo* info, const 
         }
         MarkFieldKnown(prevNode, fieldNameStr, field.type);
     }
-    SerializeSquareTreeNode(out, prevNode, StrL("\t"), StrL("\r\n"), indent);
+    // Unknown fields may contain credentials from a newer release/fork.
+    // Preserve them for normal settings, never for a redacted diagnostic copy.
+    if (opt == SerializeOpt::All) {
+        SerializeSquareTreeNode(out, prevNode, StrL("\t"), StrL("\r\n"), indent);
+    }
 }
 
 static void* DeserializeStructRec(const StructInfo* info, SquareTreeNode* node, u8* base, bool useDefaults) {
@@ -728,4 +733,124 @@ void FreeStruct(const StructInfo* info, void* strct) {
     }
     FreeStructData(info, (u8*)strct);
     free(strct);
+}
+
+struct SecretFieldName {
+    Str name;
+    SettingType type;
+};
+
+static void CollectSecretFieldNames(const StructInfo* info, Vec<SecretFieldName>& names) {
+    const char* fieldName = info->fieldNames;
+    for (int i = 0; i < info->fieldCount; i++, fieldName += strlen(fieldName) + 1) {
+        const FieldInfo& field = info->fields[i];
+        if (field.type == SettingType::Struct || field.type == SettingType::StructPtr ||
+            field.type == SettingType::Array || field.type == SettingType::Compact) {
+            CollectSecretFieldNames(GetSubstruct(field), names);
+        } else if (field.secret) {
+            VecAppend(names, SecretFieldName{Str(fieldName), field.type});
+        }
+    }
+}
+
+static const SecretFieldName* FindSecretFieldName(const Vec<SecretFieldName>& names, Str name) {
+    for (const SecretFieldName& entry : names) {
+        if (str::EqI(entry.name, name)) return &entry;
+    }
+    return nullptr;
+}
+
+static void WipeSnapshotTree(SquareTreeNode* node) {
+    if (!node) return;
+    for (auto* item : node->data) {
+        if (item->child) WipeSnapshotTree(item->child);
+        else WipeSecret(item->str);
+    }
+}
+
+static bool RewriteOneSecret(Str fieldName, Str* value, SecretRewriteFn rewrite, void* context, bool& changed) {
+    if (len(*value) == 0) return true;
+    Str replacement;
+    if (!rewrite(context, fieldName, *value, &replacement)) {
+        FreeSecret(&replacement);
+        return false;
+    }
+    if (!str::Eq(replacement, *value)) changed = true;
+    FreeSecret(value);
+    *value = replacement;
+    return true;
+}
+
+static bool RewriteSecretTree(str::Builder& out, SquareTreeNode* node, const Vec<SecretFieldName>& names,
+                              SecretRewriteFn rewrite, void* context, bool& changed, int depth) {
+    for (auto* item : node->data) {
+        Indent(out, depth);
+        out.Append(item->key);
+        if (item->child) {
+            out.Append(StrL(" [\r\n"));
+            if (!RewriteSecretTree(out, item->child, names, rewrite, context, changed, depth + 1)) return false;
+            Indent(out, depth);
+            out.Append(StrL("]\r\n"));
+            continue;
+        }
+        out.Append(StrL(" = "));
+        const SecretFieldName* field = FindSecretFieldName(names, item->key);
+        if (!field || len(item->str) == 0) {
+            out.Append(item->str);
+        } else if (field->type == SettingType::String) {
+            Str value = UnescapeStr(item->str);
+            defer { FreeSecret(&value); };
+            if (!RewriteOneSecret(field->name, &value, rewrite, context, changed)) return false;
+            if (NeedsEscaping(value)) EscapeStr(out, value);
+            else out.Append(value);
+        } else if (field->type == SettingType::StringArray) {
+            Vec<Str> values;
+            Str unescaped = UnescapeStr(item->str);
+            DeserializeUtf8StringArray(&values, unescaped);
+            FreeSecret(&unescaped);
+            defer {
+                for (Str& value : values) FreeSecret(&value);
+            };
+            for (Str& value : values) {
+                if (!RewriteOneSecret(field->name, &value, rewrite, context, changed)) return false;
+            }
+            Str encoded = SerializeUtf8StringArray(&values);
+            defer { FreeSecret(&encoded); };
+            if (NeedsEscaping(encoded)) EscapeStr(out, encoded);
+            else out.Append(encoded);
+        } else {
+            // New secret field types require an explicit implementation.
+            return false;
+        }
+        out.Append(StrL("\r\n"));
+    }
+    return true;
+}
+
+SecretRewriteResult RewriteSettingsSecrets(const StructInfo* info, Str data, SecretRewriteFn rewrite,
+                                           void* context, Str* result) {
+    *result = {};
+    if (!info || !rewrite) return SecretRewriteResult::Failed;
+    bool unclosed = false;
+    SquareTreeNode* root = ParseSquareTree(data, &unclosed);
+    defer {
+        WipeSnapshotTree(root);
+        delete root;
+    };
+    if (!root || unclosed) return SecretRewriteResult::Failed;
+    Vec<SecretFieldName> names;
+    CollectSecretFieldNames(info, names);
+    str::Builder out;
+    out.Append(StrL(kUtf8Bom));
+    bool changed = false;
+    if (!RewriteSecretTree(out, root, names, rewrite, context, changed, 0)) {
+        WipeSecret(ToStr(out));
+        return SecretRewriteResult::Failed;
+    }
+    if (!changed) {
+        WipeSecret(ToStr(out));
+        return SecretRewriteResult::Unchanged;
+    }
+    *result = out.TakeStr();
+    return SecretRewriteResult::Rewritten;
 }
