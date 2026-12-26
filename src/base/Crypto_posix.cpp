@@ -11,6 +11,7 @@
 #include "base/MacTypesHide.h"
 #include <Security/CMSDecoder.h>
 #include <Security/SecItem.h>
+#include <Security/SecKeychain.h>
 #include <Security/SecRandom.h>
 #include "base/MacTypesShow.h"
 #endif
@@ -517,6 +518,12 @@ static bool ValidCredentialId(Str id) {
 #if OS_DARWIN
 constexpr Str kKeychainSecretPrefix = StrL("@local-secret:v1:keychain:");
 
+// With the file-based macOS keychain, SecItemCopyMatching can ignore the
+// per-query authentication UI flag. Serialize all credential operations
+// while temporarily denying interaction in the legacy Keychain Services
+// API. This never changes the keychain lock state or item access controls.
+static Mutex gKeychainCredentialMutex;
+
 static CFStringRef CredentialCFString(Str value) {
     return CFStringCreateWithBytes(kCFAllocatorDefault, (const UInt8*)value.s, len(value),
                                    kCFStringEncodingUTF8, false);
@@ -561,9 +568,38 @@ bool SealLocalSecret(Str scope, Str purpose, Str plaintext, Str* sealed) {
     if (!value) return false;
     defer { CFRelease(value); };
     CFDictionarySetValue(query, kSecValueData, value);
+    ScopedMutex lock(&gKeychainCredentialMutex);
     if (SecItemAdd(query, nullptr) != errSecSuccess) return false;
     *sealed = str::Dup(str::JoinTemp(kKeychainSecretPrefix, id));
     return len(*sealed) > 0;
+}
+
+// The file-based keychain shim can still block when asking for data from
+// a locked keychain, even with both interaction controls disabled. Restrict
+// automatic reads to the currently unlocked, readable search-list members.
+// Do not modify the user's search list or default keychain.
+static bool RestrictToUnlockedKeychains(CFMutableDictionaryRef query) {
+    CFArrayRef searchList = nullptr;
+    OSStatus status = SecKeychainCopySearchList(&searchList);
+    if (status != errSecSuccess || !searchList) {
+        if (searchList) CFRelease(searchList);
+        return false;
+    }
+    defer { CFRelease(searchList); };
+    CFMutableArrayRef unlocked = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
+    if (!unlocked) return false;
+    defer { CFRelease(unlocked); };
+    for (CFIndex i = 0; i < CFArrayGetCount(searchList); i++) {
+        SecKeychainRef keychain = (SecKeychainRef)CFArrayGetValueAtIndex(searchList, i);
+        SecKeychainStatus state = 0;
+        if (SecKeychainGetStatus(keychain, &state) == errSecSuccess &&
+            (state & kSecUnlockStateStatus) && (state & kSecReadPermStatus)) {
+            CFArrayAppendValue(unlocked, keychain);
+        }
+    }
+    if (CFArrayGetCount(unlocked) == 0) return false;
+    CFDictionarySetValue(query, kSecMatchSearchList, unlocked);
+    return true;
 }
 
 static bool OpenKeychainSecret(Str scope, Str purpose, Str sealed, Str* plaintext, bool allowPrompt) {
@@ -575,14 +611,40 @@ static bool OpenKeychainSecret(Str scope, Str purpose, Str sealed, Str* plaintex
     defer { CFRelease(query); };
     CFDictionarySetValue(query, kSecReturnData, kCFBooleanTrue);
     CFDictionarySetValue(query, kSecMatchLimit, kSecMatchLimitOne);
+    if (allowPrompt) {
+        gKeychainCredentialMutex.Lock();
+    } else if (!gKeychainCredentialMutex.TryLock()) {
+        // A deliberate unlock or another lookup may already be in progress.
+        // Automatic document loading must not queue behind an interactive call.
+        return false;
+    }
+    defer { gKeychainCredentialMutex.Unlock(); };
+
+    Boolean priorInteraction = false;
+    bool restoreInteraction = false;
     if (!allowPrompt) {
-        // Per-query policy, not the global SecKeychainSetUserInteractionAllowed.
-        // This documented Security framework flag returns errSecInteractionNotAllowed
-        // when authentication is required. No prompt during automatic PDF loading.
+        // Keep the per-query protection as well as the legacy file-based
+        // keychain's process-local interaction switch. If we cannot establish
+        // the non-interactive policy, do not request the secret.
         CFDictionarySetValue(query, kSecUseAuthenticationUI, kSecUseAuthenticationUIFail);
+        if (!RestrictToUnlockedKeychains(query)) return false;
+        if (SecKeychainGetUserInteractionAllowed(&priorInteraction) != errSecSuccess) return false;
+        if (priorInteraction) {
+            if (SecKeychainSetUserInteractionAllowed(false) != errSecSuccess) return false;
+            restoreInteraction = true;
+        }
     }
     CFTypeRef value = nullptr;
-    if (SecItemCopyMatching(query, &value) != errSecSuccess || !value) {
+    OSStatus status = SecItemCopyMatching(query, &value);
+    // Restore precisely the previous state before releasing the mutex, even
+    // when the key is locked, missing or rejected. Never enable interaction
+    // when the caller had already disabled it.
+    if (restoreInteraction && SecKeychainSetUserInteractionAllowed(priorInteraction) != errSecSuccess) {
+        logf("Keychain: could not restore the previous interaction policy\n");
+        if (value) CFRelease(value);
+        return false;
+    }
+    if (status != errSecSuccess || !value) {
         if (value) CFRelease(value);
         return false;
     }
@@ -609,6 +671,7 @@ bool RemoveLocalSecret(Str scope, Str purpose, Str sealed) {
     CFMutableDictionaryRef query = KeychainSecretQuery(scope, purpose, sealed);
     if (!query) return false;
     defer { CFRelease(query); };
+    ScopedMutex lock(&gKeychainCredentialMutex);
     OSStatus status = SecItemDelete(query);
     return status == errSecSuccess || status == errSecItemNotFound;
 }
