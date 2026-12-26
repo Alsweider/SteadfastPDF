@@ -45,6 +45,7 @@ static void GoogleLensNotify(WindowTab* tab, Str message) {
 }
 
 static bool WriteGoogleLensPage(WindowTab* tab, const u8* png, size_t pngSize) {
+    if (!HasPermission(Perm::InternetAccess)) return false;
     if (pngSize == 0 || pngSize > kMaxGoogleLensPngBytes) {
         GoogleLensNotify(tab, Tr("The selected area is too large for Google Lens."));
         return false;

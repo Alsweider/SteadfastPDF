@@ -942,6 +942,7 @@ static bool SendAsEmailAttachmentWithMailto(Str filePath) {
 #endif
 
 bool CanSendAsEmailAttachment(WindowTab* tab) {
+    if (ProcessOfflineMode()) return false;
     // Requirements: a valid filename and a working way to send it
     if (!CanViewExternally(tab)) {
         return false;

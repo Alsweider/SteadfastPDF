@@ -48,6 +48,7 @@ struct SettingsDlg {
     bool useTabs = false;
     bool checkUpdates = false;
     bool rememberOpened = false;
+    bool offlineMode = false;
     bool enableAI = false;
     bool enableOnlineTranslation = false;
 };
@@ -201,6 +202,7 @@ void ShowSettingsDialog(MainWindow* win) {
     gSettingsDlg.useTabs = gSettings->useTabs;
     gSettingsDlg.checkUpdates = gSettings->checkForUpdates;
     gSettingsDlg.rememberOpened = gSettings->rememberOpenedFiles;
+    gSettingsDlg.offlineMode = gSettings->offlineMode;
     gSettingsDlg.enableAI = gSettings->enableAI;
     gSettingsDlg.enableOnlineTranslation = gSettings->enableOnlineTranslation;
     gSettingsDlg.scrollY = 0;
@@ -236,6 +238,7 @@ static void SettingsOk() {
     gSettings->useTabs = gSettingsDlg.useTabs;
     gSettings->checkForUpdates = gSettingsDlg.checkUpdates;
     gSettings->rememberOpenedFiles = gSettingsDlg.rememberOpened;
+    gSettings->offlineMode = gSettingsDlg.offlineMode;
     gSettings->enableAI = gSettingsDlg.enableAI;
     gSettings->enableOnlineTranslation = gSettingsDlg.enableOnlineTranslation;
     if (gSettingsDlg.showInverseSearch) {
@@ -288,6 +291,9 @@ void SettingsView::OnToggle(SettingsView*, gp::Ctx* cx, const gp::ClickEvent*, i
             break;
         case 6:
             gSettingsDlg.enableOnlineTranslation = !gSettingsDlg.enableOnlineTranslation;
+            break;
+        case 7:
+            gSettingsDlg.offlineMode = !gSettingsDlg.offlineMode;
             break;
     }
     gp::Notify(cx);
@@ -355,6 +361,10 @@ gp::El* SettingsDialogBuild(MainWindow* win, gp::Ctx* cx) {
                               !HasPermission(Perm::InternetAccess), 3));
     }
     advanced->Child(check(StrL("opt-opened"), Tr("Remember &opened files"), gSettingsDlg.rememberOpened, false, 4));
+    if (!OS_WASM) {
+        advanced->Child(check(StrL("opt-offline-mode"), Tr("Offline mode (after restart)"), gSettingsDlg.offlineMode,
+                              !HasPermission(Perm::SavePreferences), 7));
+    }
     advanced->Child(check(StrL("opt-enable-ai"), Tr("Enable AI features"), gSettingsDlg.enableAI,
                           !HasPermission(Perm::AIChat | Perm::InternetAccess | Perm::DiskAccess), 5));
     advanced->Child(check(StrL("opt-enable-online-translation"), Tr("Allow online translation (Google and DeepL)"),

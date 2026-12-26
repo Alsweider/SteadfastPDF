@@ -251,6 +251,7 @@ static void PostRequestWasm(PostRequest* req) {
 // Runs a POST selection handler. Returns immediately; the request runs on a
 // background thread and reports the outcome in a notification.
 void SelectionHandlerPost(WindowTab* tab, Str url, Str bodyPattern, Str contentType, Str headers, Str selection) {
+    if (!HasPermission(Perm::InternetAccess)) return;
     auto* req = new PostRequest();
     req->tab = tab;
     req->tabLifetimeId = tab ? tab->lifetimeId : 0;
@@ -312,6 +313,7 @@ static void HtmlAttrEscape(str::Builder& b, Str s) {
 // Runs a POST-VIA-BROWSER selection handler by writing a temp html page with an
 // auto-submitting form and opening it in the default browser.
 void SelectionHandlerPostViaBrowser(WindowTab* tab, Str url, Str bodyPattern, Str selection) {
+    if (!HasPermission(Perm::InternetAccess)) return;
     // The body is a form-encoded template, e.g. "text=${selection}&lang=${userlang}".
     // Split it *before* substituting so a selection containing & or = can't
     // invent extra form fields.

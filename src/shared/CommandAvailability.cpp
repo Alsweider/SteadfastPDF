@@ -227,9 +227,11 @@ static const i32 createAnnotFromSelection[] = {
 };
 
 static const i32 removeIfNoInternetPerms[] = {
+    CmdInstallPrereleaseUpdate,
     CmdDownloadOptionalHanFont,
     CmdCheckUpdate,
     CmdReportBug,
+    CmdSendByEmail,
     CmdRequestFeature,
     CmdTranslateSelectionWithGoogle,
     CmdTranslateSelectionWithDeepL,
@@ -242,11 +244,9 @@ static const i32 removeIfNoInternetPerms[] = {
     CmdSearchSelectionWithGoogleScholar,
     CmdHelpVisitWebsite,
     CmdHelpOpenManualOnWebsite,
-    CmdHelpOpenKeyboardShortcuts,
     CmdContributeTranslation,
     CmdSumatraPDFWeb,
     CmdOpenFromURL,
-    CmdDebugShowDownloadedFonts,
     CmdUploadToServer,
     CmdDeleteFromServer,
     0,
@@ -588,6 +588,11 @@ CommandVisibility GetCommandVisibility(int cmdId, const AppCommandCtx& ctx, Comm
 
     CustomCommand* cmd = FindCustomCommand(cmdId);
     int origCmdId = cmd ? cmd->origId : 0;
+    if (!HasPermission(Perm::InternetAccess) && origCmdId &&
+        (CmdIdInList(origCmdId, removeIfNoInternetPerms) ||
+         (origCmdId == CmdSelectionHandler && len(GetCommandStringArg(cmd, kCmdArgURL, {})) > 0))) {
+        return CommandVisibility::Hide;
+    }
     if (!OptionalFeatureCommandAllowed(origCmdId ? origCmdId : cmdId)) {
         return CommandVisibility::Hide;
     }

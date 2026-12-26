@@ -3,7 +3,7 @@
 // side is HttpTransferTest() in src/shared/tests/SumatraCommon_ut.cpp; it runs
 // inside ng's test_util when SUMATRA_TEST_HTTP_SERVER is set.
 //
-// Run: bun tests/ad-hoc-http-transfer.ts [-linux]
+// Run: bun tests/ad-hoc-http-transfer.ts [-linux] [--release]
 // -linux on Windows re-runs this script inside WSL (bun in ~/.bun/bin), so the
 // server and test_util share one localhost.
 
@@ -14,13 +14,19 @@ const kPort = 9332;
 const kFileSize = 100000;
 const kBigSize = 60 << 20;
 
+let offlineProbeHits = 0;
 function startServer() {
+  offlineProbeHits = 0;
   return Bun.serve({
     port: kPort,
     hostname: "127.0.0.1",
     async fetch(req) {
       const url = new URL(req.url);
       const auth = req.headers.get("authorization") ?? "";
+      if (url.pathname === "/offline-probe") {
+        offlineProbeHits++;
+        return new Response("unexpected offline request");
+      }
       if (url.pathname === "/redirect") {
         return new Response("moved", { status: 302, headers: { location: "/api/files" } });
       }
@@ -140,7 +146,7 @@ export async function testit(): Promise<void> {
   const server = startServer();
   try {
     const args = [process.execPath, "cmd/ng-build.ts"];
-    args.push("-dbg", "test_util", "-run", "--", "-for-ai");
+    args.push(process.argv.includes("--release") ? "-rel" : "-dbg", "test_util", "-run", "--", "-for-ai");
     const proc = Bun.spawn(args, {
       cwd: ROOT,
       env: { ...process.env, SUMATRA_TEST_HTTP_SERVER: "1" },
@@ -151,6 +157,7 @@ export async function testit(): Promise<void> {
     if (code !== 0) {
       throw new Error(`ad-hoc-http-transfer: test_util exited with ${code}`);
     }
+    if (offlineProbeHits) throw new Error(`offline policy reached the server ${offlineProbeHits} times`);
   } finally {
     server.stop(true);
   }

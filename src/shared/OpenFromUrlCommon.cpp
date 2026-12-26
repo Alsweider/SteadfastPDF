@@ -231,6 +231,7 @@ static void ShowDownloadingNotification(MainWindow* win, Str name) {
 // the dialog's OK: false (and a warning) when the URL or the folder won't do, so
 // the dialog stays open. Remembers the folder in DownloadDirectory
 bool StartOpenFromUrl(MainWindow* win, Str urlIn, Str dirIn) {
+    if (!HasPermission(Perm::InternetAccess) || !CanAccessDisk()) return false;
     TempStr url = NormalizeDownloadUrlTemp(urlIn);
     if (len(url) == 0) {
         ShowWarningNotification(win, Tr("Enter a http:// or https:// URL"), kNotif5SecsTimeOut);

@@ -200,6 +200,7 @@ void PdfScriptRunCommand(MainWindow* win, int cmdId) {
 // lets the shell open a URI for any supported scheme in
 // the appropriate application (web browser, mail client, etc.)
 bool SumatraLaunchBrowser(Str url) {
+    if (ProcessOfflineMode()) return false;
 #if OS_WIN
     if (gPluginMode) {
         // pass the URI back to the browser
@@ -1077,6 +1078,7 @@ struct SumatraPasswordUI : PasswordUI {
 static bool gCaj2pdfDownloadAllowed = false;
 
 bool SumatraPasswordUI::ConfirmCaj2pdfDownload() {
+    if (!HasPermission(Perm::InternetAccess)) return false;
     if (gCaj2pdfDownloadAllowed) {
         gCaj2pdfDownloadAllowed = false;
         return true;
@@ -5720,6 +5722,7 @@ static void ListPrintersThread(MainWindow** winPtr) {
 }
 
 static void LaunchBrowserWithSelection(WindowTab* tab, Str urlPattern) {
+    if (ProcessOfflineMode()) return;
     if (!tab || !HasPermission(Perm::InternetAccess) || !HasPermission(Perm::CopySelection)) {
         return;
     }
@@ -8848,6 +8851,8 @@ static void RunStartupActions(MainWindow* win, bool restoredSession) {
 }
 
 int GpuiMain(int argc, char** argv) {
+    // CLI tools are local-only and run before the reader profile is loaded.
+    SetProcessHttpAllowed(false);
     int toolRes = MaybeRunCliTool(argc, argv);
     if (toolRes != kNoCliTool) {
         return toolRes;
@@ -8884,7 +8889,6 @@ int GpuiMain(int argc, char** argv) {
         // tests mustn't open a browser or Finder in front of whoever uses the
         // computer: neither our launches nor gpui's (a link in a tooltip)
         gBlockExternalLaunch = true;
-        gp::SetOpenExternalHook([](gp::Str urlOrPath, bool) { return ExternalLaunchBlocked(FromGpui(urlOrPath)); });
         // nor take the keyboard: what they type would go into the test's window
         gp::AppSetActivates(false);
     }
@@ -8918,7 +8922,12 @@ int GpuiMain(int argc, char** argv) {
         UpdateSelfTo(gFlags->updateSelfTo, gFlags->sleepMs);
     }
 
+    InitializeOfflineModeFromPrefs();
     InitializePolicies(gFlags->restrictedUse);
+    gp::SetOpenExternalHook([](gp::Str urlOrPath, bool isPath) {
+        return (ProcessOfflineMode() && (!isPath || IsExternalUri(FromGpui(urlOrPath)))) ||
+               ExternalLaunchBlocked(FromGpui(urlOrPath));
+    });
 #if OS_WIN
     if (gFlags->upgradeInstalled) {
         int result = RunPortableUpgrade(gFlags->installDir);

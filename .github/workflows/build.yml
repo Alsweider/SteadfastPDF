@@ -68,7 +68,7 @@ jobs:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-build.ts -rel SumatraPDF
       - name: Run ng unit tests
-        run: bun cmd/ng-build.ts -rel test_util -run -- -for-ai
+        run: bun tests/ad-hoc-http-transfer.ts --release
       - name: Test NG issue report destination and privacy
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
@@ -113,6 +113,8 @@ jobs:
           bun tests/mouse-mode.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/ai-opt-in.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/offline-mode.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6380.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -190,7 +192,7 @@ jobs:
         working-directory: cmd
         run: bun install
       - name: Run NG unit tests
-        run: bun cmd/ng-build.ts -dbg test_util -run -- -for-ai
+        run: bun tests/ad-hoc-http-transfer.ts
       - name: Set SteadfastPDF version
         id: version
         shell: bash
@@ -226,6 +228,7 @@ jobs:
           exe="$(find "$tmp" -type f -path '*/usr/bin/steadfastpdf' -print -quit)"
           test -n "$exe"
           xvfb-run -a python3 cmd/smoke-launch.py "$exe" docs/test/attach.pdf
+          xvfb-run -a python3 cmd/verify-posix-offline-mode.py "$exe" docs/test/attach.pdf
           xvfb-run -a bun cmd/verify-posix-print-alignment.ts "$exe"
 
       - name: Upload Linux package
@@ -311,6 +314,8 @@ jobs:
           bun tests/issue-6464.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/ai-opt-in.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/offline-mode.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6380.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

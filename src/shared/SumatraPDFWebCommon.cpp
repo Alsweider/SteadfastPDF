@@ -206,6 +206,7 @@ TempStr OnlineLoginUrlTemp() {
 }
 
 static TempStr OnlineUrlTemp(Str pathAndQuery) {
+    if (!ProcessHttpAllowed()) return {};
     TempStr url = fmt("%s%s", OnlineOrigin(), pathAndQuery);
     return UrlAllowed(url) ? url : TempStr{};
 }

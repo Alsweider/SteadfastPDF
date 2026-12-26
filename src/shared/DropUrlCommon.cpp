@@ -54,6 +54,11 @@ TempStr FileNameFromUrlTemp(Str url) {
 }
 
 void DownloadAndOpenUrl(DownloadAndOpenUrlData* data) {
+    if (!ProcessHttpAllowed()) {
+        str::Free(data->url);
+        delete data;
+        return;
+    }
     Str url = data->url;
 
     TempStr downloadsDir = GetDownloadsDirTemp();

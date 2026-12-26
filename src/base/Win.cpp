@@ -2308,7 +2308,7 @@ bool ExternalLaunchBlocked(Str what) {
 }
 
 bool LaunchFileShell(Str path, Str params, Str verb, bool hidden) {
-    if (len(path) == 0 || ExternalLaunchBlocked(path)) {
+    if (len(path) == 0 || (ProcessOfflineMode() && IsExternalUri(path)) || ExternalLaunchBlocked(path)) {
         return false;
     }
 
@@ -2331,6 +2331,7 @@ bool LaunchFileShell(Str path, Str params, Str verb, bool hidden) {
 }
 
 bool LaunchBrowser(Str url) {
+    if (ProcessOfflineMode()) return false;
     return LaunchFileShell(url, Str(), StrL("open"));
 }
 

@@ -33,7 +33,7 @@ void AppSettingsTest() {
     // SteadfastPDF adds periodic session saving and settings backups, enabled by default
     expectLoaded = str::ReplaceTemp(expectLoaded, StrL("RestoreSession = true"),
                                     StrL("RestoreSession = true\r\nSaveSessionInterval = 5\r\nCreateSettingsBackup = "
-                                         "true\r\nEnableAI = false\r\nEnableOnlineTranslation = false"));
+                                         "true\r\nOfflineMode = false\r\nEnableAI = false\r\nEnableOnlineTranslation = false"));
 
     // ng also sizes tabs to their names by default
     TempStr expect = str::ReplaceTemp(expectLoaded, StrL("TabsEqualWidth = true"), StrL("TabsEqualWidth = false"));
@@ -50,6 +50,10 @@ void AppSettingsTest() {
     utassert(!def->antiGravity.autoApprove);
     utassert(!def->grokBuild.alwaysApprove);
     utassert(!def->codexBuild.skipSandbox);
+    // Update checks remain enabled by default; optional AI, translation and
+    // the master offline mode are independent choices.
+    utassert(def->checkForUpdates);
+    utassert(!def->offlineMode && !def->enableAI && !def->enableOnlineTranslation);
     Str serialized = SerializeSettings(def, {}, SerializeOpt::All);
     utassert(str::Eq(serialized, expect));
     str::Free(serialized);
@@ -60,6 +64,18 @@ void AppSettingsTest() {
     utassert(loaded != nullptr);
     Str out = SerializeSettings(loaded, golden, SerializeOpt::All);
     utassert(str::Eq(out, expectLoaded));
+    str::Free(out);
+    DeleteSettings(loaded);
+
+    // Toggling the master switch must not rewrite the saved individual choices.
+    Str enabled = StrL("OfflineMode = true\nCheckForUpdates = true\nEnableAI = true\nEnableOnlineTranslation = true\n");
+    loaded = NewSettings(enabled);
+    utassert(loaded && loaded->offlineMode && loaded->checkForUpdates && loaded->enableAI && loaded->enableOnlineTranslation);
+    out = SerializeSettings(loaded, enabled, SerializeOpt::All);
+    utassert(str::Contains(out, StrL("OfflineMode = true")));
+    utassert(str::Contains(out, StrL("CheckForUpdates = true")));
+    utassert(str::Contains(out, StrL("EnableAI = true")));
+    utassert(str::Contains(out, StrL("EnableOnlineTranslation = true")));
     str::Free(out);
     DeleteSettings(loaded);
 

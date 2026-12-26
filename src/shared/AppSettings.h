@@ -22,6 +22,9 @@ class EngineBase;
 TempStr GetSettingsPathTemp();
 TempStr GetSettingsFileNameTemp();
 
+// Set the effective process policy once, before policy initialization or any
+// reader startup network work. The preference itself is restart-only.
+void InitializeOfflineModeFromPrefs();
 bool LoadSettings();
 enum class SettingsRecoveryResult : u8 { Ok, Busy, Unavailable, Failed, Unverified };
 FILETIME SettingsRecoveryTime();

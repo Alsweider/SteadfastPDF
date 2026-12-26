@@ -15,6 +15,16 @@ struct El;
 struct MainWindow;
 struct BrowserView;
 
+// The shipped manual uses its own scripts and inline styling. Offline mode
+// retains that local UI but refuses remote resources, including video frames.
+inline Str OfflineManualContentPolicy() {
+    return StrL(
+        "default-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; "
+        "font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
+        "connect-src 'self'; frame-src 'none'; object-src 'none'; worker-src 'none'; "
+        "base-uri 'self'; form-action 'none'");
+}
+
 struct BrowserViewCallback {
     // A non-empty CSP marks a local document, not a general-purpose browser.
     virtual Str LocalDocumentCsp() const { return {}; }
