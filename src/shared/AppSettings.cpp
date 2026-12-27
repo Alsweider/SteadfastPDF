@@ -1425,7 +1425,6 @@ static void ReportSettingsWriteFailure(Str path) {
 static bool SaveSettings(bool force, int lockWaitMs = 0);
 
 #if !OS_WASM
-static bool gSaveCoordinationFailed = false;
 static bool gSaveLockBusy = false;
 static bool gSaveRetryNeeded = false;
 static bool gSaveRetryQueued = false;
@@ -1462,10 +1461,28 @@ static bool ScheduleSettingsSaveRetry() {
 }
 #endif
 
+// An editor, scanner or another reader can briefly block a save. Retry the
+// complete transaction before warning; a transient failure must not mask
+// an unrelated action notification. A persistent failure is still visible.
+static void RetryOrReportSettingsWriteFailure(Str path) {
+#if !OS_WASM
+    gSaveRetryNeeded = true;
+    bool queued = ScheduleSettingsSaveRetry();
+    if (queued && gSaveRetryAttempts < 3) return;
+#endif
+    ReportSettingsWriteFailure(path);
+}
+
+static void SettingsWriteSucceeded() {
+    gSettingsWriteWarningShown = false;
+#if !OS_WASM
+    gSaveRetryAttempts = 0;
+#endif
+}
+
 static bool SaveSettings(bool force, int lockWaitMs) {
     gSaveSettingsPending = false;
 #if !OS_WASM
-    gSaveCoordinationFailed = false;
     gSaveLockBusy = false;
     gSaveRetryNeeded = false;
 #else
@@ -1506,23 +1523,16 @@ static bool SaveSettings(bool force, int lockWaitMs) {
         ? AcquireSettingsSaveLock(saveLock, path, lockWaitMs)
         : SettingsSaveLockResult::Unavailable;
     if (lockResult != SettingsSaveLockResult::Acquired) {
-        gSaveCoordinationFailed = true;
         gSaveLockBusy = lockResult == SettingsSaveLockResult::Busy;
-        gSaveRetryNeeded = gSaveLockBusy;
         if (gSaveLockBusy) {
             logf("Settings save deferred: another instance holds the write lock\n");
-            bool queued = ScheduleSettingsSaveRetry();
-            if (gSaveRetryAttempts >= 3 || !queued) ReportSettingsWriteFailure(path);
-            return false;
         } else {
-            logf("Settings could not be saved: save coordination unavailable\n");
-            gSaveRetryAttempts = 0;
+            logf("Settings save deferred: save coordination unavailable\n");
         }
         // Never bypass an unavailable lock, including on removable media.
-        ReportSettingsWriteFailure(path);
+        RetryOrReportSettingsWriteFailure(path);
         return false;
     }
-    gSaveRetryAttempts = 0;
 #endif
     SyncSettingsForSerialize();
     // startup save is skipped under -for-testing, so the file can be missing
@@ -1533,8 +1543,8 @@ static bool SaveSettings(bool force, int lockWaitMs) {
     // Distinguish an intentionally empty file from a read failure. Never
     // replace an existing unreadable nonempty settings file with defaults.
     if (!missing && len(prevPrefs) == 0 && file::GetSize(path) != 0) {
-        logf("Settings could not be saved: existing file unreadable\n");
-        ReportSettingsWriteFailure(path);
+        logf("Settings save deferred: existing file unreadable\n");
+        RetryOrReportSettingsWriteFailure(path);
         return false;
     }
     Str prefs = SerializeSettings(gSettings, prevPrefs, SerializeOpt::All);
@@ -1567,7 +1577,7 @@ static bool SaveSettings(bool force, int lockWaitMs) {
 
     if (!missing && (IsLastSavedPrefs(prefs) || (prevPrefs.len == prefs.len && str::Eq(prefs, prevPrefs)))) {
         RememberLastSavedPrefs(prefs);
-        gSettingsWriteWarningShown = false;
+        SettingsWriteSucceeded();
 #if defined(SUMATRA_NG) && OS_WASM
         WasmPersistSettings(WasmSaveRequest::Retry);
 #endif
@@ -1614,7 +1624,7 @@ static bool SaveSettings(bool force, int lockWaitMs) {
     bool ok = file::WriteFileAtomic(path, prefs);
     if (ok) {
         RememberLastSavedPrefs(prefs);
-        gSettingsWriteWarningShown = false;
+        SettingsWriteSucceeded();
         gSettings->lastPrefUpdate = file::GetModificationTime(path);
         // Startup may have attempted to watch a still-missing file while
         // another writer held the lock. Subscribe after the delayed save.
@@ -1629,7 +1639,10 @@ static bool SaveSettings(bool force, int lockWaitMs) {
 #endif
 #endif
     }
-    if (!ok) ReportSettingsWriteFailure(path);
+    if (!ok) {
+        logf("Settings save deferred: primary replacement failed\n");
+        RetryOrReportSettingsWriteFailure(path);
+    }
     return ok;
 }
 
@@ -1675,15 +1688,15 @@ void FlushScheduledSaveSettings() {
 }
 
 // An explicit quit may wait a little longer, but never indefinitely for
-// another writer. Existing handling of unrelated save errors is unchanged.
-// The caller asks whether to quit without saving when coordination fails.
+// another writer. The caller asks whether to quit without saving when
+// coordination or temporary filesystem access fails.
 bool SaveSettingsForExit() {
     bool saved = SaveSettings(false, 500);
 #if OS_WASM
     (void)saved;
     return true;
 #else
-    return saved || !gSaveCoordinationFailed;
+    return saved || !gSaveRetryNeeded;
 #endif
 }
 

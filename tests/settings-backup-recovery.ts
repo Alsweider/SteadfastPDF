@@ -30,7 +30,7 @@ async function openAndSave(dir: string, pdf: string) {
 
 // Hold the actual byte-range lock from a different process (the Bun test
 // host), without suspending a reader or touching any user's profile.
-function holdSaveLock(path: string): () => void {
+function holdSettingsHandle(path: string, byteRange = true, share = 3): () => void {
   const kernel = dlopen("kernel32.dll", {
     CreateFileW: { args: [FFIType.ptr, FFIType.u32, FFIType.u32, FFIType.ptr, FFIType.u32, FFIType.u32, FFIType.u64], returns: FFIType.u64 },
     LockFileEx: { args: [FFIType.u64, FFIType.u32, FFIType.u32, FFIType.u32, FFIType.u32, FFIType.ptr], returns: FFIType.bool },
@@ -38,13 +38,14 @@ function holdSaveLock(path: string): () => void {
     CloseHandle: { args: [FFIType.u64], returns: FFIType.bool },
   });
   const w = Buffer.from(path + "\0", "utf16le");
-  const h = kernel.symbols.CreateFileW(ptr(w), 0xc0000000, 3, null, 4, 0x80, 0n);
+  const h = kernel.symbols.CreateFileW(ptr(w), byteRange ? 0xc0000000 : 0x80000000, share, null,
+    byteRange ? 4 : 3, 0x80, 0n);
   if (h === 0xffffffffffffffffn || h === -1n) {
     kernel.close();
     throw new Error("could not open synthetic save lock");
   }
   const ov = new Uint8Array(32);
-  if (!kernel.symbols.LockFileEx(h, 3, 0, 1, 0, ptr(ov))) {
+  if (byteRange && !kernel.symbols.LockFileEx(h, 3, 0, 1, 0, ptr(ov))) {
     kernel.symbols.CloseHandle(h);
     kernel.close();
     throw new Error("could not acquire synthetic save lock");
@@ -53,7 +54,7 @@ function holdSaveLock(path: string): () => void {
   return () => {
     if (!held) return;
     held = false;
-    const unlocked = kernel.symbols.UnlockFileEx(h, 0, 1, 0, ptr(ov));
+    const unlocked = !byteRange || kernel.symbols.UnlockFileEx(h, 0, 1, 0, ptr(ov));
     const closed = kernel.symbols.CloseHandle(h);
     assert(unlocked && closed, "could not release synthetic save lock");
     kernel.close();
@@ -66,7 +67,7 @@ async function testContendedSave(pdf: string, lastGood: Buffer) {
   const log = join(dir, "reader.log");
   unlinkSync(path);
   writeFileSync(path + ".bak", lastGood);
-  let release = holdSaveLock(path + ".save.lock");
+  let release = holdSettingsHandle(path + ".save.lock");
   let app: Awaited<ReturnType<typeof launchControlled>> | undefined;
   try {
     // The old blocking implementation could never connect to the control
@@ -85,7 +86,7 @@ async function testContendedSave(pdf: string, lastGood: Buffer) {
     // Keep the lock held on explicit Exit. Confirm the reader asks rather
     // than freezing or silently discarding the latest settings.
     release = await pollUntil(() => {
-      try { return holdSaveLock(path + ".save.lock"); } catch { return undefined; }
+      try { return holdSettingsHandle(path + ".save.lock"); } catch { return undefined; }
     }, fn => !!fn, { timeoutMs: 3000, error: "reader did not release its write lock" }) as () => void;
     const start = existsSync(log) ? readFileSync(log, "utf8").length : 0;
     sendCommand(app.frame, cmdId("CmdExit"));
@@ -131,6 +132,52 @@ async function testContendedSave(pdf: string, lastGood: Buffer) {
       app.client.close();
       await killAndWait(app.proc);
     }
+  }
+}
+
+// Windows editors/scanners can briefly deny reading or replacing the
+// primary even when the reader owns the save lock. These are transient I/O
+// failures, not a reason to interrupt the user's toolbar action or write
+// defaults over the previous settings.
+async function testTransientPrimaryAccess(pdf: string) {
+  const dir = writeAppdata("settings-backup-transient-primary", base + "OfflineMode = true\nToolbar = hide\n");
+  const path = join(dir, "SumatraPDF-settings.txt");
+  const log = join(dir, "reader.log");
+  const app = await launchControlled(["-appdata", dir, "-log-to-file", log, pdf], { saveSettings: true });
+  try {
+    await app.client.waitForRenderIdle();
+    await app.client.setNotificationsEnabled(true);
+    for (const [share, want, reason] of [
+      [3, "show", "primary replacement failed"],
+      [0, "overlay", "existing file unreadable"],
+    ] as const) {
+      const before = readFileSync(path);
+      let release = await pollUntil(() => {
+        try { return holdSettingsHandle(path, false, share); } catch { return undefined; }
+      }, fn => !!fn, { timeoutMs: 3000, error: "could not hold synthetic primary file" }) as () => void;
+      const start = readFileSync(log, "utf8").length;
+      const currentLog = () => readFileSync(log, "utf8").slice(start);
+      try {
+        sendCommand(app.frame, cmdId("CmdToggleToolbar"));
+        await pollUntil(currentLog, text => text.includes("Settings save deferred: " + reason),
+          { timeoutMs: 8000, error: "did not exercise " + reason });
+        assert(!currentLog().includes("Couldn't save"), "transient I/O must not immediately warn");
+        release();
+      } finally { release(); }
+      // The first attempt failed, so proving the new mode is on disk requires
+      // an actual retry while the app remains open, not the exit flush.
+      await pollUntil(() => /^Toolbar\s*=\s*(\w+)/m.exec(readFileSync(path, "utf8"))?.[1],
+        mode => mode === want, { timeoutMs: 10000, error: "settings not saved after primary handle released" });
+      assert.notDeepEqual(readFileSync(path), before);
+      assert(!currentLog().includes("Couldn't save"), "successful transient retry should not warn");
+      console.log("PASS: transient " + reason + " retried without a premature warning");
+    }
+    sendCommand(app.frame, cmdId("CmdExit"));
+    assert(await waitForExit(app.proc), "reader did not exit after primary access recovered");
+    assert.equal(app.proc.exitCode, 0);
+  } finally {
+    app.client.close();
+    await killAndWait(app.proc);
   }
 }
 
@@ -206,6 +253,7 @@ export async function testit(): Promise<void> {
   assert.deepEqual(readFileSync(blockedSettings + ".bak.recovery"), Buffer.from(damagedInput));
 
   await testContendedSave(pdfA, offlineBackup);
+  await testTransientPrimaryAccess(pdfA);
 
   // Simulate a profile where the lock cannot be opened (e.g. permissions or
   // a filesystem without the required locking). It is not safe to bypass

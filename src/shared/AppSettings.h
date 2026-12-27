@@ -38,7 +38,7 @@ SettingsRecoveryResult ResolveSettingsRecovery(bool restore, FILETIME expectedTi
 void OpenSettingsFile();
 void ScheduleSaveSettings();
 void FlushScheduledSaveSettings();
-// False means that settings could not be saved under the profile lock.
+// False means that coordination or filesystem access prevented saving.
 // The interactive exit path must ask before closing in that case.
 bool SaveSettingsForExit();
 TempStr SettingsSaveExitPromptText();
