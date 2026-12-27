@@ -3,11 +3,11 @@
 //
 // Run: bun tests/home-tip-double-click.ts [--no-build]
 
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { ControlClient, HomeSelection } from "./control.ts";
+import { ControlCommand, type ControlClient, type HomeSelection } from "./control.ts";
 import { IS_MAC } from "./host.ts";
-import { runStandalone, tmpPath, USE_NG } from "./util.ts";
+import { ROOT, runStandalone, tmpPath, USE_NG } from "./util.ts";
 import { captureWindowDCRegionPixels, captureWindowPixels, postMessage, sleep } from "./winapi.ts";
 import { findCanvas, killAndWait, launchControlled } from "./win-automation.ts";
 
@@ -31,17 +31,38 @@ async function waitHome(client: ControlClient): Promise<HomeSelection> {
   }
 }
 
+function assertOrdinaryTip(home: HomeSelection) {
+  // Desktop catalogue indices are stable and retain the untranslated markup.
+  const source = readFileSync(join(ROOT, "src/shared/HomePageCommon.cpp"), "utf8");
+  const catalogue = source.split('R"tips(')[1]!.split(')tips"')[0]!.split("\n").filter(line => line.trim());
+  const tip = catalogue[Number(home.tip)];
+  if (!tip || tip.includes("(Help/AI-Chat-with-document)") ||
+      tip.includes("(Help/Customize-search-translation-services#search-or-translate-the-selection)")) {
+    throw new Error(`home-tip-double-click: an unavailable tip was displayed: ${tip ?? home.tip}`);
+  }
+}
+
+async function checkTipPrivacy(client: ControlClient) {
+  const result = await client.request(ControlCommand.TestHomeSelection, ["tip-privacy"]);
+  if (result[0] !== 0 || !String(result[1]).startsWith("PASS:")) {
+    throw new Error(`home-tip-double-click: privacy probe failed: ${result}`);
+  }
+  console.log(result[1]);
+}
+
 export async function testit(): Promise<void> {
   const dir = tmpPath("home-tip-double-click");
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, "SumatraPDF-settings.txt"),
-    "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\nShowTips = true\n",
+    "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\nShowTips = true\nEnableAI = false\nEnableOnlineTranslation = false\n",
   );
   const { proc, client, frame } = await launchControlled(["-appdata", dir]);
   try {
     const before = await waitHome(client);
+    assertOrdinaryTip(before);
+    await checkTipPrivacy(client);
     const canvas = findCanvas(frame);
     // the band's left edge, away from the tip text and its links
     const [x, y, dx, dy] = before.tipRect as [number, number, number, number];
@@ -88,6 +109,7 @@ export async function testit(): Promise<void> {
     if (after.tip === before.tip) {
       throw new Error(`home-tip-double-click: a double-click didn't change the tip ${before.tip}`);
     }
+    assertOrdinaryTip(after);
     // and the band shows it
     if (IS_MAC) {
       console.log("SKIP home-tip-double-click redraw: macOS has no window DC");
@@ -104,6 +126,25 @@ export async function testit(): Promise<void> {
   } finally {
     client.close();
     await killAndWait(proc);
+  }
+
+  // With both features enabled in preferences, offline policy still hides
+  // both tips. Use a second isolated profile rather than changing the process
+  // policy while a reader is running.
+  const offlineDir = tmpPath("home-tip-offline");
+  rmSync(offlineDir, { recursive: true, force: true });
+  mkdirSync(offlineDir, { recursive: true });
+  writeFileSync(join(offlineDir, "SumatraPDF-settings.txt"),
+    "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\nShowTips = true\nOfflineMode = true\nEnableAI = true\nEnableOnlineTranslation = true\n");
+  const offline = await launchControlled(["-appdata", offlineDir]);
+  try {
+    assertOrdinaryTip(await waitHome(offline.client));
+    const policies = await offline.client.request(ControlCommand.TestGetPolicies);
+    if (!String(policies[1]).includes("offline=1")) throw new Error("offline tip fixture is not offline");
+    await checkTipPrivacy(offline.client);
+  } finally {
+    offline.client.close();
+    await killAndWait(offline.proc);
   }
 }
 

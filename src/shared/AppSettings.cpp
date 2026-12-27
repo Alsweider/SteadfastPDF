@@ -574,6 +574,7 @@ void ApplySettingsToOpenWindows() {
 #endif
 #if !defined(SUMATRA_NG)
     if (optionalFeaturesChanged) {
+        HomePageInvalidateLayoutCache();
         ApplyOptionalFeaturePrivacyToWindows();
     }
     for (MainWindow* win : gWindows) {

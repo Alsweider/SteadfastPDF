@@ -62,6 +62,7 @@
 #include "AIChatTypes.h"
 #include "WindowTab.h"
 #include "HomePage.h"
+#include "HomePageCommon.h"
 #include "TextSelection.h"
 #include "Selection.h"
 #include "SelectionHandlers.h"
@@ -3475,6 +3476,11 @@ static void ExecuteControlRequest(ControlRequest* req) {
             // a window index selects which frame to describe. It follows the
             // view-mode string when that is present.
             Str mode = StringArg(req, 0);
+            if (str::Eq(mode, StrL("tip-privacy"))) {
+                Str err = HomeTipPrivacyProbe();
+                AppendTestResult(req, len(err) ? 1 : 0, len(err) ? err : StrL("PASS: home tip privacy and update feeds"));
+                break;
+            }
             i32 winIdx = 0;
             if (len(mode) > 0) {
                 SetHomePageListView(str::EqI(mode, StrL("list")));

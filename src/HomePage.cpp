@@ -1560,8 +1560,6 @@ static void ApplyHomeLayoutCache(HomePageLayout& l, int scrollY) {
 }
 
 static void LayoutHomePage(HomePageLayout& l) {
-    EnsureTipsParsed();
-
     Vec<FileState*> allFileStates;
     FileHistoryGetHomePageOrder(allFileStates);
     auto rc = l.rc;
@@ -3272,6 +3270,7 @@ void HomePageRelayout(MainWindow* win) {
         return;
     }
 
+    EnsureTipsParsed();
     TempStr filterText = HomeSearchQueryTemp(win);
     bool usedCache = false;
     if (HomeLayoutCacheMatches(win, l.rc, filterText)) {

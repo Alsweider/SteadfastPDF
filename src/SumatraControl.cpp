@@ -56,6 +56,7 @@
 #include "SelectTextKeyboard.h"
 #include "SelectionToolbar.h"
 #include "HomePage.h"
+#include "HomePageCommon.h"
 #include "Notifications.h"
 #include "AIChatCommon.h"
 #include "SumatraDialogs.h"
@@ -2216,6 +2217,11 @@ static void ExecuteControlRequest(ControlRequest* req) {
 
         case ControlCmd::TestHomeSelection: {
             Str mode = StringArg(req, 0);
+            if (str::Eq(mode, StrL("tip-privacy"))) {
+                Str err = HomeTipPrivacyProbe();
+                AppendTestResult(req, len(err) ? 1 : 0, len(err) ? err : StrL("PASS: home tip privacy and update feeds"));
+                break;
+            }
             if (mode) {
                 SetHomePageListView(str::EqI(mode, StrL("list")));
                 if (len(gWindows) > 0) {

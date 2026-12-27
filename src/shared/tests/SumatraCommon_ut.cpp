@@ -25,6 +25,7 @@
 #include "PdfSync.h"
 #include "UpdateCheck.h"
 #include "UpdateCheckCommon.h"
+#include "HomePageCommon.h"
 #include "FileThumbnails.h"
 #include "HexViewCommon.h"
 #include "SumatraPDFWebCommon.h"
@@ -63,7 +64,48 @@ TempStr ForwardSearchFailTextTemp(int ret, Str fileName, int line, int page);
 // App-level unit tests that run in both orig and ng. Each app's Sumatra_ut.cpp
 // calls them from its driver.
 
+// The policy and random selection are independent of the UI, so linked
+// component tests on every platform exercise them with deterministic fixtures.
+static void HomeTipPrivacyTest() {
+    StrVec catalogue;
+    catalogue.Append(StrL("AI (Help/AI-Chat-with-document)"));
+    catalogue.Append(StrL("Translation (Help/Customize-search-translation-services#search-or-translate-the-selection)"));
+    catalogue.Append(StrL("Ordinary reading tip"));
+    constexpr int ai = 0, translation = 1, ordinary = 2;
+    utassert(!HomeTipAllowed(catalogue[ai], false, false));
+    utassert(!HomeTipAllowed(catalogue[ai], false, true));
+    utassert(HomeTipAllowed(catalogue[ai], true, false));
+    utassert(HomeTipAllowed(catalogue[ai], true, true));
+    utassert(!HomeTipAllowed(catalogue[translation], false, false));
+    utassert(!HomeTipAllowed(catalogue[translation], true, false));
+    utassert(HomeTipAllowed(catalogue[translation], false, true));
+    utassert(HomeTipAllowed(catalogue[translation], true, true));
+    for (bool aiAllowed : {false, true}) {
+        for (bool translationAllowed : {false, true}) {
+            utassert(HomeTipAllowed(catalogue[ordinary], aiAllowed, translationAllowed));
+        }
+    }
+
+    // Single eligible alternatives make these checks deterministic, including
+    // opt-out while an optional tip was selected and a catalogue with no tips.
+    StrVec lines;
+    utassert(ChooseHomeTipIndex(lines, false, false, -1) == -1);
+    lines.Append(catalogue[ai]);
+    lines.Append(catalogue[translation]);
+    utassert(ChooseHomeTipIndex(lines, false, false, 0) == -1);
+    utassert(ChooseHomeTipIndex(lines, true, false, 1) == 0);
+    utassert(ChooseHomeTipIndex(lines, false, true, 0) == 1);
+    utassert(ChooseHomeTipIndex(lines, true, false, 0) == 0);
+    utassert(ChooseHomeTipIndex(lines, true, true, 0) == 1);
+    lines.Append(catalogue[ordinary]);
+    utassert(ChooseHomeTipIndex(lines, false, false, 0) == 2);
+    utassert(ChooseHomeTipIndex(lines, false, false, 1) == 2);
+    utassert(ChooseHomeTipIndex(lines, true, false, 2) == 0);
+    utassert(ChooseHomeTipIndex(lines, false, true, 2) == 1);
+}
+
 void SteadfastPrivacyAndUpgradePolicyTest() {
+    HomeTipPrivacyTest();
     Settings* previous = gSettings;
     if (!gSettings) gSettings = NewSettings({});
     Vec<SettingField> palette, dialog;
