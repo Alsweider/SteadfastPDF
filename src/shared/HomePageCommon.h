@@ -6,6 +6,8 @@ extern StrVec gTipLines;
 extern bool gTipsParsed;
 extern int gSelectedTipIdx;
 void CollectTipsFromString(Str src, StrVec* out);
+bool HomeTipAllowed(Str line, bool ai, bool translation);
+int ChooseHomeTipIndex(StrVec& lines, bool ai, bool translation, int previous);
 Str SelectedTipLine();
 void EnsureTipsParsed();
 TempStr GetAppVersionTemp();

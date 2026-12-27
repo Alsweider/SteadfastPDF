@@ -25,6 +25,7 @@
 #include "PdfSync.h"
 #include "UpdateCheck.h"
 #include "UpdateCheckCommon.h"
+#include "HomePageCommon.h"
 #include "FileThumbnails.h"
 #include "HexViewCommon.h"
 #include "SumatraPDFWebCommon.h"
@@ -63,7 +64,85 @@ TempStr ForwardSearchFailTextTemp(int ret, Str fileName, int line, int page);
 // App-level unit tests that run in both orig and ng. Each app's Sumatra_ut.cpp
 // calls them from its driver.
 
+static void HomeTipPrivacyTest() {
+    StrVec catalogue;
+    CollectTipsFromString(sumatraTips, &catalogue);
+    int ai = -1, translation = -1, ordinary = -1;
+    int optInCount = 0;
+    for (int i = 0; i < len(catalogue); i++) {
+        Str line = catalogue[i];
+        if (str::Contains(line, StrL("(Help/AI-Chat-with-document)"))) {
+            ai = i;
+        } else if (str::Contains(
+                       line, StrL("(Help/Customize-search-translation-services#search-or-translate-the-selection)"))) {
+            translation = i;
+        } else {
+            ordinary = i;
+        }
+        optInCount += !HomeTipAllowed(line, false, false);
+        utassert(HomeTipAllowed(line, true, true));
+    }
+    utassert(ai >= 0 && translation >= 0 && ordinary >= 0 && optInCount == 2);
+    if (ai < 0 || translation < 0 || ordinary < 0) return;
+    utassert(!HomeTipAllowed(catalogue[ai], false, true));
+    utassert(HomeTipAllowed(catalogue[ai], true, false));
+    utassert(!HomeTipAllowed(catalogue[translation], true, false));
+    utassert(HomeTipAllowed(catalogue[translation], false, true));
+    utassert(HomeTipAllowed(catalogue[ordinary], false, false));
+
+    // Single eligible alternatives make these checks deterministic, including
+    // opt-out while an optional tip was selected and a catalogue with no tips.
+    StrVec lines;
+    utassert(ChooseHomeTipIndex(lines, false, false, -1) == -1);
+    lines.Append(catalogue[ai]);
+    lines.Append(catalogue[translation]);
+    utassert(ChooseHomeTipIndex(lines, false, false, 0) == -1);
+    utassert(ChooseHomeTipIndex(lines, true, false, 1) == 0);
+    utassert(ChooseHomeTipIndex(lines, false, true, 0) == 1);
+    utassert(ChooseHomeTipIndex(lines, true, false, 0) == 0);
+    utassert(ChooseHomeTipIndex(lines, true, true, 0) == 1);
+    lines.Append(catalogue[ordinary]);
+    utassert(ChooseHomeTipIndex(lines, false, false, 0) == 2);
+    utassert(ChooseHomeTipIndex(lines, false, false, 1) == 2);
+    utassert(ChooseHomeTipIndex(lines, true, false, 2) == 0);
+    utassert(ChooseHomeTipIndex(lines, false, true, 2) == 1);
+
+    // Check the actual shared start-page selection with effective offline
+    // policy, not just the classification used by the random picker.
+    bool wasParsed = gTipsParsed;
+    int previous = gSelectedTipIdx;
+    bool wasOffline = ProcessOfflineMode();
+    SetProcessOfflineMode(true);
+    EnsureTipsParsed();
+    for (int i : {ai, translation}) {
+        gSelectedTipIdx = i;
+        EnsureTipsParsed();
+        utassert(gSelectedTipIdx >= 0 && gSelectedTipIdx < len(gTipLines) &&
+                 HomeTipAllowed(gTipLines[gSelectedTipIdx], false, false));
+    }
+    // Old update feeds and the current GitHub release response must not
+    // inject text into the local catalogue of tips.
+    UpdateInfo* legacy = ParseUpdateInfo(StrL("[SumatraPDF]\nLatest: 3.7\n[Promo]\nText: remote-advertisement\n"));
+    utassert(legacy != nullptr);
+    delete legacy;
+    UpdateInfo* release = ParseGitHubReleaseInfo(StrL(
+        R"([{"tag_name":"v0.6.2","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.6.2","draft":false,"prerelease":false,"body":"remote-advertisement","promo":"remote-advertisement","assets":[]}])"));
+    utassert(release != nullptr);
+    delete release;
+    utassert(len(gTipLines) == len(catalogue));
+    for (int i = 0; i < len(gTipLines) && i < len(catalogue); i++) {
+        utassert(str::Eq(gTipLines[i], catalogue[i]));
+    }
+    SetProcessOfflineMode(wasOffline);
+    if (!wasParsed) {
+        gTipLines.Reset();
+        gTipsParsed = false;
+    }
+    gSelectedTipIdx = previous;
+}
+
 void SteadfastPrivacyAndUpgradePolicyTest() {
+    HomeTipPrivacyTest();
     Settings* previous = gSettings;
     if (!gSettings) gSettings = NewSettings({});
     Vec<SettingField> palette, dialog;

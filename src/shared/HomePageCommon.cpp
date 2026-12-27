@@ -216,33 +216,61 @@ void CollectTipsFromString(Str src, StrVec* out) {
     }
 }
 
+// Match the untranslated help targets, not the displayed (translated) text.
+bool HomeTipAllowed(Str line, bool ai, bool translation) {
+    if (str::Contains(line, StrL("(Help/AI-Chat-with-document)"))) {
+        return ai;
+    }
+    if (str::Contains(line, StrL("(Help/Customize-search-translation-services#search-or-translate-the-selection)"))) {
+        return translation;
+    }
+    return true;
+}
+
+// Keep the catalogue indices stable. Choose uniformly among eligible tips
+// other than the previous one, and keep it only if it is the sole candidate.
+int ChooseHomeTipIndex(StrVec& lines, bool ai, bool translation, int previous) {
+    int selected = -1;
+    int count = 0;
+    for (int i = 0; i < len(lines); i++) {
+        if (i == previous || !HomeTipAllowed(lines[i], ai, translation)) {
+            continue;
+        }
+        if (rand() % ++count == 0) {
+            selected = i;
+        }
+    }
+    if (selected < 0 && previous >= 0 && previous < len(lines) && HomeTipAllowed(lines[previous], ai, translation)) {
+        return previous;
+    }
+    return selected;
+}
+
+static bool HomeTipAIAllowed() {
+    return OptionalFeatureCommandAllowed(CmdToggleAIChat);
+}
+
+static bool HomeTipTranslationAllowed() {
+    return OptionalFeatureCommandAllowed(CmdTranslateSelection);
+}
+
 // the markup of the tip currently on show, {} when there is none
 Str SelectedTipLine() {
-    if (!gSettings->showTips || gSelectedTipIdx < 0 || gSelectedTipIdx >= len(gTipLines)) {
+    if (!gSettings || !gSettings->showTips) {
+        return {};
+    }
+    EnsureTipsParsed();
+    if (gSelectedTipIdx < 0 || gSelectedTipIdx >= len(gTipLines)) {
         return {};
     }
     // translated when shown, so a language change applies without re-parsing
     return str::JoinTemp(Tr("Tip:"), StrL(" "), Tr(gTipLines[gSelectedTipIdx]));
 }
 
-static void PickRandomTip() {
-    if (len(gTipLines) > 0) {
-        gSelectedTipIdx = rand() % len(gTipLines);
-    } else {
-        gSelectedTipIdx = -1;
-    }
-}
-
 void PickAnotherRandomTip() {
-    int prev = gSelectedTipIdx;
-    // keep picking until we get a different one
-    int maxIter = 100;
-    while (maxIter-- > 0) {
-        PickRandomTip();
-        if (gSelectedTipIdx != prev) {
-            return;
-        }
-    }
+    EnsureTipsParsed();
+    gSelectedTipIdx =
+        ChooseHomeTipIndex(gTipLines, HomeTipAIAllowed(), HomeTipTranslationAllowed(), gSelectedTipIdx);
 }
 
 // how many digits of the commit the About box shows
@@ -518,12 +546,18 @@ You can [translate selected text](Help/Customize-search-translation-services#sea
 )tips");
 
 void EnsureTipsParsed() {
-    if (gTipsParsed) {
-        return;
+    if (!gTipsParsed) {
+        CollectTipsFromString(sumatraTips, &gTipLines);
+        gTipsParsed = true;
     }
-    CollectTipsFromString(sumatraTips, &gTipLines);
-    gTipsParsed = true;
-    PickRandomTip();
+    // A settings change can make the current tip ineligible while the home
+    // page is open. Revalidate it before using any cached layout.
+    bool ai = HomeTipAIAllowed();
+    bool translation = HomeTipTranslationAllowed();
+    if (gSelectedTipIdx < 0 || gSelectedTipIdx >= len(gTipLines) ||
+        !HomeTipAllowed(gTipLines[gSelectedTipIdx], ai, translation)) {
+        gSelectedTipIdx = ChooseHomeTipIndex(gTipLines, ai, translation, -1);
+    }
 }
 
 void FreeHomePageTips() {
@@ -531,6 +565,7 @@ void FreeHomePageTips() {
         gTipLines.Reset();
         gTipsParsed = false;
     }
+    gSelectedTipIdx = -1;
     HomePageInvalidateLayoutCache();
 }
 
