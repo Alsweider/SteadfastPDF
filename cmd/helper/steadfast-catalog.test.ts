@@ -223,7 +223,7 @@ test("cloudy border is translated for all offline locales", async () => {
 
 test("optional font actions are translated in all offline locales", async () => {
   const { entries } = readCatalog(await Bun.file(new URL("../../translations/catalog.txt", import.meta.url)).text());
-  for (const key of ["Source Han Serif: Download...", "Source Han Serif: Install...", "Source Han Serif: Restart SteadfastPDF to use it."]) {
+  for (const key of ["Source Han Serif: Download...", "Source Han Serif: Install...", "Source Han Serif: Install from local file...", "Source Han Serif: Restart SteadfastPDF to use it."]) {
     const values = entries.get(key);
     expect(values?.size, key).toBe(72);
     for (const [locale] of gLangs.filter(([code]) => code !== "en")) {
@@ -231,6 +231,7 @@ test("optional font actions are translated in all offline locales", async () => 
     }
   }
   expect(entries.get("Source Han Serif: Download...")?.get("de")).toBe("Source Han Serif: Herunterladen...");
+  expect(entries.get("Source Han Serif: Install from local file...")?.get("de")).toBe("Source Han Serif: Aus lokaler Datei installieren...");
 });
 
 test("certificate status network consent is translated in all offline locales", async () => {

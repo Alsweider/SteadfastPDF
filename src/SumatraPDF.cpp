@@ -12282,8 +12282,8 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             TempStr detail = fmt("Source Han Serif (%s)\n\n%s", str::FormatSizeShortTemp(kOptionalHanFontSize), status);
             TASKDIALOG_BUTTON buttons[3]{};
             UINT n = 0;
-            if (online) buttons[n++] = {100, CWStrTemp(Tr("Download from website"))};
-            buttons[n++] = {101, CWStrTemp(Tr("Install..."))};
+            if (online) buttons[n++] = {100, CWStrTemp(Tr("Source Han Serif: Download..."))};
+            buttons[n++] = {101, CWStrTemp(Tr("Source Han Serif: Install from local file..."))};
             buttons[n++] = {IDCANCEL, CWStrTemp(Tr("Cancel"))};
             TASKDIALOGCONFIG cfg{};
             cfg.cbSize = sizeof(cfg);

@@ -48,7 +48,7 @@ export async function testit(): Promise<void> {
     });
     return found;
   }
-  async function answerNativeDialog(title: string, expected: string, labels: string[], choice: string) {
+  async function answerNativeDialog(title: string, expected: string, labels: string[], choice: string, forbidden: string[] = []) {
     const dlg = await pollUntil(() => findDialog(title), hwnd => hwnd !== 0, {
       timeoutMs: 8000, error: `no explicit ${title} dialog`
     });
@@ -123,6 +123,9 @@ for ($i = 0; $i -lt 40 -and -not $button; $i++) {
   foreach ($label in @(${labels.map(label => "'" + label + "'").join(", ")})) {
     if (-not $buttons.ContainsKey($label)) { $allFound = $false }
   }
+  foreach ($label in @(${forbidden.map(label => "'" + label + "'").join(", ")})) {
+    if ($buttons.ContainsKey($label)) { throw "Unexpected font action in dialog: $label" }
+  }
   if ($text.Contains('${expected}') -and $allFound) {
     $button = $buttons['${choice}']
     break
@@ -169,18 +172,18 @@ Write-Output ("BUTTON_HWND=" + $button.Handle.ToInt64())
       timeoutMs: 8000, error: `${title} did not close after clicking ${choice}`
     });
   }
-  async function chooseManager(choice: "Cancel" | "Download from website", installed: boolean) {
+  async function chooseManager(choice: "Cancel" | "Source Han Serif: Download...", installed: boolean) {
     const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdManageOptionalFonts"]);
     if (r[0] !== 0) throw new Error("font manager command failed");
     await answerNativeDialog("Additional fonts", installed ? "Source Han Serif is installed." : "Source Han Serif is not installed.",
-      ["Download from website", "Install...", "Cancel"], choice);
+      ["Source Han Serif: Download...", "Source Han Serif: Install from local file...", "Cancel"], choice);
   }
   const readLog = () => existsSync(logPath) ? readFileSync(logPath, "utf8") : "";
   async function answerDownload(yes: boolean, fromManager = false) {
     const before = requests;
     const logStart = readLog().length;
     if (fromManager) {
-      await chooseManager("Download from website", false);
+      await chooseManager("Source Han Serif: Download...", false);
     } else {
       const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdDownloadOptionalHanFont"]);
       if (r[0] !== 0) throw new Error("download command failed");
@@ -246,6 +249,19 @@ Write-Output ("BUTTON_HWND=" + $button.Handle.ToInt64())
     app.client.close(); await killAndWait(app.proc); app = await launch();
     if (await probe("probe") !== "bytes=24810724" || requests !== 2) throw new Error("offline imported font not usable by loader");
     console.log("PASS confirmed download, SHA-256, offline import, and subsequent local font lookup");
+    // Check the actual German dialogue in offline mode in a separate profile.
+    // The local-file action must remain visible and no download action may appear.
+    app.client.close(); await killAndWait(app.proc);
+    const germanOffline = writeAppdata("optional-han-font-de-offline",
+      "UiLanguage = de\nCheckForUpdates = false\nRestoreSession = false\nOfflineMode = true\n");
+    app = await launchControlled(["-appdata", germanOffline, "-log-to-file", logPath], { env });
+    const r = await app.client.request(ControlCommand.TestInvokeCommand, ["CmdManageOptionalFonts"]);
+    if (r[0] !== 0) throw new Error("offline font manager command failed");
+    await answerNativeDialog("Zusätzliche Schriftarten", "Source Han Serif ist installiert.",
+      ["Source Han Serif: Aus lokaler Datei installieren...", "Abbrechen"], "Abbrechen",
+      ["Source Han Serif: Herunterladen...", "Von der Website herunterladen", "Installieren..."]);
+    if (requests !== 2 || digest(readFileSync(dest)) !== sha) throw new Error("offline font dialogue changed the cache or contacted server");
+    console.log("PASS German offline font dialogue: explicit local-file action, no download action");
   } catch (error) {
     if (existsSync(logPath)) console.log(readFileSync(logPath, "utf8").split(/\r?\n/).filter(line => /NativePrompt|ExecuteCmd|OptionalHanFont|Source Han Serif/i.test(line)).slice(-40).join("\n"));
     throw error;

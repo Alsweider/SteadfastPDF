@@ -263,8 +263,8 @@ void ShowAdditionalFontsChoice(MainWindow* win, Str detail, bool online, Func1<i
     p->win = win;
     p->onResult = onChoice;
     p->unanswered = MbRetCancel;
-    if (online) NativePromptAdd(p, gp::PromptButton::New(ToGpui(Tr("Download from website"))), MbRetYes);
-    NativePromptAdd(p, gp::PromptButton::New(ToGpui(Tr("Install..."))), MbRetNo);
+    if (online) NativePromptAdd(p, gp::PromptButton::New(ToGpui(Tr("Source Han Serif: Download..."))), MbRetYes);
+    NativePromptAdd(p, gp::PromptButton::New(ToGpui(Tr("Source Han Serif: Install from local file..."))), MbRetNo);
     NativePromptAdd(p, gp::PromptButton::Cancel(ToGpui(Tr("Cancel"))), MbRetCancel);
     NativePromptShow(p, gp::PromptLevel::Info, {}, detail, Tr("Additional fonts"), p->n - 1);
 }
