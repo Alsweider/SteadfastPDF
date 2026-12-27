@@ -464,6 +464,7 @@ const commandsRaw = [
     "CmdDownloadOptionalHanFont", "Source Han Serif: Download...",
     "CmdImportOptionalHanFont", "Source Han Serif: Install...",
     "CmdProtectSavedCredentials", "Protect saved credentials...",
+    "CmdManageOptionalFonts", "Additional fonts...",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them
@@ -475,6 +476,7 @@ export const commands: string[] = commandsRaw.filter((_, i) => commandsRaw[i - (
 export const commandAltDescs: [string, string][] = [
     ["CmdNavigateFilesInFolder", "Browse Files In Folder..."],
     ["CmdAdvancedSettings", "Advanced Options..."],
+    ["CmdManageOptionalFonts", "Source Han Serif"],
     ["CmdRecognizeTextOnPage", "OCR This Page"],
 ];
 

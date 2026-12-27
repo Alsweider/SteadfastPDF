@@ -142,8 +142,28 @@ void EndPreviewSettingChange() {
     UpdateDocumentColors();
 }
 
+// Retain the canonical English keys while using the translated labels from
+// the normal settings dialog for search and help in the advanced editor.
+static Str AdvancedPrivacyChoiceLabel(Str name) {
+    if (str::Eq(name, StrL("OfflineMode"))) return Tr("Offline mode (after restart)");
+    if (str::Eq(name, StrL("EnableAI"))) return Tr("Enable AI features");
+    if (str::Eq(name, StrL("EnableOnlineTranslation"))) return Tr("Allow online translation (Google and DeepL)");
+    return {};
+}
+
+bool CanChangeAdvancedSetting(const SettingItem* item) {
+    if (!item) return false;
+    if (str::Eq(item->name, StrL("OfflineMode"))) return HasPermission(Perm::SavePreferences);
+    if (str::Eq(item->name, StrL("EnableAI")))
+        return HasPermission(Perm::SavePreferences | Perm::AIChat | Perm::InternetAccess | Perm::DiskAccess);
+    if (str::Eq(item->name, StrL("EnableOnlineTranslation")))
+        return HasPermission(Perm::SavePreferences | Perm::InternetAccess);
+    return true;
+}
+
 // the pending value goes back to the default from the settings metadata
 void RestoreSettingDefault(SettingItem* item) {
+    if (!CanChangeAdvancedSetting(item)) return;
     switch (item->type) {
         case SettingType::Bool:
             item->boolVal = item->defBool;
@@ -242,7 +262,7 @@ static int SectionIdxForPath(Vec<SettingSection*>& sections, Str path) {
 // one dialog item per editable setting, seeded with the current value
 void CollectSettings(Vec<SettingItem*>& items, Vec<SettingSection*>& sections) {
     Vec<SettingField> fields;
-    CollectSettingFields(fields);
+    CollectSettingFields(fields, true);
     for (const SettingField& sf : fields) {
         const FieldInfo& field = *sf.field;
         u8* fieldPtr = SettingFieldPtr(sf.offset);
@@ -268,7 +288,14 @@ void CollectSettings(Vec<SettingItem*>& items, Vec<SettingSection*>& sections) {
 
         auto* item = new SettingItem();
         item->name = str::Dup(sf.path);
-        item->comment = str::Dup(sf.comment);
+        Str label = AdvancedPrivacyChoiceLabel(sf.path);
+        if (len(label) > 0) {
+            item->comment = str::Dup(CanChangeAdvancedSetting(item)
+                                        ? fmt("%s. %s", label, sf.comment)
+                                        : fmt("%s. %s", label, Tr("This setting cannot be changed in the current mode.")));
+        } else {
+            item->comment = str::Dup(sf.comment);
+        }
         item->type = field.type;
         item->fieldOffset = sf.offset;
         item->sectionIdx = SectionIdxForPath(sections, sf.path);
@@ -335,7 +362,9 @@ void CollectFilteredSettings(Vec<SettingItem*>& items, const StrVec& words, Vec<
         if (SettingDiffersFromDefault(item) != nonDefault || item->sectionIdx != sectionIdx) {
             return false;
         }
-        return SettingNameMatchesFilter(item->name, words);
+        if (SettingNameMatchesFilter(item->name, words)) return true;
+        Str label = AdvancedPrivacyChoiceLabel(item->name);
+        return len(label) > 0 && FilterMatches(label, words);
     };
     int nSections = 0;
     for (int i = 0; i < n; i++) {

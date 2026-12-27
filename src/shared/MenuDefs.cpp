@@ -731,8 +731,7 @@ MenuDef menuDefSettings[] = {
         CmdManageStamps,
     },
 #if !OS_WASM
-    {TrN("Source Han Serif: Download..."), CmdDownloadOptionalHanFont},
-    {TrN("Source Han Serif: Install..."), CmdImportOptionalHanFont},
+    {TrN("Additional fonts..."), CmdManageOptionalFonts},
     {TrN("Protect saved credentials..."), CmdProtectSavedCredentials},
 #endif
     {

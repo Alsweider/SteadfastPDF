@@ -25,6 +25,10 @@ async function checkHidden(client: ControlClient) {
       if (r.code !== 0 || !r.text.endsWith("vis=hide")) throw new Error(`${command}/${surface}: ${r.text}`);
     }
   }
+  for (const surface of ["menu", "palette"]) {
+    const fonts = await call(client, ControlCommand.TestCommandVisibility, ["CmdManageOptionalFonts", surface]);
+    if (fonts.code !== 0 || !fonts.text.endsWith("vis=show")) throw new Error(`offline font manager missing: ${fonts.text}`);
+  }
   const localHelp = await call(client, ControlCommand.TestCommandVisibility, ["CmdHelpOpenKeyboardShortcuts", "menu"]);
   if (localHelp.code !== 0 || !localHelp.text.endsWith("vis=show")) throw new Error(`local keyboard help missing: ${localHelp.text}`);
 }

@@ -35917,3 +35917,136 @@ tw:已保護儲存的憑證。
 uk:Збережені облікові дані захищено.
 uz:Saqlangan kirish maʼlumotlari himoyalandi.
 vn:Thông tin xác thực đã lưu đã được bảo vệ.
+:Additional fonts...
+ar:خطوط إضافية...
+cz:Další písma...
+dk:Yderligere skrifttyper...
+de:Zusätzliche Schriftarten...
+es:Fuentes adicionales...
+fi:Lisäfontit...
+fr:Polices supplémentaires...
+it:Caratteri aggiuntivi...
+ja:追加フォント...
+kr:추가 글꼴...
+nl:Extra lettertypen...
+pl:Dodatkowe czcionki...
+pt:Tipos de letra adicionais...
+ru:Дополнительные шрифты...
+sv:Ytterligare teckensnitt...
+tr:Ek yazı tipleri...
+uk:Додаткові шрифти...
+cn:附加字体...
+tw:額外字型...
+:Additional fonts
+ar:خطوط إضافية
+cz:Další písma
+dk:Yderligere skrifttyper
+de:Zusätzliche Schriftarten
+es:Fuentes adicionales
+fi:Lisäfontit
+fr:Polices supplémentaires
+it:Caratteri aggiuntivi
+ja:追加フォント
+kr:추가 글꼴
+nl:Extra lettertypen
+pl:Dodatkowe czcionki
+pt:Tipos de letra adicionais
+ru:Дополнительные шрифты
+sv:Ytterligare teckensnitt
+tr:Ek yazı tipleri
+uk:Додаткові шрифти
+cn:附加字体
+tw:額外字型
+:Source Han Serif is installed.
+ar:خط Source Han Serif مثبت.
+cz:Písmo Source Han Serif je nainstalováno.
+dk:Source Han Serif er installeret.
+de:Source Han Serif ist installiert.
+es:Source Han Serif está instalada.
+fi:Source Han Serif on asennettu.
+fr:Source Han Serif est installée.
+it:Source Han Serif è installato.
+ja:Source Han Serif はインストール済みです。
+kr:Source Han Serif가 설치되어 있습니다.
+nl:Source Han Serif is geïnstalleerd.
+pl:Source Han Serif jest zainstalowana.
+pt:O tipo de letra Source Han Serif está instalado.
+ru:Шрифт Source Han Serif установлен.
+sv:Source Han Serif är installerat.
+tr:Source Han Serif yüklü.
+uk:Шрифт Source Han Serif встановлено.
+cn:Source Han Serif 已安装。
+tw:Source Han Serif 已安裝。
+:Source Han Serif is not installed.
+ar:خط Source Han Serif غير مثبت.
+cz:Písmo Source Han Serif není nainstalováno.
+dk:Source Han Serif er ikke installeret.
+de:Source Han Serif ist nicht installiert.
+es:Source Han Serif no está instalada.
+fi:Source Han Serif ei ole asennettu.
+fr:Source Han Serif n’est pas installée.
+it:Source Han Serif non è installato.
+ja:Source Han Serif はインストールされていません。
+kr:Source Han Serif가 설치되어 있지 않습니다.
+nl:Source Han Serif is niet geïnstalleerd.
+pl:Source Han Serif nie jest zainstalowana.
+pt:O tipo de letra Source Han Serif não está instalado.
+ru:Шрифт Source Han Serif не установлен.
+sv:Source Han Serif är inte installerat.
+tr:Source Han Serif yüklü değil.
+uk:Шрифт Source Han Serif не встановлено.
+cn:Source Han Serif 未安装。
+tw:Source Han Serif 未安裝。
+:Close thumbnail helper and retry
+ar:إغلاق مساعد الصور المصغرة وإعادة المحاولة
+cz:Ukončit pomocný proces miniatur a opakovat
+dk:Luk miniaturehjælperen, og prøv igen
+de:Miniaturbild-Hilfsprozess beenden und erneut versuchen
+es:Cerrar el proceso auxiliar de miniaturas y reintentar
+fi:Sulje pikkukuvien apuprosessi ja yritä uudelleen
+fr:Fermer le processus des miniatures et réessayer
+it:Chiudi il processo delle miniature e riprova
+ja:サムネイル補助プロセスを終了して再試行
+kr:미리 보기 이미지 도우미를 종료하고 다시 시도
+nl:Miniatuurhulpproces sluiten en opnieuw proberen
+pl:Zamknij proces miniatur i ponów próbę
+pt:Fechar o processo de miniaturas e tentar novamente
+ru:Завершить процесс эскизов и повторить
+sv:Stäng miniatyrbildsprocessen och försök igen
+tr:Küçük resim yardımcı işlemini kapat ve yeniden dene
+uk:Закрити допоміжний процес ескізів і повторити
+cn:关闭缩略图辅助进程并重试
+tw:關閉縮圖輔助程序並重試
+:The Windows thumbnail helper is using this file. You can close it and retry. Windows will restart it when needed.
+de:Der Windows-Hilfsprozess für Miniaturbilder verwendet diese Datei. Sie können ihn beenden und es erneut versuchen. Windows startet ihn bei Bedarf wieder.
+pt:O processo de miniaturas do Windows está a utilizar este ficheiro. Pode fechá-lo e tentar novamente. O Windows reiniciá-lo-á quando necessário.
+fr:Le processus de miniatures de Windows utilise ce fichier. Vous pouvez le fermer et réessayer. Windows le redémarrera si nécessaire.
+es:El proceso auxiliar de miniaturas de Windows está usando este archivo. Puede cerrarlo y volver a intentarlo. Windows lo reiniciará cuando sea necesario.
+it:Il processo delle miniature di Windows sta utilizzando questo file. È possibile chiuderlo e riprovare. Windows lo riavvierà quando necessario.
+nl:Het Windows-hulpproces voor miniaturen gebruikt dit bestand. U kunt het sluiten en opnieuw proberen. Windows start het indien nodig opnieuw.
+pl:Proces miniatur systemu Windows używa tego pliku. Można go zamknąć i ponowić próbę. Windows uruchomi go ponownie w razie potrzeby.
+ru:Вспомогательный процесс эскизов Windows использует этот файл. Его можно завершить и повторить попытку. Windows запустит его снова при необходимости.
+ja:Windows のサムネイル補助プロセスがこのファイルを使用しています。終了して再試行できます。必要に応じて Windows が再起動します。
+kr:Windows 미리 보기 이미지 도우미가 이 파일을 사용 중입니다. 종료 후 다시 시도할 수 있습니다. 필요하면 Windows가 다시 시작합니다.
+cn:Windows 缩略图辅助进程正在使用此文件。可以关闭它并重试。Windows 将在需要时重新启动该进程。
+tw:Windows 縮圖輔助程序正在使用此檔案。您可以關閉它並重試。Windows 會在需要時重新啟動它。
+:This setting cannot be changed in the current mode.
+ar:لا يمكن تغيير هذا الإعداد في الوضع الحالي.
+cz:Toto nastavení nelze v aktuálním režimu změnit.
+dk:Denne indstilling kan ikke ændres i den aktuelle tilstand.
+de:Diese Einstellung kann im aktuellen Modus nicht geändert werden.
+es:Este ajuste no se puede cambiar en el modo actual.
+fi:Tätä asetusta ei voi muuttaa nykyisessä tilassa.
+fr:Ce paramètre ne peut pas être modifié dans le mode actuel.
+it:Questa impostazione non può essere modificata nella modalità corrente.
+ja:現在のモードではこの設定を変更できません。
+kr:현재 모드에서는 이 설정을 변경할 수 없습니다.
+nl:Deze instelling kan in de huidige modus niet worden gewijzigd.
+pl:Tego ustawienia nie można zmienić w bieżącym trybie.
+pt:Esta definição não pode ser alterada no modo atual.
+ru:Этот параметр нельзя изменить в текущем режиме.
+sv:Den här inställningen kan inte ändras i det aktuella läget.
+tr:Bu ayar mevcut modda değiştirilemez.
+uk:Цей параметр не можна змінити в поточному режимі.
+cn:在当前模式下无法更改此设置。
+tw:在目前模式下無法變更此設定。

@@ -1617,6 +1617,7 @@
     <ClInclude Include="..\src\shared\UpdateCheck.h" />
     <ClInclude Include="..\src\shared\UpdateCheckCommon.h" />
     <ClInclude Include="..\src\shared\UpdateTemp.h" />
+    <ClInclude Include="..\src\shared\UpgradeThumbnailPolicy.h" />
     <ClInclude Include="..\src\shared\Version.h" />
     <ClInclude Include="..\src\shared\VirtualDesktop.h" />
     <ClInclude Include="..\src\shared\WebViewCapture.h" />

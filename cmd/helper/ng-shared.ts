@@ -168,6 +168,7 @@ export const sharedFiles = [
   "src/shared/ImageSaveCropResizeCommon.cpp",
   "src/shared/ImageSaveCropResizeCommon.h",
   "src/shared/InstallerUtil.h",
+  "src/shared/UpgradeThumbnailPolicy.h",
   "src/shared/InstallerUtil_win.cpp",
   "src/shared/KeyboardHelpCommon.cpp",
   "src/shared/KeyboardHelpCommon.h",

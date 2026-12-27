@@ -2330,7 +2330,8 @@ Settings* gSettings = nullptr;
 
 // leaves a user can edit by path: the scalar types and compact structs.
 // Arrays, pointer sub-structs and internal fields are skipped
-static void CollectSettingFieldsInStruct(Vec<SettingField>& out, const StructInfo* info, int baseOffset, Str prefix) {
+static void CollectSettingFieldsInStruct(Vec<SettingField>& out, const StructInfo* info, int baseOffset, Str prefix,
+                                         bool forAdvancedDialog) {
     const char* fieldName = info->fieldNames;
     const char* fieldComment = info->fieldComments; // parallel to fieldNames
     for (u16 i = 0; i < info->fieldCount; i++) {
@@ -2342,7 +2343,14 @@ static void CollectSettingFieldsInStruct(Vec<SettingField>& out, const StructInf
             comment = Str(fieldComment);
             fieldComment += len(comment) + 1;
         }
-        if (field.internal || field.secret || field.type == SettingType::Comment || field.offset == (size_t)-1) {
+        // The three privacy choices may be edited only in an explicit settings
+        // dialog. Internal and secret fields otherwise remain hidden, including
+        // the generic command palette's immediate setting actions.
+        bool privacyChoice = !OS_WASM && forAdvancedDialog && len(prefix) == 0 &&
+                             (str::Eq(fname, StrL("OfflineMode")) || str::Eq(fname, StrL("EnableAI")) ||
+                              str::Eq(fname, StrL("EnableOnlineTranslation")));
+        if ((field.internal && !privacyChoice) || field.secret || field.type == SettingType::Comment ||
+            field.offset == (size_t)-1) {
             continue;
         }
         int offset = baseOffset + (int)field.offset;
@@ -2360,7 +2368,7 @@ static void CollectSettingFieldsInStruct(Vec<SettingField>& out, const StructInf
         }
         switch (field.type) {
             case SettingType::Struct:
-                CollectSettingFieldsInStruct(out, (const StructInfo*)field.value, offset, path);
+                CollectSettingFieldsInStruct(out, (const StructInfo*)field.value, offset, path, forAdvancedDialog);
                 break;
             case SettingType::Bool:
             case SettingType::Int:
@@ -2382,11 +2390,11 @@ static void CollectSettingFieldsInStruct(Vec<SettingField>& out, const StructInf
     }
 }
 
-void CollectSettingFields(Vec<SettingField>& out) {
+void CollectSettingFields(Vec<SettingField>& out, bool forAdvancedDialog) {
     if (!gSettings) {
         return;
     }
-    CollectSettingFieldsInStruct(out, &gSettingsInfo, 0, {});
+    CollectSettingFieldsInStruct(out, &gSettingsInfo, 0, {}, forAdvancedDialog);
 }
 
 // the layout is fixed at compile time, so an offset stays valid across the

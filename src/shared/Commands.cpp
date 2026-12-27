@@ -464,12 +464,14 @@ const CommandInfo gCommands[] = {
     {CmdDownloadOptionalHanFont, "CmdDownloadOptionalHanFont\0", StrL("Source Han Serif: Download...")},
     {CmdImportOptionalHanFont, "CmdImportOptionalHanFont\0", StrL("Source Han Serif: Install...")},
     {CmdProtectSavedCredentials, "CmdProtectSavedCredentials\0", StrL("Protect saved credentials...")},
+    {CmdManageOptionalFonts, "CmdManageOptionalFonts\0", StrL("Additional fonts...")},
 };
 const int gCommandsCount = dimofi(gCommands);
 
 const CommandInfo gCommandAltDescs[] = {
     {CmdNavigateFilesInFolder, "CmdNavigateFilesInFolder\0", StrL("Browse Files In Folder...")},
     {CmdAdvancedSettings, "CmdAdvancedSettings\0", StrL("Advanced Options...")},
+    {CmdManageOptionalFonts, "CmdManageOptionalFonts\0", StrL("Source Han Serif")},
     {CmdRecognizeTextOnPage, "CmdRecognizeTextOnPage\0", StrL("OCR This Page")},
 };
 const int gCommandAltDescsCount = dimofi(gCommandAltDescs);

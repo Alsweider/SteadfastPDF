@@ -408,6 +408,7 @@ function sumatrapdf_files()
     "Installer.*",
     "InstallerCommon.cpp",
     "InstallerUtil.h",
+    "UpgradeThumbnailPolicy.h",
     "InstallerUtil_win.cpp",
     "JxlReader.*",
     "KeyboardHelp.*",

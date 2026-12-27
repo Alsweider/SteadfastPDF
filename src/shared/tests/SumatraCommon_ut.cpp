@@ -38,6 +38,7 @@
 #include "base/ScopedWin.h"
 #include "SumatraDialogs.h"
 #include "Print.h"
+#include "UpgradeThumbnailPolicy.h"
 #endif
 #include "SumatraLog.h"
 #include "BridgeAnimation.h"
@@ -61,6 +62,39 @@ TempStr ForwardSearchFailTextTemp(int ret, Str fileName, int line, int page);
 
 // App-level unit tests that run in both orig and ng. Each app's Sumatra_ut.cpp
 // calls them from its driver.
+
+void SteadfastPrivacyAndUpgradePolicyTest() {
+    Settings* previous = gSettings;
+    if (!gSettings) gSettings = NewSettings({});
+    Vec<SettingField> palette, dialog;
+    CollectSettingFields(palette);
+    CollectSettingFields(dialog, true);
+    for (Str name : {StrL("OfflineMode"), StrL("EnableAI"), StrL("EnableOnlineTranslation")}) {
+        bool inPalette = false, inDialog = false;
+        for (const SettingField& sf : palette) inPalette |= str::Eq(sf.path, name);
+        for (const SettingField& sf : dialog) inDialog |= str::Eq(sf.path, name);
+        utassert(!inPalette && inDialog == !OS_WASM);
+        utassert(FindSettingsBoolSetting(name) == nullptr);
+    }
+    if (!previous) { DeleteSettings(gSettings); gSettings = nullptr; }
+#if OS_WIN
+    utassert(IsThumbnailCacheCommandLine(L"dllhost.exe /Processid:{AB8902B4-09CA-4BB6-B78D-A8F59079A8D5}"));
+    utassert(IsThumbnailCacheCommandLine(L"\"C:\\Windows\\System32\\dllhost.exe\" /PROCESSID:{ab8902b4-09ca-4bb6-b78d-a8f59079a8d5}"));
+    utassert(!IsThumbnailCacheCommandLine(nullptr));
+    utassert(!IsThumbnailCacheCommandLine(L"dllhost.exe"));
+    utassert(!IsThumbnailCacheCommandLine(L"dllhost.exe /Processid:{00000000-0000-0000-0000-000000000000}"));
+    utassert(!IsThumbnailCacheCommandLine(L"dllhost.exe /Processid:{AB8902B4-09CA-4BB6-B78D-A8F59079A8D5} /unexpected"));
+    utassert(!IsThumbnailCacheCommandLine(L"dllhost.exe /Processid:{AB8902B4-09CA-4BB6-B78D-A8F59079A8D5}x"));
+    RM_UNIQUE_PROCESS a{123, {1, 2}}, b = a;
+    utassert(SameUpgradeProcess(a, b));
+    b.ProcessStartTime.dwLowDateTime++;
+    utassert(!SameUpgradeProcess(a, b));
+    b = a; b.dwProcessId++;
+    utassert(!SameUpgradeProcess(a, b));
+    a = {}; b = {};
+    utassert(!SameUpgradeProcess(a, b));
+#endif
+}
 
 // The gate opens only once the bridge is finished. A delayed tick may
 // jump directly to the last frame, which must survive later repaints.

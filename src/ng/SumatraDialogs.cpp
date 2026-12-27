@@ -253,6 +253,23 @@ void ConfirmDiscardSettingsRecovery(MainWindow* win, Func1<int> onChoice) {
                      Tr("Discard the protected settings backup? This cannot be undone."), Tr("Settings recovery"), 1);
 }
 
+#if !OS_WASM
+void ShowAdditionalFontsChoice(MainWindow* win, Str detail, bool online, Func1<int> onChoice) {
+    if (!IsMainWindowValidAndNotClosing(win)) {
+        onChoice.Call(MbRetCancel);
+        return;
+    }
+    auto* p = new NativePrompt();
+    p->win = win;
+    p->onResult = onChoice;
+    p->unanswered = MbRetCancel;
+    if (online) NativePromptAdd(p, gp::PromptButton::New(ToGpui(Tr("Download from website"))), MbRetYes);
+    NativePromptAdd(p, gp::PromptButton::New(ToGpui(Tr("Install..."))), MbRetNo);
+    NativePromptAdd(p, gp::PromptButton::Cancel(ToGpui(Tr("Cancel"))), MbRetCancel);
+    NativePromptShow(p, gp::PromptLevel::Info, {}, detail, Tr("Additional fonts"), p->n - 1);
+}
+#endif
+
 static void NativeMsgBox(MainWindow* win, Str text, Str caption, uint flags, Str okText, Str cancelText,
                          Func1<int> onResult) {
     auto* p = new NativePrompt();

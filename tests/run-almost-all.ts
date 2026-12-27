@@ -32,6 +32,7 @@ import { setTestWindowLayout } from "./winapi.ts";
 import { beginSharedControlledSession, endSharedControlledSession } from "./win-automation.ts";
 import { testit as aiOptIn } from "./ai-opt-in.ts";
 import { testit as offlineMode } from "./offline-mode.ts";
+import { testit as advancedPrivacySettings } from "./advanced-privacy-settings.ts";
 import { testit as customAIUI } from "./custom-ai-ui.ts";
 import { testit as customAI } from "./custom-ai.ts";
 import { testit as customAITranslate } from "./custom-ai-translate.ts";
@@ -1571,6 +1572,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["find-ui-one-at-a-time", findUiOneAtATime],
   ["ai-opt-in", aiOptIn],
   ["offline-mode", offlineMode],
+  ["advanced-privacy-settings", advancedPrivacySettings],
   ["custom-ai", customAI],
   ["custom-ai-ui", customAIUI],
   ["custom-ai-translate", customAITranslate],
