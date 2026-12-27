@@ -5,6 +5,7 @@
 // while drawing, so a frame can be replaced without editing its pixels.
 struct BridgeView {
     BridgeAnimation animation;
+    bool dirty = false;
     gp::RenderImage* image = nullptr;
 
     void Reset() {
@@ -12,14 +13,23 @@ struct BridgeView {
             gp::RenderImageRelease(image);
             image = nullptr;
         }
+        dirty = false;
         animation.Reset();
     }
 
     static gp::ImageLoadState Load(gp::PaintApp* pa, void* user, gp::RenderImage** out) {
         auto* view = (BridgeView*)user;
         auto& a = view->animation;
-        if (!view->image && a.pixels) {
-            view->image = gp::RenderImageFromBgra(pa, (u8*)a.pixels, a.width, a.height);
+        if (view->dirty && a.pixels) {
+            // Keep the last complete frame until its replacement is available.
+            auto* next = gp::RenderImageFromBgra(pa, (u8*)a.pixels, a.width, a.height);
+            if (next) {
+                if (view->image) {
+                    gp::RenderImageRelease(view->image);
+                }
+                view->image = next;
+                view->dirty = false;
+            }
         }
         *out = view->image;
         return *out ? gp::ImageLoadState::Ready : gp::ImageLoadState::Failed;
@@ -28,9 +38,8 @@ struct BridgeView {
     gp::El* Build(gp::Ctx* cx, int dx, bool extended) {
         gp::WinSize ws = gp::WindowSize(cx->win);
         float scale = ws.dipW > 0 ? (float)ws.pxW / ws.dipW : 1.f;
-        if (animation.Update((int)(dx * scale + 0.5f), extended) && image) {
-            gp::RenderImageRelease(image);
-            image = nullptr;
+        if (animation.Update((int)(dx * scale + 0.5f), extended)) {
+            dirty = true;
         }
         if (extended && animation.Running()) {
             double dueMs = (animation.frame + 1) * (1000.0 / 24) - TimeSinceInMs(animation.started);

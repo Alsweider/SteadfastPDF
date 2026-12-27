@@ -463,6 +463,7 @@ struct HomeView {
     static void OnTipLink(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*, int64_t spanIdx);
     static void OnShowFreqRead(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*);
     static void OnAboutLink(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*, int64_t rowIdx);
+    static void OnBridgeClick(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*);
     static void OnAboutClose(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*);
     static void OnAboutHover(HomeView* self, gp::Ctx* cx, const gp::HoverCardOpenChangeEvent* ev);
 };
@@ -929,6 +930,18 @@ static gp::El* AboutLinkEl(MainWindow* win, gp::Ctx* cx, Str text, Str url, Str 
 // the About box, the same in the About window, the home page's dropdown and
 // the About page
 static BridgeView gAboutBridge;
+static bool gBridgeZoomed = false;
+static Rect gAboutRestore;
+
+static gp::El* AboutBridgeEl(MainWindow* win, gp::Ctx* cx, int dx) {
+    return gp::Div(cx->a)
+        ->Shrink0()
+        ->Cursor(gp::CursorKind::Pointer)
+        ->PathClick(GStrL("about-bridge"))
+        ->OnClick(gp::ListenTo(Ui(win)->view, &HomeView::OnBridgeClick))
+        ->Child(gAboutBridge.Build(cx, dx, true));
+}
+
 constexpr int kAboutBridgeDx = 396;
 constexpr int kAboutWindowDx = kAboutBridgeDx + 2 * kAboutPadSide;
 
@@ -951,7 +964,7 @@ static gp::El* AboutBoxEl(MainWindow* win, gp::Ctx* cx, bool withBorder, int bri
 
     gp::El* head = gp::Div(cx->a)->FlexCol()->Gap((float)kAboutVersionGap);
     if (bridgeDx) {
-        head->ItemsCenter()->Child(gAboutBridge.Build(cx, bridgeDx, true));
+        head->ItemsCenter()->Child(AboutBridgeEl(win, cx, bridgeDx));
     } else {
         head->Child(
             gp::Div(cx->a)->FlexRow()->ItemsCenter()->H((float)kAboutBrandDy)->Child(HomeBrandEl(cx, StrL(kAppName))));
@@ -1023,6 +1036,8 @@ void CloseAboutWindow() {
         return;
     }
     gAboutVisible = false;
+    gBridgeZoomed = false;
+    gAboutRestore = {};
     gAboutBridge.Reset();
     if (gAboutTw) {
         ToolWindowClose(gAboutTw);
@@ -1046,7 +1061,42 @@ void ShowAboutWindow(MainWindow* win) {
     AppShellInvalidate(win);
 }
 
+static void ToggleAboutBridge(MainWindow* win, gp::Ctx* cx) {
+    gBridgeZoomed = !gBridgeZoomed;
+    if (gBridgeZoomed) {
+        gAboutBridge.Reset();
+    }
+    if (!gAboutTw) {
+        HomeNotify(win, cx);
+        return;
+    }
+    Rect target = gAboutRestore;
+    if (gBridgeZoomed) {
+        gAboutRestore = ToolWindowRect(gAboutTw);
+        auto ws = gp::WindowSize(cx->win);
+        auto work = gp::WindowDisplayVisibleBounds(cx->win);
+        int bx = gAboutRestore.dx - ws.pxW;
+        int by = gAboutRestore.dy - ws.pxH;
+        int dx = BridgeAnimation::FitWidth(work.w * 9 / 10 - bx, work.h * 9 / 10 - by);
+        target = {0, 0, dx + bx, dx * 4 / 9 + by};
+        target.x = gAboutRestore.x + (gAboutRestore.dx - target.dx) / 2;
+        target.y = gAboutRestore.y + (gAboutRestore.dy - target.dy) / 2;
+        auto rect = gp::ScreenBoundsShiftInto({target.x, target.y, target.dx, target.dy}, work, true);
+        target = {rect.x, rect.y, rect.w, rect.h};
+    }
+    ToolWindowMove(gAboutTw, target);
+    ToolWindowInvalidate(gAboutTw);
+}
+
+void HomeView::OnBridgeClick(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*) {
+    ToggleAboutBridge(self->win, cx);
+}
+
 void HomeView::OnAboutClose(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*) {
+    if (gBridgeZoomed) {
+        ToggleAboutBridge(self->win, cx);
+        return;
+    }
     CloseAboutWindow();
     HomeNotify(self->win, cx);
 }
@@ -1074,8 +1124,12 @@ static Str AboutToolTitle() {
 }
 
 // orig's WndProcAbout: Esc closes, Ctrl + C copies the about info
-static bool AboutToolOnKey(MainWindow* win, gp::Ctx*, const gp::KeyEvent* ev) {
+static bool AboutToolOnKey(MainWindow* win, gp::Ctx* cx, const gp::KeyEvent* ev) {
     if (ev->vk == VK_ESCAPE) {
+        if (gBridgeZoomed) {
+            ToggleAboutBridge(win, cx);
+            return true;
+        }
         CloseAboutWindow();
         return true;
     }
@@ -1105,7 +1159,13 @@ static gp::El* AboutToolBuild(MainWindow* win, gp::Ctx* cx) {
     EnsureHomeView(win, cx);
     gp::El* root = gp::Div(cx->a)->W(gp::kFill)->Flex1()->MinH(0)->FlexCol()->ItemsCenter()->JustifyCenter()->Bg(
         ToGpui(ThemeMainWindowBackgroundColor()));
-    root->Child(AboutBoxEl(win, cx, false, kAboutBridgeDx));
+    if (gBridgeZoomed) {
+        auto ws = gp::WindowSize(cx->win);
+        int dx = BridgeAnimation::FitWidth((int)ws.dipW, (int)ws.dipH);
+        root->Child(AboutBridgeEl(win, cx, dx));
+    } else {
+        root->Child(AboutBoxEl(win, cx, false, kAboutBridgeDx));
+    }
     return root;
 }
 
@@ -1144,12 +1204,16 @@ gp::El* AboutDialogBuild(MainWindow* win, gp::Ctx* cx) {
     auto size = gp::WindowSize(cx->win);
     int dx = limitValue((int)size.dipW - 2 * kAboutPadSide - 64, 234, kAboutBridgeDx);
     dx -= dx % 9;
-    gp::El* body = gp::Div(cx->a)->FlexCol()->ItemsCenter()->W(gp::kFill)->Child(AboutBoxEl(win, cx, false, dx));
+    if (gBridgeZoomed) {
+        dx = BridgeAnimation::FitWidth((int)size.dipW - 72, (int)size.dipH - 160);
+    }
+    auto* content = gBridgeZoomed ? AboutBridgeEl(win, cx, dx) : AboutBoxEl(win, cx, false, dx);
+    gp::El* body = gp::Div(cx->a)->FlexCol()->ItemsCenter()->W(gp::kFill)->Child(content);
     return gpc::Dialog::New(cx)
         ->Open(true)
         ->Title(ToGpui(Tr("About SteadfastPDF")))
         ->Body(body)
-        ->W((float)(dx + 2 * kAboutPadSide + 40))
+        ->W((float)(dx + (gBridgeZoomed ? 0 : 2 * kAboutPadSide) + 40))
         ->OkText(ToGpui(Tr("Close")))
         ->ShowCancel(false)
         ->OnOk(gp::ListenTo(Ui(win)->view, &HomeView::OnAboutClose))

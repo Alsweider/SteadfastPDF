@@ -99,6 +99,8 @@ void SteadfastPrivacyAndUpgradePolicyTest() {
 // The gate opens only once the bridge is finished. A delayed tick may
 // jump directly to the last frame, which must survive later repaints.
 void BridgeAnimationTest() {
+    utassert(BridgeAnimation::FitWidth(1000, 400) == 900);
+    utassert(BridgeAnimation::FitWidth(905, 800) == 900);
     BridgeAnimation player;
     for (bool full : {false, true}) {
         int duration = full ? 7000 : 4200;
@@ -123,6 +125,9 @@ void BridgeAnimationTest() {
         utassert(skipped.Update(324, full));
         utassert(skipped.DrawFrame(skipped.LastFrame()));
         utassert(memcmp(expected, skipped.pixels, player.width * player.height * sizeof(unsigned)) == 0);
+        utassert(player.Update(1080, full));
+        utassert(player.frame == player.LastFrame() && !player.Running());
+        utassert(player.width == (full ? 1080 : 900));
         player.Reset();
         utassert(!player.pixels && !player.Running());
     }
