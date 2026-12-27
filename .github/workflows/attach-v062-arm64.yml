@@ -1,0 +1,93 @@
+name: Attach verified v0.6.2 Apple Silicon package
+on:
+  push:
+    branches:
+      - release/backfill-v062-arm64
+    paths:
+      - '.github/workflows/attach-v062-arm64.yml'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  attach:
+    if: github.repository == 'Alsweider/SteadfastPDF' && github.ref == 'refs/heads/release/backfill-v062-arm64'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify the existing release and tested artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG=v0.6.2
+          COMMIT=cbe73757672c2d3284425684952b804d5c201c46
+          RUN=52067060319
+          ARTIFACT=17963588912
+          NAME=SteadfastPDF-NG-macOS-arm64
+          SHA=142cb774285e64a5ce7a5c90a5761763d112439a1a99d28fd48c95c09630bdb4
+          RELEASE=499279011
+          ref="$(gh api "repos/$REPO/git/ref/tags/$TAG")"
+          ref_sha="$(jq -r .object.sha <<<"$ref")"
+          ref_type="$(jq -r .object.type <<<"$ref")"
+          if [[ "$ref_type" == tag ]]; then
+            ref="$(gh api "repos/$REPO/git/tags/$ref_sha")"
+            ref_sha="$(jq -r .object.sha <<<"$ref")"
+            ref_type="$(jq -r .object.type <<<"$ref")"
+          fi
+          test "$ref_type" = commit && test "$ref_sha" = "$COMMIT"
+          gh api "repos/$REPO/actions/runs/$RUN" | jq -e --arg sha "$COMMIT" --arg tag "$TAG" '.head_sha == $sha and .head_branch == $tag and .conclusion == "success"'
+          gh api "repos/$REPO/actions/jobs/161026173645" | jq -e --arg sha "$COMMIT" '.head_sha == $sha and .conclusion == "success" and .name == "macOS NG arm64 release"'
+          gh api "repos/$REPO/actions/artifacts/$ARTIFACT" | jq -e --arg name "$NAME" --arg sha "$COMMIT" --argjson run "$RUN" '.name == $name and .expired == false and .workflow_run.id == $run and .workflow_run.head_sha == $sha and .digest == "sha256:46bbb3ed09d012fdf2c216fcafb17b1c63aa0ed36a2408fb53d50a3b820560af"'
+          gh api "repos/$REPO/releases/latest" | jq -e --arg tag "$TAG" --argjson id "$RELEASE" '.id == $id and .tag_name == $tag and .draft == false and .prerelease == false'
+          gh api "repos/$REPO/releases/$RELEASE" > before.json
+          python3 - <<'PY'
+          import json
+          r = json.load(open("before.json"))
+          expected = {
+              "SteadfastPDF-Classic-64.zip": "9771534993bc7374b7c5e3a9e9c79bc95d2c8e29a8d2ce08cf8ee76676ec2daf",
+              "SteadfastPDF-NG-64.zip": "80cd0660ee9a467945d6f310a2a15dc1dacf446dc7dd31db06cd278eec6130dd",
+              "SteadfastPDF-NG-Linux-x64.tar.xz": "d6c6bbdb44a5bef041db066c3c0c06af8e4a153b9d2b2717ced09ee18549e284",
+              "SteadfastPDF-NG-macOS-x64.zip": "6bfba281407cda8973725abbec9e18626d9f5f75b734f8ce3f04ff3a0dc45864",
+          }
+          actual = {a["name"]: a["digest"] for a in r["assets"]}
+          assert len(r["assets"]) == 4 and actual == {k: "sha256:"+v for k,v in expected.items()}, actual
+          old = "**Apple Silicon:** The native ARM64 package will be supplied when a hosted Mac runner becomes available. The Intel Mac package is available and has passed its tests."
+          assert r["body"].count(old) == 1
+          PY
+          gh run download "$RUN" --repo "$REPO" --name "$NAME" --dir package
+          test "$(find package -type f | wc -l)" = 1
+          FILE="package/$NAME.zip"
+          test "$(stat -c %s "$FILE")" = 27052874
+          echo "$SHA  $FILE" | sha256sum --check
+          unzip -tq "$FILE"
+          # Do not replace any asset; gh fails if a file of this name already exists.
+          gh release upload "$TAG" "$FILE" --repo "$REPO"
+          gh api "repos/$REPO/releases/$RELEASE" > uploaded.json
+          python3 - <<'PY'
+          import json
+          before = json.load(open("before.json"))
+          now = json.load(open("uploaded.json"))
+          expected = {a["name"]: (a["id"], a["digest"]) for a in before["assets"]}
+          actual = {a["name"]: (a["id"], a["digest"]) for a in now["assets"]}
+          name = "SteadfastPDF-NG-macOS-arm64.zip"
+          assert len(now["assets"]) == 5 and actual[name][1] == "sha256:142cb774285e64a5ce7a5c90a5761763d112439a1a99d28fd48c95c09630bdb4"
+          assert {k:v for k,v in actual.items() if k != name} == expected
+          assert now["body"] == before["body"], "Release notes changed during transfer; leave them untouched"
+          old = "**Apple Silicon:** The native ARM64 package will be supplied when a hosted Mac runner becomes available. The Intel Mac package is available and has passed its tests."
+          new = "**Apple Silicon:** The native ARM64 package is now available and has passed its [release checks](https://github.com/Alsweider/SteadfastPDF/actions/runs/52067060319/job/161026173645), including 118,039 component tests and the local Keychain checks."
+          assert now["body"].count(old) == 1
+          json.dump({"body": now["body"].replace(old,new)},open("notes.json","w"))
+          PY
+          gh api --method PATCH "repos/$REPO/releases/$RELEASE" --input notes.json --jq .tag_name
+          gh api "repos/$REPO/releases/$RELEASE" > final.json
+          python3 - <<'PY'
+          import json
+          before = json.load(open("uploaded.json"))
+          final = json.load(open("final.json"))
+          assert final["body"] == json.load(open("notes.json"))["body"]
+          assert final["tag_name"] == "v0.6.2" and not final["draft"] and not final["prerelease"]
+          assert {(a["id"],a["name"],a["digest"]) for a in before["assets"]} == {(a["id"],a["name"],a["digest"]) for a in final["assets"]}
+          print("PASS: verified ARM64 package attached; all existing packages unchanged")
+          PY
