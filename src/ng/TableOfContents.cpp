@@ -126,6 +126,15 @@ TocTree* CurrentTocTree(MainWindow* win) {
     return tab ? tab->currToc : nullptr;
 }
 
+static void ClearTocItems(MainWindow* win) {
+    // The sidebar retains item pointers between frames. Drop them before
+    // freeing the filter's tree, even if the next layout hasn't run yet.
+    SidebarClearTocItems(win);
+    VecReset(win->tocMatchingItems);
+    delete win->tocFilteredTree;
+    win->tocFilteredTree = nullptr;
+}
+
 void ClearTocBox(MainWindow* win) {
     if (!win->tocLoaded) {
         return;
@@ -133,12 +142,7 @@ void ClearTocBox(MainWindow* win) {
 
     win->tocLoaded = false;
 
-    SidebarClearTocItems(win);
-    VecReset(win->tocMatchingItems);
-
-    // clear filter state
-    delete win->tocFilteredTree;
-    win->tocFilteredTree = nullptr;
+    ClearTocItems(win);
     SidebarSetTocFilterText(win, StrL(""));
 
     win->currPageNo = 0;
@@ -592,8 +596,7 @@ void LoadTocTree(MainWindow* win) {
     win->tocLoaded = true;
 
     // clear filter when loading new toc
-    delete win->tocFilteredTree;
-    win->tocFilteredTree = nullptr;
+    ClearTocItems(win);
     tab->currToc = nullptr;
     SidebarSetTocFilterText(win, StrL(""));
 
@@ -693,11 +696,7 @@ static void ApplyTocFilter(MainWindow* win, Str filter) {
     if (!tab || !tab->currToc) {
         return;
     }
-    // free previous filtered tree
-    SidebarSetTocSelection(win, nullptr);
-    VecReset(win->tocMatchingItems);
-    delete win->tocFilteredTree;
-    win->tocFilteredTree = nullptr;
+    ClearTocItems(win);
 
     TocTree* origTree = tab->currToc;
 
