@@ -621,6 +621,28 @@ bool RenameReplace(Str newPath, Str oldPath) {
     return Rename(newPath, oldPath);
 }
 
+// The file's fsync does not flush its directory entry. After publication,
+// try to make the rename/link durable as well. A failure at this point does
+// not mean that publication failed; callers must retain references to data
+// which may already be visible. Some filesystems cannot fsync directories.
+static void SyncPublishedFileDirectory(Str dir) {
+#if !OS_WASM
+    int fd = open(CStrTemp(len(dir) ? dir : StrL(".")), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (fd < 0) {
+        logf("file::WriteFileAtomic: could not open parent directory for sync\n");
+        return;
+    }
+    int result;
+    do {
+        result = fsync(fd);
+    } while (result != 0 && errno == EINTR);
+    if (result != 0) logf("file::WriteFileAtomic: parent directory sync failed\n");
+    close(fd);
+#else
+    (void)dir; // browser persistence is handled by the host
+#endif
+}
+
 bool WriteFileAtomic(Str path, Str data, bool replaceExisting) {
     if (len(path) == 0) {
         return false;
@@ -636,12 +658,14 @@ bool WriteFileAtomic(Str path, Str data, bool replaceExisting) {
     ok = close(fd) == 0 && ok;
     if (ok) {
         if (replaceExisting && RenameReplace(path, Str(tempPath))) {
+            SyncPublishedFileDirectory(dir);
             return true;
         }
         // Publishing a hard link is atomic and fails if the destination exists.
         // Never replace a recovery file created by another instance.
         if (!replaceExisting && link(tempPath, CStrTemp(path)) == 0) {
             unlink(tempPath);
+            SyncPublishedFileDirectory(dir);
             return true;
         }
     }

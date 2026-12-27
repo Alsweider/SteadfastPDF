@@ -858,6 +858,12 @@ struct SettingsProfileLock {
     }
 };
 
+// A separate lock serialises writers without excluding readers. Like the
+// profile lock, this empty file must not be unlinked between acquisitions.
+static bool AcquireSettingsSaveLock(SettingsProfileLock& lock, Str path, bool wait) {
+    return lock.Open(str::JoinTemp(path, StrL(".save.lock"))) && lock.Lock(true, wait);
+}
+
 static SettingsProfileLock gSettingsProfileLock;
 static bool gSettingsProfileLockTried = false;
 
@@ -1181,6 +1187,8 @@ bool SettingsRecoveryUnitTests() {
         file::Delete(path);
         file::Delete(lockPath);
         file::Delete(otherLockPath);
+        file::Delete(str::JoinTemp(path, StrL(".save.lock")));
+        file::Delete(str::JoinTemp(otherLockPath, StrL(".save.lock")));
         file::Delete(backupPath);
         file::Delete(recoveryPath);
     };
@@ -1199,6 +1207,17 @@ bool SettingsRecoveryUnitTests() {
             }
         }
         if (!first.TryExclusive() || !first.ReturnToShared()) {
+            return false;
+        }
+    }
+
+    {
+        SettingsProfileLock writer;
+        SettingsProfileLock peer;
+        SettingsProfileLock unrelated;
+        if (!AcquireSettingsSaveLock(writer, path, false) || AcquireSettingsSaveLock(peer, path, false) ||
+            !AcquireSettingsSaveLock(unrelated, otherLockPath, false) || !writer.Unlock() ||
+            !peer.Lock(true, false)) {
             return false;
         }
     }
@@ -1375,6 +1394,16 @@ static bool ProtectSettingsBackup(Str backupPath) {
     return false;
 }
 
+static void ReportSettingsWriteFailure(Str path) {
+    // A blocked save must be visible, but periodic session saves must not
+    // display the same warning repeatedly.
+    static bool warned = false;
+    if (!warned && !gAppQuitting) {
+        warned = true;
+        MaybeDelayedWarningNotification(fmt(Tr("Couldn't save '%s'").s, path));
+    }
+}
+
 static bool SaveSettings(bool force) {
     gSaveSettingsPending = false;
     if (!force && gForTesting) {
@@ -1403,13 +1432,31 @@ static bool SaveSettings(bool force) {
         return false;
     }
     LOG_UI_BLOCKING_OP("SaveSettings '%s'", path);
+#if !OS_WASM
+    // Keep the read, backup rotation and primary replacement together for
+    // participating readers. The lifetime profile lock still protects
+    // recovery and credential migration. This does not merge independent
+    // in-memory edits from different instances.
+    SettingsProfileLock saveLock;
+    if (!gSettingsProfileLock.locked || !AcquireSettingsSaveLock(saveLock, path, true)) {
+        logf("Settings could not be saved: save coordination unavailable\n");
+        ReportSettingsWriteFailure(path);
+        return false;
+    }
+#endif
     // startup save is skipped under -for-testing, so the file can be missing
     // while these bytes still match the last in-memory snapshot
     bool missing = !file::Exists(path);
     Str prevPrefs = file::ReadFile(path);
     defer { FreeSecret(&prevPrefs); };
-    bool hasUnclosedBlock = false;
-    Str prefs = SerializeSettings(gSettings, prevPrefs, SerializeOpt::All, &hasUnclosedBlock);
+    // Distinguish an intentionally empty file from a read failure. Never
+    // replace an existing unreadable nonempty settings file with defaults.
+    if (!missing && len(prevPrefs) == 0 && file::GetSize(path) != 0) {
+        logf("Settings could not be saved: existing file unreadable\n");
+        ReportSettingsWriteFailure(path);
+        return false;
+    }
+    Str prefs = SerializeSettings(gSettings, prevPrefs, SerializeOpt::All);
     defer { FreeSecret(&prefs); };
     ReportIf(len(prefs) == 0);
     if (len(prefs) == 0) {
@@ -1446,10 +1493,14 @@ static bool SaveSettings(bool force) {
     }
 
     WatchedFileSetIgnore(gWatchedSettingsFile, true);
+    defer { WatchedFileSetIgnore(gWatchedSettingsFile, false); };
 
-    if (gSettings->createSettingsBackup && !missing) {
+    if (gSettings->createSettingsBackup) {
         TempStr backupPath = str::JoinTemp(path, StrL(".bak"));
-        bool brokenSource = hasUnclosedBlock || prevPrefs.len == 0;
+        // Missing, empty, comment-only and incomplete primary files cannot
+        // supply a useful backup. Preserve the previous good copy before
+        // creating a fresh primary, including on the very first save.
+        bool brokenSource = missing || !SettingsBytesHaveClosedBlocks(prevPrefs);
         if (brokenSource) {
             gSettingsBackupNeedsProtection = true;
         }
@@ -1457,6 +1508,13 @@ static bool SaveSettings(bool force) {
             gSettingsBackupNeedsProtection = !ProtectSettingsBackup(backupPath);
             if (gSettingsBackupNeedsProtection) {
                 logf("Settings backup protection pending; ordinary backup retained\n");
+                // Do not publish a new primary over a missing/damaged one
+                // if the old backup could not be protected. A restart
+                // would otherwise lose the in-memory protection flag.
+                if (brokenSource && file::Exists(backupPath)) {
+                    ReportSettingsWriteFailure(path);
+                    return false;
+                }
             }
         }
         if (!brokenSource && !gSettingsBackupNeedsProtection) {
@@ -1483,7 +1541,7 @@ static bool SaveSettings(bool force) {
 #endif
 #endif
     }
-    WatchedFileSetIgnore(gWatchedSettingsFile, false);
+    if (!ok) ReportSettingsWriteFailure(path);
     return ok;
 }
 

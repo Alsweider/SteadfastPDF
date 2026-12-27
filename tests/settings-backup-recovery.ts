@@ -1,7 +1,7 @@
 // A damaged but readable settings file must not destroy the previous backup.
 // The original parser and ordinary save behavior remain tolerant.
 import { strict as assert } from "node:assert";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { IS_WIN } from "./host.ts";
 import { cmdId, makeBlankPdf, runStandalone, writeAppdata } from "./util.ts";
@@ -63,6 +63,37 @@ export async function testit(): Promise<void> {
   writeFileSync(settings, damagedInput);
   await openAndSave(dir, pdfB);
   assert.deepEqual(readFileSync(recovery), valid);
+
+  // A missing primary is not necessarily a new profile. Nor is a file
+  // containing only comments usable as a backup. Preserve the last good
+  // copy before creating fresh settings, even across a second launch.
+  const offlineBackup = Buffer.from(base + "OfflineMode = true\nZoomIncrement = 37\n");
+  for (const kind of ["missing", "comments", "empty"]) {
+    const lostDir = writeAppdata("settings-backup-" + kind, "# No settings remain\n");
+    const lostSettings = join(lostDir, "SumatraPDF-settings.txt");
+    if (kind === "missing") unlinkSync(lostSettings);
+    if (kind === "empty") writeFileSync(lostSettings, "");
+    writeFileSync(lostSettings + ".bak", offlineBackup);
+    await openAndSave(lostDir, pdfA);
+    assert.deepEqual(readFileSync(lostSettings + ".bak.recovery"), offlineBackup,
+      kind + ": last usable backup must survive creation of the new primary");
+    await openAndSave(lostDir, pdfB);
+    assert.deepEqual(readFileSync(lostSettings + ".bak.recovery"), offlineBackup,
+      kind + ": last usable backup must survive later rotation");
+    assert(readFileSync(lostSettings).length > 1000, kind + ": saving must still work");
+  }
+
+  // If recovery cannot be published, don't replace a missing primary
+  // with defaults and forget the need to protect its backup on restart.
+  const blockedDir = writeAppdata("settings-backup-blocked", "");
+  const blockedSettings = join(blockedDir, "SumatraPDF-settings.txt");
+  unlinkSync(blockedSettings);
+  writeFileSync(blockedSettings + ".bak", offlineBackup);
+  writeFileSync(blockedSettings + ".bak.recovery", damagedInput);
+  await openAndSave(blockedDir, pdfA);
+  assert(!existsSync(blockedSettings), "Failed protection must not create a replacement primary");
+  assert.deepEqual(readFileSync(blockedSettings + ".bak"), offlineBackup);
+  assert.deepEqual(readFileSync(blockedSettings + ".bak.recovery"), Buffer.from(damagedInput));
 
   // Backups explicitly disabled: do not create or alter any backup.
   const disabled = writeAppdata("settings-backup-disabled", damagedInput.replace("CreateSettingsBackup = true", "CreateSettingsBackup = false"));
