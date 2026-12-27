@@ -12274,6 +12274,35 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
         case CmdProtectSavedCredentials:
             StartProtectSavedCredentials();
             break;
+        case CmdManageOptionalFonts: {
+            if (!HasPermission(Perm::DiskAccess)) break;
+            bool online = HasPermission(Perm::InternetAccess);
+            bool installed = OptionalHanFontInstalled();
+            TempStr status = installed ? Tr("Source Han Serif is installed.") : Tr("Source Han Serif is not installed.");
+            TempStr detail = fmt("Source Han Serif (%s)\n\n%s", str::FormatSizeShortTemp(kOptionalHanFontSize), status);
+            TASKDIALOG_BUTTON buttons[3]{};
+            UINT n = 0;
+            if (online) buttons[n++] = {100, CWStrTemp(Tr("Download from website"))};
+            buttons[n++] = {101, CWStrTemp(Tr("Install..."))};
+            buttons[n++] = {IDCANCEL, CWStrTemp(Tr("Cancel"))};
+            TASKDIALOGCONFIG cfg{};
+            cfg.cbSize = sizeof(cfg);
+            cfg.hwndParent = win->hwndFrame;
+            cfg.pszWindowTitle = CWStrTemp(Tr("Additional fonts"));
+            cfg.pszContent = CWStrTemp(detail);
+            cfg.pszMainIcon = TD_INFORMATION_ICON;
+            cfg.dwFlags = (TASKDIALOG_FLAGS)(TDF_ALLOW_DIALOG_CANCELLATION | TDF_POSITION_RELATIVE_TO_WINDOW |
+                                             (trans::IsCurrLangRtl() ? TDF_RTL_LAYOUT : 0));
+            cfg.cButtons = n;
+            cfg.pButtons = buttons;
+            cfg.nDefaultButton = IDCANCEL;
+            int choice = IDCANCEL;
+            if (TaskDialogIndirect(&cfg, &choice, nullptr, nullptr) == S_OK) {
+                if (choice == 100) PostMessageW(win->hwndFrame, WM_COMMAND, CmdDownloadOptionalHanFont, 0);
+                if (choice == 101) PostMessageW(win->hwndFrame, WM_COMMAND, CmdImportOptionalHanFont, 0);
+            }
+            break;
+        }
         case CmdDownloadOptionalHanFont: {
             if (!HasPermission(Perm::DiskAccess | Perm::InternetAccess)) break;
             TempStr text = fmt("Source Han Serif (%s)\nGitHub: Alsweider/SteadfastPDF\n\n%s?",

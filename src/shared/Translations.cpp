@@ -391,7 +391,13 @@ bool Translations_UnitTestLookup() {
     void* saved = AtomicPtrGet(&gCurrentCatalog);
     Str d = StrL(
         "header\nheader\n:Open\nde:Offnen\nhe:Hebrew\n:Close\nfr:Fermer\n:Change Language\nde:Sprache\n:Change "
-        "Language...\nde:Sprache...\n:Open\nde:Dup\n:Product\nde:SumatraPDF\nfr:SumatraPDF Web\n");
+        "Language...\nde:Sprache...\n:Open\nde:Dup\n:Product\nde:SumatraPDF\nfr:SumatraPDF Web\n"
+        ":SumatraPDF Web is provided by the SumatraPDF developer. Connecting allows file list updates until you close "
+        "SteadfastPDF.\n"
+        "de:SumatraPDF Web wird vom Entwickler von SumatraPDF angeboten. Durch das Verbinden erlauben Sie "
+        "Aktualisierungen der Dateiliste, bis Sie SteadfastPDF schließen.\n"
+        "fr:SumatraPDF Web est fourni par le développeur de SumatraPDF. La connexion autorise les mises à jour de la "
+        "liste des fichiers jusqu’à la fermeture de SteadfastPDF.\n");
     auto* de = ParseTranslationsTxt(d, FindLangIdx(StrL("de")));
     auto* fr = ParseTranslationsTxt(d, FindLangIdx(StrL("fr")));
     auto* he = ParseTranslationsTxt(d, FindLangIdx(StrL("he")));
@@ -407,12 +413,23 @@ bool Translations_UnitTestLookup() {
     ok = ok && str::Eq(GetTranslation(StrL("New command")), StrL("New command"));
     ok = ok && str::Eq(GetTranslation(StrL("Change Language")), StrL("Sprache (Change Language)"));
     ok = ok && str::Eq(GetTranslation(StrL("Change Language...")), StrL("Sprache (Change Language)..."));
+    Str webNotice = StrL("SumatraPDF Web is provided by the SumatraPDF developer. Connecting allows file list updates "
+                         "until you close SteadfastPDF.");
+    Str germanNotice = Tr(webNotice);
+    ok = ok && str::Eq(germanNotice, StrL("SumatraPDF Web wird vom Entwickler von SumatraPDF angeboten. Durch das "
+                                        "Verbinden erlauben Sie Aktualisierungen der Dateiliste, bis Sie SteadfastPDF schließen."));
+    ok = ok && str::Eq(Tr(StrL("Product")), StrL(kAppName));
+
     // a substring of a key must not match
     ok = ok && str::Eq(GetTranslation(Str("Openx", 4)), StrL("Offnen"));
 
     Str held = GetTranslation(StrL("Change Language..."));
     AtomicPtrSet(&gCurrentCatalog, fr);
     ok = ok && str::Eq(GetTranslation(StrL("Close")), StrL("Fermer"));
+    ok = ok && str::Eq(Tr(webNotice), StrL("SumatraPDF Web est fourni par le développeur de SumatraPDF. La connexion "
+                                         "autorise les mises à jour de la liste des fichiers jusqu’à la fermeture de SteadfastPDF."));
+    ok = ok && str::Contains(germanNotice, StrL("Entwickler von SumatraPDF"));
+
     ok = ok && str::Eq(held, StrL("Sprache (Change Language)..."));
     ok = ok && !IsCurrLangRtl() && str::Eq(GetCurrentLangCode(), StrL("fr"));
     AtomicPtrSet(&gCurrentCatalog, he);
@@ -542,7 +559,15 @@ static Str BrandTr(Str s) {
 }
 
 Str Tr(Str s) {
-    return BrandTr(trans::GetTranslation(s));
+    Str translated = trans::GetTranslation(s);
+    // This text explicitly attributes a third-party service. The offline
+    // catalogue already distinguishes the provider from our reader in every
+    // language: do not rebrand the provider's name at display time.
+    if (str::Eq(s, StrL("SumatraPDF Web is provided by the SumatraPDF developer. Connecting allows file list "
+                        "updates until you close SteadfastPDF."))) {
+        return translated;
+    }
+    return BrandTr(translated);
 }
 
 // the case-folded access key of a title, 0 if it has none

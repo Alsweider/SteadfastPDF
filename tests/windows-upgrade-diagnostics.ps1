@@ -4,7 +4,10 @@ param(
     [ValidateSet("Classic", "NG")]
     [string] $Edition,
     [Parameter(Mandatory = $true)]
-    [string] $Candidate
+    [string] $Candidate,
+    [ValidateSet("0.2.0", "0.3.0", "0.6.0")]
+    [string] $Baseline = "0.3.0",
+    [string] $CandidateVersion = "0.4.0"
 )
 
 $ErrorActionPreference = "Stop"
@@ -18,25 +21,26 @@ if ((Test-Path "HKCU:\$key") -or (Test-Path "HKLM:\$key")) {
 }
 
 $Candidate = (Resolve-Path -LiteralPath $Candidate).Path
-if ((Get-Item -LiteralPath $Candidate).VersionInfo.ProductVersion -ne "0.4.0") {
+if ((Get-Item -LiteralPath $Candidate).VersionInfo.ProductVersion -ne $CandidateVersion) {
     throw "Unexpected test candidate version."
 }
 
 $root = Join-Path $env:RUNNER_TEMP ("SteadfastPDF-upgrade-" + [guid]::NewGuid().ToString("N"))
-$zip = Join-Path $root "v030.zip"
-$oldDir = Join-Path $root "v030"
+$zip = Join-Path $root "baseline.zip"
+$oldDir = Join-Path $root "baseline"
 $installedDir = Join-Path $root "installed copy"
 $wrongDir = Join-Path $root "unregistered copy"
 New-Item -ItemType Directory -Path $root, $installedDir, $wrongDir | Out-Null
 
-$expectedDigest = if ($Edition -eq "Classic") {
-    "f754983affd95dc4499ab70477d37bb91ebabb358d2f0547a63abae0d9b2ea07"
-} else {
-    "2dc803252b3dbb7948fe9913c4ac1f35a178f43ccc897e70052b975cb27eed18"
+$digests = @{
+    "0.2.0" = @{ Classic = "81a21be346c0853396f9fc9e96ce175c0a98a6ead75e188d29701ea564f210dc"; NG = "5ee99bd73dc85490875554766da857f269926339e53248901948cf9c66097d4d" }
+    "0.3.0" = @{ Classic = "f754983affd95dc4499ab70477d37bb91ebabb358d2f0547a63abae0d9b2ea07"; NG = "2dc803252b3dbb7948fe9913c4ac1f35a178f43ccc897e70052b975cb27eed18" }
+    "0.6.0" = @{ Classic = "e382753c99273310d8422aa9fc4fecca3851f8f91d24ebe6988707521b8eed03"; NG = "0b74941b8b6278054b1c66a89b77f1d13264ba967b417d7ac091d0aa5ca89b3d" }
 }
-Invoke-WebRequest -Uri "https://github.com/Alsweider/SteadfastPDF/releases/download/v0.3.0/SteadfastPDF-$Edition-64.zip" -OutFile $zip
+$expectedDigest = $digests[$Baseline][$Edition]
+Invoke-WebRequest -Uri "https://github.com/Alsweider/SteadfastPDF/releases/download/v$Baseline/SteadfastPDF-$Edition-64.zip" -OutFile $zip
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ine $expectedDigest) {
-    throw "v0.3.0 download does not match the recorded release digest."
+    throw "v$Baseline download does not match the recorded release digest."
 }
 Expand-Archive -LiteralPath $zip -DestinationPath $oldDir
 $oldExe = Join-Path $oldDir "SteadfastPDF\SteadfastPDF.exe"
@@ -145,6 +149,9 @@ function Answer-Dialog([Diagnostics.Process] $Process, [string] $Button, [string
             Write-Host "${Stage}: observed and answered the expected dialog."
             if ($DiagnosticPattern) {
                 if ($seen -notmatch $DiagnosticPattern) { throw "${Stage}: missing expected diagnostic: $seen" }
+                if ($DiagnosticPattern.Contains("pwsh") -and $seen -match "Close thumbnail helper and retry") {
+                    throw "${Stage}: offered to terminate a non-thumbnail process."
+                }
                 Write-Host "Diagnostic: $seen"
             }
             return
@@ -160,7 +167,7 @@ Assert-Exit $install 0
 Assert-InstallLocation
 $oldHash = (Get-FileHash -LiteralPath $installedExe).Hash
 if ($oldHash -ne (Get-FileHash -LiteralPath $oldExe).Hash) {
-    throw "The installed executable is not the verified v0.3.0 copy."
+    throw "The installed executable is not the verified v$Baseline copy."
 }
 $settings = Join-Path $env:LOCALAPPDATA "SteadfastPDF\SumatraPDF-settings.txt"
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $settings) | Out-Null
@@ -256,4 +263,4 @@ try {
         if (!$launch.WaitForExit(5000)) { $launch.Kill() }
     }
 }
-Write-Host "PASS: $Edition v0.3.0 was installed, cancel and wrong target were harmless, rollback preceded Retry, and the same installation upgraded and started."
+Write-Host "PASS: $Edition v$Baseline was installed, cancel and wrong target were harmless, rollback preceded Retry, and the same installation upgraded and started."

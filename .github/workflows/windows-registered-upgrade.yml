@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/windows-registered-upgrade.yml"
       - "tests/windows-registered-upgrade.ps1"
+      - "tests/windows-upgrade-diagnostics.ps1"
       - "src/shared/InstallerUtil_win.cpp"
 
 permissions:
@@ -41,4 +42,4 @@ jobs:
           EDITION: ${{ matrix.edition }}
         run: |
           $path = if ($env:EDITION -eq "Classic") { "./out/rel64/SteadfastPDF.exe" } else { "./out/win/rel/SteadfastPDF.exe" }
-          ./tests/windows-registered-upgrade.ps1 -Edition $env:EDITION -Candidate $path
+          ./tests/windows-upgrade-diagnostics.ps1 -Edition $env:EDITION -Candidate $path -Baseline "0.2.0" -CandidateVersion "0.2.1"

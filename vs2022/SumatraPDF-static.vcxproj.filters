@@ -732,6 +732,9 @@
     <ClInclude Include="..\src\shared\UpdateTemp.h">
       <Filter>src\shared</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\shared\UpgradeThumbnailPolicy.h">
+      <Filter>src\shared</Filter>
+    </ClInclude>
     <ClInclude Include="..\src\shared\Version.h">
       <Filter>src\shared</Filter>
     </ClInclude>

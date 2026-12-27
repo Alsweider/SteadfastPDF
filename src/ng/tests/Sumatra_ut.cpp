@@ -57,6 +57,7 @@ void SumatraPDFWebTest();
 void HttpTransferTest();
 void RestrictedUseConfigTest();
 void BridgeAnimationTest();
+void SteadfastPrivacyAndUpgradePolicyTest();
 void CrashReportSettingsTest();
 void ControlFrameActionTest();
 void OpenDdeCmdTest();
@@ -274,6 +275,7 @@ static void PageAspectViewTest() {
 void SumatraPDF_UnitTests() {
     RestrictedUseConfigTest();
     BridgeAnimationTest();
+    SteadfastPrivacyAndUpgradePolicyTest();
     CrashReportSettingsTest();
     ControlFrameActionTest();
     OpenDdeCmdTest();
