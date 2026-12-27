@@ -100,6 +100,8 @@ import { testit as customizeToolbar } from "./customize-toolbar.ts";
 import { testit as customStamps } from "./custom-stamps.ts";
 import { testit as addComment } from "./add-comment.ts";
 import { testit as commentHover } from "./comment-hover.ts";
+import { testit as commentHoverCitation } from "./comment-hover-citation.ts";
+import { testit as commentEditorScrollbar } from "./comment-editor-scrollbar.ts";
 import { testit as annotMarkLines } from "./annot-mark-lines.ts";
 import { testit as issue5751 } from "./issue-5751.ts";
 import { testit as issue5780 } from "./issue-5780.ts";
@@ -409,6 +411,7 @@ import { testit as issue1998 } from "./issue-1998.ts";
 import { testit as issue2199 } from "./issue-2199.ts";
 import { testit as issue3560 } from "./issue-3560.ts";
 import { testit as issue3591 } from "./issue-3591.ts";
+import { testit as issue4545 } from "./issue-4545.ts";
 import { testit as issue4576 } from "./issue-4576.ts";
 import { testit as issue5850 } from "./issue-5850.ts";
 
@@ -560,6 +563,7 @@ import { testit as menuRebuildBurst } from "./menu-rebuild-burst.ts";
 import { testit as commandPaletteRowsBuilt } from "./command-palette-rows-built.ts";
 import { testit as tabWidthMeasure } from "./tab-width-measure.ts";
 import { testit as tocLayoutCache } from "./toc-layout-cache.ts";
+import { testit as tocFilterCache } from "./toc-filter-cache.ts";
 import { testit as tabTooltipSize } from "./tab-tooltip-size.ts";
 import { testit as endSessionSaves } from "./end-session-saves.ts";
 import { testit as settingsBackupRecovery } from "./settings-backup-recovery.ts";
@@ -1244,6 +1248,8 @@ export const tests: NamedTest[] = orderForReuse([
   ["custom-stamps", customStamps],
   ["add-comment", addComment],
   ["comment-hover", commentHover],
+  ["comment-hover-citation", commentHoverCitation],
+  ["comment-editor-scrollbar", commentEditorScrollbar],
   ["annot-mark-lines", annotMarkLines],
   ["issue-3731", issue3731],
   ["issue-5751", issue5751],
@@ -1299,6 +1305,7 @@ export const tests: NamedTest[] = orderForReuse([
   parallelTest("issue-906"),
   ["issue-3560", issue3560],
   ["issue-3591", issue3591],
+  ["issue-4545", issue4545],
   ["issue-4576", issue4576],
   ["issue-5850", issue5850],
   ["issue-6028", issue6028],
@@ -1356,6 +1363,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["command-palette-rows-built", commandPaletteRowsBuilt],
   ["tab-width-measure", tabWidthMeasure],
   ["toc-layout-cache", tocLayoutCache],
+  ["toc-filter-cache", tocFilterCache],
   ["tab-tooltip-size", tabTooltipSize],
   ["end-session-saves", endSessionSaves],
   ["settings-backup-recovery", settingsBackupRecovery],

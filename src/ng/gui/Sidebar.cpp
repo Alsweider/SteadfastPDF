@@ -1332,6 +1332,25 @@ static TempStr TocProbeRows(MainWindow* win, TocItem* root) {
 
 // count / select / expand the bookmarks the native tree drives with TVM_*
 TempStr SidebarTestToc(MainWindow* win, Str op, int arg) {
+    // Expose the cache before the next layout, without dereferencing any row.
+    // The filter must retire the old rows synchronously when it frees the tree.
+    if (str::Eq(op, StrL("cached-toc-rows"))) {
+        SidebarUI* ui = win ? win->sidebar : nullptr;
+        return ui ? fmt("cached=%d", len(ui->tocRows)) : StrL("ERR no-sidebar");
+    }
+    if (str::StartsWith(op, StrL("filter-cache:"))) {
+        SidebarUI* ui = win ? win->sidebar : nullptr;
+        if (!ui || !ui->tocFilter || !CurrentTocTree(win)) {
+            return StrL("ERR no-toc-filter");
+        }
+        int before = len(ui->tocRows);
+        Str filter(op.s + 13, len(op) - 13);
+        SidebarSetTocFilterText(win, filter);
+        TocFilterChanged(win);
+        return fmt("before=%d cached=%d next=%d sel=%d reveal=%d menu=%d", before, len(ui->tocRows),
+                   len(ui->tocRowsNext), (int)(ui->tocSel != nullptr), (int)(ui->tocReveal != nullptr),
+                   (int)(ui->tocMenuFor != nullptr));
+    }
     // the bookmarks tree has no window of its own; tests focus it from here
     if (str::Eq(op, StrL("focus"))) {
         SidebarFocusPanel(win, SidebarSlot::Top);
