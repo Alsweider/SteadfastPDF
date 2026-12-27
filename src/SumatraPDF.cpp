@@ -5202,6 +5202,21 @@ void UpdateFixedPageScrollbarsVisibility() {
     RerenderFixedPage();
 }
 
+static bool ConfirmSettingsSaveBeforeExit(HWND owner, bool restoreRecovery = false) {
+    static bool prompting = false;
+    if (prompting) return false;
+    if (SaveSettingsForExit()) return true;
+    prompting = true;
+    defer { prompting = false; };
+    if (restoreRecovery) {
+        MsgBox(owner, fmt(Tr("Couldn't save '%s'").s, GetSettingsPathTemp()),
+               Tr("Settings recovery"), MB_OK | MB_ICONWARNING);
+        return false;
+    }
+    return MsgBox(owner, SettingsSaveExitPromptText(), Tr("Exit Application"),
+                  MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) == IDYES;
+}
+
 static void OnMenuExit(bool restoreRecovery = false, FILETIME expectedRecovery = {}) {
     if (gPluginMode) {
         return;
@@ -5228,8 +5243,11 @@ static void OnMenuExit(bool restoreRecovery = false, FILETIME expectedRecovery =
     // CloseWindow() must not save the session state every time
     // (or we will end up with just the last window)
     MarkAllDocumentsClosed();
-    ScheduleSaveSettings();
-    FlushScheduledSaveSettings();
+    HWND owner = len(gWindows) > 0 ? gWindows[0]->hwndFrame : nullptr;
+    if (!ConfirmSettingsSaveBeforeExit(owner, restoreRecovery)) {
+        ScheduleSaveSettings();
+        return;
+    }
     gDontSaveSettings = true;
     gAppQuitting = true;
 
@@ -6117,7 +6135,8 @@ void CloseWindow(MainWindow* win, bool quitIfLast, bool forceClose) {
     // Stop eventual TTS reading
     StopReadAloudIfSourceWindow(win);
     bool lastWindow = (1 == len(gWindows));
-    if (lastWindow && quitIfLast) {
+    bool interactiveExit = lastWindow && quitIfLast && !forceClose && !gPluginMode && !gDontSaveSettings;
+    if (lastWindow && quitIfLast && !interactiveExit) {
         gAppQuitting = true;
     }
     // if not the last window, save after the window is removed from gWindows
@@ -6134,7 +6153,20 @@ void CloseWindow(MainWindow* win, bool quitIfLast, bool forceClose) {
     // Persist before ShowWindow(SW_HIDE): hiding can pump WM_DESTROY and
     // return with win already freed, which skipped this save and dropped
     // ScheduleSaveSettings posts (home-page history / view mode).
-    if (lastWindow) {
+    if (interactiveExit) {
+        bool confirmed = ConfirmSettingsSaveBeforeExit(win->hwndFrame);
+        if (!IsMainWindowValid(win)) return;
+        if (!confirmed) {
+            win->isBeingClosed = false;
+            for (auto& tab : win->Tabs()) {
+                tab->askedToSaveAnnotations = false;
+                if (tab->AsFixed()) tab->AsFixed()->pauseRendering = false;
+            }
+            ScheduleSaveSettings();
+            return;
+        }
+        gAppQuitting = true;
+    } else if (lastWindow) {
         ScheduleSaveSettings();
         FlushScheduledSaveSettings();
     }

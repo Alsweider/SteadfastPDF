@@ -4741,6 +4741,15 @@ void CloseWindow(MainWindow* win, bool quitIfLast) {
     if (!win || win->isBeingClosed) {
         return;
     }
+#if !OS_WASM
+    // Route the final interactive window close through the regular Exit
+    // continuation so it can ask before discarding an unsaved session.
+    // OS shutdown and the already confirmed Exit bypass this path.
+    if (quitIfLast && len(gWindows) == 1 && !gDontSaveSettings && !gAppQuitting && !gPluginMode) {
+        OnMenuExit();
+        return;
+    }
+#endif
     win->isClosePending = false;
     win->isBeingClosed = true;
     logf("CloseWindow: 0x%p, %d windows open\n", win, len(gWindows));
@@ -4814,16 +4823,38 @@ struct PendingExit {
     FILETIME expectedRecovery{};
 };
 
-static void FinishExit(PendingExit* p) {
-    defer {
-        delete p;
-    };
+static void FinishExit(PendingExit* p, bool allowUnsavedSettings = false);
+
+static void SettingsSaveExitAnswer(PendingExit* p, int result) {
+    if (result == MbRetYes) {
+        FinishExit(p, true);
+        return;
+    }
+    ResetSavePrompts(p->tabs);
+    gExitPending = false;
+    delete p;
+    ScheduleSaveSettings();
+}
+
+static void FinishExit(PendingExit* p, bool allowUnsavedSettings) {
     // we want to preserve the session state of all windows, so we save it now:
     // since we are closing the windows one by one, CloseWindow() must not save
     // the session state every time (or we end up with just the last window)
     MarkAllDocumentsClosed();
-    ScheduleSaveSettings();
-    FlushScheduledSaveSettings();
+    if (!allowUnsavedSettings && !SaveSettingsForExit()) {
+        MainWindow* owner = len(gWindows) > 0 ? gWindows[0] : nullptr;
+        if (p->action == ExitAction::Quit && owner) {
+            MsgBox(owner, SettingsSaveExitPromptText(), Tr("Exit Application"), MbYesNo | MbIconWarning,
+                   MkFunc1(SettingsSaveExitAnswer, p));
+        } else {
+            ResetSavePrompts(p->tabs);
+            gExitPending = false;
+            delete p;
+            if (owner) MessageBoxWarning(owner, fmt(Tr("Couldn't save '%s'").s, GetSettingsPathTemp()));
+        }
+        return;
+    }
+    defer { delete p; };
 #if OS_WIN
     if (p->action == ExitAction::InstallPortable && !LaunchPortableInstaller()) {
         ResetSavePrompts(p->tabs);
