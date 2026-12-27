@@ -5,7 +5,7 @@
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { ControlClient, HomeSelection } from "./control.ts";
+import { ControlCommand, type ControlClient, type HomeSelection } from "./control.ts";
 import { IS_MAC } from "./host.ts";
 import { ROOT, runStandalone, tmpPath, USE_NG } from "./util.ts";
 import { captureWindowDCRegionPixels, captureWindowPixels, postMessage, sleep } from "./winapi.ts";
@@ -42,6 +42,14 @@ function assertOrdinaryTip(home: HomeSelection) {
   }
 }
 
+async function checkTipPrivacy(client: ControlClient) {
+  const result = await client.request(ControlCommand.TestHomeSelection, ["tip-privacy"]);
+  if (result[0] !== 0 || !String(result[1]).startsWith("PASS:")) {
+    throw new Error(`home-tip-double-click: privacy probe failed: ${result}`);
+  }
+  console.log(result[1]);
+}
+
 export async function testit(): Promise<void> {
   const dir = tmpPath("home-tip-double-click");
   rmSync(dir, { recursive: true, force: true });
@@ -54,6 +62,7 @@ export async function testit(): Promise<void> {
   try {
     const before = await waitHome(client);
     assertOrdinaryTip(before);
+    await checkTipPrivacy(client);
     const canvas = findCanvas(frame);
     // the band's left edge, away from the tip text and its links
     const [x, y, dx, dy] = before.tipRect as [number, number, number, number];
@@ -117,6 +126,25 @@ export async function testit(): Promise<void> {
   } finally {
     client.close();
     await killAndWait(proc);
+  }
+
+  // With both features enabled in preferences, offline policy still hides
+  // both tips. Use a second isolated profile rather than changing the process
+  // policy while a reader is running.
+  const offlineDir = tmpPath("home-tip-offline");
+  rmSync(offlineDir, { recursive: true, force: true });
+  mkdirSync(offlineDir, { recursive: true });
+  writeFileSync(join(offlineDir, "SumatraPDF-settings.txt"),
+    "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\nShowTips = true\nOfflineMode = true\nEnableAI = true\nEnableOnlineTranslation = true\n");
+  const offline = await launchControlled(["-appdata", offlineDir]);
+  try {
+    assertOrdinaryTip(await waitHome(offline.client));
+    const policies = await offline.client.request(ControlCommand.TestGetPolicies);
+    if (!String(policies[1]).includes("offline=1")) throw new Error("offline tip fixture is not offline");
+    await checkTipPrivacy(offline.client);
+  } finally {
+    offline.client.close();
+    await killAndWait(offline.proc);
   }
 }
 

@@ -6,8 +6,38 @@ extern StrVec gTipLines;
 extern bool gTipsParsed;
 extern int gSelectedTipIdx;
 void CollectTipsFromString(Str src, StrVec* out);
-bool HomeTipAllowed(Str line, bool ai, bool translation);
-int ChooseHomeTipIndex(StrVec& lines, bool ai, bool translation, int previous);
+// Match the untranslated help targets, not the displayed (translated) text.
+inline bool HomeTipAllowed(Str line, bool ai, bool translation) {
+    if (str::Contains(line, StrL("(Help/AI-Chat-with-document)"))) {
+        return ai;
+    }
+    if (str::Contains(line, StrL("(Help/Customize-search-translation-services#search-or-translate-the-selection)"))) {
+        return translation;
+    }
+    return true;
+}
+
+// Keep the catalogue indices stable. Choose uniformly among eligible tips
+// other than the previous one, and keep it only if it is the sole candidate.
+inline int ChooseHomeTipIndex(StrVec& lines, bool ai, bool translation, int previous) {
+    int selected = -1;
+    int count = 0;
+    for (int i = 0; i < len(lines); i++) {
+        if (i == previous || !HomeTipAllowed(lines[i], ai, translation)) {
+            continue;
+        }
+        if (rand() % ++count == 0) {
+            selected = i;
+        }
+    }
+    if (selected < 0 && previous >= 0 && previous < len(lines) && HomeTipAllowed(lines[previous], ai, translation)) {
+        return previous;
+    }
+    return selected;
+}
+
+// An application-level regression probe, invoked only by the test control client.
+Str HomeTipPrivacyProbe();
 Str SelectedTipLine();
 void EnsureTipsParsed();
 TempStr GetAppVersionTemp();

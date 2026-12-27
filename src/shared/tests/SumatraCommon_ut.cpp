@@ -64,31 +64,27 @@ TempStr ForwardSearchFailTextTemp(int ret, Str fileName, int line, int page);
 // App-level unit tests that run in both orig and ng. Each app's Sumatra_ut.cpp
 // calls them from its driver.
 
+// The policy and random selection are independent of the UI, so linked
+// component tests on every platform exercise them with deterministic fixtures.
 static void HomeTipPrivacyTest() {
     StrVec catalogue;
-    CollectTipsFromString(sumatraTips, &catalogue);
-    int ai = -1, translation = -1, ordinary = -1;
-    int optInCount = 0;
-    for (int i = 0; i < len(catalogue); i++) {
-        Str line = catalogue[i];
-        if (str::Contains(line, StrL("(Help/AI-Chat-with-document)"))) {
-            ai = i;
-        } else if (str::Contains(
-                       line, StrL("(Help/Customize-search-translation-services#search-or-translate-the-selection)"))) {
-            translation = i;
-        } else {
-            ordinary = i;
-        }
-        optInCount += !HomeTipAllowed(line, false, false);
-        utassert(HomeTipAllowed(line, true, true));
-    }
-    utassert(ai >= 0 && translation >= 0 && ordinary >= 0 && optInCount == 2);
-    if (ai < 0 || translation < 0 || ordinary < 0) return;
+    catalogue.Append(StrL("AI (Help/AI-Chat-with-document)"));
+    catalogue.Append(StrL("Translation (Help/Customize-search-translation-services#search-or-translate-the-selection)"));
+    catalogue.Append(StrL("Ordinary reading tip"));
+    constexpr int ai = 0, translation = 1, ordinary = 2;
+    utassert(!HomeTipAllowed(catalogue[ai], false, false));
     utassert(!HomeTipAllowed(catalogue[ai], false, true));
     utassert(HomeTipAllowed(catalogue[ai], true, false));
+    utassert(HomeTipAllowed(catalogue[ai], true, true));
+    utassert(!HomeTipAllowed(catalogue[translation], false, false));
     utassert(!HomeTipAllowed(catalogue[translation], true, false));
     utassert(HomeTipAllowed(catalogue[translation], false, true));
-    utassert(HomeTipAllowed(catalogue[ordinary], false, false));
+    utassert(HomeTipAllowed(catalogue[translation], true, true));
+    for (bool aiAllowed : {false, true}) {
+        for (bool translationAllowed : {false, true}) {
+            utassert(HomeTipAllowed(catalogue[ordinary], aiAllowed, translationAllowed));
+        }
+    }
 
     // Single eligible alternatives make these checks deterministic, including
     // opt-out while an optional tip was selected and a catalogue with no tips.
@@ -106,39 +102,6 @@ static void HomeTipPrivacyTest() {
     utassert(ChooseHomeTipIndex(lines, false, false, 1) == 2);
     utassert(ChooseHomeTipIndex(lines, true, false, 2) == 0);
     utassert(ChooseHomeTipIndex(lines, false, true, 2) == 1);
-
-    // Check the actual shared start-page selection with effective offline
-    // policy, not just the classification used by the random picker.
-    bool wasParsed = gTipsParsed;
-    int previous = gSelectedTipIdx;
-    bool wasOffline = ProcessOfflineMode();
-    SetProcessOfflineMode(true);
-    EnsureTipsParsed();
-    for (int i : {ai, translation}) {
-        gSelectedTipIdx = i;
-        EnsureTipsParsed();
-        utassert(gSelectedTipIdx >= 0 && gSelectedTipIdx < len(gTipLines) &&
-                 HomeTipAllowed(gTipLines[gSelectedTipIdx], false, false));
-    }
-    // Old update feeds and the current GitHub release response must not
-    // inject text into the local catalogue of tips.
-    UpdateInfo* legacy = ParseUpdateInfo(StrL("[SumatraPDF]\nLatest: 3.7\n[Promo]\nText: remote-advertisement\n"));
-    utassert(legacy != nullptr);
-    delete legacy;
-    UpdateInfo* release = ParseGitHubReleaseInfo(StrL(
-        R"([{"tag_name":"v0.6.2","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.6.2","draft":false,"prerelease":false,"body":"remote-advertisement","promo":"remote-advertisement","assets":[]}])"));
-    utassert(release != nullptr);
-    delete release;
-    utassert(len(gTipLines) == len(catalogue));
-    for (int i = 0; i < len(gTipLines) && i < len(catalogue); i++) {
-        utassert(str::Eq(gTipLines[i], catalogue[i]));
-    }
-    SetProcessOfflineMode(wasOffline);
-    if (!wasParsed) {
-        gTipLines.Reset();
-        gTipsParsed = false;
-    }
-    gSelectedTipIdx = previous;
 }
 
 void SteadfastPrivacyAndUpgradePolicyTest() {

@@ -37,6 +37,8 @@
 #include "SumatraPDFCommon.h"
 #include "HomePage.h"
 #include "HomePageCommon.h"
+#include "UpdateCheck.h"
+#include "UpdateCheckCommon.h"
 
 #include "SumatraLog.h"
 
@@ -216,36 +218,6 @@ void CollectTipsFromString(Str src, StrVec* out) {
     }
 }
 
-// Match the untranslated help targets, not the displayed (translated) text.
-bool HomeTipAllowed(Str line, bool ai, bool translation) {
-    if (str::Contains(line, StrL("(Help/AI-Chat-with-document)"))) {
-        return ai;
-    }
-    if (str::Contains(line, StrL("(Help/Customize-search-translation-services#search-or-translate-the-selection)"))) {
-        return translation;
-    }
-    return true;
-}
-
-// Keep the catalogue indices stable. Choose uniformly among eligible tips
-// other than the previous one, and keep it only if it is the sole candidate.
-int ChooseHomeTipIndex(StrVec& lines, bool ai, bool translation, int previous) {
-    int selected = -1;
-    int count = 0;
-    for (int i = 0; i < len(lines); i++) {
-        if (i == previous || !HomeTipAllowed(lines[i], ai, translation)) {
-            continue;
-        }
-        if (rand() % ++count == 0) {
-            selected = i;
-        }
-    }
-    if (selected < 0 && previous >= 0 && previous < len(lines) && HomeTipAllowed(lines[previous], ai, translation)) {
-        return previous;
-    }
-    return selected;
-}
-
 static bool HomeTipAIAllowed() {
     return OptionalFeatureCommandAllowed(CmdToggleAIChat);
 }
@@ -271,6 +243,66 @@ void PickAnotherRandomTip() {
     EnsureTipsParsed();
     gSelectedTipIdx =
         ChooseHomeTipIndex(gTipLines, HomeTipAIAllowed(), HomeTipTranslationAllowed(), gSelectedTipIdx);
+}
+
+// Exercise the real catalogue and update parsers in the running reader.
+// The console-only NG test utility does not link these UI modules.
+Str HomeTipPrivacyProbe() {
+    if (!gSettings || !gSettings->showTips || HomeTipAIAllowed() || HomeTipTranslationAllowed()) {
+        return StrL("Expected a disposable profile with tips enabled and optional features denied");
+    }
+    EnsureTipsParsed();
+    StrVec catalogue;
+    CollectTipsFromString(sumatraTips, &catalogue);
+    int previous = gSelectedTipIdx;
+    defer { gSelectedTipIdx = previous; };
+    int ai = -1, translation = -1, ordinary = 0, optional = 0;
+    for (int i = 0; i < len(catalogue); i++) {
+        Str line = catalogue[i];
+        if (str::Contains(line, StrL("(Help/AI-Chat-with-document)"))) {
+            ai = i;
+        } else if (str::Contains(
+                       line, StrL("(Help/Customize-search-translation-services#search-or-translate-the-selection)"))) {
+            translation = i;
+        } else {
+            ordinary++;
+        }
+        bool knownOptional = i == ai || i == translation;
+        optional += knownOptional;
+        if (HomeTipAllowed(line, false, false) == knownOptional || !HomeTipAllowed(line, true, true) ||
+            HomeTipAllowed(line, true, false) != (i == ai || !knownOptional) ||
+            HomeTipAllowed(line, false, true) != (i == translation || !knownOptional)) {
+            return StrL("Unexpected tip eligibility");
+        }
+    }
+    if (ai < 0 || translation < 0 || ordinary == 0 || optional != 2) {
+        return StrL("Missing expected catalogue entries");
+    }
+    // Force each previously selected optional tip, then run the very same
+    // selection path used when rendering the start page.
+    for (int i : {ai, translation}) {
+        gSelectedTipIdx = i;
+        if (len(SelectedTipLine()) == 0 || gSelectedTipIdx < 0 || gSelectedTipIdx >= len(gTipLines) ||
+            !HomeTipAllowed(gTipLines[gSelectedTipIdx], false, false)) {
+            return StrL("An unavailable tip survived reselection");
+        }
+    }
+    // Both update formats ignore promotional text. No request is sent.
+    UpdateInfo* legacy = ParseUpdateInfo(StrL("[SumatraPDF]\nLatest: 3.7\n[Promo]\nText: remote-advertisement\n"));
+    UpdateInfo* release = ParseGitHubReleaseInfo(StrL(
+        R"([{"tag_name":"v0.6.2","html_url":"https://github.com/Alsweider/SteadfastPDF/releases/tag/v0.6.2","draft":false,"prerelease":false,"body":"remote-advertisement","promo":"remote-advertisement","assets":[]}])"));
+    bool parsed = legacy && release;
+    delete legacy;
+    delete release;
+    if (!parsed || len(gTipLines) != len(catalogue)) {
+        return StrL("The update response was invalid or changed the tip catalogue");
+    }
+    for (int i = 0; i < len(catalogue); i++) {
+        if (!str::Eq(gTipLines[i], catalogue[i])) {
+            return StrL("The update response changed a local tip");
+        }
+    }
+    return {};
 }
 
 // how many digits of the commit the About box shows
