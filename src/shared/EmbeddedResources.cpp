@@ -518,7 +518,6 @@ static void LoadFontFromCacheOrNet(Str name, EmbeddedFont* f) {
     }
     logf("font '%s': using cached font\n", name);
 #else
-    Str data = ReadKeptFont(path);
     if (len(data) > 0 && !FontMatchesFileName(Str(file), data)) {
         logf("font '%s': cached file is damaged, downloading again\n", name);
         str::Free(data);
