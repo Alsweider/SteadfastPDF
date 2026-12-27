@@ -328,6 +328,8 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/build.ts -rel
+      - name: Verify thumbnails release the installed executable
+        run: bun tests/thumbnail-exe-lock.ts
       - name: Test Classic issue report destination and privacy
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
