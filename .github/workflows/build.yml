@@ -81,6 +81,14 @@ jobs:
           if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
           bun tests/next-file-at-end.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-4662.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6522.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6144.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/wheel-while-closing.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-1324.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6722.ts -ng --no-build
@@ -343,6 +351,16 @@ jobs:
         run: |
           if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
           bun tests/next-file-at-end.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-4662.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6522.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6144.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/wheel-while-closing.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-5865.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-1324.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
