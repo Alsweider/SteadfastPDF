@@ -102,6 +102,9 @@ jobs:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-build.ts -rel SumatraPDF
 
+      - name: Verify the NG GPUI HTTP client on loopback
+        run: bun tests/gpui-http.ts
+
       - name: Package and verify macOS application
         shell: bash
         run: |

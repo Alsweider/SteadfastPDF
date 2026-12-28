@@ -67,6 +67,8 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-build.ts -rel SumatraPDF
+      - name: Verify the NG GPUI HTTP client on loopback
+        run: bun tests/gpui-http.ts
       - name: Run ng unit tests
         run: bun tests/ad-hoc-http-transfer.ts --release
       - name: Test NG issue report destination and privacy
@@ -283,6 +285,8 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-tar.ts -clean
+      - name: Verify the NG GPUI HTTP client on loopback
+        run: bun tests/gpui-http.ts --static
       - name: Verify Linux package
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}

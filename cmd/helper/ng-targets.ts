@@ -1364,6 +1364,17 @@ export const targets: Target[] = [
     exceptions: true,
   },
   {
+    name: "test_gpui_http",
+    kind: "console",
+    sources: ["src/ng/tools/test_gpui_http.cpp"],
+    includes: ["ext/gpui"],
+    deps: ["gpui"],
+    platforms: ["win", "linux", "mac"],
+    winLibs: gpuiWinLibs,
+    strict: true,
+    exceptions: false,
+  },
+  {
     name: "test_util",
     kind: "console",
     sources: [
