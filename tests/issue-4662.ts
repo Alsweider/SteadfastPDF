@@ -6,16 +6,27 @@
 //
 // Run: bun tests/issue-4662.ts [--no-build]
 
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand, withControlledSumatra } from "./control.ts";
 import { getScrollInfo, sendMessage, sleep } from "./winapi.ts";
 import { findCanvas, sendCommandSync, waitForFrame } from "./win-automation.ts";
-import { cmdId, EXE, ROOT, runStandalone, tmpPath } from "./util.ts";
+import { cmdId, EXE, ROOT, runStandalone, tmpPath, USE_NG } from "./util.ts";
 
 const PDF = join(ROOT, "ext", "a-zlib", "zlib.3.pdf");
 const WM_VSCROLL = 0x0115;
 const SB_TOP = 6;
+
+function cpuTime(pid: number): number {
+  const cmd = `(Get-Process -Id ${pid}).CPU.ToString([Globalization.CultureInfo]::InvariantCulture)`;
+  const r = spawnSync("powershell", ["-NoProfile", "-Command", cmd], { encoding: "utf8" });
+  const val = Number(r.stdout?.trim());
+  if (r.status !== 0 || !r.stdout?.trim() || !Number.isFinite(val)) {
+    throw new Error(`issue-4662: could not read process CPU time: ${r.stderr}`);
+  }
+  return val;
+}
 
 export async function testit(): Promise<void> {
   // SmoothScroll is what this test is about, so don't inherit whoever's
@@ -107,13 +118,32 @@ CheckForUpdates = false
       await client.waitForRenderIdle();
       const afterBurst = getScrollInfo(canvas).pos;
       const burst = afterBurst - afterOne;
+      if (USE_NG) {
+        // A timer-only implementation would pass the position checks. Verify
+        // the GPUI frame callback was actually exercised, even on a runner
+        // where the display clock uses its timer fallback.
+        const log = readFileSync(join(dir, "sumatra-log.txt"), "utf8");
+        if (!log.includes("SmoothScroll: GPUI frame delivered")) {
+          throw new Error("issue-4662: NG did not receive a GPUI scroll frame");
+        }
+        console.log("PASS: NG GPUI smooth-scroll frame delivered");
+      }
       if (burst !== 8 * line) {
         throw new Error(
           `issue-4662: 8 key-repeat arrows should accumulate 8*${line}=${8 * line}px, got ${burst} (pos ${afterOne} -> ${afterBurst})`,
         );
       }
+      if (USE_NG) {
+        const beforeIdle = cpuTime(proc.pid!);
+        await sleep(2000);
+        const idleCpu = cpuTime(proc.pid!) - beforeIdle;
+        if (idleCpu > 0.5) {
+          throw new Error(`issue-4662: NG used ${idleCpu.toFixed(2)}s CPU during 2s idle after scrolling`);
+        }
+        console.log(`PASS: NG idle after smooth scrolling: ${idleCpu.toFixed(3)}s CPU over 2s`);
+      }
     },
-    ["-appdata", dir, PDF],
+    ["-appdata", dir, ...(USE_NG ? ["-log"] : []), PDF],
   );
 }
 

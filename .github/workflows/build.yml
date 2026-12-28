@@ -67,6 +67,8 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-build.ts -rel SumatraPDF
+      - name: Verify the NG GPUI HTTP client on loopback
+        run: bun tests/gpui-http.ts
       - name: Run ng unit tests
         run: bun tests/ad-hoc-http-transfer.ts --release
       - name: Test NG issue report destination and privacy
@@ -226,7 +228,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config git unzip curl ca-certificates xz-utils binutils file \
-            libx11-dev libxi-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libglib2.0-dev \
+            libx11-dev libxi-dev libxrandr-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libglib2.0-dev \
             libfontconfig1-dev libssl-dev libcurl4-openssl-dev \
             libsecret-1-0 gnome-keyring dbus-daemon libglib2.0-bin
       - name: Install command dependencies
@@ -283,6 +285,8 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-tar.ts -clean
+      - name: Verify the NG GPUI HTTP client on loopback
+        run: bun tests/gpui-http.ts --static
       - name: Verify Linux package
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
