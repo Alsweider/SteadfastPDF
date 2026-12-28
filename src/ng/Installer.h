@@ -100,6 +100,8 @@ enum class InstallRegResult {
 };
 // for tests: when not ERROR_SUCCESS, transacted registry functions fail with it
 extern LSTATUS gTestRegTransactionError;
+// When set, inject the error only for this key and its descendants.
+extern Str gTestRegTransactionErrorKey;
 InstallRegResult InstallRegistryInfo(HKEY root, Str installDir, DesktopShortcut shortcut);
 bool CanWriteInstallRegistry(HKEY root);
 Str InstallRegError(InstallRegResult result);
