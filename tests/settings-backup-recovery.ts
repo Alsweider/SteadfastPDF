@@ -16,16 +16,61 @@ const base = "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\n
 const goodInput = base + "CreateSettingsBackup = true\nNoteForTest = example [a]\n";
 const damagedInput = base + "CreateSettingsBackup = true\nFileStates [\n  [\n    FilePath = truncated.pdf\n";
 
-async function openAndSave(dir: string, pdf: string) {
-  const { proc, client, frame } = await launchControlled(["-appdata", dir, pdf], { saveSettings: true });
+async function openAndSave(dir: string, pdf: string, recoveryBlocked = false) {
+  const log = join(dir, "reader.log");
+  const { proc, client, frame } = await launchControlled(["-appdata", dir, "-log-to-file", log, pdf], { saveSettings: true });
   try {
     await client.waitForRenderIdle();
+    const start = existsSync(log) ? readFileSync(log, "utf8").length : 0;
     sendCommand(frame, cmdId("CmdExit"));
-    assert(await waitForExit(proc), "Reader did not exit after saving settings");
+    if (recoveryBlocked) {
+      // The deliberately obstructed recovery copy prevents saving. Exit
+      // now requires explicit consent; it must not discard the old backup.
+      await answerSettingsExitConfirmation({ proc, frame }, log, start, true);
+    }
+    assert(await waitForExit(proc), `Reader did not exit after saving settings (${dir})`);
     assert.equal(proc.exitCode, 0);
   } finally {
     client.close();
     await killAndWait(proc);
+  }
+}
+
+// Confirm the actual dialog, not a bypass of the interactive save policy.
+async function answerSettingsExitConfirmation(
+  app: { proc: Bun.Subprocess; frame: number }, log: string, start: number, yes: boolean,
+) {
+  const answer = yes ? "Yes" : "No";
+  if (USE_NG) {
+    const currentLog = () => readFileSync(log, "utf8").slice(start);
+    await pollUntil(currentLog, text => text.includes("MsgBox: 'Exit Application'") && text.includes("Couldn't save"),
+      { timeoutMs: 8000, error: "no NG settings-save exit confirmation" });
+    assert.equal(app.proc.exitCode, null, "exit must wait for the user's answer");
+    await sleep(350);
+    await pressKey(app.frame, yes ? 0x59 : 0x4e);
+    await pollUntil(currentLog, text => text.includes("MsgBox: result " + (yes ? 6 : 7)),
+      { timeoutMs: 8000, error: "exit confirmation did not record " + answer });
+  } else {
+    const pid = app.proc.pid!;
+    const answerButton = () => {
+      let found = 0;
+      enumWindows(hwnd => {
+        if (getWindowPid(hwnd) !== pid || !isWindowVisible(hwnd) || getWindowText(hwnd) !== "Exit Application") return true;
+        enumChildWindows(hwnd, child => {
+          if (getClassName(child) === "Button" && getWindowTextFull(child).replaceAll("&", "").trim() === answer) {
+            found = child;
+            return false;
+          }
+          return true;
+        });
+        return !found;
+      });
+      return found;
+    };
+    const button = await pollUntil(answerButton, h => h !== 0, { timeoutMs: 8000, error: "no Classic settings-save exit confirmation" });
+    assert.equal(app.proc.exitCode, null, "exit must wait for the user's answer");
+    postMessage(button, 0x00f5, 0, 0);
+    await pollUntil(answerButton, h => h === 0, { timeoutMs: 8000, error: "exit confirmation did not close" });
   }
 }
 
@@ -91,35 +136,7 @@ async function testContendedSave(pdf: string, lastGood: Buffer) {
     }, fn => !!fn, { timeoutMs: 3000, error: "reader did not release its write lock" }) as () => void;
     const start = existsSync(log) ? readFileSync(log, "utf8").length : 0;
     sendCommand(app.frame, cmdId("CmdExit"));
-    if (USE_NG) {
-      const currentLog = () => readFileSync(log, "utf8").slice(start);
-      await pollUntil(currentLog, text => text.includes("MsgBox: 'Exit Application'") && text.includes("Couldn't save"),
-        { timeoutMs: 8000, error: "no NG settings-save exit confirmation" });
-      await sleep(350);
-      await pressKey(app.frame, 0x4e); // explicitly answer No
-      await pollUntil(currentLog, text => text.includes("MsgBox: result 7"),
-        { timeoutMs: 8000, error: "exit confirmation did not record No" });
-    } else {
-      const pid = app.proc.pid!;
-      const noButton = () => {
-        let found = 0;
-        enumWindows(hwnd => {
-          if (getWindowPid(hwnd) !== pid || !isWindowVisible(hwnd) || getWindowText(hwnd) !== "Exit Application") return true;
-          enumChildWindows(hwnd, child => {
-            if (getClassName(child) === "Button" && getWindowTextFull(child).replaceAll("&", "").trim() === "No") {
-              found = child;
-              return false;
-            }
-            return true;
-          });
-          return !found;
-        });
-        return found;
-      };
-      const no = await pollUntil(noButton, h => h !== 0, { timeoutMs: 8000, error: "no Classic settings-save exit confirmation" });
-      postMessage(no, 0x00f5, 0, 0); // BM_CLICK
-      await pollUntil(noButton, h => h === 0, { timeoutMs: 8000, error: "exit confirmation did not close" });
-    }
+    await answerSettingsExitConfirmation(app, log, start, false);
     assert.equal(app.proc.exitCode, null, "rejecting exit must keep the reader open");
     release();
     sendCommand(app.frame, cmdId("CmdExit"));
@@ -304,10 +321,11 @@ export async function testit(): Promise<void> {
   unlinkSync(blockedSettings);
   writeFileSync(blockedSettings + ".bak", offlineBackup);
   writeFileSync(blockedSettings + ".bak.recovery", damagedInput);
-  await openAndSave(blockedDir, pdfA);
+  await openAndSave(blockedDir, pdfA, true);
   assert(!existsSync(blockedSettings), "Failed protection must not create a replacement primary");
   assert.deepEqual(readFileSync(blockedSettings + ".bak"), offlineBackup);
   assert.deepEqual(readFileSync(blockedSettings + ".bak.recovery"), Buffer.from(damagedInput));
+  console.log("PASS: obstructed recovery requires explicit exit consent and preserves both backups");
 
   await testContendedSave(pdfA, offlineBackup);
   await testTransientPrimaryAccess(pdfA);
