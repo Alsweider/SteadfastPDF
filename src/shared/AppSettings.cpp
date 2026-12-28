@@ -1604,7 +1604,7 @@ static bool SaveSettings(bool force, int lockWaitMs) {
                 // if the old backup could not be protected. A restart
                 // would otherwise lose the in-memory protection flag.
                 if (brokenSource && file::Exists(backupPath)) {
-                    ReportSettingsWriteFailure(path);
+                    RetryOrReportSettingsWriteFailure(path);
                     return false;
                 }
             }
@@ -1695,12 +1695,28 @@ void FlushScheduledSaveSettings() {
 // another writer. The caller asks whether to quit without saving when
 // coordination or temporary filesystem access fails.
 bool SaveSettingsForExit() {
-    bool saved = SaveSettings(false, 500);
 #if OS_WASM
-    (void)saved;
+    SaveSettings(false);
     return true;
 #else
-    return saved || !gSaveRetryNeeded;
+    // Share one wait budget between the writer lock and transient primary
+    // file access failures. An editor or scanner may release the file
+    // moments after the first failed attempt. Never bypass coordination.
+    constexpr int waitMs = 500;
+    u64 start = GetTickCount64();
+    int remaining = waitMs;
+    for (;;) {
+        bool saved = SaveSettings(false, remaining);
+        if (saved || !gSaveRetryNeeded) return true;
+        u64 elapsed = GetTickCount64() - start;
+        if (elapsed >= waitMs) break;
+        SleepInMs(std::min(25, waitMs - (int)elapsed));
+        elapsed = GetTickCount64() - start;
+        if (elapsed >= waitMs) break;
+        remaining = waitMs - (int)elapsed;
+    }
+    logf("Settings exit save still blocked\n");
+    return false;
 #endif
 }
 

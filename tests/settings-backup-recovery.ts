@@ -173,9 +173,22 @@ async function testTransientPrimaryAccess(pdf: string) {
       assert(!currentLog().includes("Couldn't save"), "successful transient retry should not warn");
       console.log("PASS: transient " + reason + " retried without a premature warning");
     }
-    sendCommand(app.frame, cmdId("CmdExit"));
+    // A briefly unreadable primary during explicit Exit should recover
+    // within the existing wait budget, rather than immediately asking the
+    // user to quit without saving. Release only after observing the failure.
+    const release = await pollUntil(() => {
+      try { return holdSettingsHandle(path, false, 0); } catch { return undefined; }
+    }, fn => !!fn, { timeoutMs: 3000, error: "could not hold primary for exit test" }) as () => void;
+    try {
+      const start = readFileSync(log, "utf8").length;
+      sendCommand(app.frame, cmdId("CmdExit"));
+      await pollUntil(() => readFileSync(log, "utf8").slice(start),
+        text => text.includes("Settings save deferred: existing file unreadable"),
+        { timeoutMs: 3000, intervalMs: 10, error: "exit did not encounter the primary access failure" });
+    } finally { release(); }
     assert(await waitForExit(app.proc), "reader did not exit after primary access recovered");
     assert.equal(app.proc.exitCode, 0);
+    console.log("PASS: explicit exit retried transient primary access within its wait budget");
   } finally {
     app.client.close();
     await killAndWait(app.proc);
