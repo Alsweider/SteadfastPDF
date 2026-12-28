@@ -85,6 +85,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-4662.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-2693.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/wheel-lines.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/trackpad-diagonal-scroll.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6757.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/fit-width-no-hscroll.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6522.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6144.ts -ng --no-build
@@ -357,6 +367,14 @@ jobs:
           bun tests/next-file-at-end.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-4662.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-2693.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/precision-touchpad-scroll.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6757.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/fit-width-no-hscroll.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6522.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

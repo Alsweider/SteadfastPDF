@@ -527,13 +527,21 @@ static void SmoothScrollFrameThread() {
     }
 }
 
-void StopSmoothScroll(MainWindow* win) {
-    if (!win) {
+// the frames go on while the wheel animation or middle-click auto-scroll runs
+static void StopScrollFramesIfIdle(MainWindow* win) {
+    if (win->scrollAnimActive || win->mouseAction == MouseAction::Scrolling) {
         return;
     }
     KillTimer(win->hwndCanvas, kSmoothScrollTimerID);
     InterlockedCompareExchangePointer(&gScrollFrameHwnd, nullptr, win->hwndCanvas);
+}
+
+void StopSmoothScroll(MainWindow* win) {
+    if (!win) {
+        return;
+    }
     win->scrollAnimActive = false;
+    StopScrollFramesIfIdle(win);
 }
 
 // the timer is for when the frames don't come: another window took them over
@@ -561,16 +569,38 @@ void CanvasStartSmoothScrollFrames(MainWindow* win) {
     SetEvent(gScrollFrameWake);
 }
 
+// Retain the previous middle-click scrolling rate while pacing by elapsed time.
+constexpr double kAutoScrollSpeedUnitMs = 31.25;
+
+static void AutoScrollStep(MainWindow* win, double dtMs) {
+    float scale = (float)(std::clamp(dtMs, 0.0, 100.0) / kAutoScrollSpeedUnitMs);
+    win->xScrollAccum += win->xScrollSpeed * scale;
+    win->yScrollAccum += win->yScrollSpeed * scale;
+    int dx = (int)win->xScrollAccum;
+    int dy = (int)win->yScrollAccum;
+    win->xScrollAccum -= (float)dx;
+    win->yScrollAccum -= (float)dy;
+    if (dx != 0 || dy != 0) {
+        win->MoveDocBy(dx, dy);
+    }
+}
+
 static void OnSmoothScrollFrame(MainWindow* win, bool posted) {
-    if (win->scrollAnimActive) {
+    bool autoScroll = win->mouseAction == MouseAction::Scrolling;
+    if (win->scrollAnimActive || autoScroll) {
         double dtMs = TimeSinceInMs(win->scrollAnimLastTime);
         win->scrollAnimLastTime = TimeGet();
-        if (SmoothScrollStep(win, dtMs)) {
+        if (autoScroll) {
+            AutoScrollStep(win, dtMs);
+        }
+        if (win->scrollAnimActive && SmoothScrollStep(win, dtMs)) {
             // not on every step: it competes with painting
             ReadAloudOnUserViewChanged(win);
         }
         // WM_PAINT waits for all other messages, which can be a frame or more
         UpdateWindow(win->hwndCanvas);
+    } else {
+        StopScrollFramesIfIdle(win);
     }
     // last, so that input gets its turn when painting takes longer than a frame
     if (posted) {
@@ -2388,7 +2418,7 @@ static void StopAutoScroll(MainWindow* win) {
     win->yScrollSpeed = 0;
     win->xScrollAccum = 0;
     win->yScrollAccum = 0;
-    KillTimer(win->hwndCanvas, kAutoScrollTimerID);
+    StopScrollFramesIfIdle(win);
     SetCanvasCursor(win, IDC_ARROW);
 }
 
@@ -2396,6 +2426,7 @@ static void OnMouseMiddleButtonDown(MainWindow* win, int x, int y, WPARAM /*key*
     // Handle message by recording placement then moving document as mouse moves.
 
     if (win->mouseAction == MouseAction::None) {
+        StopSmoothScroll(win);
         win->mouseAction = MouseAction::Scrolling;
 
         win->dragStartPending = true;
@@ -2414,8 +2445,10 @@ static void OnMouseMiddleButtonDown(MainWindow* win, int x, int y, WPARAM /*key*
 static void ToggleAutoScroll(MainWindow* win, int x, int y) {
     win->xScrollAccum = 0;
     win->yScrollAccum = 0;
-    SetTimer(win->hwndCanvas, kAutoScrollTimerID, USER_TIMER_MINIMUM, nullptr);
     OnMouseMiddleButtonDown(win, x, y, 0);
+    if (win->mouseAction == MouseAction::Scrolling) {
+        CanvasStartSmoothScrollFrames(win);
+    }
 }
 
 // CmdStartAutoScroll entry point: start/stop auto-scroll anchored at the current
@@ -4717,6 +4750,8 @@ void ScrollCanvasFromTouchpad(MainWindow* win, Point delta) {
 }
 
 struct TouchpadGesture {
+    TouchpadScroll scroll;
+    bool inertia = false;
     bool manipulating = false;
     u64 lastContactMs = 0;
 
@@ -4739,6 +4774,23 @@ struct TouchpadGesture {
 
 #if IS_DEBUG
 bool TouchpadGesture_UnitTest() {
+    TouchpadScroll scroll;
+    if (!scroll.Filter({1, 0}, false).IsEmpty() || !scroll.Filter({0, 2}, false).IsEmpty() ||
+        !scroll.Filter({1, 2}, false).Eq(0, 4) || !scroll.Filter({3, 5}, false).Eq(0, 5) ||
+        !scroll.Filter({15, 1}, false, true).Eq(0, 1) || !scroll.Filter({}, true).IsEmpty()) {
+        return false;
+    }
+    // A wobble, then a sustained turn with a timer tick between samples.
+    if (!scroll.Filter({-8, 2}, false).Eq(-8, 0) || !scroll.Filter({1, 6}, false).Eq(1, 0) ||
+        !scroll.Filter({4, 2}, false).Eq(4, 0) || !scroll.Filter({0, -6}, false).IsEmpty() ||
+        !scroll.Filter({}, false).IsEmpty() || !scroll.Filter({0, -5}, false).Eq(0, -11) ||
+        !scroll.Filter({2, -3}, true).Eq(0, -3)) {
+        return false;
+    }
+    if (!scroll.Filter({3, 5}, false).Eq(3, 5) || !scroll.Filter({1, 8}, true).Eq(1, 8) ||
+        !scroll.Filter({0, 2}, true).Eq(0, 2)) {
+        return false;
+    }
     TouchpadGesture gesture;
     if (gesture.ShouldEnd(DIRECTMANIPULATION_ENABLED, 490)) {
         return false;
@@ -4875,7 +4927,16 @@ void CanvasTouchpad::Tick(MainWindow* win) {
     }
 
     // The viewport reports when a gesture and its inertia have finished.
-    if (gesture.ShouldEnd(status, GetTickCount64())) {
+    bool ending = gesture.ShouldEnd(status, GetTickCount64());
+    if (gesture.inertia && status == DIRECTMANIPULATION_RUNNING) {
+        gesture.scroll = {};
+    }
+    gesture.inertia = status == DIRECTMANIPULATION_INERTIA;
+    if (!pinching && dm->NeedHScroll() && dm->NeedVScroll()) {
+        PointF move = gesture.scroll.Filter(PointF((float)delta.x, (float)delta.y), ending, gesture.inertia);
+        delta = Point((int)move.x, (int)move.y);
+    }
+    if (ending) {
         End();
     }
     if (zoom > 0.f && zoom != dm->GetZoomVirtual(true)) {
@@ -5370,32 +5431,6 @@ static void OnTimer(MainWindow* win, HWND hwnd, WPARAM timerId) {
 
         case kReadingAutoScrollTimerID:
             ReadingAutoScrollTick(win);
-            break;
-
-        case kAutoScrollTimerID:
-            if (MouseAction::Scrolling == win->mouseAction) {
-                // xScrollSpeed/yScrollSpeed are in pixels per 20ms; this timer
-                // fires far more often, so move only the matching fraction each
-                // tick and carry the leftover sub-pixel amount, which keeps
-                // middle-click auto-scroll smooth instead of stepping (issue #2693)
-                constexpr float kBaseIntervalMs = 20.0f;
-                float scale = (float)USER_TIMER_MINIMUM / kBaseIntervalMs;
-                win->xScrollAccum += win->xScrollSpeed * scale;
-                win->yScrollAccum += win->yScrollSpeed * scale;
-                int dx = (int)win->xScrollAccum;
-                int dy = (int)win->yScrollAccum;
-                win->xScrollAccum -= (float)dx;
-                win->yScrollAccum -= (float)dy;
-                if (dx != 0 || dy != 0) {
-                    win->MoveDocBy(dx, dy);
-                }
-            } else {
-                KillTimer(hwnd, kAutoScrollTimerID);
-                win->xScrollSpeed = 0;
-                win->yScrollSpeed = 0;
-                win->xScrollAccum = 0;
-                win->yScrollAccum = 0;
-            }
             break;
 
         case kLaserTrailTimerID:

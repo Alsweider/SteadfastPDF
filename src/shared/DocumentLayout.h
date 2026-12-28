@@ -57,6 +57,8 @@ struct FacingRow {
 void CollectFacingRows(Vec<FacingRow>& out, int pageCount, bool bookView, const Vec<u8>& spreadFlags);
 FacingRow FacingRowAt(int firstPage, int pageCount, bool bookView, const Vec<u8>& spreadFlags);
 Size FreePanSlack(Size viewPort);
+// A fitted dimension must not round outward beyond the available pixels.
+float FitDimensionZoom(float available, float extent);
 
 struct DocumentLayout {
     Vec<DocumentLayoutPage> pages;

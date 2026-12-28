@@ -174,7 +174,7 @@ struct ShellView {
     // the elapsed seconds the loading message shows
     u64 loadingSecsShown = 0;
     double tickMsRest = 0;
-    // smooth scrolling: the last step, and whether the next one is asked for
+    // Smooth scrolling and middle-click auto-scroll share display frames.
     double lastScrollFrame = 0;
     bool scrollFrameAsked = false;
     bool scrollFrameSeen = false;
@@ -831,11 +831,13 @@ TempStr AppShellTestInputGpui(gp::Window* gw, Str kind, int a, int b, int c, int
         gp::WindowDispatchInput(gw, &in);
         return StrL("OK");
     }
-    if (str::Eq(kind, StrL("wheelxy"))) {
+    bool startScroll = str::Eq(kind, StrL("wheelxy-start"));
+    if (startScroll || str::Eq(kind, StrL("wheelxy"))) {
         float notch = gp::WheelNotchPixels(gw->app);
         float dy = (float)c / 120.f * notch;
         float dx = (float)d / 120.f * notch;
-        gp::PlatformInput in = gp::InputScrollWheel(x, y, dx, dy, true, gp::Modifiers{}, gp::TouchPhase::Moved);
+        auto phase = startScroll ? gp::TouchPhase::Started : gp::TouchPhase::Moved;
+        gp::PlatformInput in = gp::InputScrollWheel(x, y, dx, dy, true, gp::Modifiers{}, phase);
         gp::WindowDispatchInput(gw, &in);
         return StrL("OK");
     }
@@ -3847,7 +3849,11 @@ static void RequestScrollFrame(ShellView* self) {
 void ShellView::OnScrollFrame(ShellView* self, gp::Ctx*, const void*) {
     self->scrollFrameAsked = false;
     MainWindow* win = self->win;
-    if (!IsMainWindowValidAndNotClosing(win) || !win->scrollAnimActive) {
+    if (!IsMainWindowValidAndNotClosing(win)) {
+        return;
+    }
+    bool autoScroll = win->mouseAction == MouseAction::Scrolling;
+    if (!win->scrollAnimActive && !autoScroll) {
         return;
     }
     if (!self->scrollFrameSeen) {
@@ -3857,8 +3863,13 @@ void ShellView::OnScrollFrame(ShellView* self, gp::Ctx*, const void*) {
     double now = gp::TimeNow();
     double elapsedMs = (now - self->lastScrollFrame) * 1000.0;
     self->lastScrollFrame = now;
-    DocCanvasSmoothScrollFrame(win, elapsedMs);
+    if (autoScroll) {
+        DocCanvasAutoScrollFrame(win, elapsedMs);
+    }
     if (win->scrollAnimActive) {
+        DocCanvasSmoothScrollFrame(win, elapsedMs);
+    }
+    if (win->scrollAnimActive || win->mouseAction == MouseAction::Scrolling) {
         RequestScrollFrame(self);
     }
 }

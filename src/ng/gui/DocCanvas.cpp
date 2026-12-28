@@ -101,6 +101,7 @@ struct DocCanvasView;
 // ng: the canvas state orig keeps on MainWindow; one per window (step 10b)
 struct DocCanvasUI {
     gp::Entity<DocCanvasView> view;
+    TouchpadScroll touchpad;
     // the last wheel page turn, so queued notches don't skip unread comic pages
     TimeStamp wheelPageTurnTime{};
     bool wheelDidTurnPage = false;
@@ -1080,9 +1081,9 @@ void CanvasUpdateScrollbars(MainWindow* win, DisplayModel* dm, Size canvas) {
 }
 
 // what SetScrollInfo would have clamped the new position to
-static int ClampScrollPos(const CanvasScrollInfo& si, int pos) {
+static int ClampScrollPos(const CanvasScrollInfo& si, i64 pos) {
     int maxPos = si.nMax - si.nPage + 1;
-    return limitValue(pos, si.nMin, std::max(si.nMin, maxPos));
+    return (int)std::clamp<i64>(pos, si.nMin, std::max(si.nMin, maxPos));
 }
 
 // Empty window: the last document's range would keep a windows-mode bar up.
@@ -1128,7 +1129,7 @@ void DocCanvasSmoothScrollFrame(MainWindow* win, double elapsedMs) {
     }
 }
 
-void CanvasOnVScroll(MainWindow* win, ScrollMsg msg, int nTrackPos) {
+static void ScrollVertical(MainWindow* win, ScrollMsg msg, int nTrackPos, int lines) {
     DisplayModel* dm = win->AsFixed();
     if (!dm) {
         return;
@@ -1266,40 +1267,41 @@ void CanvasOnVScroll(MainWindow* win, ScrollMsg msg, int nTrackPos) {
         }
     }
 
-    int currPos = si.nPos;
+    i64 pos = si.nPos;
     int halfPage = si.nPage / 2;
     switch (msg) {
         case ScrollMsg::Top:
-            si.nPos = si.nMin;
+            pos = si.nMin;
             break;
         case ScrollMsg::Bottom:
-            si.nPos = si.nMax;
+            pos = si.nMax;
             break;
         case ScrollMsg::LineUp:
-            si.nPos -= lineHeight;
+            pos -= (i64)lineHeight * lines;
             break;
         case ScrollMsg::LineDown:
-            si.nPos += lineHeight;
+            pos += (i64)lineHeight * lines;
             break;
         case ScrollMsg::HalfPageUp:
-            si.nPos -= halfPage;
+            pos -= halfPage;
             break;
         case ScrollMsg::HalfPageDown:
-            si.nPos += halfPage;
+            pos += halfPage;
             break;
         case ScrollMsg::PageUp:
-            si.nPos -= si.nPage;
+            pos -= si.nPage;
             break;
         case ScrollMsg::PageDown:
-            si.nPos += si.nPage;
+            pos += si.nPage;
             break;
         case ScrollMsg::ThumbTrack:
-            si.nPos = nTrackPos;
+            pos = nTrackPos;
             break;
         default:
             break;
     }
-    si.nPos = ClampScrollPos(si, si.nPos);
+    int currPos = si.nPos;
+    si.nPos = ClampScrollPos(si, pos);
     if (useSmoothScroll) {
         // the thumb would run ahead of the view, so it is left to the ticks
         StartOrUpdateSmoothScrollY(win, si.nPos);
@@ -1314,6 +1316,10 @@ void CanvasOnVScroll(MainWindow* win, ScrollMsg msg, int nTrackPos) {
         OnDocumentVerticalScrollIntent(win, scrollDown);
     }
     ReadAloudOnUserViewChanged(win);
+}
+
+void CanvasOnVScroll(MainWindow* win, ScrollMsg msg, int nTrackPos) {
+    ScrollVertical(win, msg, nTrackPos, 1);
 }
 
 void CanvasOnHScroll(MainWindow* win, ScrollMsg msg, int nTrackPos) {
@@ -1679,6 +1685,16 @@ static void CanvasOnMouseWheel(MainWindow* win, int delta, bool isCtrl, bool isS
         ReadAloudOnUserViewChanged(win);
         return;
     }
+    // Apply all whole lines in one viewport or animation update. Page and
+    // column transitions still need individual steps at their boundaries.
+    if (isCont && vScroll && dm && !dm->ReadsColumnsNow() && gDeltaPerLine > 0) {
+        int lines = win->wheelAccumDelta / gDeltaPerLine;
+        win->wheelAccumDelta %= gDeltaPerLine;
+        if (lines != 0) {
+            ScrollVertical(win, lines < 0 ? ScrollMsg::LineDown : ScrollMsg::LineUp, 0, std::abs(lines));
+        }
+        return;
+    }
     // while a smooth scroll runs the view lags the target, so "did this notch
     // move anything" has to ask the target (orig's WheelScrollPosOrTarget)
     int prevScrollPos = WheelScrollPosOrTarget(win);
@@ -1824,8 +1840,11 @@ static void StopAutoScroll(MainWindow* win) {
 
 static void OnMouseMiddleButtonDown(MainWindow* win, int x, int y) {
     if (win->mouseAction == MouseAction::None) {
+        StopSmoothScroll(win);
         win->mouseAction = MouseAction::Scrolling;
         AppShellRequestFastTick(win);
+        // it moves in each frame of the display, like the wheel (#6719)
+        AppShellStartScrollFrames(win);
         win->dragStartPending = true;
         // the farther the mouse moves from here, the faster the document scrolls
         win->dragStart = Point(x, y);
@@ -3797,7 +3816,7 @@ void CanvasTickPresentation(MainWindow* win, int elapsedMs) {
     }
 }
 
-// the auto-scroll tick: xScrollSpeed / yScrollSpeed are pixels per 20 ms
+// the tick of selection edge scrolling, and what stops middle-click auto-scroll
 void DocCanvasAutoScrollTick(MainWindow* win, int elapsedMs) {
     // the debounced selection toolbar and the link-hint recompute are timers in
     // orig; here the shell's tick drives them
@@ -3829,9 +3848,17 @@ void DocCanvasAutoScrollTick(MainWindow* win, int elapsedMs) {
     bool lostFocus = !AppShellIsFrameFocused(win) || (win->gpuiWin && !win->gpuiWin->active);
     if (lostFocus) {
         StopAutoScroll(win);
+    }
+}
+
+// a step of middle-click auto-scroll in each frame of the display (#6719):
+// xScrollSpeed / yScrollSpeed are pixels per 20 ms
+void DocCanvasAutoScrollFrame(MainWindow* win, double elapsedMs) {
+    if (win->mouseAction != MouseAction::Scrolling) {
         return;
     }
-    float scale = (float)elapsedMs / 20.0f;
+    // a frame that came late doesn't jump the page
+    float scale = (float)(std::clamp(elapsedMs, 0.0, 100.0) / 20.0);
     win->xScrollAccum += win->xScrollSpeed * scale;
     win->yScrollAccum += win->yScrollSpeed * scale;
     int dx = (int)win->xScrollAccum;
@@ -3997,14 +4024,32 @@ void DocCanvasView::OnWheel(DocCanvasView* self, gp::Ctx* cx, const gp::ScrollWh
     if (notch <= 0) {
         notch = 1;
     }
-    float raw = ev->deltaY != 0 ? ev->deltaY : ev->deltaX;
-    bool isShift = ev->modifiers.shift || ev->deltaY == 0;
+    bool isRightButton = cx->win && cx->win->mouseDown && cx->win->pressedButton == gp::MouseButton::Right;
+    bool zoom = ev->modifiers.control || ev->modifiers.platform || isRightButton || IsRightDragging(win);
+    PointF move(ev->deltaX, ev->deltaY);
+    if (ev->precise) {
+        auto& scroll = Ui(win)->touchpad;
+        DisplayModel* dm = win->AsFixed();
+        if (ev->phase == gp::TouchPhase::Started || ev->phase == gp::TouchPhase::Cancelled) {
+            scroll = {};
+        }
+        if (ev->phase == gp::TouchPhase::Cancelled) {
+            return;
+        }
+        if (!zoom && !ev->modifiers.shift && dm->NeedHScroll() && dm->NeedVScroll()) {
+            move = scroll.Filter(move, ev->phase == gp::TouchPhase::Ended);
+        } else {
+            scroll = {};
+        }
+    }
+    float raw = move.y != 0 ? move.y : move.x;
+    bool isShift = ev->modifiers.shift || move.y == 0;
     int delta = (int)((raw / notch) * kWheelDelta);
     // a diagonal trackpad slide carries both axes: deltaY scrolls, deltaX only
     // pans. One-axis events (Shift+wheel, a tilt wheel) are handled as before.
     int deltaX = 0;
-    if (!ev->modifiers.shift && ev->deltaY != 0) {
-        deltaX = (int)((ev->deltaX / notch) * kWheelDelta);
+    if (!ev->modifiers.shift && move.y != 0) {
+        deltaX = (int)((move.x / notch) * kWheelDelta);
     }
     if (delta == 0 && deltaX == 0) {
         return;
@@ -4014,14 +4059,7 @@ void DocCanvasView::OnWheel(DocCanvasView* self, gp::Ctx* cx, const gp::ScrollWh
     gInMouseWheelScroll = true;
     // orig's CanvasOnMouseHWheel scrolls sideways whatever the modifiers:
     // Ctrl + a horizontal wheel does not zoom
-    // Command is Ctrl. A posted MK_CONTROL arrives as the platform modifier.
-    bool isCtrl = (ev->modifiers.control || ev->modifiers.platform) && ev->deltaY != 0;
-    // orig: isZooming = isCtrl || isRightButton. ng: the wheel event has no
-    // button state; the window knows which button is down
-    bool isRightButton = cx->win && cx->win->mouseDown && cx->win->pressedButton == gp::MouseButton::Right;
-    if ((isRightButton || IsRightDragging(win)) && ev->deltaY != 0) {
-        isCtrl = true;
-    }
+    bool isCtrl = zoom && move.y != 0;
     if (delta != 0) {
         CanvasOnMouseWheel(win, delta, isCtrl, isShift, ev->modifiers.alt, pt);
     }
