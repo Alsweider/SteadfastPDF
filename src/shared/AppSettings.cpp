@@ -1679,12 +1679,16 @@ void ScheduleSaveSettings() {
 // Last-window close and process exit cannot wait for the uitask:
 // ShowWindow(SW_HIDE) can tear the window down first, and a fast
 // ExitProcess never drains the queue.
-void FlushScheduledSaveSettings() {
+static bool FlushPendingSettings() {
     bool pending = gSaveSettingsPending;
 #if !OS_WASM
     pending |= gSaveRetryNeeded;
 #endif
-    if (pending) SaveSettings(false, 150);
+    return !pending || SaveSettings(false, 150);
+}
+
+void FlushScheduledSaveSettings() {
+    FlushPendingSettings();
 }
 
 // An explicit quit may wait a little longer, but never indefinitely for
@@ -1785,7 +1789,8 @@ bool LoadSettings() {
     }
 #endif
     {
-        Str prefsData = len(gInMemoryPrefs) > 0 ? gInMemoryPrefs : file::ReadFile(settingsPath);
+        bool fromMemory = len(gInMemoryPrefs) > 0;
+        Str prefsData = fromMemory ? gInMemoryPrefs : file::ReadFile(settingsPath);
         gInMemoryPrefs = {};
 
         gSettings = NewSettings(prefsData);
@@ -1803,7 +1808,10 @@ bool LoadSettings() {
         }
         settingsMigrated |= MigrateToolbarSettings(prefsData);
         settingsMigrated |= MigrateLegacyFileTime(&gSettings->timeOfLastUpdateCheck);
-        RememberLastSavedPrefs(prefsData);
+        // An in-memory reload after a deferred save must not pretend that
+        // those bytes were written to disk. Otherwise the eventual retry
+        // would skip the write as an apparently unchanged snapshot.
+        if (!fromMemory) RememberLastSavedPrefs(prefsData);
         FreeSecret(&prefsData);
     }
     if (MigrateRenamedThemeNames()) {
@@ -2091,14 +2099,16 @@ void CleanUpSettings() {
 
 void ForceReloadSettings() {
     bool canSave = !gForTesting && !gDontSaveSettings && HasPermission(Perm::SavePreferences);
-    if (canSave) {
-        // a pending scheduled save must reach the file before we re-read it
-        FlushScheduledSaveSettings();
+    if (canSave && FlushPendingSettings()) {
+        // A pending scheduled save reached the file before we re-read it.
         ReloadSettings(true);
         return;
     }
 
-    // the file won't get the change (-for-testing, restricted): reload it from memory
+    // A current change must also take effect if a save was deferred, failed
+    // or is forbidden. Re-reading the older file would discard it (including
+    // privacy switches). Keep the existing retry pending and reload the
+    // current settings from memory rather than undoing the user's choice.
     SyncSettingsForSerialize();
     Str prevPrefs = file::ReadFile(GetSettingsPathTemp());
     defer { FreeSecret(&prevPrefs); };

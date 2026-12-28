@@ -5,6 +5,7 @@ import { dlopen, FFIType, ptr } from "bun:ffi";
 import { existsSync, mkdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { IS_WIN } from "./host.ts";
+import { ControlCommand } from "./control.ts";
 import { cmdId, makeBlankPdf, pollUntil, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import { killAndWait, launchControlled, pressKey, sendCommand, waitForExit } from "./win-automation.ts";
 
@@ -181,6 +182,49 @@ async function testTransientPrimaryAccess(pdf: string) {
   }
 }
 
+// Setting changes reapply derived UI and policy through ForceReloadSettings.
+// A failed flush must not reload the old disk snapshot or mark the unsaved
+// in-memory bytes as saved. Test both directions of the privacy switch
+// (no provider is ever invoked).
+async function testPrivacySettingWhileSaveBlocked(pdf: string) {
+  const dir = writeAppdata("settings-backup-deferred-privacy", base + "EnableAI = false\nOfflineMode = false\n");
+  const path = join(dir, "SumatraPDF-settings.txt");
+  const app = await launchControlled(["-appdata", dir, pdf], { saveSettings: true });
+  const visibility = async () => {
+    const res = await app.client.request(ControlCommand.TestCommandVisibility, ["CmdAIChatWithCustomAPI", "menu"]);
+    assert.equal(res[0], 0);
+    return String(res[1]);
+  };
+  const enabledOnDisk = () => /^EnableAI\s*=\s*(true|false)/m.exec(readFileSync(path, "utf8"))?.[1];
+  try {
+    await app.client.waitForRenderIdle();
+    assert.match(await visibility(), /vis=hide$/);
+    for (const [value, old, vis] of [["true", "false", "show"], ["false", "true", "hide"]] as const) {
+      const release = await pollUntil(() => {
+        try { return holdSettingsHandle(path + ".save.lock"); } catch { return undefined; }
+      }, fn => !!fn, { timeoutMs: 3000, error: "reader did not release its write lock" }) as () => void;
+      try {
+        const res = await app.client.request(ControlCommand.TestSetSetting, ["EnableAI", value]);
+        assert.equal(res[0], 0);
+        await app.client.waitForRenderIdle();
+        await pollUntil(visibility, text => text.endsWith("vis=" + vis),
+          { error: "privacy setting was lost when reloading with a held write lock" });
+        assert.equal(enabledOnDisk(), old, "held write lock must prevent changing the primary");
+      } finally { release(); }
+      await pollUntil(enabledOnDisk, v => v === value,
+        { timeoutMs: 10000, error: "in-memory privacy setting was not persisted after the lock was released" });
+      assert.match(await visibility(), new RegExp("vis=" + vis + "$"));
+    }
+    sendCommand(app.frame, cmdId("CmdExit"));
+    assert(await waitForExit(app.proc), "reader did not quit after deferred privacy save");
+    assert.equal(enabledOnDisk(), "false");
+    console.log("PASS: privacy changes applied immediately with a held save lock and persisted on retry");
+  } finally {
+    app.client.close();
+    await killAndWait(app.proc);
+  }
+}
+
 export async function testit(): Promise<void> {
   if (!IS_WIN) {
     console.log("SKIP settings-backup-recovery: Windows GUI test");
@@ -254,6 +298,7 @@ export async function testit(): Promise<void> {
 
   await testContendedSave(pdfA, offlineBackup);
   await testTransientPrimaryAccess(pdfA);
+  await testPrivacySettingWhileSaveBlocked(pdfA);
 
   // Simulate a profile where the lock cannot be opened (e.g. permissions or
   // a filesystem without the required locking). It is not safe to bypass
