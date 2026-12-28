@@ -114,7 +114,7 @@ void InstallRegWriter::Delete(Str key, Str name) {
     if (transaction && !ok) {
         return;
     }
-    HKEY hkey;
+    HKEY hkey = nullptr;
     WCHAR* path = CWStrTemp(key);
     LSTATUS status;
     if (transaction) {
