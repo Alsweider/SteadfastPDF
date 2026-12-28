@@ -676,6 +676,9 @@ import { testit as comClassObject } from "./com-class-object.ts";
 import { testit as aichatCloseHidesWebview } from "./aichat-close-hides-webview.ts";
 import { testit as aichatSessions } from "./aichat-sessions.ts";
 import { testit as trackpadDiagonalScroll } from "./trackpad-diagonal-scroll.ts";
+import { testit as wheelLines } from "./wheel-lines.ts";
+import { testit as middleScroll } from "./issue-2693.ts";
+import { testit as fitWidthNoHScroll } from "./fit-width-no-hscroll.ts";
 import { testit as trackpadPinchZoom } from "./trackpad-pinch-zoom.ts";
 import { testit as hexView } from "./hex-view.ts";
 import { testit as codexProvider } from "./codex-provider.ts";
@@ -1589,6 +1592,9 @@ export const tests: NamedTest[] = orderForReuse([
   ["aichat-close-hides-webview", aichatCloseHidesWebview],
   ["aichat-sessions", aichatSessions],
   ["trackpad-diagonal-scroll", trackpadDiagonalScroll],
+  ["wheel-lines", wheelLines],
+  ["issue-2693", middleScroll],
+  ["fit-width-no-hscroll", fitWidthNoHScroll],
   ["trackpad-pinch-zoom", trackpadPinchZoom],
   ["toolbar-right-click", toolbarRightClick],
   ["stale-build-dir-future", staleBuildDirFuture],

@@ -99,6 +99,14 @@ static Size PagePixelSize(SizeF pageSize, float zoom) {
     return RectF(0, 0, pageSize.dx * zoom, pageSize.dy * zoom).Round().Size();
 }
 
+float FitDimensionZoom(float available, float extent) {
+    if (available <= 0 || extent <= 0) {
+        return 0;
+    }
+    float zoom = available / extent;
+    return extent * zoom > available ? nextafterf(zoom, 0.f) : zoom;
+}
+
 static float ZoomRealFromVirtualForPage(const DocumentLayout& layout, float zoomVirtual, int pageNo) {
     const DocumentLayoutParams& params = layout.params;
     if (zoomVirtual != kZoomFitWidth && zoomVirtual != kZoomFitHeight && zoomVirtual != kZoomFitPage) {
@@ -123,8 +131,8 @@ static float ZoomRealFromVirtualForPage(const DocumentLayout& layout, float zoom
         return 0;
     }
 
-    float zoomX = (float)areaForPagesDx / row.dx;
-    float zoomY = (float)areaForPagesDy / row.dy;
+    float zoomX = FitDimensionZoom((float)areaForPagesDx, row.dx);
+    float zoomY = FitDimensionZoom((float)areaForPagesDy, row.dy);
     if (zoomVirtual == kZoomFitWidth) {
         return zoomX;
     }

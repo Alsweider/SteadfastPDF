@@ -1907,8 +1907,8 @@ float DisplayModel::ZoomRealFromVirtualForPage(float zoomVirtual, int pageNo) co
         return 0;
     }
 
-    float zoomX = (float)areaForPagesDx * FitWidthFraction(zoomVirtual) / row.dx;
-    float zoomY = (float)areaForPagesDy / row.dy;
+    float zoomX = FitDimensionZoom((float)areaForPagesDx * FitWidthFraction(zoomVirtual), row.dx);
+    float zoomY = FitDimensionZoom((float)areaForPagesDy, row.dy);
     float zoom;
     // NOLINTNEXTLINE(bugprone-branch-clone): distinct fit modes that happen to pick the same axis
     if (kZoomFitWidth == zoomVirtual || kZoomFitVisible == zoomVirtual) {
