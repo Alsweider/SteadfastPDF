@@ -226,7 +226,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config git unzip curl ca-certificates xz-utils binutils file \
-            libx11-dev libxi-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libglib2.0-dev \
+            libx11-dev libxi-dev libxrandr-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libglib2.0-dev \
             libfontconfig1-dev libssl-dev libcurl4-openssl-dev \
             libsecret-1-0 gnome-keyring dbus-daemon libglib2.0-bin
       - name: Install command dependencies
