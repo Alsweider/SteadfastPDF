@@ -121,6 +121,26 @@ function checkProfile(dir: string, settings: string, canaries: string[]): void {
   }
 }
 
+// A failed quit may be a save confirmation or a later shutdown failure.
+// Report only fixed diagnostic markers, never raw profile data or log lines.
+async function assertReaderExited(proc: Bun.Subprocess, log: string, stage: string) {
+  if (await waitForExit(proc)) return;
+  const markers = [
+    "SaveSettings", "Settings save deferred: another instance holds the write lock",
+    "Settings save deferred: save coordination unavailable", "Settings save deferred: existing file unreadable",
+    "Settings save deferred: primary replacement failed", "Settings backup protection pending",
+    "Settings exit save still blocked", "MsgBox: 'Exit Application'", "CloseWindow:",
+  ];
+  try {
+    const lines = readFileSync(log, "utf8").split(/\r?\n/);
+    const found = lines.flatMap(line => markers.filter(marker => line.includes(marker)));
+    console.log(`${kName}: ${stage} shutdown markers: ${found.slice(-30).join("; ")}`);
+  } catch {
+    console.log(`${kName}: ${stage} shutdown log unavailable`);
+  }
+  throw new Error(`${kName}: ${stage} reader did not quit`);
+}
+
 export async function testit(): Promise<void> {
   if (!IS_WIN) throw new Error(`${kName}: requires native Windows DPAPI`);
   const dir = tmpPath(kName);
@@ -164,7 +184,7 @@ export async function testit(): Promise<void> {
     await pollUntil(() => findLater(ordinary.pid), (h) => h === 0);
     const frame = await waitForFrame(ordinary.pid, 30000);
     sendCommand(frame, cmdId("CmdExit"));
-    assert(await waitForExit(ordinary), `${kName}: ordinary reader did not quit`);
+    await assertReaderExited(ordinary, join(profile, "ordinary.log"), "ordinary");
     assert.equal(ordinary.exitCode, 0);
     assert(readFileSync(`${settings}.bak.recovery`).equals(recoveryBefore), "Decide later changed the protected recovery copy");
     checkProfile(profile, settings, canaries);
@@ -203,7 +223,7 @@ export async function testit(): Promise<void> {
         });
       }
       await client.quit();
-      assert(await waitForExit(proc), `${kName}: reader did not quit`);
+      await assertReaderExited(proc, join(profile, `run-${run}.log`), `controlled run ${run}`);
       assert.equal(proc.exitCode, 0);
       checkProfile(profile, settings, canaries);
     } finally {

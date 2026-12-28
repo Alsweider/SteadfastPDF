@@ -161,6 +161,7 @@ extern void RememberDefaultWindowPosition(MainWindow* win);
 #endif
 
 static WatchedFile* gWatchedSettingsFile = nullptr;
+static bool gSettingsWatchRequested = false;
 
 static DocumentColorsFollowTheme MapLegacyDocumentColorMode(Str v) {
     if (str::EqI(v, StrL("auto"))) {
@@ -846,6 +847,7 @@ struct SettingsProfileLock {
     }
 
     ~SettingsProfileLock() {
+        Unlock();
 #if OS_WIN
         if (handle != INVALID_HANDLE_VALUE) {
             CloseHandle(handle);
@@ -857,6 +859,26 @@ struct SettingsProfileLock {
 #endif
     }
 };
+
+// A separate lock serialises writers without excluding readers. Like the
+// profile lock, this empty file must not be unlinked between acquisitions.
+enum class SettingsSaveLockResult : u8 { Acquired, Busy, Unavailable };
+
+static SettingsSaveLockResult AcquireSettingsSaveLock(SettingsProfileLock& lock, Str path, int waitMs) {
+    if (!lock.Open(str::JoinTemp(path, StrL(".save.lock")))) return SettingsSaveLockResult::Unavailable;
+    u64 start = GetTickCount64();
+    for (;;) {
+        if (lock.Lock(true, false)) return SettingsSaveLockResult::Acquired;
+#if OS_WIN
+        if (GetLastError() != ERROR_LOCK_VIOLATION) return SettingsSaveLockResult::Unavailable;
+#else
+        if (errno != EWOULDBLOCK && errno != EAGAIN) return SettingsSaveLockResult::Unavailable;
+#endif
+        u64 elapsed = GetTickCount64() - start;
+        if (elapsed >= (u64)waitMs) return SettingsSaveLockResult::Busy;
+        SleepInMs(std::min(10, waitMs - (int)elapsed));
+    }
+}
 
 static SettingsProfileLock gSettingsProfileLock;
 static bool gSettingsProfileLockTried = false;
@@ -1181,6 +1203,8 @@ bool SettingsRecoveryUnitTests() {
         file::Delete(path);
         file::Delete(lockPath);
         file::Delete(otherLockPath);
+        file::Delete(str::JoinTemp(path, StrL(".save.lock")));
+        file::Delete(str::JoinTemp(otherLockPath, StrL(".save.lock")));
         file::Delete(backupPath);
         file::Delete(recoveryPath);
     };
@@ -1199,6 +1223,18 @@ bool SettingsRecoveryUnitTests() {
             }
         }
         if (!first.TryExclusive() || !first.ReturnToShared()) {
+            return false;
+        }
+    }
+
+    {
+        SettingsProfileLock writer;
+        SettingsProfileLock peer;
+        SettingsProfileLock unrelated;
+        if (AcquireSettingsSaveLock(writer, path, 0) != SettingsSaveLockResult::Acquired ||
+            AcquireSettingsSaveLock(peer, path, 30) != SettingsSaveLockResult::Busy ||
+            AcquireSettingsSaveLock(unrelated, otherLockPath, 0) != SettingsSaveLockResult::Acquired ||
+            !writer.Unlock() || !peer.Lock(true, false)) {
             return false;
         }
     }
@@ -1375,8 +1411,83 @@ static bool ProtectSettingsBackup(Str backupPath) {
     return false;
 }
 
-static bool SaveSettings(bool force) {
+static bool gSettingsWriteWarningShown = false;
+
+static void ReportSettingsWriteFailure(Str path) {
+    // A blocked save must be visible, but periodic session saves must not
+    // display the same warning repeatedly.
+    if (!gSettingsWriteWarningShown && !gAppQuitting) {
+        gSettingsWriteWarningShown = true;
+        MaybeDelayedWarningNotification(fmt(Tr("Couldn't save '%s'").s, path));
+    }
+}
+
+static bool SaveSettings(bool force, int lockWaitMs = 0);
+
+#if !OS_WASM
+static bool gSaveLockBusy = false;
+static bool gSaveRetryNeeded = false;
+static bool gSaveRetryQueued = false;
+static int gSaveRetryAttempts = 0;
+constexpr int kMaxSaveRetryAttempts = 30;
+
+static void RetrySettingsSaveOnUiThread() {
+    gSaveRetryQueued = false;
+    if (gSaveRetryNeeded && gSettings && !gAppQuitting && !gDontSaveSettings && !gForTesting) {
+        SaveSettings(false);
+    }
+}
+
+static void WaitForSettingsSaveRetry() {
+    // No settings data or UI access on the worker. At most one delayed
+    // retry is queued; each attempt uses the current in-memory settings.
+    SleepInMs(1000);
+    uitask::Post(MkFunc0Void(RetrySettingsSaveOnUiThread), "SaveSettings");
+}
+
+static bool ScheduleSettingsSaveRetry() {
+    if (gAppQuitting || gDontSaveSettings || gForTesting) return false;
+    if (gSaveRetryQueued) return true;
+    if (gSaveRetryAttempts >= kMaxSaveRetryAttempts) return false;
+    gSaveRetryQueued = true;
+    gSaveRetryAttempts++;
+    ThreadHandle worker = StartThread(MkFunc0Void(WaitForSettingsSaveRetry), StrL("SettingsSaveRetry"));
+    if (!worker) {
+        gSaveRetryQueued = false;
+        return false;
+    }
+    SafeCloseThreadHandle(&worker);
+    return true;
+}
+#endif
+
+// An editor, scanner or another reader can briefly block a save. Retry the
+// complete transaction before warning; a transient failure must not mask
+// an unrelated action notification. A persistent failure is still visible.
+static void RetryOrReportSettingsWriteFailure(Str path) {
+#if !OS_WASM
+    gSaveRetryNeeded = true;
+    bool queued = ScheduleSettingsSaveRetry();
+    if (queued && gSaveRetryAttempts < 3) return;
+#endif
+    ReportSettingsWriteFailure(path);
+}
+
+static void SettingsWriteSucceeded() {
+    gSettingsWriteWarningShown = false;
+#if !OS_WASM
+    gSaveRetryAttempts = 0;
+#endif
+}
+
+static bool SaveSettings(bool force, int lockWaitMs) {
     gSaveSettingsPending = false;
+#if !OS_WASM
+    gSaveLockBusy = false;
+    gSaveRetryNeeded = false;
+#else
+    (void)lockWaitMs;
+#endif
     if (!force && gForTesting) {
         // started with -for-testing for ad-hoc testing: don't modify
         // the settings of the tester
@@ -1395,7 +1506,6 @@ static bool SaveSettings(bool force) {
         return false;
     }
     logf("SaveSettings\n");
-    SyncSettingsForSerialize();
 
     TempStr path = GetSettingsPathTemp();
     ReportIf(len(path) == 0);
@@ -1403,13 +1513,41 @@ static bool SaveSettings(bool force) {
         return false;
     }
     LOG_UI_BLOCKING_OP("SaveSettings '%s'", path);
+#if !OS_WASM
+    // Keep the read, backup rotation and primary replacement together for
+    // participating readers. The lifetime profile lock still protects
+    // recovery and credential migration. This does not merge independent
+    // in-memory edits from different instances.
+    SettingsProfileLock saveLock;
+    SettingsSaveLockResult lockResult = gSettingsProfileLock.locked
+        ? AcquireSettingsSaveLock(saveLock, path, lockWaitMs)
+        : SettingsSaveLockResult::Unavailable;
+    if (lockResult != SettingsSaveLockResult::Acquired) {
+        gSaveLockBusy = lockResult == SettingsSaveLockResult::Busy;
+        if (gSaveLockBusy) {
+            logf("Settings save deferred: another instance holds the write lock\n");
+        } else {
+            logf("Settings save deferred: save coordination unavailable\n");
+        }
+        // Never bypass an unavailable lock, including on removable media.
+        RetryOrReportSettingsWriteFailure(path);
+        return false;
+    }
+#endif
+    SyncSettingsForSerialize();
     // startup save is skipped under -for-testing, so the file can be missing
     // while these bytes still match the last in-memory snapshot
     bool missing = !file::Exists(path);
     Str prevPrefs = file::ReadFile(path);
     defer { FreeSecret(&prevPrefs); };
-    bool hasUnclosedBlock = false;
-    Str prefs = SerializeSettings(gSettings, prevPrefs, SerializeOpt::All, &hasUnclosedBlock);
+    // Distinguish an intentionally empty file from a read failure. Never
+    // replace an existing unreadable nonempty settings file with defaults.
+    if (!missing && len(prevPrefs) == 0 && file::GetSize(path) != 0) {
+        logf("Settings save deferred: existing file unreadable\n");
+        RetryOrReportSettingsWriteFailure(path);
+        return false;
+    }
+    Str prefs = SerializeSettings(gSettings, prevPrefs, SerializeOpt::All);
     defer { FreeSecret(&prefs); };
     ReportIf(len(prefs) == 0);
     if (len(prefs) == 0) {
@@ -1439,6 +1577,7 @@ static bool SaveSettings(bool force) {
 
     if (!missing && (IsLastSavedPrefs(prefs) || (prevPrefs.len == prefs.len && str::Eq(prefs, prevPrefs)))) {
         RememberLastSavedPrefs(prefs);
+        SettingsWriteSucceeded();
 #if defined(SUMATRA_NG) && OS_WASM
         WasmPersistSettings(WasmSaveRequest::Retry);
 #endif
@@ -1446,10 +1585,14 @@ static bool SaveSettings(bool force) {
     }
 
     WatchedFileSetIgnore(gWatchedSettingsFile, true);
+    defer { WatchedFileSetIgnore(gWatchedSettingsFile, false); };
 
-    if (gSettings->createSettingsBackup && !missing) {
+    if (gSettings->createSettingsBackup) {
         TempStr backupPath = str::JoinTemp(path, StrL(".bak"));
-        bool brokenSource = hasUnclosedBlock || prevPrefs.len == 0;
+        // Missing, empty, comment-only and incomplete primary files cannot
+        // supply a useful backup. Preserve the previous good copy before
+        // creating a fresh primary, including on the very first save.
+        bool brokenSource = missing || !SettingsBytesHaveClosedBlocks(prevPrefs);
         if (brokenSource) {
             gSettingsBackupNeedsProtection = true;
         }
@@ -1457,6 +1600,13 @@ static bool SaveSettings(bool force) {
             gSettingsBackupNeedsProtection = !ProtectSettingsBackup(backupPath);
             if (gSettingsBackupNeedsProtection) {
                 logf("Settings backup protection pending; ordinary backup retained\n");
+                // Do not publish a new primary over a missing/damaged one
+                // if the old backup could not be protected. A restart
+                // would otherwise lose the in-memory protection flag.
+                if (brokenSource && file::Exists(backupPath)) {
+                    RetryOrReportSettingsWriteFailure(path);
+                    return false;
+                }
             }
         }
         if (!brokenSource && !gSettingsBackupNeedsProtection) {
@@ -1474,7 +1624,13 @@ static bool SaveSettings(bool force) {
     bool ok = file::WriteFileAtomic(path, prefs);
     if (ok) {
         RememberLastSavedPrefs(prefs);
+        SettingsWriteSucceeded();
         gSettings->lastPrefUpdate = file::GetModificationTime(path);
+        // Startup may have attempted to watch a still-missing file while
+        // another writer held the lock. Subscribe after the delayed save.
+        if (gSettingsWatchRequested && !gWatchedSettingsFile && !gAppQuitting) {
+            RegisterSettingsForFileChanges();
+        }
 #if defined(SUMATRA_NG)
 #if OS_WASM
         // the settings directory is MEMFS; a write only outlives the tab once
@@ -1483,7 +1639,10 @@ static bool SaveSettings(bool force) {
 #endif
 #endif
     }
-    WatchedFileSetIgnore(gWatchedSettingsFile, false);
+    if (!ok) {
+        logf("Settings save deferred: primary replacement failed\n");
+        RetryOrReportSettingsWriteFailure(path);
+    }
     return ok;
 }
 
@@ -1507,6 +1666,12 @@ void ScheduleSaveSettings() {
         return;
     }
     gSaveSettingsPending = true;
+#if !OS_WASM
+    // Coalesce changes made while another process is saving. The delayed
+    // attempt will serialise the latest UI state, not an old snapshot.
+    if (gSaveRetryQueued && gSaveRetryNeeded) return;
+    if (gSaveRetryNeeded) gSaveRetryAttempts = 0; // a fresh UI save request
+#endif
     auto fn = MkFunc0Void(SaveSettingsPosted);
     uitask::Post(fn, "SaveSettings");
 }
@@ -1514,11 +1679,57 @@ void ScheduleSaveSettings() {
 // Last-window close and process exit cannot wait for the uitask:
 // ShowWindow(SW_HIDE) can tear the window down first, and a fast
 // ExitProcess never drains the queue.
+static bool FlushPendingSettings() {
+    bool pending = gSaveSettingsPending;
+#if !OS_WASM
+    pending |= gSaveRetryNeeded;
+#endif
+    return !pending || SaveSettings(false, 150);
+}
+
 void FlushScheduledSaveSettings() {
-    if (!gSaveSettingsPending) {
-        return;
+    FlushPendingSettings();
+}
+
+// An explicit quit may wait a little longer, but never indefinitely for
+// another writer. The caller asks whether to quit without saving when
+// coordination or temporary filesystem access fails.
+bool SaveSettingsForExit() {
+#if OS_WASM
+    SaveSettings(false);
+    return true;
+#else
+    // Share one wait budget between the writer lock and transient primary
+    // file access failures. An editor or scanner may release the file
+    // moments after the first failed attempt. Never bypass coordination.
+    constexpr int waitMs = 500;
+    u64 start = GetTickCount64();
+    int remaining = waitMs;
+    for (;;) {
+        bool saved = SaveSettings(false, remaining);
+        if (saved || !gSaveRetryNeeded) return true;
+        u64 elapsed = GetTickCount64() - start;
+        if (elapsed >= waitMs) break;
+        SleepInMs(std::min(25, waitMs - (int)elapsed));
+        elapsed = GetTickCount64() - start;
+        if (elapsed >= waitMs) break;
+        remaining = waitMs - (int)elapsed;
     }
-    SaveSettings();
+    logf("Settings exit save still blocked\n");
+    return false;
+#endif
+}
+
+TempStr SettingsSaveExitPromptText() {
+    TempStr failure = fmt(Tr("Couldn't save '%s'").s, GetSettingsPathTemp());
+#if !OS_WASM
+    if (gSaveLockBusy) {
+        return fmt("%s\n\n%s\n\n%s?", failure,
+                   Tr("Close all other SteadfastPDF instances using this settings profile and try again."),
+                   Tr("Exit Application"));
+    }
+#endif
+    return fmt("%s\n\n%s?", failure, Tr("Exit Application"));
 }
 
 // Settings aren't written on every change; this gets the current state, including
@@ -1594,7 +1805,8 @@ bool LoadSettings() {
     }
 #endif
     {
-        Str prefsData = len(gInMemoryPrefs) > 0 ? gInMemoryPrefs : file::ReadFile(settingsPath);
+        bool fromMemory = len(gInMemoryPrefs) > 0;
+        Str prefsData = fromMemory ? gInMemoryPrefs : file::ReadFile(settingsPath);
         gInMemoryPrefs = {};
 
         gSettings = NewSettings(prefsData);
@@ -1612,7 +1824,10 @@ bool LoadSettings() {
         }
         settingsMigrated |= MigrateToolbarSettings(prefsData);
         settingsMigrated |= MigrateLegacyFileTime(&gSettings->timeOfLastUpdateCheck);
-        RememberLastSavedPrefs(prefsData);
+        // An in-memory reload after a deferred save must not pretend that
+        // those bytes were written to disk. Otherwise the eventual retry
+        // would skip the write as an apparently unchanged snapshot.
+        if (!fromMemory) RememberLastSavedPrefs(prefsData);
         FreeSecret(&prefsData);
     }
     if (MigrateRenamedThemeNames()) {
@@ -1900,14 +2115,16 @@ void CleanUpSettings() {
 
 void ForceReloadSettings() {
     bool canSave = !gForTesting && !gDontSaveSettings && HasPermission(Perm::SavePreferences);
-    if (canSave) {
-        // a pending scheduled save must reach the file before we re-read it
-        FlushScheduledSaveSettings();
+    if (canSave && FlushPendingSettings()) {
+        // A pending scheduled save reached the file before we re-read it.
         ReloadSettings(true);
         return;
     }
 
-    // the file won't get the change (-for-testing, restricted): reload it from memory
+    // A current change must also take effect if a save was deferred, failed
+    // or is forbidden. Re-reading the older file would discard it (including
+    // privacy switches). Keep the existing retry pending and reload the
+    // current settings from memory rather than undoing the user's choice.
     SyncSettingsForSerialize();
     Str prevPrefs = file::ReadFile(GetSettingsPathTemp());
     defer { FreeSecret(&prevPrefs); };
@@ -1969,12 +2186,14 @@ void RegisterSettingsForFileChanges() {
     }
 
     ReportIf(gWatchedSettingsFile); // only call me once
+    gSettingsWatchRequested = true;
     TempStr path = GetSettingsPathTemp();
     auto fn = MkFunc0Void(SchedulePrefsReload);
     gWatchedSettingsFile = FileWatcherSubscribe(path, fn, true);
 }
 
 void UnregisterSettingsForFileChanges() {
+    gSettingsWatchRequested = false;
     FileWatcherUnsubscribe(gWatchedSettingsFile);
     gWatchedSettingsFile = nullptr;
 }

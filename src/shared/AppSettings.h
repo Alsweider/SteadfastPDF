@@ -38,6 +38,10 @@ SettingsRecoveryResult ResolveSettingsRecovery(bool restore, FILETIME expectedTi
 void OpenSettingsFile();
 void ScheduleSaveSettings();
 void FlushScheduledSaveSettings();
+// False means that coordination or filesystem access prevented saving.
+// The interactive exit path must ask before closing in that case.
+bool SaveSettingsForExit();
+TempStr SettingsSaveExitPromptText();
 void SaveSettingsNow();
 void ForceReloadSettings();
 void ReloadDeferredSettings();
