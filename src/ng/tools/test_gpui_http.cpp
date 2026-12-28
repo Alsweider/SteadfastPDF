@@ -9,6 +9,16 @@
 #include <cstring>
 #include <string>
 
+// The standalone executable supplies the host logging hook that GPUI expects.
+// Keep library diagnostics visible without linking the reader or its settings.
+namespace base {
+void log(Str s) {
+    if (s) {
+        std::fwrite(s.s, 1, static_cast<size_t>(s.len), stderr);
+    }
+}
+} // namespace base
+
 namespace gp = gpui;
 
 static bool Check(bool ok, const char* name) {
