@@ -121,6 +121,8 @@ jobs:
           bun tests/mouse-mode.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/command-names-language.ts -ng --no-build
+          bun tests/issue-5995.ts -ng --no-build
+          bun tests/theme-editor-ng.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/toolbar-mode-settings.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -404,6 +406,8 @@ jobs:
           bun tests/mouse-mode.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/command-names-language.ts --no-build
+          bun tests/issue-5995.ts --no-build
+          bun tests/change-theme-closed-window.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/toolbar-mode-settings.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
