@@ -9,20 +9,6 @@ inline void ThemeFollowNames(StrVec& names) {
     names.Append(Tr("Recolor images too"));
 }
 
-inline Str ThemeFollowHint(DocumentColorsFollowTheme mode) {
-    if (mode == DocumentColorsFollowTheme::Off) {
-        return Tr("The theme only changes the interface.");
-    }
-    if (GetParsedColor(gSettings->fixedPageUI.textColor, kColBlack) != kColBlack ||
-        GetParsedColor(gSettings->fixedPageUI.backgroundColor, kColWhite) != kColWhite) {
-        return Tr("Custom page colors in FixedPageUI take precedence.");
-    }
-    if (mode == DocumentColorsFollowTheme::Smart) {
-        return Tr("Text and paper match the theme. Most PDF images keep their colors.");
-    }
-    return Tr("The theme recolors the whole page, including images.");
-}
-
 inline int FollowThemeToIndex(DocumentColorsFollowTheme mode) {
     if (mode == DocumentColorsFollowTheme::Smart) {
         return 1;
@@ -44,6 +30,19 @@ inline DocumentColorsFollowTheme FollowThemeFromIndex(int idx) {
 }
 
 #include "ThemeEditor.h"
+
+inline Str ThemeFollowHint(const ThemeEditor& editor) {
+    if (editor.HasCustomPageColors()) {
+        return Tr("Custom page colors in FixedPageUI take precedence.");
+    }
+    if (editor.follow == DocumentColorsFollowTheme::Off) {
+        return Tr("The theme only changes the interface.");
+    }
+    if (editor.follow == DocumentColorsFollowTheme::Smart) {
+        return Tr("Text and paper match the theme. Most PDF images keep their colors.");
+    }
+    return Tr("The theme recolors the whole page, including images.");
+}
 
 inline Color ThemeHintColor() {
     return EnsureContrastRatio(ThemeWindowDarkerTextColor(), ThemeWindowControlBackgroundColor(), 4.5f);
@@ -74,11 +73,15 @@ enum class ThemeAction {
     Automatic,
     Controls,
     Preview,
-    Reset
+    Reset,
+    PageText,
+    PageBackground,
+    ResetPageColors
 };
 struct ThemeRequest {
     int id;
     bool create = false;
+    int pageField = -1; // 0 = text, 1 = background; -1 = theme colour
 };
 
 static void FinishThemeAction(bool invalidName = false);
@@ -119,12 +122,17 @@ static void ThemeRenamed(ThemeRequest* req, Str text) {
 static void ThemeColorPicked(ThemeRequest* req, ChangeColorsArgs* args) {
     auto* e = ActiveThemeEditor();
     bool valid = e && e->Accepts(req->id);
+    int pageField = req->pageField;
     delete req;
     if (!valid) {
         return;
     }
     if (args->didSelect) {
-        e->Picked(args);
+        if (pageField >= 0) {
+            e->PickedPageColor(args, pageField == 1);
+        } else {
+            e->Picked(args);
+        }
         FinishThemeAction();
     }
     ReturnToThemeEditor();
@@ -176,6 +184,18 @@ static void EditTheme(MainWindow* win, ThemeAction action) {
             break;
         case ThemeAction::Reset:
             e->ResetColors();
+            break;
+        case ThemeAction::PageText:
+        case ThemeAction::PageBackground:
+            if (IsMainWindowValidAndNotClosing(win)) {
+                bool background = action == ThemeAction::PageBackground;
+                auto* args = e->PagePicker(win, background);
+                args->onClose = MkFunc1(ThemeColorPicked, new ThemeRequest{e->BeginRequest(), false, background ? 1 : 0});
+                ShowChangeColorsDialog(args);
+            }
+            return;
+        case ThemeAction::ResetPageColors:
+            e->ResetPageColors();
             break;
     }
     FinishThemeAction();

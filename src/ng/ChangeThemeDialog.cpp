@@ -281,7 +281,9 @@ static void FinishThemeAction(bool invalidName) {
     dlg.invalidName = invalidName;
     auto* app = dlg.win && dlg.win->gpuiWin ? dlg.win->gpuiWin->app : nullptr;
     if (app) {
-        dlg.ddColor.SetSel(app, dlg.editor.field);
+        if (!dlg.documentColorsFollowThemeOnly) {
+            dlg.ddColor.SetSel(app, dlg.editor.field);
+        }
         dlg.ddFollow.SetSel(app, FollowThemeToIndex(dlg.editor.follow));
     }
     ScrollSelIntoView();
@@ -354,10 +356,9 @@ static void BuildThemeEditor(gp::Ctx* cx, gp::El* col) {
 static gp::El* ChangeThemeColumn(gp::Ctx* cx) {
     // orig's OnDocumentColorsFollowThemeChanged
     if (gChangeTheme.ddFollow.PollChanged(cx->app)) {
+        gChangeTheme.editor.request = 0;
         gChangeTheme.editor.follow = FollowThemeFromIndex(gChangeTheme.ddFollow.sel);
-        if (gChangeTheme.editor.preview) {
-            SetDialogDocumentColorsPreview(gChangeTheme.editor.follow);
-        }
+        gChangeTheme.editor.PreviewPageColors();
         PreviewDocumentColors();
     }
     gp::El* col = gp::Div(cx->a)->FlexCol()->W(gp::kFill);
@@ -419,7 +420,26 @@ static gp::El* ChangeThemeColumn(gp::Ctx* cx) {
                                ->MinW(0))
                    ->Child(gp::Div(cx->a)->Flex1())
                    ->Child(gChangeTheme.ddFollow.Build(cx, StrL("theme-follow"), kThemeComboDx)));
-    col->Child(ThemeHint(cx, ThemeFollowHint(gChangeTheme.editor.follow)));
+    auto listen = [](ThemeAction action) {
+        return gp::ListenTo(gChangeThemeView, &ChangeThemeView::OnEdit, (intptr_t)action);
+    };
+    auto& ed = gChangeTheme.editor;
+    col->Child(gp::Div(cx->a)
+                   ->FlexRow()
+                   ->ItemsCenter()
+                   ->W(gp::kFill)
+                   ->H(kToolDlgLineDy)
+                   ->Shrink0()
+                   ->PadX(kToolDlgPadDx)
+                   ->Gap(4)
+                   ->Child(DlgFilledButton(cx, GStrL("theme-page-text"), ed.PageColorLabel(false),
+                                           listen(ThemeAction::PageText)))
+                   ->Child(DlgFilledButton(cx, GStrL("theme-page-background"), ed.PageColorLabel(true),
+                                           listen(ThemeAction::PageBackground)))
+                   ->Child(gp::Div(cx->a)->Flex1())
+                   ->Child(DlgGhostButton(cx, GStrL("theme-page-reset"), Tr("Reset"),
+                                          listen(ThemeAction::ResetPageColors), !ed.CanResetPageColors())));
+    col->Child(ThemeHint(cx, ThemeFollowHint(ed)));
     // Enter runs Change, so it is drawn as the default button
     auto* apply = gChangeTheme.documentColorsFollowThemeOnly
                       ? nullptr
@@ -512,7 +532,7 @@ static void ChangeThemeOpenToolWindow(MainWindow* win) {
     desc.onOwnerClosed = ChangeThemeToolOnOwnerClosed;
     // the drop-down's line and the footer, the list over them
     int n = gChangeTheme.editor.Order().Count();
-    float clientDy = kThemeHintDy + kToolDlgLineDy + 2 * kToolDlgFootPadDy + kDlgBtnDy;
+    float clientDy = kThemeHintDy + 2 * kToolDlgLineDy + 2 * kToolDlgFootPadDy + kDlgBtnDy;
     if (!gChangeTheme.documentColorsFollowThemeOnly) {
         clientDy += kThemeHintDy + 3 * kToolDlgLineDy + (float)std::min(n, kThemeListRows) * kDlgListRowDy +
                     2 * kToolDlgFilesPadDy + 1;

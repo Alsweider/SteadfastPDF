@@ -483,6 +483,112 @@ static void ThemeEditorTest() {
     }
 }
 
+// Global page-colour draft: no duplicate theme, no persistence until Apply,
+// independent preview lifetimes, and reset restores original page colours.
+static void ThemeEditorPageColorsTest() {
+    Settings* previous = gSettings;
+    bool inverted = GetInvertPageColors();
+    gSettings = NewSettings(StrL("Theme = Aleroth\nDocumentColorsFollowTheme = off\n"));
+    CreateThemeCommands();
+    SetCurrentThemeFromSettings();
+    SetInvertPageColors(false);
+    int count = ThemeGetCount();
+    Color ink = MkRgb(0x21, 0x1a, 0x10);
+    Color paper = MkRgb(0xf0, 0xdf, 0xb8);
+    Color bg = 0;
+
+    ThemeEditor editor;
+    editor.Init();
+    utassert(!editor.HasCustomPageColors() && !editor.CanResetPageColors());
+    utassert(ThemePageRenderColors(bg) == kColBlack && bg == kColWhite);
+    Str before = SerializeSettings(gSettings, {}, SerializeOpt::All);
+    editor.SetPageColor(false, ink);
+    editor.SetPageColor(true, paper);
+    editor.SetPageColor(true, kColorUnset);
+    utassert(editor.PageColor(false) == ink && editor.PageColor(true) == paper);
+    utassert(editor.HasCustomPageColors() && editor.CanResetPageColors());
+    utassert(!editor.dirty && editor.Count() == count + 1);
+    editor.Preview(false);
+    utassert(ThemePageRenderColors(bg) == ink && bg == paper);
+    utassert(ThemeMainWindowBackgroundColor() == MkRgb(0x19, 0x2f, 0x34));
+    Str during = SerializeSettings(gSettings, {}, SerializeOpt::All);
+    utassert(str::Eq(before, during));
+    str::Free(before);
+    str::Free(during);
+
+    // Independent Advanced Settings preview keeps its own lifecycle.
+    SetDocumentColorsFollowThemePreview(DocumentColorsFollowTheme::Smart);
+    utassert(GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Off);
+    editor.preview = false;
+    editor.Preview(false);
+    utassert(GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Smart);
+    ClearDocumentColorsFollowThemePreview();
+    utassert(ThemePageRenderColors(bg) == kColBlack && bg == kColWhite);
+    editor.preview = true;
+    editor.Preview(false);
+    utassert(ThemePageRenderColors(bg) == ink && bg == paper);
+    editor.Cancel();
+    utassert(ThemePageRenderColors(bg) == kColBlack && bg == kColWhite);
+    editor.Init();
+    utassert(!editor.HasCustomPageColors());
+
+    // Commit uses the same FixedPageUI values as the advanced settings editor.
+    editor.SetPageColor(false, ink);
+    editor.SetPageColor(true, paper);
+    editor.Preview(false);
+    editor.Commit(false);
+    utassert(ThemeGetCount() == count);
+    utassert(str::Eq(gSettings->theme, StrL("Aleroth")));
+    utassert(GetParsedColor(gSettings->fixedPageUI.textColor, kColBlack) == ink);
+    utassert(GetParsedColor(gSettings->fixedPageUI.backgroundColor, kColWhite) == paper);
+    utassert(ThemePageRenderColors(bg) == ink && bg == paper);
+
+    Str saved = SerializeSettings(gSettings, {}, SerializeOpt::All);
+    Settings* loaded = NewSettings(saved);
+    utassert(GetParsedColor(loaded->fixedPageUI.textColor, kColBlack) == ink);
+    utassert(GetParsedColor(loaded->fixedPageUI.backgroundColor, kColWhite) == paper);
+    utassert(len(*loaded->themes) == 0);
+    DeleteSettings(loaded);
+    str::Free(saved);
+
+    // Changing the selected interface theme must not replace custom paper.
+    editor.Init();
+    editor.sel = 1;
+    editor.follow = DocumentColorsFollowTheme::Smart;
+    editor.Preview(false);
+    utassert(ThemePageRenderColors(bg) == ink && bg == paper);
+    editor.Commit(false);
+    utassert(str::Eq(gSettings->theme, StrL("Light")));
+    utassert(ThemePageRenderColors(bg) == ink && bg == paper);
+
+    // Reset is a draft as well. Cancellation keeps the saved custom colours.
+    editor.Init();
+    editor.ResetPageColors();
+    editor.Preview(true);
+    utassert(!editor.CanResetPageColors());
+    utassert(ThemePageRenderColors(bg) == kColBlack && bg == kColWhite);
+    editor.Cancel();
+    utassert(ThemePageRenderColors(bg) == ink && bg == paper);
+    editor.Init();
+    editor.ResetPageColors();
+    editor.Commit(true);
+    utassert(GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Off);
+    utassert(ThemePageRenderColors(bg) == kColBlack && bg == kColWhite);
+    utassert(str::Eq(gSettings->theme, StrL("Light")) && ThemeGetCount() == count);
+
+    editor.Cancel();
+    FreeThemes();
+    FreeAcceleratorTables();
+    FreeCustomCommands();
+    DeleteSettings(gSettings);
+    gSettings = previous;
+    if (previous) {
+        RebuildSettingsCommands();
+        SetCurrentThemeFromSettings();
+    }
+    SetInvertPageColors(inverted);
+}
+
 // Keep the new preset's reviewed colours and preserve profiles that already
 // use its name for a custom palette.
 static void SteadfastThemeTest(Str name, Str lowerName, Color background, const Str (&expected)[dimof(kThemeFields)]) {
@@ -2109,6 +2215,7 @@ int RunAppUnitTests(bool forAi) {
     // Saving a custom theme rebuilds the global command and accelerator tables.
     // Run after the tests which rely on the startup command IDs.
     ThemeEditorTest();
+    ThemeEditorPageColorsTest();
     TannenwaldThemeTest();
     AlerothThemeTest();
 #endif

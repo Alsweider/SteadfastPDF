@@ -18,6 +18,10 @@ Theme = Light
 LastDarkTheme = Charcoal
 DocumentColorsFollowTheme = off
 ToolbarShowReadAloud = false
+FixedPageUI [
+    TextColor = #000000
+    BackgroundColor = #ffffff
+]
 `;
 
 async function request(client: ControlClient, action: string, window: string, ...args: (string | number)[]): Promise<string> {
@@ -103,6 +107,37 @@ function value(s: string, key: string): string {
   return new RegExp(`^\\s*${key}\\s*=([^\\r\\n]*)$`, "m").exec(s)?.[1]?.trim() ?? "";
 }
 
+function assertPageColors(s: string, ink: string, paper: string): void {
+  const block = /^FixedPageUI[^\S\r\n]*\[\r?\n([\s\S]*?)^\]/m.exec(s)?.[1] ?? "";
+  const text = value(block, "TextColor").toLowerCase() || "#000000";
+  const bg = value(block, "BackgroundColor").toLowerCase() || "#ffffff";
+  if (text !== ink || bg !== paper) throw new Error(`${name}: document colours ${text}, ${bg}; expected ${ink}, ${paper}`);
+}
+
+// The shared picker has a real RGB edit, in a separate tool window. Only
+// Select (not Cancel) may update the editor's draft.
+async function pickPageColor(client: ControlClient, label: string, color: string, confirm = true): Promise<void> {
+  const picker = "changecolor";
+  await click(client, label);
+  await waitText(client, "label='Select'", picker);
+  await request(client, "activate", picker);
+  await pollUntil(() => request(client, "state", picker), (s) => s.startsWith("OK") && s.includes("edit=1"), {
+    error: (s) => `${name}: colour picker did not focus RGB edit: ${s}`,
+  });
+  const result = await request(client, "input", picker, "key", 0x41, 1, 0, 0); // Ctrl+A
+  if (!result.startsWith("OK")) throw new Error(`${name}: RGB select all failed`);
+  for (const c of color) {
+    const res = await request(client, "input", picker, "char", c.charCodeAt(0), 0, 0, 0);
+    if (!res.startsWith("OK")) throw new Error(`${name}: RGB input failed: ${res}`);
+  }
+  await pollUntil(() => request(client, "state", picker), (s) => s.toLowerCase().includes(`edittext='${color}'`), {
+    error: (s) => `${name}: wrong RGB edit value: ${s}`,
+  });
+  await click(client, confirm ? "Select" : "Cancel", picker);
+  await closed(client, picker);
+  await request(client, "activate", tool);
+}
+
 function assertTheme(s: string, theme: string, custom: string, exists: boolean): void {
   if (value(s, "Theme") !== theme || s.split("\n").some((l) => l.trim() === `Name = ${custom}`) !== exists) {
     throw new Error(`${name}: expected Theme=${theme}, custom theme '${custom}' present=${exists}`);
@@ -169,6 +204,48 @@ export async function testit(): Promise<void> {
     assertTheme(text, "Light", "My theme", false);
     console.log("PASS: deletion requires confirmation and only Apply persists it");
 
+    // Preview a different paper colour in the actual dialog. A cancelled
+    // colour picker does not change it; an unrelated save must not persist it.
+    await pickPageColor(client, "Background Color: #ffffff", "#f0dfb8", false);
+    await waitText(client, "label='Background Color: #ffffff'");
+    await pickPageColor(client, "Background Color: #ffffff", "#f0dfb8");
+    await waitText(client, "label='Background Color: #f0dfb8'");
+    await invoke(client, "CmdToggleToolbarShowReadAloud");
+    await pollUntil(read, (s) => value(s, "ToolbarShowReadAloud") === "false", {
+      error: () => `${name}: ordinary save during paper preview did not complete`,
+    });
+    assertPageColors(read(), "#000000", "#ffffff");
+    await click(client, "Cancel");
+    await closed(client);
+    await open(client);
+    await waitText(client, "label='Background Color: #ffffff'");
+    await pickPageColor(client, "Text Color: #000000", "#211a10");
+    await pickPageColor(client, "Background Color: #ffffff", "#f0dfb8");
+    await waitText(client, "label='Text Color: #211a10'");
+    await click(client, "Apply");
+    text = await pollUntil(read, (s) => {
+      try { assertPageColors(s, "#211a10", "#f0dfb8"); return true; } catch { return false; }
+    }, { error: () => `${name}: Apply did not save both page colours` });
+    assertTheme(text, "Light", "Light (2)", false);
+    assertTheme(text, "Light", "My theme", false);
+    await waitText(client, "label='Apply'");
+    console.log("PASS: actual page colour picker, draft isolation and Apply without creating a custom theme");
+
+    await click(client, "Reset");
+    await waitText(client, "label='Background Color: #ffffff'");
+    await waitText(client, "label='Text Color: #000000'");
+    assertPageColors(read(), "#211a10", "#f0dfb8");
+    await click(client, "Cancel");
+    await closed(client);
+    await open(client);
+    await waitText(client, "label='Background Color: #f0dfb8'");
+    await click(client, "Reset");
+    await click(client, "Apply");
+    await pollUntil(read, (s) => {
+      try { assertPageColors(s, "#000000", "#ffffff"); return true; } catch { return false; }
+    }, { error: () => `${name}: Reset and Apply did not restore default page colours` });
+    console.log("PASS: resetting page colours is cancellable and only Apply persists it");
+
     await click(client, "Cancel");
     await closed(client);
     postMessage(frame, WM_CLOSE, 0, 0);
@@ -178,6 +255,7 @@ export async function testit(): Promise<void> {
     await killAndWait(proc);
   }
   assertTheme(read(), "Light", "My theme", false);
+  assertPageColors(read(), "#000000", "#ffffff");
   console.log(`${name}: OK`);
 }
 
