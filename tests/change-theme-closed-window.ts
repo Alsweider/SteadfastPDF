@@ -35,7 +35,7 @@ function findWindows(pid: number, pred: (hwnd: number) => boolean): number[] {
 }
 
 const frames = (pid: number) => findWindows(pid, (h) => getClassName(h) === FRAME_CLASS);
-const themeDialogs = (pid: number) => findWindows(pid, (h) => getWindowText(h) === "Change Theme");
+const themeDialogs = (pid: number) => findWindows(pid, (h) => getWindowText(h) === "Edit themes");
 
 export async function testit(): Promise<void> {
   if (!IS_WIN || USE_NG) {

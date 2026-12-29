@@ -52,6 +52,11 @@
 #include "StripGroups.h"
 #include "AppUnitTests.h"
 #include "Theme.h"
+#include "Translations.h"
+#include "PdfDarkMode.h"
+#include "SumatraDialogs.h"
+#include "ThemeEditor.h"
+#include "Accelerators.h"
 #include "PDFScript.h"
 #include "RegistryPreview.h"
 #include "RegistrySearchFilter.h"
@@ -289,6 +294,155 @@ static void PaletteRowColorTest() {
     if (!prevSettings) {
         DeleteSettings(gSettings);
         gSettings = nullptr;
+    }
+}
+
+// A save may run at any time while the modeless theme window is open.
+static void ThemeEditorTest() {
+    Settings* previous = gSettings;
+    gSettings = NewSettings(StrL("Theme = Light\nLastDarkTheme = Charcoal\nDocumentColorsFollowTheme = off\n"));
+    CreateThemeCommands();
+    SetCurrentThemeFromSettings();
+    int count = ThemeGetCount();
+    ThemeEditor editor;
+    editor.Init();
+    utassert(editor.Count() == count + 1);
+    utassert(editor.Order().Count() == editor.Count());
+    utassert(editor.SelectedRow() == 1 && editor.Order().Selection(1) == 1);
+    Str before = SerializeSettings(gSettings, {}, SerializeOpt::All);
+    editor.sel = 0;
+    utassert(ThemeModeIndex(false) == 0);
+    utassert(str::Eq(editor.SystemDraft(ThemeModeIndex(true))->value.name, StrL("Charcoal")));
+    utassert(!editor.CreateNamed(StrL("Light")));
+    utassert(editor.CreateNamed(editor.SuggestedName()));
+    utassert(editor.Custom() && !editor.Selected()->colorizeControls && !editor.CanReset());
+    utassert(!str::Eq(editor.Selected()->name, editor.SuggestedName()));
+    editor.SetColor(StrL("#445566"));
+    editor.field = kThemeBaseColors;
+    editor.SetColor(StrL("#aabbcc"));
+    editor.Duplicate();
+    utassert(str::Eq(editor.ColorField()->s, StrL("#aabbcc")));
+    utassert(!editor.CanReset());
+    editor.SetColor(StrL("#112233"));
+    editor.ToggleControls();
+    utassert(editor.CanReset());
+    auto order = editor.Order();
+    utassert(order.Count() == editor.Count() + 2);
+    utassert(order.Selection(0) == 0 && order.Selection(1) == -1 && order.Selection(4) == -1);
+    utassert(order.Selection(1, -1) == 0 && order.Selection(1, 1) == count + 1);
+    utassert(order.Selection(4, -1) == editor.sel && order.Selection(4, 1) == 1);
+    utassert(editor.SelectedRow() == 3);
+    for (int i = 0; i < editor.Count(); i++) {
+        utassert(order.Selection(order.Row(i)) == i);
+    }
+    int copy = editor.sel;
+    utassert(editor.CreateNamed(StrL("New palette")));
+    utassert(!editor.CanReset());
+    for (auto& f : kThemeFields) {
+        utassert(str::EqI((editor.Selected()->*f.member).s, (ThemeAt(0)->*f.member).s));
+    }
+    editor.SetColor(StrL("#123456"));
+    editor.ToggleControls();
+    utassert(editor.Rename(StrL("Morning")));
+    editor.preview = false;
+    editor.follow = DocumentColorsFollowTheme::Legacy;
+    int newRow = editor.sel;
+    editor.ResetColors();
+    utassert(!editor.CanReset() && editor.Count() == count + 4 && editor.sel == newRow);
+    utassert(str::Eq(editor.Selected()->name, StrL("Morning")));
+    utassert(!editor.Selected()->colorizeControls && !editor.preview &&
+             editor.follow == DocumentColorsFollowTheme::Legacy);
+    utassert(str::EqI(editor.ColorField()->s, ThemeAt(0)->activeTabBackgroundColor.s));
+    editor.sel = copy;
+    utassert(str::Eq(editor.ColorField()->s, StrL("#112233")));
+    editor.sel = copy - 1;
+    editor.Remove();
+    utassert(editor.CanReset());
+    editor.ResetColors();
+    utassert(str::Eq(editor.ColorField()->s, StrL("#aabbcc")));
+    utassert(str::Eq(editor.Selected()->textColor.s, StrL("#445566")));
+    utassert(!editor.Selected()->colorizeControls);
+    editor.preview = true;
+    editor.Preview(false);
+    editor.Cancel();
+    editor.Init();
+    utassert(editor.Count() == count + 1);
+    editor.SetColor(editor.ColorField()->s);
+    utassert(!editor.dirty);
+    editor.sel = 2;
+    editor.follow = DocumentColorsFollowTheme::Smart;
+    editor.Preview(false);
+    utassert(GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Smart);
+    utassert(ThemeGetCurrentIndex() == 0);
+    utassert(ThemeWindowBackgroundColor() == kColBlack);
+    editor.SetColor(StrL("#b1c2d3"));
+    utassert(editor.Custom() && editor.Count() == count + 2);
+    utassert(!editor.Rename(StrL("system")));
+    utassert(!editor.Rename(StrL("DARK")));
+    utassert(!editor.Rename(StrL("bad\nname")));
+    utassert(editor.Rename(StrL("Night reading")));
+    editor.field = 4;
+    editor.SetColor({});
+    editor.Preview(false);
+    utassert(ThemeWindowTextColor() == MkRgb(0xb1, 0xc2, 0xd3));
+    Str during = SerializeSettings(gSettings, {}, SerializeOpt::All);
+    utassert(str::Eq(before, during));
+    editor.Cancel();
+    utassert(GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Off);
+    utassert(str::Eq(gSettings->lastDarkTheme, StrL("Charcoal")));
+    utassert(ThemeWindowTextColor() != MkRgb(0xb1, 0xc2, 0xd3));
+    editor.Commit(false);
+    utassert(ThemeGetCount() == count + 1);
+    Vec<ThemeMenuRow> menu;
+    BuildThemeMenuRows(menu);
+    utassert(len(menu) >= count + 6);
+    if (len(menu) >= count + 6) {
+        utassert(menu[0].cmdId == gLastSetThemeCmdId);
+        utassert(!menu[1].cmdId && !menu[2].cmdId && !menu[4].cmdId && !menu[5].cmdId);
+        utassert(menu[3].cmdId == gCurrSetThemeCmdId && str::Eq(menu[3].title, StrL("Night reading")));
+        utassert(menu[6].cmdId == gFirstSetThemeCmdId && str::Eq(menu[6].title, StrL("Light")));
+    }
+    Str saved = SerializeSettings(gSettings, {}, SerializeOpt::All);
+    Settings* loaded = NewSettings(saved);
+    utassert(str::Eq(loaded->theme, StrL("Night reading")));
+    utassert(str::Eq(loaded->lastDarkTheme, loaded->theme));
+    utassert(str::Eq(loaded->documentColorsFollowTheme, StrL("smart")));
+    utassert(len(*loaded->themes) == 1);
+    if (len(*loaded->themes) == 1) {
+        auto* custom = (*loaded->themes)[0];
+        utassert(str::EqI(custom->textColor.s, StrL("#b1c2d3")));
+        utassert(!len(custom->activeTabBackgroundColor.s));
+    }
+    DeleteSettings(loaded);
+    str::Free(before);
+    str::Free(during);
+    str::Free(saved);
+    editor.Init();
+    utassert(!editor.CanReset());
+    editor.SetColor(StrL("#112233"));
+    editor.Preview(false);
+    editor.ResetColors();
+    editor.Preview(false);
+    utassert(ThemeWindowTextColor() == MkRgb(0xb1, 0xc2, 0xd3));
+    utassert(!editor.CanReset());
+    utassert(editor.Rename(StrL("Night sky")));
+    utassert(str::Eq(editor.SystemDraft(ThemeModeIndex(true))->value.name, StrL("Night sky")));
+    editor.Remove();
+    utassert(str::Eq(editor.SystemDraft(ThemeModeIndex(true))->value.name, StrL("Dark")));
+    utassert(editor.Order().Count() == count + 1 && editor.SelectedRow() == 1);
+    editor.Commit(false);
+    SetTheme(StrL("System"));
+    utassert(gCurrSetThemeCmdId == gLastSetThemeCmdId && str::Eq(gSettings->theme, StrL("System")));
+    utassert(ThemeGetCount() == count);
+    utassert(!str::Eq(gSettings->lastDarkTheme, StrL("Night reading")));
+    FreeThemes();
+    FreeAcceleratorTables();
+    FreeCustomCommands();
+    DeleteSettings(gSettings);
+    gSettings = previous;
+    if (previous) {
+        RebuildSettingsCommands();
+        SetCurrentThemeFromSettings();
     }
 }
 
@@ -1803,6 +1957,9 @@ int RunAppUnitTests(bool forAi) {
     utassert(DocController_UnitTestDestroyHook());
     utassert(Commands_UnitTestIdLimit());
     ReadAloudHighlight_UnitTests();
+    // Saving a custom theme rebuilds the global command and accelerator tables.
+    // Run after the tests which rely on the startup command IDs.
+    ThemeEditorTest();
 #endif
     CrashHandler_UnitTests();
     return utassert_print_results();

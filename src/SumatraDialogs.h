@@ -157,7 +157,7 @@ ILayout* NewDlgFooter(VirtButton* cancel, VirtButton* ok, VirtButton* extra = nu
 VirtListBox* NewDlgList(int dpi, PlatformFont* font);
 void SetDlgListColors(VirtListBox* lb);
 ILayout* NewDlgListBox(VirtListBox* lb);
-void DrawDlgListItem(VirtListBox* lb, Gfx* gfx, Rect rc, bool selected, Str text, Str meta);
+void DrawDlgListItem(VirtListBox* lb, Gfx* gfx, Rect rc, bool selected, Str text, Str meta, int trailingDx = 0);
 Edit* NewDlgEdit(HWND parent, PlatformFont* font, Str text, int idealChars);
 Checkbox* NewDlgCheckbox(HWND parent, Str text, PlatformFont* font, bool checked);
 Checkbox* NewDlgRadio(HWND parent, Str text, PlatformFont* font, bool checked, bool groupStart);

@@ -37,6 +37,7 @@
 #include "Favorites.h"
 #include "TableOfContents.h"
 #include "Translations.h"
+#include "ThemeList.h"
 #include "ShortcutParse.h"
 #include "Accelerators.h"
 #include "CommandAvailability.h"
@@ -390,9 +391,22 @@ static void AppendRecentFilesToMenu(MenuModel* menu) {
 }
 
 static void AppendThemesToMenu(MenuModel* menu) {
-    Vec<CustomCommand*> cmds;
-    GetCommandsWithOrigId(cmds, CmdSetTheme);
-    AppendCommandsToMenu(menu, cmds, true);
+    Vec<ThemeMenuRow> rows;
+    BuildThemeMenuRows(rows);
+    for (auto& row : rows) {
+        if (!len(row.title)) {
+            MenuAppendSeparator(menu);
+            continue;
+        }
+        auto* item = MenuAppend(menu);
+        item->title = str::Dup(row.title);
+        item->titleOwned = true;
+        item->cmdId = row.cmdId;
+        item->disabled = !row.cmdId;
+        if (row.cmdId) {
+            item->accel = str::Dup(ShortcutsForCmdTemp(row.cmdId, 1));
+        }
+    }
 }
 
 static void AppendMouseModesToMenu(MenuModel* menu) {
@@ -504,9 +518,6 @@ MenuModel* BuildMenuFromDef(MenuDef* menuDef, BuildMenuCtx* ctx) {
     }
     bool addExternalViewersNext = false;
 
-    if (menuDef == menuDefThemes) {
-        AppendThemesToMenu(menu);
-    }
     if (menuDef == menuDefMouseMode) {
         AppendMouseModesToMenu(menu);
     }
@@ -517,6 +528,9 @@ MenuModel* BuildMenuFromDef(MenuDef* menuDef, BuildMenuCtx* ctx) {
     while (true) {
         MenuDef md = menuDef[i];
         if (len(md.title) == 0) { // sentinel
+            if (menuDef == menuDefThemes) {
+                AppendThemesToMenu(menu);
+            }
             break;
         }
         i++;

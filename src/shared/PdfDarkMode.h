@@ -45,6 +45,9 @@ DocumentColorsFollowTheme DocumentColorsFollowThemeFromString(Str v);
 void SetDocumentColorsFollowTheme(DocumentColorsFollowTheme mode);
 void SetDocumentColorsFollowThemePreview(DocumentColorsFollowTheme mode);
 void ClearDocumentColorsFollowThemePreview();
+// Independent of Advanced Settings. Either window may be closed first.
+void SetDialogDocumentColorsPreview(DocumentColorsFollowTheme mode);
+void ClearDialogDocumentColorsPreview();
 u32 PdfDarkModeComputeOptionsHash();
 
 bool PdfDarkModeIsDecorativeStripImage(const RectF& imgRect, const RectF& pageBounds);

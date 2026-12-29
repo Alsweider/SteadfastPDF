@@ -15,6 +15,7 @@ License: GPLv3 */
 #endif
 
 #include "Theme.h"
+#include "ThemeList.h"
 
 // The installer and uninstaller do not load theme settings.
 static bool HasCurrentTheme();
@@ -489,12 +490,29 @@ static Theme* gCurrentTheme = &gFallbackTheme;
 static Theme* gThemeLight = nullptr;
 static Themes* gParsedThemes = nullptr;
 
+// A dialog owns its drafts. Only painting sees this override. In particular,
+// the system theme, the menu check mark and session saves use committed state.
+static Theme* gPreviewTheme = nullptr;
+static int gPreviewIndex = -1;
+
+static Theme* DisplayTheme() {
+    return gPreviewTheme ? gPreviewTheme : gCurrentTheme;
+}
+
+static int DisplayThemeIndex() {
+    return gPreviewTheme ? gPreviewIndex : gCurrThemeIndex;
+}
+
+const Theme* ThemeAt(int idx) {
+    return idx >= 0 && idx < gThemeCount ? (*gThemes)[idx] : nullptr;
+}
+
 static bool HasCurrentTheme() {
     return gCurrentTheme != &gFallbackTheme;
 }
 
 bool IsCurrentThemeDefault() {
-    return gCurrThemeIndex == 0;
+    return DisplayThemeIndex() == 0;
 }
 
 // Windows high contrast mode. The user picked a system-wide palette because
@@ -537,6 +555,8 @@ bool ThemeUsesHighContrastColors() {
 }
 
 void FreeThemes() {
+    gPreviewTheme = nullptr;
+    gPreviewIndex = -1;
     gCurrentTheme = &gFallbackTheme;
     gThemeLight = nullptr;
     gUseHighContrast = false;
@@ -558,7 +578,10 @@ void TranslateThemeCommandNames() {
     if (gFirstSetThemeCmdId == 0) {
         return;
     }
-    for (int id = gFirstSetThemeCmdId; id <= gLastSetThemeCmdId; id++) {
+    if (CustomCommand* system = FindCustomCommand(gLastSetThemeCmdId)) {
+        SetCustomCommandName(system, ThemeSystemLabel());
+    }
+    for (int id = gFirstSetThemeCmdId; id < gLastSetThemeCmdId; id++) {
         // null while the settings are being reloaded: the commands are re-created after
         if (CustomCommand* cmd = FindCustomCommand(id)) {
             SetCustomCommandName(cmd, ThemeCommandNameTemp(GetCommandStringArg(cmd, kCmdArgTheme, {})));
@@ -611,11 +634,45 @@ void CreateThemeCommands() {
         if (i == 0) {
             gFirstSetThemeCmdId = cmd->id;
         }
-        if (i == gThemeCount - 1) {
-            gLastSetThemeCmdId = cmd->id;
-        }
     }
+    // Append System so that all existing theme IDs keep their index offsets.
+    auto* args = NewStringArg(kCmdArgTheme, StrL("System"));
+    gLastSetThemeCmdId = CreateCustomCommand(StrL("System"), CmdSetTheme, args, ThemeSystemLabel())->id;
     gCurrSetThemeCmdId = gFirstSetThemeCmdId + gCurrThemeIndex;
+}
+
+void BuildThemeMenuRows(Vec<ThemeMenuRow>& rows) {
+    if (!gThemeCount || !gFirstSetThemeCmdId) {
+        return;
+    }
+    int custom = len(*gSettings->themes);
+    ThemeListOrder order{gThemeCount - custom, custom};
+    VecAppend(rows, ThemeMenuRow{ThemeSystemLabel(), gLastSetThemeCmdId});
+    for (int row = 1; row < order.Count(); row++) {
+        int sel = order.Selection(row);
+        if (sel < 0) {
+            VecAppend(rows, ThemeMenuRow{});
+            VecAppend(rows, ThemeMenuRow{order.Heading(row), 0});
+            continue;
+        }
+        Str title = str::ReplaceTemp(ThemeGetNameAt(sel - 1), StrL("&"), StrL("&&"));
+        VecAppend(rows, ThemeMenuRow{title, gFirstSetThemeCmdId + sel - 1});
+    }
+
+    // Preserve additional CmdSetTheme shortcuts defined in settings.
+    Vec<CustomCommand*> cmds;
+    GetCommandsWithOrigId(cmds, CmdSetTheme);
+    bool first = true;
+    for (auto* cmd : cmds) {
+        if (!len(cmd->name) || (cmd->id >= gFirstSetThemeCmdId && cmd->id <= gLastSetThemeCmdId)) {
+            continue;
+        }
+        if (first) {
+            VecAppend(rows, ThemeMenuRow{});
+            first = false;
+        }
+        VecAppend(rows, ThemeMenuRow{cmd->name, cmd->id});
+    }
 }
 
 // when true, the user picked "System" as the theme: we resolve it to the
@@ -656,7 +713,25 @@ int ThemeGetCurrentIndex() {
     return gCurrThemeIndex;
 }
 
-void SetThemeByIndex(int themeIdx) {
+void PreviewTheme(Theme* theme, int index) {
+    if (!HasCurrentTheme()) {
+        return;
+    }
+    gPreviewTheme = theme;
+    gPreviewIndex = index;
+    RecalcUseHighContrast();
+    ThemeStartPlatformColors();
+    SumatraUpdateTheme();
+    ThemeFinishPlatformColors();
+}
+
+void ClearThemePreview() {
+    if (gPreviewTheme) {
+        PreviewTheme(nullptr, -1);
+    }
+}
+
+static void SetResolvedTheme(int themeIdx, bool followSystem) {
     if (!gSettings || gThemeCount == 0) {
         return;
     }
@@ -664,13 +739,15 @@ void SetThemeByIndex(int themeIdx) {
     if (themeIdx < 0 || themeIdx >= gThemeCount) {
         themeIdx = 0;
     }
-    gThemeFollowsSystem = false;
-    bool themeChanged = (gCurrThemeIndex != themeIdx);
+    bool themeChanged = gPreviewTheme || gCurrThemeIndex != themeIdx || gThemeFollowsSystem != followSystem;
+    gThemeFollowsSystem = followSystem;
+    gPreviewTheme = nullptr;
+    gPreviewIndex = -1;
     gCurrThemeIndex = themeIdx;
-    gCurrSetThemeCmdId = gFirstSetThemeCmdId + themeIdx;
+    gCurrSetThemeCmdId = followSystem ? gLastSetThemeCmdId : gFirstSetThemeCmdId + themeIdx;
     gCurrentTheme = (*gThemes)[gCurrThemeIndex];
     RecalcUseHighContrast(); // it depends on which theme is current
-    str::ReplaceWithCopy(&gSettings->theme, gCurrentTheme->name);
+    str::ReplaceWithCopy(&gSettings->theme, followSystem ? StrL("System") : gCurrentTheme->name);
     RememberLastLightDarkTheme();
     ThemeStartPlatformColors();
     // always, not only when the theme changed: the same theme can resolve to
@@ -680,7 +757,11 @@ void SetThemeByIndex(int themeIdx) {
         UpdateAfterThemeChange();
     }
     ThemeFinishPlatformColors();
-};
+}
+
+void SetThemeByIndex(int themeIdx) {
+    SetResolvedTheme(themeIdx, false);
+}
 
 // Map removed / renamed themes so existing settings keep working.
 static Str ResolveThemeAlias(Str name) {
@@ -788,6 +869,14 @@ static int GetPreferredDarkThemeIndex() {
     return idx >= 0 ? idx : 0;
 }
 
+int ThemeModeIndex(bool dark) {
+    return dark ? GetPreferredDarkThemeIndex() : GetPreferredLightThemeIndex();
+}
+
+int ThemeSystemIndex() {
+    return ThemeModeIndex(OsAppsUseDarkMode());
+}
+
 void SetTheme(Str name) {
     if (!gSettings || !gThemeLight) {
         return;
@@ -795,10 +884,7 @@ void SetTheme(Str name) {
     if (str::EqI(name, StrL("System"))) {
         // resolve to the preferred light/dark theme from the OS setting; keep
         // "System" in prefs so it persists and keeps following the OS
-        int idx = OsAppsUseDarkMode() ? GetPreferredDarkThemeIndex() : GetPreferredLightThemeIndex();
-        SetThemeByIndex(idx);
-        gThemeFollowsSystem = true;
-        str::ReplaceWithCopy(&gSettings->theme, StrL("System"));
+        SetResolvedTheme(ThemeSystemIndex(), true);
         return;
     }
     name = ResolveThemeAlias(name);
@@ -916,7 +1002,7 @@ Color ThemeDocumentColors(Color& bg) {
 
     // the system palette is exact: tinting it away from COLOR_WINDOW is the
     // kind of "close enough" color high contrast mode exists to avoid
-    if (gCurrThemeIndex < 3 && !gUseHighContrast) {
+    if (DisplayThemeIndex() < 3 && !gUseHighContrast) {
         bg = AccentColor(bg, 8);
     }
     return text;
@@ -985,7 +1071,7 @@ static Color ThemePageRenderColorsNoInvert(Color& bg) {
     text = ThemeWindowTextColor();
     bg = ThemeMainWindowBackgroundColor();
 
-    if (gCurrThemeIndex < 3) {
+    if (DisplayThemeIndex() < 3) {
         bg = AccentColor(bg, 8);
     }
     return text;
@@ -1018,15 +1104,15 @@ Color ThemePageLinkColor(Color pageBg) {
 
 Color ThemeControlBackgroundColor() {
     return gUseHighContrast || !HasCurrentTheme() ? SysWindowBgColor()
-                                                  : GetThemeCol(gCurrentTheme->controlBackgroundColor, kColRed);
+                                                  : GetThemeCol(DisplayTheme()->controlBackgroundColor, kColRed);
 }
 
 Color ThemeMainWindowBackgroundColor() {
     if (gUseHighContrast || !HasCurrentTheme()) {
         return SysWindowBgColor();
     }
-    Color bgColor = GetThemeCol(gCurrentTheme->backgroundColor, kColRed);
-    if (gCurrThemeIndex == 0 && gSettings) {
+    Color bgColor = GetThemeCol(DisplayTheme()->backgroundColor, kColRed);
+    if (DisplayThemeIndex() == 0 && gSettings) {
         // Special behavior for light theme.
         ParsedColor* bgParsed = GetPrefsColor(gSettings->mainWindowBackground);
         if (bgParsed->parsedOk && !IsDefaultMainWinColor(bgParsed)) {
@@ -1038,12 +1124,12 @@ Color ThemeMainWindowBackgroundColor() {
 
 Color ThemeWindowBackgroundColor() {
     return gUseHighContrast || !HasCurrentTheme() ? SysWindowBgColor()
-                                                  : GetThemeCol(gCurrentTheme->backgroundColor, kColRed);
+                                                  : GetThemeCol(DisplayTheme()->backgroundColor, kColRed);
 }
 
 Color ThemeWindowTextColor() {
     return gUseHighContrast || !HasCurrentTheme() ? SysWindowTextColor()
-                                                  : GetThemeCol(gCurrentTheme->textColor, kColRed);
+                                                  : GetThemeCol(DisplayTheme()->textColor, kColRed);
 }
 
 static Color BlendTextAndBgHalfway() {
@@ -1072,7 +1158,7 @@ Color ThemeWindowTextDisabledColor() {
     if (gUseHighContrast) {
         return SysDisabledTextColor();
     }
-    Color col = GetThemeCol(gCurrentTheme->disabledTextColor, BlendTextAndBgHalfway());
+    Color col = GetThemeCol(DisplayTheme()->disabledTextColor, BlendTextAndBgHalfway());
     return WithMinContrast(col, kMinDisabledTextContrast);
 }
 
@@ -1083,7 +1169,7 @@ Color ThemeWindowDarkerTextColor() {
     }
     // fallback: slightly muted primary text (not as flat as disabled)
     Color fallback = AccentColor(ThemeWindowTextColor(), 40);
-    Color col = GetThemeCol(gCurrentTheme->darkerTextColor, fallback);
+    Color col = GetThemeCol(DisplayTheme()->darkerTextColor, fallback);
     return WithMinContrast(col, kMinSecondaryTextContrast);
 }
 
@@ -1092,8 +1178,9 @@ Color ThemeWindowControlBackgroundColor() {
 }
 
 Color ThemeActiveTabBackgroundColor() {
-    return gUseHighContrast ? SysWindowBgColor()
-                            : GetThemeCol(gCurrentTheme->activeTabBackgroundColor, ThemeWindowControlBackgroundColor());
+    return gUseHighContrast
+               ? SysWindowBgColor()
+               : GetThemeCol(DisplayTheme()->activeTabBackgroundColor, ThemeWindowControlBackgroundColor());
 }
 
 Color ThemeInactiveTabBackgroundColor() {
@@ -1101,11 +1188,11 @@ Color ThemeInactiveTabBackgroundColor() {
         return SysWindowBgColor();
     }
     Color fallback = AccentColor(ThemeWindowControlBackgroundColor(), 25);
-    return GetThemeCol(gCurrentTheme->inactiveTabBackgroundColor, fallback);
+    return GetThemeCol(DisplayTheme()->inactiveTabBackgroundColor, fallback);
 }
 
 Color ThemeWindowLinkColor() {
-    return gUseHighContrast || !HasCurrentTheme() ? SysLinkColor() : GetThemeCol(gCurrentTheme->linkColor, kColRed);
+    return gUseHighContrast || !HasCurrentTheme() ? SysLinkColor() : GetThemeCol(DisplayTheme()->linkColor, kColRed);
 }
 
 Color ThemeHotBackgroundColor() {
@@ -1113,7 +1200,7 @@ Color ThemeHotBackgroundColor() {
         return SysHighlightBgColor();
     }
     Color fallback = AccentColor(ThemeWindowControlBackgroundColor(), 20);
-    return GetThemeCol(gCurrentTheme->hotBackgroundColor, fallback);
+    return GetThemeCol(DisplayTheme()->hotBackgroundColor, fallback);
 }
 
 Color ThemeEdgeColor() {
@@ -1122,7 +1209,7 @@ Color ThemeEdgeColor() {
         return SysWindowTextColor();
     }
     Color fallback = AccentColor(ThemeWindowControlBackgroundColor(), 40);
-    return GetThemeCol(gCurrentTheme->edgeColor, fallback);
+    return GetThemeCol(DisplayTheme()->edgeColor, fallback);
 }
 
 // the app icon's yellow, lighter on a dark page: reading progress, the build note
@@ -1136,7 +1223,7 @@ Color ThemeHotEdgeColor() {
         return SysHighlightBgColor();
     }
     Color fallback = AccentColor(ThemeEdgeColor(), 30);
-    return GetThemeCol(gCurrentTheme->hotEdgeColor, fallback);
+    return GetThemeCol(DisplayTheme()->hotEdgeColor, fallback);
 }
 
 Color ThemeDisabledEdgeColor() {
@@ -1144,7 +1231,7 @@ Color ThemeDisabledEdgeColor() {
         return SysDisabledTextColor();
     }
     Color fallback = AccentColor(ThemeWindowControlBackgroundColor(), 15);
-    return GetThemeCol(gCurrentTheme->disabledEdgeColor, fallback);
+    return GetThemeCol(DisplayTheme()->disabledEdgeColor, fallback);
 }
 
 Color ThemeErrorBackgroundColor() {
@@ -1157,7 +1244,7 @@ Color ThemeErrorBackgroundColor() {
     if (IsLightColor(ThemeWindowControlBackgroundColor())) {
         fallback = RgbToColor(0xffe0e0);
     }
-    return GetThemeCol(gCurrentTheme->errorBackgroundColor, fallback);
+    return GetThemeCol(DisplayTheme()->errorBackgroundColor, fallback);
 }
 
 Color ThemeNotificationsBackgroundColor() {
@@ -1165,7 +1252,7 @@ Color ThemeNotificationsBackgroundColor() {
         return SysWindowBgColor();
     }
     Color fallback = AdjustLightness2(ThemeWindowBackgroundColor(), 10);
-    return GetThemeCol(gCurrentTheme->notificationBackgroundColor, fallback);
+    return GetThemeCol(DisplayTheme()->notificationBackgroundColor, fallback);
 }
 
 Color ThemeNotificationsTextColor() {
@@ -1186,7 +1273,7 @@ Color ThemeNotificationsHighlightColor() {
     } else {
         fallback = RgbToColor(0x422006); // dark amber
     }
-    return GetThemeCol(gCurrentTheme->notificationHighlightColor, fallback);
+    return GetThemeCol(DisplayTheme()->notificationHighlightColor, fallback);
 }
 
 Color ThemeNotificationsHighlightTextColor() {
@@ -1199,7 +1286,7 @@ Color ThemeNotificationsHighlightTextColor() {
     } else {
         fallback = RgbToColor(0xFDE68A); // light amber
     }
-    return GetThemeCol(gCurrentTheme->notificationHighlightTextColor, fallback);
+    return GetThemeCol(DisplayTheme()->notificationHighlightTextColor, fallback);
 }
 
 // the padding around the citation hover preview's page snippet: the classic
@@ -1212,14 +1299,14 @@ Color ThemeHoverPreviewBackgroundColor() {
     if (IsLightColor(ThemeWindowControlBackgroundColor())) {
         fallback = MkRgb(255, 252, 200);
     }
-    return GetThemeCol(gCurrentTheme->hoverPreviewBackgroundColor, fallback);
+    return GetThemeCol(DisplayTheme()->hoverPreviewBackgroundColor, fallback);
 }
 
 Color ThemeHoverPreviewEdgeColor() {
     if (gUseHighContrast) {
         return SysWindowTextColor();
     }
-    return GetThemeCol(gCurrentTheme->hoverPreviewEdgeColor, ThemeHotEdgeColor());
+    return GetThemeCol(DisplayTheme()->hoverPreviewEdgeColor, ThemeHotEdgeColor());
 }
 
 // Links inside a warning notification. The theme's link color is picked to sit on
@@ -1246,7 +1333,7 @@ Color ThemeNotificationsProgressTrackColor(Color bg) {
 }
 
 bool ThemeColorizeControls() {
-    if (gCurrentTheme->colorizeControls) {
+    if (DisplayTheme()->colorizeControls) {
         return true;
     }
     return gSettings && !IsMenuFontSizeDefault();

@@ -1,6 +1,12 @@
 /* Copyright 2022 the SumatraPDF project authors (see AUTHORS file).
 License: GPLv3 */
 
+struct Theme;
+const Theme* ThemeAt(int idx);
+int ThemeSystemIndex();
+void PreviewTheme(Theme* theme, int index);
+void ClearThemePreview();
+
 void SetTheme(Str name);
 void SetCurrentThemeFromSettings();
 void SetThemeByIndex(int themeIdx);

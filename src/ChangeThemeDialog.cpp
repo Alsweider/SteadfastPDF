@@ -27,31 +27,64 @@
 #include "AppHelpersCommon.h"
 #include "ChangeThemeDialogCommon.h"
 
-//   Follow Windows
-//   Light                         themes, previewed live
-//   ---------------------------------------------- hairline
-//   Document colors follow theme        [off  v]
-//                                [Cancel] [Change]
-// Only the drop-down is a real HWND.
-constexpr int kThemeDlgDx = 320;
+constexpr int kThemeDlgDx = 540;
+
+struct ThemeListModel : ListBoxModel {
+    ThemeEditor* editor = nullptr;
+    int ItemsCount() override { return editor->Order().Count(); }
+    Str Item(int i) override { return editor->RowTitle(i); }
+};
+
 struct ChangeThemeWnd : WindowBase {
     ~ChangeThemeWnd() override;
 
     MainWindow* win = nullptr;
     bool documentColorsFollowThemeOnly = false;
     VirtListBox* listBox = nullptr;
-    ListBoxModelStrings* model = nullptr; // owned by listBox
+    PlatformFont* headingFont = nullptr;
+    ThemeListModel* model = nullptr; // owned by listBox
     VirtText* labelDocumentColorsFollowTheme = nullptr;
     DropDown* dropDownDocumentColorsFollowTheme = nullptr;
     VirtButton* btnCancel = nullptr;
     VirtButton* btnChange = nullptr;
-    Str startThemePref; // prefs theme at open, for Cancel revert
-    DocumentColorsFollowTheme startDocumentColorsFollowTheme = DocumentColorsFollowTheme::Off;
+    ThemeEditor editor;
+    DropDown* fields = nullptr;
+    VirtButton* createTheme = nullptr;
+    VirtText* creationHint = nullptr;
+    VirtText* followHint = nullptr;
+    int focusRequest = 0;
+    VirtButton* duplicate = nullptr;
+    VirtButton* rename = nullptr;
+    VirtButton* remove = nullptr;
+    VirtButton* color = nullptr;
+    VirtButton* automatic = nullptr;
+    Checkbox* controls = nullptr;
+    Checkbox* preview = nullptr;
+    VirtButton* apply = nullptr;
+    void OnApply(VirtMouseEvent*);
+    void DrawTheme(VirtListBox::DrawItemEvent*);
+    VirtButton* reset = nullptr;
+    void OnReset(VirtMouseEvent*);
+    bool syncing = false;
+    bool finished = false;
 
+    void RefreshEditor();
+    void RefreshList();
+    void OnField();
+    void OnCreateTheme(VirtMouseEvent*);
+    void OnDuplicate(VirtMouseEvent*);
+    void OnRename(VirtMouseEvent*);
+    void OnRemove(VirtMouseEvent*);
+    void OnColor(VirtMouseEvent*);
+    void OnAutomatic(VirtMouseEvent*);
+    void OnControls();
+    void OnPreview();
     bool Create(MainWindow* win);
     void Recolor();
 
     void KeepFocus();
+    int navigationDirection = 0;
+    void OnListKey(VirtKeyEvent*);
     void OnSelectionChanged();
     void OnDocumentColorsFollowThemeChanged();
     void PreviewDocumentColors();
@@ -66,12 +99,188 @@ struct ChangeThemeWnd : WindowBase {
 static ChangeThemeWnd* gChangeThemeWnd = nullptr;
 
 static constexpr UINT_PTR kThemePreviewTimerId = 1;
+static constexpr UINT_PTR kThemeReturnFocusTimerId = 2;
 static constexpr UINT kThemePreviewDebounceMs = 300;
-static SeqStrings gDocumentColorsFollowThemeNames = "off\0smart\0legacy\0";
 
 ChangeThemeWnd::~ChangeThemeWnd() {
     KillPreviewTimer();
-    str::Free(startThemePref);
+    if (!finished) {
+        editor.Cancel();
+    }
+}
+
+static ThemeEditor* ActiveThemeEditor() {
+    return gChangeThemeWnd && !gChangeThemeWnd->finished ? &gChangeThemeWnd->editor : nullptr;
+}
+
+// Both pickers can notify us before their deferred destruction activates
+// the main frame. Wait for the message queue to drain before taking focus.
+static void ReturnToThemeEditor() {
+    auto* w = gChangeThemeWnd;
+    if (w && !w->finished) {
+        w->focusRequest = w->editor.request;
+        SetTimer(w->hwnd, kThemeReturnFocusTimerId, 1, nullptr);
+    }
+}
+
+static void ConfirmThemeRemoval(MainWindow*, Str question, ThemeRequest* req) {
+    auto* w = gChangeThemeWnd;
+    int answer = MessageBoxW(w->hwnd, CWStrTemp(question), CWStrTemp(Tr("Delete theme?")),
+                             MB_OKCANCEL | MB_ICONWARNING | MB_DEFBUTTON2);
+    ThemeRemovalAnswered(req, answer == IDOK);
+}
+
+static void FinishThemeAction(bool invalidName) {
+    auto* w = gChangeThemeWnd;
+    if (invalidName) {
+        MessageBoxW(w->hwnd, CWStrTemp(Tr("Choose a valid, unique theme name.")), CWStrTemp(Tr("Edit themes")),
+                    MB_OK | MB_ICONWARNING);
+        return;
+    }
+    w->RefreshList();
+    w->ApplyPreview();
+}
+
+void ChangeThemeWnd::DrawTheme(VirtListBox::DrawItemEvent* ev) {
+    int index = ev->itemIndex;
+    auto order = editor.Order();
+    if (index < 0 || index >= order.Count()) {
+        return;
+    }
+    Rect rc = ev->itemRect;
+    int row = order.Selection(index);
+    if (row < 0) {
+        ev->gfx->FillRect(rc, ev->listBox->GetColor(kColListBg));
+        int pad = DpiScale(8);
+        rc.x += pad;
+        rc.dx -= 2 * pad;
+        ev->gfx->FillRect(Rect{rc.x, rc.y, rc.dx, 1}, ThemeEdgeColor());
+        u32 flags = gfxTextVCenter | gfxTextEllipsis | (IsUIRtl() ? gfxTextRight | gfxTextRtl : gfxTextLeft);
+        ev->gfx->DrawText(order.Heading(index), rc, flags, headingFont, ThemeHintColor());
+        return;
+    }
+    if (row && order.custom) {
+        int indent = DpiScale(12);
+        ev->gfx->FillRect(rc, ev->listBox->GetColor(kColListBg));
+        rc.x += IsUIRtl() ? 0 : indent;
+        rc.dx -= indent;
+    }
+    int side = DpiScale(12);
+    int gap = DpiScale(3);
+    int samplesDx = row ? kThemeBaseColors * (side + gap) : 0;
+    DrawDlgListItem(ev->listBox, ev->gfx, rc, ev->selected, editor.Name(row), {}, samplesDx);
+    if (row == 0) {
+        return;
+    }
+    auto& t = editor.items[row - 1]->value;
+    int x = IsUIRtl() ? rc.x + DpiScale(8) : rc.Right() - DpiScale(8) - samplesDx;
+    Rect mark{x, rc.y + (rc.dy - side) / 2, side, side};
+    for (int i = 0; i < kThemeBaseColors; i++) {
+        Color sample = GetParsedColor(t.*kThemeFields[i].member, kColWhite);
+        ev->gfx->FillRect(mark, sample);
+        ev->gfx->DrawRect(mark, ThemeEdgeColor());
+        mark.x += side + gap;
+    }
+}
+
+void ChangeThemeWnd::OnApply(VirtMouseEvent*) {
+    if (finished) {
+        return;
+    }
+    KillPreviewTimer();
+    int field = editor.field;
+    bool previewEnabled = editor.preview;
+    editor.Commit(false);
+    ScheduleSaveSettings();
+    editor.Init();
+    editor.field = field;
+    editor.preview = previewEnabled;
+    RefreshList();
+    UpdateTheme();
+    Recolor();
+    PreviewDocumentColors();
+    KeepFocus();
+}
+
+void ChangeThemeWnd::OnCreateTheme(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::Create);
+}
+void ChangeThemeWnd::OnDuplicate(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::Duplicate);
+}
+void ChangeThemeWnd::OnRename(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::Rename);
+}
+void ChangeThemeWnd::OnRemove(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::Remove);
+}
+void ChangeThemeWnd::OnColor(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::Color);
+}
+void ChangeThemeWnd::OnAutomatic(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::Automatic);
+}
+void ChangeThemeWnd::OnControls() {
+    EditTheme(win, ThemeAction::Controls);
+}
+void ChangeThemeWnd::OnPreview() {
+    EditTheme(win, ThemeAction::Preview);
+}
+void ChangeThemeWnd::OnReset(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::Reset);
+}
+
+void ChangeThemeWnd::OnField() {
+    int idx = CbGetCurrentSelection(fields);
+    if (!syncing && idx >= 0 && idx < (int)dimof(kThemeFields)) {
+        editor.field = idx;
+        editor.request = 0;
+        RefreshEditor();
+    }
+}
+
+void ChangeThemeWnd::RefreshList() {
+    syncing = true;
+    listBox->SetModel(model);
+    listBox->SetCurrentSelection(editor.SelectedRow());
+    CbSetCurrentSelection(fields, editor.field);
+    CbSetCurrentSelection(dropDownDocumentColorsFollowTheme, FollowThemeToIndex(editor.follow));
+    syncing = false;
+}
+
+void ChangeThemeWnd::RefreshEditor() {
+    Theme* t = editor.Selected();
+    color->SetText(editor.ColorLabel());
+    creationHint->SetText(ThemeCreationHint(editor));
+    creationHint->SetColor(kColText, ThemeHintColor());
+    SetVirtButtonStyle(createTheme, DlgButtonStyle::Ghost);
+    SetVirtButtonStyle(duplicate, DlgButtonStyle::Ghost);
+    SetVirtButtonStyle(rename, DlgButtonStyle::Ghost);
+    SetVirtButtonStyle(remove, DlgButtonStyle::Ghost);
+    SetVirtButtonStyle(automatic, DlgButtonStyle::Ghost);
+    SetVirtButtonStyle(color, DlgButtonStyle::Outline);
+    SetVirtButtonStyle(apply, DlgButtonStyle::Outline);
+    if (t && len(editor.ColorField()->s)) {
+        Color sample = GetParsedColor(*editor.ColorField(), ThemeWindowControlBackgroundColor());
+        color->SetColor(kColBtnBg, sample);
+        color->SetColor(kColBtnBgHover, sample);
+        color->SetColor(kColBtnText,
+                        ContrastRatio(kColWhite, sample) > ContrastRatio(kColBlack, sample) ? kColWhite : kColBlack);
+    }
+    SetDlgButtonEnabled(duplicate, DlgButtonStyle::Ghost, t != nullptr);
+    SetDlgButtonEnabled(rename, DlgButtonStyle::Ghost, editor.Custom());
+    SetDlgButtonEnabled(remove, DlgButtonStyle::Ghost, editor.Custom());
+    SetDlgButtonEnabled(color, DlgButtonStyle::Outline, t != nullptr);
+    SetDlgButtonEnabled(automatic, DlgButtonStyle::Ghost,
+                        t && editor.field >= kThemeBaseColors && len(editor.ColorField()->s));
+    controls->SetIsChecked(t && t->colorizeControls);
+    controls->SetIsEnabled(t != nullptr);
+    fields->SetIsEnabled(t != nullptr);
+    preview->SetIsChecked(editor.preview);
+    SetVirtButtonStyle(reset, DlgButtonStyle::Ghost);
+    SetDlgButtonEnabled(reset, DlgButtonStyle::Ghost, editor.CanReset());
+    DoLayout();
+    HwndInvalidate(hwnd);
 }
 
 static void ClearChangeThemeWnd() {
@@ -141,25 +350,19 @@ void ChangeThemeWnd::KillPreviewTimer() {
 
 // Live-preview the list's current theme. Arrowing through the list would
 // rebuild chrome on every item; SchedulePreview waits 300ms after the last
-// change. Change/Enter calls this so the saved theme matches the highlight.
+// change. Confirmation reads the selection even when the timer is pending.
 void ChangeThemeWnd::ApplyPreview() {
     KillPreviewTimer();
-    if (!listBox) {
+    if (finished) {
         return;
     }
-    int idx = listBox->GetCurrentSelection();
-    if (idx < 0) {
-        return;
-    }
-    if (idx == kFollowWindowsThemeListIndex) {
-        SetTheme(StrL("System"));
-    } else {
-        SetThemeByIndex(idx - 1);
-    }
+    editor.Preview(documentColorsFollowThemeOnly);
     UpdateTheme();
     Recolor();
     PreviewDocumentColors();
-    KeepFocus();
+    if (!editor.request) {
+        KeepFocus();
+    }
 }
 
 // UpdateTheme() recolors the native controls; the drawn ones follow here
@@ -167,8 +370,11 @@ void ChangeThemeWnd::Recolor() {
     SetColors(ThemeWindowTextColor(), ThemeWindowControlBackgroundColor());
     if (listBox) {
         SetDlgListColors(listBox);
+        RefreshEditor();
     }
-    labelDocumentColorsFollowTheme->SetColor(kColText, ThemeWindowDarkerTextColor());
+    followHint->SetText(ThemeFollowHint(editor.follow));
+    followHint->SetColor(kColText, ThemeHintColor());
+    labelDocumentColorsFollowTheme->SetColor(kColText, ThemeHintColor());
     SetVirtButtonStyle(btnCancel, DlgButtonStyle::Outline);
     SetVirtButtonStyle(btnChange, DlgButtonStyle::Filled);
     HwndInvalidate(hwnd);
@@ -183,13 +389,51 @@ void ChangeThemeWnd::SchedulePreview() {
 }
 
 void ChangeThemeWnd::OnTimer(WindowBase::TimerEvent* ev) {
+    if (ev->timerId == kThemeReturnFocusTimerId) {
+        KillTimer(hwnd, kThemeReturnFocusTimerId);
+        // The accepted edit may itself have selected a newly created row.
+        if (!finished && focusRequest && editor.request == focusRequest) {
+            editor.request = 0;
+            HWND active = GetForegroundWindow();
+            if (!active || GetWindowThreadProcessId(active, nullptr) == GetCurrentThreadId()) {
+                BringWindowToTop(hwnd);
+                KeepFocus();
+            }
+        }
+        return;
+    }
     if (ev->timerId != kThemePreviewTimerId) {
         return;
     }
     ApplyPreview();
 }
 
+void ChangeThemeWnd::OnListKey(VirtKeyEvent* ev) {
+    navigationDirection = (ev->vkey == VK_UP || ev->vkey == VK_PRIOR) ? -1 : 1;
+    listBox->OnKeyDown(ev);
+    navigationDirection = 0;
+}
+
 void ChangeThemeWnd::OnSelectionChanged() {
+    if (syncing || finished || listBox->GetCurrentSelection() < 0) {
+        return;
+    }
+    int row = listBox->GetCurrentSelection();
+    auto order = editor.Order();
+    int selection = order.Selection(row, navigationDirection);
+    if (selection < 0) {
+        // Clicking a heading should not move the selection or scroll the list.
+        int scroll = listBox->scrollY;
+        listBox->SetCurrentSelection(editor.SelectedRow());
+        listBox->ScrollTo(scroll);
+        return;
+    }
+    editor.sel = selection;
+    if (editor.SelectedRow() != row) {
+        listBox->SetCurrentSelection(editor.SelectedRow());
+    }
+    editor.request = 0;
+    RefreshEditor();
     SchedulePreview();
 }
 
@@ -198,24 +442,36 @@ void ChangeThemeWnd::OnDocumentColorsFollowThemeChanged() {
     if (idx < 0) {
         return;
     }
-    SetDocumentColorsFollowTheme(FollowThemeFromIndex(idx));
+    editor.follow = FollowThemeFromIndex(idx);
+    followHint->SetText(ThemeFollowHint(editor.follow));
+    HwndInvalidate(hwnd);
+    if (editor.preview) {
+        SetDialogDocumentColorsPreview(editor.follow);
+    }
     PreviewDocumentColors();
     KeepFocus();
 }
 
 void ChangeThemeWnd::OnCancel(VirtMouseEvent*) {
-    KillPreviewTimer();
-    if (!documentColorsFollowThemeOnly) {
-        SetTheme(startThemePref);
+    if (finished) {
+        return;
     }
-    SetDocumentColorsFollowTheme(startDocumentColorsFollowTheme);
+    finished = true;
+    KillPreviewTimer();
+    editor.Cancel();
     PreviewDocumentColors();
     ScheduleDelete();
 }
 
 void ChangeThemeWnd::OnChange(VirtMouseEvent*) {
-    ApplyPreview();
+    if (finished) {
+        return;
+    }
+    finished = true;
+    KillPreviewTimer();
+    editor.Commit(documentColorsFollowThemeOnly);
     ScheduleSaveSettings();
+    PreviewDocumentColors();
     ScheduleDelete();
 }
 
@@ -233,15 +489,14 @@ static void OnDestroy(WindowBase::DestroyEvent* /*ev*/) {
 
 bool ChangeThemeWnd::Create(MainWindow* mainWin) {
     win = mainWin;
-    startThemePref = str::Dup(gSettings->theme);
-    startDocumentColorsFollowTheme = GetDocumentColorsFollowTheme();
+    editor.Init();
 
     PlatformFont* fontText = DlgUiFont(kToolDlgTextFontPx);
     SetFont(fontText);
     bool isRtl = IsUIRtl();
     {
         CreateCustomArgs args;
-        args.title = documentColorsFollowThemeOnly ? Tr("Make Document Colors Follow Theme") : Tr("Change Theme");
+        args.title = documentColorsFollowThemeOnly ? Tr("Document colors") : Tr("Edit themes");
         args.visible = false;
         args.style = WS_POPUPWINDOW | WS_CAPTION;
         args.font = fontText;
@@ -258,33 +513,79 @@ bool ChangeThemeWnd::Create(MainWindow* mainWin) {
     vbox->alignCross = CrossAxisAlign::Stretch;
 
     if (!documentColorsFollowThemeOnly) {
-        int nThemes = ThemeGetCount();
+        headingFont = GetUserGuiFontEx(StrL("Segoe UI"), DpiScale(kToolDlgTextFontPx), true, false);
         listBox = NewDlgList(GetDpi(), fontText);
-        model = new ListBoxModelStrings();
-        // This is a mode, not another color theme, so keep its user-facing
-        // name distinct from the persisted Theme = System value.
-        model->strings.Append(Tr("Follow Windows"));
-        for (int i = 0; i < nThemes; i++) {
-            model->strings.Append(ThemeGetNameAt(i));
-        }
+        listBox->idealSizeLines = 8;
+        listBox->onKeyDown = MkMethod1<ChangeThemeWnd, VirtKeyEvent*, &ChangeThemeWnd::OnListKey>(this);
+        listBox->onDrawItem = MkMethod1<ChangeThemeWnd, VirtListBox::DrawItemEvent*, &ChangeThemeWnd::DrawTheme>(this);
+        model = new ThemeListModel();
+        model->editor = &editor;
         listBox->onSelectionChanged = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::OnSelectionChanged>(this);
+        syncing = true;
         listBox->SetModel(model);
-        int currIdx = kFollowWindowsThemeListIndex;
-        if (!str::EqI(gSettings->theme, StrL("System"))) {
-            currIdx = ThemeGetCurrentIndex() + 1;
-        }
-        if (currIdx >= 0 && currIdx < len(model->strings)) {
-            listBox->SetCurrentSelection(currIdx);
-        }
+        listBox->SetCurrentSelection(editor.SelectedRow());
+        syncing = false;
         vbox->AddChild(NewDlgListBox(listBox));
+        vbox->AddChild(new VirtLine());
+        createTheme = NewDlgButton(hwnd, Tr("New..."), fontText, DlgButtonStyle::Ghost, false);
+        createTheme->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnCreateTheme>(this);
+        duplicate = NewDlgButton(hwnd, Tr("Duplicate"), fontText, DlgButtonStyle::Ghost, false);
+        duplicate->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnDuplicate>(this);
+        rename = NewDlgButton(hwnd, Tr("Rename..."), fontText, DlgButtonStyle::Ghost, false);
+        rename->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnRename>(this);
+        remove = NewDlgButton(hwnd, Tr("Delete theme"), fontText, DlgButtonStyle::Ghost, false);
+        remove->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnRemove>(this);
+        color = NewDlgButton(hwnd, Tr("Edit color"), fontText, DlgButtonStyle::Ghost, false);
+        color->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnColor>(this);
+        automatic = NewDlgButton(hwnd, Tr("Automatic"), fontText, DlgButtonStyle::Ghost, false);
+        automatic->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnAutomatic>(this);
+        controls = NewDlgCheckbox(hwnd, Tr("Color controls"), fontText, false);
+        controls->onStateChanged = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::OnControls>(this);
+        preview = NewDlgCheckbox(hwnd, Tr("Preview"), fontText, true);
+        preview->onStateChanged = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::OnPreview>(this);
+        reset = NewDlgButton(hwnd, Tr("Reset colors"), fontText, DlgButtonStyle::Ghost, false);
+        reset->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnReset>(this);
+        HBox* actions = NewDlgFieldRow();
+        actions->AddChild(createTheme);
+        actions->AddChild(duplicate);
+        actions->AddChild(rename);
+        actions->AddChild(remove);
+        actions->AddChild(new Spacer(0, 0), 1);
+        actions->AddChild(reset);
+        vbox->AddChild(NewDlgSection(actions));
+        creationHint = NewDlgLabel(ThemeCreationHint(editor), fontText, ThemeHintColor(), kToolDlgTextFontPx + 6);
+        vbox->AddChild(new Padding(creationHint, DpiScaledInsets(0, kToolDlgPadDx)));
+
+        DropDown::CreateArgs args;
+        args.parent = hwnd;
+        args.font = fontText;
+        args.isRtl = isRtl;
+        fields = new DropDown();
+        fields->Create(args);
+        StrVec names;
+        for (auto& f : kThemeFields) {
+            names.Append(ThemeFieldLabel(f));
+        }
+        fields->SetItems(names);
+        CbSetCurrentSelection(fields, 0);
+        fields->onSelectionChanged = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::OnField>(this);
+        HBox* colors = NewDlgFieldRow();
+        colors->AddChild(fields, 1);
+        colors->AddChild(color);
+        colors->AddChild(automatic);
+        vbox->AddChild(NewDlgSection(colors));
+        HBox* toggles = NewDlgFieldRow();
+        toggles->AddChild(controls);
+        toggles->AddChild(new Spacer(0, 0), 1);
+        toggles->AddChild(preview);
+        vbox->AddChild(NewDlgSection(toggles));
         vbox->AddChild(new VirtLine());
     }
 
     // whether the document's colors follow: the label muted, the drop-down
     {
         HBox* row = NewDlgRow();
-        labelDocumentColorsFollowTheme =
-            NewDlgLabel(Tr("Document colors follow theme"), fontText, ThemeWindowDarkerTextColor(), kToolDlgLineDy);
+        labelDocumentColorsFollowTheme = NewDlgLabel(Tr("Document colors"), fontText, ThemeHintColor(), kToolDlgLineDy);
         row->AddChild(labelDocumentColorsFollowTheme);
         row->AddChild(new Spacer(0, 0), 1);
 
@@ -294,22 +595,31 @@ bool ChangeThemeWnd::Create(MainWindow* mainWin) {
         args.isRtl = isRtl;
         auto* c = new DropDown();
         c->Create(args);
-        c->SetItemsSeqStrings(gDocumentColorsFollowThemeNames);
+        StrVec modes;
+        ThemeFollowNames(modes);
+        c->idealDx = DpiScale(240);
+        c->SetItems(modes);
         c->onSelectionChanged = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::OnDocumentColorsFollowThemeChanged>(this);
         c->onCloseUp = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::KeepFocus>(this);
         dropDownDocumentColorsFollowTheme = c;
-        CbSetCurrentSelection(c, FollowThemeToIndex(startDocumentColorsFollowTheme));
+        CbSetCurrentSelection(c, FollowThemeToIndex(editor.follow));
         row->AddChild(c);
         vbox->AddChild(new Padding(row, DpiScaledInsets(0, kToolDlgPadDx)));
+        followHint = NewDlgLabel(ThemeFollowHint(editor.follow), fontText, ThemeHintColor(), kToolDlgTextFontPx + 6);
+        vbox->AddChild(new Padding(followHint, DpiScaledInsets(0, kToolDlgPadDx)));
     }
 
     btnCancel = NewDlgButton(hwnd, Tr("Cancel"), fontText, DlgButtonStyle::Outline, false);
     btnCancel->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnCancel>(this);
     // Enter runs this one (WindowBase::ActivateOnEnter), so draw it as the
     // default button to say so
-    btnChange = NewDlgButton(hwnd, Tr("Change"), fontText, DlgButtonStyle::Filled, true);
+    btnChange = NewDlgButton(hwnd, Tr("OK"), fontText, DlgButtonStyle::Filled, true);
     btnChange->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnChange>(this);
-    vbox->AddChild(NewDlgFooter(btnCancel, btnChange));
+    if (listBox) {
+        apply = NewDlgButton(hwnd, Tr("Apply"), fontText, DlgButtonStyle::Outline, false);
+        apply->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnApply>(this);
+    }
+    vbox->AddChild(NewDlgFooter(btnCancel, btnChange, apply));
     layout = vbox;
 
     int dx = DpiScale(kThemeDlgDx);

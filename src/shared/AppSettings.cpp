@@ -1968,6 +1968,24 @@ bool LoadSettings() {
     ResetCachedFonts();
 #endif
 
+    RebuildSettingsCommands();
+    SetCurrentThemeFromSettings();
+    ApplySettingsToOpenWindows();
+    bool readAloudVoiceCleared = ApplyReadAloudVoiceFromSettings();
+
+    bool needsSave = !file::Exists(settingsPath) || readAloudVoiceCleared || settingsMigrated;
+    if (needsSave) {
+        SaveSettings();
+    }
+
+    CrashHandlerSetSettings(gSettings);
+
+    logf("LoadSettings('%s') took %.2f ms\n", settingsPath, TimeSinceInMs(timeStart));
+    return true;
+}
+
+// Also used when the editor changes the theme list or command names.
+void RebuildSettingsCommands() {
     // re-create commands
     FreeCustomCommands();
     // Note: some are also created in ReCreateSumatraAcceleratorTable()
@@ -1984,20 +2002,6 @@ bool LoadSettings() {
     // re-create accelerators
     FreeAcceleratorTables();
     CreateSumatraAcceleratorTable();
-
-    SetCurrentThemeFromSettings();
-    ApplySettingsToOpenWindows();
-    bool readAloudVoiceCleared = ApplyReadAloudVoiceFromSettings();
-
-    bool needsSave = !file::Exists(settingsPath) || readAloudVoiceCleared || settingsMigrated;
-    if (needsSave) {
-        SaveSettings();
-    }
-
-    CrashHandlerSetSettings(gSettings);
-
-    logf("LoadSettings('%s') took %.2f ms\n", settingsPath, TimeSinceInMs(timeStart));
-    return true;
 }
 
 // refresh the preferences when a different SumatraPDF process saves them
