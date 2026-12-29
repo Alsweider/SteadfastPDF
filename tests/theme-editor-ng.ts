@@ -1,0 +1,155 @@
+// Exercise the actual NG theme editor, not just its shared draft model.
+// Run: bun tests/theme-editor-ng.ts -ng --no-build
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { ControlCommand, type ControlClient } from "./control.ts";
+import { IS_WIN } from "./host.ts";
+import { pollUntil, runStandalone, USE_NG, writeAppdata } from "./util.ts";
+import { killAndWait, launchControlled, waitForExit } from "./win-automation.ts";
+import { postMessage, VK_ESCAPE, VK_RETURN, WM_CLOSE } from "./winapi.ts";
+
+const tool = "changetheme";
+const name = "theme-editor-ng";
+const settings = `UiLanguage = en
+CheckForUpdates = false
+RestoreSession = false
+ReuseInstance = false
+Theme = Light
+LastDarkTheme = Charcoal
+DocumentColorsFollowTheme = off
+ToolbarShowReadAloud = false
+`;
+
+async function request(client: ControlClient, action: string, window: string, ...args: (string | number)[]): Promise<string> {
+  const res = await client.request(ControlCommand.TestToolWindow, [action, window, ...args]);
+  return String(res[1] ?? "");
+}
+
+async function layout(client: ControlClient, window = tool): Promise<string> {
+  return request(client, "layout", window);
+}
+
+async function waitText(client: ControlClient, text: string, window = tool, present = true): Promise<void> {
+  await pollUntil(() => layout(client, window), (s) => s.startsWith("OK") && s.includes(text) === present, {
+    error: (s) => `${name}: expected "${text}" present=${present} in ${window}\n${s}`,
+  });
+}
+
+async function click(client: ControlClient, label: string, window = tool): Promise<void> {
+  const check = () => layout(client, window);
+  const match = (s: string) => s.split("\n").find(
+    (l) => l.startsWith("node ") && l.includes(`label='${label}'`) && !l.includes("disabled=1"),
+  );
+  const raw = await pollUntil(check, (s) => !!match(s), {
+    error: (s) => `${name}: no enabled '${label}' in ${window}\n${s}`,
+  });
+  const m = /rect=(-?\d+),(-?\d+),(\d+),(\d+)/.exec(match(raw)!);
+  if (!m || +m[3]! <= 0 || +m[4]! <= 0) throw new Error(`${name}: invalid button geometry`);
+  const result = await request(client, "input", window, "click", +m[1]! + Math.floor(+m[3]! / 2), +m[2]! + Math.floor(+m[4]! / 2), 0, 0);
+  if (!result.startsWith("OK")) throw new Error(`${name}: click '${label}': ${result}`);
+}
+
+async function invoke(client: ControlClient, command: string): Promise<void> {
+  const r = await client.request(ControlCommand.TestInvokeCommand, [command]);
+  if (r[0] !== 0) throw new Error(`${name}: ${command}: ${String(r[1])}`);
+}
+
+async function open(client: ControlClient): Promise<void> {
+  await invoke(client, "CmdChangeTheme");
+  await waitText(client, "label='Duplicate'");
+  await request(client, "activate", tool);
+}
+
+async function closed(client: ControlClient): Promise<void> {
+  await pollUntil(() => request(client, "state", tool), (s) => s.startsWith("ERR no-such-window"), {
+    error: (s) => `${name}: editor didn't close: ${s}`,
+  });
+}
+
+function value(s: string, key: string): string {
+  return new RegExp(`^\\s*${key}\\s*=([^\\r\\n]*)$`, "m").exec(s)?.[1]?.trim() ?? "";
+}
+
+function assertTheme(s: string, theme: string, custom: string, exists: boolean): void {
+  if (value(s, "Theme") !== theme || s.split("\n").some((l) => l.trim() === `Name = ${custom}`) !== exists) {
+    throw new Error(`${name}: expected Theme=${theme}, custom theme '${custom}' present=${exists}`);
+  }
+}
+
+export async function testit(): Promise<void> {
+  if (!USE_NG || !IS_WIN) {
+    console.log(`SKIP ${name}: Windows NG only`);
+    return;
+  }
+  const dir = writeAppdata(name, settings);
+  const path = join(dir, "SumatraPDF-settings.txt");
+  const read = () => readFileSync(path, "utf8");
+  const { proc, client, frame } = await launchControlled(["-appdata", dir], { saveSettings: true });
+  try {
+    await open(client);
+    await click(client, "Duplicate");
+    await waitText(client, "'Light (2)'");
+
+    // An ordinary settings write must not accidentally persist the draft.
+    await invoke(client, "CmdToggleToolbarShowReadAloud");
+    await pollUntil(read, (s) => value(s, "ToolbarShowReadAloud") === "true", {
+      error: () => `${name}: unrelated settings save did not complete`,
+    });
+    let text = read();
+    assertTheme(text, "Light", "Light (2)", false);
+    if (value(text, "LastDarkTheme") !== "Charcoal") throw new Error(`${name}: preview changed the remembered dark theme`);
+    await click(client, "Cancel");
+    await closed(client);
+    console.log("PASS: duplicate preview stays out of an unrelated settings save");
+
+    // Create through the real name dialog and apply without closing the editor.
+    await open(client);
+    await click(client, "New...");
+    await waitText(client, "label='OK'", "gotopage");
+    await click(client, "OK", "gotopage");
+    await waitText(client, "'My theme'");
+    await click(client, "Apply");
+    text = await pollUntil(read, (s) => value(s, "Theme") === "My theme", {
+      error: () => `${name}: Apply did not save the created theme`,
+    });
+    assertTheme(text, "My theme", "My theme", true);
+    await waitText(client, "label='Apply'");
+    console.log("PASS: creating and applying a custom theme keeps the editor open");
+
+    // Real confirmation: cancellation must leave the theme intact.
+    await request(client, "activate", tool);
+    await click(client, "Delete theme");
+    await waitText(client, "Delete the theme");
+    await request(client, "input", tool, "key", VK_ESCAPE, 0, 0, 0);
+    await waitText(client, "Delete the theme", tool, false);
+    await waitText(client, "'My theme'");
+    assertTheme(read(), "My theme", "My theme", true);
+
+    // Confirm deletion, but do not save until Apply.
+    await click(client, "Delete theme");
+    await waitText(client, "Delete the theme");
+    await request(client, "input", tool, "key", VK_RETURN, 0, 0, 0);
+    await waitText(client, "'My theme'", tool, false);
+    assertTheme(read(), "My theme", "My theme", true);
+    await click(client, "Apply");
+    text = await pollUntil(read, (s) => value(s, "Theme") === "Light", {
+      error: () => `${name}: Apply did not save the confirmed deletion`,
+    });
+    assertTheme(text, "Light", "My theme", false);
+    console.log("PASS: deletion requires confirmation and only Apply persists it");
+
+    await click(client, "Cancel");
+    await closed(client);
+    postMessage(frame, WM_CLOSE, 0, 0);
+    if (!(await waitForExit(proc))) throw new Error(`${name}: application did not exit`);
+  } finally {
+    client.close();
+    await killAndWait(proc);
+  }
+  assertTheme(read(), "Light", "My theme", false);
+  console.log(`${name}: OK`);
+}
+
+if (import.meta.main) {
+  await runStandalone(testit);
+}
