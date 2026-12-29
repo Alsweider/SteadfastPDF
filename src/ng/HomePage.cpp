@@ -1063,9 +1063,6 @@ void ShowAboutWindow(MainWindow* win) {
 
 static void ToggleAboutBridge(MainWindow* win, gp::Ctx* cx) {
     gBridgeZoomed = !gBridgeZoomed;
-    if (gBridgeZoomed) {
-        gAboutBridge.Reset();
-    }
     if (!gAboutTw) {
         HomeNotify(win, cx);
         return;

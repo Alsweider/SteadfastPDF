@@ -151,6 +151,7 @@ export const sharedFiles = [
   "src/shared/HexViewCommon.cpp",
   "src/shared/HexViewCommon.h",
   "src/shared/BridgeAnimation.h",
+  "src/shared/BridgePassage.h",
   "src/shared/BridgeRaster.h",
   "src/shared/BridgeScene.h",
   "src/shared/HomePageCommon.cpp",

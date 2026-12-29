@@ -38,11 +38,14 @@ struct BridgeView {
     gp::El* Build(gp::Ctx* cx, int dx, bool extended) {
         gp::WinSize ws = gp::WindowSize(cx->win);
         float scale = ws.dipW > 0 ? (float)ws.pxW / ws.dipW : 1.f;
+        if (extended) {
+            animation.SetPaused(gp::AppIsMinimized(cx->win));
+        }
         if (animation.Update((int)(dx * scale + 0.5f), extended)) {
             dirty = true;
         }
-        if (extended && animation.Running()) {
-            double dueMs = (animation.frame + 1) * (1000.0 / 24) - TimeSinceInMs(animation.started);
+        if (extended && animation.Running() && !animation.paused) {
+            double dueMs = animation.DelayMs();
             if (dueMs > 0) {
                 gp::WindowRequestAnimationFrameAt(cx->win, gp::TimeNow() + dueMs / 1000.0);
             } else {

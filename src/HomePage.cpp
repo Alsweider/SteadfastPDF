@@ -533,9 +533,25 @@ static void DrawAbout(Gfx* gfx, VirtRoot* root, Rect clientRc) {
     root->Paint(gfx, clientRc);
 }
 
+static void ScheduleBridgeFrame(HWND hwnd) {
+    auto& a = gAboutBridge;
+    if (a.Running() && !a.paused && IsWindowVisible(hwnd) && !IsIconic(hwnd)) {
+        UINT delay = (UINT)limitValue((int)(a.DelayMs() + .99), 10, 42);
+        SetTimer(hwnd, kBridgeTimer, delay, nullptr);
+    }
+}
+
+static void SetBridgeVisible(HWND hwnd, bool visible) {
+    gAboutBridge.SetPaused(!visible);
+    if (!visible) {
+        KillTimer(hwnd, kBridgeTimer);
+    } else {
+        InvalidateRect(hwnd, nullptr, FALSE);
+    }
+}
+
 static void DrawBridge(HWND hwnd, HDC hdc, Rect r) {
     auto& a = gAboutBridge;
-    bool wasRunning = a.Running();
     a.Update(r.dx, true);
     if (a.pixels) {
         BITMAPINFO info{};
@@ -548,11 +564,7 @@ static void DrawBridge(HWND hwnd, HDC hdc, Rect r) {
         hdr.biCompression = BI_RGB;
         StretchDIBits(hdc, r.x, r.y, r.dx, r.dy, 0, 0, a.width, a.height, a.pixels, &info, DIB_RGB_COLORS, SRCCOPY);
     }
-    if (!wasRunning && a.Running()) {
-        SetTimer(hwnd, kBridgeTimer, 1000 / 24, nullptr);
-    } else if (wasRunning && !a.Running()) {
-        KillTimer(hwnd, kBridgeTimer);
-    }
+    ScheduleBridgeFrame(hwnd);
 }
 
 static void OnPaintAbout(HWND hwnd) {
@@ -623,7 +635,6 @@ static void ToggleAboutBridge(HWND hwnd) {
         target.y = outer.y + (outer.dy - target.dy) / 2;
         target = ShiftRectToWorkArea(target, nullptr, true);
         gAboutRestore = outer;
-        gAboutBridge.Reset();
     } else {
         gAboutRestore = {};
     }
@@ -698,8 +709,19 @@ static LRESULT CALLBACK WndProcAbout(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) 
             // do nothing, helps to avoid flicker
             return TRUE;
 
+        case WM_SHOWWINDOW:
+            SetBridgeVisible(hwnd, wp && !IsIconic(hwnd));
+            return DefWindowProc(hwnd, msg, wp, lp);
+        case WM_SIZE:
+            SetBridgeVisible(hwnd, wp != SIZE_MINIMIZED && IsWindowVisible(hwnd));
+            return DefWindowProc(hwnd, msg, wp, lp);
         case WM_TIMER:
-            if (wp == kBridgeTimer && gAboutBridge.Due()) {
+            if (wp == kBridgeTimer) {
+                KillTimer(hwnd, kBridgeTimer);
+                if (!gAboutBridge.Due()) {
+                    ScheduleBridgeFrame(hwnd);
+                    break;
+                }
                 RECT dirty = ToRECT(gBridgeRect);
                 InvalidateRect(hwnd, &dirty, FALSE);
             }
