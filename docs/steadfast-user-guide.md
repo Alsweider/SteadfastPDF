@@ -5,6 +5,7 @@ This guide describes the desktop reader as of version 0.7.1, with particular att
 ## Contents
 
 - [Getting started](#getting-started)
+- [Reading a document](#reading-a-document)
 - [Reading sessions and settings](#reading-sessions-and-settings)
 - [Scrolling and magnification](#scrolling-and-magnification)
 - [Themes and document colours](#themes-and-document-colours)
@@ -31,7 +32,30 @@ Classic uses the established Windows interface. NG uses a separate, cross-platfo
 
 Extract the archive before running the program. Windows packages can be used without installation. On Mac, use **Apple menu → About This Mac** if unsure which processor is installed. If a package is not yet available for a particular architecture, look for a matching download among the [previous releases](https://github.com/Alsweider/SteadfastPDF/releases).
 
-To open a document, use **File → Open…** or drag a local file into the reader. Choose **Settings → Change Language…** to set the interface language; no connection is needed to load interface translations. **Help → Manual** opens the bundled general manual when available in the build. **Help → Keyboard Shortcuts** provides the existing shortcut reference. This guide complements those documents.
+To open a document, use **File → Open → Open…** or drag a local file into the reader. Choose **Settings → Change Language…** to set the interface language; no connection is needed to load interface translations.
+
+The published v0.7.1 packages do not yet include a local general manual. **Help → Manual** and **Help → Keyboard Shortcuts** open the inherited online documentation if the local content is unavailable; this requires Internet access. The present guide can be saved as a local Markdown file for offline reference.
+
+## Reading a document
+
+### Open, navigate and find text
+
+- Use **File → Open → Open…** for a local file. Multiple open documents can be kept in tabs; **File → New Window** creates a separate window. The appearance of the menu and toolbar can differ between Classic and NG.
+- Use the mouse wheel or scroll bar to move through a document. **Go To → Next Page**, **Previous Page**, **First Page** and **Last Page** move to the respective pages. Enter a page number in the page field when available, or choose **Go To → Page…**.
+- **Go To → Back** and **Forward** retrace navigation within a document, for example after following a chapter link. They are separate from next/previous page.
+- Choose **Go To → Find…** or use the toolbar's search field to find a word or phrase. Enter the text and use the next and previous result controls. Searching requires searchable text; an image-only scan does not contain ordinary text. The OCR commands, when available, can help recognise such text.
+
+### Choose a page layout and magnification
+
+Under **View → Page Display**, choose **Single Page**, **Facing** or **Book View**. Single Page displays one page across the reading area; Facing displays pairs of pages; Book View separates the first page before displaying facing pages, as in a printed book. Toggle **Show Pages Continuously** to scroll across successive pages or groups rather than showing only one page or spread at a time.
+
+The **Zoom** menu offers **Fit Page** for a complete page, **Fit Width** to use the available width, **Actual Size**, or **Custom Zoom…** to enter a particular magnification. Zooming changes the display, not the underlying document. **View → Rotate → Rotate Left** or **Rotate Right** turns the displayed page orientation. These viewing commands are distinct from modifying and saving the actual PDF.
+
+### Document bookmarks and personal favourites
+
+Open **View → Show → Bookmarks** to see a document's outline or table of contents when one is present. Select a chapter or heading to jump there. A document without an outline may have no bookmarks to display.
+
+A personal favourite is a reference saved by the reader, independent of the document's own bookmarks. To remember a particular page, navigate there and choose **Favorites → Add to Favorites…**. Use **Favorites → Show Favorites** to revisit saved references; use **Remove from Favorites** to remove a reference, rather than deleting the document itself. The reader also remembers reading positions in its settings when the relevant session and per-document preferences are enabled. See [Reading sessions and settings](#reading-sessions-and-settings) for configuring and recovering them.
 
 ## Reading sessions and settings
 
