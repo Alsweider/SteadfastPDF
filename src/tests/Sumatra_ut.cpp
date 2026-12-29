@@ -448,27 +448,18 @@ static void ThemeEditorTest() {
 
 // Keep the new preset's reviewed colours and preserve profiles that already
 // use its name for a custom palette.
-static void TannenwaldThemeTest() {
+static void SteadfastThemeTest(Str name, Str lowerName, Color background, const Str (&expected)[dimof(kThemeFields)]) {
     Settings* previous = gSettings;
     bool inverted = GetInvertPageColors();
-    gSettings = NewSettings(StrL("Theme = Tannenwald\nDocumentColorsFollowTheme = off\n"));
+    gSettings = NewSettings(fmt("Theme = %s\nDocumentColorsFollowTheme = off\n", name));
     CreateThemeCommands();
     SetCurrentThemeFromSettings();
     SetInvertPageColors(false);
     int count = ThemeGetCount();
     utassert(count > 1);
-    utassert(str::Eq(ThemeGetNameAt(count - 1), StrL("Tannenwald")));
-    utassert(ThemeGetCurrentIndex() == count - 1);
-    const Theme* t = ThemeAt(count - 1);
+    utassert(str::Eq(ThemeGetNameAt(ThemeGetCurrentIndex()), name));
+    const Theme* t = ThemeAt(ThemeGetCurrentIndex());
     if (t) {
-        const Str expected[] = {
-            StrL("#e8e5d9"), StrL("#3c4941"), StrL("#303b34"), StrL("#d2e3c5"),
-            StrL("#526457"), StrL("#36433b"), StrL("#89998e"), StrL("#bcc8b9"),
-            StrL("#46574b"), StrL("#697a6d"), StrL("#a2b39f"), StrL("#414d44"),
-            StrL("#643a37"), StrL("#35433a"), StrL("#655737"), StrL("#ffedc3"),
-            StrL("#303b34"), StrL("#697a6d"),
-        };
-        static_assert(dimof(expected) == dimof(kThemeFields));
         for (int i = 0; i < (int)dimof(expected); i++) {
             utassert(str::EqI((t->*kThemeFields[i].member).s, expected[i]));
         }
@@ -477,7 +468,7 @@ static void TannenwaldThemeTest() {
     Color canvas, paper;
     ThemeDocumentColors(canvas);
     Color ink = ThemePageRenderColors(paper);
-    utassert(canvas == MkRgb(0x3c, 0x49, 0x41));
+    utassert(canvas == background);
     utassert(paper == kColWhite && ink == kColBlack);
     utassert(GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Off);
     utassert(ContrastRatio(ThemeWindowTextColor(), ThemeWindowControlBackgroundColor()) >= 4.5f);
@@ -489,11 +480,11 @@ static void TannenwaldThemeTest() {
     FreeAcceleratorTables();
     FreeCustomCommands();
     DeleteSettings(gSettings);
-    gSettings = NewSettings(StrL(R"(Theme = tannenwald
+    gSettings = NewSettings(fmt(R"(Theme = %s
 DocumentColorsFollowTheme = off
 Themes [
     [
-        Name = tannenwald
+        Name = %s
         TextColor = #eeeeee
         BackgroundColor = #112233
         ControlBackgroundColor = #223344
@@ -501,18 +492,18 @@ Themes [
         ColorizeControls = true
     ]
 ]
-)"));
+)", lowerName, lowerName));
     CreateThemeCommands();
     SetCurrentThemeFromSettings();
     int matches = 0;
     for (int i = 0; i < ThemeGetCount(); i++) {
-        if (str::EqI(ThemeGetNameAt(i), StrL("Tannenwald"))) {
+        if (str::EqI(ThemeGetNameAt(i), name)) {
             matches++;
         }
     }
     utassert(matches == 1 && ThemeGetCount() == count);
     utassert(len(*gSettings->themes) == 1);
-    utassert(str::EqI(gSettings->theme, StrL("tannenwald")));
+    utassert(str::EqI(gSettings->theme, lowerName));
     ThemeDocumentColors(canvas);
     utassert(canvas == MkRgb(0x11, 0x22, 0x33));
     ThemeEditor editor;
@@ -522,9 +513,9 @@ Themes [
     editor.Commit(false);
     utassert(ThemeGetCount() == count + 1);
     utassert(str::Eq(gSettings->theme, StrL("My forest")));
-    SetTheme(StrL("Tannenwald"));
+    SetTheme(name);
     ThemeDocumentColors(canvas);
-    utassert(canvas == MkRgb(0x3c, 0x49, 0x41));
+    utassert(canvas == background);
     SetTheme(StrL("My forest"));
     ThemeDocumentColors(canvas);
     utassert(canvas == MkRgb(0x11, 0x22, 0x33));
@@ -540,6 +531,29 @@ Themes [
         RebuildSettingsCommands();
         SetCurrentThemeFromSettings();
     }
+}
+
+
+static void TannenwaldThemeTest() {
+    const Str expected[] = {
+        StrL("#e8e5d9"), StrL("#3c4941"), StrL("#303b34"), StrL("#d2e3c5"),
+        StrL("#526457"), StrL("#36433b"), StrL("#89998e"), StrL("#bcc8b9"),
+        StrL("#46574b"), StrL("#697a6d"), StrL("#a2b39f"), StrL("#414d44"),
+        StrL("#643a37"), StrL("#35433a"), StrL("#655737"), StrL("#ffedc3"),
+        StrL("#303b34"), StrL("#697a6d"),
+    };
+    SteadfastThemeTest(StrL("Tannenwald"), StrL("tannenwald"), MkRgb(0x3c, 0x49, 0x41), expected);
+}
+
+static void AlerothThemeTest() {
+    const Str expected[] = {
+        StrL("#dec378"), StrL("#192f34"), StrL("#14272b"), StrL("#f5d477"),
+        StrL("#344640"), StrL("#20363a"), StrL("#889496"), StrL("#c7c5b7"),
+        StrL("#2d4243"), StrL("#807659"), StrL("#bba46d"), StrL("#374545"),
+        StrL("#633c35"), StrL("#203438"), StrL("#624e2b"), StrL("#fff0c2"),
+        StrL("#14272b"), StrL("#807659"),
+    };
+    SteadfastThemeTest(StrL("Aleroth"), StrL("aleroth"), MkRgb(0x19, 0x2f, 0x34), expected);
 }
 
 // a disabled ghost button (Merge PDF's Remove) must look different from an
@@ -2057,6 +2071,7 @@ int RunAppUnitTests(bool forAi) {
     // Run after the tests which rely on the startup command IDs.
     ThemeEditorTest();
     TannenwaldThemeTest();
+    AlerothThemeTest();
 #endif
     CrashHandler_UnitTests();
     return utassert_print_results();
