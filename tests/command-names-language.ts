@@ -91,7 +91,7 @@ function themeLabelFailures(themes: string[], systemLabel: string, editorLabel: 
 }
 
 const systemLabelEn = IS_WIN ? "Follow Windows" : "Match the system light or dark mode";
-const systemLabelCn = IS_WIN ? "跟随 Windows" : systemLabelEn;
+const systemLabelCn = IS_WIN ? "跟随 Windows" : "跟随系统的浅色或深色模式";
 const systemLabelDe = IS_WIN ? "Hell oder dunkel wie Windows" : "Hell oder dunkel wie das System";
 
 // -for-testing defaults to English but still honors an explicit UiLanguage.
@@ -121,7 +121,7 @@ async function checkTestLanguage(
 
 export async function testit(): Promise<void> {
   await checkTestLanguage("", "Mouse Mode:", systemLabelEn, "Edit themes...");
-  await checkTestLanguage("UiLanguage = cn", kModePrefix, systemLabelCn, "Edit themes...");
+  await checkTestLanguage("UiLanguage = cn", kModePrefix, systemLabelCn, "编辑主题...");
   await checkTestLanguage("UiLanguage = de", "Mausmodus: ", systemLabelDe, "Designs bearbeiten...");
   const dir = writeAppdata("command-names-language", SETTINGS);
   const fails: string[] = [];
@@ -136,7 +136,7 @@ export async function testit(): Promise<void> {
       fails.push(`menu has '${titles}', want '${want}'`);
     }
 
-    fails.push(...themeLabelFailures(await themeTitles(client, frame), systemLabelCn, "Edit themes..."));
+    fails.push(...themeLabelFailures(await themeTitles(client, frame), systemLabelCn, "编辑主题..."));
 
     for (let i = 1; i <= 2; i++) {
       await ensureModifierKeysUp(); // a held Ctrl would make it Ctrl + F6
