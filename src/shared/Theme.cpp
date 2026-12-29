@@ -635,6 +635,19 @@ void TranslateThemeCommandNames() {
 
 static bool HasCustomThemeNamed(Str name);
 
+static bool IsSteadfastThemeName(Str name) {
+    return str::EqI(name, StrL("Tannenwald")) || str::EqI(name, StrL("Aleroth"));
+}
+
+int ThemeSteadfastCount() {
+    int builtins = gThemeCount - len(*gSettings->themes);
+    int count = 0;
+    for (int i = builtins - 1; i >= 0 && IsSteadfastThemeName(ThemeAt(i)->name); i--) {
+        count++;
+    }
+    return count;
+}
+
 void CreateThemeCommands() {
     FreeThemes();
     DetectHighContrastMode();
@@ -657,8 +670,7 @@ void CreateThemeCommands() {
     for (Theme* theme : *gParsedThemes->themes) {
         // Keep pre-existing custom themes that use the names of new
         // SteadfastPDF presets selectable, without rewriting their palettes.
-        if ((str::EqI(theme->name, StrL("Tannenwald")) || str::EqI(theme->name, StrL("Aleroth"))) &&
-            HasCustomThemeNamed(theme->name)) {
+        if (IsSteadfastThemeName(theme->name) && HasCustomThemeNamed(theme->name)) {
             continue;
         }
         if (theme != gThemeLight) {
@@ -698,7 +710,7 @@ void BuildThemeMenuRows(Vec<ThemeMenuRow>& rows) {
         return;
     }
     int custom = len(*gSettings->themes);
-    ThemeListOrder order{gThemeCount - custom, custom};
+    ThemeListOrder order{gThemeCount - custom, custom, ThemeSteadfastCount()};
     VecAppend(rows, ThemeMenuRow{ThemeSystemLabel(), gLastSetThemeCmdId});
     for (int row = 1; row < order.Count(); row++) {
         int sel = order.Selection(row);

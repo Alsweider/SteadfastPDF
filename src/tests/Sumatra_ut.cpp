@@ -299,6 +299,31 @@ static void PaletteRowColorTest() {
 
 // A save may run at any time while the modeless theme window is open.
 static void ThemeEditorTest() {
+    // Exercise the shared row mapping even when a group is absent (for example,
+    // both Steadfast names are already used by custom themes).
+    for (int extra = 0; extra <= 4; extra++) {
+        for (int presets = 0; presets <= 2; presets++) {
+            ThemeListOrder grouped{22 + presets, extra, presets};
+            int headings = 1 + (extra > 0) + (presets > 0);
+            utassert(grouped.Count() == 1 + 22 + presets + extra + headings);
+            int found = 0;
+            for (int row = 0; row < grouped.Count(); row++) {
+                int selected = grouped.Selection(row);
+                if (selected < 0) {
+                    found++;
+                    utassert(len(grouped.Heading(row)) > 0);
+                    utassert(grouped.Selection(row, -1) == grouped.Selection(row - 1));
+                    utassert(grouped.Selection(row, 1) == grouped.Selection(row + 1));
+                } else {
+                    utassert(grouped.Row(selected) == row);
+                }
+            }
+            utassert(found == headings);
+            for (int sel = 0; sel <= 22 + presets + extra; sel++) {
+                utassert(grouped.Selection(grouped.Row(sel)) == sel);
+            }
+        }
+    }
     Settings* previous = gSettings;
     gSettings = NewSettings(StrL("Theme = Light\nLastDarkTheme = Charcoal\nDocumentColorsFollowTheme = off\n"));
     CreateThemeCommands();
@@ -307,8 +332,12 @@ static void ThemeEditorTest() {
     ThemeEditor editor;
     editor.Init();
     utassert(editor.Count() == count + 1);
-    utassert(editor.Order().Count() == editor.Count());
-    utassert(editor.SelectedRow() == 1 && editor.Order().Selection(1) == 1);
+    utassert(ThemeSteadfastCount() == 2);
+    utassert(editor.Order().Count() == editor.Count() + 2);
+    utassert(editor.SelectedRow() == 5 && editor.Order().Selection(5) == 1);
+    utassert(editor.Order().Selection(1) == -1 && editor.Order().Selection(4) == -1);
+    utassert(editor.Order().Selection(1, -1) == 0 && editor.Order().Selection(1, 1) == count - 1);
+    utassert(editor.Order().Selection(4, -1) == count && editor.Order().Selection(4, 1) == 1);
     Str before = SerializeSettings(gSettings, {}, SerializeOpt::All);
     editor.sel = 0;
     utassert(ThemeModeIndex(false) == 0);
@@ -327,10 +356,12 @@ static void ThemeEditorTest() {
     editor.ToggleControls();
     utassert(editor.CanReset());
     auto order = editor.Order();
-    utassert(order.Count() == editor.Count() + 2);
+    utassert(order.Count() == editor.Count() + 3);
     utassert(order.Selection(0) == 0 && order.Selection(1) == -1 && order.Selection(4) == -1);
+    utassert(order.Selection(7) == -1);
     utassert(order.Selection(1, -1) == 0 && order.Selection(1, 1) == count + 1);
-    utassert(order.Selection(4, -1) == editor.sel && order.Selection(4, 1) == 1);
+    utassert(order.Selection(4, -1) == editor.sel && order.Selection(4, 1) == count - 1);
+    utassert(order.Selection(7, -1) == count && order.Selection(7, 1) == 1);
     utassert(editor.SelectedRow() == 3);
     for (int i = 0; i < editor.Count(); i++) {
         utassert(order.Selection(order.Row(i)) == i);
@@ -395,12 +426,18 @@ static void ThemeEditorTest() {
     utassert(ThemeGetCount() == count + 1);
     Vec<ThemeMenuRow> menu;
     BuildThemeMenuRows(menu);
-    utassert(len(menu) >= count + 6);
-    if (len(menu) >= count + 6) {
+    utassert(len(menu) >= count + 8);
+    if (len(menu) >= count + 8) {
         utassert(menu[0].cmdId == gLastSetThemeCmdId);
         utassert(!menu[1].cmdId && !menu[2].cmdId && !menu[4].cmdId && !menu[5].cmdId);
+        utassert(!menu[8].cmdId && !menu[9].cmdId);
+        utassert(str::Eq(menu[2].title, Tr("Custom themes")));
+        utassert(str::Eq(menu[5].title, Tr("Steadfast themes")));
+        utassert(str::Eq(menu[9].title, Tr("Classic themes")));
         utassert(menu[3].cmdId == gCurrSetThemeCmdId && str::Eq(menu[3].title, StrL("Night reading")));
-        utassert(menu[6].cmdId == gFirstSetThemeCmdId && str::Eq(menu[6].title, StrL("Light")));
+        utassert(menu[6].cmdId == gFirstSetThemeCmdId + count - 2 && str::Eq(menu[6].title, StrL("Tannenwald")));
+        utassert(menu[7].cmdId == gFirstSetThemeCmdId + count - 1 && str::Eq(menu[7].title, StrL("Aleroth")));
+        utassert(menu[10].cmdId == gFirstSetThemeCmdId && str::Eq(menu[10].title, StrL("Light")));
     }
     Str saved = SerializeSettings(gSettings, {}, SerializeOpt::All);
     Settings* loaded = NewSettings(saved);
@@ -429,7 +466,7 @@ static void ThemeEditorTest() {
     utassert(str::Eq(editor.SystemDraft(ThemeModeIndex(true))->value.name, StrL("Night sky")));
     editor.Remove();
     utassert(str::Eq(editor.SystemDraft(ThemeModeIndex(true))->value.name, StrL("Dark")));
-    utassert(editor.Order().Count() == count + 1 && editor.SelectedRow() == 1);
+    utassert(editor.Order().Count() == count + 3 && editor.SelectedRow() == 5);
     editor.Commit(false);
     SetTheme(StrL("System"));
     utassert(gCurrSetThemeCmdId == gLastSetThemeCmdId && str::Eq(gSettings->theme, StrL("System")));
@@ -502,6 +539,7 @@ Themes [
         }
     }
     utassert(matches == 1 && ThemeGetCount() == count);
+    utassert(ThemeSteadfastCount() == 1);
     utassert(len(*gSettings->themes) == 1);
     utassert(str::EqI(gSettings->theme, lowerName));
     ThemeDocumentColors(canvas);
@@ -512,6 +550,7 @@ Themes [
     utassert(editor.Rename(StrL("My forest")));
     editor.Commit(false);
     utassert(ThemeGetCount() == count + 1);
+    utassert(ThemeSteadfastCount() == 2);
     utassert(str::Eq(gSettings->theme, StrL("My forest")));
     SetTheme(name);
     ThemeDocumentColors(canvas);

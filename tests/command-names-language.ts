@@ -76,13 +76,23 @@ async function themeTitles(client: ControlClient, frame: number): Promise<string
   return out;
 }
 
-function themeLabelFailures(themes: string[], systemLabel: string, editorLabel: string): string[] {
+function themeLabelFailures(
+  themes: string[],
+  systemLabel: string,
+  editorLabel: string,
+  steadfastLabel: string,
+  classicLabel: string,
+): string[] {
   const fails: string[] = [];
-  for (const label of ["Dark", systemLabel, editorLabel]) {
+  for (const label of ["Dark", "Tannenwald", "Aleroth", systemLabel, editorLabel, steadfastLabel, classicLabel]) {
     const count = themes.filter((title) => title === label).length;
     if (count !== 1) {
       fails.push(`expected exactly one theme menu entry '${label}', found ${count}`);
     }
+  }
+  const order = [systemLabel, steadfastLabel, "Tannenwald", "Aleroth", classicLabel, "Light", "Dark"];
+  if (order.some((label, i) => i > 0 && themes.indexOf(label) <= themes.indexOf(order[i - 1]!))) {
+    fails.push("theme groups or presets are out of order");
   }
   if (themes.some((title) => title.includes("'Dark'"))) {
     fails.push("the theme menu still contains the old command label for Dark");
@@ -100,6 +110,8 @@ async function checkTestLanguage(
   prefix: string,
   systemLabel: string,
   editorLabel: string,
+  steadfastLabel: string,
+  classicLabel: string,
 ): Promise<void> {
   const dir = writeAppdata("test-ui-language", "CheckForUpdates = false\nRestoreSession = false\n" + setting);
   const { proc, client, frame } = await launchControlled(["-appdata", dir, PDF]);
@@ -109,7 +121,7 @@ async function checkTestLanguage(
     if (!modes.some((mode) => mode.title.startsWith(prefix))) {
       throw new Error(`expected ${prefix} with ${setting || "no UiLanguage"}, got ${JSON.stringify(modes)}`);
     }
-    const fails = themeLabelFailures(await themeTitles(client, frame), systemLabel, editorLabel);
+    const fails = themeLabelFailures(await themeTitles(client, frame), systemLabel, editorLabel, steadfastLabel, classicLabel);
     if (fails.length) {
       throw new Error(`theme menu with ${setting || "no UiLanguage"}: ${fails.join("; ")}`);
     }
@@ -120,9 +132,11 @@ async function checkTestLanguage(
 }
 
 export async function testit(): Promise<void> {
-  await checkTestLanguage("", "Mouse Mode:", systemLabelEn, "Edit themes...");
-  await checkTestLanguage("UiLanguage = cn", kModePrefix, systemLabelCn, "编辑主题...");
-  await checkTestLanguage("UiLanguage = de", "Mausmodus: ", systemLabelDe, "Designs bearbeiten...");
+  await checkTestLanguage("", "Mouse Mode:", systemLabelEn, "Edit themes...", "Steadfast themes", "Classic themes");
+  await checkTestLanguage("UiLanguage = cn", kModePrefix, systemLabelCn, "编辑主题...", "Steadfast 主题", "经典主题");
+  await checkTestLanguage(
+    "UiLanguage = de", "Mausmodus: ", systemLabelDe, "Designs bearbeiten...", "Steadfast Designs", "Klassische Designs",
+  );
   const dir = writeAppdata("command-names-language", SETTINGS);
   const fails: string[] = [];
   const { proc, client, frame } = await launchControlled(["-appdata", dir, "-lang", "cn", PDF]);
@@ -136,7 +150,7 @@ export async function testit(): Promise<void> {
       fails.push(`menu has '${titles}', want '${want}'`);
     }
 
-    fails.push(...themeLabelFailures(await themeTitles(client, frame), systemLabelCn, "编辑主题..."));
+    fails.push(...themeLabelFailures(await themeTitles(client, frame), systemLabelCn, "编辑主题...", "Steadfast 主题", "经典主题"));
 
     for (let i = 1; i <= 2; i++) {
       await ensureModifierKeysUp(); // a held Ctrl would make it Ctrl + F6
