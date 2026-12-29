@@ -676,8 +676,9 @@ MenuDef menuDefZoom[] = {
 };
 //] ACCESSKEY_GROUP Zoom Menu
 
-// TODO: replace with CmdetTheme
 MenuDef menuDefThemes[] = {
+    {TrN("Edit themes..."), CmdChangeTheme},
+    {StrL(kMenuSeparator), 0},
     {
         {},
         0,

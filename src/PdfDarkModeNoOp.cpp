@@ -111,3 +111,7 @@ bool PdfDarkModeShouldPreserveEmbeddedImageRect(fz_context* ctx, fz_image* image
     (void)devH;
     return false;
 }
+
+void SetDialogDocumentColorsPreview(DocumentColorsFollowTheme) {}
+
+void ClearDialogDocumentColorsPreview() {}

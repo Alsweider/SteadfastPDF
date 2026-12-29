@@ -69,7 +69,20 @@ TempStr ReflowDocumentThemeCssTemp(Color& pageBg) {
 // none and the saved setting applies
 static int gDocumentColorsFollowThemePreview = -1;
 
+static int gDialogDocumentColorsPreview = -1;
+
+void SetDialogDocumentColorsPreview(DocumentColorsFollowTheme mode) {
+    gDialogDocumentColorsPreview = (int)mode;
+}
+
+void ClearDialogDocumentColorsPreview() {
+    gDialogDocumentColorsPreview = -1;
+}
+
 DocumentColorsFollowTheme GetDocumentColorsFollowTheme() {
+    if (gDialogDocumentColorsPreview >= 0) {
+        return (DocumentColorsFollowTheme)gDialogDocumentColorsPreview;
+    }
     if (gDocumentColorsFollowThemePreview >= 0) {
         return (DocumentColorsFollowTheme)gDocumentColorsFollowThemePreview;
     }

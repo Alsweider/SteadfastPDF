@@ -222,7 +222,7 @@ constexpr int kDlgListSelShift = 28;
 
 // a row of a dialog's list: its text, on a rounded selection, and `meta`
 // muted at the other end
-void DrawDlgListItem(VirtListBox* lb, Gfx* gfx, Rect rc, bool selected, Str text, Str meta) {
+void DrawDlgListItem(VirtListBox* lb, Gfx* gfx, Rect rc, bool selected, Str text, Str meta, int trailingDx) {
     Color colBg = lb->GetColor(kColListBg);
     gfx->FillRect(rc, colBg);
     if (selected) {
@@ -231,6 +231,10 @@ void DrawDlgListItem(VirtListBox* lb, Gfx* gfx, Rect rc, bool selected, Str text
     int inset = DpiScaleByDpi(lb->dpi, kDlgListInsetDx);
     Rect rcText{rc.x + inset, rc.y, rc.dx - (2 * inset), rc.dy};
     bool isRtl = IsUIRtl();
+    rcText.dx -= trailingDx;
+    if (isRtl) {
+        rcText.x += trailingDx;
+    }
     if (len(meta) > 0) {
         u32 fmtMeta = gfxTextVCenter | (isRtl ? (gfxTextLeft | gfxTextRtl) : gfxTextRight);
         gfx->DrawText(meta, rcText, fmtMeta, lb->font, ThemeWindowDarkerTextColor());

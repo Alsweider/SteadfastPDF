@@ -14574,6 +14574,8 @@ tw:存取被拒
 uk:Доступ заборонено
 uz:Kirish rad etildi
 vn:Truy cập bị từ chối
+:Active tab
+de:Aktive Registerkarte
 :Add
 af:Voeg by
 am:Ավելացնել
@@ -19371,6 +19373,8 @@ tw:您確定要解除安裝 SumatraPDF 嗎？
 uk:Ви впевнені, що хочете видалити SumatraPDF?
 uz:SumatraPDF'ni o'chirishga ishonchingiz komilmi?
 vn:Bạn có chắc muốn gỡ bỏ SumatraPDF không?
+:Area around pages
+de:Bereich um die Seiten
 :Argument %d
 af:Argument %d
 am:Արգումենտ %d
@@ -22929,6 +22933,8 @@ tw:邊界: %d
 uk:Межа: %d
 uz:Chegara: %d
 vn:Viền: %d
+:Borders
+de:Rahmen
 :Both
 af:Albei
 am:Երկուսն էլ
@@ -23586,6 +23592,10 @@ tw:回報問題與提出建議
 uk:Повідомлення про помилки та пропозиції
 uz:Xatoliklar haqida xabarlar va takliflar
 vn:Báo lỗi và góp ý
+:Built-in theme. Editing a color automatically creates a copy.
+de:Standarddesign. Beim Ändern einer Farbe entsteht automatisch eine Kopie.
+:Built-in themes
+de:Standarddesigns
 :Bytes
 af:Grepe
 am:Բայթ
@@ -27829,6 +27839,8 @@ tw:選擇 OCR 語言...
 uk:Виберіть мову OCR...
 uz:OCR tilini tanlang...
 vn:Chọn ngôn ngữ OCR...
+:Choose a valid, unique theme name.
+de:Wählt einen gültigen, noch freien Designnamen.
 :Circle
 af:Sirkel
 am:Շրջան
@@ -31061,6 +31073,8 @@ tw:色彩空間：
 uk:Колірний простір:
 uz:Rang maydoni:
 vn:Không gian Màu:
+:Color controls
+de:Bedienelemente einfärben
 :Color:
 af:Kleur:
 am:Գույն.
@@ -32594,6 +32608,8 @@ tw:提供翻譯
 uk:Допоможіть перекласти
 uz:Tarjima qilish
 vn:Đóng góp dịch thuật
+:Control background
+de:Hintergrund der Bedienelemente
 :Convert
 af:Omskakel
 am:Փոխարկել
@@ -43358,6 +43374,12 @@ tw:自訂縮放(Z)
 uk:Нетиповий масштаб
 uz:Maxsus kattalashtirish
 vn:Thiết Lập Phóng
+:Custom page colors in FixedPageUI take precedence.
+de:Die eigenen Seitenfarben unter FixedPageUI haben Vorrang.
+:Custom theme. You can rename, edit or delete it.
+de:Eigenes Design. Es lässt sich bearbeiten, umbenennen und löschen.
+:Custom themes
+de:Eigene Designs
 :Customize Toolbar
 af:Pas nutsbalk aan
 am:Հարմարեցնել գործիքագոտին
@@ -47549,6 +47571,12 @@ tw:刪除 sumatrapdfrestrict.ini？
 uk:Видалити sumatrapdfrestrict.ini?
 uz:sumatrapdfrestrict.ini faylini o'chirish kerakmi?
 vn:Xóa sumatrapdfrestrict.ini?
+:Delete the theme '%s'?
+de:Das Design „%s“ wirklich löschen?
+:Delete theme
+de:Löschen
+:Delete theme?
+de:Design löschen?
 :Deleted %d cached comic book files, %d failed.
 af:Het %d kasgebergde strokiesboeklêers uitgevee, %d het misluk.
 am:Պահոցից ջնջվել է կոմիքսների %d ֆայլ, չի հաջողվել ջնջել %d-ը։
@@ -48133,6 +48161,10 @@ tw:偵測傾斜
 uk:Виявити перекіс
 uz:Qiyshayishni aniqlash
 vn:Phát hiện độ nghiêng
+:Disabled border
+de:Deaktivierter Rahmen
+:Disabled text
+de:Deaktivierter Text
 :Discard Changes
 af:Gooi Wysigings Weg
 am:Չեղարկել փոփոխությունները
@@ -49009,6 +49041,8 @@ tw:文件內容...
 uk:Властивості документа...
 uz:Hujjat xususiyatlari...
 vn:Thuộc tính tài liệu...
+:Document colors
+de:Farben im Dokument
 :Document colors follow theme
 af:Dokumentkleure volg tema
 am:Փաստաթղթի գույները համապատասխանում են թեմային
@@ -51457,6 +51491,8 @@ tw:編輯文字
 uk:Редагувати текст
 uz:Matnni tahrirlash
 vn:Chỉnh sửa văn bản
+:Edit color
+de:Farbe bearbeiten
 :Edit colors
 af:Wysig kleure
 am:Խմբագրել գույները
@@ -51676,6 +51712,10 @@ tw:編輯註解
 uk:Редагувати коментар
 uz:Izohni tahrirlash
 vn:Chỉnh sửa chú thích
+:Edit themes
+de:Designs bearbeiten
+:Edit themes...
+de:Designs bearbeiten...
 :Embed Font
 af:Insluit Font
 am:Ներկառուցել տառատեսակը
@@ -53881,6 +53921,8 @@ tw:錯誤
 uk:Помилка
 uz:Xato
 vn:Lỗi
+:Error background
+de:Fehlerhintergrund
 :Error loading %s
 af:Fout met laai van %s
 am:Սխալ բեռնելիս %s
@@ -63156,7 +63198,7 @@ cn:跟随 Windows
 co:Seguità Windows
 cy:Dilyn Windows
 cz:Následovat Windows
-de:Windows-Einstellung verwenden
+de:Hell oder dunkel wie Windows
 dk:Følg Windows
 el:Ακολουθία Windows
 es:Seguir Windows
@@ -67767,6 +67809,8 @@ tw:反白選取
 uk:Виділити виділене
 uz:Tanlovni ajratib ko'rsatish
 vn:Đánh dấu Vùng chọn
+:Highlighted notification text
+de:Hervorgehobener Hinweistext
 :Highlighter
 af:Beligter
 am:Մարկեր
@@ -68199,6 +68243,10 @@ tw:水平：
 uk:Горизонтально:
 uz:Gorizontal:
 vn:Chiều ngang:
+:Hover background
+de:Hintergrund bei Mausberührung
+:Hover border
+de:Rahmen bei Mausberührung
 :ISO Speed:
 af:ISO Spoed:
 am:ISO զգայունություն՝
@@ -69294,6 +69342,8 @@ tw:在新視窗中開啟
 uk:У новому вікні
 uz:Yangi oynada
 vn:Trong Cửa Sổ Mới
+:Inactive tab
+de:Inaktive Registerkarte
 :Indent Bookmark
 af:Spring boekmerk in
 am:Ներքաշել էջանիշը
@@ -71746,6 +71796,10 @@ tw:正在安裝更新...
 uk:Встановлення оновлення...
 uz:Yangilanish o'rnatilmoqda...
 vn:Đang cài đặt bản cập nhật...
+:Interface links
+de:Links der Bedienoberfläche
+:Interface text
+de:Text der Bedienoberfläche
 :Interior Color
 af:Binne Kleur
 am:Ներքին գույն
@@ -74155,6 +74209,8 @@ tw:光源:
 uk:Джерело світла:
 uz:Yorug'lik manbai:
 vn:Nguồn Sáng:
+:Light mode uses '%s', dark mode uses '%s'.
+de:Im hellen App-Modus gilt „%s“, im dunklen „%s“.
 :Lime
 af:Lemmetjiegroen
 am:Լայմ
@@ -75697,6 +75753,8 @@ tw:登入...
 uk:Увійти...
 uz:Tizimga kirish...
 vn:Đăng nhập...
+:Low contrast between interface text and controls. Esc cancels the preview.
+de:Wenig Kontrast zwischen Text und Bedienelementen. Esc bricht ab.
 :MB
 af:MB
 am:ՄԲ
@@ -77050,6 +77108,8 @@ tw:符合整個字詞
 uk:Збіг цілого слова
 uz:Butun so'zni moslashtirish
 vn:Khớp toàn bộ từ
+:Match the system light or dark mode
+de:Hell oder dunkel wie das System
 :Max Aperture:
 af:Maks. opening:
 am:Դիաֆրագմայի առավելագույն բացվածքը՝
@@ -79532,6 +79592,8 @@ tw:影片
 uk:Відео
 uz:Video
 vn:Phim
+:My theme
+de:Mein Design
 :Name
 af:Naam
 am:Անուն
@@ -80899,6 +80961,8 @@ tw:第 %d 頁的新簽名
 uk:Новий підпис на сторінці %d
 uz:%d sahifada yangi imzo
 vn:Chữ ký mới trên trang %d
+:New theme
+de:Neues Design
 :New version available
 af:Nuwe weergawe beskikbaar
 am:Մատչելի է նոր տարբերակ
@@ -80972,6 +81036,8 @@ tw:有新的版本!
 uk:Доступна нова версія
 uz:Yangi versiya mavjud
 vn:Phiên bản mới sẵn sàng
+:New...
+de:Neu...
 :Next &Chapter
 af:&Volgende Hoofstuk
 am:Հաջորդ գլուխ (&C)
@@ -83297,6 +83363,10 @@ tw:沒有可復原的動作
 uk:Нічого скасовувати
 uz:Bekor qilinadigan narsa yo'q
 vn:Không có gì để hoàn tác
+:Notification background
+de:Hinweishintergrund
+:Notification highlight
+de:Hervorgehobener Hinweis
 :Number of Images:
 af:Aantal Beelde:
 am:Պատկերների քանակը՝
@@ -88656,6 +88726,8 @@ tw:方向:
 uk:Орієнтація:
 uz:Yo'nalish:
 vn:Hướng:
+:Original colors
+de:Originalfarben
 :Other Font (Embedded)...
 af:Ander Font (Ingebed)...
 am:Այլ տառատեսակ (ներկառուցված)...
@@ -91594,6 +91666,8 @@ tw:已暫停 \xC2\xB7 %s \xC2\xB7 第 %d 頁，共 %d 頁 \xC2\xB7 %s
 uk:Призупинено \xC2\xB7 %s \xC2\xB7 сторінка %d з %d \xC2\xB7 %s
 uz:To‘xtatilgan \xC2\xB7 %s \xC2\xB7 sahifa %d/%d \xC2\xB7 %s
 vn:Tạm dừng \xC2\xB7 %s \xC2\xB7 trang %d / %d \xC2\xB7 %s
+:Pick color...
+de:Farbe wählen...
 :Pictures
 af:Prente
 am:Պատկերներ
@@ -94576,6 +94650,8 @@ tw:按下按鍵組合:
 uk:Натисніть комбінацію клавіш:
 uz:Klavishlar kombinatsiyasini bosing:
 vn:Nhấn tổ hợp phím:
+:Preview
+de:Vorschau
 :Preview Crops
 af:Voorskou-uitsnitte
 am:Նախադիտել եզրահատումները
@@ -94649,6 +94725,10 @@ tw:預覽裁切
 uk:Попередній перегляд обрізання
 uz:Qirqishlarni ko'rib chiqish
 vn:Xem trước vùng cắt
+:Preview background
+de:Vorschauhintergrund
+:Preview border
+de:Vorschaurahmen
 :Previous C&hapter
 af:Vorige &Hoofstuk
 am:Նախորդ գլուխ (&H)
@@ -99014,6 +99094,8 @@ tw:正在辨識文字...
 uk:Розпізнавання тексту...
 uz:Matn aniqlanmoqda...
 vn:Đang nhận dạng văn bản...
+:Recolor images too
+de:Auch Bilder einfärben
 :Recorded narration
 af:Opgeneemde vertelling
 am:Ձայնագրված պատմում
@@ -101398,6 +101480,10 @@ tw:重新命名書籤
 uk:Перейменувати закладку
 uz:Xatcho'p nomini o'zgartirish
 vn:Đổi tên dấu trang
+:Rename theme
+de:Design umbenennen
+:Rename...
+de:Umbenennen...
 :Rendering page %d...
 af:Lewer bladsy %d...
 am:Արտապատկերվում է էջ %d-ը...
@@ -102347,6 +102433,8 @@ tw:重設
 uk:Скинути
 uz:Qayta tiklash
 vn:Đặt lại
+:Reset colors
+de:Farben zurücksetzen
 :Reset scale
 af:Herstel skaal
 am:Վերականգնել մասշտաբը
@@ -110834,6 +110922,8 @@ tw:正在搜尋第 %d 頁 (共 %d 頁)
 uk:Пошук %d з %d...
 uz:%d %d dan qidirilmoqda...
 vn:Đang tìm %d trên %d
+:Secondary text
+de:Nebentext
 :See %s for setup instructions.
 af:Sien %s vir opstelinstruksies.
 am:Տեսեք %s՝ տեղադրման հրահանգների համար:
@@ -125628,6 +125718,10 @@ tw:文字大小: %d
 uk:Розмір тексту: %d
 uz:Matn hajmi: %d
 vn:Kích Thước: %d
+:Text and page background
+de:Text und Seitenhintergrund
+:Text and paper match the theme. Most PDF images keep their colors.
+de:Text und Seite folgen dem Design. Die meisten PDF-Bilder bleiben unverändert.
 :Text documents
 af:Teksdokumente
 am:Գրվածքային փաստաթղթեր
@@ -128757,6 +128851,10 @@ tw:設定還原失敗。已保留備份。
 uk:Не вдалося відновити налаштування. Резервну копію збережено.
 uz:Moslamalarni tiklash muvaffaqiyatsiz tugadi. Zaxira nusxa saqlandi.
 vn:Không thể khôi phục cài đặt. Bản sao lưu được giữ lại.
+:The theme only changes the interface.
+de:Das Design gilt nur für die Bedienoberfläche.
+:The theme recolors the whole page, including images.
+de:Das Design färbt die ganze Seite samt Bildern um.
 :The update could not be rolled back completely. Backups were kept in the installation folder.
 af:Die bywerking kon nie heeltemal ongedaan gemaak word nie. Die rugsteunkopieë is in die installasiegids behou.
 am:Չհաջողվեց ամբողջությամբ հետարկել թարմացումը։ Պահուստային պատճենները պահվել են տեղադրման պանակում։

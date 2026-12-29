@@ -2050,7 +2050,7 @@ de:Die Datei %s existiert bereits. Soll sie überschrieben werden?
 :Flip
 de:Spiegeln
 :Follow Windows
-de:Windows-Einstellung verwenden
+de:Hell oder dunkel wie Windows
 :Font size
 de:Schriftgröße
 :Forward
@@ -36123,3 +36123,150 @@ tr:Bu ayar mevcut modda değiştirilemez.
 uk:Цей параметр не можна змінити в поточному режимі.
 cn:在当前模式下无法更改此设置。
 tw:在目前模式下無法變更此設定。
+
+:Interface text
+de:Text der Bedienoberfläche
+
+:Area around pages
+de:Bereich um die Seiten
+
+:Control background
+de:Hintergrund der Bedienelemente
+
+:Interface links
+de:Links der Bedienoberfläche
+
+:Active tab
+de:Aktive Registerkarte
+
+:Inactive tab
+de:Inaktive Registerkarte
+
+:Disabled text
+de:Deaktivierter Text
+
+:Secondary text
+de:Nebentext
+
+:Hover background
+de:Hintergrund bei Mausberührung
+
+:Borders
+de:Rahmen
+
+:Hover border
+de:Rahmen bei Mausberührung
+
+:Disabled border
+de:Deaktivierter Rahmen
+
+:Error background
+de:Fehlerhintergrund
+
+:Notification background
+de:Hinweishintergrund
+
+:Notification highlight
+de:Hervorgehobener Hinweis
+
+:Highlighted notification text
+de:Hervorgehobener Hinweistext
+
+:Preview background
+de:Vorschauhintergrund
+
+:Preview border
+de:Vorschaurahmen
+
+:Edit themes...
+de:Designs bearbeiten...
+
+:Edit color
+de:Farbe bearbeiten
+
+:Rename...
+de:Umbenennen...
+
+:Color controls
+de:Bedienelemente einfärben
+
+:Preview
+de:Vorschau
+
+:Rename theme
+de:Design umbenennen
+
+:Choose a valid, unique theme name.
+de:Wählt einen gültigen, noch freien Designnamen.
+
+:New...
+de:Neu...
+
+:New theme
+de:Neues Design
+
+:My theme
+de:Mein Design
+
+:Match the system light or dark mode
+de:Hell oder dunkel wie das System
+
+:Light mode uses '%s', dark mode uses '%s'.
+de:Im hellen App-Modus gilt „%s“, im dunklen „%s“.
+
+:Reset colors
+de:Farben zurücksetzen
+
+:Delete theme?
+de:Design löschen?
+
+:Delete the theme '%s'?
+de:Das Design „%s“ wirklich löschen?
+
+:Pick color...
+de:Farbe wählen...
+
+:Document colors
+de:Farben im Dokument
+
+:Original colors
+de:Originalfarben
+
+:Text and page background
+de:Text und Seitenhintergrund
+
+:Recolor images too
+de:Auch Bilder einfärben
+
+:The theme only changes the interface.
+de:Das Design gilt nur für die Bedienoberfläche.
+
+:Custom page colors in FixedPageUI take precedence.
+de:Die eigenen Seitenfarben unter FixedPageUI haben Vorrang.
+
+:Text and paper match the theme. Most PDF images keep their colors.
+de:Text und Seite folgen dem Design. Die meisten PDF-Bilder bleiben unverändert.
+
+:The theme recolors the whole page, including images.
+de:Das Design färbt die ganze Seite samt Bildern um.
+
+:Delete theme
+de:Löschen
+
+:Edit themes
+de:Designs bearbeiten
+
+:Low contrast between interface text and controls. Esc cancels the preview.
+de:Wenig Kontrast zwischen Text und Bedienelementen. Esc bricht ab.
+
+:Custom themes
+de:Eigene Designs
+
+:Built-in themes
+de:Standarddesigns
+
+:Custom theme. You can rename, edit or delete it.
+de:Eigenes Design. Es lässt sich bearbeiten, umbenennen und löschen.
+
+:Built-in theme. Editing a color automatically creates a copy.
+de:Standarddesign. Beim Ändern einer Farbe entsteht automatisch eine Kopie.

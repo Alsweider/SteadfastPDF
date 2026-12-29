@@ -44,6 +44,7 @@
 #include "HomePage.h"
 #include "HomePageCommon.h"
 #include "Translations.h"
+#include "ThemeList.h"
 #include "Toolbar.h"
 #include "ProgressUpdateUI.h"
 #include "TextSelection.h"
@@ -308,9 +309,18 @@ static void AppendCommandsToMenu(HMENU m, const Vec<CustomCommand*>& cmds, bool 
 }
 
 static void AppendThemesToMenu(HMENU m) {
-    Vec<CustomCommand*> cmds;
-    GetCommandsWithOrigId(cmds, CmdSetTheme);
-    AppendCommandsToMenu(m, cmds, true);
+    Vec<ThemeMenuRow> rows;
+    BuildThemeMenuRows(rows);
+    for (auto& row : rows) {
+        if (!len(row.title)) {
+            AppendMenuW(m, MF_SEPARATOR, kMenuSeparatorID, nullptr);
+        } else if (!row.cmdId) {
+            AppendMenuW(m, MF_STRING | MF_GRAYED, 0, CWStrTemp(row.title));
+        } else {
+            Str title = AppendAccelKeyToMenuStringTemp(row.title, row.cmdId);
+            AppendMenuW(m, MF_STRING, (UINT_PTR)row.cmdId, CWStrTemp(title));
+        }
+    }
 }
 
 static void AppendMouseModesToMenu(HMENU m) {
@@ -547,9 +557,6 @@ HMENU BuildMenuFromDef(MenuDef* menuDef, HMENU menu, BuildMenuCtx* ctx) {
         GetMenuBarTitles(barTitles);
     }
 
-    if (menuDef == menuDefThemes) {
-        AppendThemesToMenu(menu);
-    }
     if (menuDef == menuDefMouseMode) {
         AppendMouseModesToMenu(menu);
     }
@@ -561,6 +568,9 @@ HMENU BuildMenuFromDef(MenuDef* menuDef, HMENU menu, BuildMenuCtx* ctx) {
     while (true) {
         MenuDef md = menuDef[i];
         if (len(md.title) == 0) { // sentinel
+            if (menuDef == menuDefThemes) {
+                AppendThemesToMenu(menu);
+            }
             break;
         }
         i++;

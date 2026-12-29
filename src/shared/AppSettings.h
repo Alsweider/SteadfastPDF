@@ -44,6 +44,7 @@ bool SaveSettingsForExit();
 TempStr SettingsSaveExitPromptText();
 void SaveSettingsNow();
 void ForceReloadSettings();
+void RebuildSettingsCommands();
 void ReloadDeferredSettings();
 void ApplySettingsToOpenWindows();
 // Thread-safe snapshots refreshed on load and on settings application.
