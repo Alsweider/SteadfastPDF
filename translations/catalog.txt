@@ -14575,7 +14575,75 @@ uk:Доступ заборонено
 uz:Kirish rad etildi
 vn:Truy cập bị từ chối
 :Active tab
+af:Aktiewe oortjie
+am:Ակտիվ ներդիր
+ar:علامة التبويب النشطة
+az:Aktiv vərəq
+bg:Активен раздел
+bn:সক্রিয় ট্যাব
+br:Aba ativa
+bs:Aktivna kartica
+by:Актыўная ўкладка
+ca:Pestanya activa
+ca-xv:Pestanya activa
+cn:活动标签页
+co:Scheda attiva
+cy:Tab gweithredol
+cz:Aktivní karta
 de:Aktive Registerkarte
+dk:Aktiv fane
+el:Ενεργή καρτέλα
+es:Pestaña activa
+et:Aktiivne vahekaart
+eu:Fitxa aktiboa
+fa:زبانهٔ فعال
+fi:Aktiivinen välilehti
+fo:Virknaður skiljari
+fr:Onglet actif
+fy-nl:Aktyf ljepblêd
+ga:Cluaisín gníomhach
+gl:Lapela activa
+he:לשונית פעילה
+hi:सक्रिय टैब
+hr:Aktivna kartica
+hu:Aktív lap
+id:Tab aktif
+it:Scheda attiva
+ja:アクティブなタブ
+jv:Tab aktif
+ka:აქტიური ჩანართი
+kr:활성 탭
+ku:تابی چالاک
+lt:Aktyvi kortelė
+lv:Aktīvā cilne
+mk:Активно јазиче
+ml:സജീവ ടാബ്
+mm:အသုံးပြုနေသော တက်ဘ်
+my:Tab aktif
+ne:सक्रिय ट्याब
+nl:Actief tabblad
+nn:Aktiv fane
+no:Aktiv fane
+pa:ਸਰਗਰਮ ਟੈਬ
+pl:Aktywna karta
+pt:Separador ativo
+ro:Filă activă
+ru:Активная вкладка
+si:සක්‍රිය ටැබය
+sk:Aktívna karta
+sl:Aktivni zavihek
+sp-rs:Aktivna kartica
+sq:Skeda aktive
+sr-rs:Активна картица
+sv:Aktiv flik
+ta:செயலில் உள்ள தாவல்
+th:แท็บที่ใช้งาน
+tl:Aktibong tab
+tr:Etkin sekme
+tw:使用中的分頁
+uk:Активна вкладка
+uz:Faol varaq
+vn:Thẻ đang hoạt động
 :Add
 af:Voeg by
 am:Ավելացնել
@@ -19374,7 +19442,75 @@ uk:Ви впевнені, що хочете видалити SumatraPDF?
 uz:SumatraPDF'ni o'chirishga ishonchingiz komilmi?
 vn:Bạn có chắc muốn gỡ bỏ SumatraPDF không?
 :Area around pages
+af:Gebied rondom bladsye
+am:Էջերի շուրջ տարածք
+ar:المنطقة المحيطة بالصفحات
+az:Səhifələrin ətrafındakı sahə
+bg:Област около страниците
+bn:পৃষ্ঠাগুলির চারপাশের এলাকা
+br:Área ao redor das páginas
+bs:Područje oko stranica
+by:Вобласць вакол старонак
+ca:Àrea al voltant de les pàgines
+ca-xv:Àrea al voltant de les pàgines
+cn:页面周围区域
+co:Zona intornu à e pagine
+cy:Ardal o amgylch tudalennau
+cz:Oblast kolem stránek
 de:Bereich um die Seiten
+dk:Området omkring siderne
+el:Περιοχή γύρω από τις σελίδες
+es:Zona alrededor de las páginas
+et:Lehtede ümbrus
+eu:Orrien inguruko eremua
+fa:ناحیهٔ اطراف صفحه‌ها
+fi:Sivuja ympäröivä alue
+fo:Økið kring síðurnar
+fr:Zone autour des pages
+fy-nl:Gebiet om de siden hinne
+ga:Limistéar timpeall na leathanach
+gl:Área arredor das páxinas
+he:האזור סביב העמודים
+hi:पृष्ठों के आसपास का क्षेत्र
+hr:Područje oko stranica
+hu:Az oldalak körüli terület
+id:Area di sekitar halaman
+it:Area attorno alle pagine
+ja:ページ周囲の領域
+jv:Wilayah ing sakupenge kaca
+ka:გვერდების გარშემო არე
+kr:페이지 주변 영역
+ku:ناوچەی دەوروبەری پەڕەکان
+lt:Sritis aplink puslapius
+lv:Apkārtne ap lapām
+mk:Област околу страниците
+ml:താളുകൾക്ക് ചുറ്റുമുള്ള ഭാഗം
+mm:စာမျက်နှာများပတ်လည်ရှိ နေရာ
+my:Kawasan di sekeliling halaman
+ne:पृष्ठहरू वरपरको क्षेत्र
+nl:Gebied rond de pagina's
+nn:Område rundt sidene
+no:Område rundt sidene
+pa:ਸਫ਼ਿਆਂ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਦਾ ਖੇਤਰ
+pl:Obszar wokół stron
+pt:Área à volta das páginas
+ro:Zona din jurul paginilor
+ru:Область вокруг страниц
+si:පිටු වටා ප්‍රදේශය
+sk:Oblasť okolo strán
+sl:Območje okoli strani
+sp-rs:Oblast oko stranica
+sq:Zona përreth faqeve
+sr-rs:Област око страница
+sv:Område runt sidorna
+ta:பக்கங்களைச் சுற்றியுள்ள பகுதி
+th:พื้นที่รอบหน้า
+tl:Lugar sa paligid ng mga pahina
+tr:Sayfaların çevresindeki alan
+tw:頁面周圍區域
+uk:Область навколо сторінок
+uz:Sahifalar atrofidagi maydon
+vn:Vùng xung quanh các trang
 :Argument %d
 af:Argument %d
 am:Արգումենտ %d
@@ -22934,7 +23070,75 @@ uk:Межа: %d
 uz:Chegara: %d
 vn:Viền: %d
 :Borders
+af:Rande
+am:Եզրագծեր
+ar:الحدود
+az:Haşiyələr
+bg:Рамки
+bn:সীমানা
+br:Bordas
+bs:Ivice
+by:Межы
+ca:Vores
+ca-xv:Vores
+cn:边框
+co:Bordi
+cy:Borderi
+cz:Ohraničení
 de:Rahmen
+dk:Kanter
+el:Περιγράμματα
+es:Bordes
+et:Äärised
+eu:Ertzak
+fa:حاشیه‌ها
+fi:Reunukset
+fo:Kantar
+fr:Bordures
+fy-nl:Rânen
+ga:Imlínte
+gl:Bordos
+he:מסגרות
+hi:बॉर्डर
+hr:Obrubi
+hu:Keretek
+id:Batas
+it:Bordi
+ja:枠線
+jv:Wates
+ka:საზღვრები
+kr:테두리
+ku:چوارچێوەکان
+lt:Rėmeliai
+lv:Apmales
+mk:Рабови
+ml:അതിരുകൾ
+mm:ဘောင်များ
+my:Sempadan
+ne:किनाराहरू
+nl:Randen
+nn:Kantar
+no:Kanter
+pa:ਹੱਦਾਂ
+pl:Obramowania
+pt:Contornos
+ro:Margini
+ru:Границы
+si:මායිම්
+sk:Orámovanie
+sl:Obrobe
+sp-rs:Ivice
+sq:Kufijtë
+sr-rs:Ивице
+sv:Kanter
+ta:விளிம்புகள்
+th:เส้นขอบ
+tl:Mga hangganan
+tr:Kenarlıklar
+tw:邊框
+uk:Межі
+uz:Chegaralar
+vn:Đường viền
 :Both
 af:Albei
 am:Երկուսն էլ
@@ -23593,9 +23797,145 @@ uk:Повідомлення про помилки та пропозиції
 uz:Xatoliklar haqida xabarlar va takliflar
 vn:Báo lỗi và góp ý
 :Built-in theme. Editing a color automatically creates a copy.
+af:Ingeboude tema. Wanneer ’n kleur gewysig word, word outomaties ’n kopie geskep.
+am:Ներկառուցված թեմա։ Գույնը խմբագրելիս ինքնաբերաբար ստեղծվում է պատճեն։
+ar:سمة مضمّنة. يؤدي تعديل لون إلى إنشاء نسخة تلقائيًا.
+az:Daxili mövzu. Rəng redaktə ediləndə avtomatik surət yaradılır.
+bg:Вградена тема. Редактирането на цвят автоматично създава копие.
+bn:অন্তর্নির্মিত থিম। রং সম্পাদনা করলে স্বয়ংক্রিয়ভাবে একটি অনুলিপি তৈরি হয়।
+br:Tema integrado. Ao editar uma cor, uma cópia é criada automaticamente.
+bs:Ugrađena tema. Uređivanjem boje automatski se stvara kopija.
+by:Убудаваная тэма. Пры змене колеру аўтаматычна ствараецца копія.
+ca:Tema integrat. En editar un color es crea una còpia automàticament.
+ca-xv:Tema integrat. En editar un color es crea una còpia automàticament.
+cn:内置主题。编辑颜色时会自动创建副本。
+co:Tema integratu. Mudificà un culore crea automaticamente una copia.
+cy:Thema adeiledig. Mae golygu lliw yn creu copi yn awtomatig.
+cz:Vestavěný motiv. Úprava barvy automaticky vytvoří kopii.
 de:Standarddesign. Beim Ändern einer Farbe entsteht automatisch eine Kopie.
+dk:Indbygget tema. Redigering af en farve opretter automatisk en kopi.
+el:Ενσωματωμένο θέμα. Η αλλαγή χρώματος δημιουργεί αυτόματα αντίγραφο.
+es:Tema integrado. Al editar un color se crea automáticamente una copia.
+et:Sisseehitatud teema. Värvi muutmine loob automaatselt koopia.
+eu:Gai integratua. Kolore bat editatzean kopia bat sortzen da automatikoki.
+fa:پوستهٔ داخلی. با ویرایش رنگ، یک نسخه به‌طور خودکار ساخته می‌شود.
+fi:Sisäänrakennettu teema. Värin muokkaaminen luo automaattisesti kopion.
+fo:Innbygt tema. Tá ein litur verður broyttur, verður eitt avrit sjálvvirkandi gjørt.
+fr:Thème intégré. Modifier une couleur crée automatiquement une copie.
+fy-nl:Ynboud tema. By it bewurkjen fan in kleur wurdt automatysk in kopy makke.
+ga:Téama ionsuite. Cruthaítear cóip go huathoibríoch nuair a chuirtear dath in eagar.
+gl:Tema incorporado. Ao editar unha cor créase automaticamente unha copia.
+he:ערכת נושא מובנית. עריכת צבע יוצרת עותק באופן אוטומטי.
+hi:अंतर्निहित थीम। रंग बदलने पर अपने आप एक प्रति बनती है।
+hr:Ugrađena tema. Uređivanjem boje automatski se stvara kopija.
+hu:Beépített téma. Egy szín szerkesztésekor automatikusan másolat készül.
+id:Tema bawaan. Mengedit warna akan membuat salinan secara otomatis.
+it:Tema predefinito. Modificando un colore si crea automaticamente una copia.
+ja:組み込みテーマです。色を編集すると自動的にコピーが作成されます。
+jv:Tema bawaan. Ngedit werna kanthi otomatis nggawe salinan.
+ka:ჩაშენებული თემა. ფერის შეცვლისას ავტომატურად შეიქმნება ასლი.
+kr:기본 제공 테마입니다. 색상을 편집하면 자동으로 복사본이 만들어집니다.
+ku:ڕووکاری ناوخۆیی. دەستکاریکردنی ڕەنگ خۆکارانە کۆپییەک دروست دەکات.
+lt:Integruota tema. Keičiant spalvą automatiškai sukuriama kopija.
+lv:Iebūvēts motīvs. Rediģējot krāsu, automātiski tiek izveidota kopija.
+mk:Вградена тема. Уредувањето боја автоматски создава копија.
+ml:അന്തർനിർമിത തീം. നിറം തിരുത്തുമ്പോൾ ഒരു പകർപ്പ് തനിയെ സൃഷ്ടിക്കപ്പെടും.
+mm:မူလပါဝင်သော အပြင်အဆင်။ အရောင်ပြင်ဆင်လျှင် မိတ္တူကို အလိုအလျောက် ဖန်တီးသည်။
+my:Tema terbina dalam. Menyunting warna akan mencipta salinan secara automatik.
+ne:अन्तर्निर्मित थिम। रङ सम्पादन गर्दा स्वतः प्रतिलिपि बन्छ।
+nl:Ingebouwd thema. Het wijzigen van een kleur maakt automatisch een kopie.
+nn:Innebygd tema. Redigering av ein farge opprettar automatisk ein kopi.
+no:Innebygd tema. Redigering av en farge oppretter automatisk en kopi.
+pa:ਅੰਦਰੂਨੀ ਥੀਮ। ਰੰਗ ਬਦਲਣ ਨਾਲ ਆਪਣੇ ਆਪ ਇੱਕ ਕਾਪੀ ਬਣਦੀ ਹੈ।
+pl:Motyw wbudowany. Edycja koloru automatycznie tworzy kopię.
+pt:Tema incorporado. Ao editar uma cor, é criada automaticamente uma cópia.
+ro:Temă integrată. Editarea unei culori creează automat o copie.
+ru:Встроенная тема. При изменении цвета автоматически создаётся копия.
+si:අන්තර්ගත තේමාවකි. වර්ණයක් සංස්කරණය කිරීමේදී ස්වයංක්‍රීයව පිටපතක් සෑදේ.
+sk:Vstavaný motív. Úpravou farby sa automaticky vytvorí kópia.
+sl:Vgrajena tema. Urejanje barve samodejno ustvari kopijo.
+sp-rs:Ugrađena tema. Uređivanje boje automatski stvara kopiju.
+sq:Temë e integruar. Ndryshimi i ngjyrës krijon automatikisht një kopje.
+sr-rs:Уграђена тема. Уређивање боје аутоматски ствара копију.
+sv:Inbyggt tema. När en färg ändras skapas automatiskt en kopia.
+ta:உள்ளமைந்த தீம். நிறத்தைத் திருத்தினால் தானாக ஒரு நகல் உருவாகும்.
+th:ธีมในตัว เมื่อแก้ไขสีจะสร้างสำเนาโดยอัตโนมัติ
+tl:Nakapaloob na tema. Awtomatikong gumagawa ng kopya kapag binago ang kulay.
+tr:Yerleşik tema. Bir rengi düzenlemek otomatik olarak bir kopya oluşturur.
+tw:內建主題。編輯色彩時會自動建立副本。
+uk:Вбудована тема. Під час зміни кольору автоматично створюється копія.
+uz:Ichki mavzu. Rangni tahrirlash avtomatik ravishda nusxa yaratadi.
+vn:Chủ đề tích hợp. Chỉnh sửa màu sẽ tự động tạo một bản sao.
 :Built-in themes
+af:Ingeboude temas
+am:Ներկառուցված թեմաներ
+ar:السمات المضمّنة
+az:Daxili mövzular
+bg:Вградени теми
+bn:অন্তর্নির্মিত থিম
+br:Temas integrados
+bs:Ugrađene teme
+by:Убудаваныя тэмы
+ca:Temes integrats
+ca-xv:Temes integrats
+cn:内置主题
+co:Temi integrati
+cy:Themâu adeiledig
+cz:Vestavěné motivy
 de:Standarddesigns
+dk:Indbyggede temaer
+el:Ενσωματωμένα θέματα
+es:Temas integrados
+et:Sisseehitatud teemad
+eu:Gai integratuak
+fa:پوسته‌های داخلی
+fi:Sisäänrakennetut teemat
+fo:Innbygd tema
+fr:Thèmes intégrés
+fy-nl:Ynboude tema's
+ga:Téamaí ionsuite
+gl:Temas incorporados
+he:ערכות נושא מובנות
+hi:अंतर्निहित थीम
+hr:Ugrađene teme
+hu:Beépített témák
+id:Tema bawaan
+it:Temi predefiniti
+ja:組み込みテーマ
+jv:Tema bawaan
+ka:ჩაშენებული თემები
+kr:기본 제공 테마
+ku:ڕووکارە ناوخۆییەکان
+lt:Integruotos temos
+lv:Iebūvētie motīvi
+mk:Вградени теми
+ml:അന്തർനിർമിത തീമുകൾ
+mm:မူလပါဝင်သော အပြင်အဆင်များ
+my:Tema terbina dalam
+ne:अन्तर्निर्मित थिमहरू
+nl:Ingebouwde thema's
+nn:Innebygde tema
+no:Innebygde temaer
+pa:ਅੰਦਰੂਨੀ ਥੀਮ
+pl:Motywy wbudowane
+pt:Temas incorporados
+ro:Teme integrate
+ru:Встроенные темы
+si:අන්තර්ගත තේමා
+sk:Vstavané motívy
+sl:Vgrajene teme
+sp-rs:Ugrađene teme
+sq:Tema të integruara
+sr-rs:Уграђене теме
+sv:Inbyggda teman
+ta:உள்ளமைந்த தீம்கள்
+th:ธีมในตัว
+tl:Mga nakapaloob na tema
+tr:Yerleşik temalar
+tw:內建主題
+uk:Вбудовані теми
+uz:Ichki mavzular
+vn:Chủ đề tích hợp
 :Bytes
 af:Grepe
 am:Բայթ
@@ -27840,7 +28180,75 @@ uk:Виберіть мову OCR...
 uz:OCR tilini tanlang...
 vn:Chọn ngôn ngữ OCR...
 :Choose a valid, unique theme name.
+af:Kies ’n geldige, unieke temanaam.
+am:Ընտրեք թեմայի վավեր և եզակի անուն։
+ar:اختر اسمًا صالحًا وفريدًا للسمة.
+az:Etibarlı və unikal mövzu adı seçin.
+bg:Изберете валидно, уникално име на тема.
+bn:থিমের একটি বৈধ, স্বতন্ত্র নাম বেছে নিন।
+br:Escolha um nome de tema válido e exclusivo.
+bs:Izaberite valjan, jedinstven naziv teme.
+by:Выберыце дапушчальную ўнікальную назву тэмы.
+ca:Trieu un nom de tema vàlid i únic.
+ca-xv:Trieu un nom de tema vàlid i únic.
+cn:请选择有效且不重复的主题名称。
+co:Sceglite un nome di tema validu è unicu.
+cy:Dewiswch enw thema dilys ac unigryw.
+cz:Zvolte platný a jedinečný název motivu.
 de:Wählt einen gültigen, noch freien Designnamen.
+dk:Vælg et gyldigt, entydigt temanavn.
+el:Επιλέξτε έγκυρο, μοναδικό όνομα θέματος.
+es:Elija un nombre de tema válido y único.
+et:Vali sobiv ja kordumatu teema nimi.
+eu:Aukeratu gaiaren izen baliozko eta bakarra.
+fa:نامی معتبر و یکتا برای پوسته انتخاب کنید.
+fi:Valitse kelvollinen, yksilöllinen teeman nimi.
+fo:Vel eitt gildugt og serstakt temanavn.
+fr:Choisissez un nom de thème valide et unique.
+fy-nl:Kies in jildige, unike temanamme.
+ga:Roghnaigh ainm téama bailí, uathúil.
+gl:Escolla un nome de tema válido e único.
+he:יש לבחור שם חוקי וייחודי לערכת הנושא.
+hi:थीम का मान्य और अद्वितीय नाम चुनें।
+hr:Odaberite valjan, jedinstven naziv teme.
+hu:Válasszon érvényes, egyedi témanevet.
+id:Pilih nama tema yang valid dan unik.
+it:Scegliere un nome di tema valido e univoco.
+ja:有効で重複しないテーマ名を指定してください。
+jv:Pilih jeneng tema sing sah lan unik.
+ka:აირჩიეთ თემის დასაშვები და უნიკალური სახელი.
+kr:유효하고 중복되지 않는 테마 이름을 선택하세요.
+ku:ناوێکی دروست و یەکتا بۆ ڕووکارەکە هەڵبژێرە.
+lt:Pasirinkite tinkamą, unikalų temos pavadinimą.
+lv:Izvēlieties derīgu, unikālu motīva nosaukumu.
+mk:Изберете важечко, единствено име на темата.
+ml:സാധുവും തനതുമായ തീം പേര് തിരഞ്ഞെടുക്കുക.
+mm:မှန်ကန်ပြီး ထပ်မနေသော အပြင်အဆင်အမည်ကို ရွေးပါ။
+my:Pilih nama tema yang sah dan unik.
+ne:मान्य र अद्वितीय थिमको नाम छान्नुहोस्।
+nl:Kies een geldige, unieke themanaam.
+nn:Vel eit gyldig, unikt temanamn.
+no:Velg et gyldig, unikt temanavn.
+pa:ਥੀਮ ਲਈ ਵੈਧ ਅਤੇ ਵਿਲੱਖਣ ਨਾਂ ਚੁਣੋ।
+pl:Wybierz prawidłową, niepowtarzalną nazwę motywu.
+pt:Escolha um nome de tema válido e único.
+ro:Alegeți un nume de temă valid și unic.
+ru:Выберите допустимое уникальное имя темы.
+si:වලංගු, අනන්‍ය තේමා නාමයක් තෝරන්න.
+sk:Vyberte platný a jedinečný názov motívu.
+sl:Izberite veljavno in enolično ime teme.
+sp-rs:Izaberite ispravan, jedinstven naziv teme.
+sq:Zgjidhni një emër të vlefshëm dhe unik për temën.
+sr-rs:Изаберите исправан, јединствен назив теме.
+sv:Välj ett giltigt, unikt temanamn.
+ta:செல்லுபடியாகும் தனித்துவமான தீம் பெயரைத் தேர்ந்தெடுக்கவும்.
+th:เลือกชื่อธีมที่ถูกต้องและไม่ซ้ำกัน
+tl:Pumili ng wasto at natatanging pangalan ng tema.
+tr:Geçerli ve benzersiz bir tema adı seçin.
+tw:請選擇有效且不重複的主題名稱。
+uk:Виберіть дійсну унікальну назву теми.
+uz:Yaroqli va noyob mavzu nomini tanlang.
+vn:Chọn tên chủ đề hợp lệ và không trùng lặp.
 :Circle
 af:Sirkel
 am:Շրջան
@@ -31074,7 +31482,75 @@ uk:Колірний простір:
 uz:Rang maydoni:
 vn:Không gian Màu:
 :Color controls
+af:Kleur kontroles
+am:Գունավորել կառավարման տարրերը
+ar:تلوين عناصر التحكم
+az:İdarəetmə elementlərini rənglə
+bg:Оцветяване на контролите
+bn:নিয়ন্ত্রণগুলিতে রং প্রয়োগ
+br:Colorir controles
+bs:Oboji kontrole
+by:Афарбоўваць элементы кіравання
+ca:Acoloreix els controls
+ca-xv:Acoloreix els controls
+cn:为控件着色
+co:Culurisce i cuntrolli
+cy:Lliwio rheolyddion
+cz:Obarvit ovládací prvky
 de:Bedienelemente einfärben
+dk:Farvelæg kontrolelementer
+el:Χρωματισμός στοιχείων ελέγχου
+es:Colorear los controles
+et:Värvi juhtelemente
+eu:Koloreztatu kontrolak
+fa:رنگ‌آمیزی کنترل‌ها
+fi:Väritä ohjaimet
+fo:Lita stýrieindir
+fr:Colorer les contrôles
+fy-nl:Kleurje betsjinningseleminten
+ga:Dathaigh na rialtáin
+gl:Colorear os controis
+he:צביעת פקדים
+hi:नियंत्रणों को रंगें
+hr:Oboji kontrole
+hu:Vezérlők színezése
+id:Warnai kontrol
+it:Colora i controlli
+ja:コントロールに色を付ける
+jv:Wernani kontrol
+ka:მართვის ელემენტების გაფერადება
+kr:컨트롤에 색상 적용
+ku:ڕەنگکردنی کۆنترۆڵەکان
+lt:Spalvinti valdiklius
+lv:Iekrāsot vadīklas
+mk:Обои ги контролите
+ml:നിയന്ത്രണങ്ങൾക്ക് നിറം നൽകുക
+mm:ထိန်းချုပ်အစိတ်အပိုင်းများကို အရောင်ခြယ်ရန်
+my:Warnakan kawalan
+ne:नियन्त्रणहरूमा रङ लगाउनुहोस्
+nl:Bedieningselementen kleuren
+nn:Fargelegg kontrollelement
+no:Fargelegg kontrollelementer
+pa:ਕੰਟਰੋਲਾਂ ਨੂੰ ਰੰਗ ਦਿਓ
+pl:Koloruj elementy sterujące
+pt:Colorir controlos
+ro:Colorează controalele
+ru:Окрашивать элементы управления
+si:පාලක වර්ණගන්වන්න
+sk:Zafarbiť ovládacie prvky
+sl:Obarvaj kontrolnike
+sp-rs:Oboji kontrole
+sq:Ngjyros kontrollet
+sr-rs:Обоји контроле
+sv:Färglägg kontroller
+ta:கட்டுப்பாடுகளுக்கு நிறமிடு
+th:กำหนดสีให้ตัวควบคุม
+tl:Kulayan ang mga control
+tr:Denetimleri renklendir
+tw:為控制項著色
+uk:Забарвлювати елементи керування
+uz:Boshqaruv elementlarini ranglash
+vn:Tô màu các điều khiển
 :Color:
 af:Kleur:
 am:Գույն.
@@ -32609,7 +33085,75 @@ uk:Допоможіть перекласти
 uz:Tarjima qilish
 vn:Đóng góp dịch thuật
 :Control background
+af:Kontrole-agtergrond
+am:Կառավարման տարրերի ֆոն
+ar:خلفية عناصر التحكم
+az:İdarəetmə elementlərinin fonu
+bg:Фон на контролите
+bn:নিয়ন্ত্রণের পটভূমি
+br:Fundo dos controles
+bs:Pozadina kontrola
+by:Фон элементаў кіравання
+ca:Fons dels controls
+ca-xv:Fons dels controls
+cn:控件背景
+co:Fondu di i cuntrolli
+cy:Cefndir y rheolyddion
+cz:Pozadí ovládacích prvků
 de:Hintergrund der Bedienelemente
+dk:Kontrolelementernes baggrund
+el:Φόντο στοιχείων ελέγχου
+es:Fondo de los controles
+et:Juhtelementide taust
+eu:Kontrolen atzeko planoa
+fa:پس‌زمینهٔ کنترل‌ها
+fi:Ohjainten tausta
+fo:Bakgrund hjá stýrieindum
+fr:Arrière-plan des contrôles
+fy-nl:Eftergrûn fan betsjinningseleminten
+ga:Cúlra na rialtán
+gl:Fondo dos controis
+he:רקע הפקדים
+hi:नियंत्रणों की पृष्ठभूमि
+hr:Pozadina kontrola
+hu:Vezérlők háttere
+id:Latar belakang kontrol
+it:Sfondo dei controlli
+ja:コントロールの背景
+jv:Latar mburi kontrol
+ka:მართვის ელემენტების ფონი
+kr:컨트롤 배경
+ku:پاشبنەمای کۆنترۆڵەکان
+lt:Valdiklių fonas
+lv:Vadīklu fons
+mk:Заднина на контролите
+ml:നിയന്ത്രണങ്ങളുടെ പശ്ചാത്തലം
+mm:ထိန်းချုပ်အစိတ်အပိုင်းများ၏ နောက်ခံ
+my:Latar belakang kawalan
+ne:नियन्त्रणहरूको पृष्ठभूमि
+nl:Achtergrond van bedieningselementen
+nn:Bakgrunn for kontrollelement
+no:Bakgrunn for kontrollelementer
+pa:ਕੰਟਰੋਲਾਂ ਦਾ ਪਿਛੋਕੜ
+pl:Tło elementów sterujących
+pt:Fundo dos controlos
+ro:Fundalul controalelor
+ru:Фон элементов управления
+si:පාලක පසුබිම
+sk:Pozadie ovládacích prvkov
+sl:Ozadje kontrolnikov
+sp-rs:Pozadina kontrola
+sq:Sfondi i kontrolleve
+sr-rs:Позадина контрола
+sv:Kontrollernas bakgrund
+ta:கட்டுப்பாடுகளின் பின்னணி
+th:พื้นหลังตัวควบคุม
+tl:Background ng mga control
+tr:Denetim arka planı
+tw:控制項背景
+uk:Тло елементів керування
+uz:Boshqaruv elementlari foni
+vn:Nền điều khiển
 :Convert
 af:Omskakel
 am:Փոխարկել
@@ -43375,11 +43919,215 @@ uk:Нетиповий масштаб
 uz:Maxsus kattalashtirish
 vn:Thiết Lập Phóng
 :Custom page colors in FixedPageUI take precedence.
+af:Pasgemaakte bladsykleure in FixedPageUI kry voorkeur.
+am:FixedPageUI-ում սահմանված էջի անհատական գույներն առաջնահերթ են։
+ar:ألوان الصفحات المخصصة في FixedPageUI لها الأولوية.
+az:FixedPageUI-də təyin edilən xüsusi səhifə rəngləri üstünlük təşkil edir.
+bg:Персонализираните цветове на страниците в FixedPageUI имат предимство.
+bn:FixedPageUI-তে নির্ধারিত পৃষ্ঠার নিজস্ব রং অগ্রাধিকার পায়।
+br:As cores personalizadas de página em FixedPageUI têm prioridade.
+bs:Prilagođene boje stranica u FixedPageUI imaju prednost.
+by:Уласныя колеры старонак у FixedPageUI маюць перавагу.
+ca:Els colors de pàgina personalitzats a FixedPageUI tenen prioritat.
+ca-xv:Els colors de pàgina personalitzats a FixedPageUI tenen prioritat.
+cn:FixedPageUI 中的自定义页面颜色优先。
+co:I culori persunalizati di e pagine in FixedPageUI anu a priurità.
+cy:Mae lliwiau tudalen personol yn FixedPageUI yn cael blaenoriaeth.
+cz:Vlastní barvy stránek v FixedPageUI mají přednost.
 de:Die eigenen Seitenfarben unter FixedPageUI haben Vorrang.
+dk:Brugerdefinerede sidefarver i FixedPageUI har forrang.
+el:Τα προσαρμοσμένα χρώματα σελίδας στο FixedPageUI έχουν προτεραιότητα.
+es:Los colores de página personalizados de FixedPageUI tienen prioridad.
+et:FixedPageUI kohandatud lehevärvid on ülimuslikud.
+eu:FixedPageUI-ko orri-kolore pertsonalizatuek lehentasuna dute.
+fa:رنگ‌های سفارشی صفحه در FixedPageUI اولویت دارند.
+fi:FixedPageUI:n mukautetut sivuvärit ovat etusijalla.
+fo:Tillagaðir síðulitir í FixedPageUI hava framíhjárætt.
+fr:Les couleurs de page personnalisées dans FixedPageUI sont prioritaires.
+fy-nl:Oanpaste sidekleuren yn FixedPageUI hawwe foarrang.
+ga:Tugtar tús áite do dhathanna saincheaptha leathanaigh in FixedPageUI.
+gl:As cores de páxina personalizadas en FixedPageUI teñen prioridade.
+he:לצבעי העמוד המותאמים ב־FixedPageUI יש עדיפות.
+hi:FixedPageUI में निर्धारित कस्टम पृष्ठ रंगों को प्राथमिकता मिलती है।
+hr:Prilagođene boje stranica u FixedPageUI imaju prednost.
+hu:A FixedPageUI egyéni oldalszínei elsőbbséget élveznek.
+id:Warna halaman kustom di FixedPageUI lebih diutamakan.
+it:I colori di pagina personalizzati in FixedPageUI hanno la precedenza.
+ja:FixedPageUI のカスタムページ色が優先されます。
+jv:Werna kaca kustom ing FixedPageUI luwih diutamakake.
+ka:FixedPageUI-ში მითითებულ გვერდის ფერებს უპირატესობა ენიჭება.
+kr:FixedPageUI의 사용자 지정 페이지 색상이 우선합니다.
+ku:ڕەنگە تایبەتەکانی پەڕە لە FixedPageUI پێشینەیان هەیە.
+lt:FixedPageUI nustatytos pasirinktinos puslapio spalvos turi pirmenybę.
+lv:Pielāgotajām lapu krāsām FixedPageUI ir prioritāte.
+mk:Приспособените бои на страниците во FixedPageUI имаат предност.
+ml:FixedPageUI-യിലെ ഇഷ്ടാനുസൃത താൾ നിറങ്ങൾക്കാണ് മുൻഗണന.
+mm:FixedPageUI ရှိ စိတ်ကြိုက်စာမျက်နှာအရောင်များကို ဦးစားပေးသည်။
+my:Warna halaman tersuai dalam FixedPageUI diberi keutamaan.
+ne:FixedPageUI मा तोकिएका अनुकूलित पृष्ठ रङलाई प्राथमिकता दिइन्छ।
+nl:Aangepaste paginakleuren in FixedPageUI hebben voorrang.
+nn:Tilpassa sidefargar i FixedPageUI har førerett.
+no:Egendefinerte sidefarger i FixedPageUI har forrang.
+pa:FixedPageUI ਵਿੱਚ ਦਿੱਤੇ ਆਪਣੇ ਸਫ਼ੇ ਦੇ ਰੰਗਾਂ ਨੂੰ ਤਰਜੀਹ ਮਿਲਦੀ ਹੈ।
+pl:Niestandardowe kolory stron w FixedPageUI mają pierwszeństwo.
+pt:As cores de página personalizadas em FixedPageUI têm prioridade.
+ro:Culorile personalizate ale paginii din FixedPageUI au prioritate.
+ru:Пользовательские цвета страниц в FixedPageUI имеют приоритет.
+si:FixedPageUI හි අභිරුචි පිටු වර්ණවලට ප්‍රමුඛතාව හිමි වේ.
+sk:Vlastné farby strán vo FixedPageUI majú prednosť.
+sl:Barve strani po meri v FixedPageUI imajo prednost.
+sp-rs:Prilagođene boje stranice u FixedPageUI imaju prednost.
+sq:Ngjyrat e personalizuara të faqeve në FixedPageUI kanë përparësi.
+sr-rs:Прилагођене боје странице у FixedPageUI имају предност.
+sv:Anpassade sidfärger i FixedPageUI har företräde.
+ta:FixedPageUI இல் உள்ள தனிப்பயன் பக்க நிறங்களுக்கு முன்னுரிமை உண்டு.
+th:สีหน้าที่กำหนดเองใน FixedPageUI มีผลก่อน
+tl:Masusunod muna ang mga pasadyang kulay ng pahina sa FixedPageUI.
+tr:FixedPageUI'deki özel sayfa renkleri önceliklidir.
+tw:FixedPageUI 中的自訂頁面色彩優先。
+uk:Власні кольори сторінок у FixedPageUI мають перевагу.
+uz:FixedPageUI dagi moslashtirilgan sahifa ranglari ustunlikka ega.
+vn:Màu trang tùy chỉnh trong FixedPageUI được ưu tiên.
 :Custom theme. You can rename, edit or delete it.
+af:Pasgemaakte tema. Jy kan dit hernoem, wysig of uitvee.
+am:Անհատական թեմա։ Կարող եք վերանվանել, խմբագրել կամ ջնջել այն։
+ar:سمة مخصصة. يمكنك إعادة تسميتها أو تعديلها أو حذفها.
+az:Xüsusi mövzu. Adını dəyişə, redaktə edə və ya silə bilərsiniz.
+bg:Персонализирана тема. Можете да я преименувате, редактирате или изтриете.
+bn:নিজস্ব থিম। এর নাম পরিবর্তন, সম্পাদনা বা মুছে ফেলতে পারেন।
+br:Tema personalizado. Você pode renomeá-lo, editá-lo ou excluí-lo.
+bs:Prilagođena tema. Možete je preimenovati, urediti ili izbrisati.
+by:Уласная тэма. Яе можна перайменаваць, змяніць або выдаліць.
+ca:Tema personalitzat. Podeu canviar-ne el nom, editar-lo o suprimir-lo.
+ca-xv:Tema personalitzat. Podeu canviar-ne el nom, editar-lo o suprimir-lo.
+cn:自定义主题。您可以重命名、编辑或删除它。
+co:Tema persunalizatu. Pudete rinuminalu, mudificallu o sguassallu.
+cy:Thema bersonol. Gallwch ei hailenwi, ei golygu neu ei dileu.
+cz:Vlastní motiv. Můžete jej přejmenovat, upravit nebo odstranit.
 de:Eigenes Design. Es lässt sich bearbeiten, umbenennen und löschen.
+dk:Brugerdefineret tema. Du kan omdøbe, redigere eller slette det.
+el:Προσαρμοσμένο θέμα. Μπορείτε να το μετονομάσετε, να το επεξεργαστείτε ή να το διαγράψετε.
+es:Tema personalizado. Puede cambiarle el nombre, editarlo o eliminarlo.
+et:Kohandatud teema. Saad seda ümber nimetada, muuta või kustutada.
+eu:Gai pertsonalizatua. Izena aldatu, editatu edo ezaba dezakezu.
+fa:پوستهٔ سفارشی. می‌توانید نام آن را تغییر دهید، آن را ویرایش یا حذف کنید.
+fi:Mukautettu teema. Voit nimetä sen uudelleen, muokata sitä tai poistaa sen.
+fo:Tillagað tema. Tú kanst broyta navnið, broyta tað ella strika tað.
+fr:Thème personnalisé. Vous pouvez le renommer, le modifier ou le supprimer.
+fy-nl:Eigen tema. Jo kinne it omneame, bewurkje of fuortsmite.
+ga:Téama saincheaptha. Is féidir é a athainmniú, a chur in eagar nó a scriosadh.
+gl:Tema personalizado. Pode renomealo, editalo ou eliminalo.
+he:ערכת נושא מותאמת אישית. ניתן לשנות את שמה, לערוך אותה או למחוק אותה.
+hi:कस्टम थीम। आप इसका नाम बदल सकते हैं, संपादित कर सकते हैं या हटा सकते हैं।
+hr:Prilagođena tema. Možete je preimenovati, urediti ili izbrisati.
+hu:Egyéni téma. Átnevezhető, szerkeszthető vagy törölhető.
+id:Tema kustom. Anda dapat mengganti namanya, mengeditnya, atau menghapusnya.
+it:Tema personalizzato. È possibile rinominarlo, modificarlo o eliminarlo.
+ja:カスタムテーマです。名前の変更、編集、削除ができます。
+jv:Tema kustom. Sampeyan bisa ngganti jenenge, ngedit, utawa mbusak.
+ka:მორგებული თემა. შეგიძლიათ გადაარქვათ სახელი, შეცვალოთ ან წაშალოთ.
+kr:사용자 지정 테마입니다. 이름을 바꾸거나 편집하거나 삭제할 수 있습니다.
+ku:ڕووکاری تایبەت. دەتوانیت ناوی بگۆڕیت، دەستکاری بکەیت یان بیسڕیتەوە.
+lt:Pasirinktinė tema. Ją galite pervadinti, redaguoti arba ištrinti.
+lv:Pielāgots motīvs. To var pārdēvēt, rediģēt vai dzēst.
+mk:Приспособена тема. Можете да ја преименувате, уредите или избришете.
+ml:ഇഷ്ടാനുസൃത തീം. പേരുമാറ്റാനോ തിരുത്താനോ ഇല്ലാതാക്കാനോ കഴിയും.
+mm:စိတ်ကြိုက်အပြင်အဆင်။ အမည်ပြောင်းခြင်း၊ ပြင်ဆင်ခြင်း သို့မဟုတ် ဖျက်ခြင်း ပြုလုပ်နိုင်သည်။
+my:Tema tersuai. Anda boleh menamakan semula, menyunting atau memadamkannya.
+ne:अनुकूलित थिम। यसको नाम फेर्न, सम्पादन गर्न वा मेटाउन सक्नुहुन्छ।
+nl:Eigen thema. U kunt het hernoemen, bewerken of verwijderen.
+nn:Tilpassa tema. Du kan gje det nytt namn, redigere eller slette det.
+no:Egendefinert tema. Du kan gi det nytt navn, redigere eller slette det.
+pa:ਆਪਣੀ ਥੀਮ। ਤੁਸੀਂ ਇਸ ਦਾ ਨਾਂ ਬਦਲ ਸਕਦੇ ਹੋ, ਸੋਧ ਸਕਦੇ ਹੋ ਜਾਂ ਮਿਟਾ ਸਕਦੇ ਹੋ।
+pl:Motyw niestandardowy. Możesz go zmienić, przemianować lub usunąć.
+pt:Tema personalizado. Pode mudar-lhe o nome, editá-lo ou eliminá-lo.
+ro:Temă personalizată. O puteți redenumi, edita sau șterge.
+ru:Пользовательская тема. Её можно переименовать, изменить или удалить.
+si:අභිරුචි තේමාවකි. එය නැවත නම් කිරීමට, සංස්කරණය කිරීමට හෝ මකා දැමීමට හැකිය.
+sk:Vlastný motív. Môžete ho premenovať, upraviť alebo odstrániť.
+sl:Tema po meri. Lahko jo preimenujete, uredite ali izbrišete.
+sp-rs:Prilagođena tema. Možete je preimenovati, urediti ili obrisati.
+sq:Temë e personalizuar. Mund ta riemërtoni, redaktoni ose fshini.
+sr-rs:Прилагођена тема. Можете је преименовати, уредити или обрисати.
+sv:Anpassat tema. Du kan byta namn på det, redigera det eller ta bort det.
+ta:தனிப்பயன் தீம். பெயரை மாற்றலாம், திருத்தலாம் அல்லது நீக்கலாம்.
+th:ธีมที่กำหนดเอง สามารถเปลี่ยนชื่อ แก้ไข หรือลบได้
+tl:Pasadyang tema. Maaari itong palitan ng pangalan, i-edit o tanggalin.
+tr:Özel tema. Yeniden adlandırabilir, düzenleyebilir veya silebilirsiniz.
+tw:自訂主題。您可以重新命名、編輯或刪除它。
+uk:Власна тема. Її можна перейменувати, змінити або видалити.
+uz:Moslashtirilgan mavzu. Uni qayta nomlash, tahrirlash yoki oʻchirish mumkin.
+vn:Chủ đề tùy chỉnh. Bạn có thể đổi tên, chỉnh sửa hoặc xóa.
 :Custom themes
+af:Pasgemaakte temas
+am:Անհատական թեմաներ
+ar:السمات المخصصة
+az:Xüsusi mövzular
+bg:Персонализирани теми
+bn:নিজস্ব থিম
+br:Temas personalizados
+bs:Prilagođene teme
+by:Уласныя тэмы
+ca:Temes personalitzats
+ca-xv:Temes personalitzats
+cn:自定义主题
+co:Temi persunalizati
+cy:Themâu personol
+cz:Vlastní motivy
 de:Eigene Designs
+dk:Brugerdefinerede temaer
+el:Προσαρμοσμένα θέματα
+es:Temas personalizados
+et:Kohandatud teemad
+eu:Gai pertsonalizatuak
+fa:پوسته‌های سفارشی
+fi:Mukautetut teemat
+fo:Tillagað tema
+fr:Thèmes personnalisés
+fy-nl:Eigen tema's
+ga:Téamaí saincheaptha
+gl:Temas personalizados
+he:ערכות נושא מותאמות אישית
+hi:कस्टम थीम
+hr:Prilagođene teme
+hu:Egyéni témák
+id:Tema kustom
+it:Temi personalizzati
+ja:カスタムテーマ
+jv:Tema kustom
+ka:მორგებული თემები
+kr:사용자 지정 테마
+ku:ڕووکارە تایبەتەکان
+lt:Pasirinktinės temos
+lv:Pielāgotie motīvi
+mk:Приспособени теми
+ml:ഇഷ്ടാനുസൃത തീമുകൾ
+mm:စိတ်ကြိုက်အပြင်အဆင်များ
+my:Tema tersuai
+ne:अनुकूलित थिमहरू
+nl:Eigen thema's
+nn:Tilpassa tema
+no:Egendefinerte temaer
+pa:ਆਪਣੀਆਂ ਥੀਮਾਂ
+pl:Motywy niestandardowe
+pt:Temas personalizados
+ro:Teme personalizate
+ru:Пользовательские темы
+si:අභිරුචි තේමා
+sk:Vlastné motívy
+sl:Teme po meri
+sp-rs:Prilagođene teme
+sq:Tema të personalizuara
+sr-rs:Прилагођене теме
+sv:Anpassade teman
+ta:தனிப்பயன் தீம்கள்
+th:ธีมที่กำหนดเอง
+tl:Mga pasadyang tema
+tr:Özel temalar
+tw:自訂主題
+uk:Власні теми
+uz:Moslashtirilgan mavzular
+vn:Chủ đề tùy chỉnh
 :Customize Toolbar
 af:Pas nutsbalk aan
 am:Հարմարեցնել գործիքագոտին
@@ -47572,11 +48320,215 @@ uk:Видалити sumatrapdfrestrict.ini?
 uz:sumatrapdfrestrict.ini faylini o'chirish kerakmi?
 vn:Xóa sumatrapdfrestrict.ini?
 :Delete the theme '%s'?
+af:Vee die tema '%s' uit?
+am:Ջնջե՞լ «%s» թեման։
+ar:هل تريد حذف السمة «%s»؟
+az:“%s” mövzusu silinsin?
+bg:Изтриване на тема „%s“?
+bn:‘%s’ থিমটি মুছবেন?
+br:Excluir o tema “%s”?
+bs:Izbrisati temu „%s”?
+by:Выдаліць тэму «%s»?
+ca:Voleu suprimir el tema «%s»?
+ca-xv:Voleu suprimir el tema «%s»?
+cn:删除主题“%s”？
+co:Sguassà u tema «%s»?
+cy:Dileu'r thema '%s'?
+cz:Odstranit motiv „%s“?
 de:Das Design „%s“ wirklich löschen?
+dk:Slet temaet '%s'?
+el:Διαγραφή του θέματος «%s»;
+es:¿Eliminar el tema «%s»?
+et:Kustutada teema „%s”?
+eu:Ezabatu «%s» gaia?
+fa:پوستهٔ «%s» حذف شود؟
+fi:Poistetaanko teema ”%s”?
+fo:Strika temað '%s'?
+fr:Supprimer le thème « %s » ?
+fy-nl:Tema '%s' fuortsmite?
+ga:Scrios an téama '%s'?
+gl:Eliminar o tema «%s»?
+he:למחוק את ערכת הנושא '%s'?
+hi:थीम '%s' हटाएँ?
+hr:Izbrisati temu „%s”?
+hu:Törli a(z) „%s” témát?
+id:Hapus tema '%s'?
+it:Eliminare il tema «%s»?
+ja:テーマ「%s」を削除しますか？
+jv:Busak tema '%s'?
+ka:წაიშალოს თემა „%s“?
+kr:테마 '%s'을(를) 삭제하시겠습니까?
+ku:ڕووکاری «%s» بسڕدرێتەوە؟
+lt:Ištrinti temą „%s“?
+lv:Vai dzēst motīvu “%s”?
+mk:Да се избрише темата „%s“?
+ml:‘%s’ തീം ഇല്ലാതാക്കണോ?
+mm:“%s” အပြင်အဆင်ကို ဖျက်မလား။
+my:Padam tema '%s'?
+ne:‘%s’ थिम मेटाउने?
+nl:Thema '%s' verwijderen?
+nn:Slette temaet «%s»?
+no:Slette temaet «%s»?
+pa:ਕੀ ਥੀਮ '%s' ਮਿਟਾਉਣੀ ਹੈ?
+pl:Usunąć motyw „%s”?
+pt:Eliminar o tema «%s»?
+ro:Ștergeți tema „%s”?
+ru:Удалить тему «%s»?
+si:‘%s’ තේමාව මකා දමන්නද?
+sk:Odstrániť motív „%s“?
+sl:Želite izbrisati temo »%s«?
+sp-rs:Obrisati temu „%s”?
+sq:Të fshihet tema «%s»?
+sr-rs:Обрисати тему „%s”?
+sv:Ta bort temat '%s'?
+ta:‘%s’ தீமை நீக்கவா?
+th:ลบธีม '%s' หรือไม่
+tl:Tanggalin ang temang '%s'?
+tr:'%s' teması silinsin mi?
+tw:刪除主題「%s」？
+uk:Видалити тему «%s»?
+uz:“%s” mavzusi oʻchirilsinmi?
+vn:Xóa chủ đề '%s'?
 :Delete theme
+af:Vee tema uit
+am:Ջնջել թեման
+ar:حذف السمة
+az:Mövzunu sil
+bg:Изтриване на тема
+bn:থিম মুছুন
+br:Excluir tema
+bs:Izbriši temu
+by:Выдаліць тэму
+ca:Suprimeix el tema
+ca-xv:Suprimeix el tema
+cn:删除主题
+co:Sguassà u tema
+cy:Dileu thema
+cz:Odstranit motiv
 de:Löschen
+dk:Slet tema
+el:Διαγραφή θέματος
+es:Eliminar tema
+et:Kustuta teema
+eu:Ezabatu gaia
+fa:حذف پوسته
+fi:Poista teema
+fo:Strika tema
+fr:Supprimer le thème
+fy-nl:Tema fuortsmite
+ga:Scrios téama
+gl:Eliminar tema
+he:מחיקת ערכת נושא
+hi:थीम हटाएँ
+hr:Izbriši temu
+hu:Téma törlése
+id:Hapus tema
+it:Elimina tema
+ja:テーマを削除
+jv:Busak tema
+ka:თემის წაშლა
+kr:테마 삭제
+ku:سڕینەوەی ڕووکار
+lt:Ištrinti temą
+lv:Dzēst motīvu
+mk:Избриши тема
+ml:തീം ഇല്ലാതാക്കുക
+mm:အပြင်အဆင်ဖျက်ရန်
+my:Padam tema
+ne:थिम मेटाउनुहोस्
+nl:Thema verwijderen
+nn:Slett tema
+no:Slett tema
+pa:ਥੀਮ ਮਿਟਾਓ
+pl:Usuń motyw
+pt:Eliminar tema
+ro:Șterge tema
+ru:Удалить тему
+si:තේමාව මකන්න
+sk:Odstrániť motív
+sl:Izbriši temo
+sp-rs:Obriši temu
+sq:Fshi temën
+sr-rs:Обриши тему
+sv:Ta bort tema
+ta:தீமை நீக்கு
+th:ลบธีม
+tl:Tanggalin ang tema
+tr:Temayı sil
+tw:刪除主題
+uk:Видалити тему
+uz:Mavzuni oʻchirish
+vn:Xóa chủ đề
 :Delete theme?
+af:Vee tema uit?
+am:Ջնջե՞լ թեման։
+ar:حذف السمة؟
+az:Mövzu silinsin?
+bg:Изтриване на тема?
+bn:থিম মুছবেন?
+br:Excluir tema?
+bs:Izbrisati temu?
+by:Выдаліць тэму?
+ca:Voleu suprimir el tema?
+ca-xv:Voleu suprimir el tema?
+cn:删除主题？
+co:Sguassà u tema?
+cy:Dileu'r thema?
+cz:Odstranit motiv?
 de:Design löschen?
+dk:Slet tema?
+el:Διαγραφή θέματος;
+es:¿Eliminar el tema?
+et:Kustutada teema?
+eu:Ezabatu gaia?
+fa:حذف پوسته؟
+fi:Poistetaanko teema?
+fo:Strika tema?
+fr:Supprimer le thème ?
+fy-nl:Tema fuortsmite?
+ga:Scrios an téama?
+gl:Eliminar tema?
+he:למחוק את ערכת הנושא?
+hi:थीम हटाएँ?
+hr:Izbrisati temu?
+hu:Törli a témát?
+id:Hapus tema?
+it:Eliminare il tema?
+ja:テーマを削除しますか？
+jv:Busak tema?
+ka:წაიშალოს თემა?
+kr:테마를 삭제하시겠습니까?
+ku:ڕووکارەکە بسڕدرێتەوە؟
+lt:Ištrinti temą?
+lv:Vai dzēst motīvu?
+mk:Да се избрише темата?
+ml:തീം ഇല്ലാതാക്കണോ?
+mm:အပြင်အဆင်ကို ဖျက်မလား။
+my:Padam tema?
+ne:थिम मेटाउने?
+nl:Thema verwijderen?
+nn:Slette tema?
+no:Slette tema?
+pa:ਥੀਮ ਮਿਟਾਉਣੀ ਹੈ?
+pl:Usunąć motyw?
+pt:Eliminar tema?
+ro:Ștergeți tema?
+ru:Удалить тему?
+si:තේමාව මකා දමන්නද?
+sk:Odstrániť motív?
+sl:Izbrisati temo?
+sp-rs:Obrisati temu?
+sq:Të fshihet tema?
+sr-rs:Обрисати тему?
+sv:Ta bort tema?
+ta:தீமை நீக்கவா?
+th:ลบธีมหรือไม่
+tl:Tanggalin ang tema?
+tr:Tema silinsin mi?
+tw:刪除主題？
+uk:Видалити тему?
+uz:Mavzu oʻchirilsinmi?
+vn:Xóa chủ đề?
 :Deleted %d cached comic book files, %d failed.
 af:Het %d kasgebergde strokiesboeklêers uitgevee, %d het misluk.
 am:Պահոցից ջնջվել է կոմիքսների %d ֆայլ, չի հաջողվել ջնջել %d-ը։
@@ -48162,9 +49114,145 @@ uk:Виявити перекіс
 uz:Qiyshayishni aniqlash
 vn:Phát hiện độ nghiêng
 :Disabled border
+af:Gedeaktiveerde rand
+am:Անջատված եզրագիծ
+ar:حد معطّل
+az:Söndürülmüş haşiyə
+bg:Деактивирана рамка
+bn:নিষ্ক্রিয় সীমানা
+br:Borda desativada
+bs:Onemogućena ivica
+by:Адключаная мяжа
+ca:Vora desactivada
+ca-xv:Vora desactivada
+cn:禁用状态边框
+co:Bordu disattivatu
+cy:Border analluog
+cz:Deaktivované ohraničení
 de:Deaktivierter Rahmen
+dk:Deaktiveret kant
+el:Απενεργοποιημένο περίγραμμα
+es:Borde desactivado
+et:Keelatud ääris
+eu:Desgaitutako ertza
+fa:حاشیهٔ غیرفعال
+fi:Käytöstä poistettu reunus
+fo:Óvirkin kantur
+fr:Bordure désactivée
+fy-nl:Utskeakele râne
+ga:Imlíne dhíchumasaithe
+gl:Bordo desactivado
+he:מסגרת מושבתת
+hi:अक्षम बॉर्डर
+hr:Onemogućeni obrub
+hu:Letiltott keret
+id:Batas nonaktif
+it:Bordo disattivato
+ja:無効な枠線
+jv:Wates sing dipateni
+ka:გათიშული საზღვარი
+kr:비활성화된 테두리
+ku:چوارچێوەی ناچالاککراو
+lt:Išjungtas rėmelis
+lv:Atspējota apmale
+mk:Оневозможен раб
+ml:പ്രവർത്തനരഹിതമായ അതിര്
+mm:ပိတ်ထားသော ဘောင်
+my:Sempadan dinyahdayakan
+ne:निष्क्रिय पारिएको किनारा
+nl:Uitgeschakelde rand
+nn:Deaktivert kant
+no:Deaktivert kant
+pa:ਅਸਮਰੱਥ ਹੱਦ
+pl:Nieaktywne obramowanie
+pt:Contorno desativado
+ro:Margine dezactivată
+ru:Неактивная граница
+si:අක්‍රිය කළ මායිම
+sk:Neaktívne orámovanie
+sl:Onemogočena obroba
+sp-rs:Onemogućena ivica
+sq:Kufi i çaktivizuar
+sr-rs:Онемогућена ивица
+sv:Inaktiverad kant
+ta:முடக்கப்பட்ட விளிம்பு
+th:เส้นขอบที่ปิดใช้งาน
+tl:Hindi aktibong hangganan
+tr:Devre dışı kenarlık
+tw:停用狀態邊框
+uk:Вимкнена межа
+uz:Faolsizlantirilgan chegara
+vn:Viền bị vô hiệu hóa
 :Disabled text
+af:Gedeaktiveerde teks
+am:Անջատված տեքստ
+ar:نص معطّل
+az:Söndürülmüş mətn
+bg:Деактивиран текст
+bn:নিষ্ক্রিয় পাঠ্য
+br:Texto desativado
+bs:Onemogućen tekst
+by:Адключаны тэкст
+ca:Text desactivat
+ca-xv:Text desactivat
+cn:禁用状态文字
+co:Testu disattivatu
+cy:Testun analluog
+cz:Deaktivovaný text
 de:Deaktivierter Text
+dk:Deaktiveret tekst
+el:Απενεργοποιημένο κείμενο
+es:Texto desactivado
+et:Keelatud tekst
+eu:Desgaitutako testua
+fa:متن غیرفعال
+fi:Käytöstä poistettu teksti
+fo:Óvirkin tekstur
+fr:Texte désactivé
+fy-nl:Utskeakele tekst
+ga:Téacs díchumasaithe
+gl:Texto desactivado
+he:טקסט מושבת
+hi:अक्षम पाठ
+hr:Onemogućeni tekst
+hu:Letiltott szöveg
+id:Teks nonaktif
+it:Testo disattivato
+ja:無効な文字
+jv:Teks sing dipateni
+ka:გათიშული ტექსტი
+kr:비활성화된 텍스트
+ku:دەقی ناچالاککراو
+lt:Išjungtas tekstas
+lv:Atspējots teksts
+mk:Оневозможен текст
+ml:പ്രവർത്തനരഹിതമായ എഴുത്ത്
+mm:ပိတ်ထားသော စာသား
+my:Teks dinyahdayakan
+ne:निष्क्रिय पारिएको पाठ
+nl:Uitgeschakelde tekst
+nn:Deaktivert tekst
+no:Deaktivert tekst
+pa:ਅਸਮਰੱਥ ਲਿਖਤ
+pl:Nieaktywny tekst
+pt:Texto desativado
+ro:Text dezactivat
+ru:Неактивный текст
+si:අක්‍රිය කළ පෙළ
+sk:Neaktívny text
+sl:Onemogočeno besedilo
+sp-rs:Onemogućen tekst
+sq:Tekst i çaktivizuar
+sr-rs:Онемогућен текст
+sv:Inaktiverad text
+ta:முடக்கப்பட்ட உரை
+th:ข้อความที่ปิดใช้งาน
+tl:Hindi aktibong teksto
+tr:Devre dışı metin
+tw:停用狀態文字
+uk:Вимкнений текст
+uz:Faolsizlantirilgan matn
+vn:Văn bản bị vô hiệu hóa
 :Discard Changes
 af:Gooi Wysigings Weg
 am:Չեղարկել փոփոխությունները
@@ -49042,7 +50130,75 @@ uk:Властивості документа...
 uz:Hujjat xususiyatlari...
 vn:Thuộc tính tài liệu...
 :Document colors
+af:Dokumentkleure
+am:Փաստաթղթի գույներ
+ar:ألوان المستند
+az:Sənəd rəngləri
+bg:Цветове на документа
+bn:নথির রং
+br:Cores do documento
+bs:Boje dokumenta
+by:Колеры дакумента
+ca:Colors del document
+ca-xv:Colors del document
+cn:文档颜色
+co:Culori di u ducumentu
+cy:Lliwiau'r ddogfen
+cz:Barvy dokumentu
 de:Farben im Dokument
+dk:Dokumentfarver
+el:Χρώματα εγγράφου
+es:Colores del documento
+et:Dokumendi värvid
+eu:Dokumentuaren koloreak
+fa:رنگ‌های سند
+fi:Asiakirjan värit
+fo:Litir í skjalinum
+fr:Couleurs du document
+fy-nl:Dokumintkleuren
+ga:Dathanna an doiciméid
+gl:Cores do documento
+he:צבעי המסמך
+hi:दस्तावेज़ के रंग
+hr:Boje dokumenta
+hu:Dokumentum színei
+id:Warna dokumen
+it:Colori del documento
+ja:文書の色
+jv:Werna dokumen
+ka:დოკუმენტის ფერები
+kr:문서 색상
+ku:ڕەنگەکانی بەڵگەنامە
+lt:Dokumento spalvos
+lv:Dokumenta krāsas
+mk:Бои на документот
+ml:രേഖയുടെ നിറങ്ങൾ
+mm:စာရွက်စာတမ်းအရောင်များ
+my:Warna dokumen
+ne:कागजातका रङहरू
+nl:Documentkleuren
+nn:Dokumentfargar
+no:Dokumentfarger
+pa:ਦਸਤਾਵੇਜ਼ ਦੇ ਰੰਗ
+pl:Kolory dokumentu
+pt:Cores do documento
+ro:Culorile documentului
+ru:Цвета документа
+si:ලේඛනයේ වර්ණ
+sk:Farby dokumentu
+sl:Barve dokumenta
+sp-rs:Boje dokumenta
+sq:Ngjyrat e dokumentit
+sr-rs:Боје документа
+sv:Dokumentfärger
+ta:ஆவண நிறங்கள்
+th:สีของเอกสาร
+tl:Mga kulay ng dokumento
+tr:Belge renkleri
+tw:文件色彩
+uk:Кольори документа
+uz:Hujjat ranglari
+vn:Màu tài liệu
 :Document colors follow theme
 af:Dokumentkleure volg tema
 am:Փաստաթղթի գույները համապատասխանում են թեմային
@@ -51492,7 +52648,75 @@ uk:Редагувати текст
 uz:Matnni tahrirlash
 vn:Chỉnh sửa văn bản
 :Edit color
+af:Wysig kleur
+am:Խմբագրել գույնը
+ar:تعديل اللون
+az:Rəngi redaktə et
+bg:Редактиране на цвят
+bn:রং সম্পাদনা
+br:Editar cor
+bs:Uredi boju
+by:Змяніць колер
+ca:Edita el color
+ca-xv:Edita el color
+cn:编辑颜色
+co:Mudificà u culore
+cy:Golygu lliw
+cz:Upravit barvu
 de:Farbe bearbeiten
+dk:Rediger farve
+el:Επεξεργασία χρώματος
+es:Editar color
+et:Muuda värvi
+eu:Editatu kolorea
+fa:ویرایش رنگ
+fi:Muokkaa väriä
+fo:Broyt lit
+fr:Modifier la couleur
+fy-nl:Kleur bewurkje
+ga:Cuir dath in eagar
+gl:Editar cor
+he:עריכת צבע
+hi:रंग संपादित करें
+hr:Uredi boju
+hu:Szín szerkesztése
+id:Edit warna
+it:Modifica colore
+ja:色を編集
+jv:Edit werna
+ka:ფერის შეცვლა
+kr:색상 편집
+ku:دەستکاریکردنی ڕەنگ
+lt:Redaguoti spalvą
+lv:Rediģēt krāsu
+mk:Уреди боја
+ml:നിറം തിരുത്തുക
+mm:အရောင်ပြင်ဆင်ရန်
+my:Sunting warna
+ne:रङ सम्पादन गर्नुहोस्
+nl:Kleur bewerken
+nn:Rediger farge
+no:Rediger farge
+pa:ਰੰਗ ਸੋਧੋ
+pl:Edytuj kolor
+pt:Editar cor
+ro:Editează culoarea
+ru:Изменить цвет
+si:වර්ණය සංස්කරණය කරන්න
+sk:Upraviť farbu
+sl:Uredi barvo
+sp-rs:Uredi boju
+sq:Redakto ngjyrën
+sr-rs:Уреди боју
+sv:Redigera färg
+ta:நிறத்தைத் திருத்து
+th:แก้ไขสี
+tl:I-edit ang kulay
+tr:Rengi düzenle
+tw:編輯色彩
+uk:Змінити колір
+uz:Rangni tahrirlash
+vn:Chỉnh sửa màu
 :Edit colors
 af:Wysig kleure
 am:Խմբագրել գույները
@@ -51713,9 +52937,145 @@ uk:Редагувати коментар
 uz:Izohni tahrirlash
 vn:Chỉnh sửa chú thích
 :Edit themes
+af:Wysig temas
+am:Խմբագրել թեմաները
+ar:تعديل السمات
+az:Mövzuları redaktə et
+bg:Редактиране на теми
+bn:থিম সম্পাদনা
+br:Editar temas
+bs:Uredi teme
+by:Рэдагаваць тэмы
+ca:Edita els temes
+ca-xv:Edita els temes
+cn:编辑主题
+co:Mudificà i temi
+cy:Golygu themâu
+cz:Upravit motivy
 de:Designs bearbeiten
+dk:Rediger temaer
+el:Επεξεργασία θεμάτων
+es:Editar temas
+et:Muuda teemasid
+eu:Editatu gaiak
+fa:ویرایش پوسته‌ها
+fi:Muokkaa teemoja
+fo:Broyt tema
+fr:Modifier les thèmes
+fy-nl:Tema's bewurkje
+ga:Cuir téamaí in eagar
+gl:Editar temas
+he:עריכת ערכות נושא
+hi:थीम संपादित करें
+hr:Uredi teme
+hu:Témák szerkesztése
+id:Edit tema
+it:Modifica temi
+ja:テーマを編集
+jv:Edit tema
+ka:თემების შეცვლა
+kr:테마 편집
+ku:دەستکاریکردنی ڕووکارەکان
+lt:Redaguoti temas
+lv:Rediģēt motīvus
+mk:Уреди теми
+ml:തീമുകൾ തിരുത്തുക
+mm:အပြင်အဆင်များ ပြင်ဆင်ရန်
+my:Sunting tema
+ne:थिमहरू सम्पादन गर्नुहोस्
+nl:Thema's bewerken
+nn:Rediger tema
+no:Rediger temaer
+pa:ਥੀਮਾਂ ਸੋਧੋ
+pl:Edytuj motywy
+pt:Editar temas
+ro:Editează temele
+ru:Редактировать темы
+si:තේමා සංස්කරණය කරන්න
+sk:Upraviť motívy
+sl:Uredi teme
+sp-rs:Uredi teme
+sq:Redakto temat
+sr-rs:Уреди теме
+sv:Redigera teman
+ta:தீம்களைத் திருத்து
+th:แก้ไขธีม
+tl:I-edit ang mga tema
+tr:Temaları düzenle
+tw:編輯主題
+uk:Редагувати теми
+uz:Mavzularni tahrirlash
+vn:Chỉnh sửa chủ đề
 :Edit themes...
+af:Wysig temas...
+am:Խմբագրել թեմաները...
+ar:تعديل السمات...
+az:Mövzuları redaktə et...
+bg:Редактиране на теми...
+bn:থিম সম্পাদনা...
+br:Editar temas...
+bs:Uredi teme...
+by:Рэдагаваць тэмы...
+ca:Edita els temes...
+ca-xv:Edita els temes...
+cn:编辑主题...
+co:Mudificà i temi...
+cy:Golygu themâu...
+cz:Upravit motivy...
 de:Designs bearbeiten...
+dk:Rediger temaer...
+el:Επεξεργασία θεμάτων...
+es:Editar temas...
+et:Muuda teemasid...
+eu:Editatu gaiak...
+fa:ویرایش پوسته‌ها...
+fi:Muokkaa teemoja...
+fo:Broyt tema...
+fr:Modifier les thèmes...
+fy-nl:Tema's bewurkje...
+ga:Cuir téamaí in eagar...
+gl:Editar temas...
+he:עריכת ערכות נושא...
+hi:थीम संपादित करें...
+hr:Uredi teme...
+hu:Témák szerkesztése...
+id:Edit tema...
+it:Modifica temi...
+ja:テーマを編集...
+jv:Edit tema...
+ka:თემების შეცვლა...
+kr:테마 편집...
+ku:دەستکاریکردنی ڕووکارەکان...
+lt:Redaguoti temas...
+lv:Rediģēt motīvus...
+mk:Уреди теми...
+ml:തീമുകൾ തിരുത്തുക...
+mm:အပြင်အဆင်များ ပြင်ဆင်ရန်...
+my:Sunting tema...
+ne:थिमहरू सम्पादन गर्नुहोस्...
+nl:Thema's bewerken...
+nn:Rediger tema...
+no:Rediger temaer...
+pa:ਥੀਮਾਂ ਸੋਧੋ...
+pl:Edytuj motywy...
+pt:Editar temas...
+ro:Editează temele...
+ru:Редактировать темы...
+si:තේමා සංස්කරණය කරන්න...
+sk:Upraviť motívy...
+sl:Uredi teme...
+sp-rs:Uredi teme...
+sq:Redakto temat...
+sr-rs:Уреди теме...
+sv:Redigera teman...
+ta:தீம்களைத் திருத்து...
+th:แก้ไขธีม...
+tl:I-edit ang mga tema...
+tr:Temaları düzenle...
+tw:編輯主題...
+uk:Редагувати теми...
+uz:Mavzularni tahrirlash...
+vn:Chỉnh sửa chủ đề...
 :Embed Font
 af:Insluit Font
 am:Ներկառուցել տառատեսակը
@@ -53922,7 +55282,75 @@ uk:Помилка
 uz:Xato
 vn:Lỗi
 :Error background
+af:Foutagtergrond
+am:Սխալի ֆոն
+ar:خلفية الخطأ
+az:Xəta fonu
+bg:Фон на грешка
+bn:ত্রুটির পটভূমি
+br:Fundo de erro
+bs:Pozadina greške
+by:Фон памылкі
+ca:Fons d’error
+ca-xv:Fons d’error
+cn:错误背景
+co:Fondu d'errore
+cy:Cefndir gwall
+cz:Pozadí chyby
 de:Fehlerhintergrund
+dk:Fejlbaggrund
+el:Φόντο σφάλματος
+es:Fondo de error
+et:Vea taust
+eu:Errorearen atzeko planoa
+fa:پس‌زمینهٔ خطا
+fi:Virheen tausta
+fo:Villu­bakgrund
+fr:Arrière-plan d’erreur
+fy-nl:Flater­eftergrûn
+ga:Cúlra earráide
+gl:Fondo de erro
+he:רקע שגיאה
+hi:त्रुटि की पृष्ठभूमि
+hr:Pozadina pogreške
+hu:Hiba háttere
+id:Latar belakang kesalahan
+it:Sfondo degli errori
+ja:エラーの背景
+jv:Latar mburi kesalahan
+ka:შეცდომის ფონი
+kr:오류 배경
+ku:پاشبنەمای هەڵە
+lt:Klaidos fonas
+lv:Kļūdas fons
+mk:Заднина на грешка
+ml:പിശകിന്റെ പശ്ചാത്തലം
+mm:အမှားနောက်ခံ
+my:Latar belakang ralat
+ne:त्रुटिको पृष्ठभूमि
+nl:Foutachtergrond
+nn:Feilbakgrunn
+no:Feilbakgrunn
+pa:ਗ਼ਲਤੀ ਦਾ ਪਿਛੋਕੜ
+pl:Tło błędu
+pt:Fundo de erro
+ro:Fundal de eroare
+ru:Фон ошибки
+si:දෝෂ පසුබිම
+sk:Pozadie chyby
+sl:Ozadje napake
+sp-rs:Pozadina greške
+sq:Sfondi i gabimit
+sr-rs:Позадина грешке
+sv:Felbakgrund
+ta:பிழைப் பின்னணி
+th:พื้นหลังข้อผิดพลาด
+tl:Background ng error
+tr:Hata arka planı
+tw:錯誤背景
+uk:Тло помилки
+uz:Xato foni
+vn:Nền lỗi
 :Error loading %s
 af:Fout met laai van %s
 am:Սխալ բեռնելիս %s
@@ -67810,7 +69238,75 @@ uk:Виділити виділене
 uz:Tanlovni ajratib ko'rsatish
 vn:Đánh dấu Vùng chọn
 :Highlighted notification text
+af:Uitgeligte kennisgewingteks
+am:Ընդգծված ծանուցման տեքստ
+ar:نص الإشعار المميّز
+az:Vurğulanmış bildiriş mətni
+bg:Текст на откроено известие
+bn:হাইলাইট করা বিজ্ঞপ্তির পাঠ্য
+br:Texto de notificação destacado
+bs:Tekst istaknute obavijesti
+by:Тэкст вылучанага апавяшчэння
+ca:Text de notificació ressaltat
+ca-xv:Text de notificació ressaltat
+cn:高亮通知文字
+co:Testu di a nutificazione messu in risaltu
+cy:Testun hysbysiad wedi'i amlygu
+cz:Text zvýrazněného oznámení
 de:Hervorgehobener Hinweistext
+dk:Fremhævet meddelelsestekst
+el:Κείμενο επισημασμένης ειδοποίησης
+es:Texto de notificación resaltado
+et:Esiletõstetud teavituse tekst
+eu:Nabarmendutako jakinarazpenaren testua
+fa:متن اعلان برجسته
+fi:Korostetun ilmoituksen teksti
+fo:Framhevjaður fráboðanartekstur
+fr:Texte de notification mis en évidence
+fy-nl:Markearre meldingstekst
+ga:Téacs fógra aibhsithe
+gl:Texto de notificación resaltado
+he:טקסט התראה מודגשת
+hi:हाइलाइट की गई सूचना का पाठ
+hr:Tekst istaknute obavijesti
+hu:Kiemelt értesítés szövege
+id:Teks notifikasi yang disorot
+it:Testo delle notifiche evidenziate
+ja:強調された通知の文字
+jv:Teks kabar sing disorot
+ka:გამოკვეთილი შეტყობინების ტექსტი
+kr:강조된 알림 텍스트
+ku:دەقی ئاگادارکردنەوەی دیاریکراو
+lt:Paryškinto pranešimo tekstas
+lv:Izceltā paziņojuma teksts
+mk:Текст на истакнато известување
+ml:എടുത്തുകാണിച്ച അറിയിപ്പ് എഴുത്ത്
+mm:အထူးဖော်ပြထားသော အသိပေးချက်စာသား
+my:Teks pemberitahuan yang diserlahkan
+ne:हाइलाइट गरिएको सूचनाको पाठ
+nl:Gemarkeerde meldingstekst
+nn:Framheva varseltekst
+no:Fremhevet varseltekst
+pa:ਉਭਾਰੇ ਨੋਟੀਫਿਕੇਸ਼ਨ ਦੀ ਲਿਖਤ
+pl:Tekst wyróżnionego powiadomienia
+pt:Texto de notificação realçado
+ro:Textul notificării evidențiate
+ru:Текст выделенного уведомления
+si:උද්දීපනය කළ දැනුම්දීමේ පෙළ
+sk:Text zvýrazneného upozornenia
+sl:Besedilo poudarjenega obvestila
+sp-rs:Tekst istaknutog obaveštenja
+sq:Teksti i njoftimit të theksuar
+sr-rs:Текст истакнутог обавештења
+sv:Markerad aviseringstext
+ta:தனிப்படுத்தப்பட்ட அறிவிப்பு உரை
+th:ข้อความการแจ้งเตือนที่เน้น
+tl:Teksto ng naka-highlight na abiso
+tr:Vurgulanan bildirim metni
+tw:醒目提示通知文字
+uk:Текст виділеного сповіщення
+uz:Ajratilgan bildirishnoma matni
+vn:Văn bản thông báo được làm nổi bật
 :Highlighter
 af:Beligter
 am:Մարկեր
@@ -68244,9 +69740,145 @@ uk:Горизонтально:
 uz:Gorizontal:
 vn:Chiều ngang:
 :Hover background
+af:Agtergrond wanneer muiswyser daaroor beweeg
+am:Ֆոն՝ ցուցիչը վրան պահելիս
+ar:الخلفية عند مرور المؤشر
+az:Göstərici üzərində olduqda fon
+bg:Фон при посочване
+bn:পয়েন্টার রাখলে পটভূমি
+br:Fundo ao passar o ponteiro
+bs:Pozadina pri prelasku pokazivačem
+by:Фон пры навядзенні
+ca:Fons en passar-hi el punter
+ca-xv:Fons en passar-hi el punter
+cn:悬停背景
+co:Fondu quandu u puntatore ci passa
+cy:Cefndir wrth hofran
+cz:Pozadí při najetí myší
 de:Hintergrund bei Mausberührung
+dk:Baggrund ved musemarkering
+el:Φόντο κατά την κατάδειξη
+es:Fondo al pasar el puntero
+et:Taust hiirekursori all
+eu:Atzeko planoa erakuslea gainetik pasatzean
+fa:پس‌زمینه هنگام قرار گرفتن نشانگر
+fi:Tausta osoittimen kohdalla
+fo:Bakgrund tá vísarin er yvir
+fr:Arrière-plan au survol
+fy-nl:Eftergrûn as de oanwizer deroer giet
+ga:Cúlra nuair atá an pointeoir os a chionn
+gl:Fondo ao pasar o punteiro
+he:רקע בעת ריחוף
+hi:होवर करने पर पृष्ठभूमि
+hr:Pozadina pri prelasku pokazivačem
+hu:Háttér az egérmutató alatt
+id:Latar saat penunjuk melintas
+it:Sfondo al passaggio del puntatore
+ja:マウスを重ねた時の背景
+jv:Latar mburi nalika dituding
+ka:ფონი მაჩვენებლის მიტანისას
+kr:마우스를 올렸을 때 배경
+ku:پاشبنەما کاتێک نیشاندەر لەسەریەتی
+lt:Fonas užvedus žymiklį
+lv:Fons, novietojot rādītāju
+mk:Заднина при посочување
+ml:സൂചിക മുകളിൽ വരുമ്പോഴുള്ള പശ്ചാത്തലം
+mm:မောက်စ်ညွှန်တံတင်ထားချိန် နောက်ခံ
+my:Latar belakang apabila penuding di atas
+ne:सूचक राख्दा देखिने पृष्ठभूमि
+nl:Achtergrond bij aanwijzen
+nn:Bakgrunn når peikaren er over
+no:Bakgrunn når pekeren holdes over
+pa:ਮਾਊਸ ਰੱਖਣ ਸਮੇਂ ਪਿਛੋਕੜ
+pl:Tło po najechaniu
+pt:Fundo ao passar o ponteiro
+ro:Fundal la trecerea cursorului
+ru:Фон при наведении
+si:දර්ශකය මත තැබූ විට පසුබිම
+sk:Pozadie pri ukázaní myšou
+sl:Ozadje ob prehodu kazalca
+sp-rs:Pozadina pri prelasku pokazivačem
+sq:Sfondi kur kalon treguesi
+sr-rs:Позадина при преласку показивачем
+sv:Bakgrund vid pekning
+ta:சுட்டி மேலிருக்கும்போது பின்னணி
+th:พื้นหลังเมื่อวางตัวชี้
+tl:Background kapag nakatapat ang pointer
+tr:Fare üzerine geldiğinde arka plan
+tw:游標停留背景
+uk:Тло під час наведення
+uz:Koʻrsatkich ustida turgandagi fon
+vn:Nền khi rê chuột
 :Hover border
+af:Rand wanneer muiswyser daaroor beweeg
+am:Եզրագիծ՝ ցուցիչը վրան պահելիս
+ar:الحد عند مرور المؤشر
+az:Göstərici üzərində olduqda haşiyə
+bg:Рамка при посочване
+bn:পয়েন্টার রাখলে সীমানা
+br:Borda ao passar o ponteiro
+bs:Ivica pri prelasku pokazivačem
+by:Мяжа пры навядзенні
+ca:Vora en passar-hi el punter
+ca-xv:Vora en passar-hi el punter
+cn:悬停边框
+co:Bordu quandu u puntatore ci passa
+cy:Border wrth hofran
+cz:Ohraničení při najetí myší
 de:Rahmen bei Mausberührung
+dk:Kant ved musemarkering
+el:Περίγραμμα κατά την κατάδειξη
+es:Borde al pasar el puntero
+et:Ääris hiirekursori all
+eu:Ertza erakuslea gainetik pasatzean
+fa:حاشیه هنگام قرار گرفتن نشانگر
+fi:Reunus osoittimen kohdalla
+fo:Kantur tá vísarin er yvir
+fr:Bordure au survol
+fy-nl:Râne as de oanwizer deroer giet
+ga:Imlíne nuair atá an pointeoir os a chionn
+gl:Bordo ao pasar o punteiro
+he:מסגרת בעת ריחוף
+hi:होवर करने पर बॉर्डर
+hr:Obrub pri prelasku pokazivačem
+hu:Keret az egérmutató alatt
+id:Batas saat penunjuk melintas
+it:Bordo al passaggio del puntatore
+ja:マウスを重ねた時の枠線
+jv:Wates nalika dituding
+ka:საზღვარი მაჩვენებლის მიტანისას
+kr:마우스를 올렸을 때 테두리
+ku:چوارچێوە کاتێک نیشاندەر لەسەریەتی
+lt:Rėmelis užvedus žymiklį
+lv:Apmale, novietojot rādītāju
+mk:Раб при посочување
+ml:സൂചിക മുകളിൽ വരുമ്പോഴുള്ള അതിര്
+mm:မောက်စ်ညွှန်တံတင်ထားချိန် ဘောင်
+my:Sempadan apabila penuding di atas
+ne:सूचक राख्दा देखिने किनारा
+nl:Rand bij aanwijzen
+nn:Kant når peikaren er over
+no:Kant når pekeren holdes over
+pa:ਮਾਊਸ ਰੱਖਣ ਸਮੇਂ ਹੱਦ
+pl:Obramowanie po najechaniu
+pt:Contorno ao passar o ponteiro
+ro:Margine la trecerea cursorului
+ru:Граница при наведении
+si:දර්ශකය මත තැබූ විට මායිම
+sk:Orámovanie pri ukázaní myšou
+sl:Obroba ob prehodu kazalca
+sp-rs:Ivica pri prelasku pokazivačem
+sq:Kufi kur kalon treguesi
+sr-rs:Ивица при преласку показивачем
+sv:Kant vid pekning
+ta:சுட்டி மேலிருக்கும்போது விளிம்பு
+th:เส้นขอบเมื่อวางตัวชี้
+tl:Hangganan kapag nakatapat ang pointer
+tr:Fare üzerine geldiğinde kenarlık
+tw:游標停留邊框
+uk:Межа під час наведення
+uz:Koʻrsatkich ustida turgandagi chegara
+vn:Viền khi rê chuột
 :ISO Speed:
 af:ISO Spoed:
 am:ISO զգայունություն՝
@@ -69343,7 +70975,75 @@ uk:У новому вікні
 uz:Yangi oynada
 vn:Trong Cửa Sổ Mới
 :Inactive tab
+af:Onaktiewe oortjie
+am:Ոչ ակտիվ ներդիր
+ar:علامة تبويب غير نشطة
+az:Passiv vərəq
+bg:Неактивен раздел
+bn:নিষ্ক্রিয় ট্যাব
+br:Aba inativa
+bs:Neaktivna kartica
+by:Неактыўная ўкладка
+ca:Pestanya inactiva
+ca-xv:Pestanya inactiva
+cn:非活动标签页
+co:Scheda inattiva
+cy:Tab anweithredol
+cz:Neaktivní karta
 de:Inaktive Registerkarte
+dk:Inaktiv fane
+el:Ανενεργή καρτέλα
+es:Pestaña inactiva
+et:Mitteaktiivne vahekaart
+eu:Fitxa inaktiboa
+fa:زبانهٔ غیرفعال
+fi:Passiivinen välilehti
+fo:Óvirkin skiljari
+fr:Onglet inactif
+fy-nl:Ynaktyf ljepblêd
+ga:Cluaisín neamhghníomhach
+gl:Lapela inactiva
+he:לשונית לא פעילה
+hi:निष्क्रिय टैब
+hr:Neaktivna kartica
+hu:Inaktív lap
+id:Tab tidak aktif
+it:Scheda inattiva
+ja:非アクティブなタブ
+jv:Tab ora aktif
+ka:არააქტიური ჩანართი
+kr:비활성 탭
+ku:تابی ناچالاک
+lt:Neaktyvi kortelė
+lv:Neaktīvā cilne
+mk:Неактивно јазиче
+ml:നിർജ്ജീവ ടാബ്
+mm:အသုံးမပြုနေသော တက်ဘ်
+my:Tab tidak aktif
+ne:निष्क्रिय ट्याब
+nl:Inactief tabblad
+nn:Inaktiv fane
+no:Inaktiv fane
+pa:ਗ਼ੈਰ-ਸਰਗਰਮ ਟੈਬ
+pl:Nieaktywna karta
+pt:Separador inativo
+ro:Filă inactivă
+ru:Неактивная вкладка
+si:අක්‍රිය ටැබය
+sk:Neaktívna karta
+sl:Neaktivni zavihek
+sp-rs:Neaktivna kartica
+sq:Skeda joaktive
+sr-rs:Неактивна картица
+sv:Inaktiv flik
+ta:செயலற்ற தாவல்
+th:แท็บที่ไม่ได้ใช้งาน
+tl:Hindi aktibong tab
+tr:Etkin olmayan sekme
+tw:非使用中分頁
+uk:Неактивна вкладка
+uz:Faol boʻlmagan varaq
+vn:Thẻ không hoạt động
 :Indent Bookmark
 af:Spring boekmerk in
 am:Ներքաշել էջանիշը
@@ -71797,9 +73497,145 @@ uk:Встановлення оновлення...
 uz:Yangilanish o'rnatilmoqda...
 vn:Đang cài đặt bản cập nhật...
 :Interface links
+af:Koppelvlakskakels
+am:Միջերեսի հղումներ
+ar:روابط الواجهة
+az:İnterfeys keçidləri
+bg:Връзки на интерфейса
+bn:ইন্টারফেসের লিংক
+br:Links da interface
+bs:Veze interfejsa
+by:Спасылкі інтэрфейсу
+ca:Enllaços de la interfície
+ca-xv:Enllaços de la interfície
+cn:界面链接
+co:Ligami di l'interfaccia
+cy:Dolenni'r rhyngwyneb
+cz:Odkazy rozhraní
 de:Links der Bedienoberfläche
+dk:Brugerfladens links
+el:Σύνδεσμοι διεπαφής
+es:Enlaces de la interfaz
+et:Kasutajaliidese lingid
+eu:Interfazearen estekak
+fa:پیوندهای رابط کاربری
+fi:Käyttöliittymän linkit
+fo:Leinkjur í brúkaramótinum
+fr:Liens de l’interface
+fy-nl:Keppelingen yn de ynterface
+ga:Naisc an chomhéadain
+gl:Ligazóns da interface
+he:קישורי הממשק
+hi:इंटरफ़ेस के लिंक
+hr:Poveznice sučelja
+hu:Felület hivatkozásai
+id:Tautan antarmuka
+it:Collegamenti dell’interfaccia
+ja:インターフェースのリンク
+jv:Pranala antarmuka
+ka:ინტერფეისის ბმულები
+kr:인터페이스 링크
+ku:بەستەرەکانی ڕووکاری بەکارهێنەر
+lt:Sąsajos nuorodos
+lv:Saskarnes saites
+mk:Врски на интерфејсот
+ml:ഇന്റർഫേസ് കണ്ണികൾ
+mm:မျက်နှာပြင်လင့်ခ်များ
+my:Pautan antara muka
+ne:इन्टरफेसका लिङ्कहरू
+nl:Interfacelinks
+nn:Lenkjer i grensesnittet
+no:Lenker i grensesnittet
+pa:ਇੰਟਰਫੇਸ ਲਿੰਕ
+pl:Łącza interfejsu
+pt:Ligações da interface
+ro:Legăturile interfeței
+ru:Ссылки интерфейса
+si:අතුරුමුහුණත් සබැඳි
+sk:Odkazy rozhrania
+sl:Povezave vmesnika
+sp-rs:Veze interfejsa
+sq:Lidhjet e ndërfaqes
+sr-rs:Везе интерфејса
+sv:Gränssnittslänkar
+ta:இடைமுக இணைப்புகள்
+th:ลิงก์ของส่วนติดต่อ
+tl:Mga link ng interface
+tr:Arayüz bağlantıları
+tw:介面連結
+uk:Посилання інтерфейсу
+uz:Interfeys havolalari
+vn:Liên kết giao diện
 :Interface text
+af:Koppelvlakteks
+am:Միջերեսի տեքստ
+ar:نص الواجهة
+az:İnterfeys mətni
+bg:Текст на интерфейса
+bn:ইন্টারফেসের পাঠ্য
+br:Texto da interface
+bs:Tekst interfejsa
+by:Тэкст інтэрфейсу
+ca:Text de la interfície
+ca-xv:Text de la interfície
+cn:界面文字
+co:Testu di l'interfaccia
+cy:Testun y rhyngwyneb
+cz:Text rozhraní
 de:Text der Bedienoberfläche
+dk:Brugerfladens tekst
+el:Κείμενο διεπαφής
+es:Texto de la interfaz
+et:Kasutajaliidese tekst
+eu:Interfazearen testua
+fa:متن رابط کاربری
+fi:Käyttöliittymän teksti
+fo:Tekstur í brúkaramótinum
+fr:Texte de l’interface
+fy-nl:Tekst yn de ynterface
+ga:Téacs an chomhéadain
+gl:Texto da interface
+he:טקסט הממשק
+hi:इंटरफ़ेस का पाठ
+hr:Tekst sučelja
+hu:Felület szövege
+id:Teks antarmuka
+it:Testo dell’interfaccia
+ja:インターフェースの文字
+jv:Teks antarmuka
+ka:ინტერფეისის ტექსტი
+kr:인터페이스 텍스트
+ku:دەقی ڕووکاری بەکارهێنەر
+lt:Sąsajos tekstas
+lv:Saskarnes teksts
+mk:Текст на интерфејсот
+ml:ഇന്റർഫേസ് എഴുത്ത്
+mm:မျက်နှာပြင်စာသား
+my:Teks antara muka
+ne:इन्टरफेसको पाठ
+nl:Interfacetekst
+nn:Tekst i grensesnittet
+no:Tekst i grensesnittet
+pa:ਇੰਟਰਫੇਸ ਦੀ ਲਿਖਤ
+pl:Tekst interfejsu
+pt:Texto da interface
+ro:Textul interfeței
+ru:Текст интерфейса
+si:අතුරුමුහුණත් පෙළ
+sk:Text rozhrania
+sl:Besedilo vmesnika
+sp-rs:Tekst interfejsa
+sq:Teksti i ndërfaqes
+sr-rs:Текст интерфејса
+sv:Gränssnittstext
+ta:இடைமுக உரை
+th:ข้อความของส่วนติดต่อ
+tl:Teksto ng interface
+tr:Arayüz metni
+tw:介面文字
+uk:Текст інтерфейсу
+uz:Interfeys matni
+vn:Văn bản giao diện
 :Interior Color
 af:Binne Kleur
 am:Ներքին գույն
@@ -74210,7 +76046,75 @@ uk:Джерело світла:
 uz:Yorug'lik manbai:
 vn:Nguồn Sáng:
 :Light mode uses '%s', dark mode uses '%s'.
+af:Ligmodus gebruik '%s', donkermodus gebruik '%s'.
+am:Բաց ռեժիմը կիրառում է «%s», մուգ ռեժիմը՝ «%s»։
+ar:يستخدم الوضع الفاتح «%s»، ويستخدم الوضع الداكن «%s».
+az:Açıq rejim “%s”, tünd rejim “%s” mövzusundan istifadə edir.
+bg:Светлият режим използва „%s“, тъмният — „%s“.
+bn:হালকা মোড ‘%s’ এবং গাঢ় মোড ‘%s’ ব্যবহার করে।
+br:O modo claro usa “%s” e o modo escuro usa “%s”.
+bs:Svijetli režim koristi „%s”, tamni režim koristi „%s”.
+by:Светлы рэжым выкарыстоўвае «%s», цёмны — «%s».
+ca:El mode clar utilitza «%s» i el fosc «%s».
+ca-xv:El mode clar utilitza «%s» i el fosc «%s».
+cn:浅色模式使用“%s”，深色模式使用“%s”。
+co:U modu chjaru adopra «%s», u modu scuru adopra «%s».
+cy:Mae'r modd golau yn defnyddio '%s', a'r modd tywyll yn defnyddio '%s'.
+cz:Světlý režim používá „%s“, tmavý režim používá „%s“.
 de:Im hellen App-Modus gilt „%s“, im dunklen „%s“.
+dk:Lys tilstand bruger '%s', mørk tilstand bruger '%s'.
+el:Η φωτεινή λειτουργία χρησιμοποιεί «%s», η σκοτεινή «%s».
+es:El modo claro usa «%s» y el modo oscuro usa «%s».
+et:Hele režiim kasutab teemat „%s”, tume režiim teemat „%s”.
+eu:Modu argiak «%s» erabiltzen du, modu ilunak «%s».
+fa:حالت روشن از «%s» و حالت تیره از «%s» استفاده می‌کند.
+fi:Vaalea tila käyttää teemaa ”%s”, tumma tila teemaa ”%s”.
+fo:Ljós støða nýtir '%s', myrk støða nýtir '%s'.
+fr:Le mode clair utilise « %s », le mode sombre utilise « %s ».
+fy-nl:Ljochte modus brûkt '%s', donkere modus brûkt '%s'.
+ga:Úsáideann mód geal '%s', úsáideann mód dorcha '%s'.
+gl:O modo claro utiliza «%s», o escuro utiliza «%s».
+he:מצב בהיר משתמש ב־'%s', מצב כהה משתמש ב־'%s'.
+hi:हल्का मोड '%s' और गहरा मोड '%s' उपयोग करता है।
+hr:Svijetli način koristi „%s”, tamni način koristi „%s”.
+hu:A világos mód témája „%s”, a sötét módé „%s”.
+id:Mode terang menggunakan '%s', mode gelap menggunakan '%s'.
+it:La modalità chiara usa «%s», quella scura usa «%s».
+ja:ライトモードでは「%s」、ダークモードでは「%s」を使用します。
+jv:Mode padhang nggunakake '%s', mode peteng nggunakake '%s'.
+ka:ღია რეჟიმი იყენებს „%s“, მუქი რეჟიმი — „%s“ თემას.
+kr:밝은 모드는 '%s', 어두운 모드는 '%s'을(를) 사용합니다.
+ku:دۆخی ڕووناک «%s» و دۆخی تاریک «%s» بەکار دەهێنێت.
+lt:Šviesioji veiksena naudoja „%s“, tamsioji – „%s“.
+lv:Gaišajā režīmā tiek izmantots “%s”, tumšajā – “%s”.
+mk:Светлиот режим користи „%s“, темниот режим користи „%s“.
+ml:പ്രകാശ മോഡ് ‘%s’, ഇരുണ്ട മോഡ് ‘%s’ ഉപയോഗിക്കുന്നു.
+mm:အလင်းမုဒ်တွင် “%s”၊ အမှောင်မုဒ်တွင် “%s” ကို အသုံးပြုသည်။
+my:Mod cerah menggunakan '%s', mod gelap menggunakan '%s'.
+ne:उज्यालो मोडले ‘%s’ र गाढा मोडले ‘%s’ प्रयोग गर्छ।
+nl:Lichte modus gebruikt '%s', donkere modus gebruikt '%s'.
+nn:Lys modus brukar «%s», mørk modus brukar «%s».
+no:Lys modus bruker «%s», mørk modus bruker «%s».
+pa:ਹਲਕਾ ਮੋਡ '%s' ਅਤੇ ਗੂੜ੍ਹਾ ਮੋਡ '%s' ਵਰਤਦਾ ਹੈ।
+pl:Tryb jasny używa „%s”, tryb ciemny używa „%s”.
+pt:O modo claro utiliza «%s» e o modo escuro utiliza «%s».
+ro:Modul luminos folosește „%s”, modul întunecat folosește „%s”.
+ru:Светлый режим использует «%s», тёмный — «%s».
+si:ආලෝක ප්‍රකාරය ‘%s’ සහ අඳුරු ප්‍රකාරය ‘%s’ භාවිත කරයි.
+sk:Svetlý režim používa „%s“, tmavý režim používa „%s“.
+sl:Svetli način uporablja »%s«, temni način uporablja »%s«.
+sp-rs:Svetli režim koristi „%s”, tamni režim koristi „%s”.
+sq:Modaliteti i çelët përdor «%s», ai i errët përdor «%s».
+sr-rs:Светли режим користи „%s”, тамни режим користи „%s”.
+sv:Ljust läge använder '%s', mörkt läge använder '%s'.
+ta:வெளிர் பயன்முறை ‘%s’, இருள் பயன்முறை ‘%s’ பயன்படுத்துகிறது.
+th:โหมดสว่างใช้ '%s' โหมดมืดใช้ '%s'
+tl:Ginagamit ng light mode ang '%s', at ng dark mode ang '%s'.
+tr:Açık mod '%s', koyu mod '%s' temasını kullanır.
+tw:淺色模式使用「%s」，深色模式使用「%s」。
+uk:Світлий режим використовує «%s», темний — «%s».
+uz:Yorugʻ rejim “%s”, qorongʻi rejim “%s” mavzusidan foydalanadi.
+vn:Chế độ sáng dùng '%s', chế độ tối dùng '%s'.
 :Lime
 af:Lemmetjiegroen
 am:Լայմ
@@ -75754,7 +77658,75 @@ uk:Увійти...
 uz:Tizimga kirish...
 vn:Đăng nhập...
 :Low contrast between interface text and controls. Esc cancels the preview.
+af:Lae kontras tussen koppelvlakteks en kontroles. Esc kanselleer die voorskou.
+am:Միջերեսի տեքստի և կառավարման տարրերի հակադրությունը ցածր է։ Esc-ը չեղարկում է նախադիտումը։
+ar:التباين منخفض بين نص الواجهة وعناصر التحكم. يلغي Esc المعاينة.
+az:İnterfeys mətni ilə idarəetmə elementləri arasında kontrast zəifdir. Esc önbaxışı ləğv edir.
+bg:Слаб контраст между текста на интерфейса и контролите. Esc отменя визуализацията.
+bn:ইন্টারফেসের পাঠ্য এবং নিয়ন্ত্রণের মধ্যে রঙের বৈপরীত্য কম। Esc পূর্বরূপ বাতিল করে।
+br:Contraste baixo entre o texto da interface e os controles. Esc cancela a visualização.
+bs:Slab kontrast između teksta interfejsa i kontrola. Esc prekida pregled.
+by:Нізкі кантраст паміж тэкстам інтэрфейсу і элементамі кіравання. Esc скасоўвае перадпрагляд.
+ca:Contrast baix entre el text de la interfície i els controls. Esc cancel·la la previsualització.
+ca-xv:Contrast baix entre el text de la interfície i els controls. Esc cancel·la la previsualització.
+cn:界面文字与控件的对比度较低。按 Esc 取消预览。
+co:Cuntrastu debule trà u testu di l'interfaccia è i cuntrolli. Esc annulla l'anteprima.
+cy:Cyferbyniad isel rhwng testun y rhyngwyneb a'r rheolyddion. Mae Esc yn canslo'r rhagolwg.
+cz:Nízký kontrast mezi textem rozhraní a ovládacími prvky. Esc zruší náhled.
 de:Wenig Kontrast zwischen Text und Bedienelementen. Esc bricht ab.
+dk:Lav kontrast mellem tekst og kontrolelementer. Esc annullerer forhåndsvisningen.
+el:Χαμηλή αντίθεση μεταξύ κειμένου διεπαφής και στοιχείων ελέγχου. Το Esc ακυρώνει την προεπισκόπηση.
+es:Contraste bajo entre el texto de la interfaz y los controles. Esc cancela la vista previa.
+et:Kasutajaliidese teksti ja juhtelementide kontrastsus on väike. Esc tühistab eelvaate.
+eu:Kontraste txikia interfazearen testuaren eta kontrolen artean. Esc teklak aurrebista bertan behera uzten du.
+fa:تضاد میان متن رابط و کنترل‌ها کم است. Esc پیش‌نمایش را لغو می‌کند.
+fi:Käyttöliittymän tekstin ja ohjainten välinen kontrasti on heikko. Esc peruuttaa esikatselun.
+fo:Lítil andsøgn millum tekst og stýrieindir. Esc ógildar forsýningina.
+fr:Contraste faible entre le texte de l’interface et les contrôles. Échap annule l’aperçu.
+fy-nl:Leech kontrast tusken tekst en betsjinningseleminten. Esc annulearret it foarbyld.
+ga:Codarsnacht íseal idir téacs an chomhéadain agus na rialtáin. Cuireann Esc an réamhamharc ar ceal.
+gl:Contraste baixo entre o texto da interface e os controis. Esc cancela a vista previa.
+he:ניגודיות נמוכה בין טקסט הממשק והפקדים. Esc מבטל את התצוגה המקדימה.
+hi:इंटरफ़ेस के पाठ और नियंत्रणों के बीच कम कंट्रास्ट है। Esc से पूर्वावलोकन रद्द करें।
+hr:Slab kontrast između teksta sučelja i kontrola. Esc prekida pregled.
+hu:Kicsi a kontraszt a felület szövege és a vezérlők között. Esc: előnézet megszakítása.
+id:Kontras antara teks antarmuka dan kontrol rendah. Esc membatalkan pratinjau.
+it:Contrasto scarso tra testo dell’interfaccia e controlli. Esc annulla l’anteprima.
+ja:文字とコントロールのコントラストが低くなっています。Esc でプレビューを取り消せます。
+jv:Kontras antarane teks antarmuka lan kontrol kurang. Esc mbatalake pratinjau.
+ka:ინტერფეისის ტექსტსა და მართვის ელემენტებს შორის დაბალი კონტრასტია. Esc აუქმებს გადახედვას.
+kr:인터페이스 텍스트와 컨트롤 사이의 대비가 낮습니다. Esc 키로 미리 보기를 취소합니다.
+ku:جیاوازیی ڕەنگی دەق و کۆنترۆڵەکان کەمە. Esc پێشبینین هەڵدەوەشێنێتەوە.
+lt:Mažas kontrastas tarp sąsajos teksto ir valdiklių. Esc atšaukia peržiūrą.
+lv:Zems kontrasts starp saskarnes tekstu un vadīklām. Esc atceļ priekšskatījumu.
+mk:Слаб контраст помеѓу текстот на интерфејсот и контролите. Esc го откажува прегледот.
+ml:ഇന്റർഫേസ് എഴുത്തും നിയന്ത്രണങ്ങളും തമ്മിലുള്ള ദൃശ്യവ്യത്യാസം കുറവാണ്. Esc മുന്നോട്ടുനോട്ടം റദ്ദാക്കും.
+mm:မျက်နှာပြင်စာသားနှင့် ထိန်းချုပ်အစိတ်အပိုင်းများကြား အရောင်ကွာခြားမှု နည်းသည်။ Esc ဖြင့် အစမ်းကြည့်ခြင်းကို ပယ်ဖျက်နိုင်သည်။
+my:Kontras antara teks antara muka dengan kawalan rendah. Esc membatalkan pratonton.
+ne:इन्टरफेसको पाठ र नियन्त्रणबीच कम कन्ट्रास्ट छ। Esc ले पूर्वावलोकन रद्द गर्छ।
+nl:Weinig contrast tussen interfacetekst en bedieningselementen. Esc annuleert het voorbeeld.
+nn:Låg kontrast mellom tekst og kontrollelement. Esc avbryt førehandsvisinga.
+no:Lav kontrast mellom tekst og kontrollelementer. Esc avbryter forhåndsvisningen.
+pa:ਇੰਟਰਫੇਸ ਦੀ ਲਿਖਤ ਅਤੇ ਕੰਟਰੋਲਾਂ ਵਿਚਕਾਰ ਘੱਟ ਕੰਟਰਾਸਟ ਹੈ। Esc ਨਾਲ ਝਲਕ ਰੱਦ ਕਰੋ।
+pl:Niski kontrast tekstu interfejsu i elementów sterujących. Esc anuluje podgląd.
+pt:Contraste reduzido entre o texto da interface e os controlos. Esc cancela a pré-visualização.
+ro:Contrast redus între textul interfeței și controale. Esc anulează previzualizarea.
+ru:Низкая контрастность текста и элементов управления. Esc отменяет предпросмотр.
+si:අතුරුමුහුණත් පෙළ හා පාලක අතර අඩු වර්ණ වෙනසක් ඇත. Esc පෙරදසුන අවලංගු කරයි.
+sk:Nízky kontrast medzi textom rozhrania a ovládacími prvkami. Esc zruší náhľad.
+sl:Nizek kontrast med besedilom vmesnika in kontrolniki. Esc prekliče predogled.
+sp-rs:Slab kontrast između teksta interfejsa i kontrola. Esc prekida pregled.
+sq:Kontrast i ulët midis tekstit të ndërfaqes dhe kontrolleve. Esc anulon pamjen paraprake.
+sr-rs:Слаб контраст између текста интерфејса и контрола. Esc прекида преглед.
+sv:Låg kontrast mellan gränssnittstext och kontroller. Esc avbryter förhandsvisningen.
+ta:இடைமுக உரைக்கும் கட்டுப்பாடுகளுக்கும் இடையே குறைந்த நிற வேறுபாடு. Esc முன்னோட்டத்தை ரத்து செய்யும்.
+th:ความเปรียบต่างระหว่างข้อความกับตัวควบคุมต่ำ กด Esc เพื่อยกเลิกการแสดงตัวอย่าง
+tl:Mababa ang contrast ng teksto ng interface at mga control. Kinakansela ng Esc ang preview.
+tr:Arayüz metniyle denetimler arasındaki kontrast düşük. Esc önizlemeyi iptal eder.
+tw:介面文字與控制項的對比度較低。按 Esc 取消預覽。
+uk:Низький контраст тексту інтерфейсу та елементів керування. Esc скасовує попередній перегляд.
+uz:Interfeys matni va boshqaruv elementlari orasidagi kontrast past. Esc oldindan koʻrishni bekor qiladi.
+vn:Độ tương phản giữa văn bản giao diện và các điều khiển thấp. Nhấn Esc để hủy xem trước.
 :MB
 af:MB
 am:ՄԲ
@@ -77109,7 +79081,75 @@ uk:Збіг цілого слова
 uz:Butun so'zni moslashtirish
 vn:Khớp toàn bộ từ
 :Match the system light or dark mode
+af:Volg die stelsel se lig- of donkermodus
+am:Հետևել համակարգի բաց կամ մուգ ռեժիմին
+ar:اتباع وضع النظام الفاتح أو الداكن
+az:Sistemin açıq və ya tünd rejimini izlə
+bg:Следване на светлия или тъмния режим на системата
+bn:সিস্টেমের হালকা বা গাঢ় মোড অনুসরণ
+br:Seguir o modo claro ou escuro do sistema
+bs:Prati svijetli ili tamni režim sistema
+by:Прытрымлівацца светлага або цёмнага рэжыму сістэмы
+ca:Segueix el mode clar o fosc del sistema
+ca-xv:Segueix el mode clar o fosc del sistema
+cn:跟随系统的浅色或深色模式
+co:Seguità u modu chjaru o scuru di u sistema
+cy:Dilyn modd golau neu dywyll y system
+cz:Řídit se světlým nebo tmavým režimem systému
 de:Hell oder dunkel wie das System
+dk:Følg systemets lyse eller mørke tilstand
+el:Ακολουθήστε τη φωτεινή ή σκοτεινή λειτουργία του συστήματος
+es:Seguir el modo claro u oscuro del sistema
+et:Järgi süsteemi heledat või tumedat režiimi
+eu:Jarraitu sistemaren modu argia edo iluna
+fa:پیروی از حالت روشن یا تیرهٔ سیستم
+fi:Noudata järjestelmän vaaleaa tai tummaa tilaa
+fo:Fylg ljósu ella myrku støðuni í skipanini
+fr:Suivre le mode clair ou sombre du système
+fy-nl:Folgje de ljochte of donkere systeemmodus
+ga:Lean mód geal nó dorcha an chórais
+gl:Seguir o modo claro ou escuro do sistema
+he:התאמה למצב הבהיר או הכהה של המערכת
+hi:सिस्टम के हल्के या गहरे मोड का अनुसरण करें
+hr:Prati svijetli ili tamni način sustava
+hu:A rendszer világos vagy sötét módjának követése
+id:Ikuti mode terang atau gelap sistem
+it:Segui la modalità chiara o scura del sistema
+ja:システムのライト／ダークモードに従う
+jv:Tindakake mode padhang utawa peteng sistem
+ka:სისტემის ღია ან მუქი რეჟიმის მიხედვით
+kr:시스템의 밝은 모드 또는 어두운 모드 따르기
+ku:شوێنکەوتنی دۆخی ڕووناک یان تاریکی سیستەم
+lt:Vadovautis šviesiąja arba tamsiąja sistemos veiksena
+lv:Sekot sistēmas gaišajam vai tumšajam režīmam
+mk:Следи го светлиот или темниот режим на системот
+ml:സിസ്റ്റത്തിന്റെ പ്രകാശമോ ഇരുണ്ടതോ ആയ മോഡ് പിന്തുടരുക
+mm:စနစ်၏ အလင်း သို့မဟုတ် အမှောင်မုဒ်အတိုင်း
+my:Ikut mod cerah atau gelap sistem
+ne:प्रणालीको उज्यालो वा गाढा मोड अनुसरण गर्नुहोस्
+nl:Lichte of donkere systeemmodus volgen
+nn:Følg lys eller mørk modus i systemet
+no:Følg systemets lyse eller mørke modus
+pa:ਸਿਸਟਮ ਦੇ ਹਲਕੇ ਜਾਂ ਗੂੜ੍ਹੇ ਮੋਡ ਦੀ ਪਾਲਣਾ ਕਰੋ
+pl:Użyj jasnego lub ciemnego trybu systemu
+pt:Seguir o modo claro ou escuro do sistema
+ro:Urmează modul luminos sau întunecat al sistemului
+ru:Следовать светлому или тёмному режиму системы
+si:පද්ධතියේ ආලෝක හෝ අඳුරු ප්‍රකාරයට අනුගත වන්න
+sk:Sledovať svetlý alebo tmavý režim systému
+sl:Sledi svetlemu ali temnemu načinu sistema
+sp-rs:Prati svetli ili tamni režim sistema
+sq:Ndiq modalitetin e çelët ose të errët të sistemit
+sr-rs:Прати светли или тамни режим система
+sv:Följ systemets ljusa eller mörka läge
+ta:கணினியின் வெளிர் அல்லது இருள் பயன்முறையைப் பின்பற்று
+th:ใช้โหมดสว่างหรือมืดตามระบบ
+tl:Sundin ang light o dark mode ng system
+tr:Sistemin açık veya koyu modunu izle
+tw:跟隨系統的淺色或深色模式
+uk:Відповідно до світлого або темного режиму системи
+uz:Tizimning yorugʻ yoki qorongʻi rejimiga moslashish
+vn:Theo chế độ sáng hoặc tối của hệ thống
 :Max Aperture:
 af:Maks. opening:
 am:Դիաֆրագմայի առավելագույն բացվածքը՝
@@ -79593,7 +81633,75 @@ uk:Відео
 uz:Video
 vn:Phim
 :My theme
+af:My tema
+am:Իմ թեման
+ar:سمتي
+az:Mənim mövzum
+bg:Моята тема
+bn:আমার থিম
+br:Meu tema
+bs:Moja tema
+by:Мая тэма
+ca:El meu tema
+ca-xv:El meu tema
+cn:我的主题
+co:U mo tema
+cy:Fy thema
+cz:Můj motiv
 de:Mein Design
+dk:Mit tema
+el:Το θέμα μου
+es:Mi tema
+et:Minu teema
+eu:Nire gaia
+fa:پوستهٔ من
+fi:Oma teema
+fo:Mítt tema
+fr:Mon thème
+fy-nl:Myn tema
+ga:Mo théama
+gl:O meu tema
+he:ערכת הנושא שלי
+hi:मेरी थीम
+hr:Moja tema
+hu:Saját téma
+id:Tema saya
+it:Il mio tema
+ja:マイテーマ
+jv:Temaku
+ka:ჩემი თემა
+kr:내 테마
+ku:ڕووکاری من
+lt:Mano tema
+lv:Mans motīvs
+mk:Мојата тема
+ml:എന്റെ തീം
+mm:ကျွန်ုပ်၏ အပြင်အဆင်
+my:Tema saya
+ne:मेरो थिम
+nl:Mijn thema
+nn:Temaet mitt
+no:Mitt tema
+pa:ਮੇਰੀ ਥੀਮ
+pl:Mój motyw
+pt:O meu tema
+ro:Tema mea
+ru:Моя тема
+si:මගේ තේමාව
+sk:Môj motív
+sl:Moja tema
+sp-rs:Moja tema
+sq:Tema ime
+sr-rs:Моја тема
+sv:Mitt tema
+ta:எனது தீம்
+th:ธีมของฉัน
+tl:Aking tema
+tr:Temam
+tw:我的主題
+uk:Моя тема
+uz:Mening mavzum
+vn:Chủ đề của tôi
 :Name
 af:Naam
 am:Անուն
@@ -80962,7 +83070,75 @@ uk:Новий підпис на сторінці %d
 uz:%d sahifada yangi imzo
 vn:Chữ ký mới trên trang %d
 :New theme
+af:Nuwe tema
+am:Նոր թեմա
+ar:سمة جديدة
+az:Yeni mövzu
+bg:Нова тема
+bn:নতুন থিম
+br:Novo tema
+bs:Nova tema
+by:Новая тэма
+ca:Tema nou
+ca-xv:Tema nou
+cn:新建主题
+co:Tema novu
+cy:Thema newydd
+cz:Nový motiv
 de:Neues Design
+dk:Nyt tema
+el:Νέο θέμα
+es:Nuevo tema
+et:Uus teema
+eu:Gai berria
+fa:پوستهٔ جدید
+fi:Uusi teema
+fo:Nýtt tema
+fr:Nouveau thème
+fy-nl:Nij tema
+ga:Téama nua
+gl:Novo tema
+he:ערכת נושא חדשה
+hi:नई थीम
+hr:Nova tema
+hu:Új téma
+id:Tema baru
+it:Nuovo tema
+ja:新しいテーマ
+jv:Tema anyar
+ka:ახალი თემა
+kr:새 테마
+ku:ڕووکاری نوێ
+lt:Nauja tema
+lv:Jauns motīvs
+mk:Нова тема
+ml:പുതിയ തീം
+mm:အပြင်အဆင်အသစ်
+my:Tema baharu
+ne:नयाँ थिम
+nl:Nieuw thema
+nn:Nytt tema
+no:Nytt tema
+pa:ਨਵੀਂ ਥੀਮ
+pl:Nowy motyw
+pt:Novo tema
+ro:Temă nouă
+ru:Новая тема
+si:නව තේමාව
+sk:Nový motív
+sl:Nova tema
+sp-rs:Nova tema
+sq:Temë e re
+sr-rs:Нова тема
+sv:Nytt tema
+ta:புதிய தீம்
+th:ธีมใหม่
+tl:Bagong tema
+tr:Yeni tema
+tw:新增主題
+uk:Нова тема
+uz:Yangi mavzu
+vn:Chủ đề mới
 :New version available
 af:Nuwe weergawe beskikbaar
 am:Մատչելի է նոր տարբերակ
@@ -81037,7 +83213,75 @@ uk:Доступна нова версія
 uz:Yangi versiya mavjud
 vn:Phiên bản mới sẵn sàng
 :New...
+af:Nuut...
+am:Նոր...
+ar:جديد...
+az:Yeni...
+bg:Нова...
+bn:নতুন...
+br:Novo...
+bs:Novo...
+by:Стварыць...
+ca:Nou...
+ca-xv:Nou...
+cn:新建...
+co:Novu...
+cy:Newydd...
+cz:Nový...
 de:Neu...
+dk:Nyt...
+el:Νέο...
+es:Nuevo...
+et:Uus...
+eu:Berria...
+fa:جدید...
+fi:Uusi...
+fo:Nýtt...
+fr:Nouveau...
+fy-nl:Nij...
+ga:Nua...
+gl:Novo...
+he:חדש...
+hi:नई...
+hr:Novo...
+hu:Új...
+id:Baru...
+it:Nuovo...
+ja:新規...
+jv:Anyar...
+ka:ახალი...
+kr:새로 만들기...
+ku:نوێ...
+lt:Nauja...
+lv:Jauns...
+mk:Нова...
+ml:പുതിയത്...
+mm:အသစ်...
+my:Baharu...
+ne:नयाँ...
+nl:Nieuw...
+nn:Nytt...
+no:Nytt...
+pa:ਨਵੀਂ...
+pl:Nowy...
+pt:Novo...
+ro:Nouă...
+ru:Создать...
+si:නව...
+sk:Nový...
+sl:Novo...
+sp-rs:Novo...
+sq:E re...
+sr-rs:Ново...
+sv:Nytt...
+ta:புதியது...
+th:ใหม่...
+tl:Bago...
+tr:Yeni...
+tw:新增...
+uk:Створити...
+uz:Yangi...
+vn:Mới...
 :Next &Chapter
 af:&Volgende Hoofstuk
 am:Հաջորդ գլուխ (&C)
@@ -83364,9 +85608,145 @@ uk:Нічого скасовувати
 uz:Bekor qilinadigan narsa yo'q
 vn:Không có gì để hoàn tác
 :Notification background
+af:Kennisgewingagtergrond
+am:Ծանուցումների ֆոն
+ar:خلفية الإشعارات
+az:Bildiriş fonu
+bg:Фон на известията
+bn:বিজ্ঞপ্তির পটভূমি
+br:Fundo das notificações
+bs:Pozadina obavijesti
+by:Фон апавяшчэнняў
+ca:Fons de notificacions
+ca-xv:Fons de notificacions
+cn:通知背景
+co:Fondu di e nutificazione
+cy:Cefndir hysbysiadau
+cz:Pozadí oznámení
 de:Hinweishintergrund
+dk:Meddelelsesbaggrund
+el:Φόντο ειδοποιήσεων
+es:Fondo de las notificaciones
+et:Teavituste taust
+eu:Jakinarazpenen atzeko planoa
+fa:پس‌زمینهٔ اعلان‌ها
+fi:Ilmoitusten tausta
+fo:Bakgrund hjá fráboðanum
+fr:Arrière-plan des notifications
+fy-nl:Eftergrûn fan meldingen
+ga:Cúlra na bhfógraí
+gl:Fondo das notificacións
+he:רקע ההתראות
+hi:सूचना की पृष्ठभूमि
+hr:Pozadina obavijesti
+hu:Értesítések háttere
+id:Latar belakang notifikasi
+it:Sfondo delle notifiche
+ja:通知の背景
+jv:Latar mburi kabar
+ka:შეტყობინებების ფონი
+kr:알림 배경
+ku:پاشبنەمای ئاگادارکردنەوەکان
+lt:Pranešimų fonas
+lv:Paziņojumu fons
+mk:Заднина на известувањата
+ml:അറിയിപ്പുകളുടെ പശ്ചാത്തലം
+mm:အသိပေးချက်နောက်ခံ
+my:Latar belakang pemberitahuan
+ne:सूचनाको पृष्ठभूमि
+nl:Achtergrond van meldingen
+nn:Varselbakgrunn
+no:Varselbakgrunn
+pa:ਨੋਟੀਫਿਕੇਸ਼ਨਾਂ ਦਾ ਪਿਛੋਕੜ
+pl:Tło powiadomień
+pt:Fundo das notificações
+ro:Fundalul notificărilor
+ru:Фон уведомлений
+si:දැනුම්දීම් පසුබිම
+sk:Pozadie upozornení
+sl:Ozadje obvestil
+sp-rs:Pozadina obaveštenja
+sq:Sfondi i njoftimeve
+sr-rs:Позадина обавештења
+sv:Aviseringsbakgrund
+ta:அறிவிப்புப் பின்னணி
+th:พื้นหลังการแจ้งเตือน
+tl:Background ng mga abiso
+tr:Bildirim arka planı
+tw:通知背景
+uk:Тло сповіщень
+uz:Bildirishnomalar foni
+vn:Nền thông báo
 :Notification highlight
+af:Kennisgewingbeklemtoning
+am:Ծանուցումների ընդգծում
+ar:تمييز الإشعارات
+az:Bildiriş vurğusu
+bg:Открояване на известията
+bn:বিজ্ঞপ্তি হাইলাইট
+br:Destaque de notificações
+bs:Isticanje obavijesti
+by:Вылучэнне апавяшчэнняў
+ca:Ressaltat de notificacions
+ca-xv:Ressaltat de notificacions
+cn:通知高亮
+co:Messu in risaltu di e nutificazione
+cy:Amlygu hysbysiadau
+cz:Zvýraznění oznámení
 de:Hervorgehobener Hinweis
+dk:Meddelelsesfremhævelse
+el:Επισήμανση ειδοποιήσεων
+es:Resaltado de notificaciones
+et:Teavituste esiletõst
+eu:Jakinarazpenen nabarmentzea
+fa:برجسته‌سازی اعلان‌ها
+fi:Ilmoitusten korostus
+fo:Framheving av fráboðanum
+fr:Mise en évidence des notifications
+fy-nl:Markearring fan meldingen
+ga:Aibhsiú fógraí
+gl:Resaltado das notificacións
+he:הדגשת התראות
+hi:सूचना हाइलाइट
+hr:Isticanje obavijesti
+hu:Értesítések kiemelése
+id:Sorotan notifikasi
+it:Evidenziazione delle notifiche
+ja:通知の強調表示
+jv:Sorotan kabar
+ka:შეტყობინებების გამოკვეთა
+kr:알림 강조
+ku:دیاریکردنی ئاگادارکردنەوەکان
+lt:Pranešimų paryškinimas
+lv:Paziņojumu izcēlums
+mk:Истакнување известувања
+ml:അറിയിപ്പ് എടുത്തുകാണിക്കൽ
+mm:အသိပေးချက် အထူးဖော်ပြခြင်း
+my:Serlahan pemberitahuan
+ne:सूचना हाइलाइट
+nl:Markering van meldingen
+nn:Varselframheving
+no:Varselfremheving
+pa:ਨੋਟੀਫਿਕੇਸ਼ਨ ਉਭਾਰ
+pl:Wyróżnienie powiadomień
+pt:Realce das notificações
+ro:Evidențierea notificărilor
+ru:Выделение уведомлений
+si:දැනුම්දීම් උද්දීපනය
+sk:Zvýraznenie upozornení
+sl:Poudarek obvestil
+sp-rs:Isticanje obaveštenja
+sq:Theksimi i njoftimeve
+sr-rs:Истицање обавештења
+sv:Aviseringsmarkering
+ta:அறிவிப்பு தனிப்படுத்தல்
+th:การเน้นการแจ้งเตือน
+tl:Highlight ng mga abiso
+tr:Bildirim vurgusu
+tw:醒目提示通知
+uk:Виділення сповіщень
+uz:Bildirishnomalarni ajratish
+vn:Làm nổi bật thông báo
 :Number of Images:
 af:Aantal Beelde:
 am:Պատկերների քանակը՝
@@ -88727,7 +91107,75 @@ uk:Орієнтація:
 uz:Yo'nalish:
 vn:Hướng:
 :Original colors
+af:Oorspronklike kleure
+am:Բնօրինակ գույներ
+ar:الألوان الأصلية
+az:Orijinal rənglər
+bg:Оригинални цветове
+bn:মূল রং
+br:Cores originais
+bs:Izvorne boje
+by:Першапачатковыя колеры
+ca:Colors originals
+ca-xv:Colors originals
+cn:原始颜色
+co:Culori uriginali
+cy:Lliwiau gwreiddiol
+cz:Původní barvy
 de:Originalfarben
+dk:Oprindelige farver
+el:Αρχικά χρώματα
+es:Colores originales
+et:Algsed värvid
+eu:Jatorrizko koloreak
+fa:رنگ‌های اصلی
+fi:Alkuperäiset värit
+fo:Upprunaligir litir
+fr:Couleurs d’origine
+fy-nl:Oarspronklike kleuren
+ga:Dathanna bunaidh
+gl:Cores orixinais
+he:צבעים מקוריים
+hi:मूल रंग
+hr:Izvorne boje
+hu:Eredeti színek
+id:Warna asli
+it:Colori originali
+ja:元の色
+jv:Werna asli
+ka:თავდაპირველი ფერები
+kr:원래 색상
+ku:ڕەنگە ڕەسەنەکان
+lt:Originalios spalvos
+lv:Sākotnējās krāsas
+mk:Изворни бои
+ml:യഥാർത്ഥ നിറങ്ങൾ
+mm:မူလအရောင်များ
+my:Warna asal
+ne:मूल रङहरू
+nl:Oorspronkelijke kleuren
+nn:Opphavlege fargar
+no:Opprinnelige farger
+pa:ਮੂਲ ਰੰਗ
+pl:Oryginalne kolory
+pt:Cores originais
+ro:Culori originale
+ru:Исходные цвета
+si:මුල් වර්ණ
+sk:Pôvodné farby
+sl:Izvirne barve
+sp-rs:Izvorne boje
+sq:Ngjyrat origjinale
+sr-rs:Изворне боје
+sv:Ursprungliga färger
+ta:அசல் நிறங்கள்
+th:สีเดิม
+tl:Mga orihinal na kulay
+tr:Özgün renkler
+tw:原始色彩
+uk:Початкові кольори
+uz:Asl ranglar
+vn:Màu gốc
 :Other Font (Embedded)...
 af:Ander Font (Ingebed)...
 am:Այլ տառատեսակ (ներկառուցված)...
@@ -91667,7 +94115,75 @@ uk:Призупинено \xC2\xB7 %s \xC2\xB7 сторінка %d з %d \xC2\xB
 uz:To‘xtatilgan \xC2\xB7 %s \xC2\xB7 sahifa %d/%d \xC2\xB7 %s
 vn:Tạm dừng \xC2\xB7 %s \xC2\xB7 trang %d / %d \xC2\xB7 %s
 :Pick color...
+af:Kies kleur...
+am:Ընտրել գույնը...
+ar:اختيار لون...
+az:Rəng seç...
+bg:Избиране на цвят...
+bn:রং বেছে নিন...
+br:Escolher cor...
+bs:Izaberi boju...
+by:Выбраць колер...
+ca:Tria un color...
+ca-xv:Tria un color...
+cn:选择颜色...
+co:Sceglie un culore...
+cy:Dewis lliw...
+cz:Vybrat barvu...
 de:Farbe wählen...
+dk:Vælg farve...
+el:Επιλογή χρώματος...
+es:Elegir color...
+et:Vali värv...
+eu:Aukeratu kolorea...
+fa:انتخاب رنگ...
+fi:Valitse väri...
+fo:Vel lit...
+fr:Choisir une couleur...
+fy-nl:Kies kleur...
+ga:Roghnaigh dath...
+gl:Escoller cor...
+he:בחירת צבע...
+hi:रंग चुनें...
+hr:Odaberi boju...
+hu:Szín kiválasztása...
+id:Pilih warna...
+it:Scegli colore...
+ja:色を選択...
+jv:Pilih werna...
+ka:ფერის არჩევა...
+kr:색상 선택...
+ku:هەڵبژاردنی ڕەنگ...
+lt:Pasirinkti spalvą...
+lv:Izvēlēties krāsu...
+mk:Избери боја...
+ml:നിറം തിരഞ്ഞെടുക്കുക...
+mm:အရောင်ရွေးရန်...
+my:Pilih warna...
+ne:रङ छान्नुहोस्...
+nl:Kleur kiezen...
+nn:Vel farge...
+no:Velg farge...
+pa:ਰੰਗ ਚੁਣੋ...
+pl:Wybierz kolor...
+pt:Escolher cor...
+ro:Alege culoarea...
+ru:Выбрать цвет...
+si:වර්ණය තෝරන්න...
+sk:Vybrať farbu...
+sl:Izberi barvo...
+sp-rs:Izaberi boju...
+sq:Zgjidh ngjyrën...
+sr-rs:Изабери боју...
+sv:Välj färg...
+ta:நிறத்தைத் தேர்ந்தெடு...
+th:เลือกสี...
+tl:Pumili ng kulay...
+tr:Renk seç...
+tw:選擇色彩...
+uk:Вибрати колір...
+uz:Rang tanlash...
+vn:Chọn màu...
 :Pictures
 af:Prente
 am:Պատկերներ
@@ -94651,7 +97167,75 @@ uk:Натисніть комбінацію клавіш:
 uz:Klavishlar kombinatsiyasini bosing:
 vn:Nhấn tổ hợp phím:
 :Preview
+af:Voorskou
+am:Նախադիտում
+ar:معاينة
+az:Önbaxış
+bg:Визуализация
+bn:পূর্বরূপ
+br:Visualização
+bs:Pregled
+by:Перадпрагляд
+ca:Previsualització
+ca-xv:Previsualització
+cn:预览
+co:Anteprima
+cy:Rhagolwg
+cz:Náhled
 de:Vorschau
+dk:Forhåndsvisning
+el:Προεπισκόπηση
+es:Vista previa
+et:Eelvaade
+eu:Aurrebista
+fa:پیش‌نمایش
+fi:Esikatselu
+fo:Forsýning
+fr:Aperçu
+fy-nl:Foarbyld
+ga:Réamhamharc
+gl:Vista previa
+he:תצוגה מקדימה
+hi:पूर्वावलोकन
+hr:Pregled
+hu:Előnézet
+id:Pratinjau
+it:Anteprima
+ja:プレビュー
+jv:Pratinjau
+ka:გადახედვა
+kr:미리 보기
+ku:پێشبینین
+lt:Peržiūra
+lv:Priekšskatījums
+mk:Преглед
+ml:മുന്നോട്ടുനോട്ടം
+mm:အစမ်းကြည့်ရန်
+my:Pratonton
+ne:पूर्वावलोकन
+nl:Voorbeeld
+nn:Førehandsvising
+no:Forhåndsvisning
+pa:ਝਲਕ
+pl:Podgląd
+pt:Pré-visualização
+ro:Previzualizare
+ru:Предпросмотр
+si:පෙරදසුන
+sk:Náhľad
+sl:Predogled
+sp-rs:Pregled
+sq:Pamje paraprake
+sr-rs:Преглед
+sv:Förhandsvisning
+ta:முன்னோட்டம்
+th:แสดงตัวอย่าง
+tl:Preview
+tr:Önizleme
+tw:預覽
+uk:Попередній перегляд
+uz:Oldindan koʻrish
+vn:Xem trước
 :Preview Crops
 af:Voorskou-uitsnitte
 am:Նախադիտել եզրահատումները
@@ -94726,9 +97310,145 @@ uk:Попередній перегляд обрізання
 uz:Qirqishlarni ko'rib chiqish
 vn:Xem trước vùng cắt
 :Preview background
+af:Voorskouagtergrond
+am:Նախադիտման ֆոն
+ar:خلفية المعاينة
+az:Önbaxış fonu
+bg:Фон на визуализацията
+bn:পূর্বরূপের পটভূমি
+br:Fundo da visualização
+bs:Pozadina pregleda
+by:Фон перадпрагляду
+ca:Fons de la previsualització
+ca-xv:Fons de la previsualització
+cn:预览背景
+co:Fondu di l'anteprima
+cy:Cefndir rhagolwg
+cz:Pozadí náhledu
 de:Vorschauhintergrund
+dk:Forhåndsvisningens baggrund
+el:Φόντο προεπισκόπησης
+es:Fondo de la vista previa
+et:Eelvaate taust
+eu:Aurrebistaren atzeko planoa
+fa:پس‌زمینهٔ پیش‌نمایش
+fi:Esikatselun tausta
+fo:Bakgrund hjá forsýning
+fr:Arrière-plan de l’aperçu
+fy-nl:Foarbyldeftergrûn
+ga:Cúlra an réamhamhairc
+gl:Fondo da vista previa
+he:רקע התצוגה המקדימה
+hi:पूर्वावलोकन की पृष्ठभूमि
+hr:Pozadina pregleda
+hu:Előnézet háttere
+id:Latar belakang pratinjau
+it:Sfondo dell’anteprima
+ja:プレビューの背景
+jv:Latar mburi pratinjau
+ka:გადახედვის ფონი
+kr:미리 보기 배경
+ku:پاشبنەمای پێشبینین
+lt:Peržiūros fonas
+lv:Priekšskatījuma fons
+mk:Заднина на прегледот
+ml:മുന്നോട്ടുനോട്ടത്തിന്റെ പശ്ചാത്തലം
+mm:အစမ်းကြည့် နောက်ခံ
+my:Latar belakang pratonton
+ne:पूर्वावलोकनको पृष्ठभूमि
+nl:Voorbeeldachtergrond
+nn:Bakgrunn for førehandsvisinga
+no:Forhåndsvisningens bakgrunn
+pa:ਝਲਕ ਦਾ ਪਿਛੋਕੜ
+pl:Tło podglądu
+pt:Fundo da pré-visualização
+ro:Fundalul previzualizării
+ru:Фон предпросмотра
+si:පෙරදසුන පසුබිම
+sk:Pozadie náhľadu
+sl:Ozadje predogleda
+sp-rs:Pozadina pregleda
+sq:Sfondi i pamjes paraprake
+sr-rs:Позадина прегледа
+sv:Förhandsvisningens bakgrund
+ta:முன்னோட்டப் பின்னணி
+th:พื้นหลังการแสดงตัวอย่าง
+tl:Background ng preview
+tr:Önizleme arka planı
+tw:預覽背景
+uk:Тло попереднього перегляду
+uz:Oldindan koʻrish foni
+vn:Nền xem trước
 :Preview border
+af:Voorskourand
+am:Նախադիտման եզրագիծ
+ar:حد المعاينة
+az:Önbaxış haşiyəsi
+bg:Рамка на визуализацията
+bn:পূর্বরূপের সীমানা
+br:Borda da visualização
+bs:Ivica pregleda
+by:Мяжа перадпрагляду
+ca:Vora de la previsualització
+ca-xv:Vora de la previsualització
+cn:预览边框
+co:Bordu di l'anteprima
+cy:Border rhagolwg
+cz:Ohraničení náhledu
 de:Vorschaurahmen
+dk:Forhåndsvisningens kant
+el:Περίγραμμα προεπισκόπησης
+es:Borde de la vista previa
+et:Eelvaate ääris
+eu:Aurrebistaren ertza
+fa:حاشیهٔ پیش‌نمایش
+fi:Esikatselun reunus
+fo:Kantur hjá forsýning
+fr:Bordure de l’aperçu
+fy-nl:Foarbyldrâne
+ga:Imlíne an réamhamhairc
+gl:Bordo da vista previa
+he:מסגרת התצוגה המקדימה
+hi:पूर्वावलोकन का बॉर्डर
+hr:Obrub pregleda
+hu:Előnézet kerete
+id:Batas pratinjau
+it:Bordo dell’anteprima
+ja:プレビューの枠線
+jv:Wates pratinjau
+ka:გადახედვის საზღვარი
+kr:미리 보기 테두리
+ku:چوارچێوەی پێشبینین
+lt:Peržiūros rėmelis
+lv:Priekšskatījuma apmale
+mk:Раб на прегледот
+ml:മുന്നോട്ടുനോട്ടത്തിന്റെ അതിര്
+mm:အစမ်းကြည့် ဘောင်
+my:Sempadan pratonton
+ne:पूर्वावलोकनको किनारा
+nl:Voorbeeldrand
+nn:Kant for førehandsvisinga
+no:Forhåndsvisningens kant
+pa:ਝਲਕ ਦੀ ਹੱਦ
+pl:Obramowanie podglądu
+pt:Contorno da pré-visualização
+ro:Marginea previzualizării
+ru:Граница предпросмотра
+si:පෙරදසුන මායිම
+sk:Orámovanie náhľadu
+sl:Obroba predogleda
+sp-rs:Ivica pregleda
+sq:Kufiri i pamjes paraprake
+sr-rs:Ивица прегледа
+sv:Förhandsvisningens kant
+ta:முன்னோட்ட விளிம்பு
+th:เส้นขอบการแสดงตัวอย่าง
+tl:Hangganan ng preview
+tr:Önizleme kenarlığı
+tw:預覽邊框
+uk:Межа попереднього перегляду
+uz:Oldindan koʻrish chegarasi
+vn:Viền xem trước
 :Previous C&hapter
 af:Vorige &Hoofstuk
 am:Նախորդ գլուխ (&H)
@@ -99095,7 +101815,75 @@ uk:Розпізнавання тексту...
 uz:Matn aniqlanmoqda...
 vn:Đang nhận dạng văn bản...
 :Recolor images too
+af:Verkleur ook beelde
+am:Փոխել նաև պատկերների գույները
+ar:تغيير ألوان الصور أيضًا
+az:Şəkilləri də yenidən rənglə
+bg:Преоцветяване и на изображенията
+bn:ছবির রংও পরিবর্তন করুন
+br:Recolorir também as imagens
+bs:Promijeni i boje slika
+by:Таксама змяняць колеры выяў
+ca:Canvia també els colors de les imatges
+ca-xv:Canvia també els colors de les imatges
+cn:同时重新着色图像
+co:Riculurisce ancu l'imaghjini
+cy:Ail-liwio delweddau hefyd
+cz:Přebarvit také obrázky
 de:Auch Bilder einfärben
+dk:Omfarv også billeder
+el:Αλλαγή χρωμάτων και στις εικόνες
+es:Cambiar también el color de las imágenes
+et:Värvi ümber ka pildid
+eu:Aldatu irudien koloreak ere
+fa:تغییر رنگ تصاویر نیز
+fi:Väritä myös kuvat uudelleen
+fo:Broyt eisini litir á myndum
+fr:Recolorer aussi les images
+fy-nl:Feroarje ek ôfbyldingskleuren
+ga:Athdhathaigh na híomhánna freisin
+gl:Cambiar tamén as cores das imaxes
+he:שינוי צבעי התמונות גם כן
+hi:चित्रों के रंग भी बदलें
+hr:Promijeni i boje slika
+hu:Képek átszínezése is
+id:Warnai ulang gambar juga
+it:Ricolora anche le immagini
+ja:画像の色も変更
+jv:Wernani maneh gambar uga
+ka:სურათების ფერების შეცვლაც
+kr:이미지 색상도 변경
+ku:ڕەنگی وێنەکانیش بگۆڕە
+lt:Keisti ir paveikslėlių spalvas
+lv:Pārkrāsot arī attēlus
+mk:Промени ги и боите на сликите
+ml:ചിത്രങ്ങളുടെയും നിറം മാറ്റുക
+mm:ပုံများကိုလည်း အရောင်ပြောင်းရန်
+my:Warnakan semula imej juga
+ne:तस्बिरका रङ पनि बदल्नुहोस्
+nl:Ook afbeeldingen herkleuren
+nn:Endre òg biletfargane
+no:Endre også bildefarger
+pa:ਤਸਵੀਰਾਂ ਦੇ ਰੰਗ ਵੀ ਬਦਲੋ
+pl:Zmień też kolory obrazów
+pt:Recolorir também as imagens
+ro:Recolorează și imaginile
+ru:Также перекрашивать изображения
+si:රූපවල වර්ණ ද වෙනස් කරන්න
+sk:Prefarbiť aj obrázky
+sl:Prebarvaj tudi slike
+sp-rs:Promeni i boje slika
+sq:Ringjyros edhe figurat
+sr-rs:Промени и боје слика
+sv:Ändra även bildfärger
+ta:படங்களின் நிறங்களையும் மாற்று
+th:เปลี่ยนสีรูปภาพด้วย
+tl:Baguhin din ang kulay ng mga larawan
+tr:Görüntüleri de yeniden renklendir
+tw:同時重新著色圖片
+uk:Також змінювати кольори зображень
+uz:Rasmlarni ham qayta ranglash
+vn:Đổi cả màu hình ảnh
 :Recorded narration
 af:Opgeneemde vertelling
 am:Ձայնագրված պատմում
@@ -101481,9 +104269,145 @@ uk:Перейменувати закладку
 uz:Xatcho'p nomini o'zgartirish
 vn:Đổi tên dấu trang
 :Rename theme
+af:Hernoem tema
+am:Վերանվանել թեման
+ar:إعادة تسمية السمة
+az:Mövzunun adını dəyiş
+bg:Преименуване на тема
+bn:থিমের নাম পরিবর্তন
+br:Renomear tema
+bs:Preimenuj temu
+by:Перайменаваць тэму
+ca:Canvia el nom del tema
+ca-xv:Canvia el nom del tema
+cn:重命名主题
+co:Rinumà u tema
+cy:Ailenwi thema
+cz:Přejmenovat motiv
 de:Design umbenennen
+dk:Omdøb tema
+el:Μετονομασία θέματος
+es:Cambiar el nombre del tema
+et:Nimeta teema ümber
+eu:Aldatu gaiaren izena
+fa:تغییر نام پوسته
+fi:Nimeä teema uudelleen
+fo:Broyt navn á tema
+fr:Renommer le thème
+fy-nl:Tema omneame
+ga:Athainmnigh téama
+gl:Renomear tema
+he:שינוי שם ערכת נושא
+hi:थीम का नाम बदलें
+hr:Preimenuj temu
+hu:Téma átnevezése
+id:Ganti nama tema
+it:Rinomina tema
+ja:テーマ名を変更
+jv:Ganti jeneng tema
+ka:თემის სახელის შეცვლა
+kr:테마 이름 바꾸기
+ku:گۆڕینی ناوی ڕووکار
+lt:Pervadinti temą
+lv:Pārdēvēt motīvu
+mk:Преименувај тема
+ml:തീമിന്റെ പേരുമാറ്റുക
+mm:အပြင်အဆင်အမည်ပြောင်းရန်
+my:Namakan semula tema
+ne:थिमको नाम फेर्नुहोस्
+nl:Thema hernoemen
+nn:Gje tema nytt namn
+no:Gi tema nytt navn
+pa:ਥੀਮ ਦਾ ਨਾਂ ਬਦਲੋ
+pl:Zmień nazwę motywu
+pt:Mudar o nome do tema
+ro:Redenumește tema
+ru:Переименовать тему
+si:තේමාව නැවත නම් කරන්න
+sk:Premenovať motív
+sl:Preimenuj temo
+sp-rs:Preimenuj temu
+sq:Riemërto temën
+sr-rs:Преименуј тему
+sv:Byt namn på tema
+ta:தீம் பெயரை மாற்று
+th:เปลี่ยนชื่อธีม
+tl:Palitan ang pangalan ng tema
+tr:Temayı yeniden adlandır
+tw:重新命名主題
+uk:Перейменувати тему
+uz:Mavzu nomini oʻzgartirish
+vn:Đổi tên chủ đề
 :Rename...
+af:Hernoem...
+am:Վերանվանել...
+ar:إعادة التسمية...
+az:Adını dəyiş...
+bg:Преименуване...
+bn:নাম পরিবর্তন...
+br:Renomear...
+bs:Preimenuj...
+by:Перайменаваць...
+ca:Canvia el nom...
+ca-xv:Canvia el nom...
+cn:重命名...
+co:Rinumà...
+cy:Ailenwi...
+cz:Přejmenovat...
 de:Umbenennen...
+dk:Omdøb...
+el:Μετονομασία...
+es:Cambiar nombre...
+et:Nimeta ümber...
+eu:Aldatu izena...
+fa:تغییر نام...
+fi:Nimeä uudelleen...
+fo:Broyt navn...
+fr:Renommer...
+fy-nl:Omneame...
+ga:Athainmnigh...
+gl:Renomear...
+he:שינוי שם...
+hi:नाम बदलें...
+hr:Preimenuj...
+hu:Átnevezés...
+id:Ganti nama...
+it:Rinomina...
+ja:名前を変更...
+jv:Ganti jeneng...
+ka:სახელის შეცვლა...
+kr:이름 바꾸기...
+ku:گۆڕینی ناو...
+lt:Pervadinti...
+lv:Pārdēvēt...
+mk:Преименувај...
+ml:പേരുമാറ്റുക...
+mm:အမည်ပြောင်းရန်...
+my:Namakan semula...
+ne:नाम फेर्नुहोस्...
+nl:Hernoemen...
+nn:Gje nytt namn...
+no:Gi nytt navn...
+pa:ਨਾਂ ਬਦਲੋ...
+pl:Zmień nazwę...
+pt:Mudar o nome...
+ro:Redenumește...
+ru:Переименовать...
+si:නැවත නම් කරන්න...
+sk:Premenovať...
+sl:Preimenuj...
+sp-rs:Preimenuj...
+sq:Riemërto...
+sr-rs:Преименуј...
+sv:Byt namn...
+ta:பெயரை மாற்று...
+th:เปลี่ยนชื่อ...
+tl:Palitan ang pangalan...
+tr:Yeniden adlandır...
+tw:重新命名...
+uk:Перейменувати...
+uz:Qayta nomlash...
+vn:Đổi tên...
 :Rendering page %d...
 af:Lewer bladsy %d...
 am:Արտապատկերվում է էջ %d-ը...
@@ -102434,7 +105358,75 @@ uk:Скинути
 uz:Qayta tiklash
 vn:Đặt lại
 :Reset colors
+af:Herstel kleure
+am:Վերականգնել գույները
+ar:إعادة ضبط الألوان
+az:Rəngləri sıfırla
+bg:Възстановяване на цветовете
+bn:রং পূর্বাবস্থায় ফেরান
+br:Redefinir cores
+bs:Vrati boje
+by:Скінуць колеры
+ca:Restableix els colors
+ca-xv:Restableix els colors
+cn:重置颜色
+co:Ristabilisce i culori
+cy:Ailosod lliwiau
+cz:Obnovit barvy
 de:Farben zurücksetzen
+dk:Nulstil farver
+el:Επαναφορά χρωμάτων
+es:Restablecer colores
+et:Lähtesta värvid
+eu:Berrezarri koloreak
+fa:بازنشانی رنگ‌ها
+fi:Palauta värit
+fo:Endurstilla litir
+fr:Réinitialiser les couleurs
+fy-nl:Kleuren weromsette
+ga:Athshocraigh dathanna
+gl:Restablecer cores
+he:איפוס צבעים
+hi:रंग रीसेट करें
+hr:Vrati boje
+hu:Színek visszaállítása
+id:Atur ulang warna
+it:Ripristina colori
+ja:色をリセット
+jv:Pulihake werna
+ka:ფერების აღდგენა
+kr:색상 초기화
+ku:گەڕاندنەوەی ڕەنگەکان
+lt:Atkurti spalvas
+lv:Atiestatīt krāsas
+mk:Врати ги боите
+ml:നിറങ്ങൾ പുനഃസ്ഥാപിക്കുക
+mm:အရောင်များ ပြန်လည်သတ်မှတ်ရန်
+my:Tetapkan semula warna
+ne:रङहरू पुनःस्थापित गर्नुहोस्
+nl:Kleuren herstellen
+nn:Still tilbake fargane
+no:Tilbakestill farger
+pa:ਰੰਗ ਮੁੜ-ਸੈੱਟ ਕਰੋ
+pl:Przywróć kolory
+pt:Repor cores
+ro:Resetează culorile
+ru:Сбросить цвета
+si:වර්ණ යළි පිහිටුවන්න
+sk:Obnoviť farby
+sl:Ponastavi barve
+sp-rs:Vrati boje
+sq:Rivendos ngjyrat
+sr-rs:Врати боје
+sv:Återställ färger
+ta:நிறங்களை மீட்டமை
+th:รีเซ็ตสี
+tl:Ibalik ang mga kulay
+tr:Renkleri sıfırla
+tw:重設色彩
+uk:Скинути кольори
+uz:Ranglarni tiklash
+vn:Đặt lại màu
 :Reset scale
 af:Herstel skaal
 am:Վերականգնել մասշտաբը
@@ -110923,7 +113915,75 @@ uk:Пошук %d з %d...
 uz:%d %d dan qidirilmoqda...
 vn:Đang tìm %d trên %d
 :Secondary text
+af:Sekondêre teks
+am:Երկրորդական տեքստ
+ar:النص الثانوي
+az:İkincili mətn
+bg:Вторичен текст
+bn:গৌণ পাঠ্য
+br:Texto secundário
+bs:Sekundarni tekst
+by:Другасны тэкст
+ca:Text secundari
+ca-xv:Text secundari
+cn:次要文字
+co:Testu secundariu
+cy:Testun eilaidd
+cz:Vedlejší text
 de:Nebentext
+dk:Sekundær tekst
+el:Δευτερεύον κείμενο
+es:Texto secundario
+et:Teisene tekst
+eu:Bigarren mailako testua
+fa:متن ثانویه
+fi:Toissijainen teksti
+fo:Hjálpartekstur
+fr:Texte secondaire
+fy-nl:Sekundêre tekst
+ga:Téacs tánaisteach
+gl:Texto secundario
+he:טקסט משני
+hi:द्वितीयक पाठ
+hr:Sekundarni tekst
+hu:Másodlagos szöveg
+id:Teks sekunder
+it:Testo secondario
+ja:補助的な文字
+jv:Teks sekunder
+ka:მეორეული ტექსტი
+kr:보조 텍스트
+ku:دەقی لاوەکی
+lt:Antrinis tekstas
+lv:Sekundārais teksts
+mk:Секундарен текст
+ml:ദ്വിതീയ എഴുത്ത്
+mm:ဒုတိယအဆင့်စာသား
+my:Teks sekunder
+ne:दोस्रो दर्जाको पाठ
+nl:Secundaire tekst
+nn:Sekundær tekst
+no:Sekundær tekst
+pa:ਦੂਜੀ ਲਿਖਤ
+pl:Tekst drugorzędny
+pt:Texto secundário
+ro:Text secundar
+ru:Второстепенный текст
+si:ද්විතීයික පෙළ
+sk:Sekundárny text
+sl:Sekundarno besedilo
+sp-rs:Sekundarni tekst
+sq:Tekst dytësor
+sr-rs:Секундарни текст
+sv:Sekundär text
+ta:துணை உரை
+th:ข้อความรอง
+tl:Pangalawang teksto
+tr:İkincil metin
+tw:次要文字
+uk:Другорядний текст
+uz:Ikkilamchi matn
+vn:Văn bản phụ
 :See %s for setup instructions.
 af:Sien %s vir opstelinstruksies.
 am:Տեսեք %s՝ տեղադրման հրահանգների համար:
@@ -125719,9 +128779,145 @@ uk:Розмір тексту: %d
 uz:Matn hajmi: %d
 vn:Kích Thước: %d
 :Text and page background
+af:Teks en bladsyagtergrond
+am:Տեքստ և էջի ֆոն
+ar:النص وخلفية الصفحة
+az:Mətn və səhifə fonu
+bg:Текст и фон на страницата
+bn:পাঠ্য ও পৃষ্ঠার পটভূমি
+br:Texto e fundo da página
+bs:Tekst i pozadina stranice
+by:Тэкст і фон старонкі
+ca:Text i fons de pàgina
+ca-xv:Text i fons de pàgina
+cn:文字和页面背景
+co:Testu è fondu di pagina
+cy:Testun a chefndir y dudalen
+cz:Text a pozadí stránky
 de:Text und Seitenhintergrund
+dk:Tekst og sidebaggrund
+el:Κείμενο και φόντο σελίδας
+es:Texto y fondo de página
+et:Tekst ja lehe taust
+eu:Testua eta orriaren atzeko planoa
+fa:متن و پس‌زمینهٔ صفحه
+fi:Teksti ja sivun tausta
+fo:Tekstur og síðubakgrund
+fr:Texte et arrière-plan de la page
+fy-nl:Tekst en side-eftergrûn
+ga:Téacs agus cúlra an leathanaigh
+gl:Texto e fondo da páxina
+he:טקסט ורקע העמוד
+hi:पाठ और पृष्ठ की पृष्ठभूमि
+hr:Tekst i pozadina stranice
+hu:Szöveg és oldalháttér
+id:Teks dan latar halaman
+it:Testo e sfondo della pagina
+ja:文字とページの背景
+jv:Teks lan latar kaca
+ka:ტექსტი და გვერდის ფონი
+kr:텍스트 및 페이지 배경
+ku:دەق و پاشبنەمای پەڕە
+lt:Tekstas ir puslapio fonas
+lv:Teksts un lapas fons
+mk:Текст и заднина на страницата
+ml:എഴുത്തും താളിന്റെ പശ്ചാത്തലവും
+mm:စာသားနှင့် စာမျက်နှာနောက်ခံ
+my:Teks dan latar belakang halaman
+ne:पाठ र पृष्ठको पृष्ठभूमि
+nl:Tekst en pagina-achtergrond
+nn:Tekst og sidebakgrunn
+no:Tekst og sidebakgrunn
+pa:ਲਿਖਤ ਅਤੇ ਸਫ਼ੇ ਦਾ ਪਿਛੋਕੜ
+pl:Tekst i tło strony
+pt:Texto e fundo da página
+ro:Textul și fundalul paginii
+ru:Текст и фон страницы
+si:පෙළ හා පිටු පසුබිම
+sk:Text a pozadie strany
+sl:Besedilo in ozadje strani
+sp-rs:Tekst i pozadina stranice
+sq:Teksti dhe sfondi i faqes
+sr-rs:Текст и позадина странице
+sv:Text och sidbakgrund
+ta:உரை மற்றும் பக்கப் பின்னணி
+th:ข้อความและพื้นหลังหน้า
+tl:Teksto at background ng pahina
+tr:Metin ve sayfa arka planı
+tw:文字和頁面背景
+uk:Текст і тло сторінки
+uz:Matn va sahifa foni
+vn:Văn bản và nền trang
 :Text and paper match the theme. Most PDF images keep their colors.
+af:Teks en bladsyagtergrond volg die tema. Die meeste PDF-beelde behou hul kleure.
+am:Տեքստը և էջի ֆոնը համապատասխանում են թեմային։ PDF պատկերների մեծ մասը պահպանում է իր գույները։
+ar:يتبع النص وخلفية الصفحة السمة. تحتفظ معظم صور PDF بألوانها.
+az:Mətn və səhifə fonu mövzuya uyğunlaşır. Əksər PDF şəkilləri öz rənglərini saxlayır.
+bg:Текстът и фонът на страницата следват темата. Повечето изображения в PDF запазват цветовете си.
+bn:পাঠ্য ও পৃষ্ঠার পটভূমি থিম অনুসরণ করে। অধিকাংশ PDF ছবি তাদের মূল রং ধরে রাখে।
+br:O texto e o fundo da página seguem o tema. A maioria das imagens PDF mantém suas cores.
+bs:Tekst i pozadina stranice prate temu. Većina PDF slika zadržava svoje boje.
+by:Тэкст і фон старонкі адпавядаюць тэме. Большасць выяў PDF захоўвае свае колеры.
+ca:El text i el fons de pàgina segueixen el tema. La majoria de les imatges PDF conserven els seus colors.
+ca-xv:El text i el fons de pàgina segueixen el tema. La majoria de les imatges PDF conserven els seus colors.
+cn:文字与页面背景跟随主题。大多数 PDF 图像保留原始颜色。
+co:U testu è u fondu di pagina seguitanu u tema. A maiò parte di l'imaghjini PDF mantenenu i so culori.
+cy:Mae'r testun a chefndir y dudalen yn dilyn y thema. Mae'r rhan fwyaf o ddelweddau PDF yn cadw eu lliwiau.
+cz:Text a pozadí stránky odpovídají motivu. Většina obrázků PDF si zachová své barvy.
 de:Text und Seite folgen dem Design. Die meisten PDF-Bilder bleiben unverändert.
+dk:Tekst og sidebaggrund følger temaet. De fleste PDF-billeder bevarer deres farver.
+el:Το κείμενο και το φόντο της σελίδας ακολουθούν το θέμα. Οι περισσότερες εικόνες PDF διατηρούν τα χρώματά τους.
+es:El texto y el fondo de página siguen el tema. La mayoría de las imágenes PDF conservan sus colores.
+et:Tekst ja lehe taust järgivad teemat. Enamik PDF-pilte säilitab oma värvid.
+eu:Testuak eta orriaren atzeko planoak gaiari jarraitzen diote. PDF irudi gehienek beren koloreak mantentzen dituzte.
+fa:متن و پس‌زمینهٔ صفحه از پوسته پیروی می‌کنند. بیشتر تصاویر PDF رنگ‌های خود را حفظ می‌کنند.
+fi:Teksti ja sivun tausta seuraavat teemaa. Useimmat PDF-kuvat säilyttävät värinsä.
+fo:Tekstur og síðubakgrund fylgja temaðnum. Flestu PDF-myndir varðveita sínar litir.
+fr:Le texte et le fond de page suivent le thème. La plupart des images PDF conservent leurs couleurs.
+fy-nl:Tekst en side-eftergrûn folgje it tema. De measte PDF-ôfbyldingen behâlde harren kleuren.
+ga:Leanann an téacs agus cúlra an leathanaigh an téama. Coinníonn formhór íomhánna PDF a ndathanna.
+gl:O texto e o fondo da páxina seguen o tema. A maioría das imaxes PDF conservan as súas cores.
+he:הטקסט ורקע העמוד תואמים לערכת הנושא. רוב תמונות ה־PDF שומרות על צבעיהן.
+hi:पाठ और पृष्ठ की पृष्ठभूमि थीम के अनुसार बदलते हैं। अधिकांश PDF चित्र अपने रंग बनाए रखते हैं।
+hr:Tekst i pozadina stranice slijede temu. Većina PDF slika zadržava svoje boje.
+hu:A szöveg és az oldalháttér a témát követi. A legtöbb PDF-kép megtartja eredeti színeit.
+id:Teks dan latar halaman mengikuti tema. Sebagian besar gambar PDF mempertahankan warnanya.
+it:Il testo e lo sfondo della pagina seguono il tema. La maggior parte delle immagini PDF mantiene i propri colori.
+ja:文字とページの背景はテーマに従います。ほとんどの PDF 画像は元の色を保持します。
+jv:Teks lan latar kaca ngetutake tema. Umume gambar PDF tetep nganggo wernane dhewe.
+ka:ტექსტი და გვერდის ფონი თემას შეესაბამება. PDF-ის სურათების უმეტესობა ფერებს ინარჩუნებს.
+kr:텍스트와 페이지 배경은 테마를 따릅니다. 대부분의 PDF 이미지는 원래 색상을 유지합니다.
+ku:دەق و پاشبنەمای پەڕە شوێنی ڕووکارەکە دەکەون. زۆربەی وێنەکانی PDF ڕەنگەکانیان دەپارێزن.
+lt:Tekstas ir puslapio fonas atitinka temą. Dauguma PDF paveikslėlių išlaiko savo spalvas.
+lv:Teksts un lapas fons atbilst motīvam. Vairums PDF attēlu saglabā savas krāsas.
+mk:Текстот и заднината на страницата ја следат темата. Повеќето PDF слики ги задржуваат своите бои.
+ml:എഴുത്തും താളിന്റെ പശ്ചാത്തലവും തീമിന് അനുസരിച്ചിരിക്കും. മിക്ക PDF ചിത്രങ്ങളും അവയുടെ നിറങ്ങൾ നിലനിർത്തും.
+mm:စာသားနှင့် စာမျက်နှာနောက်ခံသည် အပြင်အဆင်အတိုင်း ဖြစ်မည်။ PDF ပုံအများစုသည် မူလအရောင်များအတိုင်း ရှိမည်။
+my:Teks dan latar belakang halaman mengikut tema. Kebanyakan imej PDF mengekalkan warnanya.
+ne:पाठ र पृष्ठको पृष्ठभूमि थिम अनुसार हुन्छ। अधिकांश PDF तस्बिरले आफ्नो रङ कायम राख्छन्।
+nl:Tekst en pagina-achtergrond volgen het thema. De meeste PDF-afbeeldingen behouden hun kleuren.
+nn:Teksten og sidebakgrunnen følgjer temaet. Dei fleste PDF-bileta beheld fargane sine.
+no:Teksten og sidebakgrunnen følger temaet. De fleste PDF-bilder beholder fargene sine.
+pa:ਲਿਖਤ ਅਤੇ ਸਫ਼ੇ ਦਾ ਪਿਛੋਕੜ ਥੀਮ ਅਨੁਸਾਰ ਹਨ। ਜ਼ਿਆਦਾਤਰ PDF ਤਸਵੀਰਾਂ ਆਪਣੇ ਰੰਗ ਰੱਖਦੀਆਂ ਹਨ।
+pl:Tekst i tło strony są zgodne z motywem. Większość obrazów PDF zachowuje swoje kolory.
+pt:O texto e o fundo da página seguem o tema. A maioria das imagens PDF mantém as suas cores.
+ro:Textul și fundalul paginii urmează tema. Majoritatea imaginilor PDF își păstrează culorile.
+ru:Текст и фон страницы соответствуют теме. Большинство изображений PDF сохраняют свои цвета.
+si:පෙළ හා පිටු පසුබිම තේමාවට අනුගත වේ. බොහෝ PDF රූපවල මුල් වර්ණ පවතී.
+sk:Text a pozadie strany sa riadia motívom. Väčšina obrázkov PDF si zachová svoje farby.
+sl:Besedilo in ozadje strani sledita temi. Večina slik PDF ohrani svoje barve.
+sp-rs:Tekst i pozadina stranice prate temu. Većina PDF slika zadržava svoje boje.
+sq:Teksti dhe sfondi i faqes ndjekin temën. Shumica e figurave PDF i ruajnë ngjyrat e tyre.
+sr-rs:Текст и позадина странице прате тему. Већина PDF слика задржава своје боје.
+sv:Text och sidbakgrund följer temat. De flesta PDF-bilder behåller sina färger.
+ta:உரையும் பக்கப் பின்னணியும் தீமைப் பின்பற்றும். பெரும்பாலான PDF படங்கள் தங்கள் நிறங்களைத் தக்கவைக்கும்.
+th:ข้อความและพื้นหลังหน้าจะเป็นไปตามธีม รูปภาพ PDF ส่วนใหญ่คงสีเดิมไว้
+tl:Sumusunod sa tema ang teksto at background ng pahina. Nananatili ang mga kulay ng karamihan sa mga larawan sa PDF.
+tr:Metin ve sayfa arka planı temaya uyar. Çoğu PDF görüntüsü kendi renklerini korur.
+tw:文字與頁面背景跟隨主題。大多數 PDF 圖片保留原始色彩。
+uk:Текст і тло сторінки відповідають темі. Більшість зображень PDF зберігають свої кольори.
+uz:Matn va sahifa foni mavzuga moslashadi. PDF rasmlarining aksariyati oʻz rangini saqlaydi.
+vn:Văn bản và nền trang theo chủ đề. Hầu hết hình ảnh PDF giữ nguyên màu.
 :Text documents
 af:Teksdokumente
 am:Գրվածքային փաստաթղթեր
@@ -128852,9 +132048,145 @@ uk:Не вдалося відновити налаштування. Резерв
 uz:Moslamalarni tiklash muvaffaqiyatsiz tugadi. Zaxira nusxa saqlandi.
 vn:Không thể khôi phục cài đặt. Bản sao lưu được giữ lại.
 :The theme only changes the interface.
+af:Die tema verander net die koppelvlak.
+am:Թեման փոխում է միայն միջերեսը։
+ar:تغيّر السمة الواجهة فقط.
+az:Mövzu yalnız interfeysi dəyişir.
+bg:Темата променя само интерфейса.
+bn:থিম কেবল ইন্টারফেস পরিবর্তন করে।
+br:O tema altera apenas a interface.
+bs:Tema mijenja samo interfejs.
+by:Тэма змяняе толькі інтэрфейс.
+ca:El tema només modifica la interfície.
+ca-xv:El tema només modifica la interfície.
+cn:主题只改变界面。
+co:U tema cambia solu l'interfaccia.
+cy:Dim ond y rhyngwyneb y mae'r thema'n ei newid.
+cz:Motiv mění pouze rozhraní.
 de:Das Design gilt nur für die Bedienoberfläche.
+dk:Temaet ændrer kun brugerfladen.
+el:Το θέμα αλλάζει μόνο τη διεπαφή.
+es:El tema solo cambia la interfaz.
+et:Teema muudab ainult kasutajaliidest.
+eu:Gaiak interfazea soilik aldatzen du.
+fa:پوسته فقط رابط کاربری را تغییر می‌دهد.
+fi:Teema muuttaa vain käyttöliittymää.
+fo:Temað broytir bert brúkaramótið.
+fr:Le thème ne modifie que l’interface.
+fy-nl:It tema feroaret allinnich de ynterface.
+ga:Ní athraíonn an téama ach an comhéadan.
+gl:O tema só cambia a interface.
+he:ערכת הנושא משנה רק את הממשק.
+hi:थीम केवल इंटरफ़ेस को बदलती है।
+hr:Tema mijenja samo sučelje.
+hu:A téma csak a felületet módosítja.
+id:Tema hanya mengubah antarmuka.
+it:Il tema modifica solo l’interfaccia.
+ja:テーマはインターフェースのみを変更します。
+jv:Tema mung ngowahi antarmuka.
+ka:თემა მხოლოდ ინტერფეისს ცვლის.
+kr:테마는 인터페이스만 변경합니다.
+ku:ڕووکار تەنها ڕووکاری بەکارهێنەر دەگۆڕێت.
+lt:Tema keičia tik sąsają.
+lv:Motīvs maina tikai saskarni.
+mk:Темата го менува само интерфејсот.
+ml:തീം ഇന്റർഫേസ് മാത്രമേ മാറ്റൂ.
+mm:အပြင်အဆင်က မျက်နှာပြင်ကိုသာ ပြောင်းလဲသည်။
+my:Tema hanya mengubah antara muka.
+ne:थिमले इन्टरफेस मात्र बदल्छ।
+nl:Het thema wijzigt alleen de interface.
+nn:Temaet endrar berre grensesnittet.
+no:Temaet endrer bare grensesnittet.
+pa:ਥੀਮ ਸਿਰਫ਼ ਇੰਟਰਫੇਸ ਬਦਲਦੀ ਹੈ।
+pl:Motyw zmienia tylko interfejs.
+pt:O tema altera apenas a interface.
+ro:Tema modifică doar interfața.
+ru:Тема изменяет только интерфейс.
+si:තේමාව අතුරුමුහුණත පමණක් වෙනස් කරයි.
+sk:Motív mení iba rozhranie.
+sl:Tema spremeni samo vmesnik.
+sp-rs:Tema menja samo interfejs.
+sq:Tema ndryshon vetëm ndërfaqen.
+sr-rs:Тема мења само интерфејс.
+sv:Temat ändrar bara gränssnittet.
+ta:தீம் இடைமுகத்தை மட்டுமே மாற்றும்.
+th:ธีมเปลี่ยนเฉพาะส่วนติดต่อ
+tl:Interface lamang ang binabago ng tema.
+tr:Tema yalnızca arayüzü değiştirir.
+tw:主題只變更介面。
+uk:Тема змінює лише інтерфейс.
+uz:Mavzu faqat interfeysni oʻzgartiradi.
+vn:Chủ đề chỉ thay đổi giao diện.
 :The theme recolors the whole page, including images.
+af:Die tema verkleur die hele bladsy, insluitend beelde.
+am:Թեման փոխում է ամբողջ էջի գույները, ներառյալ պատկերները։
+ar:تغيّر السمة ألوان الصفحة بأكملها، بما فيها الصور.
+az:Mövzu şəkillər daxil olmaqla bütün səhifəni yenidən rəngləyir.
+bg:Темата преоцветява цялата страница, включително изображенията.
+bn:থিম ছবিসহ পুরো পৃষ্ঠার রং পরিবর্তন করে।
+br:O tema recolore toda a página, incluindo as imagens.
+bs:Tema mijenja boje cijele stranice, uključujući slike.
+by:Тэма змяняе колеры ўсёй старонкі, уключаючы выявы.
+ca:El tema canvia els colors de tota la pàgina, incloses les imatges.
+ca-xv:El tema canvia els colors de tota la pàgina, incloses les imatges.
+cn:主题会重新着色整个页面，包括图像。
+co:U tema riculurisce a pagina sana, cumpresu l'imaghjini.
+cy:Mae'r thema'n ail-liwio'r dudalen gyfan, gan gynnwys y delweddau.
+cz:Motiv přebarví celou stránku včetně obrázků.
 de:Das Design färbt die ganze Seite samt Bildern um.
+dk:Temaet omfarver hele siden, inklusive billeder.
+el:Το θέμα αλλάζει τα χρώματα ολόκληρης της σελίδας, μαζί με τις εικόνες.
+es:El tema cambia el color de toda la página, incluidas las imágenes.
+et:Teema värvib ümber kogu lehe, sealhulgas pildid.
+eu:Gaiak orri osoaren koloreak aldatzen ditu, irudiak barne.
+fa:پوسته رنگ‌های تمام صفحه، از جمله تصاویر را تغییر می‌دهد.
+fi:Teema muuttaa koko sivun värit, myös kuvien.
+fo:Temað broytir litirnar á allari síðuni, eisini myndir.
+fr:Le thème recolore toute la page, y compris les images.
+fy-nl:It tema feroaret de kleuren fan de hiele side, ynklusyf ôfbyldingen.
+ga:Athdhathaíonn an téama an leathanach iomlán, na híomhánna san áireamh.
+gl:O tema cambia as cores de toda a páxina, incluídas as imaxes.
+he:ערכת הנושא משנה את צבעי כל העמוד, כולל התמונות.
+hi:थीम चित्रों समेत पूरे पृष्ठ के रंग बदलती है।
+hr:Tema mijenja boje cijele stranice, uključujući slike.
+hu:A téma az egész oldalt átszínezi, a képeket is.
+id:Tema mewarnai ulang seluruh halaman, termasuk gambar.
+it:Il tema ricolora l’intera pagina, comprese le immagini.
+ja:テーマは画像を含むページ全体の色を変更します。
+jv:Tema ngowahi werna kabeh kaca, kalebu gambar.
+ka:თემა ცვლის მთელი გვერდის ფერებს, სურათების ჩათვლით.
+kr:테마는 이미지를 포함한 전체 페이지의 색상을 변경합니다.
+ku:ڕووکار ڕەنگی هەموو پەڕەکە، لەوانە وێنەکان، دەگۆڕێت.
+lt:Tema pakeičia viso puslapio spalvas, įskaitant paveikslėlius.
+lv:Motīvs pārkrāso visu lapu, arī attēlus.
+mk:Темата ги менува боите на целата страница, вклучувајќи ги сликите.
+ml:തീം ചിത്രങ്ങൾ ഉൾപ്പെടെ താൾ മുഴുവൻ നിറം മാറ്റും.
+mm:အပြင်အဆင်က ပုံများအပါအဝင် စာမျက်နှာတစ်ခုလုံး၏ အရောင်ကို ပြောင်းလဲသည်။
+my:Tema mewarnakan semula seluruh halaman, termasuk imej.
+ne:थिमले तस्बिरसहित सम्पूर्ण पृष्ठको रङ बदल्छ।
+nl:Het thema herkleurt de hele pagina, inclusief afbeeldingen.
+nn:Temaet endrar fargane på heile sida, inkludert bileta.
+no:Temaet endrer fargene på hele siden, inkludert bilder.
+pa:ਥੀਮ ਤਸਵੀਰਾਂ ਸਮੇਤ ਸਾਰੇ ਸਫ਼ੇ ਦੇ ਰੰਗ ਬਦਲਦੀ ਹੈ।
+pl:Motyw zmienia kolory całej strony, łącznie z obrazami.
+pt:O tema recolore toda a página, incluindo as imagens.
+ro:Tema recolorează întreaga pagină, inclusiv imaginile.
+ru:Тема меняет цвета всей страницы, включая изображения.
+si:තේමාව රූප ඇතුළුව මුළු පිටුවේම වර්ණ වෙනස් කරයි.
+sk:Motív prefarbí celú stranu vrátane obrázkov.
+sl:Tema prebarva celotno stran, vključno s slikami.
+sp-rs:Tema menja boje cele stranice, uključujući slike.
+sq:Tema ringjyros të gjithë faqen, duke përfshirë figurat.
+sr-rs:Тема мења боје целе странице, укључујући слике.
+sv:Temat färgar om hela sidan, inklusive bilder.
+ta:தீம் படங்கள் உட்பட முழுப் பக்கத்தின் நிறங்களையும் மாற்றும்.
+th:ธีมเปลี่ยนสีทั้งหน้า รวมถึงรูปภาพ
+tl:Binabago ng tema ang kulay ng buong pahina, kasama ang mga larawan.
+tr:Tema, görüntüler dahil tüm sayfayı yeniden renklendirir.
+tw:主題會重新著色整個頁面，包括圖片。
+uk:Тема змінює кольори всієї сторінки, зокрема зображень.
+uz:Mavzu butun sahifani, jumladan rasmlarni ham qayta ranglaydi.
+vn:Chủ đề đổi màu toàn bộ trang, kể cả hình ảnh.
 :The update could not be rolled back completely. Backups were kept in the installation folder.
 af:Die bywerking kon nie heeltemal ongedaan gemaak word nie. Die rugsteunkopieë is in die installasiegids behou.
 am:Չհաջողվեց ամբողջությամբ հետարկել թարմացումը։ Պահուստային պատճենները պահվել են տեղադրման պանակում։
