@@ -448,16 +448,16 @@ static void ThemeEditorTest() {
 
 // Keep the new preset's reviewed colours and preserve profiles that already
 // use its name for a custom palette.
-static void FirGreenThemeTest() {
+static void TannenwaldThemeTest() {
     Settings* previous = gSettings;
     bool inverted = GetInvertPageColors();
-    gSettings = NewSettings(StrL("Theme = Fir Green\nDocumentColorsFollowTheme = off\n"));
+    gSettings = NewSettings(StrL("Theme = Tannenwald\nDocumentColorsFollowTheme = off\n"));
     CreateThemeCommands();
     SetCurrentThemeFromSettings();
     SetInvertPageColors(false);
     int count = ThemeGetCount();
     utassert(count > 1);
-    utassert(str::Eq(ThemeGetNameAt(count - 1), StrL("Fir Green")));
+    utassert(str::Eq(ThemeGetNameAt(count - 1), StrL("Tannenwald")));
     utassert(ThemeGetCurrentIndex() == count - 1);
     const Theme* t = ThemeAt(count - 1);
     if (t) {
@@ -489,11 +489,11 @@ static void FirGreenThemeTest() {
     FreeAcceleratorTables();
     FreeCustomCommands();
     DeleteSettings(gSettings);
-    gSettings = NewSettings(StrL(R"(Theme = fir green
+    gSettings = NewSettings(StrL(R"(Theme = tannenwald
 DocumentColorsFollowTheme = off
 Themes [
     [
-        Name = fir green
+        Name = tannenwald
         TextColor = #eeeeee
         BackgroundColor = #112233
         ControlBackgroundColor = #223344
@@ -506,13 +506,13 @@ Themes [
     SetCurrentThemeFromSettings();
     int matches = 0;
     for (int i = 0; i < ThemeGetCount(); i++) {
-        if (str::EqI(ThemeGetNameAt(i), StrL("Fir Green"))) {
+        if (str::EqI(ThemeGetNameAt(i), StrL("Tannenwald"))) {
             matches++;
         }
     }
     utassert(matches == 1 && ThemeGetCount() == count);
     utassert(len(*gSettings->themes) == 1);
-    utassert(str::EqI(gSettings->theme, StrL("fir green")));
+    utassert(str::EqI(gSettings->theme, StrL("tannenwald")));
     ThemeDocumentColors(canvas);
     utassert(canvas == MkRgb(0x11, 0x22, 0x33));
     ThemeEditor editor;
@@ -522,7 +522,7 @@ Themes [
     editor.Commit(false);
     utassert(ThemeGetCount() == count + 1);
     utassert(str::Eq(gSettings->theme, StrL("My forest")));
-    SetTheme(StrL("Fir Green"));
+    SetTheme(StrL("Tannenwald"));
     ThemeDocumentColors(canvas);
     utassert(canvas == MkRgb(0x3c, 0x49, 0x41));
     SetTheme(StrL("My forest"));
@@ -2056,7 +2056,7 @@ int RunAppUnitTests(bool forAi) {
     // Saving a custom theme rebuilds the global command and accelerator tables.
     // Run after the tests which rely on the startup command IDs.
     ThemeEditorTest();
-    FirGreenThemeTest();
+    TannenwaldThemeTest();
 #endif
     CrashHandler_UnitTests();
     return utassert_print_results();
