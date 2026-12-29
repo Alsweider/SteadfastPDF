@@ -52,6 +52,12 @@ struct ChangeThemeWnd : WindowBase {
     VirtButton* createTheme = nullptr;
     VirtText* creationHint = nullptr;
     VirtText* followHint = nullptr;
+    VirtButton* pageText = nullptr;
+    VirtButton* pageBackground = nullptr;
+    VirtButton* resetPageColors = nullptr;
+    void OnPageText(VirtMouseEvent*);
+    void OnPageBackground(VirtMouseEvent*);
+    void OnResetPageColors(VirtMouseEvent*);
     int focusRequest = 0;
     VirtButton* duplicate = nullptr;
     VirtButton* rename = nullptr;
@@ -229,6 +235,15 @@ void ChangeThemeWnd::OnPreview() {
 void ChangeThemeWnd::OnReset(VirtMouseEvent*) {
     EditTheme(win, ThemeAction::Reset);
 }
+void ChangeThemeWnd::OnPageText(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::PageText);
+}
+void ChangeThemeWnd::OnPageBackground(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::PageBackground);
+}
+void ChangeThemeWnd::OnResetPageColors(VirtMouseEvent*) {
+    EditTheme(win, ThemeAction::ResetPageColors);
+}
 
 void ChangeThemeWnd::OnField() {
     int idx = CbGetCurrentSelection(fields);
@@ -241,9 +256,11 @@ void ChangeThemeWnd::OnField() {
 
 void ChangeThemeWnd::RefreshList() {
     syncing = true;
-    listBox->SetModel(model);
-    listBox->SetCurrentSelection(editor.SelectedRow());
-    CbSetCurrentSelection(fields, editor.field);
+    if (listBox) {
+        listBox->SetModel(model);
+        listBox->SetCurrentSelection(editor.SelectedRow());
+        CbSetCurrentSelection(fields, editor.field);
+    }
     CbSetCurrentSelection(dropDownDocumentColorsFollowTheme, FollowThemeToIndex(editor.follow));
     syncing = false;
 }
@@ -372,11 +389,24 @@ void ChangeThemeWnd::Recolor() {
         SetDlgListColors(listBox);
         RefreshEditor();
     }
-    followHint->SetText(ThemeFollowHint(editor.follow));
+    followHint->SetText(ThemeFollowHint(editor));
     followHint->SetColor(kColText, ThemeHintColor());
+    for (bool background : {false, true}) {
+        auto* button = background ? pageBackground : pageText;
+        Color sample = editor.PageColor(background);
+        button->SetText(editor.PageColorLabel(background));
+        SetVirtButtonStyle(button, DlgButtonStyle::Outline);
+        button->SetColor(kColBtnBg, sample);
+        button->SetColor(kColBtnBgHover, sample);
+        button->SetColor(kColBtnText,
+                         ContrastRatio(kColWhite, sample) > ContrastRatio(kColBlack, sample) ? kColWhite : kColBlack);
+    }
+    SetVirtButtonStyle(resetPageColors, DlgButtonStyle::Ghost);
+    SetDlgButtonEnabled(resetPageColors, DlgButtonStyle::Ghost, editor.CanResetPageColors());
     labelDocumentColorsFollowTheme->SetColor(kColText, ThemeHintColor());
     SetVirtButtonStyle(btnCancel, DlgButtonStyle::Outline);
     SetVirtButtonStyle(btnChange, DlgButtonStyle::Filled);
+    DoLayout();
     HwndInvalidate(hwnd);
 }
 
@@ -439,15 +469,13 @@ void ChangeThemeWnd::OnSelectionChanged() {
 
 void ChangeThemeWnd::OnDocumentColorsFollowThemeChanged() {
     int idx = CbGetCurrentSelection(dropDownDocumentColorsFollowTheme);
-    if (idx < 0) {
+    if (syncing || finished || idx < 0) {
         return;
     }
+    editor.request = 0;
     editor.follow = FollowThemeFromIndex(idx);
-    followHint->SetText(ThemeFollowHint(editor.follow));
-    HwndInvalidate(hwnd);
-    if (editor.preview) {
-        SetDialogDocumentColorsPreview(editor.follow);
-    }
+    editor.PreviewPageColors();
+    Recolor();
     PreviewDocumentColors();
     KeepFocus();
 }
@@ -602,10 +630,23 @@ bool ChangeThemeWnd::Create(MainWindow* mainWin) {
         c->onSelectionChanged = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::OnDocumentColorsFollowThemeChanged>(this);
         c->onCloseUp = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::KeepFocus>(this);
         dropDownDocumentColorsFollowTheme = c;
+        syncing = true;
         CbSetCurrentSelection(c, FollowThemeToIndex(editor.follow));
+        syncing = false;
         row->AddChild(c);
         vbox->AddChild(new Padding(row, DpiScaledInsets(0, kToolDlgPadDx)));
-        followHint = NewDlgLabel(ThemeFollowHint(editor.follow), fontText, ThemeHintColor(), kToolDlgTextFontPx + 6);
+        HBox* pageColors = NewDlgFieldRow();
+        pageText = NewDlgButton(hwnd, editor.PageColorLabel(false), fontText, DlgButtonStyle::Outline, false);
+        pageText->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnPageText>(this);
+        pageBackground = NewDlgButton(hwnd, editor.PageColorLabel(true), fontText, DlgButtonStyle::Outline, false);
+        pageBackground->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnPageBackground>(this);
+        resetPageColors = NewDlgButton(hwnd, Tr("Reset"), fontText, DlgButtonStyle::Ghost, false);
+        resetPageColors->onClick = MkMethod1<ChangeThemeWnd, VirtMouseEvent*, &ChangeThemeWnd::OnResetPageColors>(this);
+        pageColors->AddChild(pageText, 1);
+        pageColors->AddChild(pageBackground, 1);
+        pageColors->AddChild(resetPageColors);
+        vbox->AddChild(NewDlgSection(pageColors));
+        followHint = NewDlgLabel(ThemeFollowHint(editor), fontText, ThemeHintColor(), kToolDlgTextFontPx + 6);
         vbox->AddChild(new Padding(followHint, DpiScaledInsets(0, kToolDlgPadDx)));
     }
 

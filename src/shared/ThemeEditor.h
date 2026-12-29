@@ -111,6 +111,12 @@ struct ThemeEditor : NonCopyable {
     DocumentColorsFollowTheme follow = DocumentColorsFollowTheme::Off;
     Str palette;
     bool paletteChanged = false;
+    // These are global document colours, not fields of a theme. Only edited
+    // values are committed; a preview must never modify the saved settings.
+    Color pageText = kColBlack;
+    Color pageBackground = kColWhite;
+    bool pageTextChanged = false;
+    bool pageBackgroundChanged = false;
 
     ~ThemeEditor() { Clear(); }
 
@@ -135,6 +141,7 @@ struct ThemeEditor : NonCopyable {
         follow = DocumentColorsFollowThemeFromString(gSettings->documentColorsFollowTheme);
         palette = str::Dup(gSettings->customColors);
         dirty = paletteChanged = false;
+        pageTextChanged = pageBackgroundChanged = false;
         preview = true;
         field = 0;
     }
@@ -317,12 +324,68 @@ struct ThemeEditor : NonCopyable {
         return fmt(Tr("Light mode uses '%s', dark mode uses '%s'.").s, light->value.name, dark->value.name);
     }
 
+    Color SavedPageColor(bool background) const {
+        return background ? GetParsedColor(gSettings->fixedPageUI.backgroundColor, kColWhite)
+                          : GetParsedColor(gSettings->fixedPageUI.textColor, kColBlack);
+    }
+
+    Color PageColor(bool background) const {
+        if (background ? pageBackgroundChanged : pageTextChanged) {
+            return background ? pageBackground : pageText;
+        }
+        return SavedPageColor(background);
+    }
+
+    bool HasCustomPageColors() const {
+        return PageColor(false) != kColBlack || PageColor(true) != kColWhite;
+    }
+
+    bool CanResetPageColors() const {
+        return HasCustomPageColors() || follow != DocumentColorsFollowTheme::Off;
+    }
+
+    void SetPageColor(bool background, Color color) {
+        if (IsSpecialColor(color)) {
+            return;
+        }
+        // Paper and ink are RGB colours, not translucent annotations.
+        color = MkRgb(GetRed(color), GetGreen(color), GetBlue(color));
+        if (background) {
+            pageBackground = color;
+            pageBackgroundChanged = color != SavedPageColor(true);
+        } else {
+            pageText = color;
+            pageTextChanged = color != SavedPageColor(false);
+        }
+    }
+
+    void ResetPageColors() {
+        SetPageColor(false, kColBlack);
+        SetPageColor(true, kColWhite);
+        follow = DocumentColorsFollowTheme::Off;
+    }
+
+    Str PageColorLabel(bool background) const {
+        return fmt("%s: %s", background ? Tr("Background Color") : Tr("Text Color"),
+                   SerializeColorTemp(PageColor(background)));
+    }
+
+    void PreviewPageColors() {
+        if (preview) {
+            SetDialogDocumentColorsPreview(follow);
+            SetThemePageColorsPreview(pageText, pageBackground, pageTextChanged, pageBackgroundChanged);
+        } else {
+            ClearDialogDocumentColorsPreview();
+            ClearThemePageColorsPreview();
+        }
+    }
+
     void Preview(bool followOnly) {
         if (!preview) {
             Cancel();
             return;
         }
-        SetDialogDocumentColorsPreview(follow);
+        PreviewPageColors();
         if (!followOnly) {
             int idx = sel - 1;
             Theme* t = Selected();
@@ -342,6 +405,7 @@ struct ThemeEditor : NonCopyable {
 
     void Cancel() {
         ClearDialogDocumentColorsPreview();
+        ClearThemePageColorsPreview();
         ClearThemePreview();
     }
     // Never let a late callback from a modeless picker edit another row
@@ -366,6 +430,23 @@ struct ThemeEditor : NonCopyable {
         args->color = GetParsedColor(*ColorField(), GetParsedColor(Selected()->controlBackgroundColor, kColWhite));
         ParseColorList(palette, args->colors, 13);
         return args;
+    }
+
+    ChangeColorsArgs* PagePicker(MainWindow* win, bool background) {
+        auto* args = new ChangeColorsArgs();
+        args->win = win;
+        args->title = background ? Tr("Background Color") : Tr("Text Color");
+        args->color = PageColor(background);
+        ParseColorList(palette, args->colors, 13);
+        return args;
+    }
+
+    void PickedPageColor(ChangeColorsArgs* args, bool background) {
+        SetPageColor(background, args->color);
+        if (args->colorsChanged) {
+            str::ReplaceWithCopy(&palette, SerializeColorList(args->colors));
+            paletteChanged = true;
+        }
     }
 
     void Picked(ChangeColorsArgs* args) {
@@ -406,15 +487,22 @@ struct ThemeEditor : NonCopyable {
 
     void Commit(bool followOnly) {
         ClearDialogDocumentColorsPreview();
+        ClearThemePageColorsPreview();
         SetDocumentColorsFollowTheme(follow);
+        if (pageTextChanged) {
+            SetColorText(gSettings->fixedPageUI.textColor, SerializeColorTemp(pageText));
+        }
+        if (pageBackgroundChanged) {
+            SetColorText(gSettings->fixedPageUI.backgroundColor, SerializeColorTemp(pageBackground));
+        }
+        if (paletteChanged) {
+            str::ReplaceWithCopy(&gSettings->customColors, palette);
+        }
         if (!followOnly && dirty) {
             ClearThemePreview();
             RemapPreference(gSettings->lastLightTheme);
             RemapPreference(gSettings->lastDarkTheme);
             str::ReplaceWithCopy(&gSettings->theme, sel ? Name(sel) : StrL("System"));
-            if (paletteChanged) {
-                str::ReplaceWithCopy(&gSettings->customColors, palette);
-            }
             auto* old = AllocStruct<Themes>();
             old->themes = gSettings->themes;
             gSettings->themes = new Vec<Theme*>();

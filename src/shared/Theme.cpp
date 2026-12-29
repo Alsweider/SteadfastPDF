@@ -1088,6 +1088,24 @@ void SetInvertPageColors(bool invert) {
     gInvertPageColors = invert;
 }
 
+// The editor can preview the two existing FixedPageUI colours without
+// touching gSettings (which may be serialized at any time).
+static Color gPreviewPageText = kColBlack;
+static Color gPreviewPageBackground = kColWhite;
+static bool gPreviewPageTextChanged = false;
+static bool gPreviewPageBackgroundChanged = false;
+
+void SetThemePageColorsPreview(Color text, Color background, bool textChanged, bool backgroundChanged) {
+    gPreviewPageText = text;
+    gPreviewPageBackground = background;
+    gPreviewPageTextChanged = textChanged;
+    gPreviewPageBackgroundChanged = backgroundChanged;
+}
+
+void ClearThemePageColorsPreview() {
+    gPreviewPageTextChanged = gPreviewPageBackgroundChanged = false;
+}
+
 // colors for page bitmap recoloring (render cache)
 // TextColor substitutes black, BackgroundColor substitutes white in rendered pages
 static Color ThemePageRenderColorsNoInvert(Color& bg) {
@@ -1110,6 +1128,12 @@ static Color ThemePageRenderColorsNoInvert(Color& bg) {
         bg = parsedCol->col;
     }
 
+    if (gPreviewPageTextChanged) {
+        text = gPreviewPageText;
+    }
+    if (gPreviewPageBackgroundChanged) {
+        bg = gPreviewPageBackground;
+    }
     if (!DocumentColorsFollowThemeEnabled()) {
         return text;
     }

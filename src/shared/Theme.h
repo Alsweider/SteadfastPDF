@@ -28,6 +28,9 @@ void TranslateThemeCommandNames();
 
 Color ThemeDocumentColors(Color&);
 Color ThemePageRenderColors(Color&);
+// Independent draft page-colour overrides owned by the theme dialog.
+void SetThemePageColorsPreview(Color text, Color background, bool textChanged, bool backgroundChanged);
+void ClearThemePageColorsPreview();
 Color ThemePageLinkColor(Color pageBg);
 Color ThemeMainWindowBackgroundColor();
 Color ThemeControlBackgroundColor();
