@@ -121,21 +121,21 @@ export async function testit(): Promise<void> {
   rmSync(appDataDir, { recursive: true, force: true });
   mkdirSync(appDataDir, { recursive: true });
   const settingsPath = join(appDataDir, "SumatraPDF-settings.txt");
-  writeFileSync(settingsPath, "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\nTheme = Light\n");
+  writeFileSync(settingsPath, "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = false\nTheme = Tannenwald\n");
 
-  // Follow Windows is immediately above Light in the list.
+  // The first selectable preset below Follow Windows is Tannenwald; skip the group heading.
   await chooseAdjacentTheme(appDataDir, VK_UP);
   const automatic = savedTheme(settingsPath);
   if (automatic !== "System") {
     throw new Error(`issue-5995: Follow Windows saved Theme = ${automatic}, expected System`);
   }
 
-  // System must reopen on Follow Windows. Moving down once should select Light;
-  // if the dialog highlighted the resolved concrete theme, it would select Dark.
+  // System must reopen on Follow Windows. Moving down once should select Tannenwald;
+  // if the dialog highlighted a resolved concrete theme instead, it would move to another preset.
   await chooseAdjacentTheme(appDataDir, VK_DOWN);
   const concrete = savedTheme(settingsPath);
-  if (concrete !== "Light") {
-    throw new Error(`issue-5995: reopened System mode moved down to ${concrete}, expected Light`);
+  if (concrete !== "Tannenwald") {
+    throw new Error(`issue-5995: reopened System mode moved down to ${concrete}, expected Tannenwald`);
   }
 }
 

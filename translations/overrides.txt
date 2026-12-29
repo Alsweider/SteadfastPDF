@@ -39335,7 +39335,7 @@ cn:自定义主题
 co:Temi persunalizati
 cy:Themâu personol
 cz:Vlastní motivy
-de:Eigene Designs
+de:Benutzerdefinierte Designs
 dk:Brugerdefinerede temaer
 el:Προσαρμοσμένα θέματα
 es:Temas personalizados
@@ -39602,3 +39602,143 @@ tw:內建主題。編輯色彩時會自動建立副本。
 uk:Вбудована тема. Під час зміни кольору автоматично створюється копія.
 uz:Ichki mavzu. Rangni tahrirlash avtomatik ravishda nusxa yaratadi.
 vn:Chủ đề tích hợp. Chỉnh sửa màu sẽ tự động tạo một bản sao.
+:Steadfast themes
+af:Steadfast-temas
+am:Steadfast-ի թեմաներ
+ar:سمات Steadfast
+az:Steadfast mövzuları
+bg:Теми на Steadfast
+bn:Steadfast থিম
+br:Temas Steadfast
+bs:Steadfast teme
+by:Тэмы Steadfast
+ca:Temes Steadfast
+ca-xv:Temes Steadfast
+cn:Steadfast 主题
+co:Temi Steadfast
+cy:Themâu Steadfast
+cz:Motivy Steadfast
+de:Steadfast Designs
+dk:Steadfast-temaer
+el:Θέματα Steadfast
+es:Temas Steadfast
+et:Steadfasti teemad
+eu:Steadfast gaiak
+fa:پوسته‌های Steadfast
+fi:Steadfast-teemat
+fo:Steadfast-tema
+fr:Thèmes Steadfast
+fy-nl:Steadfast-tema's
+ga:Téamaí Steadfast
+gl:Temas Steadfast
+he:ערכות נושא של Steadfast
+hi:Steadfast थीम
+hr:Steadfast teme
+hu:Steadfast-témák
+id:Tema Steadfast
+it:Temi Steadfast
+ja:Steadfast テーマ
+jv:Tema Steadfast
+ka:Steadfast-ის თემები
+kr:Steadfast 테마
+ku:ڕووکارەکانی Steadfast
+lt:Steadfast temos
+lv:Steadfast motīvi
+mk:Теми на Steadfast
+ml:Steadfast തീമുകൾ
+mm:Steadfast အပြင်အဆင်များ
+my:Tema Steadfast
+ne:Steadfast थिमहरू
+nl:Steadfast-thema's
+nn:Steadfast-tema
+no:Steadfast-temaer
+pa:Steadfast ਥੀਮਾਂ
+pl:Motywy Steadfast
+pt:Temas Steadfast
+ro:Teme Steadfast
+ru:Темы Steadfast
+si:Steadfast තේමා
+sk:Motívy Steadfast
+sl:Teme Steadfast
+sp-rs:Steadfast teme
+sq:Tema Steadfast
+sr-rs:Теме Steadfast
+sv:Steadfast-teman
+ta:Steadfast தீம்கள்
+th:ธีม Steadfast
+tl:Mga tema ng Steadfast
+tr:Steadfast temaları
+tw:Steadfast 主題
+uk:Теми Steadfast
+uz:Steadfast mavzulari
+vn:Chủ đề Steadfast
+:Classic themes
+af:Klassieke temas
+am:Դասական թեմաներ
+ar:السمات الكلاسيكية
+az:Klassik mövzular
+bg:Класически теми
+bn:ক্লাসিক থিম
+br:Temas clássicos
+bs:Klasične teme
+by:Класічныя тэмы
+ca:Temes clàssics
+ca-xv:Temes clàssics
+cn:经典主题
+co:Temi classichi
+cy:Themâu clasurol
+cz:Klasické motivy
+de:Klassische Designs
+dk:Klassiske temaer
+el:Κλασικά θέματα
+es:Temas clásicos
+et:Klassikalised teemad
+eu:Gai klasikoak
+fa:پوسته‌های کلاسیک
+fi:Klassiset teemat
+fo:Klassisk tema
+fr:Thèmes classiques
+fy-nl:Klassike tema's
+ga:Téamaí clasaiceacha
+gl:Temas clásicos
+he:ערכות נושא קלאסיות
+hi:क्लासिक थीम
+hr:Klasične teme
+hu:Klasszikus témák
+id:Tema klasik
+it:Temi classici
+ja:クラシックテーマ
+jv:Tema klasik
+ka:კლასიკური თემები
+kr:클래식 테마
+ku:ڕووکارە کلاسیکییەکان
+lt:Klasikinės temos
+lv:Klasiskie motīvi
+mk:Класични теми
+ml:ക്ലാസിക് തീമുകൾ
+mm:ဂန္ထဝင် အပြင်အဆင်များ
+my:Tema klasik
+ne:क्लासिक थिमहरू
+nl:Klassieke thema's
+nn:Klassiske tema
+no:Klassiske temaer
+pa:ਕਲਾਸਿਕ ਥੀਮਾਂ
+pl:Motywy klasyczne
+pt:Temas clássicos
+ro:Teme clasice
+ru:Классические темы
+si:සම්භාව්‍ය තේමා
+sk:Klasické motívy
+sl:Klasične teme
+sp-rs:Klasične teme
+sq:Tema klasike
+sr-rs:Класичне теме
+sv:Klassiska teman
+ta:கிளாசிக் தீம்கள்
+th:ธีมคลาสสิก
+tl:Mga klasikong tema
+tr:Klasik temalar
+tw:經典主題
+uk:Класичні теми
+uz:Klassik mavzular
+vn:Chủ đề cổ điển

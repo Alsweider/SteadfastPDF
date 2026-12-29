@@ -103,6 +103,7 @@ struct ThemeDraft : NonCopyable {
 struct ThemeEditor : NonCopyable {
     Vec<ThemeDraft*> items;
     int builtins = 0;
+    int steadfast = 0;
     int sel = 0; // 0 follows the OS, other rows are one-based
     int field = 0;
     bool dirty = false;
@@ -126,6 +127,7 @@ struct ThemeEditor : NonCopyable {
     void Init() {
         Clear();
         builtins = ThemeGetCount() - len(*gSettings->themes);
+        steadfast = ThemeSteadfastCount();
         for (int i = 0; i < ThemeGetCount(); i++) {
             VecAppend(items, new ThemeDraft(*ThemeAt(i), i));
         }
@@ -139,7 +141,7 @@ struct ThemeEditor : NonCopyable {
 
     int Count() const { return len(items) + 1; }
 
-    ThemeListOrder Order() const { return {builtins, len(items) - builtins}; }
+    ThemeListOrder Order() const { return {builtins, len(items) - builtins, steadfast}; }
 
     int SelectedRow() const { return Order().Row(sel); }
 
