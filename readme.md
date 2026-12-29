@@ -70,6 +70,7 @@ Unsigned Windows builds may trigger SmartScreen warnings. Release downloads can 
 
 ### Documentation and Source
 
+- [SteadfastPDF user guide](docs/steadfast-user-guide.md): session recovery, themes, fonts, privacy, credentials and updates.
 - [SteadfastPDF issues and feature requests](https://github.com/Alsweider/SteadfastPDF/issues)
 - [SumatraPDF Website](https://www.sumatrapdfreader.org/free-pdf-reader)
 - [SumatraPDF User Manual](https://www.sumatrapdfreader.org/manual)
