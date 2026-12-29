@@ -145,31 +145,47 @@ void BridgeAnimationTest() {
     utassert(BridgeAnimation::FitWidth(905, 800) == 900);
     BridgeAnimation player;
     for (bool full : {false, true}) {
-        int duration = full ? 7000 : 4200;
-        int completion = full ? 5000 : 3000;
         utassert(player.Update(324, full));
         utassert(player.Running());
         utassert(player.width == 324 && player.height == 144);
-        utassert(player.FrameAt(duration - 1) == player.LastFrame() - 1);
-        utassert(player.FrameAt(duration + 100) == player.LastFrame());
         int pier = 111 + 115 * player.width;
         int gate = 262 + 56 * player.width;
         unsigned before = player.pixels[pier];
-        utassert(player.DrawFrame(player.FrameAt(completion)));
+        utassert(player.DrawFrame(player.FrameAt(full ? 5000 : 3000)));
         utassert(player.pixels[pier] != before);
         unsigned closed = player.pixels[gate];
-        utassert(player.DrawFrame(player.LastFrame()));
+        auto next = player.FrameAt(full ? 33000 : 4200);
+        utassert(player.DrawFrame(next));
         utassert(player.pixels[gate] != closed);
-        utassert(!player.Running() && !player.Due() && !player.background);
+        if (full) {
+            utassert(player.Running() && player.background);
+            utassert(player.FrameAt(7000) == 168 && player.FrameAt(7100) == 170);
+            player.SetPaused(true);
+            utassert(player.paused && !player.Due());
+            player.SetPaused(false);
+        } else {
+            utassert(player.FrameAt(4199) == 62 && player.FrameAt(4300) == 63);
+            utassert(!player.Running() && !player.Due() && !player.background);
+        }
         utassert(!player.Update(324, full));
-        auto* expected = player.pixels;
         BridgeAnimation skipped;
         utassert(skipped.Update(324, full));
-        utassert(skipped.DrawFrame(skipped.LastFrame()));
-        utassert(memcmp(expected, skipped.pixels, player.width * player.height * sizeof(unsigned)) == 0);
+        skipped.scene.journey = player.scene.journey;
+        auto cycle = full ? player.FrameAt(1000 * Burg::period) : 0;
+        utassert(skipped.DrawFrame(next + cycle));
+        auto bytes = player.width * player.height * sizeof(unsigned);
+        utassert(memcmp(player.pixels, skipped.pixels, bytes) == 0);
         utassert(player.Update(1080, full));
-        utassert(player.frame == player.LastFrame() && !player.Running());
+        utassert(player.frame == next && player.Running() == full);
         utassert(player.width == (full ? 1080 : 900));
+        utassert(player.Update(324, full));
+        utassert(memcmp(player.pixels, skipped.pixels, bytes) == 0);
+        if (full) {
+            utassert(player.DrawFrame(cycle - 1));
+            utassert(player.DrawFrame(cycle));
+            utassert(player.DrawFrame(cycle + next));
+            utassert(memcmp(player.pixels, skipped.pixels, bytes) == 0);
+        }
         player.Reset();
         utassert(!player.pixels && !player.Running());
     }

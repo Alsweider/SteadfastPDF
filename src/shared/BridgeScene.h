@@ -1,12 +1,17 @@
 /* SteadfastPDF | Abendwind. License: GPLv3 */
 // SteadfastPDF | Abendwind. C++17, portable.
 #include "BridgeRaster.h"
+#include "BridgePassage.h"
+#ifndef __wasm__
+#include <string.h>
+#endif
 namespace Burg {
 struct Art {
     Graphics& g;
     C seed = 9471;
     bool rich;
     double t, sec;
+    Passage trip;
     double rnd() {
         seed = seed * 1664525u + 1013904223u;
         return (seed >> 8) / 16777216.;
@@ -45,9 +50,11 @@ struct Art {
         g.polygon(pts, N, c, a);
     }
     void fill(GraphicsPath& path, C c, int a = 255) { g.polygon(path.p, path.n, c, a, path.skip); }
-    void halo(double x, double y, double radius, C c, int brightness) {
+    void halo(double x, double y, double radius, C c, double brightness) {
         P o = g.map({x, y});
         double r = mag(radius * g.s.sx);
+        c = packed(c);
+        if (g.dirty) g.dirty->add(int(o.x - r), int(o.y - r), int(o.x + r + 1), int(o.y + r + 1));
         for (int j = hi(0, int(o.y - r)); j < lo(g.h, int(o.y + r + 1)); j++) {
             for (int i = hi(0, int(o.x - r)); i < lo(g.w, int(o.x + r + 1)); i++) {
                 double dx = i - o.x, dy = j - o.y, u = 1 - (dx * dx + dy * dy) / (r * r);
@@ -56,7 +63,9 @@ struct Art {
         }
     }
     void fir(double x, double y, double h, C c, bool detail = false, bool wind = false) {
-        double gust = -.028 + .021 * sin(2.42 * sec - .0017 * x) + .011 * sin(4.05 * sec + .013 * x);
+        // Shared slow gusts, delayed across the stand. The roots stay fixed.
+        double gust = rich ? -.028 + .022 * sin(rate(1.09) * sec - .004 * x) + .007 * sin(rate(1.84) * sec + .016 * x)
+                           : -.028 + .021 * sin(2.42 * sec - .0017 * x) + .011 * sin(4.05 * sec + .013 * x);
         auto bend = [&](double z) { return wind ? gust * (y - z) * (y - z) / h : 0.; };
         if (wind) {
             for (int i = 0; i < 6; i++) {
@@ -1048,8 +1057,7 @@ struct Art {
         }
     }
 
-    void gate() {
-        double a = smooth((sec - (rich ? 5.12 : 3.06)) / (rich ? 1.54 : 1.04)) * 1.51;
+    void courtyard() {
         // A second arch frames a small court and the recessed keep.
         lancet(1168, 194, 63, 77, 0x382c38);
         lancet(1168, 203, 49, 68, 0x74504a);
@@ -1066,11 +1074,15 @@ struct Art {
         poly({{1137, 271}, {1150, 253}, {1186, 253}, {1199, 271}}, 0xc48b58);
         poly({{1150, 271}, {1161, 253}, {1185, 253}, {1178, 271}}, 0xf5bd74);
         for (int j = 0; j < 3; j++) line({1151 - j * 4, 256 + j * 5}, {1185 + j * 4, 256 + j * 5}, 0x855047, 1);
+    }
+    void gate() {
+        double a = (rich ? trip.opening(sec) : smooth((sec - 3.06) / 1.04)) * 1.51;
         // Hinge points remain at the jambs. Upper edges recede with the leaves.
         for (int s : sides) {
+            double sn = sin(a), cs = cos(a);
             auto project = [&](double u, double y) -> P {
-                double d = u * sin(a);
-                return {1168 + s * (31.5 - u * 31.5 * cos(a) - d * 6), y + (241 - y) * d * .23};
+                double d = u * sn;
+                return {1168 + s * (31.5 - u * 31.5 * cs - d * 6), y + (241 - y) * d * .23};
             };
             auto top = [](double u) { return 193 + 41.58 * (1 - u) - 13 * lo(u, 1 - u); };
             for (int j = 0; j < 6; j++) {
@@ -1094,67 +1106,91 @@ struct Art {
         }
     }
     void candle(double x, double y, double w, double h, double phase) {
-        double warm =
-            .47 + .17 * sin(8.7 * sec + phase) + .12 * sin(15.6 * sec + phase * 2) + .18 * sin(4.2 * sec + phase * 3);
+        // A steady bed of light with slow, independent variations in each room.
+        double warm = rich ? .53 + .125 * sin(rate(1.12) * sec + phase) + .032 * sin(rate(2.13) * sec + phase * 2) +
+                                 .085 * sin(rate(.54) * sec + phase * 3)
+                           : .47 + .17 * sin(8.7 * sec + phase) + .12 * sin(15.6 * sec + phase * 2) +
+                                 .18 * sin(4.2 * sec + phase * 3);
         lancet(x, y + 3, w * .66, h - 4, mix(0x693832, 0xe69043, warm));
         if (w > 8) {
             rect(x - 1, y + 4, 2, h - 4, 0x50373a);
             rect(x - w * .5, y + h * .45, w, 1.6, 0x53373a);
         }
-        halo(x, y + h * .73, w * 1.35, 0xf79034, int(1 + 5 * warm));
+        halo(x, y + h * .73, w * 1.35, 0xf79034, rich ? 1.1 + 4.2 * warm : int(1 + 5 * warm));
     }
     void pennon() {
         // A single wind field also bends the firs below.
         line({1008, 57}, {1008, 13}, 0x332d37, 2.3);
         line({1009, 49}, {1009, 13}, 0xba895a, .8);
         dot(1008, 12, 2.8, 2.8, 0xf6c478);
-        auto cloth = [&](double u, double v) -> P {
-            double wave = sin(7.5 * u - 5.3 * sec) + .32 * sin(13 * u - 7.9 * sec);
-            double b = u * (5 * wave + 4 * sin(2.42 * sec) + 7);
-            return {1007 - 86 * u + u * 2 * wave, 17 + b + (23 - 11 * u) * v};
+        // A shared edge belongs to two strips. Evaluate each wave just once.
+        struct Fold {
+            double x, y, h;
+            P at(double v) const { return {x, y + h * v}; }
         };
+        double wind = 4 * sin((rich ? rate(1.09) : 2.42) * sec);
+        auto fold = [&](double u) -> Fold {
+            double wave =
+                sin(7.5 * u - (rich ? rate(3.55) : 5.3) * sec) + .32 * sin(13 * u - (rich ? rate(5.15) : 7.9) * sec);
+            double b = u * (5 * wave + wind + 7);
+            return {1007 - 86 * u + u * 2 * wave, 17 + b, 23 - 11 * u};
+        };
+        auto left = fold(0);
         for (int i = 0; i < 48; i++) {
             double a = i / 48., b = (i + 1) / 48.;
-            C blue = mix(0x102936, 0x396177, .48 + .41 * cos(7.5 * a - 5.3 * sec));
+            auto right = fold(b);
+            C blue = mix(0x102936, 0x396177, .48 + .41 * cos(7.5 * a - (rich ? rate(3.55) : 5.3) * sec));
             for (int k : pair01) {
                 auto notch = [k](double u) { return .5 + (k ? 1 : -1) * .5 * sat((u - .754) / .246); };
-                poly({cloth(a, k), cloth(b, k), cloth(b, notch(b)), cloth(a, notch(a))}, blue);
-                line(cloth(a, k), cloth(b, k), 0xe5b568, 1.5);
-                if (a > .75) line(cloth(a, notch(a)), cloth(b, notch(b)), 0xefbf69, 1.3);
+                P u = left.at(k), v = right.at(k), p = left.at(notch(a)), q = right.at(notch(b));
+                poly({u, v, q, p}, blue);
+                line(u, v, 0xe5b568, 1.5);
+                if (a > .75) line(p, q, 0xefbf69, 1.3);
             }
+            left = right;
         }
-        for (double u = .1; u < .22; u += .085) line(cloth(u, .04), cloth(u, .96), 0xe2af5f, 2.7);
+        for (double u = .1; u < .22; u += .085) {
+            auto bar = fold(u);
+            line(bar.at(.04), bar.at(.96), 0xe2af5f, 2.7);
+        }
     }
-    void grove() {
+    void movingFirs() {
         seed = 1493;
         fir(43, 304, 285, 0x152832, true, true);
         fir(113, 283, 185, 0x1a3038, true, true);
+    }
+    void grove() {
+        // Preserve the original sequence of branch shapes for the static trees.
+        seed = 1493;
+        for (int i = 0; i < 2 * (1 + 2 * 22); i++) rnd();
         fir(146, 290, 141, 0x203439, true, true);
         fir(183, 293, 88, 0x243536, true, true);
         fir(1415, 507, 366, 0x142633, true, true);
         fir(1340, 498, 251, 0x172b32, true, true);
         fir(1292, 492, 143, 0x182b34, true, true);
     }
-    void rider() {
-        // Four-beat walk. A planted hoof moves back relative to the body.
-        double u = sat(sec / 6.65), distance = 107 * (u - .2 * u * u * u * u * u);
-        double x = 68 + distance, y = 322 + .0025 * (167 - x) * (167 - x);
-        double phase = distance / 17.;
-        double walk = 1 - smooth((sec - 5.8) / .85), beat = sin(12.56637 * phase) * walk;
-        auto state = g.Save();
-        g.TranslateTransform(x, y);
-        g.ScaleTransform(.88, .88);
+    void horse(Guest kind, double distance) {
+        // One full four-beat walk in just over a second. Account for the 1.03 deck scale.
+        constexpr double stride = 40.;
+        double phase = distance / (stride * 1.03);
+        double beat = sin(2 * tau * phase - .4);
+        double sway = sin(tau * phase + .6);
         dot(1, 0, 29, 2.4, 0x714534, 102);
-        C mane = 0x291f2a, coat = 0x53332f, mail = 0x363441;
+        C mane = 0x291f2a, coat = kind == Noble ? 0xb69379 : kind == Packhorse ? 0x73402b : 0x53332f, mail = 0x363441;
         auto leg = [&](int side, bool fore) {
             double step = phase + (side == 1 ? .5 : 0) + (fore ? .75 : 0);
             step -= int(step);
-            double a = fore ? 12 : -12, lift = step < .57 ? 0 : sin((step - .57) * 7.306);
-            double toe = a + (step < .57 ? 5.5 - step * 19.3 : -5.5 + (step - .57) * 25.58);
-            lift *= walk;
-            toe = a + (toe - a) * walk + side * 2.7 * (1 - walk);
-            double knee = a + (fore ? 2 : -4) + .43 * (toe - a) + lift * (fore ? 5 : 3);
-            P ankle = {toe - 1, -3 - 5 * lift}, joint = {knee, -11 - 3 * lift};
+            // The hoof is stationary on the deck during stance. During swing it
+            // covers a full stride in world space with zero end velocity.
+            constexpr double stance = .60;
+            double swing = sat((step - stance) / (1. - stance));
+            double arc = 4 * swing * (1 - swing);
+            double lift = arc * arc;
+            double a = fore ? 12 : -12;
+            double toe = a + stride * (stance * .5 - step + smooth(swing));
+            double knee = a + (fore ? 1. : -3.2) + .47 * (toe - a) + lift * (fore ? 4.6 : -1.2);
+            P ankle = {toe - .9 - lift * 1.1, -3 - (fore ? 5.3 : 4.6) * lift};
+            P joint = {knee, -11 - 2.8 * lift - .8 * (toe - a) * (toe - a) / 144.};
             C c = side == 1 ? coat : mane;
             line({a, -21}, joint, c, 4);
             line(joint, ankle, c, 2.4);
@@ -1163,12 +1199,18 @@ struct Art {
         };
         leg(-1, false);
         leg(-1, true);
-        g.TranslateTransform(0, beat * .53);
-        poly({{-14, -27}, {-21, -25}, {-27, -17 + beat}, {-29, -11 + beat}, {-23, -13}, {-18, -20}}, mane);
+        g.TranslateTransform(0, beat * .35);
+        poly({{-14, -27},
+              {-21, -25},
+              {-27 + sway, -17 + .5 * sway},
+              {-29 + 1.5 * sway, -11 + sway},
+              {-23, -13},
+              {-18, -20}},
+             mane);
         dot(-11, -22, 8, 7.8, coat);
         dot(0, -21, 14, 7, coat);
         dot(11, -22, 7, 8, coat);
-        double nod = sin(6.283 * phase);
+        double nod = -.9 + .74 * sin(2 * tau * phase - 1.5);
         poly({{7, -24},
               {12, -35 + nod},
               {18, -38 + nod},
@@ -1183,58 +1225,272 @@ struct Art {
         line({24, -30 + nod}, {26, -31 + nod}, 0xe9b175, 1.2);
         line({23, -29 + nod}, {7, -33}, mane, 1.1);
         dot(21, -34 + nod, 1, 1, 0x181a24);
-        g.TranslateTransform(0, -beat * .53);
+        g.TranslateTransform(0, -beat * .35);
         leg(1, false);
         leg(1, true);
-        g.TranslateTransform(0, beat * .53);
+        g.TranslateTransform(0, beat * .35);
         poly({{-12, -28}, {8, -29}, {7, -18}, {-3, -14}, {-12, -19}}, 0x243b45);
         line({-11, -19}, {-3, -15}, 0xd2a45e, 1.3);
         line({-3, -15}, {7, -18}, 0xd2a45e, 1.3);
-        // Lance, mantle, hauberk, helm and shield.
-        line({7, -20}, {12, -66}, 0x392937, 1.65);
-        poly({{10, -64}, {13, -72}, {14, -63}}, 0x626071);
-        line({13, -72}, {14, -63}, 0xffda8c, .95);
-        poly({{-5, -44}, {-18, -32 + beat}, {-24, -30 + beat}, {-12, -28}, {0, -32}}, 0x2a3749);
-        poly({{-6, -44}, {3, -45}, {7, -31}, {4, -26}, {-8, -28}}, mail);
-        line({2, -42}, {9, -35}, mail, 3.8);
-        line({9, -35}, {10, -36}, 0xc39262, 2);
-        line({-1, -28}, {5, -24}, mail, 4);
-        line({5, -24}, {3, -15}, 0x242536, 3);
-        line({2, -15}, {7, -15}, mane, 2.8);
-        poly({{-5, -45}, {-5, -51}, {0, -55}, {5, -51}, {5, -44}}, 0x484957);
-        poly({{0, -55}, {5, -51}, {5, -44}, {2, -45}}, 0xc19d79);
-        line({-2, -49}, {6, -49}, 0x171d29, 1.65);
-        poly({{-10, -40}, {1, -40}, {0, -32}, {-5, -28}, {-10, -33}}, 0xc79c5e);
-        poly({{-9, -39}, {0, -39}, {-1, -33}, {-5, -30}, {-9, -34}}, 0x243b4b);
-        line({-8, -34}, {-2, -38}, 0xcaa565, 1.5);
+        if (kind == Packhorse) {
+            // Rolled cloth and a strapped wooden pannier.
+            rect(-12, -38, 22, 10, 0x563330);
+            rect(-10, -37, 19, 7, 0x995435);
+            line({-13, -39}, {6, -39}, 0x18434a, 6);
+            dot(6, -39, 3, 3, 0x639188);
+            dot(6, -39, 1.4, 1.4, 0x1e424a);
+            rect(-13, -31, 22, 15, 0x352535);
+            rect(-12, -30, 20, 13, 0xa45c30);
+            rect(-12, -27, 20, 2, 0xefaf54);
+            for (int xx : sides) {
+                rect(-3 + xx * 6, -42, 2, 25, 0x4a2a27);
+                rect(-3 + xx * 6, -26, 2, 3, 0xffd675);
+            }
+        } else if (kind == Noble) {
+            double fly = 2.4 * sin(phase * tau * .5);
+            poly({{-3, -45}, {-18, -36 + fly}, {-30, -35 + fly}, {-17, -27}, {-3, -26}, {5, -31}, {4, -44}}, 0x77253a);
+            line({-28, -34 + fly}, {-17, -27}, 0xe79e4b, 1.6);
+            line({-17, -27}, {-5, -27}, 0xf6be5e, 1.4);
+            poly({{-5, -44}, {2, -46}, {6, -32}, {-5, -30}}, 0xb3373b);
+            line({-3, -44}, {6, -43}, 0xffdea1, 3);
+            line({0, -41}, {9, -34}, 0x782132, 4);
+            line({8, -35}, {11, -35}, 0xefaf72, 2);
+            line({-2, -30}, {5, -24}, 0x512436, 5);
+            line({5, -24}, {3, -15}, mane, 3);
+            line({2, -15}, {7, -15}, mane, 3);
+            dot(0, -49, 4.7, 5.4, 0x3e2230);
+            rect(1, -51, 4, 6, 0xe29d6b);
+            dot(-1, -54, 7, 3.8, 0x722136);
+            line({-7, -53}, {6, -53}, 0xe8a34a, 1.6);
+            poly({{-3, -55}, {-8, -61}, {-14, -61 + fly}, {-18, -57 + fly}, {-11, -59 + fly}}, 0xffdc91);
+        } else {
+            // Lance, mantle, hauberk, helm and shield.
+            line({7, -20}, {12, -66}, 0x392937, 1.65);
+            poly({{10, -64}, {13, -72}, {14, -63}}, 0x626071);
+            line({13, -72}, {14, -63}, 0xffda8c, .95);
+            poly({{-5, -44}, {-18, -32 + .55 * sway}, {-24, -30 + sway}, {-12, -28}, {0, -32}}, 0x2a3749);
+            poly({{-6, -44}, {3, -45}, {7, -31}, {4, -26}, {-8, -28}}, mail);
+            line({2, -42}, {9, -35}, mail, 3.8);
+            line({9, -35}, {10, -36}, 0xc39262, 2);
+            line({-1, -28}, {5, -24}, mail, 4);
+            line({5, -24}, {3, -15}, 0x242536, 3);
+            line({2, -15}, {7, -15}, mane, 2.8);
+            poly({{-5, -45}, {-5, -51}, {0, -55}, {5, -51}, {5, -44}}, 0x484957);
+            poly({{0, -55}, {5, -51}, {5, -44}, {2, -45}}, 0xc19d79);
+            line({-2, -49}, {6, -49}, 0x171d29, 1.65);
+            poly({{-10, -40}, {1, -40}, {0, -32}, {-5, -28}, {-10, -33}}, 0xc79c5e);
+            poly({{-9, -39}, {0, -39}, {-1, -33}, {-5, -30}, {-9, -34}}, 0x243b4b);
+            line({-8, -34}, {-2, -38}, 0xcaa565, 1.5);
+        }
+    }
+    void walker(Guest kind, double distance) {
+        bool monk = kind == Monk, priest = kind == Priest, trader = kind == Merchant;
+        C ink = 0x241e2a, skin = 0xe6a069, gold = 0xf1bc63;
+        C cloth = monk ? 0x674032 : priest ? 0x282438 : trader ? 0x903d30 : 0x38545a;
+        double phase = distance / (28. * 1.03), sway = sin(tau * phase);
+        double rise = .95 * sway * sway;
+        dot(0, 0, 10, 1.3, 0x603329, 110);
+        // Heel remains stationary for the supporting half-stride.
+        for (int side : sides) {
+            double q = fmod(phase + (side < 0 ? .5 : 0), 1.);
+            double foot = 28. * (.25 - q + smooth((q - .5) * 2));
+            double lift = q < .5 ? 0 : 4.1 * sin(6.283185 * (q - .5));
+            C leg = side < 0 ? ink : 0x402c30;
+            P knee(foot * .48 + lift * .86, -10 - lift * .56);
+            line({0, -18 - rise}, knee, leg, 4.2);
+            line(knee, {foot, -1 - lift}, leg, 3.2);
+            line({foot - 1, -1 - lift}, {foot + 3, -1 - lift}, ink, 2.4);
+        }
+        g.TranslateTransform(0, -rise);
+        // Mantle cut, headgear and carried objects remain distinct at icon scale.
+        double hem = monk || priest ? -4 : trader ? -12 : -14;
+        poly({{-4, -32}, {3, -32}, {5, -24}, {4, -21}, {7, hem}, {-2, hem + 1}, {-9 + sway, hem}, {-5, -23}}, cloth);
+        poly({{-4, -31}, {-1, -29}, {-2, -21}, {-4, hem}, {-9 + sway, hem}, {-5, -23}}, mix(cloth, ink, .56));
+        line({-6, -21}, {4, -21}, monk ? 0xe1b472 : ink, 1.6);
+        if (monk) line({2, -21}, {1 + sway, -10}, 0xe1b472, 1);
+        dot(1, -35, 4, 5, 0x36212b);
+        poly({{1, -38}, {5, -37}, {6, -34}, {5, -34}, {5, -31}, {1, -31}}, skin);
+        if (monk) {
+            poly({{-8, -32}, {-4, -40}, {1, -41}, {6, -38}, {2, -37}, {2, -32}, {6, -29}, {2, -26}, {-8, -28}},
+                 0x47282a);
+            line({-4, -40}, {2, -40}, 0xb46c44, 1.3);
+            poly({{2, -33}, {6, -33}, {4, -28}, {2, -30}}, 0xbf9973);
+            double grip = 8 + 2 * sway;
+            line({grip + 1, -43}, {8 + 5 * sway, rise}, 0x39212a, 1.8);
+            dot(grip + 1, -43, 1.6, 1.6, gold);
+            line({-1, -30}, {2, -23}, cloth, 6);
+            line({1, -24}, {grip, -26}, 0x805038, 4.8);
+            dot(grip, -26, 1.8, 1.8, skin);
+        } else if (priest) {
+            poly({{-4, -37}, {-5, -41}, {-2, -40}, {0, -43}, {2, -41}, {5, -42}, {5, -37}}, ink);
+            poly({{-5, -31}, {4, -31}, {7, -16}, {-7, -16}}, 0xe8cda5);
+            line({-3, -31}, {-3, -16}, 0x99432e, 2.4);
+            line({3, -31}, {4, -16}, 0x99432e, 2.4);
+            rect(4, -29, 6, 9, 0x572a2c);
+            rect(5, -28, 4, 1, gold);
+            line({-2, -28}, {0, -22}, 0xbe9573, 5);
+            line({-1, -22}, {6, -24}, 0xf3ddad, 4);
+            dot(7, -24, 1.7, 1.6, skin);
+        } else {
+            if (trader) {
+                dot(0, -39, 6, 3.7, 0x762633);
+                line({-6, -38}, {5, -38}, 0xc77040, 2);
+                poly({{2, -33}, {6, -33}, {4, -28}, {2, -29}}, ink);
+                line({4, -31}, {-5, -20}, gold, 1.4);
+                rect(-8, -22, 7, 7, 0x4c2832);
+                rect(-8, -22, 7, 2, 0xdf9145);
+                line({0, -29}, {-3, -23}, cloth, 5);
+                line({-3, -23}, {-9, -23}, 0x6d2d2b, 4);
+                dot(-9, -23, 1.8, 1.8, skin);
+            } else {
+                // Sheaf lashed across the back and a broad straw hat.
+                poly({{-10, -17}, {-17, -35}, {-8, -38}, {-5, -18}}, 0x784128);
+                for (int i = 0; i < 5; i++) {
+                    double x = -17 + i * 2.35, y = -36 - (i * 7 % 5);
+                    line({-9 + i * .65, -18}, {x, y}, i % 2 ? 0xd08939 : 0xe9b256, 1.6);
+                    line({x, y}, {x - 1, y - 3}, 0xffcf70, 1.9);
+                }
+                line({-14, -28}, {-6, -30}, ink, 2);
+                poly({{-10, -37}, {-5, -39}, {-3, -43}, {4, -43}, {6, -39}, {11, -37}}, 0xb57332);
+                line({-10, -37}, {11, -37}, 0x422532, 1.8);
+                line({-9, -38}, {10, -38}, 0xf8c764, 1.2);
+                line({0, -29}, {4, -23}, cloth, 4.2);
+                line({4, -23}, {5 + 5 * sway, -18}, 0xbb7051, 3.3);
+                dot(5 + 5 * sway, -18, 1.7, 1.8, skin);
+            }
+        }
+    }
+
+    // Route coordinate increases towards the castle. The last bend shortens
+    // the side view and the far jamb hides travellers inside the passage.
+    struct Pose {
+        double x, y, sx, sy;
+    };
+    Pose pose(const Passage& trip, double advance) {
+        double d = trip.entering ? advance : Passage::length - advance;
+        double x = d - 46, y = 304 + .00167 * pow(hi(0., 202 - x), 2);
+        double turn = sat((x - 1040) / 166.);
+        if (turn > 0) {
+            x = 1040 + 166 * turn + 41 * turn * turn - 79 * turn * turn * turn;
+            y = 304 + 7 * sin(turn * 3.14159265359) - 43 * turn * turn * turn;
+        }
+        double inside = sat((d - 1252.) / 68.);
+        x += 44 * inside * inside + hi(0., d - 1320.);
+        y -= 7 * inside;
+        double scale = 1.03 - .30 * smooth(turn) - .17 * inside;
+        double narrow = 1 - .40 * smooth(turn);
+        int face = trip.entering ? 1 : -1;
+        return {x, y, face * scale * narrow, scale};
+    }
+    void traveller(const Passage& trip, double advance, Guest kind) {
+        if (advance < 0 || advance > Passage::length) return;
+        Pose p = pose(trip, advance);
+        auto state = g.Save();
+        g.SetClip(RectF(0, 0, 1186, 640));
+        g.TranslateTransform(p.x, p.y);
+        g.ScaleTransform(p.sx, p.sy);
+        if (kind == Knight || kind == Noble || kind == Packhorse) {
+            horse(kind, advance);
+        } else {
+            walker(kind, advance);
+        }
         g.Restore(state);
     }
-    void moving() {
-        grove();
+    void traffic(const Passage& trip) {
+        double advance = trip.progress(sec);
+        if (trip.kind == Merchant && advance >= 0 && advance <= Passage::length + 66) {
+            // Keep the rope attached at both ends, including on the bend.
+            Pose hand = pose(trip, advance), rein = pose(trip, advance - 66);
+            P a(hand.x - 9 * hand.sx, hand.y - 23 * hand.sy);
+            P b(rein.x + 24 * rein.sx, rein.y - 29 * rein.sy);
+            P sag((a.x + b.x) * .5, (a.y + b.y) * .5 + 3.);
+            auto state = g.Save();
+            g.SetClip(RectF(0, 0, 1186, 640));
+            line(a, sag, 0x513131, 1.15);
+            line(sag, b, 0x513131, 1.15);
+            g.Restore(state);
+            traveller(trip, advance - 66, Packhorse);
+        }
+        traveller(trip, advance, trip.kind);
+    }
+    void deckEdge() {
+        // Near edge of the deck overlaps the hooves, far stones remain behind.
+        if (t >= .66) {
+            rect(191, 300, 888, 4, 0x945b46);
+            rect(191, 300, 888, 2, 0xffd385);
+            rect(191, 304, 888, 4, 0xf6be74);
+        }
+    }
+
+    enum Layer {
+        Flag,
+        Light1,
+        Light2,
+        Light3,
+        Light4,
+        Light5,
+        Doors,
+        Left,
+        Right,
+        People,
+        Edge,
+        Fir,
+        Birds,
+        Layers
+    };
+    void moving(Damage* changes = nullptr) {
+        auto layer = [&](Layer id) { g.dirty = changes ? changes + id : nullptr; };
+        if (!rich) {
+            movingFirs();
+            grove();
+        }
+        layer(Flag);
         pennon();
+        layer(Light1);
         candle(1270, 94, 10, 21, 1.8);
+        layer(Light2);
         candle(1292, 133, 10, 21, 4.7);
+        layer(Light3);
         candle(1055, 167, 10, 23, 2.4);
+        layer(Light4);
         candle(1092.63, 201, 6.37, 13, 3.8);
+        layer(Light5);
         candle(1230.63, 169, 6.37, 13, 7.1);
+        layer(Doors);
+        if (!rich || t < 1) courtyard();
         gate();
-        if (rich) rider();
-        if (rich) {
-            for (int i = 0; i < 5; i++) {
-                double x = 535 + 201 * smooth(t / 1.4) + i * 25,
-                       y = 135 - 34 * smooth(t / 1.4) + mag(i - 2) * 9 - 6 * sin(i * 3.1 + smooth(t / 1.4) * 5);
-                double h = 4 + 3 * sin(29 * smooth(t / 1.4) + i * 1.9);
-                double w = 9 - mag(i - 2);
-                poly({{x - w, y - h},
-                      {x - 3, y - h * .8},
-                      {x, y - 1},
-                      {x + 4, y - h * .7},
-                      {x + w, y - h * .91},
-                      {x + 3, y - h * .22},
-                      {x, y + 2},
-                      {x - 4, y - h * .31}},
-                     0x45323b);
-            }
+        if (!rich) return;
+        layer(Left);
+        movingFirs();
+        seed = 1653;
+        fir(130, 292, 127, 0x1d343b, true, true);
+        layer(Right);
+        fir(1325, 379, 181, 0x152832, true, true);
+        layer(People);
+        traffic(trip);
+        layer(Edge);
+        deckEdge();
+        layer(Fir);
+        seed = 377;
+        fir(8, 404, 103, 0x152832, true, true);
+        layer(Birds);
+        // The flock crosses both boundaries completely while out of sight.
+        double flight = fmod(sec + 6., 54.);
+        if (flight > 24) return;
+        for (int i = 0; i < 5; i++) {
+            double x = -126 + 72 * flight + i * 25;
+            double y = 116 + 23 * sin(.26 * flight) + mag(i - 2) * 9 - 5 * sin(i * 3.1 + flight * .9);
+            double h = 2.4 + 4.5 * sin(9 * flight + i * 1.9);
+            double w = 9 - mag(i - 2);
+            poly({{x - w, y - h},
+                  {x - 3, y - h * .8},
+                  {x, y - 1},
+                  {x + 4, y - h * .7},
+                  {x + w, y - h * .91},
+                  {x + 3, y - h * .22},
+                  {x, y + 2},
+                  {x - 4, y - h * .31}},
+                 0x45323b);
         }
     }
     void masonry() {
@@ -1248,27 +1504,66 @@ class Scene {
     int w = 0, h = 0;
     bool rich = false;
     bool built = false;
+    bool engraved = false;
     C* bg = nullptr;
+    Damage changes[Art::Layers]{};
+    C* retained = nullptr;
+    static void copy(C* dst, const C* src, int n) {
+        if (n <= 0) return;
+#ifdef __wasm__
+        __builtin_memcpy(dst, src, n * sizeof(C));
+#else
+        memcpy(dst, src, n * sizeof(C));
+#endif
+    }
+    void restore(C* out) {
+        for (auto& d : changes) {
+            int x = hi(0, d.x0), n = lo(w, d.x1) - x;
+            if (n > 0)
+                for (int y = hi(0, d.y0); y < lo(h, d.y1); y++) copy(out + y * w + x, bg + y * w + x, n);
+            d = {};
+        }
+    }
+    // The river reflects only the immobile strip below the road. Store
+    // the tinted, unshifted rows in the unused bottom of the background.
+    void prepareRiver() {
+        int base = int(w * 557. / 1440);
+        for (int y = base; y < h; y++) {
+            double q = (y - base) * 1440. / w;
+            int row = hi(0, base - 1 - int((y - base) * 1.25));
+            for (int x = 0; x < w; x++)
+                bg[y * w + x] = 0xff000000 | mix(bg[row * w + x], packed(0x243b4d), .29 + q * .004);
+        }
+    }
     void river(C* pixels, double t) {
         int y0 = int(w * 557. / 1440);
         for (int y = y0; y < h; y++) {
             double q = (y - y0) * 1440. / w;
             int k = int(q);
             int shift =
-                rich ? int((2 + .12 * q) * w / 1440. * (sin(2.7 * k + 9 * smooth(t)) + sin(.67 * k - 5 * smooth(t))))
+                rich ? int((2 + .12 * q) * w / 1440. * (sin(2.7 * k + rate(1.38) * t) + sin(.67 * k - rate(.73) * t)))
                      : 0;
+            if (engraved) {
+                C* dst = pixels + y * w;
+                const C* src = bg + y * w;
+                int left = hi(0, -shift), right = hi(0, shift);
+                for (int x = 0; x < left; x++) dst[x] = src[0];
+                copy(dst + left, src + right, w - left - right);
+                for (int x = w - right; x < w; x++) dst[x] = src[w - 1];
+                continue;
+            }
             int row = hi(0, y0 - 1 - int((y - y0) * 1.25));
             C* src = pixels + row * w;
             for (int x = 0; x < w; x++) {
                 C c = src[bound(x + shift, 0, w - 1)];
-                pixels[y * w + x] = 0xff000000 | mix(c, 0x243b4d, .29 + q * .004);
+                pixels[y * w + x] = 0xff000000 | mix(c, packed(0x243b4d), .29 + q * .004);
             }
         }
         Graphics g(w, h, pixels);
         Art a(g, rich, t, w);
         for (int j = 0; j < (rich ? 178 : 75); j++) {
             double x = 130 + a.rnd() * 1140, b = 558 + a.rnd() * 82;
-            double v = rich ? sin(11 * smooth(t) + j) : 0;
+            double v = rich ? sin(rate(1.54) * t + j) : 0;
             int alpha = int(42 + a.rnd() * 76 + 23 * v);
             double dh = .8 + a.rnd() * 2;
             a.rect(x + v * 5, b, 3 + a.rnd() * 53, dh, j % 3 ? 0xffcd86 : 0x172b37, alpha);
@@ -1283,36 +1578,56 @@ class Scene {
   private:
     void landscape() {
         Graphics g(w, h, bg);
-        for (int i = 0; i < w * h; i++) bg[i] = 0xff263344;
+        for (int i = 0; i < w * h; i++) bg[i] = packed(0xff263344);
         Art a(g, rich, 0, w);
         a.sky();
         a.land();
         a.foreground();
+        if (rich) a.grove();
     }
 
   public:
-    void draw(C* out, double fraction) {
-        double t = sat(fraction) * (rich ? 7. / 5. : 4.2 / 3.);
-        // Once the last beam is removed the masonry never changes.
-        // Reuse the landscape buffer without keeping a third image.
+    Journey journey{};
+    // Only the construction uses unwrapped time. All motion shares a closed clock.
+    // The player keeps the output buffer alive across successive frames.
+    void drawRetained(C* out, double seconds) {
+        double t = rich ? sat(seconds / 5.) : sat(seconds / 4.2) * (4.2 / 3.);
+        double phase = rich ? fmod(seconds, period) : t * 3.;
+        if ((t < .648 && built) || (t < 1 && engraved)) {
+            landscape();
+            engraved = built = false;
+        }
         if (t >= .648 && !built) {
             Graphics g(w, h, bg);
             Art a(g, rich, t, w);
             a.masonry();
             built = true;
-        } else if (t < .648 && built) {
-            landscape();
-            built = false;
         }
-        for (int i = 0; i < w * h; ++i) out[i] = bg[i];
+        if (rich && t >= 1 && !engraved) {
+            Graphics g(w, h, bg);
+            Art a(g, rich, 1, w);
+            a.inscription();
+            a.courtyard();
+            prepareRiver();
+            engraved = true;
+        }
+        if (engraved && out == retained)
+            restore(out);
+        else {
+            copy(out, bg, w * int(w * 557. / 1440));
+            for (auto& d : changes) d = {};
+        }
+        retained = engraved ? out : nullptr;
         {
             Graphics g(w, h, out);
             Art a(g, rich, t, w);
-            a.moving();
+            a.sec = phase;
+            if (rich) a.trip = journey.at(phase);
+            a.moving(engraved ? changes : nullptr);
             if (!built) a.masonry();
-            if (t >= .622) a.inscription();
+            if (t >= .622 && !engraved) a.inscription();
         }
-        river(out, sat(fraction));
+        river(out, phase);
     }
 };
 } // namespace Burg

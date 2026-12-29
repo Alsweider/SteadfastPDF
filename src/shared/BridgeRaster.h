@@ -1,6 +1,16 @@
 /* SteadfastPDF | Abendwind. License: GPLv3 */
 // Small, self-contained scan converter. ARGB words, top-down, opaque.
+#ifdef __wasm__
+extern "C" {
+double sin(double);
+double cos(double);
+double pow(double, double);
+double atan2(double, double);
+double fmod(double, double);
+}
+#else
 #include <math.h>
+#endif
 
 namespace Burg {
 
@@ -36,6 +46,29 @@ inline C mix(C a, C b, double u) {
             (((a & 0xff00) * j + (b & 0xff00) * k) & 0xff0000u)) >>
            8;
 }
+// Channel exchange commutes with the integer RGB blend. Store the target
+// format directly so the browser needs no full-frame conversion pass.
+inline C packed(C c) {
+#ifdef BURG_RGBA
+    return (c & 0xff00ff00u) | ((c & 255) << 16) | ((c >> 16) & 255);
+#else
+    return c;
+#endif
+}
+struct Damage {
+    int x0 = 0, y0 = 0, x1 = 0, y1 = 0;
+    void add(int l, int t, int r, int b) {
+        if (l >= r || t >= b) return;
+        if (x0 == x1) {
+            *this = {l, t, r, b};
+            return;
+        }
+        x0 = lo(x0, l);
+        y0 = lo(y0, t);
+        x1 = hi(x1, r);
+        y1 = hi(y1, b);
+    }
+};
 struct P {
     float x, y;
     P() = default;
@@ -82,6 +115,7 @@ struct RectF {
 };
 struct Graphics {
     C* px;
+    Damage* dirty = nullptr;
     int w, h;
     struct State {
         double sx = 1, sy = 1, tx = 0, ty = 0;
@@ -161,6 +195,9 @@ struct Graphics {
     void box(double x, double y, double dx, double dy, C c, C end, int alpha, int fade, bool horizontal = false) {
         P l = map({x, y}), r = map({x + dx, y + dy});
         double lft = lo(l.x, r.x), rgt = hi(l.x, r.x);
+        c = packed(c);
+        end = packed(end);
+        if (dirty) dirty->add(int(lft), int(l.y), int(rgt) + 1, int(r.y) + 1);
         if (rgt <= lft || r.y <= l.y) return;
         for (int j = hi(s.top, int(l.y)); j < lo(s.bottom, int(r.y) + 1); j++) {
             double coverage = lo(double(r.y), j + 1.) - hi(double(l.y), double(j));
@@ -177,8 +214,16 @@ struct Graphics {
     }
     void polygon(const P* data, int n, C c, int alpha = 255, const bool* skip = nullptr) {
         if (n < 3 || n > 384 || alpha <= 0) return;
-        P p[384];
-        float xs[384], coverage[limit + 1];
+        if (n <= 20)
+            scan<20>(data, n, c, alpha, skip);
+        else
+            scan<384>(data, n, c, alpha, skip);
+    }
+    template <int capacity>
+    void scan(const P* data, int n, C c, int alpha, const bool* skip) {
+        c = packed(c);
+        P p[capacity];
+        float xs[capacity], coverage[limit + 1];
         float ymin = float(h), ymax = 0;
         for (int i = 0; i < n; ++i) {
             p[i] = map(data[i]);
@@ -186,14 +231,42 @@ struct Graphics {
             ymax = hi(ymax, p[i].y);
         }
         constexpr int samples = 4;
-        for (int y = hi(s.top, int(ymin)); y < lo(s.bottom, int(ymax) + 1); y++) {
+        const int top = hi(s.top, int(ymin)), bottom = lo(s.bottom, int(ymax) + 1);
+        if (top >= bottom) return;
+        // For tall outlines bucket edges by first row. Keep the original
+        // intersection formula and four sample positions for identical rounding.
+        const bool swept = capacity > 20 && n >= 24 && bottom - top >= 6;
+        int heads[capacity > 20 ? limit * 4 / 9 : 1], next[capacity], active[capacity], used = 0;
+        if (swept) {
+            for (int y = top; y < bottom; y++) heads[y] = -1;
+            for (int i = 0, j = n - 1; i < n; j = i++) {
+                if (skip && skip[i]) continue;
+                int y = hi(top, int(lo(p[i].y, p[j].y)));
+                if (y >= bottom || hi(p[i].y, p[j].y) <= top) continue;
+                next[i] = heads[y];
+                heads[y] = i;
+            }
+        }
+        int minX = w, maxX = -1;
+        for (int y = top; y < bottom; y++) {
+            if (swept) {
+                for (int i = heads[y]; i != -1; i = next[i]) active[used++] = i;
+                for (int k = 0; k < used;) {
+                    int i = active[k], j = i ? i - 1 : n - 1;
+                    if (hi(p[i].y, p[j].y) <= y)
+                        active[k] = active[--used];
+                    else
+                        ++k;
+                }
+            }
             int first = w, last = -1;
             for (int k = 0; k < samples; k++) {
                 float z = y + (k + .5f) / samples;
                 int count = 0;
-                for (int i = 0, j = n - 1; i < n; j = i++) {
-                    if (skip && skip[i]) continue;
-                    P a = p[i], b = p[j];
+                for (int edge = 0; edge < (swept ? used : n); edge++) {
+                    const int i = swept ? active[edge] : edge;
+                    if (!swept && skip && skip[i]) continue;
+                    P a = p[i], b = p[i ? i - 1 : n - 1];
                     if ((a.y > z) == (b.y > z)) continue;
                     float x = a.x + (b.x - a.x) * (z - a.y) / (b.y - a.y);
                     int pos = count++;
@@ -223,11 +296,14 @@ struct Graphics {
                 }
             }
             last = lo(last, w - 1);
+            minX = lo(minX, first);
+            maxX = hi(maxX, last);
             for (int i = first; i <= last; i++) {
                 if (s.arch && i + .5 > gapL[y] && i + .5 < gapR[y]) continue;
                 put(px[y * w + i], c, coverage[i] * (alpha / (255. * samples)));
             }
         }
+        if (dirty) dirty->add(minX, top, maxX + 1, bottom);
     }
 };
 } // namespace Burg
