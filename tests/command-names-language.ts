@@ -1,6 +1,7 @@
-// Commands whose name the app makes up ("Mouse Mode: Hand", "Set Theme 'Dark'")
+// Commands whose name the app makes up ("Mouse Mode: Hand", the system theme)
 // are created when the settings load. Their names must follow a later change of
 // the UI language (#6713); -lang is one: it applies after the settings.
+// The theme menu displays the design names themselves, not translated commands.
 // Also: a shortcut for CmdSetMouseMode without a mode goes to the next mode, it
 // isn't one of those commands.
 //
@@ -8,7 +9,7 @@
 
 import { join } from "node:path";
 import { ControlCommand, type ControlClient } from "./control.ts";
-import { IS_MAC } from "./host.ts";
+import { IS_MAC, IS_WIN } from "./host.ts";
 import { cmdId, ROOT, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import {
   ensureModifierKeysUp,
@@ -46,7 +47,7 @@ type Mode = { title: string; checked: boolean };
 async function mouseModes(client: ControlClient, frame: number): Promise<Mode[]> {
   if (!USE_NG) {
     const tree = await readContextMenuTree(findCanvas(frame));
-    const menu = tree.find((it) => it.items?.some((sub) => /Mouse Mode:|鼠标模式:/.test(sub.text)));
+    const menu = tree.find((it) => it.items?.some((sub) => /Mouse Mode:|鼠标模式:|Mausmodus: /.test(sub.text)));
     return (menu?.items ?? []).map((it) => ({ title: it.text, checked: !!it.checked }));
   }
   // TestMainMenu: path, kind, cmd, disabled, checked, title, accel
@@ -54,7 +55,7 @@ async function mouseModes(client: ControlClient, frame: number): Promise<Mode[]>
   return raw
     .split("\n")
     .map((line) => line.split("\t"))
-    .filter((c) => /^(Mouse Mode:|鼠标模式:)/.test(c[5] ?? ""))
+    .filter((c) => /^(Mouse Mode:|鼠标模式:|Mausmodus: )/.test(c[5] ?? ""))
     .map((c) => ({ title: c[5]!, checked: c[4] === "1" }));
 }
 
@@ -75,8 +76,31 @@ async function themeTitles(client: ControlClient, frame: number): Promise<string
   return out;
 }
 
+function themeLabelFailures(themes: string[], systemLabel: string, editorLabel: string): string[] {
+  const fails: string[] = [];
+  for (const label of ["Dark", systemLabel, editorLabel]) {
+    const count = themes.filter((title) => title === label).length;
+    if (count !== 1) {
+      fails.push(`expected exactly one theme menu entry '${label}', found ${count}`);
+    }
+  }
+  if (themes.some((title) => title.includes("'Dark'"))) {
+    fails.push("the theme menu still contains the old command label for Dark");
+  }
+  return fails;
+}
+
+const systemLabelEn = IS_WIN ? "Follow Windows" : "Match the system light or dark mode";
+const systemLabelCn = IS_WIN ? "跟随 Windows" : systemLabelEn;
+const systemLabelDe = IS_WIN ? "Hell oder dunkel wie Windows" : "Hell oder dunkel wie das System";
+
 // -for-testing defaults to English but still honors an explicit UiLanguage.
-async function checkTestLanguage(setting: string, prefix: string): Promise<void> {
+async function checkTestLanguage(
+  setting: string,
+  prefix: string,
+  systemLabel: string,
+  editorLabel: string,
+): Promise<void> {
   const dir = writeAppdata("test-ui-language", "CheckForUpdates = false\nRestoreSession = false\n" + setting);
   const { proc, client, frame } = await launchControlled(["-appdata", dir, PDF]);
   try {
@@ -85,6 +109,10 @@ async function checkTestLanguage(setting: string, prefix: string): Promise<void>
     if (!modes.some((mode) => mode.title.startsWith(prefix))) {
       throw new Error(`expected ${prefix} with ${setting || "no UiLanguage"}, got ${JSON.stringify(modes)}`);
     }
+    const fails = themeLabelFailures(await themeTitles(client, frame), systemLabel, editorLabel);
+    if (fails.length) {
+      throw new Error(`theme menu with ${setting || "no UiLanguage"}: ${fails.join("; ")}`);
+    }
   } finally {
     client.close();
     await killAndWait(proc);
@@ -92,8 +120,9 @@ async function checkTestLanguage(setting: string, prefix: string): Promise<void>
 }
 
 export async function testit(): Promise<void> {
-  await checkTestLanguage("", "Mouse Mode:");
-  await checkTestLanguage("UiLanguage = cn", kModePrefix);
+  await checkTestLanguage("", "Mouse Mode:", systemLabelEn, "Edit themes...");
+  await checkTestLanguage("UiLanguage = cn", kModePrefix, systemLabelCn, "Edit themes...");
+  await checkTestLanguage("UiLanguage = de", "Mausmodus: ", systemLabelDe, "Designs bearbeiten...");
   const dir = writeAppdata("command-names-language", SETTINGS);
   const fails: string[] = [];
   const { proc, client, frame } = await launchControlled(["-appdata", dir, "-lang", "cn", PDF]);
@@ -107,11 +136,7 @@ export async function testit(): Promise<void> {
       fails.push(`menu has '${titles}', want '${want}'`);
     }
 
-    const themes = await themeTitles(client, frame);
-    const dark = themes.filter((s) => s.includes("'Dark'"));
-    if (dark.join() !== "设置为 'Dark' 主题") {
-      fails.push(`the theme menu has '${dark.join()}' for Dark`);
-    }
+    fails.push(...themeLabelFailures(await themeTitles(client, frame), systemLabelCn, "Edit themes..."));
 
     for (let i = 1; i <= 2; i++) {
       await ensureModifierKeysUp(); // a held Ctrl would make it Ctrl + F6
