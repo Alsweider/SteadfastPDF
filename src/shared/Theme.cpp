@@ -492,6 +492,28 @@ static Str themesTxt = StrL(R"(Themes [
         HoverPreviewEdgeColor = #697a6d
         ColorizeControls = true
     ]
+    [
+        Name = Aleroth
+        TextColor = #dec378
+        BackgroundColor = #192f34
+        ControlBackgroundColor = #14272b
+        ActiveTabBackgroundColor = #344640
+        InactiveTabBackgroundColor = #20363a
+        LinkColor = #f5d477
+        DisabledTextColor = #889496
+        DarkerTextColor = #c7c5b7
+        HotBackgroundColor = #2d4243
+        EdgeColor = #807659
+        HotEdgeColor = #bba46d
+        DisabledEdgeColor = #374545
+        ErrorBackgroundColor = #633c35
+        NotificationBackgroundColor = #203438
+        NotificationHighlightColor = #624e2b
+        NotificationHighlightTextColor = #fff0c2
+        HoverPreviewBackgroundColor = #14272b
+        HoverPreviewEdgeColor = #807659
+        ColorizeControls = true
+    ]
 ]
 )");
 
@@ -633,9 +655,10 @@ void CreateThemeCommands() {
         return;
     }
     for (Theme* theme : *gParsedThemes->themes) {
-        // Tannenwald is a new built-in name. Keep a pre-existing custom
-        // theme of that name selectable, without rewriting the user's palette.
-        if (str::EqI(theme->name, StrL("Tannenwald")) && HasCustomThemeNamed(theme->name)) {
+        // Keep pre-existing custom themes that use the names of new
+        // SteadfastPDF presets selectable, without rewriting their palettes.
+        if ((str::EqI(theme->name, StrL("Tannenwald")) || str::EqI(theme->name, StrL("Aleroth"))) &&
+            HasCustomThemeNamed(theme->name)) {
             continue;
         }
         if (theme != gThemeLight) {
