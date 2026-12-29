@@ -446,6 +446,102 @@ static void ThemeEditorTest() {
     }
 }
 
+// Keep the new preset's reviewed colours and preserve profiles that already
+// use its name for a custom palette.
+static void FirGreenThemeTest() {
+    Settings* previous = gSettings;
+    bool inverted = GetInvertPageColors();
+    gSettings = NewSettings(StrL("Theme = Fir Green\nDocumentColorsFollowTheme = off\n"));
+    CreateThemeCommands();
+    SetCurrentThemeFromSettings();
+    SetInvertPageColors(false);
+    int count = ThemeGetCount();
+    utassert(count > 1);
+    utassert(str::Eq(ThemeGetNameAt(count - 1), StrL("Fir Green")));
+    utassert(ThemeGetCurrentIndex() == count - 1);
+    const Theme* t = ThemeAt(count - 1);
+    if (t) {
+        const Str expected[] = {
+            StrL("#e8e5d9"), StrL("#3c4941"), StrL("#303b34"), StrL("#d2e3c5"),
+            StrL("#526457"), StrL("#36433b"), StrL("#89998e"), StrL("#bcc8b9"),
+            StrL("#46574b"), StrL("#697a6d"), StrL("#a2b39f"), StrL("#414d44"),
+            StrL("#643a37"), StrL("#35433a"), StrL("#655737"), StrL("#ffedc3"),
+            StrL("#303b34"), StrL("#697a6d"),
+        };
+        static_assert(dimof(expected) == dimof(kThemeFields));
+        for (int i = 0; i < (int)dimof(expected); i++) {
+            utassert(str::EqI((t->*kThemeFields[i].member).s, expected[i]));
+        }
+        utassert(t->colorizeControls);
+    }
+    Color canvas, paper;
+    ThemeDocumentColors(canvas);
+    Color ink = ThemePageRenderColors(paper);
+    utassert(canvas == MkRgb(0x3c, 0x49, 0x41));
+    utassert(paper == kColWhite && ink == kColBlack);
+    utassert(GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Off);
+    utassert(ContrastRatio(ThemeWindowTextColor(), ThemeWindowControlBackgroundColor()) >= 4.5f);
+    utassert(ContrastRatio(ThemeWindowTextColor(), ThemeActiveTabBackgroundColor()) >= 4.5f);
+    utassert(ContrastRatio(ThemeWindowTextColor(), ThemeInactiveTabBackgroundColor()) >= 4.5f);
+    utassert(ContrastRatio(ThemeWindowLinkColor(), ThemeActiveTabBackgroundColor()) >= 4.5f);
+
+    FreeThemes();
+    FreeAcceleratorTables();
+    FreeCustomCommands();
+    DeleteSettings(gSettings);
+    gSettings = NewSettings(StrL(R"(Theme = fir green
+DocumentColorsFollowTheme = off
+Themes [
+    [
+        Name = fir green
+        TextColor = #eeeeee
+        BackgroundColor = #112233
+        ControlBackgroundColor = #223344
+        LinkColor = #abcdef
+        ColorizeControls = true
+    ]
+]
+)"));
+    CreateThemeCommands();
+    SetCurrentThemeFromSettings();
+    int matches = 0;
+    for (int i = 0; i < ThemeGetCount(); i++) {
+        if (str::EqI(ThemeGetNameAt(i), StrL("Fir Green"))) {
+            matches++;
+        }
+    }
+    utassert(matches == 1 && ThemeGetCount() == count);
+    utassert(len(*gSettings->themes) == 1);
+    utassert(str::EqI(gSettings->theme, StrL("fir green")));
+    ThemeDocumentColors(canvas);
+    utassert(canvas == MkRgb(0x11, 0x22, 0x33));
+    ThemeEditor editor;
+    editor.Init();
+    utassert(editor.Custom());
+    utassert(editor.Rename(StrL("My forest")));
+    editor.Commit(false);
+    utassert(ThemeGetCount() == count + 1);
+    utassert(str::Eq(gSettings->theme, StrL("My forest")));
+    SetTheme(StrL("Fir Green"));
+    ThemeDocumentColors(canvas);
+    utassert(canvas == MkRgb(0x3c, 0x49, 0x41));
+    SetTheme(StrL("My forest"));
+    ThemeDocumentColors(canvas);
+    utassert(canvas == MkRgb(0x11, 0x22, 0x33));
+    editor.Clear();
+
+    SetInvertPageColors(inverted);
+    FreeThemes();
+    FreeAcceleratorTables();
+    FreeCustomCommands();
+    DeleteSettings(gSettings);
+    gSettings = previous;
+    if (previous) {
+        RebuildSettingsCommands();
+        SetCurrentThemeFromSettings();
+    }
+}
+
 // a disabled ghost button (Merge PDF's Remove) must look different from an
 // enabled one in every built-in theme (#6478)
 static void GhostButtonDisabledTest() {
@@ -1960,6 +2056,7 @@ int RunAppUnitTests(bool forAi) {
     // Saving a custom theme rebuilds the global command and accelerator tables.
     // Run after the tests which rely on the startup command IDs.
     ThemeEditorTest();
+    FirGreenThemeTest();
 #endif
     CrashHandler_UnitTests();
     return utassert_print_results();
