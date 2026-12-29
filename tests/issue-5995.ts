@@ -6,8 +6,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand, type ControlClient } from "./control";
-import { IS_MAC } from "./host";
-import { cmdId, runStandalone, SLOW_BUILD_FACTOR, tmpPath } from "./util";
+import { cmdId, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG } from "./util";
 import {
   enumWindows,
   getWindowPid,
@@ -24,7 +23,7 @@ import { killAndWait, launchControlled, pressKey, sendCommand, waitForExit } fro
 function findChangeThemeDialog(pid: number): number {
   let found = 0;
   enumWindows((hwnd) => {
-    if (getWindowPid(hwnd) === pid && getWindowText(hwnd) === "Change Theme") {
+    if (getWindowPid(hwnd) === pid && getWindowText(hwnd) === "Edit themes") {
       found = hwnd;
     }
     return true;
@@ -32,16 +31,16 @@ function findChangeThemeDialog(pid: number): number {
   return found;
 }
 
-async function macThemeOpen(client: ControlClient): Promise<boolean> {
+async function ngThemeOpen(client: ControlClient): Promise<boolean> {
   const raw = String((await client.request(ControlCommand.TestToolWindow, ["state", "changetheme"]))[1] ?? "");
   return raw.startsWith("OK");
 }
 
-async function waitMacTheme(client: ControlClient, open: boolean): Promise<void> {
+async function waitNgTheme(client: ControlClient, open: boolean): Promise<void> {
   const deadline = Date.now() + 5000 * SLOW_BUILD_FACTOR;
   let openNow = false;
   while (Date.now() < deadline) {
-    openNow = await macThemeOpen(client);
+    openNow = await ngThemeOpen(client);
     if (openNow === open) {
       return;
     }
@@ -52,12 +51,12 @@ async function waitMacTheme(client: ControlClient, open: boolean): Promise<void>
 
 // the dialog takes keys before its first frame, and a key with no rows laid
 // out yet moves nothing
-async function waitMacThemeDrawn(client: ControlClient): Promise<void> {
+async function waitNgThemeDrawn(client: ControlClient): Promise<void> {
   const deadline = Date.now() + 5000 * SLOW_BUILD_FACTOR;
   let raw = "";
   while (Date.now() < deadline) {
     raw = String((await client.request(ControlCommand.TestToolWindow, ["layout", "changetheme"]))[1] ?? "");
-    if (raw.includes("label='Change'")) {
+    if (raw.includes("label='OK'")) {
       return;
     }
     await sleep(30);
@@ -65,7 +64,7 @@ async function waitMacThemeDrawn(client: ControlClient): Promise<void> {
   throw new Error(`issue-5995: Change Theme dialog never drew:\n${raw}`);
 }
 
-async function macThemeKey(client: ControlClient, vk: number): Promise<void> {
+async function ngThemeKey(client: ControlClient, vk: number): Promise<void> {
   const res = await client.request(ControlCommand.TestToolWindow, ["input", "changetheme", "key", vk, 0, 0, 0]);
   const raw = String(res[1] ?? "");
   if (raw.startsWith("ERR") || raw === "NOTREADY") {
@@ -95,12 +94,12 @@ async function chooseAdjacentTheme(appDataDir: string, key: number): Promise<voi
   const { proc, client, frame } = await launchControlled(["-appdata", appDataDir], { saveSettings: true });
   try {
     sendCommand(frame, cmdId("CmdChangeTheme"));
-    if (IS_MAC) {
-      await waitMacTheme(client, true);
-      await waitMacThemeDrawn(client);
-      await macThemeKey(client, key);
-      await macThemeKey(client, VK_RETURN);
-      await waitMacTheme(client, false);
+    if (USE_NG) {
+      await waitNgTheme(client, true);
+      await waitNgThemeDrawn(client);
+      await ngThemeKey(client, key);
+      await ngThemeKey(client, VK_RETURN);
+      await waitNgTheme(client, false);
     } else {
       const dialog = await waitForChangeThemeDialog(proc.pid!, true);
       await pressKey(dialog, key, 0);
