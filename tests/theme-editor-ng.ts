@@ -60,9 +60,42 @@ async function open(client: ControlClient): Promise<void> {
   await request(client, "activate", tool);
 }
 
-async function closed(client: ControlClient): Promise<void> {
-  await pollUntil(() => request(client, "state", tool), (s) => s.startsWith("ERR no-such-window"), {
-    error: (s) => `${name}: editor didn't close: ${s}`,
+async function closed(client: ControlClient, window = tool): Promise<void> {
+  await pollUntil(() => request(client, "state", window), (s) => s.startsWith("ERR no-such-window"), {
+    error: (s) => `${name}: ${window} didn't close: ${s}`,
+  });
+}
+
+// The list rows are drawn as non-selectable text, so the layout probe
+// does not expose their captions. Read the actual selected name from
+// the pre-filled Rename dialog, then cancel without modifying it.
+async function assertDraftName(client: ControlClient, expected: string): Promise<void> {
+  await click(client, "Rename...");
+  await waitText(client, `value='${expected}'`, "gotopage");
+  await click(client, "Cancel", "gotopage");
+  await closed(client, "gotopage");
+  await request(client, "activate", tool);
+}
+
+function deleteButtons(s: string): string[] {
+  return s.split("\n").filter((l) => l.startsWith("node ") && l.includes("label='Delete theme'"))
+    .map((l) => /rect=(-?\d+,-?\d+,\d+,\d+)/.exec(l)?.[1] ?? "");
+}
+
+// The confirmation body also isn't selectable text. Require the separate
+// labelled confirmation button, not merely the existing toolbar button.
+async function confirmDeletion(client: ControlClient, key: number): Promise<void> {
+  const toolbar = deleteButtons(await layout(client));
+  if (toolbar.length !== 1 || !toolbar[0]) throw new Error(`${name}: missing unique delete toolbar button`);
+  await click(client, "Delete theme");
+  const modal = (s: string) => deleteButtons(s).some((rect) => rect && !toolbar.includes(rect));
+  await pollUntil(() => layout(client), modal, {
+    error: (s) => `${name}: deletion confirmation did not appear\n${s}`,
+  });
+  const result = await request(client, "input", tool, "key", key, 0, 0, 0);
+  if (!result.startsWith("OK")) throw new Error(`${name}: confirmation input: ${result}`);
+  await pollUntil(() => layout(client), (s) => s.startsWith("OK") && !modal(s), {
+    error: (s) => `${name}: deletion confirmation did not close\n${s}`,
   });
 }
 
@@ -88,7 +121,7 @@ export async function testit(): Promise<void> {
   try {
     await open(client);
     await click(client, "Duplicate");
-    await waitText(client, "'Light (2)'");
+    await assertDraftName(client, "Light (2)");
 
     // An ordinary settings write must not accidentally persist the draft.
     await invoke(client, "CmdToggleToolbarShowReadAloud");
@@ -105,9 +138,10 @@ export async function testit(): Promise<void> {
     // Create through the real name dialog and apply without closing the editor.
     await open(client);
     await click(client, "New...");
-    await waitText(client, "label='OK'", "gotopage");
+    await waitText(client, "value='My theme'", "gotopage");
     await click(client, "OK", "gotopage");
-    await waitText(client, "'My theme'");
+    await closed(client, "gotopage");
+    await assertDraftName(client, "My theme");
     await click(client, "Apply");
     text = await pollUntil(read, (s) => value(s, "Theme") === "My theme", {
       error: () => `${name}: Apply did not save the created theme`,
@@ -118,18 +152,15 @@ export async function testit(): Promise<void> {
 
     // Real confirmation: cancellation must leave the theme intact.
     await request(client, "activate", tool);
-    await click(client, "Delete theme");
-    await waitText(client, "Delete the theme");
-    await request(client, "input", tool, "key", VK_ESCAPE, 0, 0, 0);
-    await waitText(client, "Delete the theme", tool, false);
-    await waitText(client, "'My theme'");
+    await confirmDeletion(client, VK_ESCAPE);
+    await assertDraftName(client, "My theme");
     assertTheme(read(), "My theme", "My theme", true);
 
     // Confirm deletion, but do not save until Apply.
-    await click(client, "Delete theme");
-    await waitText(client, "Delete the theme");
-    await request(client, "input", tool, "key", VK_RETURN, 0, 0, 0);
-    await waitText(client, "'My theme'", tool, false);
+    await confirmDeletion(client, VK_RETURN);
+    await pollUntil(() => layout(client), (s) => s.split("\n").some(
+      (l) => l.startsWith("node ") && l.includes("label='Rename...'") && l.includes("disabled=1"),
+    ), { error: (s) => `${name}: confirmed deletion did not select a built-in theme\n${s}` });
     assertTheme(read(), "My theme", "My theme", true);
     await click(client, "Apply");
     text = await pollUntil(read, (s) => value(s, "Theme") === "Light", {
