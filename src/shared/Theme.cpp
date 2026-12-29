@@ -471,7 +471,7 @@ static Str themesTxt = StrL(R"(Themes [
         ColorizeControls = true
     ]
     [
-        Name = Fir Green
+        Name = Tannenwald
         TextColor = #e8e5d9
         BackgroundColor = #3c4941
         ControlBackgroundColor = #303b34
@@ -633,9 +633,9 @@ void CreateThemeCommands() {
         return;
     }
     for (Theme* theme : *gParsedThemes->themes) {
-        // Fir Green is a new built-in name. Keep a pre-existing custom
+        // Tannenwald is a new built-in name. Keep a pre-existing custom
         // theme of that name selectable, without rewriting the user's palette.
-        if (str::EqI(theme->name, StrL("Fir Green")) && HasCustomThemeNamed(theme->name)) {
+        if (str::EqI(theme->name, StrL("Tannenwald")) && HasCustomThemeNamed(theme->name)) {
             continue;
         }
         if (theme != gThemeLight) {
