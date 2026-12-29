@@ -470,6 +470,28 @@ static Str themesTxt = StrL(R"(Themes [
         NotificationHighlightTextColor = #ffcb6b
         ColorizeControls = true
     ]
+    [
+        Name = Tannenwald
+        TextColor = #e8e5d9
+        BackgroundColor = #3c4941
+        ControlBackgroundColor = #303b34
+        ActiveTabBackgroundColor = #526457
+        InactiveTabBackgroundColor = #36433b
+        LinkColor = #d2e3c5
+        DisabledTextColor = #89998e
+        DarkerTextColor = #bcc8b9
+        HotBackgroundColor = #46574b
+        EdgeColor = #697a6d
+        HotEdgeColor = #a2b39f
+        DisabledEdgeColor = #414d44
+        ErrorBackgroundColor = #643a37
+        NotificationBackgroundColor = #35433a
+        NotificationHighlightColor = #655737
+        NotificationHighlightTextColor = #ffedc3
+        HoverPreviewBackgroundColor = #303b34
+        HoverPreviewEdgeColor = #697a6d
+        ColorizeControls = true
+    ]
 ]
 )");
 
@@ -589,6 +611,8 @@ void TranslateThemeCommandNames() {
     }
 }
 
+static bool HasCustomThemeNamed(Str name);
+
 void CreateThemeCommands() {
     FreeThemes();
     DetectHighContrastMode();
@@ -609,6 +633,11 @@ void CreateThemeCommands() {
         return;
     }
     for (Theme* theme : *gParsedThemes->themes) {
+        // Tannenwald is a new built-in name. Keep a pre-existing custom
+        // theme of that name selectable, without rewriting the user's palette.
+        if (str::EqI(theme->name, StrL("Tannenwald")) && HasCustomThemeNamed(theme->name)) {
+            continue;
+        }
         if (theme != gThemeLight) {
             VecAppend(*gThemes, theme);
         }
