@@ -811,6 +811,19 @@ MenuDef menuDefFavorites[] = {
 };
 //] ACCESSKEY_GROUP Favorites Menu
 
+//[ ACCESSKEY_GROUP Local Diagnostics Menu
+#if !OS_WASM
+static MenuDef menuDefLocalDiagnostics[] = {
+    {TrN("Show Logs"), CmdShowLog},
+    {TrN("Show Crash Reports"), CmdDebugShowCrashMiniDumps},
+#if OS_WIN
+    {TrN("Show Installation Log"), CmdShowInstallerLog},
+#endif
+    {{}, 0},
+};
+#endif
+//] ACCESSKEY_GROUP Local Diagnostics Menu
+
 //[ ACCESSKEY_GROUP Help Menu
 MenuDef menuDefHelp[] = {
     {
@@ -836,6 +849,7 @@ MenuDef menuDefHelp[] = {
 #if !OS_WASM
     {TrN("Report Bug"), CmdReportBug},
     {TrN("Request Feature"), CmdRequestFeature},
+    {TrN("Local diagnostics"), menuDefLocalDiagnostics},
 #endif
     {
         TrN("Toggle Render Queue Info"),

@@ -4174,6 +4174,44 @@ Str SerializeSettings(Settings* prefs, Str prevData, SerializeOpt opt, bool* has
     return {};
 }
 
+Str SerializeCrashReportSettings(const Settings* settings) {
+    // Keep diagnostic preferences, rather than personal reading history,
+    // free-form text, custom commands or integration destinations. This copy
+    // must not change the live settings or their on-disk representation.
+    Vec<FileState*> files;
+    Vec<SessionData*> sessions;
+    Vec<TabGroup*> groups;
+    Vec<Str> strings;
+    Vec<SelectionHandler*> handlers;
+    Vec<TextSnippet*> snippets;
+    Vec<Stamp*> stamps;
+    Vec<ExternalViewer*> viewers;
+    Vec<Shortcut*> shortcuts;
+    Settings captured = *settings;
+    captured.fileStates = &files;
+    captured.sessionData = &sessions;
+    captured.tabGroups = &groups;
+    captured.reopenOnce = &strings;
+    captured.selectionHandlers = &handlers;
+    captured.textSnippets = &snippets;
+    captured.stamps = &stamps;
+    captured.externalViewers = &viewers;
+    captured.shortcuts = &shortcuts;
+    captured.ofdTrustedCertificates = &strings;
+    captured.ddeNotifyServer = {};
+    captured.ddeNotifyTopic = {};
+    captured.inverseSearchCmdLine = {};
+    captured.thumbnailCacheDir = {};
+    captured.downloadDirectory = {};
+    captured.temporaryFileDestDir = {};
+    captured.onlineServer = {};
+    captured.customAI.baseURL = {};
+    captured.customAI.apiKeyEnv = {};
+    captured.annotations.defaultAuthor = {};
+    captured.annotations.signatureImage = {};
+    return SerializeSettings(&captured, {}, SerializeOpt::NoSecrets);
+}
+
 void DeleteSettings(Settings* gp) {
     if (!gp) {
         return;

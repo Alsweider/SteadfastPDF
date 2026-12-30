@@ -32,6 +32,15 @@ void CommandAvailability_UnitTests() {
     AppCommandCtx noDoc;
     utassert(MenuVis(CmdNone, noDoc) == CommandVisibility::Hide);
     utassert(MenuVis(CmdOpenFile, noDoc) == CommandVisibility::Show);
+#if !OS_WASM
+    utassert(MenuVis(CmdShowLog, noDoc) == CommandVisibility::Show);
+    utassert(PaletteVis(CmdDebugShowCrashMiniDumps, noDoc) == CommandVisibility::Show);
+#endif
+#if OS_WIN
+    utassert(MenuVis(CmdShowInstallerLog, noDoc) == CommandVisibility::Show);
+#else
+    utassert(MenuVis(CmdShowInstallerLog, noDoc) == CommandVisibility::Hide);
+#endif
     utassert(MenuVis(CmdSetDocumentColorsFollowTheme, noDoc) == CommandVisibility::Show);
     utassert(PaletteVis(CmdSetDocumentColorsFollowTheme, noDoc) == CommandVisibility::Show);
     utassert(MenuVis(CmdGoToHomePage, noDoc) == CommandVisibility::Show);

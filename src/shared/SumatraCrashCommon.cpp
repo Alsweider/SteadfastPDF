@@ -28,8 +28,8 @@ TempStr GetFileSizeAsStrTemp(Str path) {
     return str::FormatFileSizeTemp(fileSize);
 }
 
-// serialized settings, minus FileStates; lives in the crash arena so the
-// minidump comment can use it without allocating
+// Minimized settings snapshot; lives in the crash arena so the report
+// comment can use it without allocating
 static Str gSettingsFile;
 
 static AtomicBool gCrashReportsDisabled = 0;
@@ -45,10 +45,7 @@ void CrashHandlerSetSettings(const Settings* settings) {
         return;
     }
 
-    Vec<FileState*> empty;
-    Settings captured = *settings;
-    captured.fileStates = &empty;
-    Str serialized = SerializeSettings(&captured, {}, SerializeOpt::NoSecrets);
+    Str serialized = SerializeCrashReportSettings(settings);
     gSettingsFile = str::Dup(a, serialized);
     str::Free(serialized);
     // Settings are UTF-8 BOM + CRLF. The report comment uses LF.
@@ -77,6 +74,8 @@ void InstallConfiguredCrashHandler(CrashHandlerConfig cfg, CrashSettingsSource s
 }
 
 void AppendLogAndSettings(str::Builder& b) {
+    b.Append(StrL("\nThis report stays local. Logs and memory dumps may contain private information "
+                  "such as file paths, URLs or document data. Review before sharing.\n"));
     b.Append(StrL("\n-------- Log -----------------\n\n"));
     if (gLogBuf) {
         b.Append(ToStr(*gLogBuf));

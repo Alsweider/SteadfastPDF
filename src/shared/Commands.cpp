@@ -350,7 +350,7 @@ const CommandInfo gCommands[] = {
     {CmdAdjustBrightness, "CmdAdjustBrightness\0", StrL("Adjust Brightness...")},
     {CmdAdjustContrast, "CmdAdjustContrast\0", StrL("Adjust Contrast...")},
     {CmdToggleSidebarAutoHide, "CmdToggleSidebarAutoHide\0", StrL("Toggle Sidebar Auto-hide")},
-    {CmdDebugShowCrashMiniDumps, "CmdDebugShowCrashMiniDumps\0", StrL("Debug: Show Crash Minidumps")},
+    {CmdDebugShowCrashMiniDumps, "CmdDebugShowCrashMiniDumps\0", StrL("Show Crash Reports")},
     {CmdCopyTemporaryFileToNonTemporary, "CmdCopyTemporaryFileToNonTemporary\0", StrL("Copy Temporary File to Permanent Folder")},
     {CmdConvertEpubToPdf, "CmdConvertEpubToPdf\0", StrL("Convert EPUB to PDF...")},
     {CmdConvertCajToPDF, "CmdConvertCajToPDF\0", StrL("Convert CAJ to PDF...")},
@@ -465,6 +465,7 @@ const CommandInfo gCommands[] = {
     {CmdImportOptionalHanFont, "CmdImportOptionalHanFont\0", StrL("Source Han Serif: Install...")},
     {CmdProtectSavedCredentials, "CmdProtectSavedCredentials\0", StrL("Protect saved credentials...")},
     {CmdManageOptionalFonts, "CmdManageOptionalFonts\0", StrL("Additional fonts...")},
+    {CmdShowInstallerLog, "CmdShowInstallerLog\0", StrL("Show Installation Log")},
 };
 const int gCommandsCount = dimofi(gCommands);
 

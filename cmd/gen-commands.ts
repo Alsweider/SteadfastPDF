@@ -350,7 +350,7 @@ const commandsRaw = [
     "CmdAdjustBrightness", "Adjust Brightness...",
     "CmdAdjustContrast", "Adjust Contrast...",
     "CmdToggleSidebarAutoHide", "Toggle Sidebar Auto-hide",
-    "CmdDebugShowCrashMiniDumps", "Debug: Show Crash Minidumps",
+    "CmdDebugShowCrashMiniDumps", "Show Crash Reports",
     "CmdCopyTemporaryFileToNonTemporary", "Copy Temporary File to Permanent Folder",
     "CmdConvertEpubToPdf", "Convert EPUB to PDF...",
     "CmdConvertCajToPDF", "Convert CAJ to PDF...",
@@ -465,6 +465,7 @@ const commandsRaw = [
     "CmdImportOptionalHanFont", "Source Han Serif: Install...",
     "CmdProtectSavedCredentials", "Protect saved credentials...",
     "CmdManageOptionalFonts", "Additional fonts...",
+    "CmdShowInstallerLog", "Show Installation Log",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them

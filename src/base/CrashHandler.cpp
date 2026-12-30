@@ -131,20 +131,47 @@ static void WriteCrashInfoToStdErr(Str d) {
 // path of the .dmp the report being built goes to, see BuildCrashComment()
 static Str gDumpPath;
 
-// crashDumpPath with "-<unix epoch in minutes>" before the extension, so a
-// dump doesn't overwrite earlier ones: sumatrapdfcrash-29871234.dmp. A second
-// dump in the same minute gets "-2" and so on.
+static Str ReportTextPath(Str dumpPath) {
+    Str ext = path::GetExtTemp(dumpPath);
+    Str base(dumpPath.s, len(dumpPath) - len(ext));
+    return str::Format(gCrashHandlerArena, "%s.txt", base);
+}
+
+// Include the process id to distinguish simultaneous reader instances.
+// Also check the corresponding text report, which may exist without a dump.
 static Str UniqueDumpPath() {
     Arena* a = gCrashHandlerArena;
     Str path = gCfg.crashDumpPath;
     Str ext = path::GetExtTemp(path);
     Str base = Str(path.s, len(path) - len(ext));
     i64 minutes = UnixTimeMsNow() / (60 * 1000);
-    Str res = str::Format(a, "%s-%d%s", base, minutes, ext);
-    for (int i = 2; i < 100 && file::Exists(res); i++) {
-        res = str::Format(a, "%s-%d-%d%s", base, minutes, i, ext);
+    DWORD pid = GetCurrentProcessId();
+    Str res = str::Format(a, "%s-%d-%u%s", base, minutes, (unsigned)pid, ext);
+    for (int i = 2; i < 100 && (file::Exists(res) || file::Exists(ReportTextPath(res))); i++) {
+        res = str::Format(a, "%s-%d-%u-%d%s", base, minutes, (unsigned)pid, i, ext);
     }
     return res;
+}
+
+// Save the already generated report in a readable form without acquiring the
+// logging mutex. This is best-effort and must not overwrite an earlier report
+// or make writing the minidump depend on the success of the text write.
+static void WriteLocalReportText(Str text) {
+    if (len(text) == 0 || len(gDumpPath) == 0) {
+        return;
+    }
+    Str path = ReportTextPath(gDumpPath);
+    const WCHAR* pathW = CWStrTemp(path);
+    HANDLE h = CreateFileW(pathW, GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) {
+        return;
+    }
+    DWORD written = 0;
+    BOOL ok = ::WriteFile(h, text.s, (DWORD)text.len, &written, nullptr);
+    CloseHandle(h);
+    if (!ok || written != (DWORD)text.len) {
+        DeleteFileW(pathW);
+    }
 }
 
 Str CrashHandlerDumpPath() {
@@ -180,6 +207,9 @@ static void WriteAndUploadMinidump(Str logText, MINIDUMP_EXCEPTION_INFORMATION* 
     dir::CreateForFile(gDumpPath);
     TempWStr ws = ToWStrTemp(gDumpPath);
     dbghelp::WriteMiniDump(ws, mei, fullDump, logText);
+    if (gCfg.localOnly) {
+        WriteLocalReportText(logText);
+    }
 
     if (!shouldUpload || gCfg.UploadsDisabled()) {
         log(StrL("WriteAndUploadMinidump: skipping upload, !shouldUpload\n"));
@@ -353,6 +383,9 @@ NO_INLINE void _uploadDebugReport(Str condStr, Str fileLine, bool isCrash) {
         if (len(s) == 0) {
             log(StrL("_uploadDebugReport(): skipping because !BuildCrashComment()\n"));
             return;
+        }
+        if (dir::CreateForFile(gDumpPath)) {
+            WriteLocalReportText(s);
         }
         WriteCrashInfoToStdErr(s);
         log(s);

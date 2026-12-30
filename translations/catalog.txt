@@ -37039,6 +37039,21 @@ tw:無法儲存下載內容。
 uk:Не вдалося зберегти завантаження.
 uz:Yuklab olinganlarni saqlab bo'lmadi.
 vn:Không thể lưu tải xuống.
+:Could not save the local log.
+br:Não foi possível salvar o registro local.
+cn:无法保存本地日志。
+de:Das lokale Protokoll konnte nicht gespeichert werden.
+es:No se pudo guardar el registro local.
+fr:Impossible d’enregistrer le journal local.
+it:Impossibile salvare il registro locale.
+ja:ローカルログを保存できませんでした。
+ko:로컬 로그를 저장할 수 없습니다.
+nl:Het lokale logboek kon niet worden opgeslagen.
+pl:Nie udało się zapisać lokalnego dziennika.
+pt:Não foi possível guardar o registo local.
+ru:Не удалось сохранить локальный журнал.
+tw:無法儲存本機記錄。
+uk:Не вдалося зберегти локальний журнал.
 :Could not sign the document.
 af:Kon nie die dokument onderteken nie.
 am:Հնարավոր չեղավ ստորագրել փաստաթուղթը:
@@ -77366,6 +77381,21 @@ tw:載入中...
 uk:Завантаження...
 uz:Yuklanmoqda...
 vn:Đang tải...
+:Local diagnostics
+br:Diagnósticos locais
+cn:本地诊断
+de:Lokale Diagnose
+es:Diagnóstico local
+fr:Diagnostic local
+it:Diagnostica locale
+ja:ローカル診断
+ko:로컬 진단
+nl:Lokale diagnostiek
+pl:Diagnostyka lokalna
+pt:Diagnóstico local
+ru:Локальная диагностика
+tw:本機診斷
+uk:Локальна діагностика
 :Locate File
 af:Soek lêer
 am:Գտնել ֆայլը
@@ -84232,6 +84262,36 @@ tw:此頁面沒有連結
 uk:Немає посилань на цій сторінці
 uz:Bu sahifada havolalar yo'q
 vn:Không có liên kết nào trên trang này
+:No local crash reports found.
+br:Nenhum relatório de falha local encontrado.
+cn:未找到本地崩溃报告。
+de:Keine lokalen Absturzberichte gefunden.
+es:No se encontraron informes de fallos locales.
+fr:Aucun rapport de plantage local trouvé.
+it:Nessun rapporto di arresto anomalo locale trovato.
+ja:ローカルのクラッシュレポートが見つかりません。
+ko:로컬 충돌 보고서를 찾을 수 없습니다.
+nl:Geen lokale crashrapporten gevonden.
+pl:Nie znaleziono lokalnych raportów o awariach.
+pt:Não foram encontrados relatórios de falhas locais.
+ru:Локальные отчёты о сбоях не найдены.
+tw:找不到本機當機報告。
+uk:Локальних звітів про збої не знайдено.
+:No local installation log found.
+br:Nenhum registro de instalação local encontrado.
+cn:未找到本地安装日志。
+de:Kein lokales Installationsprotokoll gefunden.
+es:No se encontró el registro de instalación local.
+fr:Aucun journal d’installation local trouvé.
+it:Nessun registro di installazione locale trovato.
+ja:ローカルのインストールログが見つかりません。
+ko:로컬 설치 로그를 찾을 수 없습니다.
+nl:Geen lokaal installatielogboek gevonden.
+pl:Nie znaleziono lokalnego dziennika instalacji.
+pt:Não foi encontrado nenhum registo de instalação local.
+ru:Локальный журнал установки не найден.
+tw:找不到本機安裝記錄。
+uk:Локальний журнал встановлення не знайдено.
 :No matches were found
 am:Ոչինչ չի գտնվել
 ar:لا توجد متطابقات
@@ -118786,6 +118846,21 @@ tw:顯示註解
 uk:Показати коментар
 uz:Izohni ko'rsatish
 vn:Hiển thị bình luận
+:Show Crash Reports
+br:Mostrar relatórios de falhas
+cn:显示崩溃报告
+de:Absturzberichte anzeigen
+es:Mostrar informes de fallos
+fr:Afficher les rapports de plantage
+it:Mostra rapporti di arresto anomalo
+ja:クラッシュレポートを表示
+ko:충돌 보고서 표시
+nl:Crashrapporten tonen
+pl:Pokaż raporty o awariach
+pt:Mostrar relatórios de falhas
+ru:Показать отчёты о сбоях
+tw:顯示當機報告
+uk:Показати звіти про збої
 :Show Document Bookmarks
 br:Mostrar Documentos Favoritos
 cn:显示文档书签
@@ -119337,6 +119412,21 @@ tw:顯示產生的 HTML
 uk:Показати згенерований HTML
 uz:Yaratilgan HTML-ni Ko'rsatish
 vn:Hiển Thị HTML Đã Tạo
+:Show Installation Log
+br:Mostrar registro de instalação
+cn:显示安装日志
+de:Installationsprotokoll anzeigen
+es:Mostrar registro de instalación
+fr:Afficher le journal d’installation
+it:Mostra registro di installazione
+ja:インストールログを表示
+ko:설치 로그 표시
+nl:Installatielogboek tonen
+pl:Pokaż dziennik instalacji
+pt:Mostrar registo de instalação
+ru:Показать журнал установки
+tw:顯示安裝記錄
+uk:Показати журнал встановлення
 :Show Keyboard Shortcuts
 af:Wys Sleutelbordkortpaaie
 am:Ցուցադրել ստեղնաշարի կարճ հրամանները

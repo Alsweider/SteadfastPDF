@@ -101,6 +101,7 @@ static const i32 gNoDocWhitelist[] = {
     CmdNewTab,
     CmdShowLog,
     CmdDebugShowCrashMiniDumps,
+    CmdShowInstallerLog,
     CmdDebugSaveSettings,
     CmdClearHistory,
     CmdRemoveDeletedFilesFromHistory,
@@ -366,6 +367,7 @@ static const i32 removeIfNoDiskAccessPerm[] = {
     CmdSaveEmbeddedFile,
     CmdShowLog,
     CmdDebugShowCrashMiniDumps,
+    CmdShowInstallerLog,
     CmdCopyTemporaryFileToNonTemporary,
     CmdShowGeneratedHTML,
     0,
@@ -515,7 +517,7 @@ bool CmdWorksWithoutDocument(int cmdId) {
 
 CommandVisibility GetCommandVisibility(int cmdId, const AppCommandCtx& ctx, CommandSurface surface) {
 #if !OS_WIN
-    if (cmdId == CmdToggleCaption) {
+    if (cmdId == CmdToggleCaption || cmdId == CmdShowInstallerLog) {
         return CommandVisibility::Hide;
     }
 #endif
