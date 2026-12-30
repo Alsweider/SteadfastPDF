@@ -1,5 +1,5 @@
-// Opening a CAJ file downloads caj2pdf, converts to a cached PDF and later updates
-// the converter. A local server publishes a small fake converter
+// Opening a CAJ file downloads caj2pdf only after consent and converts locally.
+// Installed converters never refresh in the background. A loopback server publishes a fake converter
 // (issue-6455.fake-caj2pdf.c), so no network or real caj2pdf is involved.
 //
 // Needs a debug build (the url and dir overrides are debug-only) and cl.exe.
@@ -97,6 +97,9 @@ function age(path: string, ms: number): void {
 export async function testit(): Promise<void> {
   // ng's dialog is gpui: it has no task dialog messages to answer
   if (process.platform !== "win32" || USE_NG || isReleaseExe() || !hasCl()) {
+    if (process.argv.includes("--require-run")) {
+      throw new Error("issue-6455: requires a Windows Classic debug build and cl.exe");
+    }
     console.log("issue-6455: skipped, needs a Windows debug build of the original app and cl.exe");
     return;
   }
@@ -145,10 +148,11 @@ export async function testit(): Promise<void> {
   };
 
   // after(): checks made while the document is open, for what runs in the background
-  const open = async (after?: () => Promise<void>, answer?: DialogAnswer): Promise<string> => {
+  const open = async (after?: () => Promise<void>, answer?: DialogAnswer, appdata?: string): Promise<string> => {
     rmSync(logPath, { force: true });
     requests.length = 0;
-    const { proc, client } = await launchAnswering(["-log-to-file", logPath, doc], {}, answer);
+    const args = [...(appdata ? ["-appdata", appdata] : []), "-log-to-file", logPath, doc];
+    const { proc, client } = await launchAnswering(args, { saveSettings: !!appdata }, answer);
     try {
       await client.waitForRenderIdle(kPollTimeoutMs);
       const info = await client.chapterInfo();
@@ -257,22 +261,69 @@ export async function testit(): Promise<void> {
       throw new Error(`issue-6455: edited file: requests ${requests.join(" ")}`);
     }
 
-    // a day later the check finds a new version; the document doesn't wait for it
+    // Even stale metadata and a new published version must not trigger a request.
+    // Wait with the reader alive so the old asynchronous refresh cannot escape the check.
     published = { ver: "2.0.0", exe: Buffer.concat([fake, Buffer.from("v2")]) };
     age(latestPath, 2 * kDayMs);
     age(doc, 2 * kDayMs);
-    log = await open(() => pollUntil("the update", () => JSON.parse(readFileSync(latestPath, "utf8")).Ver === "2.0.0"));
-    if (!log.includes(join("1.0.0", "caj2pdf.exe")) || !existsSync(exeOf("2.0.0"))) {
-      throw new Error("issue-6455: update should apply from the next conversion on");
+    const online = writeAppdata(
+      "issue-6455-online",
+      "RestoreSession = false\nCheckForUpdates = false\nOfflineMode = false",
+    );
+    const assertNoRefresh = async () => {
+      await Bun.sleep(2000);
+      if (requests.length !== 0 || JSON.parse(readFileSync(latestPath, "utf8")).Ver !== "1.0.0" ||
+          existsSync(exeOf("2.0.0"))) {
+        throw new Error(`issue-6455: installed converter refreshed without consent: ${requests.join(" ")}`);
+      }
+    };
+    log = await open(assertNoRefresh, undefined, online);
+    if (!log.includes(join("1.0.0", "caj2pdf.exe")) || requests.length !== 0) {
+      throw new Error("issue-6455: stale converter failed to convert locally");
     }
 
-    // the next conversion uses it, and a later check removes what the first one couldn't
-    age(latestPath, 2 * kDayMs);
+    // The installed converter still works when OfflineMode is enabled.
+    const offline = writeAppdata(
+      "issue-6455-offline",
+      "RestoreSession = false\nCheckForUpdates = false\nOfflineMode = true",
+    );
     age(doc, 3 * kDayMs);
-    log = await open(() => pollUntil("removing the old version", () => !existsSync(join(cajDir, "1.0.0"))));
-    if (!log.includes(join("2.0.0", "caj2pdf.exe"))) {
-      throw new Error("issue-6455: conversion didn't use the updated converter");
+    log = await open(assertNoRefresh, undefined, offline);
+    if (!log.includes(join("1.0.0", "caj2pdf.exe")) || requests.length !== 0) {
+      throw new Error("issue-6455: OfflineMode stopped an installed converter");
     }
+
+    // Simulate a missing executable, not an update triggered by a document.
+    // OfflineMode must neither prompt nor download a replacement.
+    rmSync(exeOf("1.0.0"));
+    age(doc, 4 * kDayMs);
+    rmSync(logPath, { force: true });
+    requests.length = 0;
+    {
+      const { proc, client } = await launchControlled(["-appdata", offline, "-log-to-file", logPath, doc], {
+        env,
+        saveSettings: true,
+      });
+      try {
+        await pollUntil("offline missing converter", () => readLog().includes("internet access is restricted"));
+        if (findDownloadDialog() !== 0 || requests.length !== 0 || existsSync(exeOf("2.0.0"))) {
+          throw new Error("issue-6455: offline missing converter prompted or downloaded");
+        }
+        await client.quit();
+      } finally {
+        await killAndWait(proc);
+      }
+    }
+
+    // Explicit consent is still a positive control: a missing converter can be
+    // installed at the new version and the existing cleanup removes the old directory.
+    log = await open(undefined, { button: kIdDownload, dontAsk: false }, online);
+    if (!log.includes(join("2.0.0", "caj2pdf.exe")) || !existsSync(exeOf("2.0.0")) ||
+        existsSync(join(cajDir, "1.0.0")) || !requests.includes("/latestver.json") ||
+        !requests.includes("/2.0.0/caj2pdf.exe")) {
+      throw new Error("issue-6455: explicit replacement failed");
+    }
+    console.log("issue-6455: consent, stale local conversion, offline use and explicit replacement verified");
   } finally {
     server.stop(true);
     rmSync(dir, { recursive: true, force: true });
