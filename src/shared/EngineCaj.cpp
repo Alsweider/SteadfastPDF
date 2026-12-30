@@ -23,8 +23,8 @@
 
 Kind kindEngineCaj = "engineCaj";
 
-// CAJ, KDH and NH are converted to a cached PDF by caj2pdf, an exe we publish
-// (hack/sumatrapdf/caj2pdf/release.ts) and download when the user agrees to it.
+// CAJ, KDH and NH are converted to a cached PDF by caj2pdf, a helper published
+// by SumatraPDF and downloaded only with explicit user consent.
 //
 //   files.sumatrapdfreader.org/software/caj2pdf/rel/x64/latestver.json
 //                                                      /<ver>/caj2pdf.exe
@@ -41,7 +41,6 @@ constexpr const char* kCaj2pdfBaseUrl = "https://files.sumatrapdfreader.org/soft
 constexpr i64 kMaxCaj2pdfSize = 256LL * 1024 * 1024;
 // latestver.json: a version and a hash
 constexpr i64 kMaxLatestVerSize = 64LL * 1024;
-constexpr i64 kUpdateCheckAgeSec = 24LL * 60 * 60;
 constexpr i64 kCajCacheMaxAgeSec = 7LL * 24 * 60 * 60;
 constexpr i64 kCajTmpMaxAgeSec = 24LL * 60 * 60;
 constexpr DWORD kConvertTimeoutMs = 5 * 60 * 1000;
@@ -170,7 +169,7 @@ static void RemoveOtherVersions(Str dir, Str ver) {
         if (str::Eq(de->name, ver) || str::Eq(de->name, StrL("cache"))) {
             continue;
         }
-        // fails while an older exe is still converting; the next check retries
+        // fails while an older exe is still converting; a later explicit install can retry
         bool ok = dir::RemoveAll(de->filePath);
         logf("caj2pdf: removing '%s' -> %d\n", de->filePath, (int)ok);
     }
@@ -209,6 +208,9 @@ static bool DownloadExe(Str dir, const Caj2pdfVer& v) {
 // Installs the published version. latestver.json is written after the exe is in
 // place, so it never describes an exe we don't have.
 static bool UpdateCaj2pdfLocked() {
+    if (!HasPermission(Perm::InternetAccess)) {
+        return false;
+    }
     TempStr dir = Caj2pdfDirTemp();
     if (len(dir) == 0 || !dir::CreateAll(dir)) {
         logf("caj2pdf: no usable data dir\n");
@@ -246,26 +248,6 @@ static bool UpdateCaj2pdfLocked() {
     return true;
 }
 
-static void CheckForCaj2pdfUpdate() {
-    // an update already running does the same work
-    if (!gCaj2pdfUpdateLock.TryLock()) {
-        return;
-    }
-    UpdateCaj2pdfLocked();
-    gCaj2pdfUpdateLock.Unlock();
-}
-
-// a document shouldn't wait for the network when we can already convert it
-static void MaybeCheckForCaj2pdfUpdate(Str dir) {
-    if (!HasPermission(Perm::InternetAccess)) {
-        return;
-    }
-    FILETIME checkedAt = file::GetModificationTime(LatestVerPathTemp(dir));
-    if (FileAgeSec(checkedAt) >= kUpdateCheckAgeSec) {
-        RunAsync(MkFunc0Void(CheckForCaj2pdfUpdate), StrL("CheckForCaj2pdfUpdate"));
-    }
-}
-
 static TempStr InstalledCaj2pdfTemp() {
     TempStr dir = Caj2pdfDirTemp();
     if (len(dir) == 0) {
@@ -285,7 +267,6 @@ static TempStr InstalledCaj2pdfTemp() {
 static TempStr EnsureCaj2pdfTemp(Str src, PasswordUI* pwdUI) {
     TempStr exePath = InstalledCaj2pdfTemp();
     if (len(exePath) > 0) {
-        MaybeCheckForCaj2pdfUpdate(Caj2pdfDirTemp());
         return exePath;
     }
     if (!HasPermission(Perm::InternetAccess)) {

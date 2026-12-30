@@ -38,6 +38,14 @@ jobs:
         run: bun test cmd/helper/steadfast-version.test.ts cmd/helper/translation-literals.test.ts cmd/helper/steadfast-catalog.test.ts tests/suite-resume.test.ts
       - name: Build
         run: bun .\cmd\build.ts -ci
+      - name: Verify CAJ converter consent and offline local conversion
+        shell: pwsh
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/dbg32/SumatraPDF.exe
+        run: |
+          if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
+          bun tests/issue-6455.ts --no-build --require-run
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 
   ng:
