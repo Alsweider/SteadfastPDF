@@ -33,7 +33,7 @@ inline Str ThemeFollowHint(const ThemeEditor& editor) {
             return Tr("Select a theme to edit its page colors.");
         }
         if (editor.globalChoice != DocumentColorChoice::Theme) {
-            return Tr("Global reading colors override this theme.");
+            return Tr("Document colors override this theme outside the preview.");
         }
     }
     if (editor.PageChoice() == DocumentColorChoice::Custom) {

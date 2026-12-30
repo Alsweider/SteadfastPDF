@@ -203,6 +203,7 @@ void ChangeThemeWnd::OnApply(VirtMouseEvent*) {
     editor.Init(!documentColorsFollowThemeOnly);
     editor.field = field;
     editor.preview = previewEnabled;
+    editor.PreviewPageColors();
     RefreshList();
     UpdateTheme();
     Recolor();
@@ -730,4 +731,8 @@ void ShowThemeDialog(MainWindow* win, bool documentColorsFollowThemeOnly) {
         return;
     }
     gChangeThemeWnd = wnd;
+    if (!documentColorsFollowThemeOnly) {
+        wnd->editor.PreviewPageColors();
+        wnd->PreviewDocumentColors();
+    }
 }

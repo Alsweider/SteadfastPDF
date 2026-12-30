@@ -1111,14 +1111,19 @@ void ClearThemePageColorsPreview() {
 // when the user explicitly changes it.
 static int gPreviewDocumentSource = -1;
 static int gPreviewPreserveImages = -1;
+// A design preview temporarily shows the design's own page palette. It must
+// not change the global preference or the global reading dialog's selection.
+static bool gPreviewThemePages = false;
 
-void SetDocumentColorChoicesPreview(int source, int preserveImages) {
+void SetDocumentColorChoicesPreview(int source, int preserveImages, bool themePages) {
     gPreviewDocumentSource = source;
     gPreviewPreserveImages = preserveImages;
+    gPreviewThemePages = themePages;
 }
 
 void ClearDocumentColorChoicesPreview() {
     gPreviewDocumentSource = gPreviewPreserveImages = -1;
+    gPreviewThemePages = false;
 }
 
 DocumentColorChoice ThemePageColorChoice(const Theme* theme, bool followInterface) {
@@ -1189,7 +1194,7 @@ static Color ThemePageRenderColorsNoInvert(Color& bg) {
     if (!gSettings) {
         return kColBlack;
     }
-    auto source = GlobalDocumentColorChoice();
+    auto source = gPreviewThemePages ? DocumentColorChoice::Theme : GlobalDocumentColorChoice();
     if (source == DocumentColorChoice::Custom) {
         bg = GlobalPageColor(true);
         return GlobalPageColor(false);
