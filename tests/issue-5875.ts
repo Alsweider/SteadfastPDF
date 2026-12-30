@@ -121,6 +121,17 @@ export async function testit(): Promise<void> {
     if (!archive.length || !readFileSync(EXE).includes(archive))
       throw new Error("Reader does not contain the staged resource archive");
   }
+  const normalise = new Function(extractFn(html, "normalise") + "; return normalise;")() as (s: string) => string;
+  for (const query of ["Read-Aloud", "READ ALOUD", "Read‑Aloud", "Read – Aloud"]) {
+    if (normalise(query) !== "read aloud") throw new Error("Unsearchable heading: " + query);
+  }
+  if (!normalise("SteadfastPDF.exe -print-to").includes(normalise("-print-to")))
+    throw new Error("Lost command-line option in handbook search");
+  for (const chapter of ["Read-Aloud", "Conversion"]) {
+    if (!ids.has(chapter) || !html.includes('href="#' + chapter + '"')) throw new Error("Missing chapter: " + chapter);
+  }
+  if (!ids.has("Scrolling-and-zooming--read-aloud") || !text.includes("Start Reading Selection"))
+    throw new Error("Missing Read Aloud instructions or legacy anchor");
   const tagged = buildManual(undefined, "1.2.3-alpha.4");
   if (!tagged.html.includes("Version 1.2.3-alpha.4</title>") || !tagged.text.includes("Version 1.2.3-alpha.4 |"))
     throw new Error("Missing handbook release version");

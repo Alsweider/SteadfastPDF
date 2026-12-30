@@ -4,7 +4,7 @@ Desktop Classic and NG build the English manual from [the local contents page](h
 
 ## Edit and preview
 
-1. Edit a Markdown chapter under `docs/handbook/`. Give it a single, plain first-level title. List a new chapter once in `SteadfastPDF.md`. The order of these links determines both the sidebar and the text edition.
+1. Edit a Markdown chapter under `docs/handbook/`. Give it a single, plain first-level title. List a new chapter once in `SteadfastPDF.md`. The order of these links determines the sidebar, the chapter controls and the text edition. Links to subsections such as `Documents.md#attachments-and-temporary-files` provide extra entry points without adding another chapter.
 2. Use relative links such as `[Backups](Sessions.md#protect-the-settings)`. Use plain second-level headings for section targets. Keep the chapter filename and anchor stable if a dialog or translated tip uses them. Map inherited names in `routes.json` to a chapter or a `Chapter--section` target.
 3. Run `bun cmd/gen-docs.ts` at the repository root. Open `.work/handbook/manual.shell.html` directly in a browser. Check both this preview and `manual.txt`. A separate website, server and network connection are unnecessary.
 4. Check `bun tests/issue-5875.ts --no-build` and `bun tests/ng-embedded.ts`. Build both desktop editions, start with an isolated profile, enable offline mode, restart and test F1, keyboard help, annotation search help and Ctrl+K inside the manual. Check the text fallback separately on a machine without an embedded browser.
@@ -21,7 +21,7 @@ Use `Settings#FixedPageUI.PageSpacing` in a reader help request and `#Settings--
 
 ## Source and coverage
 
-The [upstream topic index](https://www.sumatrapdfreader.org/docs/SumatraPDF-documentation) was used to identify common tasks. This is an independently written introduction for SteadfastPDF. The upstream website includes features from other builds and releases. Keep the English command names in sync with this tree before adding a procedure.
+The [upstream topic index](https://www.sumatrapdfreader.org/docs/SumatraPDF-documentation) was used to identify common tasks. This is an independently written introduction for SteadfastPDF. The upstream website includes features from other builds and releases. Keep the English command names in sync with this tree before adding a procedure. See the [coverage review](steadfast-handbook-coverage.md) for known gaps. Check that the local search finds both “Read Aloud” and “Read-Aloud” and opens the chapter before index rows. Try Back and Forward separately from the chapter links.
 
 | Subject | Verify against |
 | --- | --- |

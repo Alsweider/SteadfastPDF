@@ -1,39 +1,53 @@
 # SteadfastPDF Manual
 
-**Open a document with Ctrl + O.** Press `Ctrl + G` to jump to a page or `Ctrl + F` to find a passage. To keep a place for later, press `Ctrl + B` and give it a name.
+Press `Ctrl + K` to search this manual. In the reader, the same shortcut opens the command palette. Windows shortcuts are shown throughout.
 
-This handbook works offline. In the HTML edition, press `Ctrl + K` to search all chapters. The same keys in the reader open the command palette. Key combinations below use Windows defaults. In the plain text edition, scroll to the relevant heading or setting name.
+**Quick start** · `Ctrl + O` Open a file · `Ctrl + G` Go to page · `Ctrl + F` Find · `Ctrl + B` Add favourite
 
-## Start reading
+## Reading and navigation
 
-- [Choose an edition, install and update](Installation.md)
-- [Open files and organise tabs](Documents.md)
-- [Navigate, zoom and read comfortably](Scrolling-and-zooming.md)
-- [Find text, recognise scans and copy images](Search.md)
-- [Return to bookmarks and favourites](Managing-favorites.md)
+- [Open files, tabs and windows](Documents.md)
+- [Read Aloud](Read-Aloud.md)
+- [Page views, zoom and scrolling](Scrolling-and-zooming.md)
+- [Search, OCR and text selection](Search.md)
+- [Bookmarks and favourites](Managing-favorites.md)
+- [Thumbnails, layers and page info](Documents.md#thumbnails-layers-and-page-info)
+- [Links and citation previews](Scrolling-and-zooming.md#hyperlinks)
+- [E-books, comics and manga](Documents.md#e-books-comics-and-manga)
+- [Engineering drawings and OFD](Documents.md#engineering-drawings-and-ofd-documents)
+- [Generate a table of contents](Managing-favorites.md#generate-a-table-of-contents)
 
-## Work with PDFs
+## Working with PDFs
 
-- [Mark passages, filter comments and save annotations](Editing-annotations.md)
-- [Fill forms, sign and redact](Forms.md)
-- [Combine documents and extract pages](Pages.md)
-- [Print part of a document or present slides](Printing.md)
-
-## Make the reader your own
-
-- [Save reading progress and recover a session](Sessions.md)
-- [Use offline mode and manage online services](Privacy.md)
-- [Change colours, themes and the toolbar](Appearance.md)
-- [Use shortcuts and define new ones](Keyboard-shortcuts.md)
-- [Choose a document chat provider](AI-Chat-with-document.md)
-
-## Reference and troubleshooting
-
-- [Open documents from the command line and use LaTeX](Automation.md)
-- [Look up command-line tools and exit codes](CLI.md)
+- [Annotations and comments](Editing-annotations.md)
+- [Forms, signatures and redaction](Forms.md)
+- [Merge, split, reorder and crop pages](Pages.md)
+- [Convert, export and flatten PDFs](Conversion.md)
+- [Attachments and temporary files](Documents.md#attachments-and-temporary-files)
+- [Printing and presentations](Printing.md)
+- [Document chat](AI-Chat-with-document.md)
 - [Run a PDF script](Run-PDF-script.md)
-- [Look up JavaScript methods](ScriptMethods.md)
-- [Find a command identifier](Commands.md)
-- [Look up a setting and its default](Settings.md)
-- [Diagnose common problems](Troubleshooting.md)
+
+## Setup and preferences
+
+- [Installation and updates](Installation.md)
+- [Sessions and recovery](Sessions.md)
+- [Offline mode and privacy](Privacy.md)
+- [Themes, page colours and toolbar](Appearance.md)
+- [Keyboard shortcuts and commands](Keyboard-shortcuts.md)
+- [Advanced settings index](Settings.md)
+- [External viewers](Appearance.md#external-viewers)
+- [Troubleshooting](Troubleshooting.md)
+
+## Reference
+
+- [Command line, DDE and LaTeX](Automation.md)
+- [Command-line tools and exit codes](CLI.md)
+- [JavaScript methods](ScriptMethods.md)
+- [Command identifiers](Commands.md)
+- [Local diagnostics and crash reports](Privacy.md#diagnostics)
 - [Copyright, credits and licences](Credits.md)
+
+## Using this manual
+
+In the HTML edition, **Back** returns to the last page visited. **Forward** retraces a step taken with Back. Both start disabled in a new help window. Use **Previous chapter** and **Next chapter** to follow the book in order. Select **SteadfastPDF Manual** at the top to return here. In the plain text edition, scroll to the chapter heading.
