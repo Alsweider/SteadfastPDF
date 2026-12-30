@@ -1106,63 +1106,111 @@ void ClearThemePageColorsPreview() {
     gPreviewPageTextChanged = gPreviewPageBackgroundChanged = false;
 }
 
-// colors for page bitmap recoloring (render cache)
-// TextColor substitutes black, BackgroundColor substitutes white in rendered pages
-static Color ThemePageRenderColorsNoInvert(Color& bg) {
-    Color text = kColBlack;
-    bg = kColWhite;
+// Keep the old fields and their default interpretation when loading an
+// existing profile. No migration write is necessary; a choice is saved only
+// when the user explicitly changes it.
+static int gPreviewDocumentSource = -1;
+static int gPreviewPreserveImages = -1;
 
-    // Headless harnesses such as -extract-text run before LoadSettings.
+void SetDocumentColorChoicesPreview(int source, int preserveImages) {
+    gPreviewDocumentSource = source;
+    gPreviewPreserveImages = preserveImages;
+}
+
+void ClearDocumentColorChoicesPreview() {
+    gPreviewDocumentSource = gPreviewPreserveImages = -1;
+}
+
+DocumentColorChoice ThemePageColorChoice(const Theme* theme, bool followInterface) {
+    if (theme) {
+        Str choice = theme->pageColors;
+        if (str::EqI(choice, StrL("original"))) {
+            return DocumentColorChoice::Original;
+        }
+        if (str::EqI(choice, StrL("interface"))) {
+            return DocumentColorChoice::Theme;
+        }
+        if (str::EqI(choice, StrL("custom"))) {
+            return DocumentColorChoice::Custom;
+        }
+    }
+    return followInterface ? DocumentColorChoice::Theme : DocumentColorChoice::Original;
+}
+
+static Color GlobalPageColor(bool background) {
     if (!gSettings) {
-        return text;
+        return background ? kColWhite : kColBlack;
     }
+    if (background) {
+        return gPreviewPageBackgroundChanged ? gPreviewPageBackground
+                                             : GetParsedColor(gSettings->fixedPageUI.backgroundColor, kColWhite);
+    }
+    return gPreviewPageTextChanged ? gPreviewPageText : GetParsedColor(gSettings->fixedPageUI.textColor, kColBlack);
+}
 
-    ParsedColor* parsedCol;
-    parsedCol = GetPrefsColor(gSettings->fixedPageUI.textColor);
-    if (parsedCol->parsedOk) {
-        text = parsedCol->col;
+DocumentColorChoice GlobalDocumentColorChoice() {
+    if (gPreviewDocumentSource >= 0) {
+        return (DocumentColorChoice)gPreviewDocumentSource;
     }
+    if (gSettings) {
+        Str source = gSettings->documentColorSource;
+        if (str::EqI(source, StrL("original"))) {
+            return DocumentColorChoice::Original;
+        }
+        if (str::EqI(source, StrL("theme"))) {
+            return DocumentColorChoice::Theme;
+        }
+        if (str::EqI(source, StrL("custom"))) {
+            return DocumentColorChoice::Custom;
+        }
+    }
+    // A single non-default legacy value took precedence even in Off mode.
+    return GlobalPageColor(false) != kColBlack || GlobalPageColor(true) != kColWhite ? DocumentColorChoice::Custom
+                                                                                     : DocumentColorChoice::Theme;
+}
 
-    parsedCol = GetPrefsColor(gSettings->fixedPageUI.backgroundColor);
-    if (parsedCol->parsedOk) {
-        bg = parsedCol->col;
+bool PreserveDocumentImages() {
+    if (gPreviewPreserveImages >= 0) {
+        return gPreviewPreserveImages != 0;
     }
+    if (gSettings) {
+        Str mode = gSettings->documentImageColors;
+        if (str::EqI(mode, StrL("recolor")) || str::EqI(mode, StrL("preserve"))) {
+            return GetPreservePdfImagesInDarkMode();
+        }
+    }
+    return GetDocumentColorsFollowTheme() != DocumentColorsFollowTheme::Legacy && GetPreservePdfImagesInDarkMode();
+}
 
-    if (gPreviewPageTextChanged) {
-        text = gPreviewPageText;
+// TextColor substitutes black, BackgroundColor substitutes white. Original
+// means no palette recolouring, not simply ignoring the interface theme.
+static Color ThemePageRenderColorsNoInvert(Color& bg) {
+    bg = kColWhite;
+    if (!gSettings) {
+        return kColBlack;
     }
-    if (gPreviewPageBackgroundChanged) {
-        bg = gPreviewPageBackground;
+    auto source = GlobalDocumentColorChoice();
+    if (source == DocumentColorChoice::Custom) {
+        bg = GlobalPageColor(true);
+        return GlobalPageColor(false);
     }
-    if (!DocumentColorsFollowThemeEnabled()) {
-        return text;
+    if (source == DocumentColorChoice::Original) {
+        return kColBlack;
     }
-
-    // Custom FixedPageUI colors: use them as recolor targets (no invert).
-    // DocumentColorsFollowTheme means "match the UI theme", not "swap black/white"
-    // — the old InvertColors path swapped here and forced white-on-black for the
-    // Light theme (#5821).
-    bool userDidChange = text != kColBlack || bg != kColWhite;
-    if (userDidChange) {
-        return text;
+    Theme* theme = DisplayTheme();
+    auto choice = ThemePageColorChoice(theme, DocumentColorsFollowThemeEnabled());
+    if (choice == DocumentColorChoice::Custom) {
+        bg = GetParsedColor(theme->pageBackgroundColor, kColWhite);
+        return GetParsedColor(theme->pageTextColor, kColBlack);
     }
-
-    if (gUseHighContrast) {
-        // High contrast mode is about the app's own UI. Recoloring the document
-        // is not part of it - that's what made images come out inverted for no
-        // reason (#2124) - so the page keeps its black-on-white default.
-        return text;
+    if (choice == DocumentColorChoice::Original || gUseHighContrast) {
+        return kColBlack;
     }
-
-    // Defaults: page colors follow the window theme (light theme → dark text on
-    // light paper; dark theme → light text on dark paper).
-    text = ThemeWindowTextColor();
     bg = ThemeMainWindowBackgroundColor();
-
     if (DisplayThemeIndex() < 3) {
         bg = AccentColor(bg, 8);
     }
-    return text;
+    return ThemeWindowTextColor();
 }
 
 Color ThemePageRenderColors(Color& bg) {

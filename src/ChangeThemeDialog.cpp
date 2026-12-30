@@ -55,6 +55,8 @@ struct ChangeThemeWnd : WindowBase {
     VirtButton* pageText = nullptr;
     VirtButton* pageBackground = nullptr;
     VirtButton* resetPageColors = nullptr;
+    Checkbox* preserveImages = nullptr;
+    void OnPreserveImages();
     void OnPageText(VirtMouseEvent*);
     void OnPageBackground(VirtMouseEvent*);
     void OnResetPageColors(VirtMouseEvent*);
@@ -198,7 +200,7 @@ void ChangeThemeWnd::OnApply(VirtMouseEvent*) {
     bool previewEnabled = editor.preview;
     editor.Commit(false);
     ScheduleSaveSettings();
-    editor.Init();
+    editor.Init(!documentColorsFollowThemeOnly);
     editor.field = field;
     editor.preview = previewEnabled;
     RefreshList();
@@ -245,6 +247,12 @@ void ChangeThemeWnd::OnResetPageColors(VirtMouseEvent*) {
     EditTheme(win, ThemeAction::ResetPageColors);
 }
 
+void ChangeThemeWnd::OnPreserveImages() {
+    if (!syncing) {
+        EditTheme(win, ThemeAction::PreserveImages);
+    }
+}
+
 void ChangeThemeWnd::OnField() {
     int idx = CbGetCurrentSelection(fields);
     if (!syncing && idx >= 0 && idx < (int)dimof(kThemeFields)) {
@@ -261,7 +269,11 @@ void ChangeThemeWnd::RefreshList() {
         listBox->SetCurrentSelection(editor.SelectedRow());
         CbSetCurrentSelection(fields, editor.field);
     }
-    CbSetCurrentSelection(dropDownDocumentColorsFollowTheme, FollowThemeToIndex(editor.follow));
+    CbSetCurrentSelection(dropDownDocumentColorsFollowTheme, FollowThemeToIndex(editor));
+    dropDownDocumentColorsFollowTheme->SetIsEnabled(editor.CanEditPageChoice());
+    if (preserveImages) {
+        preserveImages->SetIsChecked(editor.preserveImages);
+    }
     syncing = false;
 }
 
@@ -396,6 +408,10 @@ void ChangeThemeWnd::Recolor() {
         Color sample = editor.PageColor(background);
         button->SetText(editor.PageColorLabel(background));
         SetVirtButtonStyle(button, DlgButtonStyle::Outline);
+        SetDlgButtonEnabled(button, DlgButtonStyle::Outline, editor.CanEditPageChoice());
+        if (!editor.CanEditPageChoice()) {
+            continue;
+        }
         button->SetColor(kColBtnBg, sample);
         button->SetColor(kColBtnBgHover, sample);
         button->SetColor(kColBtnText,
@@ -404,6 +420,7 @@ void ChangeThemeWnd::Recolor() {
     SetVirtButtonStyle(resetPageColors, DlgButtonStyle::Ghost);
     SetDlgButtonEnabled(resetPageColors, DlgButtonStyle::Ghost, editor.CanResetPageColors());
     labelDocumentColorsFollowTheme->SetColor(kColText, ThemeHintColor());
+    dropDownDocumentColorsFollowTheme->SetIsEnabled(editor.CanEditPageChoice());
     SetVirtButtonStyle(btnCancel, DlgButtonStyle::Outline);
     SetVirtButtonStyle(btnChange, DlgButtonStyle::Filled);
     DoLayout();
@@ -463,6 +480,10 @@ void ChangeThemeWnd::OnSelectionChanged() {
         listBox->SetCurrentSelection(editor.SelectedRow());
     }
     editor.request = 0;
+    syncing = true;
+    CbSetCurrentSelection(dropDownDocumentColorsFollowTheme, FollowThemeToIndex(editor));
+    dropDownDocumentColorsFollowTheme->SetIsEnabled(editor.CanEditPageChoice());
+    syncing = false;
     RefreshEditor();
     SchedulePreview();
 }
@@ -473,11 +494,9 @@ void ChangeThemeWnd::OnDocumentColorsFollowThemeChanged() {
         return;
     }
     editor.request = 0;
-    editor.follow = FollowThemeFromIndex(idx);
-    editor.PreviewPageColors();
-    Recolor();
-    PreviewDocumentColors();
-    KeepFocus();
+    ChangeThemePageChoice(editor, idx);
+    RefreshList();
+    ApplyPreview();
 }
 
 void ChangeThemeWnd::OnCancel(VirtMouseEvent*) {
@@ -517,7 +536,7 @@ static void OnDestroy(WindowBase::DestroyEvent* /*ev*/) {
 
 bool ChangeThemeWnd::Create(MainWindow* mainWin) {
     win = mainWin;
-    editor.Init();
+    editor.Init(!documentColorsFollowThemeOnly);
 
     PlatformFont* fontText = DlgUiFont(kToolDlgTextFontPx);
     SetFont(fontText);
@@ -613,7 +632,9 @@ bool ChangeThemeWnd::Create(MainWindow* mainWin) {
     // whether the document's colors follow: the label muted, the drop-down
     {
         HBox* row = NewDlgRow();
-        labelDocumentColorsFollowTheme = NewDlgLabel(Tr("Document colors"), fontText, ThemeHintColor(), kToolDlgLineDy);
+        Str scope =
+            documentColorsFollowThemeOnly ? Tr("Document colors for all themes") : Tr("Document colors in this theme");
+        labelDocumentColorsFollowTheme = NewDlgLabel(scope, fontText, ThemeHintColor(), kToolDlgLineDy);
         row->AddChild(labelDocumentColorsFollowTheme);
         row->AddChild(new Spacer(0, 0), 1);
 
@@ -624,14 +645,14 @@ bool ChangeThemeWnd::Create(MainWindow* mainWin) {
         auto* c = new DropDown();
         c->Create(args);
         StrVec modes;
-        ThemeFollowNames(modes);
-        c->idealDx = DpiScale(240);
+        ThemeFollowNames(modes, editor.editThemePages);
+        c->idealDx = DpiScale(250);
         c->SetItems(modes);
         c->onSelectionChanged = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::OnDocumentColorsFollowThemeChanged>(this);
         c->onCloseUp = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::KeepFocus>(this);
         dropDownDocumentColorsFollowTheme = c;
         syncing = true;
-        CbSetCurrentSelection(c, FollowThemeToIndex(editor.follow));
+        CbSetCurrentSelection(c, FollowThemeToIndex(editor));
         syncing = false;
         row->AddChild(c);
         vbox->AddChild(new Padding(row, DpiScaledInsets(0, kToolDlgPadDx)));
@@ -648,6 +669,14 @@ bool ChangeThemeWnd::Create(MainWindow* mainWin) {
         vbox->AddChild(NewDlgSection(pageColors));
         followHint = NewDlgLabel(ThemeFollowHint(editor), fontText, ThemeHintColor(), kToolDlgTextFontPx + 6);
         vbox->AddChild(new Padding(followHint, DpiScaledInsets(0, kToolDlgPadDx)));
+        if (documentColorsFollowThemeOnly) {
+            preserveImages = NewDlgCheckbox(hwnd, Tr("Preserve image colors in dark pages where possible"), fontText,
+                                            editor.preserveImages);
+            preserveImages->onStateChanged = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::OnPreserveImages>(this);
+            HBox* images = NewDlgFieldRow();
+            images->AddChild(preserveImages);
+            vbox->AddChild(NewDlgSection(images));
+        }
     }
 
     btnCancel = NewDlgButton(hwnd, Tr("Cancel"), fontText, DlgButtonStyle::Outline, false);

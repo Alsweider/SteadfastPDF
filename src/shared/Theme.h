@@ -28,6 +28,19 @@ void TranslateThemeCommandNames();
 
 Color ThemeDocumentColors(Color&);
 Color ThemePageRenderColors(Color&);
+// The global choice selects a design's page palette or overrides it. Within a
+// design, Theme means its interface palette. Empty legacy settings retain the
+// previous behaviour; explicit black and white are valid custom colours.
+enum class DocumentColorChoice {
+    Original,
+    Theme,
+    Custom
+};
+DocumentColorChoice ThemePageColorChoice(const Theme*, bool followInterface);
+DocumentColorChoice GlobalDocumentColorChoice();
+bool PreserveDocumentImages();
+void SetDocumentColorChoicesPreview(int source, int preserveImages);
+void ClearDocumentColorChoicesPreview();
 // Independent draft page-colour overrides owned by the theme dialog.
 void SetThemePageColorsPreview(Color text, Color background, bool textChanged, bool backgroundChanged);
 void ClearThemePageColorsPreview();

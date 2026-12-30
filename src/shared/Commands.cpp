@@ -255,7 +255,7 @@ const CommandInfo gCommands[] = {
     {CmdNavigateFilesInFolder, "CmdNavigateFilesInFolder\0", StrL("Navigate Files in Folder...")},
     {CmdDebugToggleCacheInfo, "CmdDebugToggleCacheInfo\0", StrL("Debug: Toggle Cache Info")},
     {CmdToggleEngineeringDrawingEnhance, "CmdToggleEngineeringDrawingEnhance\0", StrL("Toggle Engineering Drawing Enhancement")},
-    {CmdSetDocumentColorsFollowTheme, "CmdSetDocumentColorsFollowTheme\0", StrL("Make Document Colors Follow Theme...")},
+    {CmdSetDocumentColorsFollowTheme, "CmdSetDocumentColorsFollowTheme\0", StrL("Document colors...")},
     {CmdTogglePreservePdfImages, "CmdTogglePreservePdfImages\0", StrL("Toggle Preserve PDF Image Colors in Dark Mode")},
     {CmdToggleLightDarkTheme, "CmdToggleLightDarkTheme\0", StrL("Toggle Light/Dark Theme")},
     {CmdChangeTheme, "CmdChangeTheme\0", StrL("Change Theme...")},

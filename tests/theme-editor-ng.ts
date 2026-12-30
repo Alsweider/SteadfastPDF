@@ -204,57 +204,83 @@ export async function testit(): Promise<void> {
     assertTheme(text, "Light", "My theme", false);
     console.log("PASS: deletion requires confirmation and only Apply persists it");
 
-    // Preview a different paper colour in the actual dialog. A cancelled
-    // colour picker does not change it; an unrelated save must not persist it.
-    await pickPageColor(client, "Background Color: #ffffff", "#f0dfb8", false);
-    await waitText(client, "label='Background Color: #ffffff'");
-    await pickPageColor(client, "Background Color: #ffffff", "#f0dfb8");
-    await waitText(client, "label='Background Color: #f0dfb8'");
+    // A built-in design becomes a copy only when a page colour is changed.
+    // Preview and an unrelated save must not persist the copy or global colours.
+    await pickPageColor(client, "Custom page background: #ffffff", "#f0dfb8", false);
+    await waitText(client, "label='Custom page background: #ffffff'");
+    await pickPageColor(client, "Custom page background: #ffffff", "#f0dfb8");
+    await waitText(client, "label='Custom page background: #f0dfb8'");
     await invoke(client, "CmdToggleToolbarShowReadAloud");
     await pollUntil(read, (s) => value(s, "ToolbarShowReadAloud") === "false", {
       error: () => `${name}: ordinary save during paper preview did not complete`,
     });
+    assertTheme(read(), "Light", "Light (2)", false);
     assertPageColors(read(), "#000000", "#ffffff");
     await click(client, "Cancel");
     await closed(client);
     await open(client);
-    await waitText(client, "label='Background Color: #ffffff'");
-    await pickPageColor(client, "Text Color: #000000", "#211a10");
-    await pickPageColor(client, "Background Color: #ffffff", "#f0dfb8");
-    await waitText(client, "label='Text Color: #211a10'");
+    await waitText(client, "label='Custom page background: #ffffff'");
+    await pickPageColor(client, "Custom page text: #000000", "#211a10");
+    await pickPageColor(client, "Custom page background: #ffffff", "#f0dfb8");
+    await waitText(client, "label='Custom page text: #211a10'");
     await click(client, "Apply");
-    text = await pollUntil(read, (s) => {
-      try { assertPageColors(s, "#211a10", "#f0dfb8"); return true; } catch { return false; }
-    }, { error: () => `${name}: Apply did not save both page colours` });
-    assertTheme(text, "Light", "Light (2)", false);
-    assertTheme(text, "Light", "My theme", false);
-    await waitText(client, "label='Apply'");
-    console.log("PASS: actual page colour picker, draft isolation and Apply without creating a custom theme");
+    text = await pollUntil(read, (s) => value(s, "Theme") === "Light (2)" &&
+      value(s, "PageColors") === "custom" && value(s, "PageTextColor") === "#211a10" &&
+      value(s, "PageBackgroundColor") === "#f0dfb8", {
+      error: () => `${name}: Apply did not save both page colours in the design`,
+    });
+    assertTheme(text, "Light (2)", "Light (2)", true);
+    assertPageColors(text, "#000000", "#ffffff");
+    await click(client, "Cancel");
+    await closed(client);
 
+    // The global reading dialog saves a separate pair; the design survives.
+    await invoke(client, "CmdSetDocumentColorsFollowTheme");
+    await waitText(client, "label='Custom page background: #ffffff'");
+    await request(client, "activate", tool);
+    await pickPageColor(client, "Custom page background: #ffffff", "#ddeeff");
+    await click(client, "OK");
+    await closed(client);
+    text = await pollUntil(read, (s) => value(s, "DocumentColorSource") === "custom" &&
+      value(s, "PageBackgroundColor") === "#f0dfb8", { error: () => `${name}: global override not saved` });
+    assertPageColors(text, "#000000", "#ddeeff");
+    await open(client);
+    await waitText(client, "label='Custom page background: #f0dfb8'");
     await click(client, "Reset");
-    await waitText(client, "label='Background Color: #ffffff'");
-    await waitText(client, "label='Text Color: #000000'");
-    assertPageColors(read(), "#211a10", "#f0dfb8");
+    await waitText(client, "label='Custom page background: #ffffff'");
+    assertPageColors(read(), "#000000", "#ddeeff");
     await click(client, "Cancel");
     await closed(client);
     await open(client);
-    await waitText(client, "label='Background Color: #f0dfb8'");
+    await waitText(client, "label='Custom page background: #f0dfb8'");
     await click(client, "Reset");
     await click(client, "Apply");
-    await pollUntil(read, (s) => {
-      try { assertPageColors(s, "#000000", "#ffffff"); return true; } catch { return false; }
-    }, { error: () => `${name}: Reset and Apply did not restore default page colours` });
-    console.log("PASS: resetting page colours is cancellable and only Apply persists it");
-
+    text = await pollUntil(read, (s) => value(s, "PageColors") === "original", {
+      error: () => `${name}: design reset was not saved`,
+    });
+    assertPageColors(text, "#000000", "#ddeeff");
     await click(client, "Cancel");
     await closed(client);
+
+    await invoke(client, "CmdSetDocumentColorsFollowTheme");
+    await waitText(client, "label='Custom page background: #ddeeff'");
+    await click(client, "Reset");
+    await click(client, "OK");
+    await closed(client);
+    text = await pollUntil(read, (s) => value(s, "DocumentColorSource") === "theme", {
+      error: () => `${name}: global reset did not restore theme preferences`,
+    });
+    assertPageColors(text, "#000000", "#ffffff");
+    assertTheme(text, "Light (2)", "Light (2)", true);
+    if (value(text, "PageColors") !== "original") throw new Error(`${name}: global reset modified the design`);
+    console.log("PASS: actual pickers, preview isolation, separate design and global colors, scoped reset");
     postMessage(frame, WM_CLOSE, 0, 0);
     if (!(await waitForExit(proc))) throw new Error(`${name}: application did not exit`);
   } finally {
     client.close();
     await killAndWait(proc);
   }
-  assertTheme(read(), "Light", "My theme", false);
+  assertTheme(read(), "Light (2)", "Light (2)", true);
   assertPageColors(read(), "#000000", "#ffffff");
   console.log(`${name}: OK`);
 }

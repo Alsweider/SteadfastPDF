@@ -255,7 +255,7 @@ const commandsRaw = [
     "CmdNavigateFilesInFolder", "Navigate Files in Folder...",
     "CmdDebugToggleCacheInfo", "Debug: Toggle Cache Info",
     "CmdToggleEngineeringDrawingEnhance", "Toggle Engineering Drawing Enhancement",
-    "CmdSetDocumentColorsFollowTheme", "Make Document Colors Follow Theme...",
+    "CmdSetDocumentColorsFollowTheme", "Document colors...",
     "CmdTogglePreservePdfImages", "Toggle Preserve PDF Image Colors in Dark Mode",
     "CmdToggleLightDarkTheme", "Toggle Light/Dark Theme",
     "CmdChangeTheme", "Change Theme...",

@@ -43,11 +43,17 @@ struct ThemeDraft : NonCopyable {
     // The source of a duplicate can change or even be removed in this session.
     Str initialColors[dimof(kThemeFields)]{};
     bool initialControls = false;
+    Str initialPageColors;
+    Str initialPageText;
+    Str initialPageBackground;
     bool hasInitialColors = false;
 
     explicit ThemeDraft(const Theme& theme, int index) : source(index) {
         value = theme;
         value.name = str::Dup(theme.name);
+        value.pageColors = str::Dup(theme.pageColors);
+        value.pageTextColor.s = str::Dup(theme.pageTextColor.s);
+        value.pageBackgroundColor.s = str::Dup(theme.pageBackgroundColor.s);
         for (auto& f : kThemeFields) {
             (value.*f.member).s = str::Dup((theme.*f.member).s);
         }
@@ -58,17 +64,35 @@ struct ThemeDraft : NonCopyable {
             return;
         }
         initialControls = value.colorizeControls;
+        initialPageColors = str::Dup(value.pageColors);
+        initialPageText = str::Dup(value.pageTextColor.s);
+        initialPageBackground = str::Dup(value.pageBackgroundColor.s);
         for (int i = 0; i < (int)dimof(kThemeFields); i++) {
             initialColors[i] = str::Dup((value.*kThemeFields[i].member).s);
         }
         hasInitialColors = true;
     }
 
+    bool PageColorsChanged() const {
+        return hasInitialColors &&
+               (!str::EqI(initialPageColors, value.pageColors) || !str::EqI(initialPageText, value.pageTextColor.s) ||
+                !str::EqI(initialPageBackground, value.pageBackgroundColor.s));
+    }
+
+    void ResetPageColors() {
+        if (!hasInitialColors) {
+            return;
+        }
+        str::ReplaceWithCopy(&value.pageColors, initialPageColors);
+        SetColorText(value.pageTextColor, initialPageText);
+        SetColorText(value.pageBackgroundColor, initialPageBackground);
+    }
+
     bool ColorsChanged() const {
         if (!hasInitialColors) {
             return false;
         }
-        if (initialControls != value.colorizeControls) {
+        if (initialControls != value.colorizeControls || PageColorsChanged()) {
             return true;
         }
         for (int i = 0; i < (int)dimof(kThemeFields); i++) {
@@ -84,6 +108,7 @@ struct ThemeDraft : NonCopyable {
             return;
         }
         value.colorizeControls = initialControls;
+        ResetPageColors();
         for (int i = 0; i < (int)dimof(kThemeFields); i++) {
             SetColorText(value.*kThemeFields[i].member, initialColors[i]);
         }
@@ -93,7 +118,13 @@ struct ThemeDraft : NonCopyable {
         for (auto color : initialColors) {
             str::Free(color);
         }
+        str::Free(initialPageColors);
+        str::Free(initialPageText);
+        str::Free(initialPageBackground);
         str::Free(value.name);
+        str::Free(value.pageColors);
+        FreeColorText(value.pageTextColor);
+        FreeColorText(value.pageBackgroundColor);
         for (auto& f : kThemeFields) {
             FreeColorText(value.*f.member);
         }
@@ -111,8 +142,13 @@ struct ThemeEditor : NonCopyable {
     DocumentColorsFollowTheme follow = DocumentColorsFollowTheme::Off;
     Str palette;
     bool paletteChanged = false;
-    // These are global document colours, not fields of a theme. Only edited
-    // values are committed; a preview must never modify the saved settings.
+    // The global reading dialog and the design editor share the picker but
+    // edit distinct scopes. Neither preview writes to the live settings.
+    bool editThemePages = false;
+    DocumentColorChoice globalChoice = DocumentColorChoice::Theme;
+    bool globalChoiceChanged = false;
+    bool preserveImages = true;
+    bool preserveImagesChanged = false;
     Color pageText = kColBlack;
     Color pageBackground = kColWhite;
     bool pageTextChanged = false;
@@ -130,7 +166,7 @@ struct ThemeEditor : NonCopyable {
         request = 0;
     }
 
-    void Init() {
+    void Init(bool themePages = false) {
         Clear();
         builtins = ThemeGetCount() - len(*gSettings->themes);
         steadfast = ThemeSteadfastCount();
@@ -139,6 +175,11 @@ struct ThemeEditor : NonCopyable {
         }
         sel = str::EqI(gSettings->theme, StrL("System")) ? 0 : ThemeGetCurrentIndex() + 1;
         follow = DocumentColorsFollowThemeFromString(gSettings->documentColorsFollowTheme);
+        editThemePages = themePages;
+        globalChoice = GlobalDocumentColorChoice();
+        globalChoiceChanged = false;
+        preserveImages = PreserveDocumentImages();
+        preserveImagesChanged = false;
         palette = str::Dup(gSettings->customColors);
         dirty = paletteChanged = false;
         pageTextChanged = pageBackgroundChanged = false;
@@ -221,6 +262,9 @@ struct ThemeEditor : NonCopyable {
         seed.name = name;
         seed.controlBackgroundColor.wasParsed = false;
         seed.colorizeControls = false;
+        seed.pageColors = StrL("original");
+        seed.pageTextColor = {};
+        seed.pageBackgroundColor = {};
         VecAppend(items, new ThemeDraft(seed, -1));
         sel = len(items);
         dirty = true;
@@ -232,6 +276,11 @@ struct ThemeEditor : NonCopyable {
             return;
         }
         auto* copy = new ThemeDraft(*Selected(), -1);
+        if (!len(copy->value.pageColors)) {
+            auto choiceMode = ThemePageColorChoice(Selected(), follow != DocumentColorsFollowTheme::Off);
+            Str choice = choiceMode == DocumentColorChoice::Theme ? StrL("interface") : StrL("original");
+            str::ReplaceWithCopy(&copy->value.pageColors, choice);
+        }
         Str base = ValidName(Selected()->name) ? Selected()->name : StrL("Custom");
         for (int n = 2;; n++) {
             Str name = fmt("%s (%d)", base, n);
@@ -324,24 +373,69 @@ struct ThemeEditor : NonCopyable {
         return fmt(Tr("Light mode uses '%s', dark mode uses '%s'.").s, light->value.name, dark->value.name);
     }
 
+    DocumentColorChoice PageChoice() const {
+        if (editThemePages) {
+            return ThemePageColorChoice(Selected(), follow != DocumentColorsFollowTheme::Off);
+        }
+        return globalChoice;
+    }
+
+    bool CanEditPageChoice() const { return !editThemePages || Selected(); }
+
+    void SetPageChoice(DocumentColorChoice choice) {
+        if (!CanEditPageChoice() || PageChoice() == choice) {
+            return;
+        }
+        if (!editThemePages) {
+            globalChoice = choice;
+            globalChoiceChanged = true;
+            return;
+        }
+        if (!Custom()) {
+            Duplicate();
+        }
+        items[sel - 1]->RememberColors();
+        Str name = choice == DocumentColorChoice::Original ? StrL("original")
+                   : choice == DocumentColorChoice::Theme  ? StrL("interface")
+                                                           : StrL("custom");
+        str::ReplaceWithCopy(&Selected()->pageColors, name);
+        dirty = true;
+    }
+
+    void TogglePreserveImages() {
+        if (!editThemePages) {
+            preserveImages = !preserveImages;
+            preserveImagesChanged = true;
+        }
+    }
+
     Color SavedPageColor(bool background) const {
         return background ? GetParsedColor(gSettings->fixedPageUI.backgroundColor, kColWhite)
                           : GetParsedColor(gSettings->fixedPageUI.textColor, kColBlack);
     }
 
     Color PageColor(bool background) const {
+        if (editThemePages) {
+            Theme* t = Selected();
+            if (!t) {
+                return background ? kColWhite : kColBlack;
+            }
+            return background ? GetParsedColor(t->pageBackgroundColor, kColWhite)
+                              : GetParsedColor(t->pageTextColor, kColBlack);
+        }
         if (background ? pageBackgroundChanged : pageTextChanged) {
             return background ? pageBackground : pageText;
         }
         return SavedPageColor(background);
     }
 
-    bool HasCustomPageColors() const {
-        return PageColor(false) != kColBlack || PageColor(true) != kColWhite;
-    }
+    bool HasCustomPageColors() const { return PageColor(false) != kColBlack || PageColor(true) != kColWhite; }
 
     bool CanResetPageColors() const {
-        return HasCustomPageColors() || follow != DocumentColorsFollowTheme::Off;
+        if (editThemePages) {
+            return Selected() && (PageChoice() != DocumentColorChoice::Original || HasCustomPageColors());
+        }
+        return HasCustomPageColors() || globalChoice != DocumentColorChoice::Theme || !preserveImages;
     }
 
     void SetPageColor(bool background, Color color) {
@@ -350,6 +444,22 @@ struct ThemeEditor : NonCopyable {
         }
         // Paper and ink are RGB colours, not translucent annotations.
         color = MkRgb(GetRed(color), GetGreen(color), GetBlue(color));
+        if (editThemePages) {
+            if (!Selected() || (color == PageColor(background) && PageChoice() == DocumentColorChoice::Custom)) {
+                return;
+            }
+            SetPageChoice(DocumentColorChoice::Custom);
+            if (!Custom()) {
+                Duplicate();
+            }
+            items[sel - 1]->RememberColors();
+            SetColorText(background ? Selected()->pageBackgroundColor : Selected()->pageTextColor,
+                         SerializeColorTemp(color));
+            dirty = true;
+            return;
+        }
+        globalChoice = DocumentColorChoice::Custom;
+        globalChoiceChanged = true;
         if (background) {
             pageBackground = color;
             pageBackgroundChanged = color != SavedPageColor(true);
@@ -360,13 +470,33 @@ struct ThemeEditor : NonCopyable {
     }
 
     void ResetPageColors() {
-        SetPageColor(false, kColBlack);
-        SetPageColor(true, kColWhite);
-        follow = DocumentColorsFollowTheme::Off;
+        if (editThemePages) {
+            if (!CanResetPageColors()) {
+                return;
+            }
+            SetPageChoice(DocumentColorChoice::Original);
+            if (!Custom()) {
+                Duplicate();
+            }
+            items[sel - 1]->RememberColors();
+            SetColorText(Selected()->pageTextColor, {});
+            SetColorText(Selected()->pageBackgroundColor, {});
+            dirty = true;
+            return;
+        }
+        // Reset only personal reading preferences, never any saved design.
+        pageText = kColBlack;
+        pageBackground = kColWhite;
+        pageTextChanged = pageText != SavedPageColor(false);
+        pageBackgroundChanged = pageBackground != SavedPageColor(true);
+        globalChoice = DocumentColorChoice::Theme;
+        globalChoiceChanged = true;
+        preserveImages = true;
+        preserveImagesChanged = true;
     }
 
     Str PageColorLabel(bool background) const {
-        return fmt("%s: %s", background ? Tr("Background Color") : Tr("Text Color"),
+        return fmt("%s: %s", background ? Tr("Custom page background") : Tr("Custom page text"),
                    SerializeColorTemp(PageColor(background)));
     }
 
@@ -374,9 +504,12 @@ struct ThemeEditor : NonCopyable {
         if (preview) {
             SetDialogDocumentColorsPreview(follow);
             SetThemePageColorsPreview(pageText, pageBackground, pageTextChanged, pageBackgroundChanged);
+            SetDocumentColorChoicesPreview(globalChoiceChanged ? (int)globalChoice : -1,
+                                           preserveImagesChanged ? (int)preserveImages : -1);
         } else {
             ClearDialogDocumentColorsPreview();
             ClearThemePageColorsPreview();
+            ClearDocumentColorChoicesPreview();
         }
     }
 
@@ -406,6 +539,7 @@ struct ThemeEditor : NonCopyable {
     void Cancel() {
         ClearDialogDocumentColorsPreview();
         ClearThemePageColorsPreview();
+        ClearDocumentColorChoicesPreview();
         ClearThemePreview();
     }
     // Never let a late callback from a modeless picker edit another row
@@ -435,7 +569,7 @@ struct ThemeEditor : NonCopyable {
     ChangeColorsArgs* PagePicker(MainWindow* win, bool background) {
         auto* args = new ChangeColorsArgs();
         args->win = win;
-        args->title = background ? Tr("Background Color") : Tr("Text Color");
+        args->title = background ? Tr("Custom page background") : Tr("Custom page text");
         args->color = PageColor(background);
         ParseColorList(palette, args->colors, 13);
         return args;
@@ -488,7 +622,18 @@ struct ThemeEditor : NonCopyable {
     void Commit(bool followOnly) {
         ClearDialogDocumentColorsPreview();
         ClearThemePageColorsPreview();
+        ClearDocumentColorChoicesPreview();
         SetDocumentColorsFollowTheme(follow);
+        if (globalChoiceChanged) {
+            Str source = globalChoice == DocumentColorChoice::Original ? StrL("original")
+                         : globalChoice == DocumentColorChoice::Custom ? StrL("custom")
+                                                                       : StrL("theme");
+            str::ReplaceWithCopy(&gSettings->documentColorSource, source);
+        }
+        if (preserveImagesChanged) {
+            str::ReplaceWithCopy(&gSettings->documentImageColors, preserveImages ? StrL("preserve") : StrL("recolor"));
+            SetPreservePdfImagesInDarkMode(preserveImages);
+        }
         if (pageTextChanged) {
             SetColorText(gSettings->fixedPageUI.textColor, SerializeColorTemp(pageText));
         }

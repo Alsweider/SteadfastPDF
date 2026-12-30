@@ -49,12 +49,11 @@ void BuildViewDarkModeProfile(EngineBase* engine, DarkModeProfile* profile) {
     profile->foreground = textCol;
     profile->pageBackground = bgCol;
     profile->linkColor = ThemePageLinkColor(bgCol);
-    profile->preservePdfImages = GetPreservePdfImagesInDarkMode();
+    profile->preservePdfImages = PreserveDocumentImages();
 
     // Reflowable documents get theme colors through CSS; bitmap recoloring would invert their images.
     if (pagesDark && EngineUsesDocumentColorsFollowTheme(engine) && !EngineUsesReflowThemeCss(engine)) {
-        bool preserve =
-            GetDocumentColorsFollowTheme() != DocumentColorsFollowTheme::Legacy && profile->preservePdfImages;
+        bool preserve = PreserveDocumentImages();
         profile->mode = preserve ? PageColorMode::PreserveImages : PageColorMode::LegacyInvert;
     }
 

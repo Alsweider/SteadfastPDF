@@ -3,45 +3,47 @@
 
 // --- constants shared by orig's and ng's ChangeThemeDialog.cpp ---
 
-inline void ThemeFollowNames(StrVec& names) {
-    names.Append(Tr("Original colors"));
-    names.Append(Tr("Text and page background"));
-    names.Append(Tr("Recolor images too"));
-}
-
-inline int FollowThemeToIndex(DocumentColorsFollowTheme mode) {
-    if (mode == DocumentColorsFollowTheme::Smart) {
-        return 1;
-    }
-    if (mode == DocumentColorsFollowTheme::Legacy) {
-        return 2;
-    }
-    return 0;
-}
-
-inline DocumentColorsFollowTheme FollowThemeFromIndex(int idx) {
-    if (idx == 1) {
-        return DocumentColorsFollowTheme::Smart;
-    }
-    if (idx == 2) {
-        return DocumentColorsFollowTheme::Legacy;
-    }
-    return DocumentColorsFollowTheme::Off;
-}
-
 #include "ThemeEditor.h"
 
+inline void ThemeFollowNames(StrVec& names, bool themePages) {
+    if (themePages) {
+        names.Append(Tr("Original colors"));
+        names.Append(Tr("Interface colors"));
+        names.Append(Tr("Custom page colors"));
+    } else {
+        names.Append(Tr("Always original colors"));
+        names.Append(Tr("Use theme's page colors"));
+        names.Append(Tr("Always custom page colors"));
+    }
+}
+
+inline int FollowThemeToIndex(const ThemeEditor& editor) {
+    return (int)editor.PageChoice();
+}
+
+inline void ChangeThemePageChoice(ThemeEditor& editor, int idx) {
+    if (idx >= 0 && idx <= (int)DocumentColorChoice::Custom) {
+        editor.SetPageChoice((DocumentColorChoice)idx);
+    }
+}
+
 inline Str ThemeFollowHint(const ThemeEditor& editor) {
-    if (editor.HasCustomPageColors()) {
-        return Tr("Custom page colors in FixedPageUI take precedence.");
+    if (editor.editThemePages) {
+        if (!editor.Selected()) {
+            return Tr("Select a theme to edit its page colors.");
+        }
+        if (editor.globalChoice != DocumentColorChoice::Theme) {
+            return Tr("Global reading colors override this theme.");
+        }
     }
-    if (editor.follow == DocumentColorsFollowTheme::Off) {
-        return Tr("The theme only changes the interface.");
+    if (editor.PageChoice() == DocumentColorChoice::Custom) {
+        return Tr("Only the displayed page colors change, not the file.");
     }
-    if (editor.follow == DocumentColorsFollowTheme::Smart) {
-        return Tr("Text and paper match the theme. Most PDF images keep their colors.");
+    if (editor.PageChoice() == DocumentColorChoice::Original) {
+        return Tr("Original page colors. Pick a color to customise.");
     }
-    return Tr("The theme recolors the whole page, including images.");
+    return editor.editThemePages ? Tr("Pages use interface colors. Pick a color to customise.")
+                                 : Tr("Pages use the theme colors. Pick a color to customise.");
 }
 
 inline Color ThemeHintColor() {
@@ -76,7 +78,8 @@ enum class ThemeAction {
     Reset,
     PageText,
     PageBackground,
-    ResetPageColors
+    ResetPageColors,
+    PreserveImages
 };
 struct ThemeRequest {
     int id;
@@ -187,15 +190,19 @@ static void EditTheme(MainWindow* win, ThemeAction action) {
             break;
         case ThemeAction::PageText:
         case ThemeAction::PageBackground:
-            if (IsMainWindowValidAndNotClosing(win)) {
+            if (e->CanEditPageChoice() && IsMainWindowValidAndNotClosing(win)) {
                 bool background = action == ThemeAction::PageBackground;
                 auto* args = e->PagePicker(win, background);
-                args->onClose = MkFunc1(ThemeColorPicked, new ThemeRequest{e->BeginRequest(), false, background ? 1 : 0});
+                args->onClose =
+                    MkFunc1(ThemeColorPicked, new ThemeRequest{e->BeginRequest(), false, background ? 1 : 0});
                 ShowChangeColorsDialog(args);
             }
             return;
         case ThemeAction::ResetPageColors:
             e->ResetPageColors();
+            break;
+        case ThemeAction::PreserveImages:
+            e->TogglePreserveImages();
             break;
     }
     FinishThemeAction();
