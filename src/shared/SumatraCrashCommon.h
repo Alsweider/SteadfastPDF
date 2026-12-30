@@ -4,8 +4,6 @@
 // --- shared by SumatraCrashCommon.cpp and orig's SumatraPDF.cpp and ng's SumatraCrashHandler.cpp ---
 
 TempStr GetFileSizeAsStrTemp(Str path);
-struct Settings;
-Str SerializeCrashReportSettings(const Settings* settings);
 void AppendLogAndSettings(str::Builder& b);
 void OnCrashBegin();
 bool CrashReportsDisabled();

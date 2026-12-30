@@ -42,7 +42,6 @@
 #include "UpgradeThumbnailPolicy.h"
 #endif
 #include "SumatraLog.h"
-#include "SumatraCrashCommon.h"
 #include "BridgeAnimation.h"
 
 struct OpenDdeArgs {

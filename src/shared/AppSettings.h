@@ -151,6 +151,7 @@ SecretRewriteResult ProtectSettingsSnapshot(Str data, Str* result);
 Settings* NewSettings(Str);
 enum class SerializeOpt;
 Str SerializeSettings(Settings* prefs, Str prevData, SerializeOpt opt, bool* hasUnclosedBlock = nullptr);
+Str SerializeCrashReportSettings(const Settings* settings);
 void DeleteSettings(Settings*);
 
 SessionData* NewSessionData();
