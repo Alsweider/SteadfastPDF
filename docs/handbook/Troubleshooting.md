@@ -6,7 +6,7 @@ Check the pathname in **Properties**. A copy in a downloads directory has its ow
 
 ## Text looks wrong or cannot be found
 
-Check the same passage at a higher zoom. If text is selectable but characters are missing, try **Additional fonts**. If the page is a scan, try [OCR](Search.md#recognise-a-scanned-page). For unexpected page colours check both the theme and `FixedPageUI`.
+Check the same passage at a higher zoom. If text is selectable but characters are missing, try **Additional fonts**. If the page is a scan, try [OCR](Search.md#recognise-a-scanned-page). For unexpected page colours, check the global **Document colors...** choice and the selected theme’s page palette. See [reading colours](Appearance.md#reading-colours-across-themes).
 
 ## A command is missing
 

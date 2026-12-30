@@ -35,6 +35,7 @@ Switch to continuous view and look at the gap between pages. Restore `4 4` to re
 | Keep a previous settings file | Enable `CreateSettingsBackup` | See [protected copies](Sessions.md#protect-the-settings). PDF edits are saved separately. |
 | Work without network services | Enable `OfflineMode` and restart | Restart after disabling it too. See [offline mode](Privacy.md). |
 | Use smaller zoom steps | Set `ZoomWheelIncrement` to `2.5` | Try Ctrl + wheel. With a nonpositive value, `ZoomIncrement` determines whether the wheel uses the zoom list or a 10% step. |
-| Change page colours | Edit a custom theme | See [themes](Appearance.md) before changing fixed-page colours. |
+| Change one theme’s page colours | **Settings → Theme → Edit themes...** | See [themes](Appearance.md#change-the-paper-independently). |
+| Apply reading colours to every theme | **Settings → Theme → Document colors...** | See [reading colours](Appearance.md#reading-colours-across-themes). |
 
 ## Setting names and defaults

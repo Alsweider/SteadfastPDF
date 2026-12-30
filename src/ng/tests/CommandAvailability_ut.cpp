@@ -32,6 +32,8 @@ void CommandAvailability_UnitTests() {
     AppCommandCtx noDoc;
     utassert(MenuVis(CmdNone, noDoc) == CommandVisibility::Hide);
     utassert(MenuVis(CmdOpenFile, noDoc) == CommandVisibility::Show);
+    utassert(MenuVis(CmdSetDocumentColorsFollowTheme, noDoc) == CommandVisibility::Show);
+    utassert(PaletteVis(CmdSetDocumentColorsFollowTheme, noDoc) == CommandVisibility::Show);
     utassert(MenuVis(CmdGoToHomePage, noDoc) == CommandVisibility::Show);
     utassert(PaletteVis(CmdGoToHomePage, noDoc) == CommandVisibility::Show);
     utassert(MenuVis(CmdPrint, noDoc) == CommandVisibility::Hide);

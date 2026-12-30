@@ -18180,6 +18180,36 @@ tw:關閉此對話框後按住 Alt 拖曳
 uk:Alt+перетягування, коли це діалогове вікно закрите
 uz:Alt+sudrab qolish bu dialog yopilganda
 vn:Alt+kéo khi hộp thoại này đóng
+:Always custom page colors
+br:Sempre cores de página personalizadas
+cn:始终使用自定义页面颜色
+de:Immer eigene Seitenfarben
+es:Siempre colores de página personalizados
+fr:Toujours les couleurs de page personnalisées
+it:Sempre colori delle pagine personalizzati
+ja:常にカスタムページ色を使用
+ko:항상 사용자 지정 페이지 색상 사용
+nl:Altijd aangepaste paginakleuren
+pl:Zawsze własne kolory stron
+pt:Sempre cores de página personalizadas
+ru:Всегда свои цвета страниц
+tw:一律使用自訂頁面色彩
+uk:Завжди власні кольори сторінок
+:Always original colors
+br:Sempre cores originais
+cn:始终使用原始颜色
+de:Immer Originalfarben
+es:Siempre colores originales
+fr:Toujours les couleurs d’origine
+it:Sempre colori originali
+ja:常に元の色を使用
+ko:항상 원래 색상 사용
+nl:Altijd oorspronkelijke kleuren
+pl:Zawsze oryginalne kolory
+pt:Sempre cores originais
+ru:Всегда исходные цвета
+tw:一律使用原始色彩
+uk:Завжди початкові кольори
 :Angle (°)
 af:Hoek (°)
 am:Անկյուն (°)
@@ -43988,6 +44018,36 @@ tw:自訂縮放(Z)
 uk:Нетиповий масштаб
 uz:Maxsus kattalashtirish
 vn:Thiết Lập Phóng
+:Custom page background
+br:Fundo de página personalizado
+cn:自定义页面背景
+de:Eigener Seitenhintergrund
+es:Fondo de página personalizado
+fr:Fond de page personnalisé
+it:Sfondo pagina personalizzato
+ja:カスタムページ背景色
+ko:사용자 지정 페이지 배경
+nl:Aangepaste pagina-achtergrond
+pl:Własne tło strony
+pt:Fundo de página personalizado
+ru:Свой фон страницы
+tw:自訂頁面背景
+uk:Власне тло сторінки
+:Custom page colors
+br:Cores de página personalizadas
+cn:自定义页面颜色
+de:Eigene Seitenfarben
+es:Colores de página personalizados
+fr:Couleurs de page personnalisées
+it:Colori delle pagine personalizzati
+ja:カスタムページ色
+ko:사용자 지정 페이지 색상
+nl:Aangepaste paginakleuren
+pl:Własne kolory stron
+pt:Cores de página personalizadas
+ru:Свои цвета страниц
+tw:自訂頁面色彩
+uk:Власні кольори сторінок
 :Custom page colors in FixedPageUI take precedence.
 af:Pasgemaakte bladsykleure in FixedPageUI kry voorkeur.
 am:FixedPageUI-ում սահմանված էջի անհատական գույներն առաջնահերթ են։
@@ -44058,6 +44118,21 @@ tw:FixedPageUI 中的自訂頁面色彩優先。
 uk:Власні кольори сторінок у FixedPageUI мають перевагу.
 uz:FixedPageUI dagi moslashtirilgan sahifa ranglari ustunlikka ega.
 vn:Màu trang tùy chỉnh trong FixedPageUI được ưu tiên.
+:Custom page text
+br:Cor do texto da página personalizada
+cn:自定义页面文字颜色
+de:Eigene Seitentextfarbe
+es:Color de texto de página personalizado
+fr:Couleur personnalisée du texte de page
+it:Colore del testo della pagina
+ja:カスタムページ文字色
+ko:사용자 지정 페이지 텍스트 색상
+nl:Aangepaste paginatekstkleur
+pl:Własny kolor tekstu strony
+pt:Cor do texto da página personalizada
+ru:Свой цвет текста страницы
+tw:自訂頁面文字色彩
+uk:Власний колір тексту сторінки
 :Custom theme. You can rename, edit or delete it.
 af:Pasgemaakte tema. Jy kan dit hernoem, wysig of uitvee.
 am:Անհատական թեմա։ Կարող եք վերանվանել, խմբագրել կամ ջնջել այն։
@@ -50342,6 +50417,51 @@ tw:文件色彩跟隨主題
 uk:Кольори документа слідують темі
 uz:Hujjat ranglari mavzuga mos keladi
 vn:Màu tài liệu theo chủ đề
+:Document colors for all themes
+br:Cores do documento para todos os temas
+cn:所有主题的文档颜色
+de:Dokumentfarben für alle Designs
+es:Colores del documento para todos los temas
+fr:Couleurs du document pour tous les thèmes
+it:Colori del documento per tutti i temi
+ja:すべてのテーマの文書色
+ko:모든 테마의 문서 색상
+nl:Documentkleuren voor alle thema’s
+pl:Kolory dokumentu dla wszystkich motywów
+pt:Cores do documento para todos os temas
+ru:Цвета документа для всех тем
+tw:所有佈景主題的文件色彩
+uk:Кольори документа для всіх тем
+:Document colors in this theme
+br:Cores do documento neste tema
+cn:此主题的文档颜色
+de:Dokumentfarben dieses Designs
+es:Colores del documento en este tema
+fr:Couleurs du document dans ce thème
+it:Colori del documento in questo tema
+ja:このテーマの文書色
+ko:이 테마의 문서 색상
+nl:Documentkleuren in dit thema
+pl:Kolory dokumentu w tym motywie
+pt:Cores do documento neste tema
+ru:Цвета документа в этой теме
+tw:此佈景主題的文件色彩
+uk:Кольори документа в цій темі
+:Document colors...
+br:Cores do documento…
+cn:文档颜色…
+de:Farben im Dokument…
+es:Colores del documento…
+fr:Couleurs du document…
+it:Colori del documento…
+ja:文書の色…
+ko:문서 색상…
+nl:Documentkleuren…
+pl:Kolory dokumentu…
+pt:Cores do documento…
+ru:Цвета документа…
+tw:文件色彩…
+uk:Кольори документа…
 :Don't install
 af:Moenie installeer nie
 am:Չտեղադրել
@@ -66719,6 +66839,21 @@ it:Recupero info caratteri...
 nl:Lettertypen info opvragen...
 pl:Pobieranie informacji o czcionkach...
 sk:Získavajú sa informácie o písmach…
+:Global reading colors override this theme.
+br:As cores globais de leitura têm prioridade sobre este tema.
+cn:全局阅读颜色优先于此主题。
+de:Globale Lesefarben haben Vorrang vor diesem Design.
+es:Los colores de lectura globales tienen prioridad sobre este tema.
+fr:Les couleurs de lecture globales priment sur ce thème.
+it:I colori di lettura globali prevalgono su questo tema.
+ja:全体の閲覧色設定がこのテーマより優先されます。
+ko:전체 읽기 색상 설정이 이 테마보다 우선합니다.
+nl:Algemene leeskleuren hebben voorrang op dit thema.
+pl:Globalne kolory czytania mają pierwszeństwo przed tym motywem.
+pt:As cores globais de leitura prevalecem sobre este tema.
+ru:Общие цвета чтения имеют приоритет над этой темой.
+tw:全域閱讀色彩優先於此佈景主題。
+uk:Загальні кольори читання мають пріоритет над цією темою.
 :Go To Home Page
 af:Gaan na tuisblad
 am:Անցնել գլխավոր էջ
@@ -73566,6 +73701,21 @@ tw:正在安裝更新...
 uk:Встановлення оновлення...
 uz:Yangilanish o'rnatilmoqda...
 vn:Đang cài đặt bản cập nhật...
+:Interface colors
+br:Cores da interface
+cn:界面颜色
+de:Farben der Oberfläche
+es:Colores de la interfaz
+fr:Couleurs de l’interface
+it:Colori dell’interfaccia
+ja:インターフェースの色
+ko:인터페이스 색상
+nl:Interfacekleuren
+pl:Kolory interfejsu
+pt:Cores da interface
+ru:Цвета интерфейса
+tw:介面色彩
+uk:Кольори інтерфейсу
 :Interface links
 af:Koppelvlakskakels
 am:Միջերեսի հղումներ
@@ -86839,6 +86989,21 @@ tw:在 SumatraPDF Web 上另存為 %s
 uk:Назва файлу на SumatraPDF Web: %s
 uz:SumatraPDF Web xizmatidagi fayl nomi: %s
 vn:Tên tập tin trên SumatraPDF Web: %s
+:Only the displayed page colors change, not the file.
+br:Só mudam as cores exibidas, não o arquivo.
+cn:仅更改显示颜色，不修改文件。
+de:Nur die angezeigten Seitenfarben ändern sich, nicht die Datei.
+es:Solo cambian los colores que se muestran, no el archivo.
+fr:Seules les couleurs affichées changent, pas le fichier.
+it:Cambiano solo i colori visualizzati, non il file.
+ja:表示色のみ変更され、ファイルは変更されません。
+ko:표시 색상만 변경되며 파일은 변경되지 않습니다.
+nl:Alleen de weergegeven kleuren veranderen, niet het bestand.
+pl:Zmieniają się tylko wyświetlane kolory, nie plik.
+pt:Só mudam as cores apresentadas, não o ficheiro.
+ru:Меняются только отображаемые цвета, а не файл.
+tw:僅變更顯示色彩，不修改檔案。
+uk:Змінюються лише відображувані кольори, а не файл.
 :Opacity
 af:Deursigtigheid
 am:Անթափանցություն
@@ -91246,6 +91411,21 @@ tw:原始色彩
 uk:Початкові кольори
 uz:Asl ranglar
 vn:Màu gốc
+:Original page colors. Pick a color to customise.
+br:Cores originais. Escolha uma cor personalizada.
+cn:原始颜色。选择颜色即可自定义。
+de:Originalfarben. Wähle eine Farbe für eigene Seitenfarben.
+es:Colores originales. Elige un color personalizado.
+fr:Couleurs d’origine. Choisissez une couleur personnalisée.
+it:Colori originali. Scegli un colore personalizzato.
+ja:元の色。色を選択してカスタマイズできます。
+ko:원래 색상입니다. 색상을 선택해 사용자 지정하세요.
+nl:Oorspronkelijke kleuren. Kies een aangepaste kleur.
+pl:Oryginalne kolory. Wybierz własny kolor.
+pt:Cores originais. Escolha uma cor personalizada.
+ru:Исходные цвета. Выберите свой цвет.
+tw:原始色彩。選取色彩即可自訂。
+uk:Початкові кольори. Виберіть власний колір.
 :Other Font (Embedded)...
 af:Ander Font (Ingebed)...
 am:Այլ տառատեսակ (ներկառուցված)...
@@ -93436,6 +93616,36 @@ tw:已辨識頁數:%d。無法辨識的頁數:%d。
 uk:Розпізнано сторінок: %d. Не вдалося розпізнати сторінок: %d.
 uz:Tanilgan sahifalar: %d. Taniy olinmagan sahifalar: %d.
 vn:Số trang đã nhận dạng: %d. Số trang không thể nhận dạng: %d.
+:Pages use interface colors. Pick a color to customise.
+br:Cores da interface. Escolha uma cor personalizada.
+cn:界面颜色。选择颜色即可自定义。
+de:Farben der Oberfläche. Wähle eine eigene Farbe.
+es:Colores de la interfaz. Elige un color personalizado.
+fr:Couleurs de l’interface. Choisissez une couleur personnalisée.
+it:Colori dell’interfaccia. Scegli un colore personalizzato.
+ja:インターフェースの色。色を選択してカスタマイズできます。
+ko:인터페이스 색상입니다. 색상을 선택해 사용자 지정하세요.
+nl:Interfacekleuren. Kies een aangepaste kleur.
+pl:Kolory interfejsu. Wybierz własny kolor.
+pt:Cores da interface. Escolha uma cor personalizada.
+ru:Цвета интерфейса. Выберите свой цвет.
+tw:介面色彩。選取色彩即可自訂。
+uk:Кольори інтерфейсу. Виберіть власний колір.
+:Pages use the theme colors. Pick a color to customise.
+br:Cores do tema. Escolha uma cor personalizada.
+cn:主题颜色。选择颜色即可自定义。
+de:Farben des Designs. Wähle eine eigene Farbe.
+es:Colores del tema. Elige un color personalizado.
+fr:Couleurs du thème. Choisissez une couleur personnalisée.
+it:Colori del tema. Scegli un colore personalizzato.
+ja:テーマの色。色を選択してカスタマイズできます。
+ko:테마 색상입니다. 색상을 선택해 사용자 지정하세요.
+nl:Themakleuren. Kies een aangepaste kleur.
+pl:Kolory motywu. Wybierz własny kolor.
+pt:Cores do tema. Escolha uma cor personalizada.
+ru:Цвета темы. Выберите свой цвет.
+tw:佈景主題色彩。選取色彩即可自訂。
+uk:Кольори теми. Виберіть власний колір.
 :Pages:
 br:Páginas
 cn:页:
@@ -96579,6 +96789,21 @@ tw:簡報模式：白色背景
 uk:Презентація з білим фоном
 uz:Taqdimot oq foni
 vn:Nền trắng trình chiếu
+:Preserve image colors in dark pages where possible
+br:Preservar, se possível, as cores das imagens nas páginas escuras
+cn:尽可能保留深色页面中的图像颜色
+de:Bildfarben auf dunklen Seiten möglichst erhalten
+es:Conservar los colores de las imágenes en páginas oscuras si es posible
+fr:Préserver si possible les couleurs des images sur les pages sombres
+it:Mantieni, se possibile, i colori delle immagini nelle pagine scure
+ja:暗いページで可能な限り画像の色を保持する
+ko:어두운 페이지에서 가능한 한 이미지 색상 유지
+nl:Afbeeldingskleuren op donkere pagina’s zo mogelijk behouden
+pl:Zachowuj kolory obrazów na ciemnych stronach, jeśli to możliwe
+pt:Preservar, se possível, as cores das imagens nas páginas escuras
+ru:По возможности сохранять цвета изображений на тёмных страницах
+tw:在深色頁面中儘可能保留圖片色彩
+uk:За можливості зберігати кольори зображень на темних сторінках
 :Press (Kbd/#) to navigate file history.
 af:Druk (Kbd/#) om deur lêergeskiedenis te navigeer.
 am:Սեղմեք (Kbd/#)՝ ֆայլի պատմության միջով շարժվելու համար:
@@ -114711,6 +114936,21 @@ tw:使用鍵盤選取文字
 uk:Виділити текст за допомогою клавіатури
 uz:Matnni klaviatura bilan tanlash
 vn:Chọn văn bản bằng bàn phím
+:Select a theme to edit its page colors.
+br:Selecione um tema para editar as cores de suas páginas.
+cn:选择一个主题以编辑其页面颜色。
+de:Wähle ein Design, um seine Seitenfarben zu bearbeiten.
+es:Selecciona un tema para editar sus colores de página.
+fr:Sélectionnez un thème pour modifier ses couleurs de page.
+it:Seleziona un tema per modificarne i colori delle pagine.
+ja:ページ色を編集するテーマを選択してください。
+ko:페이지 색상을 편집할 테마를 선택하세요.
+nl:Kies een thema om de paginakleuren te bewerken.
+pl:Wybierz motyw, aby zmienić kolory jego stron.
+pt:Selecione um tema para editar as cores das suas páginas.
+ru:Выберите тему для изменения цветов её страниц.
+tw:選擇佈景主題以編輯其頁面色彩。
+uk:Виберіть тему, щоб змінити кольори її сторінок.
 :Select all
 af:Kies alles
 am:Ընտրել բոլորը
@@ -143002,6 +143242,21 @@ tw:如需其他語言,請使用 Tesseract。
 uk:Використовуйте Tesseract для додаткових мов.
 uz:Qo'shimcha tillar uchun Tesseract'dan foydalaning.
 vn:Dùng Tesseract để có thêm ngôn ngữ.
+:Use theme's page colors
+br:Usar as cores de página do tema
+cn:使用主题的页面颜色
+de:Vorgabe des Designs verwenden
+es:Usar los colores de página del tema
+fr:Utiliser les couleurs de page du thème
+it:Usa i colori delle pagine del tema
+ja:テーマのページ色を使用
+ko:테마의 페이지 색상 사용
+nl:Paginakleuren van het thema gebruiken
+pl:Użyj kolorów stron motywu
+pt:Usar as cores de página do tema
+ru:Использовать цвета страниц темы
+tw:使用佈景主題的頁面色彩
+uk:Використовувати кольори сторінок теми
 :User Comment:
 af:Gebruikerskommentaar:
 am:Օգտվողի մեկնաբանությունը՝

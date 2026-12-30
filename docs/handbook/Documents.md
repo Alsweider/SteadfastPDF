@@ -8,6 +8,7 @@ Press `Ctrl + O` to select a file, or drag a document onto the reader. A PDF usu
 - EPUB, MOBI and FB2 are book formats. Adjust e-book settings if the text is too small.
 - For comic archives try facing pages. For illustrated technical PDFs use **Toggle Layers** to inspect optional layers where available.
 - CHM help files can have their own contents and navigation. An archive of scanned pages may require [OCR](Search.md).
+- On supported Windows systems, CAJ, KDH and NH documents require an optional external conversion helper. The reader asks before downloading a missing helper from SumatraPDF’s download service. An installed helper works locally without automatic update checks. See [offline mode and privacy](Privacy.md).
 
 ## Work with several files
 

@@ -207,6 +207,14 @@ struct Theme {
     // if true, apply the theme colors to Windows controls and window areas
     // too
     bool colorizeControls;
+    // document colours in this theme: original, interface or custom
+    Str pageColors;
+    // text on the document page when PageColors is custom; empty means
+    // black
+    ParsedColor pageTextColor;
+    // document page background when PageColors is custom; empty means
+    // white
+    ParsedColor pageBackgroundColor;
 };
 
 // documents that belong to this tab group
@@ -1134,16 +1142,20 @@ struct Settings {
     // light or dark. The switch in the manual's top-right corner changes
     // it
     Str helpTheme;
-    // how MuPDF-rendered documents (PDF, XPS, DjVu, EPUB, MOBI, FB2, CBZ,
-    // images, etc.) use UI / FixedPageUI colors for the page. Values: off
-    // (document's own colors; default); smart (recolor text and page
-    // background, keep photos/images as-is — best for dark reading);
-    // legacy (also recolor images; pre-3.7 invert-style). Does not change
-    // menus/toolbars — use Theme for UI chrome. Settings / Theme and the
-    // CmdSetDocumentColorsFollowTheme command set all three values.
-    // Shift+I (Invert Colors) is separate: it swaps the page colors for
-    // the session whatever this is set to
+    // compatibility default for themes without an explicit PageColors
+    // choice: off (original), smart (interface colours, preserve images
+    // where possible on dark pages), legacy (interface colours, also
+    // recolour images). With DocumentColorSource empty, non-default
+    // FixedPageUI colours still take priority. DocumentColorSource and
+    // DocumentImageColors can override these defaults. Shift+I temporarily
+    // swaps the effective page colours.
     Str documentColorsFollowTheme;
+    // global document colour choice: theme uses each design's page
+    // colours; original keeps document colours; custom uses
+    // FixedPageUI.TextColor and BackgroundColor
+    Str documentColorSource;
+    // image recolouring on dark pages: preserve where possible, or recolor
+    Str documentImageColors;
     // the toolbar's built-in buttons, in the order you want them, e.g.
     // CmdOpenFile CmdPrint PageInfo | CmdFindFirst. Leave a button out to
     // hide it. | is a separator and PageInfo is the page number box. Empty

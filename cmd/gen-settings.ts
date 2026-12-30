@@ -356,6 +356,12 @@ const theme: Field[] = [
     "border color of the citation hover preview; if empty, uses HotEdgeColor",
   ).ver("3.7"),
   field("ColorizeControls", Bool, false, "if true, apply the theme colors to Windows controls and window areas too"),
+  field("PageColors", Str, "", "document colours in this theme: original, interface or custom")
+    .enum(["original", "interface", "custom"])
+    .emptyMeans("the existing DocumentColorsFollowTheme default")
+    .ver("3.7"),
+  field("PageTextColor", Color, "", "text on the document page when PageColors is custom; empty means black").ver("3.7"),
+  field("PageBackgroundColor", Color, "", "document page background when PageColors is custom; empty means white").ver("3.7"),
 ];
 
 const tabFile: Field[] = [field("Path", Str, "", "path of the document")];
@@ -2289,15 +2295,20 @@ const globalPrefs: Field[] = [
     "DocumentColorsFollowTheme",
     Str,
     "off",
-    "how MuPDF-rendered documents (PDF, XPS, DjVu, EPUB, MOBI, FB2, CBZ, images, etc.) " +
-      "use UI / FixedPageUI colors for the page. Values: off (document's own colors; default); " +
-      "smart (recolor text and page background, keep photos/images as-is — best for dark reading); " +
-      "legacy (also recolor images; pre-3.7 invert-style). Does not change menus/toolbars — use Theme " +
-      "for UI chrome. Settings / Theme and the CmdSetDocumentColorsFollowTheme command set " +
-      "all three values. Shift+I (Invert Colors) is separate: it swaps the page colors for " +
-      "the session whatever this is set to",
+    "compatibility default for themes without an explicit PageColors choice: off (original), " +
+      "smart (interface colours, preserve images where possible on dark pages), legacy (interface colours, " +
+      "also recolour images). With DocumentColorSource empty, non-default FixedPageUI colours still take priority. " +
+      "DocumentColorSource and DocumentImageColors can override these defaults. Shift+I temporarily swaps the effective page colours.",
   )
     .enum(["off", "smart", "legacy"])
+    .ver("3.7"),
+  field("DocumentColorSource", Str, "", "global document colour choice: theme uses each design's page colours; original keeps document colours; custom uses FixedPageUI.TextColor and BackgroundColor")
+    .enum(["theme", "original", "custom"])
+    .emptyMeans("preserve the existing document colour behaviour")
+    .ver("3.7"),
+  field("DocumentImageColors", Str, "", "image recolouring on dark pages: preserve where possible, or recolor")
+    .enum(["preserve", "recolor"])
+    .emptyMeans("the existing DocumentColorsFollowTheme image policy")
     .ver("3.7"),
   field(
     "TocDy",
@@ -2753,6 +2764,8 @@ const globalPrefsLayout = [
   "LastDarkTheme",
   "HelpTheme",
   "DocumentColorsFollowTheme",
+  "DocumentColorSource",
+  "DocumentImageColors",
   "ToolbarCustomLayout",
   "TreeFontName",
   "EngineeringDrawingEnhance",

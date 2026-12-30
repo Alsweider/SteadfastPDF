@@ -10,6 +10,8 @@ Local documents, the manual, its search, printing and installed fonts remain ava
 
 The reader blocks its own network requests, update checks, external web links and online services. This setting does not control other programs, operating system services, network drives or printers. Close an already running external helper separately if needed.
 
+For CAJ, KDH and NH documents, the optional conversion helper is downloaded only with consent and never downloaded in offline mode. Once installed, it is not automatically refreshed. The reader’s offline mode is not a network sandbox for the external helper.
+
 ## Search or translate the selection
 
 Select text and open its context menu. A web search sends the selection to the chosen service. Google and DeepL translation require `EnableOnlineTranslation`. Document chat and AI translation require `EnableAI`. Both options start disabled and require an online reader.

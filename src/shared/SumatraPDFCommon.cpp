@@ -1931,7 +1931,9 @@ bool RunDocColorsFollowThemeCmd(CustomCommand* cmd) {
     }
     DocumentColorsFollowTheme want = DocumentColorsFollowThemeFromString(mode);
     if (str::EqI(mode, StrL("toggle"))) {
-        bool isOff = GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Off;
+        bool isOff = len(gSettings->documentColorSource)
+                         ? GlobalDocumentColorChoice() == DocumentColorChoice::Original
+                         : GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Off;
         want = isOff ? DocumentColorsFollowTheme::Smart : DocumentColorsFollowTheme::Off;
     } else if (want == DocumentColorsFollowTheme::Off && !str::EqI(mode, StrL("off"))) {
         // the parser takes anything unknown as off
@@ -1940,6 +1942,15 @@ bool RunDocColorsFollowThemeCmd(CustomCommand* cmd) {
         return true;
     }
     SetDocumentColorsFollowTheme(want);
+    if (len(gSettings->documentColorSource)) {
+        Str source = want == DocumentColorsFollowTheme::Off ? StrL("original") : StrL("theme");
+        str::ReplaceWithCopy(&gSettings->documentColorSource, source);
+        if (want != DocumentColorsFollowTheme::Off) {
+            bool preserve = want == DocumentColorsFollowTheme::Smart;
+            str::ReplaceWithCopy(&gSettings->documentImageColors, preserve ? StrL("preserve") : StrL("recolor"));
+            SetPreservePdfImagesInDarkMode(preserve);
+        }
+    }
     UpdateDocumentColors();
     ScheduleSaveSettings();
     return true;

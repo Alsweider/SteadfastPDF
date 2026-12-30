@@ -129,6 +129,11 @@ export async function testit(): Promise<void> {
   for (const path of [
     "FixedPageUI.PageSpacing",
     "Themes.TextColor",
+    "Themes.PageColors",
+    "Themes.PageTextColor",
+    "Themes.PageBackgroundColor",
+    "DocumentColorSource",
+    "DocumentImageColors",
     "RestoreSession",
     "OfflineMode",
     "Shortcuts.Cmd",

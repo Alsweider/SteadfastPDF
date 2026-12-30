@@ -148,6 +148,8 @@ static Str AdvancedPrivacyChoiceLabel(Str name) {
     if (str::Eq(name, StrL("OfflineMode"))) return Tr("Offline mode (after restart)");
     if (str::Eq(name, StrL("EnableAI"))) return Tr("Enable AI features");
     if (str::Eq(name, StrL("EnableOnlineTranslation"))) return Tr("Allow online translation (Google and DeepL)");
+    if (str::Eq(name, StrL("DocumentColorSource"))) return Tr("Document colors for all themes");
+    if (str::Eq(name, StrL("DocumentImageColors"))) return Tr("Preserve image colors in dark pages where possible");
     return {};
 }
 

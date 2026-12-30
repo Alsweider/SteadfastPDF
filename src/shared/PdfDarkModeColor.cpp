@@ -9,7 +9,8 @@
 
 #include "PdfDarkMode.h"
 
-static bool gPreservePdfImagesInDarkMode = true;
+static int gPreservePdfImagesInDarkMode = -1;
+static int gPreserveImageSettingAtToggle = -1;
 
 // Accept current names and pre-3.7 DocumentColorMode aliases.
 DocumentColorsFollowTheme DocumentColorsFollowThemeFromString(Str v) {
@@ -28,12 +29,30 @@ static Str DocumentColorModeName(DocumentColorsFollowTheme mode) {
                                                        : StrL("off");
 }
 
-// PDF dark mode runtime options (not stored in settings file)
+static int SavedImageColorMode() {
+    if (gSettings) {
+        if (str::EqI(gSettings->documentImageColors, StrL("preserve"))) {
+            return 1;
+        }
+        if (str::EqI(gSettings->documentImageColors, StrL("recolor"))) {
+            return 0;
+        }
+    }
+    return -1;
+}
+
+// The existing command is a session-only toggle. An explicitly changed
+// preference takes precedence over that toggle.
 bool GetPreservePdfImagesInDarkMode() {
-    return gPreservePdfImagesInDarkMode;
+    int saved = SavedImageColorMode();
+    if (gPreservePdfImagesInDarkMode >= 0 && saved == gPreserveImageSettingAtToggle) {
+        return gPreservePdfImagesInDarkMode != 0;
+    }
+    return saved != 0;
 }
 
 void SetPreservePdfImagesInDarkMode(bool preserve) {
+    gPreserveImageSettingAtToggle = SavedImageColorMode();
     gPreservePdfImagesInDarkMode = preserve;
 }
 
