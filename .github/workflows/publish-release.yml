@@ -76,6 +76,12 @@ jobs:
             jq -e --arg name "$job" '.jobs[] | select(.name == $name and .conclusion == "success")' <<<"$BUILD_JOBS" >/dev/null
           done
 
+          # Earlier tags predate the separate handbook. Use the validated build
+          # job, so a missing or expired upload cannot downgrade a new release.
+          MANUAL="$(jq -r '.jobs[] | select(.name == "Classic semantic-version release build") | any(.steps[]; .name == "Upload the standalone offline handbook")' <<<"$BUILD_JOBS")"
+          [[ "$MANUAL" == true || "$MANUAL" == false ]]
+          echo "manual=$MANUAL" >> "$GITHUB_OUTPUT"
+
           MAC_RUNS="$(gh api "repos/$REPOSITORY/actions/workflows/mac-release.yml/runs?event=push&head_sha=$TAG_COMMIT&per_page=100")"
           MAC_RUN_ID="$(jq -er --arg tag "$TAG" --arg sha "$TAG_COMMIT" --arg defer_arm "$DEFER_ARM64" --arg defer_x64 "$DEFER_X64" '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha and ((.status == "completed" and .conclusion == "success") or (($defer_arm == "true" or $defer_x64 == "true") and (.status == "in_progress" or .status == "queued" or (.status == "completed" and (.conclusion == "failure" or .conclusion == "cancelled"))))))][0].id // empty' <<<"$MAC_RUNS")" || {
             echo "No eligible macOS build run matched tag '$TAG' at commit $TAG_COMMIT."
@@ -109,13 +115,18 @@ jobs:
 
       - name: Download Windows and Linux packages
         env:
+          MANUAL: ${{ steps.validate.outputs.manual }}
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ steps.validate.outputs.build_run_id }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           mkdir -p release-assets
-          for name in SteadfastPDF-Classic-64 SteadfastPDF-NG-64 SteadfastPDF-NG-Linux-x64; do
+          packages=(SteadfastPDF-Classic-64 SteadfastPDF-NG-64 SteadfastPDF-NG-Linux-x64)
+          if [[ "$MANUAL" == true ]]; then
+            packages+=(SteadfastPDF-Manual)
+          fi
+          for name in "${packages[@]}"; do
             gh run download "$RUN_ID" --repo "$REPOSITORY" --name "$name" --dir "release-assets/$name"
             find "release-assets/$name" -maxdepth 1 -type f -print
           done
@@ -138,6 +149,8 @@ jobs:
 
       - name: Verify release assets
         env:
+          MANUAL: ${{ steps.validate.outputs.manual }}
+          TAG: ${{ inputs.tag }}
           ARM_READY: ${{ steps.validate.outputs.arm_ready }}
           X64_READY: ${{ steps.validate.outputs.x64_ready }}
         run: |
@@ -147,6 +160,10 @@ jobs:
             release-assets/SteadfastPDF-NG-64/SteadfastPDF-NG-64.zip
             release-assets/SteadfastPDF-NG-Linux-x64/SteadfastPDF-NG-Linux-x64.tar.xz
           )
+          if [[ "$MANUAL" == true ]]; then
+            grep -Fq "Version ${TAG#v}</title>" release-assets/SteadfastPDF-Manual/SteadfastPDF-Manual.html
+            required+=(release-assets/SteadfastPDF-Manual/SteadfastPDF-Manual.html)
+          fi
           if [[ "$X64_READY" == true ]]; then
             required+=(release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip)
           fi
@@ -160,6 +177,7 @@ jobs:
 
       - name: Create GitHub release draft
         env:
+          MANUAL: ${{ steps.validate.outputs.manual }}
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
           ARM_READY: ${{ steps.validate.outputs.arm_ready }}
@@ -183,6 +201,9 @@ jobs:
             release-assets/SteadfastPDF-NG-64/SteadfastPDF-NG-64.zip
             release-assets/SteadfastPDF-NG-Linux-x64/SteadfastPDF-NG-Linux-x64.tar.xz
           )
+          if [[ "$MANUAL" == true ]]; then
+            files+=(release-assets/SteadfastPDF-Manual/SteadfastPDF-Manual.html)
+          fi
           if [[ "$X64_READY" == true ]]; then
             files+=(release-assets/macOS-x64/SteadfastPDF-NG-macOS-x64.zip)
           fi

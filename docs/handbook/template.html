@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SteadfastPDF Manual · {{version}}</title>
+<style>
+:root { color-scheme:light; --bg-primary:#fffefa; --text-primary:#24342f; --link-color:#166451; --rule:#89998f60; --tint:#859f911a }
+:root[data-theme=dark] { color-scheme:dark; --bg-primary:#18211e; --text-primary:#e5ebe5; --link-color:#a6dac7 }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg-primary); color:var(--text-primary); font:16px/1.6 "Segoe UI",system-ui,sans-serif }
+header { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; padding:12px 4%; border-bottom:1px solid var(--rule) }
+header>a { color:inherit; font:bold 21px Georgia,serif; text-decoration:none }
+header span { font-weight:normal; opacity:.75 }
+input,button { color:inherit; background:var(--bg-primary); border:1px solid var(--rule); border-radius:5px; font:inherit; padding:.32rem .6rem }
+input { flex:1; min-width:12rem; margin:0 1rem }
+button { font-size:13px; cursor:pointer }
+button[aria-pressed=true], button:hover { color:var(--bg-primary); background:var(--text-primary) }
+.layout { display:grid; grid-template-columns:14rem minmax(0,1fr); gap:5%; max-width:76rem; margin:auto; padding:1.75rem 4% }
+nav { font-size:14px; align-self:start; position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; border-right:1px solid var(--rule) }
+article { scroll-margin-top:8rem }
+nav a { display:block; padding:.28rem .7rem; text-decoration:none; color:inherit; border-left:3px solid transparent }
+nav a[aria-current], nav a:hover { background:var(--tint); border-color:currentColor }
+nav a[aria-current] { font-weight:600 }
+main { min-width:0; max-width:48rem; padding-bottom:4rem }
+a { color:var(--link-color); text-underline-offset:.18em }
+h1,h2 { font-family:Georgia,serif; line-height:1.2; text-wrap:balance }
+h1 { margin:.25rem 0 1.1rem; font-size:2.1rem }
+h2 { font-size:1.36rem; margin:1.65rem 0 .45rem }
+h2+p { margin-top:.4rem }
+li { margin:.32rem 0 }
+ul,ol { padding-left:1.35rem }
+code { font: .9em Consolas,monospace; background:var(--tint); padding:.08rem .22rem; border-radius:3px; overflow-wrap:anywhere }
+pre { padding:1rem; background:var(--tint); white-space:pre-wrap }
+pre code { background:none }
+#Credits p code { -webkit-user-select:all; user-select:all }
+table { width:100%; border-collapse:collapse; font-size:.94rem; overflow-wrap:anywhere }
+td,th { text-align:left; border-bottom:1px solid var(--rule); padding:.45rem; vertical-align:top }
+th { background:var(--tint) }
+td:first-child { width:39% }
+#results a { display:block; padding:.65rem 0; border-bottom:1px solid var(--rule); text-decoration:none }
+#results span { display:block; color:var(--text-primary); font-size:.95rem }
+#results a:hover, #results a:focus, .match { background:var(--tint); outline:1px solid var(--rule) }
+footer, details { margin-top:1.3rem; padding:.75rem 0; border-top:1px solid var(--rule) }
+footer, small { font-size:.86rem }
+nav small,td small { display:block; padding:.2rem .7rem; opacity:.8 }
+td small { padding-left:0 }
+td a { text-decoration:none }
+td a:hover { text-decoration:underline }
+summary { cursor:pointer; font-weight:600 }
+details pre { font-size:.83rem; overflow-wrap:anywhere }
+@media(max-width:740px) { .layout {display:block} nav {display:none} input {margin:0} header a {width:100%} h1 {font-size:1.7rem} }
+@media print { header,nav,#results {display:none} .layout {display:block} body {color:black;background:white} article[hidden] {display:block} article {break-before:page} tr {break-inside:avoid} }
+</style>
+<script>{{theme}}</script>
+</head>
+<body>
+<header>
+  <a href="#SteadfastPDF">SteadfastPDF <span>Manual</span></a>
+  <input id="query" type="search" aria-label="Search the offline manual" placeholder="Search the manual   ·   Ctrl + K" autocomplete="off" spellcheck="false">
+  <div class="theme-switch" role="group" aria-label="Appearance">
+    <button data-theme-set="system">Auto</button>
+    <button data-theme-set="light">Light</button>
+    <button data-theme-set="dark">Dark</button>
+  </div>
+</header>
+<div class="layout">
+  <nav aria-label="Chapters">{{navigation}}<small>{{version}}</small></nav>
+  <main>
+    <div id="results" hidden></div>
+    {{chapters}}
+  </main>
+</div>
+<script>
+const routes = {{routes}};
+const query = document.getElementById("query");
+const results = document.getElementById("results");
+const articles = [...document.querySelectorAll("article")];
+const items = [];
+for (const article of articles) {
+  for (const el of article.querySelectorAll("h1,h2,p,li,pre,tbody tr")) {
+    if (el.closest("details")) continue;
+    if (!el.id) el.id = article.id + "--item-" + items.length;
+    const label = el.cells ? [...el.cells].map(c => [...c.childNodes].map(n => n.textContent).join(" ")).join(" · ") : el.textContent;
+    items.push({ id:el.id, title:article.querySelector("h1").textContent, label, text:label.toLowerCase() });
+  }
+}
+function navigate() {
+  results.hidden = true;
+  query.value = "";
+  const chapter = location.pathname.split("/").pop().replace(/\.html$/i,"");
+  const hash = location.hash.slice(1);
+  const local = document.getElementById(hash);
+  const route = Object.hasOwn(routes,chapter) ? routes[chapter] : chapter;
+  const scoped = document.getElementById(route + "--" + hash);
+  const target = scoped || (local?.closest("article") ? local : document.getElementById(route));
+  const active = target?.closest("article") || articles[0];
+  for (const article of articles) article.hidden = article !== active;
+  for (const a of document.querySelectorAll("nav a")) {
+    if (a.hash === "#" + active.id) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  }
+  document.querySelector(".match")?.classList.remove("match");
+  window.scrollTo(0,0);
+  if (target && active !== target) {
+    if (target.closest("details")) target.closest("details").open = true;
+    target.classList.add("match");
+    target.scrollIntoView({block:"center"});
+  }
+}
+function search() {
+  const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!terms.length) { navigate(); return; }
+  for (const article of articles) article.hidden = true;
+  results.replaceChildren();
+  results.hidden = false;
+  const hits = items.filter(item => terms.every(term => item.text.includes(term)));
+  const heading = document.createElement("h1");
+  heading.textContent = hits.length === 1 ? "1 result" : hits.length + " results";
+  results.append(heading);
+  for (const item of hits) {
+    const link = document.createElement("a");
+    link.href = "#" + item.id;
+    link.textContent = item.title;
+    const line = document.createElement("span");
+    line.textContent = item.label;
+    link.append(line);
+    results.append(link);
+  }
+  if (!hits.length) results.append("Try a command name, a setting or a shorter word.");
+}
+query.addEventListener("input", search);
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault(); query.focus(); query.select();
+  } else if (e.key === "Escape" && !results.hidden) {
+    navigate(); query.focus();
+  } else if (e.key === "Enter" && e.target === query && !results.hidden) {
+    results.querySelector("a")?.click();
+  }
+});
+document.addEventListener("click", e => {
+  const link = e.target.closest("a");
+  if (link && link.hash === location.hash) { e.preventDefault(); navigate(); }
+});
+let closed = [];
+window.addEventListener("beforeprint", () => {
+  closed = [...document.querySelectorAll("details:not([open])")];
+  for (const item of closed) item.open = true;
+});
+window.addEventListener("afterprint", () => { for (const item of closed) item.open = false; });
+window.addEventListener("hashchange", navigate);
+navigate();
+</script>
+</body>
+</html>

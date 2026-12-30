@@ -70,6 +70,8 @@ Unsigned Windows builds may trigger SmartScreen warnings. Release downloads can 
 
 ### Documentation and Source
 
+Press **F1** for the [SteadfastPDF manual](docs/handbook/SteadfastPDF.md) on desktop. The built-in edition includes offline search and generated command and settings indexes.
+
 - [SteadfastPDF issues and feature requests](https://github.com/Alsweider/SteadfastPDF/issues)
 - [SumatraPDF Website](https://www.sumatrapdfreader.org/free-pdf-reader)
 - [SumatraPDF User Manual](https://www.sumatrapdfreader.org/manual)

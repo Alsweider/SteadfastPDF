@@ -27,8 +27,10 @@ void AppSettingsTest() {
     // ng has no Windows scrollbars, so that orig default becomes smart
     TempStr expectLoaded = str::ReplaceTemp(golden, StrL("Scrollbars = windows"), StrL("Scrollbars = smart"));
 
-    // SteadfastPDF uses its own settings documentation URL
-    expectLoaded = str::ReplaceTemp(expectLoaded, StrL("settings3-7.html"), StrL("settings0-1.html"));
+    // The legacy fixture points to the website. Both kinds of saves write the offline help hint.
+    expectLoaded = str::ReplaceTemp(
+        expectLoaded, StrL("# For documentation, see https://www.sumatrapdfreader.org/settings/settings3-7.html"),
+        StrL("# For documentation, press F1 in SteadfastPDF and open the Advanced settings index."));
 
     // SteadfastPDF adds periodic session saving and settings backups, enabled by default
     expectLoaded = str::ReplaceTemp(expectLoaded, StrL("RestoreSession = true"),

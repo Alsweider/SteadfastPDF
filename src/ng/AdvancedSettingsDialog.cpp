@@ -664,7 +664,8 @@ void AdvancedSettingsView::OnOpenFile(AdvancedSettingsView*, gp::Ctx* cx, const 
 }
 
 void AdvancedSettingsView::OnHelp(AdvancedSettingsView*, gp::Ctx* cx, const gp::ClickEvent*) {
-    SumatraLaunchBrowser(Str(kSettingsDocsUrl));
+    SettingItem* item = RowItem(gAdv.sel);
+    LaunchDocumentation(item ? Str(fmt("Settings#%s", item->name)) : StrL("Settings"));
     gp::Notify(cx);
 }
 
@@ -1287,7 +1288,7 @@ void RestrictedUseView::OnCancel(RestrictedUseView*, gp::Ctx* cx, const gp::Clic
 }
 
 void RestrictedUseView::OnHelp(RestrictedUseView*, gp::Ctx*, const gp::ClickEvent*) {
-    SumatraLaunchBrowser(Str(kRestrictedUseDocsUrl));
+    LaunchDocumentation(StrL("Configure-for-restricted-use"));
 }
 
 gp::El* ConfigureRestrictedUseDialogBuild(MainWindow* win, gp::Ctx* cx) {

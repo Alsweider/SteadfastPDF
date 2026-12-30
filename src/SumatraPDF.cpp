@@ -10613,7 +10613,7 @@ static bool ManualGetResource(void* ctx, Str path, WebViewResourceResult* res) {
     }
 
     Str mimePath = path;
-    // Doc pages are rendered on demand from .md sources in WebView2.
+    // All chapter URLs share one self-contained document.
     if (IsManualDocHtmlPage(path)) {
         path = StrL("manual.shell.html");
         mimePath = path;
@@ -10671,9 +10671,20 @@ static bool EnsureManualArchiveLoaded() {
     return true;
 }
 
+static void ManualBrowserFailed() {
+    if (IsManualBrowserWindowOpen() && gManualBrowserWindow->webView->initFailed) {
+        gManualBrowserWindow->Close();
+        ShowTextInWindow(StrL("SteadfastPDF Manual"), ManualTextTemp());
+    }
+}
+
+static void OnManualBrowserFailed() {
+    // Defer destruction until WebView2 has returned from its callback.
+    uitask::Post(MkFunc0Void(ManualBrowserFailed), "ManualBrowserFailed");
+}
+
 void LaunchDocumentation(Str docURI) {
     TempStr localUrl = DocURIToLocalManualUrlTemp(docURI);
-    TempStr webUrl = DocURIToWebUrlTemp(docURI);
 
     if (HasWebView() && EnsureManualArchiveLoaded()) {
         DiscardManualBrowserWindowIfClosed();
@@ -10691,7 +10702,7 @@ void LaunchDocumentation(Str docURI) {
         }
 
         SimpleBrowserCreateArgs args;
-        args.title = StrL("SumatraPDF Documentation");
+        args.title = StrL("SteadfastPDF Manual");
         args.url = localUrl;
         HWND parentFrame = ManualBrowserParentFrame();
         gManualBrowserParentHwnd = parentFrame;
@@ -10707,6 +10718,10 @@ void LaunchDocumentation(Str docURI) {
             // F1 opened the window and F1 dismisses it, Ctrl+W too.
             gManualBrowserWindow->closeOnF1 = true;
             gManualBrowserWindow->webView->events.jsNotify = ManualOnJsNotify;
+            gManualBrowserWindow->webView->events.onInitFailed = OnManualBrowserFailed;
+            if (gManualBrowserWindow->webView->initFailed) {
+                OnManualBrowserFailed();
+            }
             gManualBrowserWindow->onClose = MkFunc1Void<WindowBase::CloseEvent*>(OnCloseManualBrowserWindow);
             gManualBrowserWindow->onDestroy = MkFunc1Void<WindowBase::DestroyEvent*>(OnDestroyManualBrowserWindow);
             gManualBrowserWindow->onPosChanged = MkFunc0Void(SaveManualBrowserPosNow);
@@ -10715,7 +10730,7 @@ void LaunchDocumentation(Str docURI) {
         gManualBrowserParentHwnd = nullptr;
     }
 
-    SumatraLaunchBrowser(webUrl);
+    ShowTextInWindow(StrL("SteadfastPDF Manual"), ManualTextTemp());
 }
 
 // What F1 does: open the documentation window, or close it if it's already up,
@@ -10728,12 +10743,11 @@ static void ToggleDocumentationWindow() {
         gManualBrowserWindow->Close();
         return;
     }
-    LaunchDocumentation(StrL("/SumatraPDF-documentation"));
+    LaunchDocumentation({});
 }
 
 // If url is a documentation URL (https://www.sumatrapdfreader.org/docs/<page>),
-// open it in the embedded manual browser via LaunchDocumentation (which falls
-// back to the external browser when WebView is unavailable) and return true.
+// open it in the embedded manual browser via LaunchDocumentation and return true.
 // Returns false for non-docs URLs so the caller opens them externally. Used by
 // the home-page and notification tip links.
 bool MaybeLaunchDocumentation(Str url) {

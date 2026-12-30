@@ -31,7 +31,8 @@ static void SetCurrentUrl(SimpleBrowserWindow* w, Str url) {
     if (!w || !w->urlText) {
         return;
     }
-    w->urlText->SetText(url);
+    // The manual host is a resource identifier, not a public website.
+    w->urlText->SetText(str::StartsWith(url, StrL("https://sumatrapdf.manual/")) ? StrL("SteadfastPDF") : url);
     w->urlText->Invalidate();
 }
 
@@ -220,6 +221,9 @@ HWND SimpleBrowserWindow::Create(const SimpleBrowserCreateArgs& args) {
         if (len(dataDir) == 0) {
             dataDir = GetWebViewDataDirTemp();
         }
+        if (len(dataDir) == 0) {
+            return nullptr;
+        }
         webView->dataDir = str::Dup(dataDir);
         webView->resourceProvider = args.resourceProvider;
         if (ProcessOfflineMode()) webView->localDocumentCsp = OfflineManualContentPolicy();
@@ -268,7 +272,6 @@ SimpleBrowserWindow* SimpleBrowserWindowCreate(const SimpleBrowserCreateArgs& ar
     }
     auto* res = new SimpleBrowserWindow();
     auto* hwnd = res->Create(args);
-    ReportIf(!hwnd);
     if (!hwnd) {
         delete res;
         return nullptr;

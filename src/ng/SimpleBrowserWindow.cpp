@@ -9,6 +9,7 @@
 
 #include "gui/GpuiBridge.h"
 #include "VirtKeys.h"
+#include "base/UITask.h"
 
 #include "gui/Dpi.h"
 #include "gui/UIModels.h"
@@ -34,6 +35,9 @@ struct SimpleBrowserCb : BrowserViewCallback {
     SimpleBrowser* browser = nullptr;
 
     SimpleBrowserResourceProvider provider;
+    bool failed = false;
+    void OnBrowserCreationFailed() override;
+    void (*fallback)(MainWindow*) = nullptr;
 
     Str LocalDocumentCsp() const override { return ProcessOfflineMode() ? OfflineManualContentPolicy() : Str{}; }
     bool OnBeforeNavigate(Str url, bool newWindow) override;
@@ -63,6 +67,25 @@ struct SimpleBrowser {
 };
 
 static SimpleBrowser gBrowser;
+
+static Str BrowserLocation() {
+    // The manual host is a resource identifier, not a public website.
+    Str url = gBrowser.currentUrl;
+    return str::StartsWith(url, StrL("https://sumatrapdf.manual/")) ? StrL("SteadfastPDF") : url;
+}
+
+static void ShowBrowserFallback() {
+    if (gBrowser.visible && gBrowser.cb.failed && gBrowser.cb.fallback) {
+        MainWindow* win = gBrowser.win;
+        SimpleBrowserWindowClose();
+        gBrowser.cb.fallback(win);
+    }
+}
+
+void SimpleBrowserCb::OnBrowserCreationFailed() {
+    failed = true;
+    uitask::Post(MkFunc0Void(ShowBrowserFallback), "ShowBrowserFallback");
+}
 
 struct SimpleBrowserView {
     static void OnBack(SimpleBrowserView* self, gpui::Ctx* cx, const gpui::ClickEvent*);
@@ -168,8 +191,7 @@ void SimpleBrowserWindowShow(const SimpleBrowserCreateArgs& args) {
         return;
     }
     if (!BrowserViewAvailable()) {
-        logf("SimpleBrowserWindowShow: no embedded browser, opening '%s' externally\n", args.url);
-        SumatraLaunchBrowser(args.url);
+        // The caller handles the fallback. Virtual URLs only exist in the reader.
         return;
     }
     // orig: an open window navigates and comes to the front
@@ -187,6 +209,8 @@ void SimpleBrowserWindowShow(const SimpleBrowserCreateArgs& args) {
     gBrowser.currentUrl = str::Dup(args.url);
     gBrowser.cb.browser = &gBrowser;
     gBrowser.cb.provider = args.resourceProvider;
+    gBrowser.cb.failed = false;
+    gBrowser.cb.fallback = args.fallback;
     gBrowser.cb.jsNotify = args.jsNotify;
     // without a provider nothing is served from the virtual host, which is
     // what a plain browser window wants
@@ -194,13 +218,12 @@ void SimpleBrowserWindowShow(const SimpleBrowserCreateArgs& args) {
     gBrowser.view = BrowserViewCreate(args.win, nullptr, &gBrowser.cb, host);
     // orig's args.backgroundColor: the manual window matches the theme, not
     // the WebView's dark canvas
-    BrowserViewSetBackground(gBrowser.view, ThemeWindowBackgroundColor());
     if (!gBrowser.view) {
         str::FreePtr(&gBrowser.title);
         str::FreePtr(&gBrowser.currentUrl);
-        SumatraLaunchBrowser(args.url);
         return;
     }
+    BrowserViewSetBackground(gBrowser.view, ThemeWindowBackgroundColor());
     BrowserViewSetVisible(gBrowser.view, true);
     BrowserViewNavigate(gBrowser.view, args.url);
     gBrowser.visible = true;
@@ -267,7 +290,7 @@ static gp::El* SimpleBrowserToolBuild(MainWindow*, gp::Ctx* cx) {
     row->Child(button(GStrL("browser-forward"), Tr("Forward"),
                       gp::ListenTo(gBrowserView, &SimpleBrowserView::OnForward),
                       BrowserViewCanGoForward(gBrowser.view)));
-    row->Child(gp::Div(cx->a)->Flex1()->MinW(0)->Child(gp::TextEl(cx->a, GpuiDup(cx->a, gBrowser.currentUrl))
+    row->Child(gp::Div(cx->a)->Flex1()->MinW(0)->Child(gp::TextEl(cx->a, GpuiDup(cx->a, BrowserLocation()))
                                                            ->Font(kNavFontPx * fontScale)
                                                            ->Fg(th.foreground)
                                                            ->Truncate()));
@@ -371,7 +394,7 @@ gp::El* SimpleBrowserWindowBuild(MainWindow* win, gp::Ctx* cx) {
                    ->OnClick(gp::ListenTo(gBrowserView, &SimpleBrowserView::OnForward))
                    ->IntoEl());
     row->Child(gp::Div(cx->a)->Flex1()->MinW(0)->Child(
-        gp::TextEl(cx->a, GpuiDup(cx->a, gBrowser.currentUrl))->Font(12)->Fg(th.mutedFg)));
+        gp::TextEl(cx->a, GpuiDup(cx->a, BrowserLocation()))->Font(12)->Fg(th.mutedFg)));
     row->Child(gpc::Button::New(cx, GStrL("browser-close"))
                    ->Label(GStrL("\xc3\x97"))
                    ->Ghost()

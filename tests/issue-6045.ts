@@ -30,7 +30,7 @@ import {
 } from "./winapi.ts";
 import { killAndWait, launchControlled, sendCommand } from "./win-automation.ts";
 
-const HELP_TITLE = "SumatraPDF Documentation";
+const HELP_TITLE = "SteadfastPDF Manual";
 
 function findHelpWindow(pid: number): number {
   let found = 0;
@@ -202,18 +202,33 @@ async function waitForLightThemeText(help: number, webView: number): Promise<voi
 }
 
 export async function testit(): Promise<void> {
+  const smoke = process.argv.includes("--handbook-smoke");
   setProcessDpiAware();
   const appdata = tmpPath("issue-6045-appdata");
   rmSync(appdata, { recursive: true, force: true });
   mkdirSync(appdata, { recursive: true });
   writeFileSync(
     join(appdata, "SumatraPDF-settings.txt"),
-    "Theme = Dark\nRestoreSession = false\nCheckForUpdates = false\n",
+    "Theme = Dark\nRestoreSession = false\nCheckForUpdates = false\n" + (smoke ? "OfflineMode = true\n" : ""),
   );
 
   const { proc, client, frame } = await launchControlled(["-appdata", appdata]);
   try {
     sendCommand(frame, cmdId("CmdHelpOpenManual"));
+    if (smoke) {
+      // Exercise the real offline help window without relying on fixed pixel
+      // positions during the first frame or a particular monitor size.
+      const windows = await waitForHelpWebView(proc.pid!, 15000);
+      if (!windows) {
+        if (!findHelpWindow(proc.pid!)) throw new Error("Offline manual window did not open");
+        console.log("SKIP HTML rendering: manual opened without a WebView2 host");
+        return;
+      }
+      showWindow(windows.help, SW_MAXIMIZE);
+      await waitForLightThemeText(windows.help, windows.webView);
+      console.log("Offline manual rendered in WebView2");
+      return;
+    }
     if (!(await waitForDarkStartup(proc.pid!, 15000))) {
       console.log("SKIP issue-6045: Help: Manual window did not open (WebView2 missing?)");
       return;

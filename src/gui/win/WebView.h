@@ -34,6 +34,7 @@ enum class WebViewProcessFailure {
 };
 
 struct WebViewEvents {
+    void (*onInitFailed)() = nullptr;
     void* ctx = nullptr;
     bool (*navigationStarting)(void* ctx, Str url, bool newWindow) = nullptr;
     void (*navigationCompleted)(void* ctx, Str url, bool success) = nullptr;

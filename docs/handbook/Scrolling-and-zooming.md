@@ -1,0 +1,42 @@
+# Navigation and zoom
+
+Use `N` and `P` for the next and previous pages. `Home` and `End` go to the ends of the document. Enter a page in `Ctrl + G`. After following a link, try `Alt + Left` to go back and `Alt + Right` to go forward.
+
+## Fit the page content
+
+| Windows keys | What fits in the window |
+| --- | --- |
+| `Ctrl + 0` | Entire page |
+| `Ctrl + 1` | Actual size |
+| `Ctrl + 2` | Page width |
+| `Ctrl + 3` | Visible content, reducing blank margins |
+
+Hold `Ctrl` and turn the wheel for finer adjustments. `ZoomIncrement` defaults to a relative 10% step. A step up from 150% therefore gives about 165%. Set `ZoomIncrement` to `0` to follow `ZoomLevels`. Set a positive `ZoomWheelIncrement` for an independent wheel step.
+
+## Read facing pages
+
+Use `Ctrl + 6` for single pages, `Ctrl + 7` for facing pages or `Ctrl + 8` for book view with a separate cover. `C` toggles continuous scrolling. For a right-to-left comic, try **Toggle Manga Mode** with a two-page layout.
+
+## Browse files in the folder
+
+Press `Ctrl + Shift + Right` or `Ctrl + Shift + Left` to open a neighbouring file. Search for **Browse Files In Folder** in the command palette to choose a file by name.
+
+## Scroll automatically
+
+Press `Ctrl + Shift + H` to toggle automatic scrolling. For smoother manual motion look up `SmoothScroll` in advanced settings.
+
+## Keep your place with a reading bar
+
+Open the command palette and select **Reading Bar**. Try **Reading Bar Invert** to change which part of the page stands out. Turn the bar off with the same command.
+
+## Overlay a page grid
+
+Choose **Toggle Page Grid** to compare distances or align handwritten notes. **Configure Page Grid** changes its appearance.
+
+## Preview a citation
+
+Try **Toggle Citation Hover Preview**, then pause over a linked reference. Unlinked printed numbers have no destination to preview.
+
+## Read aloud
+
+Choose **Toggle Read Aloud** from the palette to start or stop spoken reading. Available voices depend on the system. If a scanned page has no selectable words, start with [text recognition](Search.md).

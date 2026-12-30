@@ -28,6 +28,8 @@ inline Str OfflineManualContentPolicy() {
 struct BrowserViewCallback {
     // A non-empty CSP marks a local document, not a general-purpose browser.
     virtual Str LocalDocumentCsp() const { return {}; }
+    // Called after the last creation attempt. Defer closing the view until this returns.
+    virtual void OnBrowserCreationFailed() {}
 
     // called when we're about to show a given url. Returning false will
     // stop loading this url
