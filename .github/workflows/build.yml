@@ -75,6 +75,18 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-build.ts -rel SumatraPDF
+      # test_util repacks the same staging directory without the release version.
+      - name: Check offline handbook and NG help window
+        shell: pwsh
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
+          STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
+          bun tests/issue-5875.ts -ng --no-build --verify-embedded
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6045.ts -ng --no-build --handbook-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify the NG GPUI HTTP client on loopback
         run: bun tests/gpui-http.ts
       - name: Run ng unit tests
@@ -88,7 +100,6 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
         run: |
-          if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
           bun tests/next-file-at-end.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-4662.ts -ng --no-build
@@ -215,16 +226,6 @@ jobs:
           bun tests/toc-filter-cache.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6133.ts -ng --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Check offline handbook and NG help window
-        shell: pwsh
-        env:
-          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
-          STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
-        run: |
-          bun tests/issue-5875.ts -ng --no-build --verify-embedded
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          bun tests/issue-6045.ts -ng --no-build --handbook-smoke
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package NG Windows x64
         shell: pwsh
