@@ -219,6 +219,7 @@ void ChangeThemeView::OnApply(ChangeThemeView*, gp::Ctx* cx, const gp::ClickEven
     gChangeTheme.ddFollow.SetSel(cx->app, FollowThemeToIndex(ed));
     ed.field = field;
     ed.preview = previewEnabled;
+    ed.PreviewPageColors();
     gChangeTheme.invalidName = false;
     ScrollSelIntoView();
     PreviewDocumentColors();
@@ -613,6 +614,10 @@ void ShowThemeDialog(MainWindow* win, bool documentColorsFollowThemeOnly) {
     gChangeTheme.visible = true;
     DialogsTrackFrameDialog(IsChangeThemeDialogVisible, [] { return gChangeTheme.win; }, CloseChangeThemeDialog);
     ChangeThemeOpenToolWindow(win);
+    if (!documentColorsFollowThemeOnly) {
+        gChangeTheme.editor.PreviewPageColors();
+        PreviewDocumentColors();
+    }
     ScrollSelIntoView();
     AppShellInvalidate(win);
 }

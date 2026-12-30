@@ -505,7 +505,7 @@ struct ThemeEditor : NonCopyable {
             SetDialogDocumentColorsPreview(follow);
             SetThemePageColorsPreview(pageText, pageBackground, pageTextChanged, pageBackgroundChanged);
             SetDocumentColorChoicesPreview(globalChoiceChanged ? (int)globalChoice : -1,
-                                           preserveImagesChanged ? (int)preserveImages : -1);
+                                           preserveImagesChanged ? (int)preserveImages : -1, editThemePages);
         } else {
             ClearDialogDocumentColorsPreview();
             ClearThemePageColorsPreview();

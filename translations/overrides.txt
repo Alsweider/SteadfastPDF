@@ -39862,21 +39862,21 @@ pt:Cores do documento…
 ru:Цвета документа…
 tw:文件色彩…
 uk:Кольори документа…
-:Global reading colors override this theme.
-br:As cores globais de leitura têm prioridade sobre este tema.
-cn:全局阅读颜色优先于此主题。
-de:Globale Lesefarben haben Vorrang vor diesem Design.
-es:Los colores de lectura globales tienen prioridad sobre este tema.
-fr:Les couleurs de lecture globales priment sur ce thème.
-it:I colori di lettura globali prevalgono su questo tema.
-ja:全体の閲覧色設定がこのテーマより優先されます。
-ko:전체 읽기 색상 설정이 이 테마보다 우선합니다.
-nl:Algemene leeskleuren hebben voorrang op dit thema.
-pl:Globalne kolory czytania mają pierwszeństwo przed tym motywem.
-pt:As cores globais de leitura prevalecem sobre este tema.
-ru:Общие цвета чтения имеют приоритет над этой темой.
-tw:全域閱讀色彩優先於此佈景主題。
-uk:Загальні кольори читання мають пріоритет над цією темою.
+:Document colors override this theme outside the preview.
+br:As cores dos documentos têm prioridade sobre este tema fora da pré-visualização.
+cn:预览之外，文档颜色设置优先于此主题。
+de:Außerhalb der Vorschau hat „Farben im Dokument“ Vorrang.
+es:Fuera de la vista previa, los colores del documento tienen prioridad sobre este tema.
+fr:En dehors de l’aperçu, les couleurs des documents priment sur ce thème.
+it:Al di fuori dell’anteprima, i colori del documento prevalgono su questo tema.
+ja:プレビュー以外では、文書の色設定がこのテーマより優先されます。
+ko:미리 보기 밖에서는 문서 색상 설정이 이 테마보다 우선합니다.
+nl:Buiten het voorbeeld hebben documentkleuren voorrang op dit thema.
+pl:Poza podglądem kolory dokumentu mają pierwszeństwo przed tym motywem.
+pt:Fora da pré-visualização, as cores dos documentos prevalecem sobre este tema.
+ru:Вне предварительного просмотра цвета документа имеют приоритет над этой темой.
+tw:預覽以外，文件色彩設定優先於此佈景主題。
+uk:Поза попереднім переглядом кольори документа мають пріоритет над цією темою.
 :Interface colors
 br:Cores da interface
 cn:界面颜色

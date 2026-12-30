@@ -39,7 +39,7 @@ enum class DocumentColorChoice {
 DocumentColorChoice ThemePageColorChoice(const Theme*, bool followInterface);
 DocumentColorChoice GlobalDocumentColorChoice();
 bool PreserveDocumentImages();
-void SetDocumentColorChoicesPreview(int source, int preserveImages);
+void SetDocumentColorChoicesPreview(int source, int preserveImages, bool themePages = false);
 void ClearDocumentColorChoicesPreview();
 // Independent draft page-colour overrides owned by the theme dialog.
 void SetThemePageColorsPreview(Color text, Color background, bool textChanged, bool backgroundChanged);
