@@ -9,7 +9,7 @@
 // Light separator between page-info values: space + U+00B7 MIDDLE DOT + space.
 #define kPageInfoSep " \xC2\xB7 "
 
-constexpr const char* kManualDefaultDocURI = "/SumatraPDF-documentation";
+constexpr const char* kManualDefaultDocURI = "/SteadfastPDF";
 constexpr const char* kManualVirtualHost = "https://sumatrapdf.manual/";
 
 FileEBookUI* GetFileEBookUI(Str filePath);
@@ -142,6 +142,7 @@ bool SaveTrimmedPages(MainWindow* win, Str dstPath);
 void ToggleReadColumns(MainWindow* win);
 bool IsManualDocHtmlPage(Str path);
 Str ManualInjectThemeCss(Str html);
+TempStr ManualTextTemp();
 TempStr DocURIToWebUrlTemp(Str docURI);
 bool SetPointToVisiblePage(DisplayModel* dm, Point& pt, int& pageNo);
 

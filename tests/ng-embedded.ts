@@ -35,7 +35,7 @@ export async function testit(): Promise<void> {
   const workDir = resolve(ROOT, ".work");
   const fixtureDir = mkdtempSync(join(workDir, "ng-embedded-test-"));
   const fixture = join(fixtureDir, "sumatrapdf");
-  const websiteScripts = "../hack/webapps/sumatra-website/www/docs/scripts";
+  const manualScripts = "docs/handbook/scripts";
   const put = (path: string, text: string) => {
     const dst = join(fixture, path);
     mkdirSync(dirname(dst), { recursive: true });
@@ -61,7 +61,13 @@ export async function testit(): Promise<void> {
     for (const name of extScripts) put(`ext/${name}`, "test");
     for (const [forge, patterns] of fontPatterns) {
       for (const pattern of patterns)
-        put(`ext/mupdf/resources/fonts/${forge}/${pattern.replace("*", "Regular")}`, "font");
+        put(
+          `ext/mupdf/resources/fonts/${forge}/${pattern.replace("*", forge === "urw" ? "NimbusSans-Regular" : "Regular")}`,
+          "font",
+        );
+    }
+    for (const license of ["urw/OFL.txt", "sil/OFL.txt", "noto/COPYING", "droid/NOTICE", "han/LICENSE.txt"]) {
+      put("ext/mupdf/resources/fonts/" + license, "license");
     }
     const output = join(fixture, "out");
     const catalogPath = "translations/catalog.txt";
@@ -77,6 +83,8 @@ export async function testit(): Promise<void> {
       }
       fail("missing or empty offline catalog was accepted");
     };
+    put(".work/handbook/manual.shell.html", "handbook");
+    put(".work/handbook/manual.txt", "plaintext");
     await assertInvalidCatalogRejected();
     put(catalogPath, "");
     await assertInvalidCatalogRejected();
@@ -86,35 +94,39 @@ export async function testit(): Promise<void> {
     if (readFileSync(join(output, "embedded/translations.txt"), "utf8") !== originalCatalog) {
       fail("wrong translations were staged");
     }
-    if (names(archive).some((name) => name.endsWith(".md"))) fail("missing manual was packed");
-    if (names(archive).includes("scripts.js")) fail("missing website scripts were packed");
+    if (!names(archive).includes("manual.txt")) fail("missing manual fallback");
+    if (names(archive).includes("scripts.js")) fail("missing manual scripts were packed");
     run([packer, archive]);
     await embedLzsa(tc, archive, output);
 
-    const scriptPath = `${websiteScripts}/load-a-pdf.js`;
+    const scriptPath = `${manualScripts}/load-a-pdf.js`;
     const source = "// Info: Print a value.\nprint(1);\n";
     put(scriptPath, source);
     archive = await packEmbedded(tc, packer, output, fixture);
-    if (!names(archive).includes("scripts.js")) fail("website scripts were not packed");
-    if (readFileSync(join(output, "embedded/scripts.js"), "utf8") !== source) fail("website script source changed");
+    if (!names(archive).includes("scripts.js")) fail("manual scripts were not packed");
+    if (readFileSync(join(output, "embedded/scripts.js"), "utf8") !== source) fail("manual script source changed");
     put(scriptPath, source.replace("print(1)", "print(2)"));
     await packEmbedded(tc, packer, output, fixture);
     if (!readFileSync(join(output, "embedded/scripts.js"), "utf8").includes("print(2)")) {
-      fail("changed website script was not packed");
+      fail("changed manual script was not packed");
     }
 
-    put(".work/docs/nested/index.md", "manual");
     archive = await packEmbedded(tc, packer, output, fixture);
-    if (!names(archive).includes("nested\\index.md")) fail("manual was not packed at the archive root");
+    if (!names(archive).includes("manual.shell.html")) fail("manual was not packed at the archive root");
     if (!names(archive).includes("fonts\\NimbusSans-Regular.cff")) fail("fonts were not packed");
     run([packer, archive]);
     const before = statSync(archive).mtimeMs;
     await packEmbedded(tc, packer, output, fixture);
     if (statSync(archive).mtimeMs !== before) fail("unchanged archive was rewritten");
 
-    rmSync(join(fixture, ".work/docs/nested/index.md"));
-    await packEmbedded(tc, packer, output, fixture);
-    if (names(archive).includes("nested\\index.md")) fail("removed manual file remains in the archive");
+    rmSync(join(fixture, ".work/handbook/manual.txt"));
+    try {
+      await packEmbedded(tc, packer, output, fixture);
+      fail("incomplete handbook accepted");
+    } catch (error) {
+      if (!(error instanceof Error && error.message === "Missing handbook file: manual.txt")) throw error;
+    }
+    put(".work/handbook/manual.txt", "plaintext");
     const translationPath = join(fixture, catalogPath);
     const timestamp = statSync(translationPath);
     put(catalogPath, originalCatalog.replace("Beispiel", "Geändert"));
@@ -126,11 +138,10 @@ export async function testit(): Promise<void> {
 
     // what the wasm build asks for: no manual, no fonts, files stored as is
     const marker = "compressible ".repeat(64);
-    put(".work/docs/nested/index.md", "manual");
     put(catalogPath, marker);
     const forWeb = { manual: false, compress: false, fonts: false };
     archive = await packEmbedded(tc, packer, output, fixture, forWeb);
-    if (names(archive).some((name) => name.endsWith(".md"))) fail("manual was packed without being asked for");
+    if (names(archive).some((name) => name.startsWith("manual."))) fail("manual was packed without being asked for");
     if (names(archive).some((name) => name.startsWith("fonts\\") || name.startsWith("fonts/"))) {
       fail("fonts were packed for the web");
     }
@@ -143,10 +154,10 @@ export async function testit(): Promise<void> {
     if (!readFileSync(archive).includes(marker)) fail("compressed entry was reused in a stored archive");
 
     rmSync(join(fixture, scriptPath));
-    rmdirSync(join(fixture, websiteScripts));
+    rmdirSync(join(fixture, manualScripts));
     archive = await packEmbedded(tc, packer, output, fixture, forWeb);
     if (names(archive).includes("scripts.js") || existsSync(join(fixture, ".work/scripts.js"))) {
-      fail("stale scripts remained after removing the website checkout");
+      fail("stale scripts remained after removing the script directory");
     }
   } finally {
     if (!resolve(fixtureDir).startsWith(workDir + sep)) fail(`invalid fixture path: ${fixtureDir}`);

@@ -2793,9 +2793,20 @@ Str ManualInjectThemeCss(Str html) {
     return result.TakeStr();
 }
 
+// A desktop without a working WebView can still display the entire manual.
+TempStr ManualTextTemp() {
+    int size = 0;
+    u8* data = GetEmbeddedFileData(StrL("manual.txt"), &size);
+    AutoFree freeData(data);
+    if (!data || size <= 0) {
+        return StrL("SteadfastPDF manual missing or damaged.");
+    }
+    return str::DupTemp(Str((char*)data, size));
+}
+
 TempStr DocURIToWebUrlTemp(Str docURI) {
     if (len(docURI) == 0) {
-        docURI = Str(kManualDefaultDocURI);
+        docURI = StrL("/SumatraPDF-documentation");
     }
     if (len(docURI) > 0 && docURI.s[0] == '/') {
         return fmt("https://www.sumatrapdfreader.org/docs%s", docURI);

@@ -75,6 +75,18 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-build.ts -rel SumatraPDF
+      # test_util repacks the same staging directory without the release version.
+      - name: Check offline handbook and NG help window
+        shell: pwsh
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
+          STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
+          bun tests/issue-5875.ts -ng --no-build --verify-embedded
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6045.ts -ng --no-build --handbook-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify the NG GPUI HTTP client on loopback
         run: bun tests/gpui-http.ts
       - name: Run ng unit tests
@@ -88,7 +100,6 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
         run: |
-          if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
           bun tests/next-file-at-end.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-4662.ts -ng --no-build
@@ -362,6 +373,23 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/build.ts -rel
+      - name: Verify the embedded release handbook
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          $manual = "out/rel64/embedded/manual.shell.html"
+          if (!(Select-String -LiteralPath $manual -SimpleMatch "Version $env:RELEASE_VERSION</title>" -Quiet)) {
+            throw "Handbook version does not match the reader"
+          }
+          Copy-Item -LiteralPath $manual -Destination "out/SteadfastPDF-Manual.html"
+      - name: Upload the standalone offline handbook
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: SteadfastPDF-Manual
+          path: out/SteadfastPDF-Manual.html
+          if-no-files-found: error
+          retention-days: 14
       - name: Verify thumbnails release the installed executable
         run: bun tests/thumbnail-exe-lock.ts
       - name: Test Classic issue report destination and privacy
@@ -502,6 +530,16 @@ jobs:
           bun tests/issue-4545.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6133.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check offline handbook and Classic help window
+        shell: pwsh
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
+          STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          bun tests/issue-5875.ts --no-build --verify-embedded
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6045.ts --no-build --handbook-smoke
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package Classic Windows x64
         shell: pwsh

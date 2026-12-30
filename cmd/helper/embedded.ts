@@ -49,7 +49,7 @@ async function run(tc: Toolchain, args: string[], cwd = root): Promise<void> {
 }
 
 export type PackOptions = {
-  /** the in-app manual (.work/docs); without it help opens the website */
+  /** the SteadfastPDF handbook (desktop builds) */
   manual: boolean;
   /** false stores the files as is, for an archive that is compressed as a whole later */
   compress: boolean;
@@ -73,9 +73,12 @@ export async function packEmbedded(
   const inputs = new Map<string, string>();
   const scripts = genPDFScripts(inputRoot);
   if (scripts) inputs.set("scripts.js", scripts);
-  const docs = join(inputRoot, ".work/docs");
   if (opts.manual) {
-    for (const src of filesUnder(docs)) inputs.set(relative(docs, src), src);
+    for (const name of ["manual.shell.html", "manual.txt"]) {
+      const file = join(inputRoot, ".work/handbook", name);
+      if (!existsSync(file) || statSync(file).size === 0) throw new Error("Missing handbook file: " + name);
+      inputs.set(name, file);
+    }
   }
   const translations = join(inputRoot, "translations/catalog.txt");
   if (!existsSync(translations) || statSync(translations).size === 0) {

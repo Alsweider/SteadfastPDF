@@ -678,6 +678,7 @@ MenuDef menuDefZoom[] = {
 
 MenuDef menuDefThemes[] = {
     {TrN("Edit themes..."), CmdChangeTheme},
+    {TrN("Document colors..."), CmdSetDocumentColorsFollowTheme},
     {StrL(kMenuSeparator), 0},
     {
         {},

@@ -539,10 +539,7 @@ void ApplyChangedSettingsAndRelayout(const SettingsApplyState& before) {
 }
 
 // --- the in-app manual -------------------------------------------------------
-// orig packs docs/md/** plus the client-side renderer into IDR_EMBEDDED_PAK and
-// serves them to a WebView2 from a virtual host; here they are archive entries
-// named "<file>" (cmd/gen-docs.ts) and the host is
-// the SimpleBrowserWindow's. Falls back to the website in the user's browser.
+// Both desktop readers serve the same self-contained manual from the embedded archive.
 
 // unpacked once each and kept: the WebView reads them after we return
 struct ManualFile {
@@ -569,8 +566,7 @@ static Str ManualFileData(Str name) {
     return f->data;
 }
 
-// the shell page is what renders every doc page from its .md source, so every
-// <name>.html request is answered with it
+// All chapter URLs share one self-contained document.
 static Str ManualGetData(void*, Str path) {
     if (len(path) == 0) {
         return {};
@@ -654,6 +650,10 @@ static MainWindow* ManualBrowserParentWindow() {
     return len(gWindows) > 0 ? gWindows[0] : nullptr;
 }
 
+static void ShowManualText(MainWindow* win) {
+    ShowTextInWindow(win, StrL("SteadfastPDF Manual"), ManualTextTemp());
+}
+
 void LaunchDocumentation(Str docURI) {
 #if OS_WASM
     // the wasm build embeds no manual (cmd/ng-build.ts)
@@ -667,15 +667,18 @@ void LaunchDocumentation(Str docURI) {
         args.win = win;
         args.pos = ManualBrowserPlacementRect(win);
         args.onPosChanged = SaveManualBrowserPos;
-        args.title = StrL("SumatraPDF Documentation");
+        args.title = StrL("SteadfastPDF Manual");
         args.url = DocURIToLocalManualUrlTemp(docURI);
         args.resourceUriPrefix = Str(kManualVirtualHost);
         args.resourceProvider.getData = ManualGetData;
         args.jsNotify = ManualOnJsNotify;
+        args.fallback = ShowManualText;
         SimpleBrowserWindowShow(args);
-        return;
+        if (IsSimpleBrowserWindowOpen()) {
+            return;
+        }
     }
-    SumatraLaunchBrowser(DocURIToWebUrlTemp(docURI));
+    ShowManualText(win);
 }
 
 // orig's ToggleDocumentationWindow: F1 opens the documentation window and F1

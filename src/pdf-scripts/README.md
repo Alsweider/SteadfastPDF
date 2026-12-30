@@ -1,7 +1,7 @@
 # PDF script examples
 
 Standalone legacy examples. App examples live in
-`../hack/webapps/sumatra-website/www/docs/scripts` and are bundled into
+`docs/handbook/scripts` and are bundled into
 `scripts.js` during the build, then loaded on first use.
 
 Examples are adapted from the SumatraPDF JavaScript examples page and

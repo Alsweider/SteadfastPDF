@@ -816,7 +816,8 @@ void AdvancedSettingsWnd::OnOpenSettingsFile(VirtMouseEvent*) {
 }
 
 void AdvancedSettingsWnd::OnHelp(VirtMouseEvent*) {
-    SumatraLaunchBrowser(Str(kSettingsDocsUrl));
+    SettingItem* item = model->ItemAt(listBox->GetCurrentSelection());
+    LaunchDocumentation(item ? Str(fmt("Settings#%s", item->name)) : StrL("Settings"));
 }
 
 void AdvancedSettingsWnd::OnCancel(VirtMouseEvent*) {
@@ -1761,7 +1762,7 @@ void RestrictedUseWnd::OnDelete(VirtMouseEvent*) {
 }
 
 void RestrictedUseWnd::OnHelp(VirtMouseEvent*) {
-    SumatraLaunchBrowser(Str(kRestrictedUseDocsUrl));
+    LaunchDocumentation(StrL("Configure-for-restricted-use"));
 }
 
 bool RestrictedUseWnd::Create(MainWindow* mainWin) {

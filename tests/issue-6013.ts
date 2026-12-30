@@ -27,7 +27,7 @@ import {
 } from "./winapi.ts";
 import { killAndWait, launchControlled, sendCommandSync } from "./win-automation.ts";
 
-const HELP_TITLE = "SumatraPDF Documentation";
+const HELP_TITLE = "SteadfastPDF Manual";
 
 function findHelpWindow(pid: number): number {
   let found = 0;

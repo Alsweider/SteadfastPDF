@@ -62,6 +62,7 @@ static const i32 gNoDocWhitelist[] = {
     CmdChooseOcrEngine,
     CmdOcrLanguageSetup,
     CmdChangeTheme,
+    CmdSetDocumentColorsFollowTheme,
     CmdSetMouseMode,
     CmdCheckUpdate,
     CmdHelpOpenManual,
@@ -264,6 +265,7 @@ static const i32 removeIfNoFullscreenPerms[] = {
 
 static const i32 removeIfNoPrefsPerms[] = {
     CmdOptions,
+    CmdSetDocumentColorsFollowTheme,
     CmdCustomizeToolbar,
     CmdManageStamps,
     CmdChooseOcrEngine,
@@ -466,7 +468,6 @@ static const i32 gBlacklistCommandsFromPalette[] = {
     CmdSaveAttachment,
     CmdOpenAttachment,
     CmdCreateShortcutToFile,
-    CmdSetDocumentColorsFollowTheme,
     CmdFileHistory,
     CmdFavorite,
     CmdUploadToServer,

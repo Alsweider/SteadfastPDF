@@ -374,7 +374,7 @@ async function showBuildNo(query?: string): Promise<void> {
 async function runBuild(opts: BuildOptions): Promise<void> {
   const mode = opts.mode!;
   if (["windows", "all", "smoke"].includes(mode)) {
-    // the exe embeds the manual from .work/docs (ci / daily do this themselves)
+    // the exe embeds the manual from .work/handbook (ci / daily do this themselves)
     const { genDocsForBuild } = await import("./gen-docs");
     await genDocsForBuild();
   }

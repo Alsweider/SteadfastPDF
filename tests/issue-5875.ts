@@ -2,9 +2,13 @@
 // Root cause: parseAllDocs used markers[i+1].index but only stored `start`, so
 // every document's content extended to the end of all-docs.md.
 
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { ROOT, runStandalone } from "./util.ts";
+import { buildManual } from "../cmd/gen-docs";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { EXE, ROOT, runStandalone } from "./util.ts";
+
+// runStandalone later redirects EXE to a private copy without the staging directory.
+const buildDirectory = dirname(EXE);
 
 function extractFn(src: string, name: string): string {
   const re = new RegExp(`function ${name}\\([^{]*\\)\\s*\\{`);
@@ -95,34 +99,89 @@ export async function testit(): Promise<void> {
     throw new Error(`expected Late.md in results, got: ${hitFiles.join(", ")}`);
   }
 
-  // Against the real manual when present (after gen-docs), assembled from
-  // all-docs.json's pages as the page does: "show links" must not flood with
-  // ~32 junk hits from early docs absorbing the whole corpus.
-  const manualDir = join(ROOT, ".work", "docs");
-  const allDocsPath = join(manualDir, "all-docs.json");
-  if (existsSync(allDocsPath)) {
-    const pageNames: string[] = JSON.parse(readFileSync(allDocsPath, "utf-8"));
-    const pages = pageNames.map((n) => readFileSync(join(manualDir, n), "utf-8"));
-    const real = parseAllDocs(assembleAllDocs(pageNames, pages));
-    if (real.length !== pageNames.length) {
-      throw new Error(`real manual: assembled ${real.length} docs from ${pageNames.length} pages`);
-    }
-    const realHits = searchAllDocs(real, "show links");
-    if (realHits.length === 0) {
-      throw new Error('real manual: expected some hits for "show links"');
-    }
-    if (realHits.length >= 32) {
-      throw new Error(`real manual: "show links" returned ${realHits.length} hits (likely parse bug)`);
-    }
-    const names = realHits.map((h) => h.title || h.file).join("; ");
-    // Commands page should be among real hits (CmdToggleLinks / Show Links)
-    const hasCommands = realHits.some(
-      (h) => /commands/i.test(h.file) || /commands/i.test(h.title) || /show links/i.test(h.text),
-    );
-    if (!hasCommands) {
-      throw new Error(`real manual: no Commands/show-links hit among: ${names}`);
-    }
+  // The desktop handbook is a single document. Validate the real search
+  // corpus, including generated rows and the destinations of tip links.
+  const { html, text, ids, routes } = buildManual();
+  if (/(\bsrc\s*=|href="(?!#)|\bfetch\(|\bXMLHttpRequest\b)/i.test(html)) {
+    throw new Error("handbook requires a non-local resource");
   }
+  for (const word of ["CmdToggleLinks", "SaveSessionInterval", "ZoomWheelIncrement", "CreateSettingsBackup"]) {
+    if (!text.includes(word) || !html.includes(word)) throw new Error("missing manual entry: " + word);
+  }
+  if (process.argv.includes("--verify-embedded")) {
+    const dir = buildDirectory;
+    for (const [file, contents] of [
+      ["manual.shell.html", html],
+      ["manual.txt", text],
+    ] as const) {
+      if (readFileSync(join(dir, "embedded", file), "utf8") !== contents)
+        throw new Error("Staged handbook differs from the generated edition: " + file);
+    }
+    const archive = readFileSync(join(dir, "embedded.lzsa"));
+    if (!archive.length || !readFileSync(EXE).includes(archive))
+      throw new Error("Reader does not contain the staged resource archive");
+  }
+  const tagged = buildManual(undefined, "1.2.3-alpha.4");
+  if (!tagged.html.includes("Version 1.2.3-alpha.4</title>") || !tagged.text.includes("Version 1.2.3-alpha.4 |"))
+    throw new Error("Missing handbook release version");
+  if (!/Last revised \d{4}-\d\d-\d\d/.test(text) || !text.includes("Maintained by Alsweider"))
+    throw new Error("Missing handbook imprint");
+  for (const path of [
+    "FixedPageUI.PageSpacing",
+    "Themes.TextColor",
+    "Themes.PageColors",
+    "Themes.PageTextColor",
+    "Themes.PageBackgroundColor",
+    "DocumentColorSource",
+    "DocumentImageColors",
+    "RestoreSession",
+    "OfflineMode",
+    "Shortcuts.Cmd",
+  ]) {
+    if (!ids.has("Settings--" + path) || !text.includes(path)) throw new Error("Missing setting link: " + path);
+  }
+  if (ids.has("Settings--CustomAI.ApiKey") || ids.has("Settings--OnlineApiKey")) throw new Error("Credential field");
+  // Keep the source lists separate from both distributed editions. Check against
+  // the current lists without storing individual names in the test itself.
+  for (const file of ["AUTHORS", "docs/TRANSLATORS", "ext/mupdf/CONTRIBUTORS"]) {
+    const url = "https://github.com/Alsweider/SteadfastPDF/blob/steadfastpdf/" + file;
+    if (!text.includes(url) || !html.includes(url)) throw new Error("Missing attribution reference: " + file);
+    const list = readFileSync(join(ROOT, file), "utf8").replaceAll("\r\n", "\n").trim();
+    if (list && text.replaceAll("\r\n", "\n").includes(list)) throw new Error("Embedded contributor list: " + file);
+  }
+  if (!ids.has("Credits--authors") || /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(html + "\n" + text))
+    throw new Error("Check credits heading and personal contact details");
+  for (const path of ["COPYING", "COPYING.BSD", "ext/mupdf/COPYING"]) {
+    const notice = readFileSync(join(ROOT, path), "utf8").replaceAll("\r\n", "\n").trim();
+    if (!text.replaceAll("\r\n", "\n").includes(notice)) throw new Error("Incomplete licence: " + path);
+  }
+  for (const key of ["CLI--pages", "CLI--render", "CLI--info", "Credits--agpl", "Credits--bsd"]) {
+    if (!ids.has(key)) throw new Error("Missing reference: " + key);
+  }
+  const catalog = readFileSync(join(ROOT, "translations/catalog.txt"), "utf8");
+  const targets = new Set([
+    "SteadfastPDF",
+    "Settings#FixedPageUI.PageSpacing",
+    "Configure-for-restricted-use",
+    "Keyboard-shortcuts",
+    "Run-PDF-script",
+    "Editing-annotations#search-syntax",
+    "AI-chat",
+    "AI-Chat-with-document#openai-codex",
+    "AI-Chat-with-document#claude-code",
+    "AI-Chat-with-document#grok-build",
+    "AI-Chat-with-document#antigravity",
+    "LaTeX-integration",
+  ]);
+  for (const m of catalog.matchAll(/\(Help\/([\w#-]+)\)/g)) targets.add(m[1]!);
+  for (const target of targets) {
+    const [page, anchor] = target.split("#");
+    const id = (routes[page!] ?? page!) + (anchor ? "--" + anchor : "");
+    if (!ids.has(id)) throw new Error("broken context help: " + target);
+  }
+  const rows = html.match(/<tr>.*?<\/tr>/g) ?? [];
+  const matches = rows.filter((row) => /show links/i.test(row));
+  if (matches.length !== 1 || !matches[0]?.includes("CmdToggleLinks")) throw new Error("unexpected Show Links results");
 }
 
 if (import.meta.main) {

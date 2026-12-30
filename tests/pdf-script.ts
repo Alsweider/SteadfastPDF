@@ -305,7 +305,25 @@ export async function testit(): Promise<void> {
     await client.waitForRenderIdle();
     sendCommand(frame, cmdId("CmdRunPDFScript"));
     const ui = USE_NG ? await ngUi(client) : await originalUi(proc.pid!, client);
-    if (existsSync(join(websiteDocsDir, "scripts"))) {
+    const bundlePath = resolve(import.meta.dir, "../.work/scripts.js");
+    const bundle = existsSync(bundlePath) ? readFileSync(bundlePath, "utf8") : "";
+    if (bundle.includes("// Info: Print the page count of a PDF.") && !bundle.includes("// ---")) {
+      const firstArgs = await ui.args();
+      if (firstArgs.length !== 1 || firstArgs[0] !== input) throw new Error("expected the current document");
+      await ui.run();
+      await pollUntil(
+        () => ui.output(),
+        (s) => s.trim() === "1",
+        { timeoutMs: 10000, error: "page count" },
+      );
+      await ui.add();
+      await pollUntil(
+        () => ui.args(),
+        (args) => args.length === 2,
+        { error: "added output argument" },
+      );
+      await ui.setArg(stem + ".3.pdf");
+    } else if (existsSync(join(websiteDocsDir, "scripts"))) {
       if (!(await ui.script()).includes("\n")) throw new Error("initial script lost its line breaks");
       if (!(await ui.script()).startsWith("// Info: Print the page count of a PDF.")) {
         throw new Error("reading script metadata changed the source");

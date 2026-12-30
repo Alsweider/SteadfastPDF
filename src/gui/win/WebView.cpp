@@ -1145,6 +1145,9 @@ void WebviewWnd::FlushPendingOps() {
 
 void WebviewWnd::FailInit() {
     initFailed = true;
+    if (events.onInitFailed) {
+        events.onInitFailed();
+    }
     FreePendingOps(pendingOps);
     RemovePendingWebview(this);
     // see the destructor: releasing the controller doesn't shut the browser

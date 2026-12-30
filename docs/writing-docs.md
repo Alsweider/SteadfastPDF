@@ -1,4 +1,8 @@
-# Writing user docs (sumatra-website www/docs)
+# Writing user docs
+
+For the built-in SteadfastPDF manual, follow [Maintaining the SteadfastPDF handbook](steadfast-handbook.md). The notes below describe the separate upstream website.
+
+## Upstream conventions (sumatra-website www/docs)
 
 Pattern for feature pages, modeled on https://outliner.tana.inc/learn/features/sidebar.
 
