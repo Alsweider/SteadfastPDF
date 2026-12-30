@@ -7870,33 +7870,56 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
         }
 
         case CmdShowLog: {
-            TempStr path = str::DupTemp(gLogFilePath);
-            if (len(path) == 0) {
-                path = GetTempFilePathTemp(StrL("slog"));
+            if (!CanAccessDisk()) {
+                break;
             }
 #if OS_WASM
-            // no program to show it in; the user gets the file, e.g. for a bug
-            // report, named after what it is
-            path = path::JoinTemp(GetTempDirPathTemp(), StrL("SumatraPDF-log.txt"));
-            WriteCurrentLogToFile(path);
-            WasmDownloadFile(path);
+            // Browser builds retain their explicit log download command.
+            TempStr path = path::JoinTemp(GetTempDirPathTemp(), StrL("SumatraPDF-log.txt"));
+            if (WriteCurrentLogToFile(path)) {
+                WasmDownloadFile(path);
+            }
 #else
-            WriteCurrentLogToFile(path);
-            LaunchFileIfExists(path);
+            if (len(gLogFilePath) > 0 && file::Exists(gLogFilePath)) {
+                LaunchFileIfExists(gLogFilePath);
+                break;
+            }
+            TempStr dir = GetAppDataDirTemp();
+            TempStr path = len(dir) > 0 ? path::JoinTemp(dir, StrL("steadfastpdf-log.txt")) : Str{};
+            if (len(path) == 0 || !WriteCurrentLogToFile(path) || !LaunchFileIfExists(path)) {
+                ShowTemporaryNotification(win, Tr("Could not save the local log."), kNotif5SecsTimeOut);
+            }
 #endif
             break;
         }
 
-        // ng: one crashinfo folder for all builds
+        // ng: one crashinfo folder per application data directory.
         case CmdDebugShowCrashMiniDumps: {
+            if (!CanAccessDisk()) {
+                break;
+            }
             TempStr dir = GetCrashInfoDirTemp();
             if (!dir::Exists(dir)) {
-                ShowTemporaryNotification(win, fmt("No crash reports in %s", dir), kNotif5SecsTimeOut);
+                ShowTemporaryNotification(win, Tr("No local crash reports found."), kNotif5SecsTimeOut);
                 break;
             }
             OpenPathInDefaultFileManager(dir);
             break;
         }
+
+#if OS_WIN
+        case CmdShowInstallerLog: {
+            if (!CanAccessDisk()) {
+                break;
+            }
+            Str path = GetInstallerLogPath();
+            if (!path::IsAbsolute(path) || !LaunchFileIfExists(path)) {
+                ShowTemporaryNotification(win, Tr("No local installation log found."), kNotif5SecsTimeOut);
+            }
+            str::Free(path);
+            break;
+        }
+#endif
 
         case CmdDebugSaveSettings:
             SaveSettingsNow();

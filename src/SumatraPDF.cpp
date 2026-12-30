@@ -9963,8 +9963,8 @@ static TempStr GetCrashInfoDirTemp() {
     return path::JoinTemp(buildDir, StrL("crashinfo"));
 }
 
-// newest .dmp in dir, empty if none
-static TempStr NewestMiniDumpTemp(Str dir) {
+// Newest local report (minidump or readable text), empty if none.
+static TempStr NewestCrashReportTemp(Str dir) {
     if (!dir::Exists(dir)) {
         return {};
     }
@@ -9972,7 +9972,9 @@ static TempStr NewestMiniDumpTemp(Str dir) {
     FILETIME newestTime{};
     DirIter di{dir};
     for (DirIterEntry* de : di) {
-        if (!str::EqI(path::GetExtTemp(de->name), StrL(".dmp"))) {
+        Str ext = path::GetExtTemp(de->name);
+        if (!str::EqI(ext, StrL(".dmp")) &&
+            !(str::EqI(ext, StrL(".txt")) && str::StartsWithI(de->name, StrL("steadfastpdfcrash")))) {
             continue;
         }
         if (newest && CompareFileTime(&de->modificationTime, &newestTime) <= 0) {
@@ -9985,33 +9987,40 @@ static TempStr NewestMiniDumpTemp(Str dir) {
 }
 
 // Each build has its own crashinfo folder in the data dir: show every one
-// that has minidumps, with its newest selected.
+// that has local reports, with its newest selected.
 static void ShowCrashMiniDumps(MainWindow* win) {
     TempStr dataDir = GetSumatraDataDirTemp();
+    if (len(dataDir) == 0) {
+        return;
+    }
     int nShown = 0;
     DirIter builds{dataDir};
     builds.includeFiles = false;
     builds.includeDirs = true;
     for (DirIterEntry* de : builds) {
-        TempStr dmp = NewestMiniDumpTemp(path::JoinTemp(de->filePath, StrL("crashinfo")));
-        if (len(dmp) == 0) {
+        TempStr report = NewestCrashReportTemp(path::JoinTemp(de->filePath, StrL("crashinfo")));
+        if (len(report) == 0) {
             continue;
         }
-        OpenPathInDefaultFileManager(dmp);
+        OpenPathInDefaultFileManager(report);
         nShown++;
     }
     if (nShown == 0 && win) {
-        ShowTemporaryNotification(win, fmt("No crash minidumps in %s", dataDir), kNotif5SecsTimeOut);
+        ShowTemporaryNotification(win, Tr("No local crash reports found."), kNotif5SecsTimeOut);
     }
 }
 
-static void ShowLogFileSmart() {
-    TempStr path = gLogFilePath;
-    if (len(path) == 0) {
-        path = GetLogFilePathTemp();
+static void ShowLogFileSmart(MainWindow* win) {
+    // An active file log has already been flushed; do not truncate it.
+    if (len(gLogFilePath) > 0 && file::Exists(gLogFilePath)) {
+        LaunchFileIfExists(gLogFilePath);
+        return;
     }
-    WriteCurrentLogToFile(path);
-    LaunchFileIfExists(path);
+    TempStr dir = GetSumatraBuildSpecificDirTemp();
+    TempStr path = len(dir) > 0 ? path::JoinTemp(dir, StrL("steadfastpdf-log.txt")) : Str{};
+    if (len(path) == 0 || !WriteCurrentLogToFile(path) || !LaunchFileIfExists(path)) {
+        ShowTemporaryNotification(win, Tr("Could not save the local log."), kNotif5SecsTimeOut);
+    }
 }
 
 static bool IsChmTab(WindowTab* tab) {
@@ -11452,12 +11461,28 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             break;
 
         case CmdShowLog:
-            ShowLogFileSmart();
+            if (CanAccessDisk()) {
+                ShowLogFileSmart(win);
+            }
             break;
 
         case CmdDebugShowCrashMiniDumps:
-            ShowCrashMiniDumps(win);
+            if (CanAccessDisk()) {
+                ShowCrashMiniDumps(win);
+            }
             break;
+
+        case CmdShowInstallerLog: {
+            if (!CanAccessDisk()) {
+                break;
+            }
+            Str path = GetInstallerLogPath();
+            if (!path::IsAbsolute(path) || !LaunchFileIfExists(path)) {
+                ShowTemporaryNotification(win, Tr("No local installation log found."), kNotif5SecsTimeOut);
+            }
+            str::Free(path);
+            break;
+        }
 
         case CmdDebugSaveSettings:
             SaveSettingsNow();

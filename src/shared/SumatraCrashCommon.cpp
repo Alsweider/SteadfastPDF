@@ -28,14 +28,52 @@ TempStr GetFileSizeAsStrTemp(Str path) {
     return str::FormatFileSizeTemp(fileSize);
 }
 
-// serialized settings, minus FileStates; lives in the crash arena so the
-// minidump comment can use it without allocating
+// Minimized settings snapshot; lives in the crash arena so the report
+// comment can use it without allocating
 static Str gSettingsFile;
 
 static AtomicBool gCrashReportsDisabled = 0;
 
 bool CrashReportsDisabled() {
     return AtomicBoolGet(&gCrashReportsDisabled);
+}
+
+Str SerializeCrashReportSettings(const Settings* settings) {
+    // Keep diagnostic preferences, rather than personal reading history,
+    // free-form text, custom commands or integration destinations. This copy
+    // must not change the live settings or their on-disk representation.
+    Vec<FileState*> files;
+    Vec<SessionData*> sessions;
+    Vec<TabGroup*> groups;
+    Vec<Str> strings;
+    Vec<SelectionHandler*> handlers;
+    Vec<TextSnippet*> snippets;
+    Vec<Stamp*> stamps;
+    Vec<ExternalViewer*> viewers;
+    Vec<Shortcut*> shortcuts;
+    Settings captured = *settings;
+    captured.fileStates = &files;
+    captured.sessionData = &sessions;
+    captured.tabGroups = &groups;
+    captured.reopenOnce = &strings;
+    captured.selectionHandlers = &handlers;
+    captured.textSnippets = &snippets;
+    captured.stamps = &stamps;
+    captured.externalViewers = &viewers;
+    captured.shortcuts = &shortcuts;
+    captured.ofdTrustedCertificates = &strings;
+    captured.ddeNotifyServer = {};
+    captured.ddeNotifyTopic = {};
+    captured.inverseSearchCmdLine = {};
+    captured.thumbnailCacheDir = {};
+    captured.downloadDirectory = {};
+    captured.temporaryFileDestDir = {};
+    captured.onlineServer = {};
+    captured.customAI.baseURL = {};
+    captured.customAI.apiKeyEnv = {};
+    captured.annotations.defaultAuthor = {};
+    captured.annotations.signatureImage = {};
+    return SerializeSettings(&captured, {}, SerializeOpt::NoSecrets);
 }
 
 void CrashHandlerSetSettings(const Settings* settings) {
@@ -45,10 +83,7 @@ void CrashHandlerSetSettings(const Settings* settings) {
         return;
     }
 
-    Vec<FileState*> empty;
-    Settings captured = *settings;
-    captured.fileStates = &empty;
-    Str serialized = SerializeSettings(&captured, {}, SerializeOpt::NoSecrets);
+    Str serialized = SerializeCrashReportSettings(settings);
     gSettingsFile = str::Dup(a, serialized);
     str::Free(serialized);
     // Settings are UTF-8 BOM + CRLF. The report comment uses LF.
@@ -77,6 +112,8 @@ void InstallConfiguredCrashHandler(CrashHandlerConfig cfg, CrashSettingsSource s
 }
 
 void AppendLogAndSettings(str::Builder& b) {
+    b.Append(StrL("\nThis report stays local. Logs and memory dumps may contain private information "
+                  "such as file paths, URLs or document data. Review before sharing.\n"));
     b.Append(StrL("\n-------- Log -----------------\n\n"));
     if (gLogBuf) {
         b.Append(ToStr(*gLogBuf));

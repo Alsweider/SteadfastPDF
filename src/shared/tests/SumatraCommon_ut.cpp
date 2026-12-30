@@ -42,6 +42,7 @@
 #include "UpgradeThumbnailPolicy.h"
 #endif
 #include "SumatraLog.h"
+#include "SumatraCrashCommon.h"
 #include "BridgeAnimation.h"
 
 struct OpenDdeArgs {
@@ -384,6 +385,44 @@ void CrashReportSettingsTest() {
     utassert(!str::Contains(report, StrL("test-custom-ai-key")));
     utassert(str::Contains(report, StrL("TEST_CUSTOM_AI_KEY")));
     utassert(str::Contains(report, StrL("session.pdf")));
+
+    Settings* privateSettings = NewSettings(StrL(
+        "UiLanguage = de\nOfflineMode = true\nCheckForUpdates = false\n"
+        "OnlineApiKey = private-web-key\nOnlineServer = https://private-web.invalid/token\n"
+        "CustomAI [\n BaseURL = https://private-ai.invalid/token\n ApiKey = private-ai-key\n"
+        " ApiKeyEnv = PRIVATE_AI_KEY\n]\n"
+        "FileStates [\n [\n FilePath = C:/private/history.pdf\n ]\n]\n"
+        "SessionData [\n [\n TabStates [\n [\n FilePath = C:/private/session.pdf\n ]\n ]\n ]\n]\n"
+        "TabGroups [\n [\n Name = private-group\n TabFiles [\n [\n Path = C:/private/group.pdf\n ]\n ]\n ]\n]\n"
+        "ReopenOnce = C:/private/reopen.pdf\n"
+        "SelectionHandlers [\n [\n URL = https://private-selection.invalid/token\n ]\n]\n"
+        "TextSnippets [\n [\n Text = private-snippet\n ]\n]\n"
+        "ExternalViewers [\n [\n CommandLine = private-external-command\n ]\n]\n"
+        "Shortcuts [\n [\n Cmd = private-custom-command\n ]\n]\n"
+        "Annotations [\n DefaultAuthor = private-author\n SignatureImage = C:/private/signature.png\n]\n"
+        "InverseSearchCmdLine = private-inverse-command\nDownloadDirectory = C:/private/download\n"));
+    Str before = SerializeSettings(privateSettings, {}, SerializeOpt::All);
+    Str diagnostic = SerializeCrashReportSettings(privateSettings);
+    Str after = SerializeSettings(privateSettings, {}, SerializeOpt::All);
+    utassert(str::Eq(before, after));
+    for (Str sensitive : {StrL("private-web-key"), StrL("private-ai-key"), StrL("PRIVATE_AI_KEY"),
+                          StrL("private-web.invalid"), StrL("private-ai.invalid"), StrL("C:/private/history.pdf"),
+                          StrL("C:/private/session.pdf"), StrL("private-group"), StrL("C:/private/group.pdf"),
+                          StrL("C:/private/reopen.pdf"), StrL("private-selection.invalid"), StrL("private-snippet"),
+                          StrL("private-external-command"), StrL("private-custom-command"),
+                          StrL("private-inverse-command"), StrL("C:/private/download"), StrL("private-author"),
+                          StrL("C:/private/signature.png")}) {
+        // Prove the fixture was actually parsed, not merely absent from both serializations.
+        utassert(str::Contains(before, sensitive));
+        utassert(!str::Contains(diagnostic, sensitive));
+    }
+    Settings* reduced = NewSettings(diagnostic);
+    utassert(reduced->offlineMode && !reduced->checkForUpdates && str::Eq(reduced->uiLanguage, StrL("de")));
+    DeleteSettings(reduced);
+    DeleteSettings(privateSettings);
+    str::Free(before);
+    str::Free(diagnostic);
+    str::Free(after);
     utassert(!settings->disableCrashReports);
     utassert(settings->checkForUpdates);
     auto* disabled = NewSettings(StrL("DisableCrashReports = true\nCheckForUpdates = false\n"));

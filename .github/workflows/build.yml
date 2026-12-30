@@ -87,6 +87,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6045.ts -ng --no-build --handbook-smoke
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify NG local diagnostics and crash files
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
+        run: bun tests/local-diagnostics.ts -ng --no-build
       - name: Verify the NG GPUI HTTP client on loopback
         run: bun tests/gpui-http.ts
       - name: Run ng unit tests
@@ -541,6 +545,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6045.ts --no-build --handbook-smoke
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify Classic local diagnostics and crash files
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
+        run: bun tests/local-diagnostics.ts --no-build
       - name: Package Classic Windows x64
         shell: pwsh
         run: |
