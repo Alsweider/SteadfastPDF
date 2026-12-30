@@ -10,6 +10,8 @@ import { postMessage, VK_ESCAPE, VK_RETURN, WM_CLOSE } from "./winapi.ts";
 
 const tool = "changetheme";
 const name = "theme-editor-ng";
+// AppSettings.cpp retries blocked file replacements for up to 30 seconds.
+const saveTimeoutMs = 35000;
 const settings = `UiLanguage = en
 CheckForUpdates = false
 RestoreSession = false
@@ -167,11 +169,9 @@ export async function testit(): Promise<void> {
     await assertDraftName(client, "Light (2)");
 
     // An ordinary settings write must not accidentally persist the draft.
-    // The production writer can retry a blocked replacement for 30 seconds.
-    // Wait for that bounded window, but still require the exact persisted state.
     await invoke(client, "CmdToggleToolbarShowReadAloud true");
     await pollUntil(read, (s) => value(s, "ToolbarShowReadAloud") === "true", {
-      timeoutMs: 35000,
+      timeoutMs: saveTimeoutMs,
       error: (s) => `${name}: unrelated settings save did not complete; ToolbarShowReadAloud=${value(s, "ToolbarShowReadAloud")}`,
     });
     let text = read();
@@ -190,6 +190,7 @@ export async function testit(): Promise<void> {
     await assertDraftName(client, "My theme");
     await click(client, "Apply");
     text = await pollUntil(read, (s) => value(s, "Theme") === "My theme", {
+      timeoutMs: saveTimeoutMs,
       error: () => `${name}: Apply did not save the created theme`,
     });
     assertTheme(text, "My theme", "My theme", true);
@@ -210,6 +211,7 @@ export async function testit(): Promise<void> {
     assertTheme(read(), "My theme", "My theme", true);
     await click(client, "Apply");
     text = await pollUntil(read, (s) => value(s, "Theme") === "Light", {
+      timeoutMs: saveTimeoutMs,
       error: () => `${name}: Apply did not save the confirmed deletion`,
     });
     assertTheme(text, "Light", "My theme", false);
@@ -223,7 +225,7 @@ export async function testit(): Promise<void> {
     await waitText(client, "label='Custom page background: #f0dfb8'");
     await invoke(client, "CmdToggleToolbarShowReadAloud false");
     await pollUntil(read, (s) => value(s, "ToolbarShowReadAloud") === "false", {
-      timeoutMs: 35000,
+      timeoutMs: saveTimeoutMs,
       error: (s) => `${name}: ordinary save during paper preview did not complete; ToolbarShowReadAloud=${value(s, "ToolbarShowReadAloud")}`,
     });
     assertTheme(read(), "Light", "Light (2)", false);
@@ -239,6 +241,7 @@ export async function testit(): Promise<void> {
     text = await pollUntil(read, (s) => value(s, "Theme") === "Light (2)" &&
       value(s, "PageColors") === "custom" && value(s, "PageTextColor") === "#211a10" &&
       value(s, "PageBackgroundColor") === "#f0dfb8", {
+      timeoutMs: saveTimeoutMs,
       error: () => `${name}: Apply did not save both page colours in the design`,
     });
     assertTheme(text, "Light (2)", "Light (2)", true);
@@ -254,7 +257,10 @@ export async function testit(): Promise<void> {
     await click(client, "OK");
     await closed(client);
     text = await pollUntil(read, (s) => value(s, "DocumentColorSource") === "custom" &&
-      value(s, "PageBackgroundColor") === "#f0dfb8", { error: () => `${name}: global override not saved` });
+      value(s, "PageBackgroundColor") === "#f0dfb8", {
+      timeoutMs: saveTimeoutMs,
+      error: (s) => `${name}: global override not saved, DocumentColorSource=${value(s, "DocumentColorSource")}`,
+    });
     assertPageColors(text, "#000000", "#ddeeff");
     await open(client);
     await waitText(client, "label='Custom page background: #f0dfb8'");
@@ -266,8 +272,10 @@ export async function testit(): Promise<void> {
     await open(client);
     await waitText(client, "label='Custom page background: #f0dfb8'");
     await click(client, "Reset");
+    await waitText(client, "label='Custom page background: #ffffff'");
     await click(client, "Apply");
     text = await pollUntil(read, (s) => value(s, "PageColors") === "original", {
+      timeoutMs: saveTimeoutMs,
       error: () => `${name}: design reset was not saved`,
     });
     assertPageColors(text, "#000000", "#ddeeff");
@@ -276,11 +284,16 @@ export async function testit(): Promise<void> {
 
     await invoke(client, "CmdSetDocumentColorsFollowTheme");
     await waitText(client, "label='Custom page background: #ddeeff'");
+    await request(client, "activate", tool);
     await click(client, "Reset");
+    await waitText(client, "label='Custom page background: #ffffff'");
+    // Check the preview and the saved value independently before committing.
+    assertPageColors(read(), "#000000", "#ddeeff");
     await click(client, "OK");
     await closed(client);
     text = await pollUntil(read, (s) => value(s, "DocumentColorSource") === "theme", {
-      error: () => `${name}: global reset did not restore theme preferences`,
+      timeoutMs: saveTimeoutMs,
+      error: (s) => `${name}: global reset did not restore theme preferences, DocumentColorSource=${value(s, "DocumentColorSource")}`,
     });
     assertPageColors(text, "#000000", "#ffffff");
     assertTheme(text, "Light (2)", "Light (2)", true);
@@ -292,8 +305,11 @@ export async function testit(): Promise<void> {
     client.close();
     await killAndWait(proc);
   }
-  assertTheme(read(), "Light (2)", "Light (2)", true);
-  assertPageColors(read(), "#000000", "#ffffff");
+  const finalSettings = read();
+  assertTheme(finalSettings, "Light (2)", "Light (2)", true);
+  assertPageColors(finalSettings, "#000000", "#ffffff");
+  if (value(finalSettings, "DocumentColorSource") !== "theme" || value(finalSettings, "PageColors") !== "original")
+    throw new Error(`${name}: saved colour choices changed on exit`);
   console.log(`${name}: OK`);
 }
 
