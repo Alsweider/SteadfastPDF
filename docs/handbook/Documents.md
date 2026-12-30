@@ -10,6 +10,12 @@ Press `Ctrl + O` to select a file, or drag a document onto the reader. A PDF usu
 - CHM help files can have their own contents and navigation. An archive of scanned pages may require [OCR](Search.md).
 - On supported Windows systems, CAJ, KDH and NH documents require an optional external conversion helper. The reader asks before downloading a missing helper from SumatraPDF’s download service. An installed helper works locally without automatic update checks. See [offline mode and privacy](Privacy.md).
 
+## Engineering drawings and OFD documents
+
+For a technical PDF with faint lines, use **Toggle Engineering Drawing Enhancement**. In [Advanced settings](Settings.md), set `EngineeringDrawingEnhance` to `auto` for detected CAD drawings, `on` to apply the enhancement generally or `off` to disable it. Compare the same detail at two zoom levels.
+
+Open an OFD document with `Ctrl + O`. Use **Show Signatures** to inspect signature information where available. A seal drawn on a page alone does not confirm the result of a signature check.
+
 ## Work with several files
 
 Use `Ctrl + Tab` to switch between tabs, or `Ctrl + Page Down` and `Ctrl + Page Up` to move to a neighbouring tab. `Ctrl + W` closes a tab. `Ctrl + Shift + T` reopens a recently closed document when its history is available.
@@ -21,3 +27,17 @@ Use `Ctrl + N` for a separate window. In advanced settings, `UseTabs` controls t
 Press `Ctrl + D` for properties. Check the file path before editing two copies with the same name. Use `Ctrl + S` for **Save As**. To save PDF comments, use the dedicated [annotation commands](Editing-annotations.md).
 
 If another program replaces the file, save any edits first and use `R` to reload. For a temporary attachment, save a permanent copy before relying on [session restoration](Sessions.md).
+
+## Thumbnails, layers and page info
+
+Press `Ctrl + K` and choose **Toggle Thumbnails**. Select a miniature page to jump to it. When page numbers are hidden, **Toggle Page Info** shows the current position. Use **Toggle Layers** in a PDF with optional content to inspect the available layers. A scanned drawing can be a single image with no separate layers.
+
+## E-books, comics and manga
+
+For a reflowable book, open **Change eBook Settings**. Try a larger font before increasing zoom. The advanced settings `EBookUI.FontSize`, `EBookUI.LineSpacing` and `EBookUI.Margin` control type size, line spacing and margins. A change can move a passage to a different page.
+
+For a comic, try [facing pages](Scrolling-and-zooming.md#read-facing-pages). Enable **Toggle Manga Mode** for a book read from right to left. Use **Toggle Facing: Step One Page** to advance one page at a time in facing view.
+
+## Attachments and temporary files
+
+Right-click an embedded file and choose **Save Attachment** to keep a separate copy. If the reader opened a temporary file from another application, choose **Copy Temporary File to Permanent Folder** while the document is still available. Check the saved path in **Properties** before closing the original. Reopen the permanent copy to continue reading.

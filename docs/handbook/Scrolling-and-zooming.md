@@ -37,6 +37,10 @@ Choose **Toggle Page Grid** to compare distances or align handwritten notes. **C
 
 Try **Toggle Citation Hover Preview**, then pause over a linked reference. Unlinked printed numbers have no destination to preview.
 
+## Hyperlinks
+
+Use **Toggle Show Links** to locate links on a page. For a keyboard alternative, use **Follow Link With Keyboard**. To inspect an address first, right-click the link and choose **Copy Link Target** when available. External web addresses are blocked in [offline mode](Privacy.md).
+
 ## Read aloud
 
-Choose **Toggle Read Aloud** from the palette to start or stop spoken reading. Available voices depend on the system. If a scanned page has no selectable words, start with [text recognition](Search.md).
+See [Read Aloud](Read-Aloud.md) to listen to a selection, change the voice or play a book's recorded narration.

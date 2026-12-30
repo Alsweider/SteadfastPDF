@@ -29,3 +29,19 @@ Existing profiles retain their previous reading colours when upgraded. In advanc
 ## Adjust the toolbar
 
 Press `F8` to change toolbar visibility. Choose **Customize Toolbar** to adjust the available controls. If the menu bar is hidden, try `F9` or use the command palette with `Ctrl + K`. For reflowable books, also check **Change eBook Settings**.
+
+## External viewers
+
+To offer another local reader for PDFs, use **Open Advanced Settings File** and locate `ExternalViewers`. Add one inner block with a name, a command line and a file filter. This example uses a placeholder path. Substitute the path of a viewer already installed.
+
+```
+ExternalViewers [
+    [
+        Name = Second reader
+        CommandLine = "C:\Tools\Reader.exe" "%1"
+        Filter = *.pdf
+    ]
+]
+```
+
+Keep existing entries. The reader replaces `%1` with the document path. If the other viewer accepts a page argument, use `%p` for the current page number in its command syntax. Opening a document this way passes it to a separate program with its own network settings.

@@ -50,8 +50,14 @@ td a { text-decoration:none }
 td a:hover { text-decoration:underline }
 summary { cursor:pointer; font-weight:600 }
 details pre { font-size:.83rem; overflow-wrap:anywhere }
+#SteadfastPDF ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.25rem 1rem; padding:0; list-style:none }
+#SteadfastPDF li { margin:0 }
+#SteadfastPDF li a { display:block; padding:.25rem .4rem; border-bottom:1px solid var(--rule); text-decoration:none }
+#SteadfastPDF li a:hover, #SteadfastPDF li a:focus-visible { background:var(--tint); text-decoration:underline }
+.chapter-links { display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:.9rem; padding:.25rem 0 .6rem; margin-bottom:1rem; border-bottom:1px solid var(--rule) }
+.chapter-links [rel=next] { margin-left:auto }
 @media(max-width:740px) { .layout {display:block} nav {display:none} input {margin:0} header a {width:100%} h1 {font-size:1.7rem} }
-@media print { header,nav,#results {display:none} .layout {display:block} body {color:black;background:white} article[hidden] {display:block} article {break-before:page} tr {break-inside:avoid} }
+@media print { header,nav,.chapter-links,#results {display:none} .layout {display:block} body {color:black;background:white} article[hidden] {display:block} article {break-before:page} tr {break-inside:avoid} }
 </style>
 <script>{{theme}}</script>
 </head>
@@ -77,13 +83,22 @@ const routes = {{routes}};
 const query = document.getElementById("query");
 const results = document.getElementById("results");
 const articles = [...document.querySelectorAll("article")];
+// Keep command identifiers intact while matching titles written with typographic dashes.
+function normalise(text) {
+  return text.toLowerCase().replace(/[\u00ad\u2010-\u2015\u2212]/g,"-")
+    .replace(/(\w)-(?=\w)|\s+-\s+/g,"$1 ").replace(/\s+/g," ").trim();
+}
 const items = [];
 for (const article of articles) {
   for (const el of article.querySelectorAll("h1,h2,p,li,pre,tbody tr")) {
     if (el.closest("details")) continue;
-    if (!el.id) el.id = article.id + "--item-" + items.length;
+    if (!el.id && el.tagName !== "H1") el.id = article.id + "--item-" + items.length;
     const label = el.cells ? [...el.cells].map(c => [...c.childNodes].map(n => n.textContent).join(" ")).join(" · ") : el.textContent;
-    items.push({ id:el.id, title:article.querySelector("h1").textContent, label, text:label.toLowerCase() });
+    const heading = el.tagName === "H1";
+    const aliases = heading && article.id === "Read-Aloud" ? " readaloud vorlesen vorlesefunktion sprachausgabe tts text to speech" : "";
+    const key = el.cells?.[0]?.querySelector("code")?.textContent.split(" ")[0];
+    items.push({ id:heading ? article.id : el.id, title:article.querySelector("h1").textContent, label,
+      text:normalise(label) + aliases, key:key?.toLowerCase(), rank:heading ? 0 : el.tagName === "H2" ? 1 : el.cells ? 3 : 2 });
   }
 }
 function navigate() {
@@ -110,12 +125,14 @@ function navigate() {
   }
 }
 function search() {
-  const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const terms = normalise(query.value).split(" ").filter(Boolean);
   if (!terms.length) { navigate(); return; }
   for (const article of articles) article.hidden = true;
+  window.scrollTo(0,0);
   results.replaceChildren();
   results.hidden = false;
-  const hits = items.filter(item => terms.every(term => item.text.includes(term)));
+  const rank = item => item.key === terms[0] && terms.length === 1 ? -1 : item.rank;
+  const hits = items.filter(item => terms.every(term => item.text.includes(term))).sort((a,b) => rank(a) - rank(b));
   const heading = document.createElement("h1");
   heading.textContent = hits.length === 1 ? "1 result" : hits.length + " results";
   results.append(heading);
@@ -123,9 +140,11 @@ function search() {
     const link = document.createElement("a");
     link.href = "#" + item.id;
     link.textContent = item.title;
-    const line = document.createElement("span");
-    line.textContent = item.label;
-    link.append(line);
+    if (item.label !== item.title) {
+      const line = document.createElement("span");
+      line.textContent = item.label;
+      link.append(line);
+    }
     results.append(link);
   }
   if (!hits.length) results.append("Try a command name, a setting or a shorter word.");

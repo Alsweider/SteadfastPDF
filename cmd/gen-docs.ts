@@ -206,7 +206,15 @@ export function buildManual(dir = source, version = steadfastVersion()?.version)
       }
       html += "</tbody></table>";
     }
-    chapters.set(id, '<article id="' + id + '">' + html + "</article>");
+    const pos = chapters.size;
+    const previous = order[pos - 1];
+    const next = order[pos + 1];
+    const paging =
+      '<div class="chapter-links" role="navigation" aria-label="Chapter order">' +
+      (previous ? '<a rel="prev" href="#' + previous + '">&larr; Previous chapter</a>' : "") +
+      (next ? '<a rel="next" href="#' + next + '">Next chapter &rarr;</a>' : "") +
+      "</div>";
+    chapters.set(id, '<article id="' + id + '">' + paging + html + "</article>");
   }
   for (const key of links) if (!ids.has(key)) throw new Error("Broken handbook link: " + key);
   const routes = JSON.parse(read(join(dir, "routes.json"))) as Record<string, string>;

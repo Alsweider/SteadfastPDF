@@ -22,4 +22,8 @@ Look for **Protect saved credentials** to manage access to stored secrets. This 
 
 ## Diagnostics
 
-Crash reports are not uploaded automatically. Review logs, screenshots and example files before attaching them to an issue. The separate **SumatraPDF manual on website** command opens the upstream website when permitted.
+Open **Help → Local diagnostics**. Choose **Show Logs** for recent activity or **Show Crash Reports** after an unexpected exit. On Windows, **Show Installation Log** can help diagnose a failed installation.
+
+Crash reports stay on the computer. On Windows, start with the readable text report beside the memory dump. The settings snapshot omits saved tabs, reading history and secret fields. Logs and memory dumps can still contain private paths, web addresses or document data. Review any excerpts before [reporting a problem](Troubleshooting.md#report-a-problem).
+
+The separate **SumatraPDF manual on website** command opens the upstream website when permitted.

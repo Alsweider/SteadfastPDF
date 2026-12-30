@@ -7,8 +7,10 @@ Press `Ctrl + F`, enter a distinctive word and press Enter. `F3` advances to the
 Try to select a word. If the entire page is an image, ordinary search may have no text to work with.
 
 1. Open the command palette and choose **Choose OCR Language**. Match the language of the printed page.
-2. Run **OCR This Page**. If a component is missing, consult **OCR Language Setup**.
+2. Run **Recognize Text on This Page**. For several pages, use **Recognize Text on Pages**. If a component is missing, consult **OCR Language Setup**.
 3. Inspect **View OCR Results**. Check names and numbers against the scan. Use **Redo OCR on This Page** after correcting a language choice.
+
+For a longer scan, try **Search Scanned Pages**. To keep the recognised text in a new file, choose **Save as Searchable PDF** where available. Reopen the copy and search for a word on a later page.
 
 ## Copy text
 
