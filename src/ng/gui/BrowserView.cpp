@@ -1053,6 +1053,7 @@ static void CreateWebView(BrowserView* bv, gp::Ctx* cx) {
         // give up and show the missing-runtime message
         if (bv->createTries >= 3) {
             bv->created = true;
+            bv->cb->OnBrowserCreationFailed();
             logf("BrowserView: could not create a webview (WebView2 runtime missing?)\n");
         }
         return;
@@ -1063,6 +1064,7 @@ static void CreateWebView(BrowserView* bv, gp::Ctx* cx) {
         gp::EntityDrop(bv->app, bv->view.id);
         bv->view = {};
         bv->created = true;
+        bv->cb->OnBrowserCreationFailed();
         logf("BrowserView: could not install local-document resource filter\n");
         str::Free(startUrl);
         return;

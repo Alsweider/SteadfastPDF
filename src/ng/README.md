@@ -108,8 +108,8 @@ C/C++ with `bun cmd/format.ts`, which formats the original app too. Embedded byt
 ignored; shared sources and headers are staged under each build's
 `generated/shared/` so their includes use ng headers. To diverge a shared file,
 copy it into `src/ng` and remove it from `ng-shared.ts`, then update its target.
-Translation staging lives in `.work/ng`. The manual uses the same
-website checkout and `.work/docs` staging as the original app.
+Translation staging lives in `.work/ng`. Classic and NG build the offline manual from
+`docs/handbook/` into `.work/handbook/` using `bun cmd/gen-docs.ts`.
 
 Daily CI builds ng on Windows, macOS and Linux, and Wasm on Linux. The jobs
 run base unit tests and upload binaries; Linux also checks rendering and

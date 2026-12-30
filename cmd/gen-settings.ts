@@ -1,6 +1,7 @@
 // gen-settings.ts - replaces Go "-gen-settings" flag
 // Generates src/Settings.h, src/Settings.cpp, website HTML docs, and markdown docs from settings definitions
 
+import { collectManualSettings } from "./helper/manual-settings";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { gLangs } from "./regenerate-translation-languages.ts";
 import { join, dirname, resolve } from "node:path";
@@ -3469,6 +3470,11 @@ function genCommentMarkdown(comment: string, indent: string, first: boolean): st
   return s;
 }
 
+// The offline manual lists public top-level preferences from this build.
+export function manualSettings() {
+  return collectManualSettings(globalPrefs, isComment, initDefault, docWithEnum);
+}
+
 function genStructMarkdown(struc: Field, indent: string): string {
   const lines: string[] = [];
   let first = true;
@@ -3752,7 +3758,7 @@ export async function main(opts?: { formatOutput?: boolean }) {
   const settingsFileName = `settings${verUrlized}.html`;
   const langsFileName = `langs${verUrlized}.html`;
 
-  const helpURI = `For documentation, see https://www.sumatrapdfreader.org/settings/settings${verUrlized}.html`;
+  const helpURI = "For documentation, press F1 in SteadfastPDF and open the Advanced settings index.";
   globalPrefs[0].Comment = helpURI;
 
   // Generate C header and its .cpp with the metadata

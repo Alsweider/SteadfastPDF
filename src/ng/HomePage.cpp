@@ -871,7 +871,11 @@ void HomeView::OnTipLink(HomeView* self, gp::Ctx* cx, const gp::ClickEvent*, int
     }
     Str target = spans[spanIdx].target;
     if (str::StartsWith(target, StrL("http"))) {
-        SumatraLaunchBrowser(target);
+        if (str::TrimPrefix(target, StrL("https://www.sumatrapdfreader.org/docs/"))) {
+            LaunchDocumentation(target);
+        } else {
+            SumatraLaunchBrowser(target);
+        }
         HomeNotify(self->win, cx);
         return;
     }

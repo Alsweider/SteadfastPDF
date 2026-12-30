@@ -22,6 +22,7 @@ struct SimpleBrowserCreateArgs {
     // requests to this host go to `resourceProvider` instead of the network
     Str resourceUriPrefix;
     SimpleBrowserResourceProvider resourceProvider;
+    void (*fallback)(MainWindow*) = nullptr;
     // orig's webView->events.jsNotify: window.__sumatra__.notify() in the page
     void (*jsNotify)(void* ctx, Str method, Str paramsJson) = nullptr;
     // where the platform can give it a window of its own: the window

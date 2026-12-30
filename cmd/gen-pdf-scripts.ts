@@ -1,17 +1,15 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
-import { websiteDocsDir } from "./util";
+import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "..");
 const kDefaultScript = "load-a-pdf.js";
 const kScriptSeparator = "// ---";
 
 export function genPDFScripts(inputRoot = root): string | null {
-  const scriptsDir = join(inputRoot, relative(root, websiteDocsDir), "scripts");
+  const scriptsDir = join(inputRoot, "docs/handbook/scripts");
   const output = join(inputRoot, ".work/scripts.js");
   if (!existsSync(scriptsDir)) {
     rmSync(output, { force: true });
-    console.log(`gen-pdf-scripts: skipping, '${scriptsDir}' missing (needs sumatra-website checkout)`);
     return null;
   }
   const names = readdirSync(scriptsDir, { withFileTypes: true })
