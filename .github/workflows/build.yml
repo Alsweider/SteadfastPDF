@@ -425,6 +425,7 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
         run: |
+          if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
           bun tests/issue-4291.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6819.ts --no-build
@@ -435,7 +436,6 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
         run: |
-          if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
           bun tests/next-file-at-end.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-4662.ts --no-build
