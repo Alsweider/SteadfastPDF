@@ -320,6 +320,10 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-tar.ts -clean
+      - name: Verify MuPDF recovery checkpoints
+        env:
+          STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
+        run: bun tests/pdf-snapshot-recovery.ts
       - name: Verify the NG GPUI HTTP client on loopback
         run: bun tests/gpui-http.ts --static
       - name: Verify Linux package
