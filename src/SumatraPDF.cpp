@@ -6179,6 +6179,9 @@ void CloseWindow(MainWindow* win, bool quitIfLast, bool forceClose) {
         ScheduleSaveSettings();
         FlushScheduledSaveSettings();
     }
+    if (lastWindow && quitIfLast) {
+        StopThumbnailBatch();
+    }
     // hide the window before tearing down (closing seems slightly faster that way)
     if (!lastWindow || quitIfLast) {
         ShowWindow(win->hwndFrame, SW_HIDE);
@@ -17833,6 +17836,7 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
                      _In_ int /*nCmdShow*/) {
     InitStartupTiming();
     int exitCode = 1; // by default it's error
+    bool waitedForThumbnailWorkers = false;
     int nWithDde = 0;
     MainWindow* win = nullptr;
     bool showStartPage = false;
@@ -18765,8 +18769,14 @@ ContinueOpenWindow:
     exitCode = RunMessageLoop();
 ExitAfterMessageLoop:
     StopUiHangDetector();
+    StopThumbnailBatch();
     SafeCloseHandle(&hMutex);
-    CleanUpThumbnailCache();
+    waitedForThumbnailWorkers = true;
+    if (WaitForThumbnailWorkersAtExit()) {
+        CleanUpThumbnailCache();
+    } else {
+        fastExit = true;
+    }
 
 Exit:
     StopOcrDiscovery();
@@ -18790,6 +18800,15 @@ Exit:
         LaunchFileIfExists(logFilePath);
     }
     str::FreePtr(&logFilePath);
+    StopThumbnailBatch();
+    // Complete requested image writes and let thumbnail workers stop before
+    // freeing their shared state. Leave cleanup to the OS if a drive is hung.
+    if (!WaitForSaveSelImg()) {
+        fastExit = true;
+    }
+    if (!waitedForThumbnailWorkers && !WaitForThumbnailWorkersAtExit()) {
+        fastExit = true;
+    }
     if (AreDangerousThreadsPending()) {
         if (gIsDebugBuild) {
             // in debug builds wait for the threads instead of fast-exiting so

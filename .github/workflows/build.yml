@@ -213,6 +213,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annotation-recovery.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/quit-during-thumbnail-batch.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-revision-cloud.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-color-dropdown.ts -ng --no-build
@@ -524,6 +526,10 @@ jobs:
           bun tests/settings-backup-recovery.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annotation-recovery.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/quit-during-thumbnail-batch.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/quit-during-save-selection-image.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-revision-cloud.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

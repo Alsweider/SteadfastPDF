@@ -4783,6 +4783,7 @@ void CloseWindow(MainWindow* win, bool quitIfLast) {
     bool lastWindow = len(gWindows) == 1;
     if (lastWindow && quitIfLast) {
         gAppQuitting = true;
+        StopThumbnailBatch();
     }
     if (!gDontSaveSettings && lastWindow) {
         ScheduleSaveSettings();
@@ -4891,6 +4892,7 @@ static void FinishExit(PendingExit* p, bool allowUnsavedSettings) {
     }
     gDontSaveSettings = true;
     gAppQuitting = true;
+    StopThumbnailBatch();
 
     Vec<MainWindow*> toClose = gWindows;
     for (MainWindow* win : toClose) {
@@ -9322,6 +9324,7 @@ int GpuiMain(int argc, char** argv) {
 #endif
     StopUiHangDetector();
     StopOcrDiscovery();
+    StopThumbnailBatch();
     SavePerfLog();
     UnregisterSettingsForFileChanges();
     ShutdownWin11Printing();
@@ -9343,6 +9346,17 @@ int GpuiMain(int argc, char** argv) {
         VecRemoveAt(gWindows, 0);
         delete w;
     }
+#if !OS_WASM
+    // Session and annotation decisions have already been saved. Do not free
+    // state while a thumbnail worker or an image writer still uses it.
+    if (!WaitForSaveSelImg() || !WaitForThumbnailWorkersAtExit()) {
+        log(StrL("background work timed out; leaving final cleanup to the OS\n"));
+        std::_Exit(res);
+    }
+    // Complete queued worker notifications while settings and the renderer
+    // still exist, rather than draining them during uitask::Destroy().
+    uitask::DrainQueue();
+#endif
     DeleteSyncTempFiles();
     delete gRenderCache;
     gRenderCache = nullptr;

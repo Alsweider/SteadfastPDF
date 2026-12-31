@@ -16,6 +16,7 @@
 #include "DocController.h"
 #include "EngineBase.h"
 #include "base/GuessFileType.h"
+#include "base/Timer.h"
 #include "EngineAll.h"
 #include "Annotation.h"
 #include "PdfCreator.h"
@@ -1034,11 +1035,40 @@ bool ExtractTextViaEngine(WindowTab* tab, Str destPath, Str pages) {
     return file::WriteFile(destPath, ToStr(text));
 }
 
-void SaveSelImgThread(SaveSelImgWork* d) {
+static AtomicInt gSaveSelImgRunning = 0;
+
+static void SaveSelImgThread(SaveSelImgWork* d) {
     d->ok = WriteSelectionPixmap(d->px, d->destPath);
     FreePixmap(d->px);
     d->px = nullptr;
     uitask::Post(MkFunc0(FinishSaveSelImg, d), "FinishSaveSelImg");
+    AtomicIntDec(&gSaveSelImgRunning);
+}
+
+void StartSaveSelImg(SaveSelImgWork* d) {
+    AtomicIntInc(&gSaveSelImgRunning);
+    ThreadHandle thread = StartThread(MkFunc0(SaveSelImgThread, d), StrL("SaveSelImg"));
+    if (!thread) {
+        // A failed worker start must not silently lose the requested image.
+        SaveSelImgThread(d);
+        return;
+    }
+    SafeCloseThreadHandle(&thread);
+}
+
+// Quitting right after Save must not cut the image short. The limit is for a
+// destination that stopped responding.
+bool WaitForSaveSelImg() {
+    constexpr int kMaxWaitMs = 30 * 1000;
+    TimeStamp start = TimeGet();
+    while (AtomicIntGet(&gSaveSelImgRunning) > 0) {
+        if (TimeSinceInMs(start) > kMaxWaitMs) {
+            log(StrL("WaitForSaveSelImg: timed out\n"));
+            return false;
+        }
+        SleepInMs(10);
+    }
+    return true;
 }
 
 // the tools keep getopt state in globals: one runs at a time
