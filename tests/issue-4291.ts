@@ -1,5 +1,5 @@
 // Installer glitches from issue #4291:
-//  - toggling "Install for all users" keeps a typed install directory
+//  - toggling "Install for all users" keeps the typed directory, trimming only surrounding whitespace
 //  - a running SumatraPDF is asked to quit, so it saves its session, instead
 //    of being terminated. That is the installer's KillProcWithId, reached
 //    here through the TestQuitProcess control command of a second instance.
@@ -7,7 +7,7 @@
 // Run: bun tests/issue-4291.ts [--no-build]
 // Needs the regular (non-static) exe: SumatraPDF-static embeds no installer payload.
 
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { IS_MAC } from "./host.ts";
 import { ControlClient } from "./control.ts";
@@ -114,8 +114,8 @@ async function ngToggleAllUsers(frame: number): Promise<string> {
   return dirOf() ?? "";
 }
 
-async function installerKeepsTypedDir(installDir: string): Promise<void> {
-  const proc = Bun.spawn([EXE, "-for-testing", "-lang", "en", "-install", "-d", installDir], {
+async function installerKeepsTypedDir(typed: string, installDir: string): Promise<void> {
+  const proc = Bun.spawn([EXE, "-for-testing", "-lang", "en", "-install", "-d", typed], {
     stdout: "ignore",
     stderr: "ignore",
   });
@@ -127,7 +127,7 @@ async function installerKeepsTypedDir(installDir: string): Promise<void> {
     await sleep(500);
     const after = USE_NG ? await ngToggleAllUsers(frame) : await origToggleAllUsers(frame);
     if (!samePath(after, installDir)) {
-      throw new Error(`issue-4291: 'Install for all users' replaced '${installDir}' with '${after}'`);
+      throw new Error(`issue-4291: 'Install for all users' replaced '${typed}' with '${after}', not '${installDir}'`);
     }
     postMessage(frame, WM_CLOSE, 0, 0);
   } finally {
@@ -226,16 +226,19 @@ export async function testit(): Promise<void> {
   const appData = tmpPath("issue-4291-appdata");
   rmSync(appData, { recursive: true, force: true });
   mkdirSync(appData, { recursive: true });
+  writeFileSync(join(appData, "SumatraPDF-settings.txt"), "CheckForUpdates = false\nOfflineMode = true\n");
   await quitKeepsSession(appData);
 
   if (/static/i.test(basename(EXE))) {
     console.log("issue-4291: skip the installer part, static exe has no installer payload");
     return;
   }
-  const installDir = tmpPath("issue-4291-install");
+  const installDir = tmpPath("issue-4291 install with spaces");
   rmSync(installDir, { recursive: true, force: true });
   mkdirSync(installDir, { recursive: true });
-  await installerKeepsTypedDir(installDir);
+  await installerKeepsTypedDir(installDir, installDir);
+  await installerKeepsTypedDir(` ${installDir} `, installDir);
+  console.log("PASS: installation scope preserves directory and internal spaces, trims surrounding spaces");
 }
 
 if (import.meta.main) {

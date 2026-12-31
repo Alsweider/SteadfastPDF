@@ -8517,12 +8517,7 @@ constexpr i64 kMaxStartingProcessAgeMs = 10 * 1000;
 
 static HWND FindExistingSumatraProcessHwnd(HANDLE* hMutex, bool* openInNewWindow) {
     *openInNewWindow = false;
-    // create a unique identifier for this executable and appdata combination
-    // (allows independent side-by-side installations)
-    TempStr combinedPath = str::JoinTemp(GetSelfExePathTemp(), StrL("|"), GetAppDataDirTemp());
-    str::ToLowerInPlace(combinedPath);
-    u32 hash = MurmurHash2(combinedPath);
-    TempStr mapId = fmt("SteadfastPDF-%08x", hash);
+    TempStr mapId = InstanceMappingNameTemp(IsProcessRunningElevated());
 
     // ~6s, see the retry below
     int retriesLeft = 60;
@@ -8604,7 +8599,7 @@ Retry:
 static bool ForwardToExistingInstance(Flags& flags, HANDLE* hMutex) {
     bool openInNewWindow = false;
     HWND existingInstanceHwnd = FindExistingSumatraProcessHwnd(hMutex, &openInNewWindow);
-    gOtherInstanceRunning = existingInstanceHwnd != nullptr;
+    gOtherInstanceRunning = existingInstanceHwnd || IsInstanceRunningAtOtherElevation();
 
     // Explorer's Space preview goes to the running instance, ReuseInstance or not
     if (flags.quickLook && existingInstanceHwnd && !gForTesting) {

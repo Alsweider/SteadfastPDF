@@ -166,11 +166,12 @@ static Str InstallDirFromUiTemp() {
     if (!gWnd || !gWnd->editInstallationDir) {
         return gCliNew.installDir;
     }
-    Str s = FromGpui(gp::InputValue(gWnd->editInstallationDir));
+    TempStr s = str::DupTemp(FromGpui(gp::InputValue(gWnd->editInstallationDir)));
+    str::TrimWSInPlace(s, str::TrimOpt::Both);
     if (len(s) == 0) {
         return gCliNew.installDir;
     }
-    return str::DupTemp(s);
+    return s;
 }
 
 static void StartInstallation(InstallerWnd* wnd) {
