@@ -300,6 +300,7 @@ struct PdfToolJob {
 PdfToolJob* NewPdfToolJob(PdfToolMain toolMain, Str logName, Str destPath, Str failMsg, Str failTitle);
 void SetPdfToolJobArgs(PdfToolJob* job, char** argv, int argc, Str tmpPath);
 void StartPdfToolJob(PdfToolJob* job);
+bool WaitForPdfToolJobsAtExit();
 void FreePdfToolJob(PdfToolJob* job);
 int RunPdfToolJobNow(PdfToolJob* job);
 PdfToolJob* NewStampJob(EngineBase* engine, bool watermark, Str text, const Vec<int>& pages, int posIdx, Str destPath);

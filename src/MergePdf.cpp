@@ -412,6 +412,7 @@ static void RenderBatchAsync(MergeRenderBatch* batch) {
     }
     uitask::Post(MkFunc0<MergeSources>(FinishRenderBatch, sources));
     delete batch;
+    AtomicIntDec(&gDangerousThreadCount);
 }
 
 //--- MergeGrid
@@ -1398,7 +1399,17 @@ void MergeGrid::StartRendering() {
     batch->thumbDx = thumbDx;
     batch->thumbDy = thumbDy;
     sources->job.Start();
-    RunAsync(MkFunc0<MergeRenderBatch>(RenderBatchAsync, batch), StrL("MergePdfThumbnails"));
+    AtomicIntInc(&gDangerousThreadCount);
+    ThreadHandle thread = StartThread(MkFunc0<MergeRenderBatch>(RenderBatchAsync, batch), StrL("MergePdfThumbnails"));
+    if (thread) {
+        SafeCloseThreadHandle(&thread);
+        return;
+    }
+    delete batch;
+    if (sources->job.Finish()) {
+        DeleteMergeSources(sources);
+    }
+    AtomicIntDec(&gDangerousThreadCount);
 }
 
 //--- dropping PDF files on the grid
@@ -2553,6 +2564,18 @@ TempStr MergePdfResultTemp(Str action, Str arg, int n, int* exitCodeOut) {
     } else if (str::Eq(action, StrL("paste"))) {
         selectItems();
         w->Paste();
+    } else if (str::Eq(action, StrL("startsaveas-close"))) {
+        if (w->job || len(arg) == 0) {
+            return finish(1, str::DupTemp(StrL("ERR cannot start save")));
+        }
+        w->StartSave(arg, MergeSavePages::Included);
+        if (!w->job) {
+            return finish(1, str::DupTemp(StrL("ERR save did not start")));
+        }
+        // Exercise the real asynchronous Save As and detach its dialog before
+        // the UI can consume the completion. The test then requests normal exit.
+        w->Close();
+        return finish(0, str::DupTemp(StrL("OK started")));
     } else if (str::Eq(action, StrL("save")) || str::Eq(action, StrL("saveas"))) {
         Str path = str::Eq(action, StrL("save")) ? Str(w->docPath) : arg;
         bool ok = w->SaveTo(path, MergeSavePages::Included);

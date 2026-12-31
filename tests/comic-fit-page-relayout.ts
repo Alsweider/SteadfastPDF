@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 import { join } from "node:path";
 import { cmdId, runStandalone, tmpPath, pngChunk, makeStoredZip } from "./util.ts";
-import { launchControlled, sendCommandSync, killAndWait } from "./win-automation.ts";
+import { launchControlled, sendCommandSync, killAndWait, waitForExit } from "./win-automation.ts";
 import { ControlCommand } from "./control.ts";
 
 function makePng(w: number, h: number): Buffer {
@@ -63,6 +63,10 @@ export async function testit(): Promise<void> {
     const page = /OK page=(\d+)/.exec(String(pageRes[1] ?? ""));
     if (!page || page[1] !== "3") {
       throw new Error(`comic-fit-page-relayout: expected page 3, got ${String(pageRes[1] ?? "").trim()}`);
+    }
+    await client.quit();
+    if (!(await waitForExit(proc, 15000)) || proc.exitCode !== 0) {
+      throw new Error("comic-fit-page-relayout: reader did not exit normally");
     }
   } finally {
     client.close();

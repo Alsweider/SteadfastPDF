@@ -1469,6 +1469,7 @@ static void RenderMergeThumbs(MergeThumbWorker* worker) {
     }
     uitask::Post(MkFunc0<MergeThumbCache>(FinishMergeThumbWorker, worker->cache));
     delete worker;
+    AtomicIntDec(&gDangerousThreadCount);
 }
 
 static void StartMergeThumbs() {
@@ -1499,7 +1500,20 @@ static void StartMergeThumbs() {
         return;
     }
     cache->job.Start();
-    RunAsync(MkFunc0<MergeThumbWorker>(RenderMergeThumbs, worker), StrL("MergeThumbnailRender"));
+    AtomicIntInc(&gDangerousThreadCount);
+    ThreadHandle thread = StartThread(MkFunc0<MergeThumbWorker>(RenderMergeThumbs, worker), StrL("MergeThumbnailRender"));
+    if (thread) {
+        SafeCloseThreadHandle(&thread);
+        return;
+    }
+    for (EngineBase* engine : worker->engines) {
+        engine->Release();
+    }
+    delete worker;
+    if (cache->job.Finish()) {
+        DeleteMergeThumbs(cache);
+    }
+    AtomicIntDec(&gDangerousThreadCount);
 }
 
 static gp::ImageLoadState MergeThumbLoad(gp::PaintApp* pa, void* user, gp::RenderImage** imageOut) {
@@ -2401,6 +2415,16 @@ TempStr MergePdfResultTemp(Str action, Str arg, int n, int* exitCodeOut) {
     } else if (str::Eq(action, StrL("paste"))) {
         selectItems();
         MergePaste();
+    } else if (str::Eq(action, StrL("startsaveas-close"))) {
+        if (gTool.job || len(arg) == 0) {
+            return finish(1, str::DupTemp(StrL("ERR cannot start save")));
+        }
+        StartMergeSave(arg, MergeSavePages::Included);
+        if (!gTool.job) {
+            return finish(1, str::DupTemp(StrL("ERR save did not start")));
+        }
+        ClosePdfToolDialog();
+        return finish(0, str::DupTemp(StrL("OK started")));
     } else if (str::Eq(action, StrL("save")) || str::Eq(action, StrL("saveas"))) {
         TempStr path = str::DupTemp(str::Eq(action, StrL("save")) ? gTool.srcPath : arg);
         bool ok = MergeSaveTo(path, MergeSavePages::Included);
