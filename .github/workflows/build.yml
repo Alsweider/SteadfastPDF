@@ -99,6 +99,16 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
         run: bun tests/ad-hoc-issue-report.ts --ci
+      - name: Verify installer directory and elevation-specific window reuse
+        timeout-minutes: 4
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/win/rel/SumatraPDF.exe
+        run: |
+          bun tests/issue-4291.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6819.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Verify navigation, find shortcuts, favorites, annotation fonts and print alignment
         shell: pwsh
         env:
@@ -410,12 +420,22 @@ jobs:
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
         run: bun tests/ad-hoc-issue-report.ts --ci
+      - name: Verify installer directory and elevation-specific window reuse
+        timeout-minutes: 4
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
+        run: |
+          if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
+          bun tests/issue-4291.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6819.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Verify navigation, find shortcuts, favorites, annotation fonts and print alignment
         shell: pwsh
         env:
           SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
         run: |
-          if (!(Get-Command tsc -ErrorAction SilentlyContinue)) { npm install -g typescript; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
           bun tests/next-file-at-end.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-4662.ts --no-build

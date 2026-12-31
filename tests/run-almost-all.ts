@@ -154,6 +154,7 @@ import { testit as convertEpubToPdf } from "./convert-epub-to-pdf.ts";
 import { testit as rtf } from "./rtf.ts";
 import { testit as installerDesktopShortcut } from "./installer-desktop-shortcut.ts";
 import { testit as issue4291 } from "./issue-4291.ts";
+import { testit as issue6819 } from "./issue-6819.ts";
 import { testit as issue6271 } from "./issue-6271.ts";
 import { testit as issue3755 } from "./issue-3755.ts";
 import { testit as precisionTouchpadScroll } from "./precision-touchpad-scroll.ts";
@@ -997,6 +998,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6271", issue6271],
   ["form-js-no-stderr", formJsNoStderr],
   ["issue-4291", issue4291],
+  ["issue-6819", issue6819],
   ["issue-6279", issue6279],
   ["issue-2423", issue2423],
   ["uia-document-text", uiaDocumentText],

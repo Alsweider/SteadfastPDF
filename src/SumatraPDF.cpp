@@ -15966,12 +15966,7 @@ constexpr i64 kMaxStartingProcessAgeMs = 10 * 1000;
 
 static HWND FindExistingSumatraProcessHwnd(HANDLE* hMutex, bool* openInNewWindow) {
     *openInNewWindow = false;
-    // create a unique identifier for this executable and appdata combination
-    // (allows independent side-by-side installations)
-    TempStr combinedPath = str::JoinTemp(GetSelfExePathTemp(), StrL("|"), GetAppDataDirTemp());
-    str::ToLowerInPlace(combinedPath);
-    u32 hash = MurmurHash2(combinedPath);
-    TempStr mapId = fmt("SteadfastPDF-%08x", hash);
+    TempStr mapId = InstanceMappingNameTemp(IsProcessRunningElevated());
 
     // ~6s, see the retry below
     int retriesLeft = 60;
@@ -18406,7 +18401,7 @@ ContinueOpenWindow:
 
     restoreSession = SettingsRestoreSession() && (len(*gInitialSessionData) > 0) && !NeedsWindowEmbeddingHacks() &&
                      !flags.quickLook && !flags.configureRestrictedUse;
-    if (existingInstanceHwnd != nullptr) {
+    if (existingInstanceHwnd || (restoreSession && IsInstanceRunningAtOtherElevation())) {
         // the session belongs to the running instance; restoring it would duplicate its documents (#6350)
         restoreSession = false;
         logf("not restoring a session because the same exe is already running\n");
