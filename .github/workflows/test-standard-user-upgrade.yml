@@ -1,0 +1,36 @@
+name: Windows standard-user updater validation
+on:
+  push:
+    branches:
+      - test/windows-standard-user-self-update
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  standard-user:
+    name: ${{ matrix.edition }}
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [Classic, NG]
+    env:
+      STEADFASTPDF_VERSION: 0.2.1
+      EDITION: ${{ matrix.edition }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - name: Build exact stable test candidate
+        shell: pwsh
+        run: |
+          if ($env:EDITION -eq "Classic") { bun cmd/build.ts -rel }
+          else { bun cmd/ng-build.ts -rel SumatraPDF }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Exercise verified updater as a real local standard user
+        shell: pwsh
+        run: |
+          $path = if ($env:EDITION -eq "Classic") { "./out/rel64/SteadfastPDF.exe" } else { "./out/win/rel/SteadfastPDF.exe" }
+          ./tests/windows-upgrade-standard-user-wrapper.ps1 -Edition $env:EDITION -Candidate $path
