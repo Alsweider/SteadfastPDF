@@ -4374,6 +4374,9 @@ void SetThumbnailFromImage(Str filePath, Str imageData) {
 // thumbnail threads read gSettings and file history, so a settings reload
 // waits for them like for load threads; only touched on the UI thread
 static int gThumbnailThreadsActive = 0;
+// Unlike the UI completion count, this reaches zero before global teardown.
+static AtomicInt gThumbnailWorkersRunning = 0;
+static AtomicBool gThumbnailBatchStopped = false;
 
 bool AreThumbnailThreadsActive() {
     return gThumbnailThreadsActive > 0;
@@ -4381,6 +4384,23 @@ bool AreThumbnailThreadsActive() {
 
 static void ThumbnailThreadStarted() {
     gThumbnailThreadsActive++;
+    AtomicIntInc(&gThumbnailWorkersRunning);
+}
+
+static void ThumbnailWorkerFinished() {
+    AtomicIntDec(&gThumbnailWorkersRunning);
+}
+
+bool WaitForThumbnailWorkersAtExit() {
+    TimeStamp start = TimeGet();
+    while (AtomicIntGet(&gThumbnailWorkersRunning) > 0) {
+        if (TimeSinceInMs(start) > 10000) {
+            log(StrL("thumbnail workers did not finish before shutdown\n"));
+            return false;
+        }
+        SleepInMs(10);
+    }
+    return true;
 }
 
 static void ThumbnailThreadFinished() {
@@ -4402,6 +4422,7 @@ static void CreateThumbnailFromFileThread(CreateThumbnailFromFileData* d) {
     d->bmp = RenderFileThumbnail(d);
     auto fn = MkFunc0<CreateThumbnailFromFileData>(CreateThumbnailFromFileDone, d);
     uitask::Post(fn, "SetThumbnailFromFile");
+    ThumbnailWorkerFinished();
 }
 
 // create a thumbnail by loading the file with a temporary engine
@@ -4413,9 +4434,19 @@ static void CreateThumbnailFromFileAsync(FileState* ds, EngineBase* engine, int 
     d->pageNo = pageNo;
     d->typeGen = gThumbnailTypeGen;
     d->fileEBookUI = CopyFileEBookUI(ds->eBookUI);
+    if (AtomicBoolGet(&gThumbnailBatchStopped)) {
+        delete d;
+        return;
+    }
     auto fn = MkFunc0<CreateThumbnailFromFileData>(CreateThumbnailFromFileThread, d);
     ThumbnailThreadStarted();
-    RunAsync(fn, StrL("CreateThumbnailFromFile"));
+    ThreadHandle thread = StartThread(fn, StrL("CreateThumbnailFromFile"));
+    if (!thread) {
+        ThumbnailWorkerFinished();
+        CreateThumbnailFromFileDone(d);
+        return;
+    }
+    SafeCloseThreadHandle(&thread);
 }
 
 static CreateThumbnailFromFileData* NewThumbnailData(FileState* fs) {
@@ -4443,7 +4474,13 @@ struct RegenerateThumbnailsData {
 static AtomicInt gThumbnailBatchGen = 0;
 
 static bool IsThumbnailBatchStale(int gen) {
-    return gen != 0 && gen != AtomicIntGet(&gThumbnailBatchGen);
+    return AtomicBoolGet(&gThumbnailBatchStopped) || (gen != 0 && gen != AtomicIntGet(&gThumbnailBatchGen));
+}
+
+// Only call once exit is certain; a cancelled close must leave thumbnail work enabled.
+void StopThumbnailBatch() {
+    AtomicBoolSet(&gThumbnailBatchStopped, true);
+    AtomicIntInc(&gThumbnailBatchGen);
 }
 
 // The history entries, in the order the home page shows them. Only copies: the
@@ -4504,7 +4541,7 @@ static void DropCachedThumbnailFiles(RegenerateThumbnailsData* data) {
     }
     Vec<CreateThumbnailFromFileData*> missing;
     for (CreateThumbnailFromFileData* d : data->files) {
-        if (HasCachedThumbnail(d->filePath)) {
+        if (IsThumbnailBatchStale(data->gen) || HasCachedThumbnail(d->filePath)) {
             delete d;
         } else {
             VecAppend(missing, d);
@@ -4577,17 +4614,35 @@ static void RegenerateThumbnailsThread(RegenerateThumbnailsData* data) {
     uitask::Post(MkFunc0Void(RegenerateThumbnailsDone), "ThumbnailProgressDone");
     delete data;
     DestroyTempArena();
+    ThumbnailWorkerFinished();
 }
 
 // a batch started here supersedes the one still running
 static void StartRegenerateThumbnails(RegenerateThumbnailsData* data) {
+    if (AtomicBoolGet(&gThumbnailBatchStopped)) {
+        for (auto* d : data->files) {
+            delete d;
+        }
+        delete data;
+        return;
+    }
     data->gen = AtomicIntInc(&gThumbnailBatchGen);
     for (CreateThumbnailFromFileData* d : data->files) {
         d->batchGen = data->gen;
     }
     auto fn = MkFunc0<RegenerateThumbnailsData>(RegenerateThumbnailsThread, data);
     ThumbnailThreadStarted();
-    RunAsync(fn, StrL("RegenerateThumbnails"));
+    ThreadHandle thread = StartThread(fn, StrL("RegenerateThumbnails"));
+    if (!thread) {
+        for (auto* d : data->files) {
+            delete d;
+        }
+        delete data;
+        ThumbnailWorkerFinished();
+        ThumbnailThreadFinished();
+        return;
+    }
+    SafeCloseThreadHandle(&thread);
 }
 
 // the cached thumbnails were made for the other ThumbnailsType: drop them and

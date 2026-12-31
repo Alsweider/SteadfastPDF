@@ -213,6 +213,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annotation-recovery.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/quit-during-thumbnail-batch.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-revision-cloud.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-color-dropdown.ts -ng --no-build
@@ -525,6 +527,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annotation-recovery.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/quit-during-thumbnail-batch.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-revision-cloud.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-color-dropdown.ts --no-build
@@ -545,6 +549,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6133.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify selection image is fully saved on normal exit
+        timeout-minutes: 3
+        env:
+          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/rel64/SumatraPDF.exe
+        run: bun tests/quit-during-save-selection-image.ts --no-build
       - name: Check offline handbook and Classic help window
         shell: pwsh
         env:
