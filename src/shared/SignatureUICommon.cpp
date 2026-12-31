@@ -243,6 +243,7 @@ static void SigStatusThread(SigStatusJob* job) {
     }
     job->res = EngineMupdfCheckSignatures(job->engine, &trusted);
     uitask::Post(MkFunc0<SigStatusJob>(OnSigStatusDone, job), "SigStatusDone");
+    AtomicIntDec(&gDangerousThreadCount);
 }
 #endif
 
@@ -250,7 +251,7 @@ static void SigStatusThread(SigStatusJob* job) {
 // marks. On a thread: hash the file and use only already available trust data.
 void CheckTabSignatures(WindowTab* tab) {
 #if OS_WIN
-    if (gPluginMode || !tab || !tab->AsFixed()) {
+    if (gAppQuitting || gPluginMode || !tab || !tab->AsFixed()) {
         return;
     }
     EngineBase* engine = tab->AsFixed()->GetEngine();
@@ -273,7 +274,20 @@ void CheckTabSignatures(WindowTab* tab) {
         }
     }
     engine->AddRef();
-    RunAsync(MkFunc0<SigStatusJob>(SigStatusThread, job), StrL("SigStatus"));
+    AtomicIntInc(&gDangerousThreadCount);
+    ThreadHandle thread = StartThread(MkFunc0<SigStatusJob>(SigStatusThread, job), StrL("SigStatus"));
+    if (thread) {
+        SafeCloseThreadHandle(&thread);
+        return;
+    }
+    AtomicIntDec(&gDangerousThreadCount);
+    engine->Release();
+    delete job;
+    delete tab->signatures;
+    tab->signatures = nullptr;
+    if (IsCurrentTab(tab->win, tab)) {
+        OnTabSignaturesChecked(tab->win);
+    }
 #else
     (void)tab;
 #endif

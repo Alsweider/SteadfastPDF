@@ -283,7 +283,7 @@ static bool HttpGetBounded(Str url, str::Builder& out, AtomicBool* cancel) {
         return false;
     }
     bool ok = HttpGetToFile(url, tmpPath, Func1<HttpProgress*>(), kMaxXmlBytes, cancel);
-    if (ok) {
+    if (ok && !IsCanceled(cancel) && HasPermission(Perm::InternetAccess) && HasPermission(Perm::DiskAccess)) {
         Str d = file::ReadFile(tmpPath);
         ok = len(d) > 0;
         if (ok) {
@@ -291,6 +291,8 @@ static bool HttpGetBounded(Str url, str::Builder& out, AtomicBool* cancel) {
             out.Append(d);
         }
         str::Free(d);
+    } else {
+        ok = false;
     }
     file::Delete(tmpPath);
     return ok;
@@ -523,6 +525,9 @@ bool EutlUpdate(Str* errOut, AtomicBool* cancel) {
     defer {
         gUpdateMu.Unlock();
     };
+    if (IsCanceled(cancel)) {
+        return FailUpdate(errOut, StrL("canceled"));
+    }
     if (AtomicIntGet(&gUpdateGen) != gen) {
         return true;
     }
@@ -532,6 +537,15 @@ bool EutlUpdate(Str* errOut, AtomicBool* cancel) {
     }
     SetProgress(0, 0);
     return ok;
+}
+
+// Publish only an entire selected batch. In particular a canceled last download
+// must not replace the previous cache with a partial list.
+static bool PublishEutlCache(Str path, Str data, int fetched, int expected, int nCerts, AtomicBool* cancel) {
+    if (IsCanceled(cancel) || expected <= 0 || fetched != expected || nCerts <= 0 || len(path) == 0) {
+        return false;
+    }
+    return dir::CreateForFile(path) && !IsCanceled(cancel) && file::WriteFileAtomic(path, data);
 }
 
 // TLS is what vouches for these downloads: we don't verify the lists' own XML
@@ -578,13 +592,17 @@ static bool EutlUpdateLocked(Str* errOut, AtomicBool* cancel) {
         VecAppend(lists, tsl);
         if (!HttpGetBounded(url, *tsl, cancel)) {
             logf("EutlUpdate: failed to download TSL '%s'\n", url);
-            continue;
+            return fail(IsCanceled(cancel) ? StrL("canceled") :
+                                            StrL("Could not download a national trusted list. The previous cache was not changed."));
         }
         EutlParseTsl(ToStr(*tsl), periods, nullptr);
         fetched++;
     }
+    if (IsCanceled(cancel)) {
+        return fail(StrL("canceled"));
+    }
     SetProgress(len(urls), len(urls));
-    if (len(periods) == 0) {
+    if (len(urls) == 0 || len(periods) == 0) {
         return fail(StrL("the EU lists contained no qualified services"));
     }
 
@@ -596,6 +614,9 @@ static bool EutlUpdateLocked(Str* errOut, AtomicBool* cancel) {
     cache.Append(fmt("# sumatrapdf eutl 2 %s\n", Str(date)));
     int nCerts = 0;
     for (const EutlParsedPeriod& p : periods) {
+        if (IsCanceled(cancel)) {
+            return fail(StrL("canceled"));
+        }
         Str der = DecodeBase64Owned(p.certB64);
         if (len(der) == 0) {
             continue;
@@ -621,8 +642,9 @@ static bool EutlUpdateLocked(Str* errOut, AtomicBool* cancel) {
         }
     }
     TempStr cachePath = EutlCachePathTemp();
-    if (len(cachePath) == 0 || !dir::CreateForFile(cachePath) || !file::WriteFile(cachePath, ToStr(cache))) {
-        return fail(StrL("could not write the EUTL cache"));
+    if (!HasPermission(Perm::InternetAccess) || !HasPermission(Perm::DiskAccess) ||
+        !PublishEutlCache(cachePath, ToStr(cache), fetched, len(urls), nCerts, cancel)) {
+        return fail(IsCanceled(cancel) ? StrL("canceled") : StrL("could not write the complete EUTL cache"));
     }
     logf("EutlUpdate: %d certificates from %d national lists\n", nCerts, fetched);
     return true;
@@ -650,8 +672,26 @@ bool Eutl_UnitTestListedCache() {
     ok = ok && IsListedInFile(path, StrL("cc33")) && !IsListedInFile(path, StrL("aa11"));
     ok = ok && gListedCache.nLoads == loads + 2;
 
+    // A canceled final fetch, a failed selected list, and an empty batch
+    // must all preserve the exact previous bytes; a complete batch can replace it.
+    Str previous = StrL("# sumatrapdf eutl 2 2026-01-08\nC cc33 Zm9v\n");
+    Str replacement = StrL("# sumatrapdf eutl 2 2026-01-09\nC dd44 YmFy\nS dd44 CA 0 0 1 0\n");
+    auto equalsCache = [path](Str expected) {
+        Str actual = file::ReadFile(path);
+        bool same = str::Eq(actual, expected);
+        str::Free(actual);
+        return same;
+    };
+    AtomicBool canceled = true;
+    ok = ok && !PublishEutlCache(path, replacement, 2, 2, 1, &canceled) && equalsCache(previous);
+    AtomicBoolSet(&canceled, false);
+    ok = ok && !PublishEutlCache(path, replacement, 1, 2, 1, &canceled) && equalsCache(previous);
+    ok = ok && !PublishEutlCache(path, replacement, 0, 0, 1, &canceled) && equalsCache(previous);
+    ok = ok && !PublishEutlCache(path, replacement, 2, 2, 0, &canceled) && equalsCache(previous);
+    ok = ok && PublishEutlCache(path, replacement, 2, 2, 1, &canceled) && equalsCache(replacement);
+    ok = ok && IsListedInFile(path, StrL("dd44")) && !IsListedInFile(path, StrL("cc33"));
     file::Delete(path);
-    ok = ok && !IsListedInFile(path, StrL("cc33"));
+    ok = ok && !IsListedInFile(path, StrL("dd44"));
     return ok;
 }
 #endif

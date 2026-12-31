@@ -844,10 +844,25 @@ void EutlUpdateCancel(EutlUpdateJob* job) {
     }
 }
 
-void EutlUpdateThread(EutlUpdateJob* job) {
+// The UI thread owns this registry until each completion is delivered.
+// This includes jobs whose original properties dialog has already closed.
+static Vec<EutlUpdateJob*> gEutlJobs;
+static bool gEutlJobsStopped = false;
+
+void StopEutlJobs() {
+    gEutlJobsStopped = true;
+    for (auto* job : gEutlJobs) {
+        EutlUpdateCancel(job);
+    }
+}
+
+void ForgetEutlJob(EutlUpdateJob* job) {
+    VecRemove(gEutlJobs, job);
+}
+
+static void EutlUpdateThread(EutlUpdateJob* job) {
     Str err;
     if (job->update) {
-        EutlSetOnProgress(PostEutlProgress);
         job->ok = EutlUpdate(&err, &job->cancel);
     }
     if (job->engine) {
@@ -862,6 +877,31 @@ void EutlUpdateThread(EutlUpdateJob* job) {
     str::Free(err);
     auto fn = MkFunc0<EutlUpdateJob>(OnEutlUpdateDone, job);
     uitask::Post(fn, "EutlUpdateDone");
+    AtomicIntDec(&gDangerousThreadCount);
+}
+
+void StartEutlUpdateJob(EutlUpdateJob* job) {
+    if (gEutlJobsStopped || gAppQuitting) {
+        EutlUpdateCancel(job);
+        uitask::Post(MkFunc0<EutlUpdateJob>(OnEutlUpdateDone, job), "EutlUpdateDone");
+        return;
+    }
+    // Set the shared progress callback before launching the first worker.
+    static bool progressSet = false;
+    if (!progressSet) {
+        EutlSetOnProgress(PostEutlProgress);
+        progressSet = true;
+    }
+    VecAppend(gEutlJobs, job);
+    AtomicIntInc(&gDangerousThreadCount);
+    ThreadHandle thread = StartThread(MkFunc0<EutlUpdateJob>(EutlUpdateThread, job), StrL("EutlUpdate"));
+    if (thread) {
+        SafeCloseThreadHandle(&thread);
+        return;
+    }
+    AtomicIntDec(&gDangerousThreadCount);
+    job->msg = str::Dup(StrL("Could not start the certificate update"));
+    uitask::Post(MkFunc0<EutlUpdateJob>(OnEutlUpdateDone, job), "EutlUpdateDone");
 }
 #endif
 

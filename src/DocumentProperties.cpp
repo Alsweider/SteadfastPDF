@@ -293,7 +293,8 @@ void OnEutlUpdateProgress() {
 }
 
 void OnEutlUpdateDone(EutlUpdateJob* job) {
-    if (job->refreshed) {
+    ForgetEutlJob(job);
+    if (job->refreshed && !EutlUpdateIsCanceled(job) && !gAppQuitting) {
         RefreshSignatureStatuses(job->engine);
         for (PropertiesWnd* w : gPropertiesWindows) {
             if (w->certs && (!job->engine || w->signatureEngine == job->engine)) {
@@ -308,8 +309,9 @@ void OnEutlUpdateDone(EutlUpdateJob* job) {
         }
     }
     // canceled: the user knows, and the list stays as it was
-    if (job->update && !EutlUpdateIsCanceled(job) && job->hwnd && IsWindow(job->hwnd)) {
-        MessageBoxW(job->hwnd, CWStrTemp(job->msg), L"EU Trusted List",
+    if ((job->update || job->msg) && !EutlUpdateIsCanceled(job) && job->hwnd && IsWindow(job->hwnd)) {
+        const WCHAR* title = job->update ? L"EU Trusted List" : CWStrTemp(Tr("Check Certificate Status Online..."));
+        MessageBoxW(job->hwnd, CWStrTemp(job->msg), title,
                     MB_OK | (job->ok ? MB_ICONINFORMATION : MB_ICONWARNING));
     }
     if (job->engine) {
@@ -327,8 +329,7 @@ void PropertiesWnd::UpdateEutl(VirtMouseEvent*) {
     job->hwnd = hwnd;
     eutlJob = job;
     SyncEutlButton();
-    auto fn = MkFunc0<EutlUpdateJob>(EutlUpdateThread, job);
-    RunAsync(fn, StrL("EutlUpdate"));
+    StartEutlUpdateJob(job);
 }
 
 void PropertiesWnd::CheckCertStatus(VirtMouseEvent*) {
@@ -350,7 +351,7 @@ void PropertiesWnd::CheckCertStatus(VirtMouseEvent*) {
     job->engine = engine;
     eutlJob = job;
     SyncEutlButton();
-    RunAsync(MkFunc0<EutlUpdateJob>(EutlUpdateThread, job), StrL("SigOnlineCheck"));
+    StartEutlUpdateJob(job);
 }
 
 // the job finishes on its own: OnEutlUpdateDone() puts the button back

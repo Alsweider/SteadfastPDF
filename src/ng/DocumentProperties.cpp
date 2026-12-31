@@ -295,7 +295,8 @@ void OnEutlUpdateProgress() {
 }
 
 void OnEutlUpdateDone(EutlUpdateJob* job) {
-    if (job->refreshed) {
+    ForgetEutlJob(job);
+    if (job->refreshed && !EutlUpdateIsCanceled(job) && !gAppQuitting) {
         RefreshSignatureStatuses(job->engine);
         if (gProps.visible && IsMainWindowValid(gProps.win) && gProps.win->AsFixed() &&
             gProps.win->AsFixed()->GetEngine() == gProps.signatureEngine &&
@@ -320,7 +321,7 @@ void OnEutlUpdateDone(EutlUpdateJob* job) {
         gProps.eutlJob = nullptr;
     }
     if (IsMainWindowValidAndNotClosing(job->win)) {
-        if (job->update && !EutlUpdateIsCanceled(job)) {
+        if ((job->update || job->msg) && !EutlUpdateIsCanceled(job)) {
             if (job->ok) {
                 ShowTemporaryNotification(job->win, job->msg, kNotif5SecsTimeOut);
             } else {
@@ -343,7 +344,7 @@ static void StartEutlUpdate() {
     auto* job = new EutlUpdateJob;
     job->win = gProps.win;
     gProps.eutlJob = job;
-    RunAsync(MkFunc0<EutlUpdateJob>(EutlUpdateThread, job), StrL("EutlUpdate"));
+    StartEutlUpdateJob(job);
 }
 
 // the job finishes on its own: OnEutlUpdateDone() puts the button back
@@ -373,7 +374,7 @@ static void StartCertificateStatusCheck(HWND parent) {
     job->update = false;
     job->engine = engine;
     gProps.eutlJob = job;
-    RunAsync(MkFunc0<EutlUpdateJob>(EutlUpdateThread, job), StrL("SigOnlineCheck"));
+    StartEutlUpdateJob(job);
     AppShellInvalidate(gProps.win);
 }
 

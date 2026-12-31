@@ -29,6 +29,9 @@
 #include "AppSettings.h"
 #include "base/Crypto.h"
 #include "DocProperties.h"
+#if OS_WIN
+#include "EutlTrust.h"
+#endif
 #include "DisplayMode.h"
 #include "DocController.h"
 #include "EngineBase.h"
@@ -4783,6 +4786,9 @@ void CloseWindow(MainWindow* win, bool quitIfLast) {
     bool lastWindow = len(gWindows) == 1;
     if (lastWindow && quitIfLast) {
         gAppQuitting = true;
+#if OS_WIN
+        StopEutlJobs();
+#endif
         StopThumbnailBatch();
     }
     if (!gDontSaveSettings && lastWindow) {
@@ -4892,6 +4898,9 @@ static void FinishExit(PendingExit* p, bool allowUnsavedSettings) {
     }
     gDontSaveSettings = true;
     gAppQuitting = true;
+#if OS_WIN
+    StopEutlJobs();
+#endif
     StopThumbnailBatch();
 
     Vec<MainWindow*> toClose = gWindows;
@@ -9319,6 +9328,9 @@ int GpuiMain(int argc, char** argv) {
 #endif
     StopUiHangDetector();
     StopOcrDiscovery();
+#if OS_WIN
+    StopEutlJobs();
+#endif
     StopThumbnailBatch();
     SavePerfLog();
     UnregisterSettingsForFileChanges();

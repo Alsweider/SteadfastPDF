@@ -24,6 +24,10 @@ bool EutlCertIsListed(const u8* der, int derLen);
 TempStr EutlCacheInfoTemp();
 // cancel: set from another thread to stop it, leaving the cache as it was
 bool EutlUpdate(Str* errOut, AtomicBool* cancel = nullptr);
+#if OS_WIN
+// UI thread: cancel all pending explicit certificate jobs and prevent new ones.
+void StopEutlJobs();
+#endif
 // called on the updating thread as each national list is fetched
 void EutlSetOnProgress(void (*fn)());
 // the running update's national lists: total is 0 before it knows, or when none runs
