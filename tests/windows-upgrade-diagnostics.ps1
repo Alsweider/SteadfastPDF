@@ -180,6 +180,21 @@ Answer-Dialog $wrong "OK" "Wrong target" "No matching older SteadfastPDF install
 Assert-Exit $wrong 1
 if (@(Get-ChildItem -LiteralPath $wrongDir -Force).Count -ne 0) { throw "Unregistered folder was modified." }
 
+# A caller of the reader's verified update mode must present the digest of
+# this exact updater. The normal manual upgrade above remains independent.
+if ($Edition -eq "Classic") {
+    $badDigest = "sha256:" + ("0" * 64)
+    $badCandidate = Join-Path $root "unverified-reader-updater.exe"
+    Copy-Item -LiteralPath $Candidate -Destination $badCandidate
+    $bad = Start-TestExe $badCandidate @("-upgrade-installed", "-install-dir", $installedDir, "-upgrade-installed-from-reader", $badDigest)
+    Answer-Dialog $bad "OK" "Unverified helper" "The update could not be started."
+    Assert-Exit $bad 1
+    $afterBad = @(Get-ChildItem -LiteralPath $installedDir -File | Sort-Object Name | ForEach-Object { $_.Name + ":" + (Get-FileHash -LiteralPath $_.FullName).Hash })
+    if (Compare-Object $before $afterBad) { throw "Unverified reader helper changed installed files." }
+    if ((Get-FileHash -LiteralPath $settings).Hash -ne $settingsHash) { throw "Unverified helper changed settings." }
+    Write-Host "PASS: unverified reader helper was rejected before replacement."
+}
+
 $cancel = Start-TestExe $Candidate @("-upgrade-installed", "-install-dir", $installedDir)
 Answer-Dialog $cancel "Cancel" "Cancel" "Update the existing SteadfastPDF installation in:"
 Assert-Exit $cancel 0

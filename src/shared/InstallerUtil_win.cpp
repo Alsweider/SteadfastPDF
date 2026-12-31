@@ -717,7 +717,10 @@ int RunPortableUpgrade(Str expectedDir) {
         ShowPortableUpgradeMsg(nullptr, Tr("No matching older SteadfastPDF installation was found."), MB_OK | MB_ICONWARNING);
         return 1;
     }
-    const bool fromReader = len(gCli->upgradeInstalledFromReader) > 0;
+    // NG enters this helper before RunInstaller assigns gCli. Its existing
+    // portable update command must not dereference the Classic flags pointer.
+    Str verifiedReaderDigest = gCli ? gCli->upgradeInstalledFromReader : Str{};
+    const bool fromReader = len(verifiedReaderDigest) > 0;
     const bool elevated = IsProcessRunningElevated();
     HANDLE sourceGuard = INVALID_HANDLE_VALUE;
     defer {
@@ -747,7 +750,7 @@ int RunPortableUpgrade(Str expectedDir) {
         CalcSHA2Digest(imageBytes, digest);
         str::Free(imageBytes);
         TempStr actual = str::JoinTemp(StrL("sha256:"), str::MemToHexTemp(Str((char*)digest, sizeof(digest))));
-        if (!str::EqI(actual, gCli->upgradeInstalledFromReader)) {
+        if (!str::EqI(actual, verifiedReaderDigest)) {
             ShowPortableUpgradeMsg(nullptr, Tr("The update could not be started."), MB_OK | MB_ICONWARNING);
             return 1;
         }
@@ -791,7 +794,7 @@ int RunPortableUpgrade(Str expectedDir) {
             return LaunchElevated(GetSelfExePathTemp(), args) ? 0 : 1;
         }
         // Keep the unelevated helper and its image lock alive during UAC.
-        args = fmt("%s -upgrade-installed-from-reader %s", args, QuoteCmdLineArgTemp(gCli->upgradeInstalledFromReader));
+        args = fmt("%s -upgrade-installed-from-reader %s", args, QuoteCmdLineArgTemp(verifiedReaderDigest));
         int result = RunElevatedAndWait(GetSelfExePathTemp(), args);
         if (result != 0) {
             ShowPortableUpgradeMsg(nullptr, Tr("The update could not be started."), MB_OK | MB_ICONWARNING);

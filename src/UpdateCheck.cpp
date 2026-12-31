@@ -280,7 +280,7 @@ static bool VerifyUpdateBytesSha256(Str data, Str expectedDigest) {
         }
     }
 
-    if (!data) {
+    if (len(data) == 0) {
         return false;
     }
     u8 digest[32]{};
@@ -407,7 +407,7 @@ static void DownloadUpdateAsync(DownloadUpdateAsyncData* data) {
     if (len(stub) > 0) {
         file::Delete(stub);
     }
-    if (!updateInfo->installerPath) {
+    if (len(updateInfo->installerPath) == 0) {
         logf("DownloadUpdateAsync: Classic package verification or extraction failed\n");
     }
 
@@ -839,7 +839,7 @@ static void ClassicUpdateZipTests() {
         Archive a;
         utassert(a.OpenFromData(ToStr(zip), false));
         Str result = ExtractClassicUpdateExe(a);
-        utassert(expected ? str::Eq(result, StrL("x")) : !result);
+        utassert(expected ? str::Eq(result, StrL("x")) : len(result) == 0);
     };
     test(names, dimofi(names), true);
     test(names, dimofi(names) - 1, false);
