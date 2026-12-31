@@ -2731,6 +2731,7 @@ static void CbxPrefetchThread(CbxPrefetch* p) {
     p->archive->GetFileDataById(p->fileId);
     p->engine->Release();
     delete p;
+    AtomicIntDec(&gDangerousThreadCount);
     AtomicIntDec(&gCbxPrefetchesRunning);
 }
 
@@ -2757,8 +2758,18 @@ void EngineCbx::PrefetchPageAfter(int pageNo) {
     AtomicIntSet(&prefetchedPageNo, next);
     AddRef();
     AtomicIntInc(&gCbxPrefetchesRunning);
+    AtomicIntInc(&gDangerousThreadCount);
     auto* p = new CbxPrefetch{this, cbxArchive, fi->fileId};
-    RunAsync(MkFunc0(CbxPrefetchThread, p), StrL("CbxPrefetch"));
+    ThreadHandle thread = StartThread(MkFunc0(CbxPrefetchThread, p), StrL("CbxPrefetch"));
+    if (thread) {
+        SafeCloseThreadHandle(&thread);
+        return;
+    }
+    // Prefetch is optional. Reading the next page on demand still works.
+    p->engine->Release();
+    delete p;
+    AtomicIntDec(&gDangerousThreadCount);
+    AtomicIntDec(&gCbxPrefetchesRunning);
 }
 
 Str EngineCbx::GetImageData(int pageNo) {

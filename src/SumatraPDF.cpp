@@ -18801,6 +18801,9 @@ Exit:
     if (!WaitForSaveSelImg()) {
         fastExit = true;
     }
+    if (!WaitForPdfToolJobsAtExit()) {
+        fastExit = true;
+    }
     if (!waitedForThumbnailWorkers && !WaitForThumbnailWorkersAtExit()) {
         fastExit = true;
     }
@@ -18817,6 +18820,7 @@ Exit:
                 uitask::DrainQueue();
                 if (TimeSinceInMs(waitStart) > 10000) {
                     log(StrL("timed out waiting for dangerous threads\n"));
+                    fastExit = true;
                     break;
                 }
                 ::Sleep(50);

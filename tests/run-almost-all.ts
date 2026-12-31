@@ -116,6 +116,7 @@ import { testit as issue5870 } from "./issue-5870.ts";
 import { testit as issue6199 } from "./issue-6199.ts";
 import { testit as issue6216 } from "./issue-6216.ts";
 import { testit as comicFitPageRelayout } from "./comic-fit-page-relayout.ts";
+import { testit as quitDuringPdfMerge } from "./quit-during-pdf-merge.ts";
 import { testit as issue6225 } from "./issue-6225.ts";
 import { testit as issue6244 } from "./issue-6244.ts";
 import { testit as issue6246 } from "./issue-6246.ts";
@@ -1039,6 +1040,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6199", issue6199],
   ["issue-6216", issue6216],
   ["comic-fit-page-relayout", comicFitPageRelayout],
+  ["quit-during-pdf-merge", quitDuringPdfMerge],
   ["issue-6225", issue6225],
   parallelTest("issue-6229"),
   parallelTest("issue-6245"),

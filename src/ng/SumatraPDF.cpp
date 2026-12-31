@@ -9344,13 +9344,27 @@ int GpuiMain(int argc, char** argv) {
 #if !OS_WASM
     // Session and annotation decisions have already been saved. Do not free
     // state while a thumbnail worker or an image writer still uses it.
-    if (!WaitForSaveSelImg() || !WaitForThumbnailWorkersAtExit()) {
+    bool savedImage = WaitForSaveSelImg();
+    bool finishedPdfTools = WaitForPdfToolJobsAtExit();
+    if (!savedImage || !finishedPdfTools || !WaitForThumbnailWorkersAtExit()) {
         log(StrL("background work timed out; leaving final cleanup to the OS\n"));
         std::_Exit(res);
     }
-    // Complete queued worker notifications while settings and the renderer
-    // still exist, rather than draining them during uitask::Destroy().
-    uitask::DrainQueue();
+    // A render or prefetch worker can still own an engine after the last
+    // window closes. Do not tear down the renderer underneath it.
+    TimeStamp workerWaitStart = TimeGet();
+    for (;;) {
+        uitask::DrainQueue();
+        if (!AreDangerousThreadsPending()) {
+            break;
+        }
+        if (TimeSinceInMs(workerWaitStart) > 10000) {
+            log(StrL("timed out waiting for document workers; leaving cleanup to the OS\n"));
+            std::_Exit(res);
+        }
+        SleepInMs(10);
+    }
+    // Worker notifications were drained while settings and the renderer exist.
 #endif
     DeleteSyncTempFiles();
     delete gRenderCache;

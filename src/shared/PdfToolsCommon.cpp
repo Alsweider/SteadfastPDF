@@ -1131,12 +1131,16 @@ int PdfToolJob::Run() {
     return RunPdfToolMain(toolMain, len(argv), argv.els);
 }
 
+static AtomicInt gPdfToolJobsRunning = 0;
+
 static void PdfToolJobThread(PdfToolJob* job) {
     job->res = job->Run();
     if (len(job->tmpPath) > 0) {
         file::Delete(job->tmpPath);
     }
     uitask::Post(MkFunc0(PdfToolJobDone, job), "PdfToolJobDone");
+    AtomicIntDec(&gDangerousThreadCount);
+    AtomicIntDec(&gPdfToolJobsRunning);
 }
 
 // a headless caller (tests) needs the result now
@@ -3086,5 +3090,35 @@ PdfToolJob* NewMergeJob(const Vec<PdfMergeSource>& srcs, const Vec<PdfMergePage>
 
 // a big PDF takes seconds to rewrite: off the UI thread
 void StartPdfToolJob(PdfToolJob* job) {
-    RunAsync(MkFunc0(PdfToolJobThread, job), StrL("PdfToolJob"));
+    AtomicIntInc(&gPdfToolJobsRunning);
+    AtomicIntInc(&gDangerousThreadCount);
+    ThreadHandle thread = StartThread(MkFunc0(PdfToolJobThread, job), StrL("PdfToolJob"));
+    if (thread) {
+        SafeCloseThreadHandle(&thread);
+        return;
+    }
+    // Report failure through the existing completion path, rather than leave
+    // the dialog disabled or leak the job when a thread cannot be created.
+    if (len(job->tmpPath) > 0) {
+        file::Delete(job->tmpPath);
+    }
+    job->res = 1;
+    uitask::Post(MkFunc0(PdfToolJobDone, job), "PdfToolJobDone");
+    AtomicIntDec(&gDangerousThreadCount);
+    AtomicIntDec(&gPdfToolJobsRunning);
+}
+
+// Let already requested, non-cancelled output finish before shared state
+// is destroyed. Keep the existing cancellation policy for cancellable tools.
+bool WaitForPdfToolJobsAtExit() {
+    constexpr int kMaxWaitMs = 30 * 1000;
+    TimeStamp start = TimeGet();
+    while (AtomicIntGet(&gPdfToolJobsRunning) > 0) {
+        if (TimeSinceInMs(start) > kMaxWaitMs) {
+            log(StrL("WaitForPdfToolJobsAtExit: timed out\n"));
+            return false;
+        }
+        SleepInMs(10);
+    }
+    return true;
 }

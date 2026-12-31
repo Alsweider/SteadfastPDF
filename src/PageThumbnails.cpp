@@ -227,6 +227,7 @@ static void RenderThumbnailsInBackground(ThumbnailRenderWorker* worker) {
     }
     uitask::Post(MkFunc0<PageThumbnailsCache>(FinishThumbnailWorker, cache));
     delete worker;
+    AtomicIntDec(&gDangerousThreadCount);
 }
 
 // the tab's document, unless the window has moved on to another tab (which
@@ -783,5 +784,17 @@ void PageThumbnailsCtrl::StartRendering() {
         engine->AddRef();
     }
     cache->job.Start();
-    RunAsync(MkFunc0<ThumbnailRenderWorker>(RenderThumbnailsInBackground, worker), StrL("PageThumbnailsRender"));
+    AtomicIntInc(&gDangerousThreadCount);
+    ThreadHandle thread = StartThread(MkFunc0<ThumbnailRenderWorker>(RenderThumbnailsInBackground, worker),
+                                      StrL("PageThumbnailsRender"));
+    if (thread) {
+        SafeCloseThreadHandle(&thread);
+        return;
+    }
+    SafeEngineRelease(&worker->sourceEngine);
+    delete worker;
+    if (cache->job.Finish()) {
+        DeleteThumbnailCache(cache);
+    }
+    AtomicIntDec(&gDangerousThreadCount);
 }
