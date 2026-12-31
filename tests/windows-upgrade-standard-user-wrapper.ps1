@@ -3,8 +3,8 @@ param(
     [Parameter(Mandatory = $true)]
     [ValidateSet("Classic", "NG")]
     [string] $Edition,
-    [Parameter(Mandatory = $true)]
-    [string] $Candidate
+    [string] $Candidate,
+    [switch] $ProbeOnly
 )
 
 $ErrorActionPreference = "Stop"
@@ -16,7 +16,10 @@ if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
     throw "The disposable runner needs administrative rights only to create a fresh non-administrator test account."
 }
 
-$Candidate = (Resolve-Path -LiteralPath $Candidate).Path
+if (!$ProbeOnly) {
+    if (!$Candidate) { throw "A candidate is required for the actual upgrade test." }
+    $Candidate = (Resolve-Path -LiteralPath $Candidate).Path
+}
 $unique = [guid]::NewGuid().ToString("N")
 $name = "SFP" + $unique.Substring(0, 12)
 $root = Join-Path $env:PUBLIC ("SteadfastPDF-standard-user-" + $unique)
@@ -31,7 +34,7 @@ $password = ConvertTo-SecureString ("aA7!" + [guid]::NewGuid().ToString("N") + [
 $account = $null
 $child = $null
 try {
-    $account = New-LocalUser -Name $name -Password $password -Description "Disposable SteadfastPDF standard-user integration test"
+    $account = New-LocalUser -Name $name -Password $password -Description "SteadfastPDF standard-user test"
     $sid = $account.SID
     $users = Get-LocalGroup -SID "S-1-5-32-545"
     if (!(Get-LocalGroupMember -Group $users.Name | Where-Object SID -eq $sid)) {
@@ -53,21 +56,23 @@ try {
     $acl.AddAccessRule($rule)
     Set-Acl -LiteralPath $root -AclObject $acl
 
-    $names = @("SteadfastPDF.exe")
-    if ($Edition -eq "Classic") { $names += @("libsumatrapdf.dll", "PdfFilter.dll", "PdfPreview.dll", "sumatrapdf-tool.exe") }
-    foreach ($file in $names) {
-        $src = Join-Path (Split-Path -Parent $Candidate) $file
-        $dst = Join-Path $bin $file
-        Copy-Item -LiteralPath $src -Destination $dst
-        if ((Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $dst).Hash) {
-            throw "Candidate file was changed while staging: $file"
+    if (!$ProbeOnly) {
+        $names = @("SteadfastPDF.exe")
+        if ($Edition -eq "Classic") { $names += @("libsumatrapdf.dll", "PdfFilter.dll", "PdfPreview.dll", "sumatrapdf-tool.exe") }
+        foreach ($file in $names) {
+            $src = Join-Path (Split-Path -Parent $Candidate) $file
+            $dst = Join-Path $bin $file
+            Copy-Item -LiteralPath $src -Destination $dst
+            if ((Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $dst).Hash) {
+                throw "Candidate file was changed while staging: $file"
+            }
         }
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot "windows-upgrade-diagnostics.ps1") -Destination $root
     }
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot "windows-upgrade-diagnostics.ps1") -Destination $root
 
     $childScript = Join-Path $root "run-standard-user.ps1"
     @'
-param([string] $Edition, [string] $ExpectedSid)
+param([string] $Edition, [string] $ExpectedSid, [switch] $ProbeOnly)
 $ErrorActionPreference = "Stop"
 try {
     $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -90,6 +95,7 @@ try {
     $env:GITHUB_ACTIONS = "true"
     $env:RUNNER_ENVIRONMENT = "github-hosted"
     Write-Output "Running as a verified non-administrator in a separate local profile."
+    if ($ProbeOnly) { exit 0 }
     & (Join-Path $PSScriptRoot "windows-upgrade-diagnostics.ps1") -Edition $Edition -Candidate (Join-Path $PSScriptRoot "candidate\SteadfastPDF.exe") -Baseline "0.2.0" -CandidateVersion "0.2.1"
     exit 0
 } catch {
@@ -103,12 +109,20 @@ try {
     $credential = [PSCredential]::new("$env:COMPUTERNAME\$name", $password)
     $pwsh = (Get-Command pwsh).Source
     $arguments = '-NoLogo -NoProfile -NonInteractive -File "{0}" -Edition {1} -ExpectedSid {2}' -f $childScript, $Edition, $sid.Value
+    if ($ProbeOnly) { $arguments += " -ProbeOnly" }
     $child = Start-Process -FilePath $pwsh -ArgumentList $arguments -Credential $credential -LoadUserProfile -WorkingDirectory $root -RedirectStandardOutput $stdout -RedirectStandardError $stderr -WindowStyle Hidden -PassThru
     if (!$child.WaitForExit(900000)) { throw "The isolated standard-user integration test timed out." }
     Get-Content -LiteralPath $stdout
     if ((Get-Item -LiteralPath $stderr).Length -gt 0) { Get-Content -LiteralPath $stderr }
     if ($child.ExitCode -ne 0) { throw "The standard-user test exited with code $($child.ExitCode)." }
     $output = Get-Content -LiteralPath $stdout -Raw
+    if ($ProbeOnly) {
+        if ($output -notmatch "Running as a verified non-administrator in a separate local profile.") {
+            throw "Standard-user profile preflight did not pass."
+        }
+        Write-Host "PASS: standard-user preflight."
+        return
+    }
     if ($output -notmatch "Reader-helper test: runner elevated=False" -or
         $output -notmatch "PASS: verified reader helper updated and relaunched the same per-user installation without elevation") {
         throw "The required real non-elevated update and relaunch were not demonstrated."
