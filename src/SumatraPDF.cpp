@@ -17900,7 +17900,7 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
     InitializeOfflineModeFromPrefs();
     InitializePolicies(flags.restrictedUse);
     if (flags.upgradeInstalled) {
-        return RunPortableUpgrade(flags.installDir);
+        return RunPortableUpgrade(flags.installDir, flags.upgradeInstalledFromReader);
     }
     if (len(flags.applyShellOptions) > 0) {
         return ApplyShellOptions(flags.applyShellOptions) ? 0 : 1;

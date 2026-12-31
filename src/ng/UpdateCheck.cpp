@@ -1,8 +1,8 @@
 /* Copyright 2022 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-// SteadfastPDF's NG updater reads GitHub release metadata. Windows and Linux
-// builds open the release page; macOS can download and install its matching zip.
+// NG reads GitHub release metadata. Registered Windows installations and
+// supported macOS builds can update from their matching release ZIPs.
 
 #include "gui/GpuiBridge.h"
 
@@ -13,6 +13,9 @@
 #include "base/Crypto.h"
 #if OS_WIN
 #include "base/Win.h"
+#include "Flags.h"
+#include "Installer.h"
+#include "InstallerUtil.h"
 #endif
 #if OS_DARWIN
 #include <sys/sysctl.h>
@@ -297,6 +300,18 @@ static bool InstallPackageUpdateAsync(UpdateInfo* updateInfo) {
 // installs the downloaded update: exits for an installer / relauncher, or
 // (Linux packages) installs it in the background. False when it couldn't
 static bool InstallDownloadedUpdate(UpdateInfo* updateInfo) {
+#if OS_WIN
+    if (len(updateInfo->installerSha256) > 0) {
+        if (StartWindowsInstalledUpdate(updateInfo)) {
+            // Use the ordinary asynchronous Exit path. It honours unsaved
+            // changes and settings recovery prompts, unlike ExitProcess.
+            OnMenuExit();
+            return true;
+        }
+        UpdateErrorSet(Tr("The update could not be started."));
+        return false;
+    }
+#endif
 #if OS_LINUX
     if (InstallPackageUpdateAsync(updateInfo)) {
         return true;
@@ -505,39 +520,11 @@ static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, con
 static void DownloadUpdateAsync(DownloadUpdateAsyncData* data) {
 #if OS_WIN
     UpdateInfo* updateInfo = data->updateInfo;
-    // sum<hex>.tmp.exe stays after install; the .tmp stub is unused. Sweep leftovers first.
-    constexpr int kStaleUpdateExeSec = 24 * 60 * 60;
-    DeleteStaleUpdateTemps(GetTempDirTemp(), {}, kStaleUpdateExeSec);
-
-    TempStr stub = GetTempFilePathTemp(StrL("sumatra-installer"));
-    // the installer must be named .exe or it won't be able to self-elevate with "runas"
-    TempStr installerPath;
-    if (len(stub) > 0) {
-        file::Delete(stub);
-        installerPath = str::JoinTemp(stub, StrL(".exe"));
-    }
     UpdateProgressData pd;
     pd.win = data->win;
     auto cb = MkFunc1<UpdateProgressData, HttpProgress*>(UpdateProgressCb, &pd);
-    constexpr i64 kMaxUpdateDownloadSize = 256LL * 1024 * 1024;
-    bool ok = len(installerPath) > 0 && HttpGetToFile(updateInfo->dlURL, installerPath, cb, kMaxUpdateDownloadSize);
-    logf("DownloadUpdateAsync: HttpGetToFile(): ok=%d, downloaded to '%s'\n", (int)ok, installerPath);
-    if (!ok) {
-        UpdateErrorSet(fmt("Couldn't download %s.", updateInfo->dlURL));
-    }
-    TempStr expectedSigner = GetExecutableSignerTemp(GetSelfExePathTemp());
-    TempStr installerSigner = ok ? GetExecutableSignerTemp(installerPath) : TempStr{};
-    bool signedOk =
-        expectedSigner && installerSigner && str::Eq(expectedSigner, installerSigner) && IsPEFileSigned(installerPath);
-    if (ok && !signedOk) {
-        UpdateErrorSet(fmt("The downloaded installer isn't signed by '%s' (it's signed by '%s').", expectedSigner,
-                           len(installerSigner) > 0 ? installerSigner : StrL("nobody")));
-    }
-    ok = ok && signedOk;
-    if (ok) {
-        updateInfo->installerPath = str::Dup(installerPath);
-    } else {
-        file::Delete(installerPath);
+    if (!DownloadWindowsInstalledUpdate(updateInfo, cb)) {
+        UpdateErrorSet(Tr("The update could not be started."));
     }
 #elif OS_DARWIN
     UpdateInfo* updateInfo = data->updateInfo;
@@ -631,6 +618,13 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
         delete updateInfo;
         return;
     }
+#if OS_WIN
+    if (!HasPermission(Perm::InternetAccess) || !HasPermission(Perm::SavePreferences) ||
+        len(GetInstalledUpdateDirTemp()) == 0) {
+        delete updateInfo;
+        return;
+    }
+#endif
     UpdateErrorClear();
     gUpdateAutoInstall = true;
     updateInfo->win = win;
@@ -716,7 +710,11 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
     }
 
     Str expectedAssetName{};
-#if OS_DARWIN
+#if OS_WIN
+    if (!gIsPreReleaseBuild && len(currentVersionKey) > 0 && len(GetInstalledUpdateDirTemp()) > 0) {
+        expectedAssetName = StrL("SteadfastPDF-NG-64.zip");
+    }
+#elif OS_DARWIN
     expectedAssetName = IsArmBuild() ? StrL("SteadfastPDF-NG-macOS-arm64.zip")
                                      : StrL("SteadfastPDF-NG-macOS-x64.zip");
 #endif
@@ -741,7 +739,14 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
         return 0;
     }
 
-#if OS_DARWIN
+#if OS_WIN
+    Str digestHex;
+    if (len(updateInfo->dlURL) > 0 &&
+        (!ParseSha256Digest(updateInfo->dlSha256, &digestHex) ||
+         !str::StartsWith(updateInfo->dlSha256, StrL("sha256:")))) {
+        str::FreePtr(&updateInfo->dlURL);
+    }
+#elif OS_DARWIN
     // e.g. run from the disk image: the browser gets the .dmg instead
     if (!MacCanUpdateSelf()) {
         str::FreePtr(&updateInfo->dlURL);

@@ -84,6 +84,23 @@ public static class UpgradeTestDialog {
     [DllImport("user32.dll")] private static extern bool IsWindowEnabled(IntPtr hwnd);
     [DllImport("user32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
     private static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam);
+    [DllImport("kernel32.dll", SetLastError=true)] private static extern IntPtr OpenProcess(uint access, bool inherit, int pid);
+    [DllImport("kernel32.dll")] private static extern bool CloseHandle(IntPtr handle);
+    [DllImport("advapi32.dll", SetLastError=true)] private static extern bool OpenProcessToken(IntPtr process, uint access, out IntPtr token);
+    [DllImport("advapi32.dll", SetLastError=true)] private static extern bool GetTokenInformation(IntPtr token, int kind, out int value, int size, out int needed);
+    public static bool IsElevated(int pid) {
+        IntPtr process = OpenProcess(0x1000, false, pid), token = IntPtr.Zero;
+        if (process == IntPtr.Zero) throw new System.ComponentModel.Win32Exception();
+        try {
+            if (!OpenProcessToken(process, 8, out token) ||
+                !GetTokenInformation(token, 20, out int elevated, 4, out _))
+                throw new System.ComponentModel.Win32Exception();
+            return elevated != 0;
+        } finally {
+            if (token != IntPtr.Zero) CloseHandle(token);
+            CloseHandle(process);
+        }
+    }
     public static bool Answer(int pid, string buttonText, string expected, out string seen) {
         bool posted = false;
         var windows = new List<string>();
@@ -182,7 +199,7 @@ if (@(Get-ChildItem -LiteralPath $wrongDir -Force).Count -ne 0) { throw "Unregis
 
 # A caller of the reader's verified update mode must present the digest of
 # this exact updater. The normal manual upgrade above remains independent.
-if ($Edition -eq "Classic") {
+& {
     $badDigest = "sha256:" + ("0" * 64)
     $badCandidate = Join-Path $root "unverified-reader-updater.exe"
     Copy-Item -LiteralPath $Candidate -Destination $badCandidate
@@ -279,3 +296,97 @@ try {
     }
 }
 Write-Host "PASS: $Edition v$Baseline was installed, cancel and wrong target were harmless, rollback preceded Retry, and the same installation upgraded and started."
+
+# The registered, verified reader helper is a distinct invocation from the
+# older portable menu path above. Exercise it with the real stable candidate
+# and a disposable older installation. A hosted runner may be elevated; in
+# that case test the actual elevated worker in a real all-users installation,
+# rather than weakening the production guard against an elevated relaunch.
+& {
+    $runnerElevated = [UpgradeTestDialog]::IsElevated($PID)
+    Write-Host "Reader-helper test: runner elevated=$runnerElevated"
+    $names = @("SteadfastPDF.exe")
+    if ($Edition -eq "Classic") { $names += @("libsumatrapdf.dll", "PdfFilter.dll", "PdfPreview.dll", "sumatrapdf-tool.exe") }
+    if ($runnerElevated) {
+        $uninstall = Start-TestExe $installedExe @("-uninstall", "-silent", "-d", $installedDir)
+        Assert-Exit $uninstall 0
+        $deadline = (Get-Date).AddSeconds(30)
+        while ((Test-Path "HKCU:\$key") -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 250 }
+        if ((Test-Path "HKCU:\$key") -or (Test-Path "HKLM:\$key")) {
+            throw "Could not remove the test-only per-user registration before the elevated-worker test."
+        }
+        $installedDir = Join-Path $root "machine installation"
+        New-Item -ItemType Directory -Path $installedDir | Out-Null
+        $installedExe = Join-Path $installedDir "SteadfastPDF.exe"
+        $installMachine = Start-TestExe $oldExe @("-install", "-silent", "-all-users", "-no-desktop-shortcut", "-d", $installedDir)
+        Assert-Exit $installMachine 0
+        $registration = "HKLM:\$key"
+        if (!(Test-Path -LiteralPath $registration) -or (Test-Path "HKCU:\$key")) {
+            throw "The old version did not create an unambiguous machine registration."
+        }
+    } else {
+        $registration = "HKCU:\$key"
+        # Restore only the known test installation binaries from the verified
+        # baseline archive. The existing per-user registration remains intact.
+        foreach ($name in $names) {
+            Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $oldExe) $name) -Destination (Join-Path $installedDir $name) -Force
+        }
+    }
+    $registeredDir = (Get-ItemProperty -LiteralPath $registration).InstallLocation
+    if ($registeredDir.TrimEnd('\') -ine $installedDir.TrimEnd('\') -or
+        (Get-FileHash -LiteralPath $installedExe).Hash -ne (Get-FileHash -LiteralPath $oldExe).Hash) {
+        throw "The reader-helper test does not have the expected registered baseline."
+    }
+    # Keep the real test candidate intact: the reader's relauncher may
+    # remove the copied updater after successful use.
+    $autoCandidate = Join-Path $root "verified-reader-updater.exe"
+    Copy-Item -LiteralPath $Candidate -Destination $autoCandidate
+    $digest = "sha256:" + (Get-FileHash -LiteralPath $autoCandidate -Algorithm SHA256).Hash.ToLowerInvariant()
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $settings) | Out-Null
+    "CheckForUpdates = false`r`nShowTips = false" | Set-Content -LiteralPath $settings -Encoding utf8
+    $settingsBeforeReader = (Get-FileHash -LiteralPath $settings).Hash
+    $auto = Start-TestExe $autoCandidate @("-upgrade-installed", "-install-dir", $installedDir, "-upgrade-installed-from-reader", $digest)
+    if (!$runnerElevated) {
+        Answer-Dialog $auto "OK" "Reader-helper confirmation" "Install and relaunch"
+    }
+    Assert-Exit $auto 0
+    foreach ($name in $names) {
+        $fresh = Join-Path (Split-Path -Parent $Candidate) $name
+        $actual = Join-Path $installedDir $name
+        if ((Get-FileHash -LiteralPath $fresh).Hash -ne (Get-FileHash -LiteralPath $actual).Hash) {
+            throw "Verified reader helper did not replace $name."
+        }
+    }
+    if ((Get-ItemProperty -LiteralPath $registration).InstallLocation.TrimEnd('\') -ine $installedDir.TrimEnd('\')) {
+        throw "The reader-helper changed the installation registration."
+    }
+    if ($runnerElevated) {
+        if ((Get-FileHash -LiteralPath $settings).Hash -ne $settingsBeforeReader) {
+            throw "The elevated worker modified settings."
+        }
+        $running = @(Get-Process -Name "SteadfastPDF" -ErrorAction SilentlyContinue | Where-Object Path -eq $installedExe)
+        if ($running.Count -ne 0) { throw "Elevated worker unexpectedly relaunched the reader." }
+        Write-Host "PASS: verified reader helper updated the real machine installation under the elevated worker; no elevated reader relaunch."
+    } else {
+        $deadline = (Get-Date).AddSeconds(20)
+        $reader = $null
+        do {
+            $reader = Get-Process -Name "SteadfastPDF" -ErrorAction SilentlyContinue | Where-Object Path -eq $installedExe | Select-Object -First 1
+            if ($reader) { break }
+            Start-Sleep -Milliseconds 200
+        } while ((Get-Date) -lt $deadline)
+        if (!$reader) { throw "Verified reader helper did not relaunch the same installed reader." }
+        try {
+            if ([UpgradeTestDialog]::IsElevated($reader.Id)) { throw "Reader relaunch was elevated." }
+            if ((Get-Content -LiteralPath $settings -Raw) -notmatch "(?m)^CheckForUpdates\s*=\s*false\s*$") {
+                throw "The relaunch lost the existing update preference."
+            }
+            Write-Host "PASS: verified reader helper updated and relaunched the same per-user installation without elevation."
+        } finally {
+            if (!$reader.HasExited) {
+                $null = $reader.CloseMainWindow()
+                if (!$reader.WaitForExit(5000)) { $reader.Kill() }
+            }
+        }
+    }
+}

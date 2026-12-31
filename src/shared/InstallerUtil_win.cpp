@@ -289,33 +289,72 @@ TempStr GetPortableUpgradeDirTemp(bool* machineScope) {
     return dir;
 }
 
-// Only the registered, currently running Classic installation is eligible.
-// Do not auto-relaunch an elevated reader, a custom profile, NG, or a store build.
-TempStr GetInstalledClassicUpdateDirTemp() {
+static constexpr u16 RunningUpdateEdition() {
 #ifdef SUMATRA_NG
-    return {};
+    return 2;
 #else
+    return 1;
+#endif
+}
+
+// The distributed Windows ZIPs are unsigned. Do not silently downgrade any
+// signed installation (including downstream builds) to a digest-only update.
+// Inspect the PE's certificate table locally; no certificate network lookups.
+static bool IsUnsignedX64UpdateImage(Str exe) {
+    AutoCloseHandle h = CreateFileW(CWStrTemp(exe), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE,
+                                    nullptr, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+    if (h == INVALID_HANDLE_VALUE) {
+        return false;
+    }
+    IMAGE_DOS_HEADER dos{};
+    DWORD got = 0;
+    if (!ReadFile(h, &dos, sizeof(dos), &got, nullptr) || got != sizeof(dos) ||
+        dos.e_magic != IMAGE_DOS_SIGNATURE || dos.e_lfanew < (LONG)sizeof(dos)) {
+        return false;
+    }
+    LARGE_INTEGER nt{};
+    nt.QuadPart = dos.e_lfanew;
+    DWORD signature = 0;
+    IMAGE_FILE_HEADER header{};
+    IMAGE_OPTIONAL_HEADER64 opt{};
+    if (!SetFilePointerEx(h, nt, nullptr, FILE_BEGIN) ||
+        !ReadFile(h, &signature, sizeof(signature), &got, nullptr) || got != sizeof(signature) ||
+        signature != IMAGE_NT_SIGNATURE || !ReadFile(h, &header, sizeof(header), &got, nullptr) ||
+        got != sizeof(header) || header.Machine != IMAGE_FILE_MACHINE_AMD64 ||
+        header.SizeOfOptionalHeader < sizeof(opt) || !ReadFile(h, &opt, sizeof(opt), &got, nullptr) ||
+        got != sizeof(opt) || opt.Magic != IMAGE_NT_OPTIONAL_HDR64_MAGIC ||
+        opt.NumberOfRvaAndSizes <= IMAGE_DIRECTORY_ENTRY_SECURITY) {
+        return false;
+    }
+    auto& cert = opt.DataDirectory[IMAGE_DIRECTORY_ENTRY_SECURITY];
+    return cert.VirtualAddress == 0 && cert.Size == 0;
+}
+
+// Only the registered, currently running edition with the default profile
+// is eligible. Do not auto-relaunch an elevated reader or a store build.
+TempStr GetInstalledUpdateDirTemp() {
     if (gForTesting || !CanAccessDisk() || !HasPermission(Perm::RegistryAccess) ||
-        !HasPermission(Perm::SavePreferences) || IsRunningInPortableMode() || IsProcessRunningElevated() ||
-        (gCli && len(gCli->appdataDir) > 0)) {
+        !HasPermission(Perm::SavePreferences) || IsRunningInPortableMode() || IsProcessRunningElevated()) {
         return {};
     }
     bool machine = false;
     TempStr dir = UniqueUpgradeInstallDirTemp(&machine);
     InstallIdentity installed;
-    if (len(dir) == 0 || (!machine && IsPathUnderProgramFiles(dir)) ||
+    TempStr profileBase = GetSpecialFolderTemp(CSIDL_LOCAL_APPDATA, false);
+    if (len(dir) == 0 || len(profileBase) == 0 || (!machine && IsPathUnderProgramFiles(dir)) ||
+        !path::IsSame(GetAppDataDirTemp(), path::JoinTemp(profileBase, StrL(kAppName))) ||
         !path::IsSame(path::JoinTemp(dir, Str(kExeName)), GetSelfExePathTemp()) ||
-        !ReadInstallIdentity(GetModuleHandleW(nullptr), installed) || installed.edition != 1) {
+        !ReadInstallIdentity(GetModuleHandleW(nullptr), installed) || installed.edition != RunningUpdateEdition() ||
+        !IsUnsignedX64UpdateImage(GetSelfExePathTemp())) {
         return {};
     }
     return dir;
-#endif
 }
 
-bool IsMatchingClassicUpdateExe(Str exe, Str releaseTag) {
+bool IsMatchingWindowsUpdateExe(Str exe, Str releaseTag) {
     InstallIdentity current;
     InstallIdentity candidate = ReadInstalledIdentity(exe);
-    if (!ReadInstallIdentity(GetModuleHandleW(nullptr), current) || current.edition != 1 ||
+    if (!ReadInstallIdentity(GetModuleHandleW(nullptr), current) || current.edition != RunningUpdateEdition() ||
         candidate.version[3] != 65535 || !IsNewerMatchingInstall(candidate, current)) {
         return false;
     }
@@ -706,7 +745,7 @@ void LaunchPortableUpgrade(HWND hwnd) {
     }
 }
 
-int RunPortableUpgrade(Str expectedDir) {
+int RunPortableUpgrade(Str expectedDir, Str verifiedReaderDigest) {
     trans::SetCurrentLangByCode(trans::DetectUserLang());
     if (gForTesting || len(expectedDir) == 0) {
         return 1;
@@ -717,9 +756,6 @@ int RunPortableUpgrade(Str expectedDir) {
         ShowPortableUpgradeMsg(nullptr, Tr("No matching older SteadfastPDF installation was found."), MB_OK | MB_ICONWARNING);
         return 1;
     }
-    // NG enters this helper before RunInstaller assigns gCli. Its existing
-    // portable update command must not dereference the Classic flags pointer.
-    Str verifiedReaderDigest = gCli ? gCli->upgradeInstalledFromReader : Str{};
     const bool fromReader = len(verifiedReaderDigest) > 0;
     const bool elevated = IsProcessRunningElevated();
     HANDLE sourceGuard = INVALID_HANDLE_VALUE;
@@ -755,7 +791,8 @@ int RunPortableUpgrade(Str expectedDir) {
             return 1;
         }
         InstallIdentity candidate;
-        if (!ReadInstallIdentity(GetModuleHandleW(nullptr), candidate) || candidate.edition != 1) {
+        if (!ReadInstallIdentity(GetModuleHandleW(nullptr), candidate) || candidate.edition != RunningUpdateEdition() ||
+            !IsUnsignedX64UpdateImage(path::JoinTemp(dir, Str(kExeName)))) {
             return 1;
         }
         // Per-user updates never request elevation under a different account.
