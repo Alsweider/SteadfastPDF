@@ -6,7 +6,8 @@ import { dlopen, ptr } from "bun:ffi";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { IS_WIN } from "./host.ts";
-import { EXE, ROOT, pollUntil, runStandalone, tmpPath } from "./util.ts";
+import { ControlCommand } from "./control.ts";
+import { EXE, ROOT, pollUntil, runStandalone, tmpPath, USE_NG } from "./util.ts";
 import { killAndWait, launchControlled, waitForExit } from "./win-automation.ts";
 
 export async function testit(): Promise<void> {
@@ -72,12 +73,32 @@ export async function testit(): Promise<void> {
         await killAndWait(child);
         throw new Error("file opened in a separate process");
       }
-      if (child.exitCode !== 0) throw new Error(`reuse launch failed with exit code ${child.exitCode}`);
+      // Classic's existing forwarding branch goes to Exit with exitCode == 1;
+      // NG returns 0. Check the actual receiving tab, not just the launcher code.
+      const expectedExit = USE_NG ? 0 : 1;
+      if (child.exitCode !== expectedExit) {
+        throw new Error(`reuse launch exited with ${child.exitCode}, expected ${expectedExit}`);
+      }
       await client.waitForRenderIdle();
       await pollUntil(async () => (await client.selectTab()).count, (actual) => actual === count, {
         timeoutMs: 8000,
         error: (actual) => `expected ${count} tabs in the reuse target, got ${actual}`,
       });
+      const expectedPath = resolve(file).replaceAll("/", "\\").toLowerCase();
+      await pollUntil(
+        () => client.request(ControlCommand.TestCurrentTab),
+        (result) => {
+          const info = String(result[1] ?? "");
+          const match = /^path=(.*?) page=(\d+)(?: |$)/.exec(info);
+          return (
+            result[0] === 0 &&
+            !!match &&
+            Number(match[2]) > 0 &&
+            match[1]!.replaceAll("/", "\\").toLowerCase() === expectedPath
+          );
+        },
+        { timeoutMs: 8000, error: (last) => `expected opened file ${file}, got ${JSON.stringify(last)}` },
+      );
     }
     await openFile(join(ROOT, "tests", "issue-2423.pdf"), 2);
     kernel.CloseHandle(mapping);
