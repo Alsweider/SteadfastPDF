@@ -13,7 +13,6 @@
 #include "base/Crypto.h"
 #if OS_WIN
 #include "base/Win.h"
-#include "Flags.h"
 #include "Installer.h"
 #include "InstallerUtil.h"
 #endif
