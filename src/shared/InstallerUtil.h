@@ -18,6 +18,8 @@ bool CanConvertPortable();
 TempStr GetPortableUpgradeDirTemp(bool* machineScope = nullptr);
 void LaunchPortableUpgrade(HWND hwnd);
 int RunPortableUpgrade(Str expectedDir);
+TempStr GetInstalledClassicUpdateDirTemp();
+bool IsMatchingClassicUpdateExe(Str exe, Str releaseTag);
 void CreateAppShortcuts(bool forAllUsers, bool withDesktop, Str installedExePath);
 void AddInstallDirToPath(bool allUsers, Str installDir);
 TempStr GetInstalledExePathTemp(Flags* cli);

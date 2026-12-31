@@ -8,6 +8,9 @@
 #include "base/Win.h"
 #include "base/File.h"
 #include "base/Crypto.h"
+#include "base/Archive.h"
+#include "base/ScopedWin.h"
+#include "base/CmdLineArgs.h"
 
 #include "gui/Layout.h"
 #include "gui/UIModels.h"
@@ -27,6 +30,8 @@
 #include "HomePage.h"
 #include "UpdateCheck.h"
 #include "UpdateCheckCommon.h"
+#include "Installer.h"
+#include "InstallerUtil.h"
 
 static Kind kNotifUpdateCheckInProgress = StrL("notifUpdateCheckInProgress").s;
 static const Str kSteadfastReleaseBase = StrL("https://github.com/Alsweider/SteadfastPDF/releases/");
@@ -52,8 +57,8 @@ static bool gUpdateAutoInstall = false;
 static Kind kNotifUpdateAvailable = StrL("notifUpdateAvailable").s;
 
 bool StartInstallerAutoUpgrade(Str updatePath) {
-    // The first release only ships a portable executable. Updating an installed
-    // copy may require elevation, which this self-replacement path cannot provide.
+    // The legacy bare-executable replacement path remains portable-only.
+    // Installed Classic updates use the verified package and installer upgrade helper.
     if (!IsRunningInPortableMode()) {
         logf("StartInstallerAutoUpgrade: automatic replacement is limited to portable builds\n");
         return false;
@@ -67,14 +72,35 @@ bool StartInstallerAutoUpgrade(Str updatePath) {
     return ok;
 }
 
-static void ExitAfterStartingUpdater() {
-    // Exit immediately so the updater can overwrite our exe. PostQuitMessage(0)
-    // is unreliable when the dialog was shown from a uitask during startup.
-    if (gPluginMode) {
-        PostQuitMessage(0);
-        return;
+// Keep the verified executable open without sharing writes or deletion until
+// Windows has created the helper process. The helper revalidates the target.
+static bool VerifyUpdateBytesSha256(Str data, Str expectedDigest);
+
+static bool StartInstalledUpdate(UpdateInfo* info) {
+    TempStr dir = GetInstalledClassicUpdateDirTemp();
+    if (len(dir) == 0 || !info || !file::Exists(info->installerPath)) {
+        return false;
     }
-    ::ExitProcess(0);
+    AutoCloseHandle guard = CreateFileW(CWStrTemp(info->installerPath), GENERIC_READ, FILE_SHARE_READ,
+                                       nullptr, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+    if (guard == INVALID_HANDLE_VALUE) {
+        return false;
+    }
+    BY_HANDLE_FILE_INFORMATION attrs{};
+    if (!GetFileInformationByHandle(guard, &attrs) || attrs.nNumberOfLinks != 1 ||
+        (attrs.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) ||
+        attrs.nFileSizeHigh != 0 || attrs.nFileSizeLow > 128U * 1024U * 1024U) {
+        return false;
+    }
+    Str exeBytes = file::ReadFile(info->installerPath);
+    defer { str::Free(exeBytes); };
+    if (!VerifyUpdateBytesSha256(exeBytes, info->installerSha256) ||
+        !IsMatchingClassicUpdateExe(info->installerPath, info->latestVer)) {
+        return false;
+    }
+    TempStr cmd = fmt("-upgrade-installed -upgrade-installed-from-reader %s -install-dir %s",
+                       QuoteCmdLineArgTemp(info->installerSha256), QuoteCmdLineArgTemp(dir));
+    return CreateProcessHelper(info->installerPath, cmd);
 }
 
 static void OpenUpdateReleasePage(UpdateInfo* updateInfo) {
@@ -95,17 +121,18 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
         // persist timeOfLastUpdateCheck before a possible ExitProcess
         ScheduleSaveSettings();
         FlushScheduledSaveSettings();
-        if (installerPathAuto && file::Exists(installerPathAuto)) {
-            if (StartInstallerAutoUpgrade(installerPathAuto)) {
-                ExitAfterStartingUpdater();
-            } else {
-                OpenUpdateReleasePage(updateInfo);
-            }
-        } else {
-            logf("NotifyUserOfUpdate: auto-install requested but updater was not downloaded\n");
-            OpenUpdateReleasePage(updateInfo);
+        if (installerPathAuto && file::Exists(installerPathAuto) && StartInstalledUpdate(updateInfo)) {
+            PostAppExit();
+            return;
         }
-        return;
+        // A failed download or launch leaves the old reader untouched. Offer
+        // the ordinary download page explicitly rather than opening it silently.
+        if (installerPathAuto) {
+            file::Delete(installerPathAuto);
+            str::Free(updateInfo->installerPath);
+            updateInfo->installerPath = {};
+        }
+        logf("NotifyUserOfUpdate: verified installed update could not be started\n");
     }
 
     auto mainInstr = Tr("New version available");
@@ -180,9 +207,12 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
         return;
     }
 
-    if (StartInstallerAutoUpgrade(installerPath)) {
-        ExitAfterStartingUpdater();
+    if (StartInstalledUpdate(updateInfo)) {
+        // The normal Exit path saves the session and asks about unsaved changes.
+        // Never force-terminate the reader to make an update succeed.
+        PostAppExit();
     } else {
+        file::Delete(installerPath);
         OpenUpdateReleasePage(updateInfo);
     }
 }
@@ -239,7 +269,7 @@ static void UpdateProgressCb(UpdateProgressData* data, HttpProgress* progress) {
     uitask::Post(fn, nullptr);
 }
 
-static bool VerifyUpdateFileSha256(Str path, Str expectedDigest) {
+static bool VerifyUpdateBytesSha256(Str data, Str expectedDigest) {
     if (!str::StartsWith(expectedDigest, StrL("sha256:")) || len(expectedDigest) != (int)len(StrL("sha256:")) + 64) {
         return false;
     }
@@ -250,8 +280,7 @@ static bool VerifyUpdateFileSha256(Str path, Str expectedDigest) {
         }
     }
 
-    Str data = file::ReadFile(path);
-    if (!static_cast<bool>(data)) {
+    if (!data) {
         return false;
     }
     u8 digest[32]{};
@@ -260,28 +289,126 @@ static bool VerifyUpdateFileSha256(Str path, Str expectedDigest) {
     return str::EqI(actual, expected);
 }
 
+// The release ZIP is not an installer and must never be treated as an EXE.
+// Only the exact five-file Classic package layout is accepted. Extract only
+// the executable, whose embedded archive supplies the other installed files.
+// No entry name is ever interpreted as a filesystem path.
+static Str ExtractClassicUpdateExe(Archive& ar) {
+    if (ar.format != Archive::Format::Zip || ar.isEncrypted) {
+        return {};
+    }
+    const Str names[] = {StrL("SteadfastPDF/SteadfastPDF.exe"), StrL("SteadfastPDF/libsumatrapdf.dll"),
+                         StrL("SteadfastPDF/PdfFilter.dll"), StrL("SteadfastPDF/PdfPreview.dll"),
+                         StrL("SteadfastPDF/sumatrapdf-tool.exe")};
+    bool seen[dimofi(names)]{};
+    bool directory = false;
+    int exeId = -1;
+    i64 total = 0;
+    for (auto* fi : ar.GetFileInfos()) {
+        TempStr normalized = str::DupTemp(fi->name);
+        for (int i = 0; i < len(normalized); i++) {
+            if (normalized.s[i] == '\\') {
+                normalized.s[i] = '/';
+            }
+        }
+        if (fi->isDir) {
+            if (directory || (!str::Eq(normalized, StrL("SteadfastPDF/")) && !str::Eq(normalized, StrL("SteadfastPDF"))) ||
+                fi->fileSizeUncompressed != 0) {
+                return {};
+            }
+            directory = true;
+            continue;
+        }
+        int j = 0;
+        while (j < dimofi(names) && !str::Eq(normalized, names[j])) {
+            j++;
+        }
+        constexpr int kMaxMember = 128 * 1024 * 1024;
+        if (j == dimofi(names) || seen[j] || fi->fileSizeUncompressed <= 0 ||
+            fi->fileSizeUncompressed > kMaxMember) {
+            return {};
+        }
+        total += fi->fileSizeUncompressed;
+        if (total > 256LL * 1024 * 1024) {
+            return {};
+        }
+        seen[j] = true;
+        if (j == 0) {
+            exeId = fi->fileId;
+        }
+    }
+    for (bool present : seen) {
+        if (!present) {
+            return {};
+        }
+    }
+    auto* entry = ar.GetFileDataById(exeId);
+    if (!entry || !entry->data || entry->failed) {
+        return {};
+    }
+    return Str(entry->data, entry->fileSizeUncompressed);
+}
+
+static bool WriteNewUpdateExe(Str path, Str data) {
+    HANDLE h = CreateFileW(CWStrTemp(path), GENERIC_WRITE, 0, nullptr, CREATE_NEW,
+                           FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+    if (h == INVALID_HANDLE_VALUE) {
+        return false;
+    }
+    DWORD written = 0;
+    bool ok = WriteFile(h, data.s, (DWORD)len(data), &written, nullptr) && written == (DWORD)len(data);
+    ok = ok && FlushFileBuffers(h);
+    ok = CloseHandle(h) && ok;
+    if (!ok) {
+        file::Delete(path);
+    }
+    return ok;
+}
+
 static void DownloadUpdateAsync(DownloadUpdateAsyncData* data) {
     auto* hwndForNotif = data->hwndForNotif;
     auto* updateInfo = data->updateInfo;
 
     constexpr i64 kMaxUpdateDownloadSize = 256LL * 1024 * 1024;
-    TempStr stub = GetTempFilePathTemp(StrL("steadfast-update"));
-    TempStr updatePath;
-    if (len(stub) > 0) {
-        file::Delete(stub);
-        updatePath = str::JoinTemp(stub, StrL(".exe"));
-    }
+    // GetTempFilePathTemp reserves a unique file. Download there rather than
+    // naming the ZIP .exe, and verify the bytes before opening the archive.
+    TempStr stub = GetTempFilePathTemp(StrL("sum"));
+    TempStr updatePath = len(stub) > 0 ? str::JoinTemp(stub, StrL(".exe")) : Str{};
     UpdateProgressData pd;
     pd.hwndForNotif = hwndForNotif;
     auto cb = MkFunc1<UpdateProgressData, HttpProgress*>(UpdateProgressCb, &pd);
-    bool ok = len(updatePath) > 0 && HttpGetToFile(updateInfo->dlURL, updatePath, cb, kMaxUpdateDownloadSize);
-    logf("DownloadUpdateAsync: HttpGetToFile(): ok=%d, downloaded to '%s'\n", (int)ok, updatePath);
-    ok = ok && VerifyUpdateFileSha256(updatePath, updateInfo->dlSha256);
+    bool ok = len(stub) > 0 && HttpGetToFile(updateInfo->dlURL, stub, cb, kMaxUpdateDownloadSize);
     if (ok) {
-        updateInfo->installerPath = str::Dup(updatePath);
-    } else {
-        logf("DownloadUpdateAsync: SHA-256 verification failed\n");
-        file::Delete(updatePath);
+        AutoCloseHandle zipGuard = CreateFileW(CWStrTemp(stub), GENERIC_READ, FILE_SHARE_READ,
+                                              nullptr, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+        BY_HANDLE_FILE_INFORMATION attrs{};
+        bool regular = zipGuard != INVALID_HANDLE_VALUE && GetFileInformationByHandle(zipGuard, &attrs) &&
+                       attrs.nNumberOfLinks == 1 && attrs.nFileSizeHigh == 0 &&
+                       attrs.nFileSizeLow <= kMaxUpdateDownloadSize &&
+                       !(attrs.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT));
+        Str bytes = regular ? file::ReadFile(stub) : Str{};
+        defer { str::Free(bytes); };
+        Archive ar;
+        if (VerifyUpdateBytesSha256(bytes, updateInfo->dlSha256) && ar.OpenFromData(bytes, false)) {
+            Str exe = ExtractClassicUpdateExe(ar);
+            if (exe && WriteNewUpdateExe(updatePath, exe)) {
+                if (IsMatchingClassicUpdateExe(updatePath, updateInfo->latestVer)) {
+                    u8 digest[32]{};
+                    CalcSHA2Digest(exe, digest);
+                    updateInfo->installerSha256 =
+                        str::Dup(str::JoinTemp(StrL("sha256:"), str::MemToHexTemp(Str((char*)digest, sizeof(digest)))));
+                    updateInfo->installerPath = str::Dup(updatePath);
+                } else {
+                    file::Delete(updatePath);
+                }
+            }
+        }
+    }
+    if (len(stub) > 0) {
+        file::Delete(stub);
+    }
+    if (!updateInfo->installerPath) {
+        logf("DownloadUpdateAsync: Classic package verification or extraction failed\n");
     }
 
     // process the rest on ui thread to avoid threading issues
@@ -289,8 +416,7 @@ static void DownloadUpdateAsync(DownloadUpdateAsyncData* data) {
     uitask::Post(fn, "TaskShowAutoUpdateDialog");
 }
 
-// pre-release builds surface an available update with a bottom-left notification
-// whose "Download and update" link triggers a one-click download + install
+// Surface an available update with an explicit download action.
 static void ShowUpdateAvailableNotification(MainWindow* win, UpdateInfo* updateInfo) {
     if (!win || !updateInfo) {
         return;
@@ -325,6 +451,13 @@ static void ShowUpdateAvailableNotification(MainWindow* win, UpdateInfo* updateI
 // download + install the update surfaced by the pre-release update notification
 void DownloadAndInstallPendingUpdate(MainWindow* win) {
     if (!win || !gPendingUpdate) {
+        return;
+    }
+    if (!HasPermission(Perm::InternetAccess) || !HasPermission(Perm::SavePreferences) ||
+        len(GetInstalledClassicUpdateDirTemp()) == 0) {
+        delete gPendingUpdate;
+        gPendingUpdate = nullptr;
+        RemoveNotificationsForGroup(win->hwndCanvas, kNotifUpdateAvailable);
         return;
     }
     // a check or download is running: it offers the update itself. Starting
@@ -515,8 +648,12 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
         return ERROR_WINHTTP_CONNECTION_ERROR;
     }
 
-    // Windows releases are ZIP archives; open the release page rather than treating one as an installer.
-    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), {}, gIsPreReleaseBuild);
+    // Automatic installation is limited to the exact registered Classic x64
+    // stable edition. Portable, nonstandard and pre-release builds keep the
+    // existing download-page fallback.
+    Str asset = !gIsPreReleaseBuild && len(GetInstalledClassicUpdateDirTemp()) > 0
+                    ? StrL("SteadfastPDF-Classic-64.zip") : Str{};
+    UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), asset, gIsPreReleaseBuild);
     if (!updateInfo) {
         logf("ShowAutoUpdateDialog: ParseGitHubReleaseInfo() failed. URL: '%s'\nAuto update data:\n%s\n", url,
              ToStr(*data));
@@ -545,8 +682,10 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
         return 0;
     }
 
-    if (len(updateInfo->dlURL) == 0) {
-        // currently for release builds we don't set this and redirecto to a website instead
+    Str digestHex;
+    if (len(updateInfo->dlURL) == 0 || !ParseSha256Digest(updateInfo->dlSha256, &digestHex) ||
+        !str::StartsWith(updateInfo->dlSha256, StrL("sha256:"))) {
+        // Unsupported configurations and missing packages use the release page.
         logf("ShowAutoUpdateDialog: didn't find download url. Auto update data:\n%s\n", ToStr(*data));
         RemoveNotificationsForGroup(win, kNotifUpdateCheckInProgress);
         NotifyUserOfUpdate(updateInfo);
@@ -561,25 +700,12 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
         return 0;
     }
 
-    // pre-release automatic check: don't download yet. Show a bottom-left
-    // notification whose "Download and update" link does the download + install.
-    if (updateCheckType == UpdateCheck::Automatic && gIsPreReleaseBuild) {
-        RemoveNotificationsForGroup(hwndForNotif, kNotifUpdateCheckInProgress);
-        delete gPendingUpdate;       // drop any update from a previous check
-        gPendingUpdate = updateInfo; // take ownership (freed when installed/replaced)
-        ShowUpdateAvailableNotification(win, updateInfo);
-        return 0;
-    }
-
-    // download the installer to make update feel instant to the user
-    logf("ShowAutoUpdateDialog: starting to download '%s'\n", updateInfo->dlURL);
-    gUpdateCheckInProgress = true;
-
-    auto* fnData = new DownloadUpdateAsyncData;
-    fnData->hwndForNotif = hwndForNotif;
-    fnData->updateInfo = updateInfo;
-    auto fn = MkFunc0<DownloadUpdateAsyncData>(DownloadUpdateAsync, fnData);
-    RunAsync(fn, StrL("DownloadUpdateAsync"));
+    // An automatic check is not consent to download a full program package.
+    // Present the existing explicit Update action for manual checks as well.
+    RemoveNotificationsForGroup(hwndForNotif, kNotifUpdateCheckInProgress);
+    delete gPendingUpdate;       // drop any update from a previous check
+    gPendingUpdate = updateInfo; // take ownership (freed when installed/replaced)
+    ShowUpdateAvailableNotification(win, updateInfo);
     return 0;
 }
 
@@ -670,7 +796,66 @@ void StartAsyncUpdateCheck(MainWindow* win, UpdateCheck updateCheckType) {
 #if IS_DEBUG
 #include "base/tests/UtAssert.h"
 
+
+// A minimal stored ZIP in memory, using real local/central headers and the
+// CRC32 of the one-byte payload "x". Exercise the actual archive reader,
+// without network access or requiring an external archiver.
+static void ClassicUpdateZipTests() {
+    const char* names[] = {"SteadfastPDF/SteadfastPDF.exe", "SteadfastPDF/libsumatrapdf.dll",
+                           "SteadfastPDF/PdfFilter.dll", "SteadfastPDF/PdfPreview.dll",
+                           "SteadfastPDF/sumatrapdf-tool.exe"};
+    auto test = [&](const char** entries, int count, bool expected) {
+        str::Builder zip;
+        auto word = [&](u32 value, int bytes) {
+            char b[4]{};
+            for (int i = 0; i < bytes; i++) {
+                b[i] = (char)(value >> (i * 8));
+            }
+            zip.Append(Str(b, bytes));
+        };
+        u32 offsets[8]{};
+        utassert(count <= dimofi(offsets));
+        for (int i = 0; i < count; i++) {
+            offsets[i] = (u32)len(zip);
+            word(0x04034b50, 4);
+            word(20, 2); word(0, 2); word(0, 2); word(0, 2); word(0, 2);
+            word(0x8cdc1683, 4); word(1, 4); word(1, 4);
+            word((u32)strlen(entries[i]), 2); word(0, 2);
+            zip.Append(Str(entries[i]));
+            zip.Append(StrL("x"));
+        }
+        u32 central = (u32)len(zip);
+        for (int i = 0; i < count; i++) {
+            word(0x02014b50, 4);
+            word(20, 2); word(20, 2); word(0, 2); word(0, 2); word(0, 2); word(0, 2);
+            word(0x8cdc1683, 4); word(1, 4); word(1, 4);
+            word((u32)strlen(entries[i]), 2); word(0, 2); word(0, 2);
+            word(0, 2); word(0, 2); word(0, 4); word(offsets[i], 4);
+            zip.Append(Str(entries[i]));
+        }
+        u32 centralSize = (u32)len(zip) - central;
+        word(0x06054b50, 4); word(0, 2); word(0, 2); word((u32)count, 2); word((u32)count, 2);
+        word(centralSize, 4); word(central, 4); word(0, 2);
+        Archive a;
+        utassert(a.OpenFromData(ToStr(zip), false));
+        Str result = ExtractClassicUpdateExe(a);
+        utassert(expected ? str::Eq(result, StrL("x")) : !result);
+    };
+    test(names, dimofi(names), true);
+    test(names, dimofi(names) - 1, false);
+    const char* duplicate[] = {names[0], names[1], names[2], names[3], names[4], names[0]};
+    test(duplicate, dimofi(duplicate), false);
+    const char* traversal[] = {names[0], names[1], names[2], names[3], names[4], "SteadfastPDF/../other.exe"};
+    test(traversal, dimofi(traversal), false);
+    const char* wrongEdition[] = {"SteadfastPDF/SteadfastPDF-NG.exe", names[1], names[2], names[3], names[4]};
+    test(wrongEdition, dimofi(wrongEdition), false);
+    utassert(VerifyUpdateBytesSha256(StrL("x"), StrL("sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881")));
+    utassert(!VerifyUpdateBytesSha256(StrL("y"), StrL("sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881")));
+    utassert(!VerifyUpdateBytesSha256(StrL("x"), {}));
+}
+
 void UpdateTempFileTests() {
+    ClassicUpdateZipTests();
     utassert(IsUpdateTempFileName(StrL("sum17E3.tmp")));
     utassert(IsUpdateTempFileName(StrL("sum17E3.tmp.exe")));
     utassert(IsUpdateTempFileName(StrL("SUM17e3.TMP.EXE")));

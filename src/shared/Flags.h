@@ -117,6 +117,7 @@ struct Flags {
     bool install = false;
     bool installFromPortable = false;
     bool upgradeInstalled = false;
+    Str upgradeInstalledFromReader; // verified updater executable's SHA-256
     Str applyShellOptions;
     Str crashFiles;
     bool uninstall = false;

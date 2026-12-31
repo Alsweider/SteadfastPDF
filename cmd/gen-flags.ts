@@ -101,6 +101,7 @@ const args = [
     "ApplyShellOptions", "apply-shell-options",
     "CrashFiles", "crash-files",
     "UpgradeInstalled", "upgrade-installed",
+    "UpgradeInstalledFromReader", "upgrade-installed-from-reader",
 ];
 
 function generateCode(): string {

@@ -238,14 +238,11 @@ static bool IsNewerMatchingInstall(const InstallIdentity& candidate, const Insta
     return false;
 }
 
-TempStr GetPortableUpgradeDirTemp(bool* machineScope) {
-    // The release offers x64 Windows builds only. Do not mix registry views or architectures.
+// A dual registration is ambiguous. Never select one of two installations
+// on behalf of the reader, or use an unregistered Program Files directory.
+static TempStr UniqueUpgradeInstallDirTemp(bool* machineScope) {
     if (!IsProcess64() || IsArmBuild() || gPluginMode || gIsStoreBuild || !CanAccessDisk() ||
-        !HasPermission(Perm::RegistryAccess) || !IsRunningInPortableMode()) {
-        return {};
-    }
-    InstallIdentity candidate;
-    if (!ReadInstallIdentity(GetModuleHandleW(nullptr), candidate) || candidate.version[3] != 65535) {
+        !HasPermission(Perm::RegistryAccess)) {
         return {};
     }
     TempStr key = GetRegPathUninstTemp(StrL(kAppName));
@@ -265,17 +262,66 @@ TempStr GetPortableUpgradeDirTemp(bool* machineScope) {
         }
         dir = path::GetDirTemp(dir);
     }
-    if (!dir::Exists(dir) || path::IsSame(dir, GetSelfExeDirTemp())) {
-        return {};
-    }
-    TempStr installedExe = path::JoinTemp(dir, Str(kExeName));
-    if (!file::Exists(installedExe) || !IsNewerMatchingInstall(candidate, ReadInstalledIdentity(installedExe))) {
+    if (!dir::Exists(dir) || !file::Exists(path::JoinTemp(dir, Str(kExeName)))) {
         return {};
     }
     if (machineScope) {
         *machineScope = len(machine) > 0;
     }
     return dir;
+}
+
+TempStr GetPortableUpgradeDirTemp(bool* machineScope) {
+    bool machine = false;
+    TempStr dir = UniqueUpgradeInstallDirTemp(&machine);
+    if (len(dir) == 0 || !IsRunningInPortableMode()) {
+        return {};
+    }
+    InstallIdentity candidate;
+    if (len(dir) == 0 || path::IsSame(dir, GetSelfExeDirTemp()) ||
+        !ReadInstallIdentity(GetModuleHandleW(nullptr), candidate) || candidate.version[3] != 65535 ||
+        !IsNewerMatchingInstall(candidate, ReadInstalledIdentity(path::JoinTemp(dir, Str(kExeName))))) {
+        return {};
+    }
+    if (machineScope) {
+        *machineScope = machine;
+    }
+    return dir;
+}
+
+// Only the registered, currently running Classic installation is eligible.
+// Do not auto-relaunch an elevated reader, a custom profile, NG, or a store build.
+TempStr GetInstalledClassicUpdateDirTemp() {
+#ifdef SUMATRA_NG
+    return {};
+#else
+    if (gForTesting || !CanAccessDisk() || !HasPermission(Perm::RegistryAccess) ||
+        !HasPermission(Perm::SavePreferences) || IsRunningInPortableMode() || IsProcessRunningElevated() ||
+        (gCli && len(gCli->appdataDir) > 0)) {
+        return {};
+    }
+    bool machine = false;
+    TempStr dir = UniqueUpgradeInstallDirTemp(&machine);
+    InstallIdentity installed;
+    if (len(dir) == 0 || (!machine && IsPathUnderProgramFiles(dir)) ||
+        !path::IsSame(path::JoinTemp(dir, Str(kExeName)), GetSelfExePathTemp()) ||
+        !ReadInstallIdentity(GetModuleHandleW(nullptr), installed) || installed.edition != 1) {
+        return {};
+    }
+    return dir;
+#endif
+}
+
+bool IsMatchingClassicUpdateExe(Str exe, Str releaseTag) {
+    InstallIdentity current;
+    InstallIdentity candidate = ReadInstalledIdentity(exe);
+    if (!ReadInstallIdentity(GetModuleHandleW(nullptr), current) || current.edition != 1 ||
+        candidate.version[3] != 65535 || !IsNewerMatchingInstall(candidate, current)) {
+        return false;
+    }
+    // GitHub tag and embedded resource must agree, not merely be newer.
+    TempStr tag = fmt("v%u.%u.%u", (u32)candidate.version[0], (u32)candidate.version[1], (u32)candidate.version[2]);
+    return str::Eq(tag, releaseTag) || str::Eq(Str(tag.s + 1, len(tag) - 1), releaseTag);
 }
 
 static bool InstalledReaderIsRunning(Str dir);
@@ -671,15 +717,107 @@ int RunPortableUpgrade(Str expectedDir) {
         ShowPortableUpgradeMsg(nullptr, Tr("No matching older SteadfastPDF installation was found."), MB_OK | MB_ICONWARNING);
         return 1;
     }
-    if (machine && !IsProcessRunningElevated()) {
-        TempStr args = str::JoinTemp(StrL("-upgrade-installed -install-dir "), QuoteCmdLineArgTemp(dir));
-        return LaunchElevated(GetSelfExePathTemp(), args) ? 0 : 1;
+    const bool fromReader = len(gCli->upgradeInstalledFromReader) > 0;
+    const bool elevated = IsProcessRunningElevated();
+    HANDLE sourceGuard = INVALID_HANDLE_VALUE;
+    defer {
+        if (sourceGuard != INVALID_HANDLE_VALUE) {
+            CloseHandle(sourceGuard);
+        }
+    };
+    if (fromReader) {
+        // Pin the downloaded image against writing/deletion throughout the
+        // update, including the UAC transition. Verify the digest again in
+        // both processes; resource metadata alone is not integrity checking.
+        sourceGuard = CreateFileW(CWStrTemp(GetSelfExePathTemp()), GENERIC_READ, FILE_SHARE_READ,
+                                  nullptr, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+        BY_HANDLE_FILE_INFORMATION attrs{};
+        if (sourceGuard == INVALID_HANDLE_VALUE || !GetFileInformationByHandle(sourceGuard, &attrs) ||
+            attrs.nNumberOfLinks != 1 || attrs.nFileSizeHigh != 0 || attrs.nFileSizeLow > 128U * 1024U * 1024U ||
+            (attrs.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT))) {
+            return 1;
+        }
+        Str imageBytes = file::ReadFile(GetSelfExePathTemp());
+        if (len(imageBytes) == 0) {
+            str::Free(imageBytes);
+            ShowPortableUpgradeMsg(nullptr, Tr("The update could not be started."), MB_OK | MB_ICONWARNING);
+            return 1;
+        }
+        u8 digest[32]{};
+        CalcSHA2Digest(imageBytes, digest);
+        str::Free(imageBytes);
+        TempStr actual = str::JoinTemp(StrL("sha256:"), str::MemToHexTemp(Str((char*)digest, sizeof(digest))));
+        if (!str::EqI(actual, gCli->upgradeInstalledFromReader)) {
+            ShowPortableUpgradeMsg(nullptr, Tr("The update could not be started."), MB_OK | MB_ICONWARNING);
+            return 1;
+        }
+        InstallIdentity candidate;
+        if (!ReadInstallIdentity(GetModuleHandleW(nullptr), candidate) || candidate.edition != 1) {
+            return 1;
+        }
+        // Per-user updates never request elevation under a different account.
+        if (!machine && elevated) {
+            return 1;
+        }
+        // The reader requests its usual Exit command, including unsaved-document
+        // and settings prompts. A cancellation or another reader prevents replacement.
+        if (!elevated) {
+            constexpr int kWaitMs = 120000;
+            for (int waited = 0; waited < kWaitMs && InstalledReaderIsRunning(dir); waited += 250) {
+                SleepInMs(250);
+            }
+            if (InstalledReaderIsRunning(dir)) {
+                ShowPortableUpgradeMsg(nullptr, Tr("Close the installed SteadfastPDF and try again."), MB_OK | MB_ICONWARNING);
+                return 1;
+            }
+            TempStr confirm = fmt("%s\n\n%s", Tr("Install and relaunch"), dir);
+            if (MessageBoxW(nullptr, CWStrTemp(confirm), CWStrTemp(Tr("SteadfastPDF Update")),
+                            MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONQUESTION) != IDOK) {
+                // No replacement has begun. Reopen the same registered reader.
+                bool scope = false;
+                TempStr current = GetPortableUpgradeDirTemp(&scope);
+                if (len(current) > 0 && scope == machine && path::IsSame(current, dir) &&
+                    !InstalledReaderIsRunning(dir)) {
+                    CreateProcessHelper(path::JoinTemp(dir, Str(kExeName)),
+                                        fmt("-sleep-ms 500 -delete-file %s", QuoteCmdLineArgTemp(GetSelfExePathTemp())));
+                }
+                return 1;
+            }
+        }
     }
-    TempStr prompt = fmt(Tr("Update the existing SteadfastPDF installation in:\n%s\n\nSave your work and close the installed copy before continuing.").s,
-                         dir);
-    if (MessageBoxW(nullptr, CWStrTemp(prompt), CWStrTemp(Tr("SteadfastPDF Update")),
-                    MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONQUESTION) != IDOK) {
-        return 0;
+    if (machine && !elevated) {
+        TempStr args = str::JoinTemp(StrL("-upgrade-installed -install-dir "), QuoteCmdLineArgTemp(dir));
+        if (!fromReader) {
+            return LaunchElevated(GetSelfExePathTemp(), args) ? 0 : 1;
+        }
+        // Keep the unelevated helper and its image lock alive during UAC.
+        args = fmt("%s -upgrade-installed-from-reader %s", args, QuoteCmdLineArgTemp(gCli->upgradeInstalledFromReader));
+        int result = RunElevatedAndWait(GetSelfExePathTemp(), args);
+        if (result != 0) {
+            ShowPortableUpgradeMsg(nullptr, Tr("The update could not be started."), MB_OK | MB_ICONWARNING);
+            return result;
+        }
+        // A successful elevated helper must have installed this exact edition/version.
+        InstallIdentity expected;
+        InstallIdentity installed = ReadInstalledIdentity(path::JoinTemp(dir, Str(kExeName)));
+        bool stillMachine = false;
+        TempStr reg = UniqueUpgradeInstallDirTemp(&stillMachine);
+        if (len(reg) == 0 || !stillMachine || !path::IsSame(reg, dir) ||
+            !ReadInstallIdentity(GetModuleHandleW(nullptr), expected) || installed.edition != expected.edition ||
+            memcmp(installed.version, expected.version, sizeof(expected.version)) != 0) {
+            return 1;
+        }
+        // Relaunch only from the original, unelevated helper.
+        return CreateProcessHelper(path::JoinTemp(dir, Str(kExeName)),
+                                   fmt("-sleep-ms 500 -delete-file %s", QuoteCmdLineArgTemp(GetSelfExePathTemp()))) ? 0 : 1;
+    }
+    if (!fromReader) {
+        TempStr prompt = fmt(Tr("Update the existing SteadfastPDF installation in:\n%s\n\nSave your work and close the installed copy before continuing.").s,
+                             dir);
+        if (MessageBoxW(nullptr, CWStrTemp(prompt), CWStrTemp(Tr("SteadfastPDF Update")),
+                        MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONQUESTION) != IDOK) {
+            return 0;
+        }
     }
     if (InstalledReaderIsRunning(dir)) {
         ShowPortableUpgradeMsg(nullptr, Tr("Close the installed SteadfastPDF and try again."), MB_OK | MB_ICONWARNING);
@@ -757,6 +895,24 @@ int RunPortableUpgrade(Str expectedDir) {
                                MB_RETRYCANCEL | MB_DEFBUTTON2 | MB_ICONWARNING) != IDRETRY) {
             return 1;
         }
+    }
+    if (fromReader) {
+        // Do not open the new reader with administrative rights. In the machine
+        // case the unelevated helper is waiting and will relaunch it instead.
+        if (elevated) {
+            return 0;
+        }
+        bool stillMachine = true;
+        TempStr reg = UniqueUpgradeInstallDirTemp(&stillMachine);
+        InstallIdentity expected;
+        InstallIdentity installed = ReadInstalledIdentity(path::JoinTemp(dir, Str(kExeName)));
+        if (len(reg) == 0 || stillMachine || !path::IsSame(reg, dir) ||
+            !ReadInstallIdentity(GetModuleHandleW(nullptr), expected) || installed.edition != expected.edition ||
+            memcmp(installed.version, expected.version, sizeof(expected.version)) != 0) {
+            return 1;
+        }
+        return CreateProcessHelper(path::JoinTemp(dir, Str(kExeName)),
+                                   fmt("-sleep-ms 500 -delete-file %s", QuoteCmdLineArgTemp(GetSelfExePathTemp()))) ? 0 : 1;
     }
     ShowPortableUpgradeMsg(nullptr, Tr("The update is installed. Restart SteadfastPDF to use it."), MB_OK | MB_ICONINFORMATION);
     return 0;
