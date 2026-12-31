@@ -105,6 +105,7 @@ function checkSharedRegistered(out: string[]): void {
 
 // Tests that are deliberately not in any suite, with the reason
 const unregisteredTests: Record<string, string> = {
+  "pdf-snapshot-recovery": "builds test_mupdf separately in the Linux workflow",
   "issue-6000": "toolbar tooltip needs a live pointer; see run-almost-all.ts header",
   "ai-chat": "calls a real AI provider",
   "ai-chat-replay": "debug helper for the chat webview",

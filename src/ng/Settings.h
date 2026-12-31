@@ -1403,6 +1403,9 @@ struct Settings {
     // number of minutes between automatic saves of the reading progress
     // and open documents; 0 disables automatic saves
     int saveSessionInterval;
+    // save local recovery data for unsaved PDF edits every
+    // SaveSessionInterval minutes (0 disables saving)
+    bool annotationRecovery;
     // if true, create an atomic .bak backup of the settings file before
     // saving changes
     bool createSettingsBackup;

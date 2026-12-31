@@ -7,7 +7,9 @@ Select a passage in a PDF and press `A` to highlight it or `U` to underline it. 
 - To keep the original, choose **Save Annotations to a new PDF** and give the copy a distinct name.
 - To update the open PDF, press `Ctrl + Shift + S`. Check the path first when several copies are open.
 
-Reopen the saved file to verify the result. **Automatic session saving does not save unsaved annotations.** For a read-only document, save to a writable folder.
+Reopen the saved file to verify the result. For a read-only document, save to a writable folder.
+
+**Session saving alone does not protect unsaved annotations.** Enable [PDF edit recovery](Sessions.md#recover-unsaved-pdf-edits) before editing if you want a separate local checkpoint. After a crash, reopen the unchanged original to recover the edits as a new PDF.
 
 ## Search syntax
 

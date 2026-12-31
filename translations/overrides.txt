@@ -40087,3 +40087,9 @@ pt:Não foi possível guardar o registo local.
 ru:Не удалось сохранить локальный журнал.
 tw:無法儲存本機記錄。
 uk:Не вдалося зберегти локальний журнал.
+:Recover PDF edits as a separate copy
+de:PDF-Änderungen als eigene Kopie wiederherstellen
+:PDF recovery data could not be saved. Save your changes manually.
+de:Die PDF-Sicherung ist fehlgeschlagen. Bitte die Änderungen von Hand speichern.
+:Could not recover PDF edits. Check the original file and recovery data.
+de:Die PDF-Änderungen konnten nicht wiederhergestellt werden. Bitte Originaldatei und Sicherung prüfen.

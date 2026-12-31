@@ -141,6 +141,7 @@ static void MaybeSaveSessionPeriodically() {
     // Update before saving to prevent duplicate saves from other windows.
     gLastSessionSaveTime = now;
     SaveSettingsNow();
+    SaveAnnotationCheckpoints();
 }
 
 struct ShellView {

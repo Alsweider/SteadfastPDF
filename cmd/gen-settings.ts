@@ -1759,6 +1759,12 @@ const globalPrefs: Field[] = [
     "number of minutes between automatic saves of the reading progress and open documents; 0 disables automatic saves",
   ).ver("3.7"),
   field(
+    "AnnotationRecovery",
+    Bool,
+    false,
+    "save local recovery data for unsaved PDF edits every SaveSessionInterval minutes (0 disables saving)",
+  ),
+  field(
     "CreateSettingsBackup",
     Bool,
     true,
@@ -2847,6 +2853,7 @@ const globalPrefsLayout = [
   "RememberStatePerDocument",
   "RestoreSession",
   "SaveSessionInterval",
+  "AnnotationRecovery",
   "CreateSettingsBackup",
   "OfflineMode",
   "EnableAI",

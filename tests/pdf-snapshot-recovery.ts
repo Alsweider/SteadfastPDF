@@ -6,7 +6,9 @@ import { join } from "node:path";
 import { root as ROOT } from "../cmd/helper/ng-compile";
 import { findToolchain, hostPlatform } from "../cmd/helper/ng-toolchain";
 
-const fail = (message: string): never => { throw new Error(message); };
+const fail = (message: string): never => {
+  throw new Error(message);
+};
 const tc = findToolchain(ROOT, hostPlatform(), false, fail);
 const env = { ...process.env, ...tc.env };
 const probe = join(ROOT, "out", tc.plat, "rel", tc.msvcStyle ? "test_mupdf.exe" : "test_mupdf");
@@ -21,7 +23,11 @@ function digest(path: string) {
 
 async function terminateAfterSnapshot(original: string, checkpoint: string, password: string[]) {
   const proc = Bun.spawn([probe, "-snapshot-crash", original, checkpoint, ...password], {
-    cwd: ROOT, env, stdin: "pipe", stdout: "pipe", stderr: "inherit",
+    cwd: ROOT,
+    env,
+    stdin: "pipe",
+    stdout: "pipe",
+    stderr: "inherit",
   });
   const reader = proc.stdout.getReader();
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -57,7 +63,7 @@ async function terminateAfterSnapshot(original: string, checkpoint: string, pass
   run([probe, "-snapshot-check", checkpoint, ...password], 30000);
 }
 
-export async function testit() {
+export async function testit(): Promise<void> {
   if (!process.argv.includes("--no-build"))
     run([process.execPath, join(ROOT, "cmd", "ng-build.ts"), "-rel", "test_mupdf"]);
   const dir = mkdtempSync(join(tmpdir(), "pdf-snapshot-recovery-"));

@@ -466,6 +466,7 @@ const commandsRaw = [
     "CmdProtectSavedCredentials", "Protect saved credentials...",
     "CmdManageOptionalFonts", "Additional fonts...",
     "CmdShowInstallerLog", "Show Installation Log",
+    "CmdRecoverAnnotations", "Recover PDF edits as a separate copy",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them

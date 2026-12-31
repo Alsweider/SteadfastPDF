@@ -1194,6 +1194,7 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, rememberStatePerDocument), SettingType::Bool, true},
     {offsetof(Settings, restoreSession), SettingType::Bool, true},
     {offsetof(Settings, saveSessionInterval), SettingType::Int, 5},
+    {offsetof(Settings, annotationRecovery), SettingType::Bool, false},
     {offsetof(Settings, createSettingsBackup), SettingType::Bool, true},
     {offsetof(Settings, offlineMode), SettingType::Bool, false, true},
     {offsetof(Settings, enableAI), SettingType::Bool, false, true},
@@ -1412,32 +1413,32 @@ const StructInfo gSettingsInfo = {
     "\0NoCaj2pdfConverterDownload\0HomePageSortByFrequentlyRead\0HomePageSortBy\0HomePageViewMode\0ThumbnailsType\0Thum"
     "bnailCacheDir\0FilePicker\0PrinterUI\0ReloadModifiedDocuments\0ShowSignatureStatus\0OfdTrustedCertificates\0Tempor"
     "aryFileShowNotification\0TemporaryFileDestDir\0DownloadDirectory\0TemporaryFileAutoMove\0RememberOpenedFiles\0Reme"
-    "mberStatePerDocument\0RestoreSession\0SaveSessionInterval\0CreateSettingsBackup\0OfflineMode\0EnableAI\0EnableOnli"
-    "neTranslation\0KeepMissingSessionTabs\0ReuseInstance\0OpenOnOtherDesktop\0ShowMenubar\0ShowMenubarWithTabs\0ShowPa"
-    "geNumberInTabs\0ShowHomePageReadingProgress\0ShowChaptersInEbooks\0ShowTips\0CustomColors\0ShowToolbar\0Toolbar\0T"
-    "oolbarPosition\0PageInfoLocation\0ReadingProgressBarDy\0SearchUIFloating\0ShowFavorites\0SidebarBottomView\0ShowSi"
-    "debarMiddle\0SortFavoritesByName\0FavoritesManualOrder\0ShowToc\0AlwaysShowSidebar\0ShowThumbnailsIfNoToc\0Sidebar"
-    "OnRight\0SidebarAutoHide\0SidebarWindowSize\0ShowLinks\0ShowDocumentErrors\0HighlightFormFields\0ClickEdgeToTurnPa"
-    "ge\0DisableLinks\0MouseMode\0ExplorerQuickLook\0RememberViewOffsetOnPageTurn\0PreviousPageAtBottom\0MouseWheelTurn"
-    "sPage\0InvertMouseWheel\0ScrollEdgeTurnsPage\0ShowDocumentFocusIndicator\0ShowAnnotationNotification\0ShowAnnotati"
-    "onWindowOnOpen\0ShowFileNavigateHint\0ShowAnnotationAuthorInTooltip\0ShowTocPageNumbers\0TocWrapText\0AutoGenerate"
-    "TOC\0ShowStartPage\0DisableCrashReports\0SidebarDx\0Scrollbars\0ScrollbarInSinglePage\0SmoothScroll\0ScrollLineAmo"
-    "unt\0SaveMemory\0PaddingAfterLastPage\0ContinuousScrollFollowsRotation\0IgnoreDestinationZoom\0HighlightLinkDestin"
-    "ation\0FlashFindMatch\0CitationHoverDelay\0OfficeUseExternalConverter\0OcrEngine\0OcrLanguage\0ReadAloudVoiceId\0R"
-    "eadAloudSpeed\0ReadAloudUseEpubNarration\0ReadAloudSentenceColor\0ReadAloudWordColor\0ReadingAutoScrollSpeed\0Read"
-    "ingAutoScrollMinutes\0ReadingBar\0FastScrollOverScrollbar\0PreventSleepInFullscreen\0TabWidth\0TabsEqualWidth\0The"
-    "me\0HelpTheme\0LastLightTheme\0LastDarkTheme\0DocumentColorsFollowTheme\0DocumentColorSource\0DocumentImageColors"
-    "\0TocDy\0SidebarMiddleDy\0ToolbarCustomLayout\0ToolbarShowReadAloud\0ToolbarSize\0TreeFontName\0TreeFontSize\0UIFo"
-    "ntSize\0DisableAntiAlias\0EngineeringDrawingEnhance\0ShowLineWeights\0DisableAutoLinks\0UseSysColors\0UseTabs\0Sho"
-    "wCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimple\0ZoomLevels\0ZoomIncrement\0ZoomWheelIn"
-    "crement\0FitWidthPercent\0\0FixedPageUI\0\0EBookUI\0\0ComicBookUI\0\0ImageUI\0\0ChmUI\0\0MarkdownUI\0\0HtmlUI\0\0C"
-    "laudeCode\0\0GrokBuild\0\0CodexBuild\0\0AntiGravity\0\0CustomAI\0\0AIChat\0\0AIChatSidebarDx\0\0TranslateToLang\0T"
-    "ranslateFromLang\0TranslateEngine\0TranslateClaudeModel\0\0Annotations\0\0ExternalViewers\0\0ForwardSearch\0\0Prin"
-    "terDefaults\0\0Fullscreen\0\0SelectionHandlers\0\0TextSnippets\0\0Stamps\0\0Shortcuts\0\0Themes\0\0TabGroups\0\0Cu"
-    "stomScreenDPI\0\0DebugDetectBlockedUI\0\0\0DefaultPasswords\0UiLanguage\0VersionToSkip\0WindowState\0WindowPos\0Se"
-    "archUIWindowPos\0AnnotationsWindowShowNote\0AnnotationsWindowExpanded\0AnnotationsWindowFollowPage\0AnnotationsWin"
-    "dowNoteLines\0HelpWindowPos\0AnnotationsWindowPos\0FileStates\0SessionData\0ReopenOnce\0TimeOfLastUpdateCheck\0Ope"
-    "nCountWeek\0PropWinPos\0CheckForUpdates\0OnlineApiKey\0OnlineServer\0\0",
+    "mberStatePerDocument\0RestoreSession\0SaveSessionInterval\0AnnotationRecovery\0CreateSettingsBackup\0OfflineMode\0"
+    "EnableAI\0EnableOnlineTranslation\0KeepMissingSessionTabs\0ReuseInstance\0OpenOnOtherDesktop\0ShowMenubar\0ShowMen"
+    "ubarWithTabs\0ShowPageNumberInTabs\0ShowHomePageReadingProgress\0ShowChaptersInEbooks\0ShowTips\0CustomColors\0Sho"
+    "wToolbar\0Toolbar\0ToolbarPosition\0PageInfoLocation\0ReadingProgressBarDy\0SearchUIFloating\0ShowFavorites\0Sideb"
+    "arBottomView\0ShowSidebarMiddle\0SortFavoritesByName\0FavoritesManualOrder\0ShowToc\0AlwaysShowSidebar\0ShowThumbn"
+    "ailsIfNoToc\0SidebarOnRight\0SidebarAutoHide\0SidebarWindowSize\0ShowLinks\0ShowDocumentErrors\0HighlightFormField"
+    "s\0ClickEdgeToTurnPage\0DisableLinks\0MouseMode\0ExplorerQuickLook\0RememberViewOffsetOnPageTurn\0PreviousPageAtBo"
+    "ttom\0MouseWheelTurnsPage\0InvertMouseWheel\0ScrollEdgeTurnsPage\0ShowDocumentFocusIndicator\0ShowAnnotationNotifi"
+    "cation\0ShowAnnotationWindowOnOpen\0ShowFileNavigateHint\0ShowAnnotationAuthorInTooltip\0ShowTocPageNumbers\0TocWr"
+    "apText\0AutoGenerateTOC\0ShowStartPage\0DisableCrashReports\0SidebarDx\0Scrollbars\0ScrollbarInSinglePage\0SmoothS"
+    "croll\0ScrollLineAmount\0SaveMemory\0PaddingAfterLastPage\0ContinuousScrollFollowsRotation\0IgnoreDestinationZoom"
+    "\0HighlightLinkDestination\0FlashFindMatch\0CitationHoverDelay\0OfficeUseExternalConverter\0OcrEngine\0OcrLanguage"
+    "\0ReadAloudVoiceId\0ReadAloudSpeed\0ReadAloudUseEpubNarration\0ReadAloudSentenceColor\0ReadAloudWordColor\0Reading"
+    "AutoScrollSpeed\0ReadingAutoScrollMinutes\0ReadingBar\0FastScrollOverScrollbar\0PreventSleepInFullscreen\0TabWidth"
+    "\0TabsEqualWidth\0Theme\0HelpTheme\0LastLightTheme\0LastDarkTheme\0DocumentColorsFollowTheme\0DocumentColorSource"
+    "\0DocumentImageColors\0TocDy\0SidebarMiddleDy\0ToolbarCustomLayout\0ToolbarShowReadAloud\0ToolbarSize\0TreeFontNam"
+    "e\0TreeFontSize\0UIFontSize\0DisableAntiAlias\0EngineeringDrawingEnhance\0ShowLineWeights\0DisableAutoLinks\0UseSy"
+    "sColors\0UseTabs\0ShowCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimple\0ZoomLevels\0ZoomI"
+    "ncrement\0ZoomWheelIncrement\0FitWidthPercent\0\0FixedPageUI\0\0EBookUI\0\0ComicBookUI\0\0ImageUI\0\0ChmUI\0\0Mark"
+    "downUI\0\0HtmlUI\0\0ClaudeCode\0\0GrokBuild\0\0CodexBuild\0\0AntiGravity\0\0CustomAI\0\0AIChat\0\0AIChatSidebarDx"
+    "\0\0TranslateToLang\0TranslateFromLang\0TranslateEngine\0TranslateClaudeModel\0\0Annotations\0\0ExternalViewers\0"
+    "\0ForwardSearch\0\0PrinterDefaults\0\0Fullscreen\0\0SelectionHandlers\0\0TextSnippets\0\0Stamps\0\0Shortcuts\0\0Th"
+    "emes\0\0TabGroups\0\0CustomScreenDPI\0\0DebugDetectBlockedUI\0\0\0DefaultPasswords\0UiLanguage\0VersionToSkip\0Win"
+    "dowState\0WindowPos\0SearchUIWindowPos\0AnnotationsWindowShowNote\0AnnotationsWindowExpanded\0AnnotationsWindowFol"
+    "lowPage\0AnnotationsWindowNoteLines\0HelpWindowPos\0AnnotationsWindowPos\0FileStates\0SessionData\0ReopenOnce\0Tim"
+    "eOfLastUpdateCheck\0OpenCountWeek\0PropWinPos\0CheckForUpdates\0OnlineApiKey\0OnlineServer\0\0",
     "\0\0default layout of pages. page aspect (3.7+): first open of a PDF, XPS, DjVu or PostScript file uses page 1 — "
     "taller than wide is continuous + fit width, wider than tall is single page + fit page; a remembered FileState "
     "still wins\0default zoom. valid values: fit page, fit width, fit height, fit content, fit visible or percent like "
@@ -1480,8 +1481,9 @@ const StructInfo gSettingsInfo = {
     "document doesn't remove it from the history. Also required for saving SessionData\0if true, store display "
     "settings for each document separately (i.e. everything after UseDefaultState in FileStates)\0if true, documents "
     "that were still open when the last window was closed (SessionData) are reopened at startup\0number of minutes "
-    "between automatic saves of the reading progress and open documents; 0 disables automatic saves\0if true, create "
-    "an atomic .bak backup of the settings file before saving changes\0block application network requests and browser "
+    "between automatic saves of the reading progress and open documents; 0 disables automatic saves\0save local "
+    "recovery data for unsaved PDF edits every SaveSessionInterval minutes (0 disables saving)\0if true, create an "
+    "atomic .bak backup of the settings file before saving changes\0block application network requests and browser "
     "links after restarting; retain other preferences\0explicitly enable AI chat and AI selection translation; "
     "disabled by default\0allow Google and DeepL selection translation; disabled by default\0if true, a document of "
     "the restored session that no longer exists keeps its tab, which shows that the file is missing; if false, its tab "
@@ -1673,7 +1675,7 @@ const StructInfo gSettingsInfo = {
     "Set from File / Link SumatraPDF Web. Do not share the settings file.\0an empty value means the public SumatraPDF "
     "Web site. The dialog does not edit it.\0\0Settings below are not recognized by the current version",
     false};
-static_assert(dimof(gSettingsFields) == 228);
+static_assert(dimof(gSettingsFields) == 229);
 static const char* gEnumTheme_1_PageColors[] = {"", "original", "interface", "custom", nullptr};
 static const FieldInfo gTheme_1_Fields[] = {
     {offsetof(Theme, name), SettingType::String, (intptr_t)""},

@@ -1255,6 +1255,7 @@ EXPORTS
 
 
 	pdf_write_document
+	pdf_write_snapshot
 
 	pdf_count_layers
 

@@ -653,6 +653,16 @@ class EngineBase {
 
     void SetFilePath(Str s);
 
+    // One writer per live document, even across tabs or reader instances.
+    struct RecoveryLease {
+        virtual ~RecoveryLease() = default;
+    };
+    RecoveryLease* recoveryLease = nullptr;
+    void ClearRecoveryLease() {
+        delete recoveryLease;
+        recoveryLease = nullptr;
+    }
+
   protected:
     virtual ~EngineBase();
 

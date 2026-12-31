@@ -1270,6 +1270,10 @@ MenuDef menuDefContextAnnotations[] = {
         CmdSaveAnnotationsNewFile,
     },
     {
+        TrN("Recover PDF edits as a separate copy"),
+        CmdRecoverAnnotations,
+    },
+    {
         TrN("Discard Changes"),
         CmdDiscardChanges,
     },
@@ -1546,6 +1550,10 @@ MenuDef menuDefContextTab[] = {
     {
         TrN("Save Changes to &New PDF..."),
         CmdSaveAnnotationsNewFile,
+    },
+    {
+        TrN("Recover PDF edits as a separate copy"),
+        CmdRecoverAnnotations,
     },
     {
         TrN("&Discard Changes"),

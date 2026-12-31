@@ -146,6 +146,7 @@ export async function testit(): Promise<void> {
     "DocumentColorSource",
     "DocumentImageColors",
     "RestoreSession",
+    "AnnotationRecovery",
     "OfflineMode",
     "Shortcuts.Cmd",
   ]) {

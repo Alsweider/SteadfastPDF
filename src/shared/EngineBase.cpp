@@ -1290,6 +1290,7 @@ TempStr EngineBase::GetErrorsTextTemp() {
 Func1<EngineBase*> gOnEngineDestroyed;
 
 EngineBase::~EngineBase() {
+    ClearRecoveryLease();
     gOnEngineDestroyed.Call(this);
     delete pageTextCache;
     str::Free(defaultExt);

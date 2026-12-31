@@ -4,6 +4,10 @@
 
 Check the pathname in **Properties**. A copy in a downloads directory has its own reading history. Check `RestoreSession` and `SaveSessionInterval`, then test with a permanent, writable profile. See [session recovery](Sessions.md).
 
+## My annotations are missing after a crash
+
+If [PDF edit recovery](Sessions.md#recover-unsaved-pdf-edits) was enabled, reopen the unchanged original at the same path with the same settings profile. Close other instances using that file. If a recovered copy already exists, check the `AnnotationRecovery` folder next to the settings file. A settings backup alone cannot restore PDF edits.
+
 ## Text looks wrong or cannot be found
 
 Check the same passage at a higher zoom. If text is selectable but characters are missing, try **Additional fonts**. If the page is a scan, try [OCR](Search.md#recognise-a-scanned-page). For unexpected page colours, check the global **Document colors...** choice and the selected theme’s page palette. See [reading colours](Appearance.md#reading-colours-across-themes).

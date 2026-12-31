@@ -20,6 +20,12 @@ Select text and open its context menu. A web search sends the selection to the c
 
 Look for **Protect saved credentials** to manage access to stored secrets. This control is separate from the password on a PDF. Do not include passwords, API keys or personal file paths in a problem report.
 
+## Unsaved notes on disk
+
+[PDF edit recovery](Sessions.md#recover-unsaved-pdf-edits) is off by default. When enabled, it writes changes to the settings folder. These files can contain readable notes, selected text or images. The reader does not upload them. A portable drive or a synchronised profile can carry them to another computer. Offline mode does not stop that.
+
+A normal save or discard removes the active checkpoint. After a crash, pending data remains available even if recovery is later switched off. Re-enable it to recover the edits. Recovered PDF copies remain until you remove them.
+
 ## Diagnostics
 
 Open **Help → Local diagnostics**. Choose **Show Logs** for recent activity or **Show Crash Reports** after an unexpected exit. On Windows, **Show Installation Log** can help diagnose a failed installation.

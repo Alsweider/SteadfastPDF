@@ -8,6 +8,8 @@
 #include "base/UITask.h"
 #include "gui/UIModels.h"
 #include "Settings.h"
+#include "AppSettings.h"
+#include "Translations.h"
 #include "DisplayMode.h"
 #include "DocController.h"
 #include "EngineBase.h"
@@ -48,6 +50,30 @@
 #include "MainWindowCommon.h"
 
 Vec<MainWindow*> gWindows;
+
+void SaveAnnotationCheckpoints() {
+#if !OS_WASM
+    if (!gSettings || !gSettings->annotationRecovery || gSettings->saveSessionInterval <= 0 || gAppQuitting) {
+        return;
+    }
+    for (MainWindow* win : gWindows) {
+        for (WindowTab* tab : win->Tabs()) {
+            DisplayModel* dm = tab->AsFixed();
+            EngineBase* engine = dm ? dm->GetEngine() : nullptr;
+            if (!SaveAnnotationCheckpoint(engine)) {
+                NotificationCreateArgs args;
+                args.win = win;
+                args.tab = tab;
+                args.groupId = kNotifActionResponse;
+                args.warning = true;
+                args.timeoutMs = 16000;
+                args.msg = Tr("PDF recovery data could not be saved. Save your changes manually.");
+                ShowNotification(args);
+            }
+        }
+    }
+#endif
+}
 
 bool MainWindow::IsCurrentTabAbout() const {
     return nullptr == CurrentTab() || CurrentTab()->IsAboutTab();
