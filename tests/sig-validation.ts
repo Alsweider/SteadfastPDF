@@ -455,6 +455,46 @@ async function testVerdict(): Promise<void> {
   expectNot(res.props, STATUS_QUALIFIED, "tampered");
 }
 
+// #6816: a signed field can exist without any annotation on a page.
+async function testFieldOnlySignature(): Promise<void> {
+  const { ca, leaf } = makePki();
+  const pdf = tmpPath("sig-validation-field-only.pdf");
+  const spec: PdfSignSpec = { signer: leaf, extraCerts: [ca], fieldOnly: true, crls: [makeCrl({ issuer: ca })] };
+  writeSignedPdf(pdf, spec);
+  const appdata = writeAppdata("sig-validation-field-only", SETTINGS + "OfflineMode = true\n");
+  writeEutlCache(appdata, [{ cert: ca, granted: [{ from: LONG_AGO }] }]);
+  await withControlledSumatra(
+    EXE,
+    async (client, proc) => {
+      const props = await signaturesOf(client);
+      expectHas(props, /^Signature 1:$/m, "signature without a page");
+      expectHas(props, STATUS_VALID, "field-only signature");
+      const s = await waitForState(client, (st) => st.bar !== "" && st.rows === 1, "missing field-only signature");
+      expectHas(s.bar, /all signatures are valid/, "field-only signature bar");
+      if (s.mark.some((n) => n !== 0) || !(await paletteOffersSignatures(client))) {
+        throw new Error(`sig-validation: expected Show Signatures and no page mark\n${s.text}`);
+      }
+      sendCommand(await waitForFrame(proc.pid!), cmdId("CmdShowSignatures"));
+      await waitForState(client, (st) => st.panel, "the command doesn't open the panel for a field-only signature");
+      await uiState(client, "open 0");
+      const dialog = await waitForState(client, (st) => st.dialog, "missing field-only signature details");
+      expectHas(dialog.text, /Validity Summary/, "field-only signature dialog");
+    },
+    ["-appdata", appdata, pdf],
+  );
+
+  // The missing widget must not weaken revocation or integrity checks.
+  const cold = makePki();
+  const unknown = await barFor({ signer: cold.leaf, extraCerts: [cold.ca], fieldOnly: true },
+    [{ cert: cold.ca, granted: [{ from: LONG_AGO }] }]);
+  expectHas(unknown.props, /Status: Validity unknown: certificate revocation could not be checked/, "field-only without revocation evidence");
+  expectHas(unknown.bar, /At least one signature has problems/, "field-only unknown bar");
+  const invalid = await barFor(spec, [{ cert: ca, granted: [{ from: LONG_AGO }] }], tamper);
+  expectHas(invalid.props, STATUS_TAMPERED, "tampered field-only signature");
+  expectHas(invalid.bar, /At least one signature is invalid/, "tampered field-only bar");
+  console.log("PASS: field-only signature recognised; no page mark, unknown revocation and tampering correctly distinguished");
+}
+
 // the bar, the sidebar view, the mark on the page and the dialog
 async function testUi(): Promise<void> {
   const { ca, leaf } = makePki("esign");
@@ -536,6 +576,7 @@ export async function testit(): Promise<void> {
     console.log("SKIP sig-validation: the checks are in the Windows PKCS#7 backend");
     return;
   }
+  await testFieldOnlySignature();
   await testTrustedList();
   await testSigningTime();
   await testRevocation();
