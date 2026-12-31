@@ -6180,6 +6180,7 @@ void CloseWindow(MainWindow* win, bool quitIfLast, bool forceClose) {
         FlushScheduledSaveSettings();
     }
     if (lastWindow && quitIfLast) {
+        StopEutlJobs();
         StopThumbnailBatch();
     }
     // hide the window before tearing down (closing seems slightly faster that way)
@@ -18763,6 +18764,7 @@ ContinueOpenWindow:
     LogStartupTime(StrL("message-loop-enter"));
     exitCode = RunMessageLoop();
 ExitAfterMessageLoop:
+    StopEutlJobs();
     StopUiHangDetector();
     StopThumbnailBatch();
     SafeCloseHandle(&hMutex);
@@ -18774,6 +18776,7 @@ ExitAfterMessageLoop:
     }
 
 Exit:
+    StopEutlJobs();
     StopOcrDiscovery();
     SavePerfLog();
     // logf("Exiting with exit code: %d\n", exitCode);

@@ -44,8 +44,9 @@ bool SignatureNetworkAllowed();
 bool ConfirmCertificateStatusOnline(HWND parent);
 bool FetchCertificateStatusOnline(EngineBase* engine, AtomicBool* cancel = nullptr);
 void RefreshSignatureStatuses(EngineBase* engine);
+void StartEutlUpdateJob(EutlUpdateJob* job);
+void ForgetEutlJob(EutlUpdateJob* job);
 #endif
-void EutlUpdateThread(EutlUpdateJob* job);
 // implemented by each app
 void OnEutlUpdateDone(EutlUpdateJob* job);
 // on the ui thread, as an update fetches the national lists: refresh the label
