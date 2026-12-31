@@ -80,14 +80,36 @@ try {
     if ($identity.User.Value -ne $ExpectedSid -or $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
         throw "The child process is not running as the fresh standard user."
     }
-    $profileDir = [Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile)
-    $local = [Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
-    if (!$profileDir -or !$local -or !(Test-Path -LiteralPath $profileDir)) {
+    # Start-Process with alternate credentials can inherit the caller's
+    # environment. Resolve the loaded profile from the verified token's SID,
+    # never from the runner administrator's inherited USERPROFILE.
+    $profileKey = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$ExpectedSid"
+    $profileDir = (Get-ItemProperty -LiteralPath $profileKey -Name ProfileImagePath).ProfileImagePath
+    if (!$profileDir -or !(Test-Path -LiteralPath $profileDir -PathType Container)) {
         throw "The standard-user profile is not loaded."
     }
     $env:USERPROFILE = $profileDir
-    $env:LOCALAPPDATA = $local
-    $env:APPDATA = [Environment]::GetFolderPath([Environment+SpecialFolder]::ApplicationData)
+    $env:HOME = $profileDir
+    $env:HOMEDRIVE = [IO.Path]::GetPathRoot($profileDir).TrimEnd('\')
+    $env:HOMEPATH = $profileDir.Substring($env:HOMEDRIVE.Length)
+    $env:USERNAME = $identity.Name.Split('\')[-1]
+    $env:USERDOMAIN = $identity.Name.Split('\')[0]
+    $env:LOCALAPPDATA = Join-Path $profileDir "AppData\Local"
+    $env:APPDATA = Join-Path $profileDir "AppData\Roaming"
+    foreach ($pair in @(
+        @([Environment+SpecialFolder]::UserProfile, $env:USERPROFILE),
+        @([Environment+SpecialFolder]::LocalApplicationData, $env:LOCALAPPDATA),
+        @([Environment+SpecialFolder]::ApplicationData, $env:APPDATA)
+    )) {
+        $resolved = [Environment]::GetFolderPath($pair[0])
+        if ($resolved -ine $pair[1]) {
+            throw "Windows returned a different profile folder for $($pair[0]): $resolved"
+        }
+    }
+    # Verify actual write access in the same profile the test will use.
+    $probe = Join-Path $env:LOCALAPPDATA ("SteadfastPDF-profile-probe-" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $probe | Out-Null
+    Remove-Item -LiteralPath $probe
     $env:RUNNER_TEMP = Join-Path $PSScriptRoot "temp"
     $env:TEMP = $env:RUNNER_TEMP
     $env:TMP = $env:RUNNER_TEMP
@@ -99,7 +121,7 @@ try {
     & (Join-Path $PSScriptRoot "windows-upgrade-diagnostics.ps1") -Edition $Edition -Candidate (Join-Path $PSScriptRoot "candidate\SteadfastPDF.exe") -Baseline "0.2.0" -CandidateVersion "0.2.1"
     exit 0
 } catch {
-    Write-Error $_
+    Write-Error ("{0}{1}{2}" -f $_, [Environment]::NewLine, $_.ScriptStackTrace) -ErrorAction Continue
     exit 1
 }
 '@ | Set-Content -LiteralPath $childScript -Encoding utf8

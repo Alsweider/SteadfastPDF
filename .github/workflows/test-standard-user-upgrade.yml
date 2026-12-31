@@ -27,6 +27,7 @@ jobs:
         run: ./tests/windows-upgrade-standard-user-wrapper.ps1 -Edition $env:EDITION -ProbeOnly
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
       - name: Build exact stable test candidate
+        id: build
         shell: pwsh
         run: |
           if ($env:EDITION -eq "Classic") { bun cmd/build.ts -rel }
@@ -37,3 +38,17 @@ jobs:
         run: |
           $path = if ($env:EDITION -eq "Classic") { "./out/rel64/SteadfastPDF.exe" } else { "./out/win/rel/SteadfastPDF.exe" }
           ./tests/windows-upgrade-standard-user-wrapper.ps1 -Edition $env:EDITION -Candidate $path
+      - name: Retain the exact test candidate only if validation fails
+        if: failure() && steps.build.outcome == 'success'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: standard-user-candidate-${{ matrix.edition }}
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            out/rel64/SteadfastPDF.exe
+            out/rel64/libsumatrapdf.dll
+            out/rel64/PdfPreview.dll
+            out/rel64/PdfFilter.dll
+            out/rel64/sumatrapdf-tool.exe
+            out/win/rel/SteadfastPDF.exe
