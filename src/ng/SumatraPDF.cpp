@@ -9012,7 +9012,7 @@ int GpuiMain(int argc, char** argv) {
     });
 #if OS_WIN
     if (gFlags->upgradeInstalled) {
-        int result = RunPortableUpgrade(gFlags->installDir);
+        int result = RunPortableUpgrade(gFlags->installDir, gFlags->upgradeInstalledFromReader);
         uitask::Destroy();
         return result;
     }

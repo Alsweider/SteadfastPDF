@@ -132,6 +132,7 @@ struct UpdateInfo {
     Str dlURL;
     Str dlSha256; // expected SHA-256 digest of dlURL, when supplied
     Str installerPath;
+    Str installerSha256; // SHA-256 of the extracted Windows updater executable
     Str builtOn; // optional "yyyy-mm-dd" from the update-check file
     // optional, where the browser gets this build when we can't install it (ng)
     Str downloadPage;
@@ -151,6 +152,7 @@ struct UpdateInfo {
         str::Free(dlURL);
         str::Free(dlSha256);
         str::Free(installerPath);
+        str::Free(installerSha256);
         str::Free(builtOn);
         str::Free(downloadPage);
     }
@@ -158,3 +160,12 @@ struct UpdateInfo {
 
 UpdateInfo* ParseUpdateInfo(Str d);
 UpdateInfo* ParseGitHubReleaseInfo(Str d, Str expectedAssetName = {}, bool includePrereleases = true);
+
+#if OS_WIN
+struct Archive;
+struct HttpProgress;
+bool VerifyUpdateBytesSha256(Str data, Str expectedDigest);
+Str ExtractWindowsUpdateExe(Archive& ar, bool classic);
+bool DownloadWindowsInstalledUpdate(UpdateInfo* updateInfo, const Func1<HttpProgress*>& cb);
+bool StartWindowsInstalledUpdate(UpdateInfo* updateInfo);
+#endif
