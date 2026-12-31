@@ -466,6 +466,7 @@ const CommandInfo gCommands[] = {
     {CmdProtectSavedCredentials, "CmdProtectSavedCredentials\0", StrL("Protect saved credentials...")},
     {CmdManageOptionalFonts, "CmdManageOptionalFonts\0", StrL("Additional fonts...")},
     {CmdShowInstallerLog, "CmdShowInstallerLog\0", StrL("Show Installation Log")},
+    {CmdRecoverAnnotations, "CmdRecoverAnnotations\0", StrL("Recover PDF edits as a separate copy")},
 };
 const int gCommandsCount = dimofi(gCommands);
 

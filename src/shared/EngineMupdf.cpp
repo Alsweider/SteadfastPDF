@@ -12319,6 +12319,86 @@ static Str WhyNotSaveFromMemory(EngineMupdf* e, const ScopedRecursiveMutex& scop
     return {};
 }
 
+// MuPDF writes a full snapshot to a non-seekable output. Compare the prefix
+// against the actual bytes backing this document and retain only the suffix.
+// Report full offsets so incremental xref entries still refer to the full PDF.
+struct RecoveryOutput {
+    fz_buffer* source;
+    fz_buffer* delta;
+    size_t pos;
+};
+
+static void WriteRecoveryBytes(fz_context* ctx, void* state, const void* data, size_t count) {
+    auto* out = (RecoveryOutput*)state;
+    auto* bytes = (const unsigned char*)data;
+    if (out->pos < out->source->len) {
+        size_t prefix = std::min(count, out->source->len - out->pos);
+        if (memcmp(bytes, out->source->data + out->pos, prefix) != 0) {
+            fz_throw(ctx, FZ_ERROR_FORMAT, "snapshot source mismatch");
+        }
+        out->pos += prefix;
+        count -= prefix;
+        bytes += prefix;
+    }
+    if (count > kMaxRecoveryDelta - out->delta->len) {
+        fz_throw(ctx, FZ_ERROR_LIMIT, "snapshot too large");
+    }
+    if (count) {
+        fz_append_data(ctx, out->delta, bytes, count);
+        out->pos += count;
+    }
+}
+
+static int64_t TellRecoveryPosition(fz_context*, void* state) {
+    return (int64_t)((RecoveryOutput*)state)->pos;
+}
+
+// SPDFAR01 | SHA-256(source digest + suffix) | SHA-256(source) | PDF suffix.
+// No stored path, password, native struct layout or untrusted length fields.
+Str EngineAnnotationDelta(EngineBase* engine) {
+    EngineMupdf* e = AsEngineMupdf(engine);
+    if (!e || !EngineHasUnsavedAnnotations(engine) || e->fileSizeAtLoad <= 0 ||
+        e->fileSizeAtLoad > kMaxRecoverySource || !FileUnchangedSinceLoad(e, e->FilePath())) {
+        return {};
+    }
+    ScopedRecursiveMutex scope(&e->docLock);
+    if (e->pdfdoc->crypt || !e->fileBytes || (i64)e->fileBytes->len != e->fileSizeAtLoad ||
+        e->pdfdoc->file_size != e->fileSizeAtLoad) {
+        return {};
+    }
+    auto* ctx = e->Ctx();
+    RecoveryOutput state{e->fileBytes, nullptr, 0};
+    fz_output* out = nullptr;
+    Str result{};
+    fz_var(state);
+    fz_var(out);
+    fz_var(result);
+    fz_try(ctx) {
+        state.delta = fz_new_buffer(ctx, 4096);
+        out = fz_new_output(ctx, 65536, &state, WriteRecoveryBytes, nullptr, nullptr);
+        out->tell = TellRecoveryPosition;
+        pdf_write_snapshot(ctx, e->pdfdoc, out);
+        fz_close_output(ctx, out);
+        if (state.delta->len > 0) {
+            u8 header[72] = {'S', 'P', 'D', 'F', 'A', 'R', '0', '1'};
+            CalcSHA2Digest(Str((char*)state.source->data, (int)state.source->len), header + 40);
+            result = str::Join(Str((char*)header, 72), Str((char*)state.delta->data, (int)state.delta->len));
+            if (len(result) > 72) {
+                CalcSHA2Digest(Str(result.s + 40, len(result) - 40), (u8*)result.s + 8);
+            }
+        }
+    }
+    fz_always(ctx) {
+        fz_drop_output(ctx, out);
+        fz_drop_buffer(ctx, state.delta);
+    }
+    fz_catch(ctx) {
+        fz_report_error(ctx);
+        str::FreePtr(&result);
+    }
+    return result;
+}
+
 // re-save current pdf document using mupdf (as opposed to just saving the data)
 // this is used after the PDF was modified by the user (e.g. by adding / changing
 // annotations).
@@ -12393,6 +12473,7 @@ bool EngineMupdfSaveUpdated(EngineBase* engine, Str path, const ShowErrorCb& sho
 
     // note: this should be short-lived as we should re-load the file
     if (ok) {
+        epdf->ClearRecoveryLease();
         epdf->modifiedAnnotations = false;
         // undoing back to here means the file on disk matches again
         epdf->savedUndoPos = EngineMupdfUndoPos(epdf, nullptr);
@@ -15871,6 +15952,9 @@ void EngineMupdfRefreshModifiedState(EngineBase* engine) {
         return;
     }
     e->modifiedAnnotations = (pos != e->savedUndoPos);
+    if (!e->modifiedAnnotations) {
+        e->ClearRecoveryLease();
+    }
 }
 
 StyledPage::~StyledPage() {

@@ -1383,7 +1383,7 @@ static void writexref(fz_context *ctx, pdf_document *doc, pdf_write_state *opts,
 	{
 		if (opts->do_incremental)
 		{
-			trailer = pdf_keep_obj(ctx, pdf_trailer(ctx, doc));
+			trailer = opts->do_snapshot ? pdf_copy_dict(ctx, pdf_trailer(ctx, doc)) : pdf_keep_obj(ctx, pdf_trailer(ctx, doc));
 			pdf_dict_put_int(ctx, trailer, PDF_NAME(Size), pdf_xref_len(ctx, doc));
 			pdf_dict_put_int(ctx, trailer, PDF_NAME(Prev), doc->startxref);
 			pdf_dict_del(ctx, trailer, PDF_NAME(XRefStm));
@@ -1436,7 +1436,8 @@ static void writexref(fz_context *ctx, pdf_document *doc, pdf_write_state *opts,
 
 		fz_write_printf(ctx, opts->out, "startxref\n%lu\n%%%%EOF\n", startxref - opts->bias);
 
-		doc->last_xref_was_old_style = 1;
+		if (!opts->do_snapshot)
+			doc->last_xref_was_old_style = 1;
 	}
 	fz_always(ctx)
 	{
@@ -1448,6 +1449,20 @@ static void writexref(fz_context *ctx, pdf_document *doc, pdf_write_state *opts,
 	}
 }
 
+/* Checkpoint streams use full-width offsets and generation numbers, without
+ * changing the cross-reference format of ordinary saves. */
+static void append_snapshot_xref_record(fz_context *ctx, fz_buffer *buf, int type, int64_t ofs, int gen)
+{
+	uint64_t uofs = ofs;
+	if (ofs < 0 || gen < 0 || gen > 65535)
+		fz_throw(ctx, FZ_ERROR_LIMIT, "invalid checkpoint xref entry");
+	fz_append_byte(ctx, buf, type);
+	fz_append_int32_be(ctx, buf, (int32_t)(uofs >> 32));
+	fz_append_int32_be(ctx, buf, (int32_t)uofs);
+	fz_append_byte(ctx, buf, gen >> 8);
+	fz_append_byte(ctx, buf, gen);
+}
+
 static void writexrefstreamsubsect(fz_context *ctx, pdf_document *doc, pdf_write_state *opts, pdf_obj *index, fz_buffer *fzbuf, int from, int to)
 {
 	int num;
@@ -1456,7 +1471,8 @@ static void writexrefstreamsubsect(fz_context *ctx, pdf_document *doc, pdf_write
 	pdf_array_push_int(ctx, index, to - from);
 	for (num = from; num < to; num++)
 	{
-		int f1, f2, f3;
+		int f1, f3;
+		int64_t f2;
 		pdf_xref_entry *x = pdf_get_xref_entry_no_null(ctx, doc, num);
 		if (opts->use_list[num] == 0)
 		{
@@ -1476,9 +1492,14 @@ static void writexrefstreamsubsect(fz_context *ctx, pdf_document *doc, pdf_write
 			f2 = opts->ofs_list[num] - opts->bias;
 			f3 = opts->gen_list[num];
 		}
-		fz_append_byte(ctx, fzbuf, f1);
-		fz_append_int32_be(ctx, fzbuf, f2);
-		fz_append_byte(ctx, fzbuf, f3);
+		if (opts->do_snapshot)
+			append_snapshot_xref_record(ctx, fzbuf, f1, f2, f3);
+		else
+		{
+			fz_append_byte(ctx, fzbuf, f1);
+			fz_append_int32_be(ctx, fzbuf, (int32_t)f2);
+			fz_append_byte(ctx, fzbuf, f3);
+		}
 	}
 }
 
@@ -1496,11 +1517,16 @@ static void writexrefstream(fz_context *ctx, pdf_document *doc, pdf_write_state 
 	fz_var(fzbuf);
 	fz_try(ctx)
 	{
-		num = pdf_create_object(ctx, doc);
+		/* The checkpoint's xref stream is a new object in the output only.
+		 * Allocating it in the live document would change the undo journal. */
+		num = opts->do_snapshot ? to : pdf_create_object(ctx, doc);
+		if (opts->do_snapshot && num > PDF_MAX_OBJECT_NUMBER)
+			fz_throw(ctx, FZ_ERROR_LIMIT, "too many objects stored in pdf");
 		expand_lists(ctx, opts, num);
 
 		dict = pdf_new_dict(ctx, doc, 6);
-		pdf_update_object(ctx, doc, num, dict);
+		if (!opts->do_snapshot)
+			pdf_update_object(ctx, doc, num, dict);
 
 		to++;
 
@@ -1545,8 +1571,8 @@ static void writexrefstream(fz_context *ctx, pdf_document *doc, pdf_write_state 
 		w = pdf_new_array(ctx, doc, 3);
 		pdf_dict_put(ctx, dict, PDF_NAME(W), w);
 		pdf_array_push_int(ctx, w, 1);
-		pdf_array_push_int(ctx, w, 4);
-		pdf_array_push_int(ctx, w, 1);
+		pdf_array_push_int(ctx, w, opts->do_snapshot ? 8 : 4);
+		pdf_array_push_int(ctx, w, opts->do_snapshot ? 2 : 1);
 
 		index = pdf_new_array(ctx, doc, 2);
 		pdf_dict_put_drop(ctx, dict, PDF_NAME(Index), index);
@@ -1555,20 +1581,21 @@ static void writexrefstream(fz_context *ctx, pdf_document *doc, pdf_write_state 
 		opts->use_list[num] = 1;
 		opts->ofs_list[num] = startxref;
 
-		fzbuf = fz_new_buffer(ctx, (1 + 4 + 1) * (to-from));
+		fzbuf = fz_new_buffer(ctx, (opts->do_snapshot ? 11 : 6) * (to-from));
 
 		if (opts->do_incremental)
 		{
 			int subfrom = from;
 			int subto;
+			int live_to = opts->do_snapshot ? to - 1 : to;
 
-			while (subfrom < to)
+			while (subfrom < live_to)
 			{
-				while (subfrom < to && !pdf_xref_is_incremental(ctx, doc, subfrom))
+				while (subfrom < live_to && !pdf_xref_is_incremental(ctx, doc, subfrom))
 					subfrom++;
 
 				subto = subfrom;
-				while (subto < to && pdf_xref_is_incremental(ctx, doc, subto))
+				while (subto < live_to && pdf_xref_is_incremental(ctx, doc, subto))
 					subto++;
 
 				if (subfrom < subto)
@@ -1582,13 +1609,27 @@ static void writexrefstream(fz_context *ctx, pdf_document *doc, pdf_write_state 
 			writexrefstreamsubsect(ctx, doc, opts, index, fzbuf, from, to);
 		}
 
-		pdf_update_stream(ctx, doc, dict, fzbuf, 0);
-
-		writeobject(ctx, doc, opts, num, 0, 0, 1);
-		fz_write_printf(ctx, opts->out, "startxref\n%lu\n%%%%EOF\n", startxref - opts->bias);
-
 		if (opts->do_snapshot)
-			pdf_delete_object(ctx, doc, num);
+		{
+			unsigned char *data;
+			size_t len;
+			pdf_array_push_int(ctx, index, num);
+			pdf_array_push_int(ctx, index, 1);
+			append_snapshot_xref_record(ctx, fzbuf, 1, startxref - opts->bias, 0);
+			len = fz_buffer_storage(ctx, fzbuf, &data);
+			pdf_dict_put_int(ctx, dict, PDF_NAME(Length), len);
+			fz_write_printf(ctx, opts->out, "%d 0 obj\n", num);
+			pdf_print_obj(ctx, opts->out, dict, opts->do_tight, opts->do_ascii);
+			fz_write_string(ctx, opts->out, "\nstream\n");
+			fz_write_data(ctx, opts->out, data, len);
+			fz_write_string(ctx, opts->out, "\nendstream\nendobj\n\n");
+		}
+		else
+		{
+			pdf_update_stream(ctx, doc, dict, fzbuf, 0);
+			writeobject(ctx, doc, opts, num, 0, 0, 1);
+		}
+		fz_write_printf(ctx, opts->out, "startxref\n%lu\n%%%%EOF\n", startxref - opts->bias);
 	}
 	fz_always(ctx)
 	{
@@ -1601,7 +1642,8 @@ static void writexrefstream(fz_context *ctx, pdf_document *doc, pdf_write_state 
 		fz_rethrow(ctx);
 	}
 
-	doc->last_xref_was_old_style = 0;
+	if (!opts->do_snapshot)
+		doc->last_xref_was_old_style = 0;
 }
 
 static void
@@ -2826,7 +2868,8 @@ do_pdf_save_document(fz_context *ctx, pdf_document *doc, pdf_write_state *opts, 
 				else
 					writexref(ctx, doc, opts, 0, xref_len, 1, current_offset);
 
-				doc->xref_sections[doc->xref_base].end_ofs = fz_tell_output(ctx, opts->out);
+				if (!opts->do_snapshot)
+					doc->xref_sections[doc->xref_base].end_ofs = fz_tell_output(ctx, opts->out);
 			}
 
 			doc->xref_base = 0;
@@ -2865,12 +2908,10 @@ do_pdf_save_document(fz_context *ctx, pdf_document *doc, pdf_write_state *opts, 
 		if (!in_opts->do_snapshot)
 		{
 			complete_signatures(ctx, doc, opts);
+			pdf_sync_open_pages(ctx, doc);
+			// mark incremental sections as having been saved
+			doc->num_incremental_sections = 0;
 		}
-
-		pdf_sync_open_pages(ctx, doc);
-
-		// mark incremental sections as having been saved
-		doc->num_incremental_sections = 0;
 
 		pdf_end_operation(ctx, doc);
 	}
@@ -3044,14 +3085,51 @@ void pdf_save_document(fz_context *ctx, pdf_document *doc, const char *filename,
 	}
 }
 
+/* Recovery checkpoints may copy the currently committed in-memory edits, but
+ * must not run document actions, finish signatures or interrupt an operation.
+ * Increments spanning multiple unsaved revisions require a separate writer. */
+static void require_snapshot_ready(fz_context *ctx, pdf_document *doc)
+{
+	int steps;
+	if (!doc || !doc->file || !pdf_can_be_saved_incrementally(ctx, doc) ||
+		doc->num_incremental_sections > 1 || doc->bias != 0 ||
+		doc->recalculate || doc->resynth_required || doc->save_in_progress ||
+		doc->xref_base != 0 || doc->disallow_new_increments ||
+		pdf_has_unsaved_sigs(ctx, doc))
+		fz_throw(ctx, FZ_ERROR_ARGUMENT, "document is not ready for a recovery snapshot");
+	/* Throws while the undo journal has an unfinished operation. */
+	pdf_undoredo_state(ctx, doc, &steps);
+}
+
+static void restore_snapshot_writer_state(pdf_document *doc)
+{
+	/* Also cover failures before do_pdf_save_document reaches its cleanup
+	 * (for example opening the output or copying the original bytes). */
+	doc->save_in_progress = 0;
+	doc->disallow_new_increments = 0;
+	doc->xref_base = 0;
+}
+
 void pdf_save_snapshot(fz_context *ctx, pdf_document *doc, const char *filename)
 {
-	pdf_save_document(ctx, doc, filename, &pdf_snapshot_write_options);
+	require_snapshot_ready(ctx, doc);
+	fz_try(ctx)
+		pdf_save_document(ctx, doc, filename, &pdf_snapshot_write_options);
+	fz_always(ctx)
+		restore_snapshot_writer_state(doc);
+	fz_catch(ctx)
+		fz_rethrow(ctx);
 }
 
 void pdf_write_snapshot(fz_context *ctx, pdf_document *doc, fz_output *out)
 {
-	pdf_write_document(ctx, doc, out, &pdf_snapshot_write_options);
+	require_snapshot_ready(ctx, doc);
+	fz_try(ctx)
+		pdf_write_document(ctx, doc, out, &pdf_snapshot_write_options);
+	fz_always(ctx)
+		restore_snapshot_writer_state(doc);
+	fz_catch(ctx)
+		fz_rethrow(ctx);
 }
 
 char *

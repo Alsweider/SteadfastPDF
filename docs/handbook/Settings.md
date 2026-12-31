@@ -32,6 +32,7 @@ Switch to continuous view and look at the gap between pages. Restore `4 4` to re
 | Goal | Change | What to check |
 | --- | --- | --- |
 | Save reading positions more often | Set `SaveSessionInterval` to `1` | Range 0 to 1440 minutes. Zero stops periodic saves. See [session recovery](Sessions.md). |
+| Recover unsaved PDF edits after a crash | Enable `AnnotationRecovery` and set `SaveSessionInterval` above zero | Off by default. See [PDF edit recovery](Sessions.md#recover-unsaved-pdf-edits). |
 | Keep a previous settings file | Enable `CreateSettingsBackup` | See [protected copies](Sessions.md#protect-the-settings). PDF edits are saved separately. |
 | Work without network services | Enable `OfflineMode` and restart | Restart after disabling it too. See [offline mode](Privacy.md). |
 | Use smaller zoom steps | Set `ZoomWheelIncrement` to `2.5` | Try Ctrl + wheel. With a nonpositive value, `ZoomIncrement` determines whether the wheel uses the zoom list or a 10% step. |

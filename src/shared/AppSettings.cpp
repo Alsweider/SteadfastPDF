@@ -116,6 +116,7 @@ static void CALLBACK SaveSessionTimerProc(HWND, UINT, UINT_PTR, DWORD) {
         return;
     }
     SaveSettingsNow();
+    SaveAnnotationCheckpoints();
 }
 
 static void ConfigureSaveSessionTimer() {
@@ -896,6 +897,160 @@ static void RegisterSettingsProfileUse() {
 #else
 static void RegisterSettingsProfileUse() {}
 #endif
+
+#if !OS_WASM
+// The platform digest helper returns zeroes if the provider is unavailable.
+static bool ValidRecoveryDigest(const u8* digest) {
+    constexpr u8 empty[32]{};
+    return memcmp(digest, empty, sizeof(empty)) != 0;
+}
+
+static TempStr RecoveryPath(Str source) {
+    if (len(source) == 0 || !gSettings || !gSettings->annotationRecovery || gForTesting || gDontSaveSettings ||
+        !HasPermission(Perm::DiskAccess | Perm::SavePreferences) || len(gInMemoryPrefs) != 0 ||
+        !str::EndsWithI(source, StrL(".pdf"))) {
+        return {};
+    }
+    TempStr root = GetPathInAppDataDirTemp(StrL("AnnotationRecovery"));
+    if (len(root) == 0 || path::IsOnNetworkDrive(root) || path::IsOnNetworkDrive(source)) {
+        return {};
+    }
+    u8 key[32]{};
+    CalcSHA2Digest(source, key);
+    if (!ValidRecoveryDigest(key)) {
+        return {};
+    }
+    return path::JoinTemp(root, str::JoinTemp(str::MemToHexTemp(Str((char*)key, 32)), StrL(".delta")));
+}
+
+// A pending checkpoint is never claimed by a newly opened tab. Hold the
+// kernel lock until save, discard or normal destruction. A crash releases
+// the lock without removing the last atomically published checkpoint.
+struct AnnotationLease : EngineBase::RecoveryLease {
+    SettingsProfileLock lock;
+    Str path;
+
+    bool Acquire(Str filePath) { return lock.Open(str::JoinTemp(filePath, StrL(".lock"))) && lock.Lock(true, false); }
+
+    ~AnnotationLease() override {
+        if (len(path)) {
+            file::Delete(path);
+            str::Free(path);
+        }
+    }
+};
+
+static bool WriteCheckpoint(EngineBase* engine, Str path) {
+    auto* owner = (AnnotationLease*)engine->recoveryLease;
+    if (owner && !str::Eq(owner->path, path)) {
+        return false;
+    }
+    Str delta = EngineAnnotationDelta(engine);
+    defer {
+        FreeSecret(&delta);
+    };
+    if (len(delta) <= 72 || !ValidRecoveryDigest((u8*)delta.s + 8) || !ValidRecoveryDigest((u8*)delta.s + 40)) {
+        return false;
+    }
+    if (owner) {
+        return file::WriteFileAtomic(path, delta);
+    }
+    auto* lease = new AnnotationLease();
+    if (!dir::CreateForFile(path) || !lease->Acquire(path) || !file::WriteFileAtomic(path, delta, false)) {
+        delete lease;
+        return false;
+    }
+    lease->path = str::Dup(path);
+    engine->recoveryLease = lease;
+    return true;
+}
+#endif
+
+// Only a requested write that failed should produce a warning.
+bool SaveAnnotationCheckpoint(EngineBase* engine) {
+#if !OS_WASM
+    if (engine && EngineHasUnsavedAnnotations(engine)) {
+        TempStr path = RecoveryPath(engine->FilePath());
+        return len(path) == 0 || WriteCheckpoint(engine, path);
+    }
+#endif
+    return true;
+}
+
+bool HasAnnotationCheckpoint(Str source) {
+#if OS_WASM
+    return false;
+#else
+    TempStr path = RecoveryPath(source);
+    AnnotationLease lease;
+    return path && file::Exists(path) && lease.Acquire(path) && file::Exists(path);
+#endif
+}
+
+TempStr RecoverAnnotationCopy(EngineBase* engine) {
+#if OS_WASM
+    return {};
+#else
+    if (!engine || engine->recoveryLease) {
+        return {};
+    }
+    TempStr path = RecoveryPath(engine->FilePath());
+    AnnotationLease lease;
+    if (len(path) == 0 || !file::Exists(path) || !lease.Acquire(path)) {
+        return {};
+    }
+    i64 size = file::GetSize(path);
+    Str source = engine->FilePath();
+    i64 sourceSize = file::GetSize(source);
+    if (size <= 72 || size > 72 + kMaxRecoveryDelta || sourceSize <= 0 || sourceSize > kMaxRecoverySource) {
+        return {};
+    }
+    Str delta = file::ReadFile(path);
+    defer {
+        FreeSecret(&delta);
+    };
+    if (len(delta) != size || !str::StartsWith(delta, StrL("SPDFAR01"))) {
+        return {};
+    }
+    u8 digest[32]{};
+    CalcSHA2Digest(Str(delta.s + 40, len(delta) - 40), digest);
+    if (!ValidRecoveryDigest(digest) || memcmp(digest, delta.s + 8, 32) != 0) {
+        return {};
+    }
+    Str original = file::ReadFile(source);
+    defer {
+        FreeSecret(&original);
+    };
+    if (len(original) != sourceSize) {
+        return {};
+    }
+    CalcSHA2Digest(original, digest);
+    if (!ValidRecoveryDigest(digest) || memcmp(digest, delta.s + 40, 32) != 0) {
+        return {};
+    }
+    Str copy = str::Join(original, Str(delta.s + 72, len(delta) - 72));
+    defer {
+        FreeSecret(&copy);
+    };
+    if (len(copy) != sourceSize + size - 72) {
+        return {};
+    }
+    // Never derive an output path from the checkpoint. Create a fresh file
+    // even if an earlier recovery was edited, renamed or left open.
+    for (int i = 1; i <= 1000; i++) {
+        TempStr dst = path::JoinTemp(path::GetDirTemp(path), fmt("Recovered-%d.pdf", i));
+        if (FileSystemEntryExists(dst)) {
+            continue;
+        }
+        if (!file::WriteFileAtomic(dst, copy, false)) {
+            return {};
+        }
+        file::Delete(path);
+        return dst;
+    }
+    return {};
+#endif
+}
 
 struct CredentialSaveOutcome {
     bool legacyRetained = false;

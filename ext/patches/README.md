@@ -129,6 +129,7 @@ relative to `ext/mupdf`, so `-p1` from inside that directory.
 | `0126-pdf-repair-xref-without-catalog` | an xref whose `/Root` names an object it doesn't have (it numbers objects 0..11, the file's are 24..34) is repaired; the document had no pages (ACDSee slide shows) |
 | `0130-pdf-crop-box-without-area` | a `/CropBox` of `[0 0 0 0]` or off the paper is ignored; the page was blank and US Letter size |
 | `0132-pdf-highlight-single-fill` | fill a highlight’s quads together so overlapping lines keep a uniform colour (#4545) |
+| `0133-pdf-snapshot-recovery` | preserve incremental edits and undo history across PDF snapshots |
 | `backport-ab37474fc-redact-actualtext` | redaction rewrites a tagged element's `/ActualText`, not `/Alt`; the redacted words stayed in the file (mupdf bug 709973) |
 
 That is the whole list: `ext/mupdf` is byte-for-byte `1.28.6` plus these

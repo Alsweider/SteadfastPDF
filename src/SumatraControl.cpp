@@ -1647,6 +1647,11 @@ static void ExecuteControlRequest(ControlRequest* req) {
 
         case ControlCmd::TestMarkupAnnots: {
             Str action = StringArg(req, 0);
+            if (str::Eq(action, StrL("checkpoint"))) {
+                SaveAnnotationCheckpoints();
+                AppendTestResult(req, 0, StrL("ok"));
+                break;
+            }
             i32 x = 0;
             i32 y = 0;
             if (action && (!IntArg(req, 1, x) || !IntArg(req, 2, y))) {

@@ -211,6 +211,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/settings-backup-recovery.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/annotation-recovery.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-revision-cloud.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-color-dropdown.ts -ng --no-build
@@ -320,6 +322,10 @@ jobs:
         env:
           STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
         run: bun cmd/ng-tar.ts -clean
+      - name: Verify MuPDF recovery checkpoints
+        env:
+          STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
+        run: bun tests/pdf-snapshot-recovery.ts
       - name: Verify the NG GPUI HTTP client on loopback
         run: bun tests/gpui-http.ts --static
       - name: Verify Linux package
@@ -514,6 +520,8 @@ jobs:
           bun tests/end-session-saves.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/settings-backup-recovery.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/annotation-recovery.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-revision-cloud.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

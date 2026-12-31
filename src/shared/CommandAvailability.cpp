@@ -365,6 +365,7 @@ static const i32 removeIfNoDiskAccessPerm[] = {
     CmdPasteClipboardImage,
     CmdCreateShortcutToFile,
     CmdSaveEmbeddedFile,
+    CmdRecoverAnnotations,
     CmdShowLog,
     CmdDebugShowCrashMiniDumps,
     CmdShowInstallerLog,
@@ -928,6 +929,12 @@ CommandVisibility GetCommandVisibility(int cmdId, const AppCommandCtx& ctx, Comm
         return CommandVisibility::Hide;
     }
 
+    if (cmdId == CmdRecoverAnnotations) {
+        if (OS_WASM || !ctx.isPdf || ctx.isPdfEncrypted || !gSettings || !gSettings->annotationRecovery) {
+            return CommandVisibility::Hide;
+        }
+        return HasAnnotationCheckpoint(ctx.filePath) ? CommandVisibility::Show : CommandVisibility::Hide;
+    }
     if (cmdId == CmdShowErrors && !ctx.engineHasErrors) {
         return CommandVisibility::Hide;
     }

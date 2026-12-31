@@ -837,16 +837,19 @@ void pdf_write_document(fz_context *ctx, pdf_document *doc, fz_output *out, cons
 void pdf_save_document(fz_context *ctx, pdf_document *doc, const char *filename, const pdf_write_options *opts);
 
 /*
-	Snapshot the document to a file. This does not cause the
-	incremental xref to be finalized, so the document in memory
-	remains (essentially) unchanged.
+	Snapshot the document to a separate file, never the source PDF.
+	This does not finalize the incremental xref or alter the undo
+	history. Requires a loaded, incrementally writable document with
+	no pending operation, form action, appearance update or signature,
+	at most one unsaved incremental revision and no leading garbage.
+	Throws if the document is not ready for a snapshot. The caller must
+	publish the output atomically if it is used for crash recovery.
 */
 void pdf_save_snapshot(fz_context *ctx, pdf_document *doc, const char *filename);
 
 /*
-	Snapshot the document to an output stream. This does not cause
-	the incremental xref to be finalized, so the document in memory
-	remains (essentially) unchanged.
+	Snapshot the document to a separate output stream. The same
+	readiness and publication requirements as pdf_save_snapshot apply.
 */
 void pdf_write_snapshot(fz_context *ctx, pdf_document *doc, fz_output *out);
 

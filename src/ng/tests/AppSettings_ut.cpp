@@ -33,9 +33,10 @@ void AppSettingsTest() {
         StrL("# For documentation, press F1 in SteadfastPDF and open the Advanced settings index."));
 
     // SteadfastPDF adds periodic session saving and settings backups, enabled by default
-    expectLoaded = str::ReplaceTemp(expectLoaded, StrL("RestoreSession = true"),
-                                    StrL("RestoreSession = true\r\nSaveSessionInterval = 5\r\nCreateSettingsBackup = "
-                                         "true\r\nOfflineMode = false\r\nEnableAI = false\r\nEnableOnlineTranslation = false"));
+    expectLoaded = str::ReplaceTemp(
+        expectLoaded, StrL("RestoreSession = true"),
+        StrL("RestoreSession = true\r\nSaveSessionInterval = 5\r\nAnnotationRecovery = false\r\nCreateSettingsBackup = "
+             "true\r\nOfflineMode = false\r\nEnableAI = false\r\nEnableOnlineTranslation = false"));
 
     // ng also sizes tabs to their names by default
     TempStr expect = str::ReplaceTemp(expectLoaded, StrL("TabsEqualWidth = true"), StrL("TabsEqualWidth = false"));

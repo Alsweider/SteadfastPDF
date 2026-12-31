@@ -1770,6 +1770,15 @@ static void ShowLoadWarnings(MainWindow* win, WindowTab* tab) {
     DisplayModel* dmErr = win->AsFixed();
     EngineBase* engineErr = dmErr ? dmErr->GetEngine() : nullptr;
     // ShowDocumentErrors = false keeps quiet; Show Errors is still in the menu (#6558)
+    if (engineErr && HasAnnotationCheckpoint(engineErr->FilePath())) {
+        NotificationCreateArgs recovery;
+        recovery.win = win;
+        recovery.tab = tab;
+        recovery.timeoutMs = kNotifNoTimeout;
+        recovery.groupId = kNotifActionResponse;
+        recovery.msg = fmt("[%s](CmdRecoverAnnotations)", Tr("Recover PDF edits as a separate copy"));
+        ShowNotification(recovery);
+    }
     if (engineErr && engineErr->HasErrors() && gSettings->showDocumentErrors) {
         TempStr msg = fmt("[%s](CmdShowErrors) %s", Tr("Errors"), Tr("in document"));
         ShowLoadWarning(win, tab, kNotifDocErrors, msg, false);
@@ -6562,6 +6571,24 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
         case CmdSaveAs:
             SaveCurrentFileAs(win);
             break;
+
+        case CmdRecoverAnnotations: {
+            TempStr recovered = RecoverAnnotationCopy(dm ? dm->GetEngine() : nullptr);
+            if (recovered) {
+                RemoveNotificationsForGroup(win, kNotifActionResponse);
+                LoadDocument(win, recovered);
+            } else {
+                NotificationCreateArgs failure;
+                failure.win = win;
+                failure.tab = tab;
+                failure.warning = true;
+                failure.groupId = kNotifActionResponse;
+                failure.timeoutMs = 16000;
+                failure.msg = Tr("Could not recover PDF edits. Check the original file and recovery data.");
+                ShowNotification(failure);
+            }
+            break;
+        }
 
         case CmdSaveAnnotations:
             if (tab) {
