@@ -27,8 +27,9 @@ import {
   setWindowPos,
   sleep,
   windowFromPoint,
-  WM_MOUSEWHEEL,
 } from "./winapi.ts";
+
+const WM_MOUSEWHEEL = 0x020a;
 
 export async function testit(): Promise<void> {
   if (!IS_WIN) return;
@@ -87,6 +88,7 @@ export async function testit(): Promise<void> {
       );
     }
     assert.notEqual(getForegroundWindow(), frame, "scrolling or hovering activated the document");
+    console.log("PASS: inactive document smart scrollbar remains visible, expands on hover and does not activate the document");
   } finally {
     setCursorPos(cursor.x, cursor.y);
     client.close();

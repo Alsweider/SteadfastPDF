@@ -49,13 +49,15 @@ function pixels(frame: number, bar: Rc, y0: number, y1: number): string {
 }
 
 export async function testit(): Promise<void> {
-  const dir = writeAppdata(name, "UiLanguage = en\nOfflineMode = true\nCheckForUpdates = false\nRestoreSession = false\nPageInfoLocation = bottom-overlay\nDefaultZoom = 50\nReuseInstance = false\n");
+  const dir = writeAppdata(name, "UiLanguage = en\nOfflineMode = true\nCheckForUpdates = false\nRestoreSession = false\nPageInfoLocation = bottom-overlay\nDefaultDisplayMode = single page\nDefaultZoom = fit page\nShowFileNavigateHint = true\nReuseInstance = false\n");
   for (const f of ["a.pdf", "b.pdf"]) {
     writeFileSync(join(dir, f), makePdf(1, 612, 0, 0), "latin1");
   }
   const { proc, client, frame } = await launchControlled(["-appdata", dir, join(dir, "a.pdf")]);
   try {
     await client.waitForRenderIdle();
+    const [, state] = await client.request(ControlCommand.TestDisplayMode, ["next-file-state"]);
+    if (!/bottom=1\b/.test(String(state))) throw new Error(`${name}: fixture is not at document end: ${state}`);
     const bar = await waitBar(client, true);
     // the bar is 22 points, the notification's margin 8
     const k = bar.dy / 22;
@@ -97,6 +99,7 @@ export async function testit(): Promise<void> {
     sendCommand(frame, cmdId("CmdTogglePageInfo"));
     await waitBar(client, true);
     await checkAbove("bar shown again");
+    console.log("PASS: notification stays above the overlay bar and moves when the bar is hidden or shown");
   } finally {
     client.close();
     await killAndWait(proc);
