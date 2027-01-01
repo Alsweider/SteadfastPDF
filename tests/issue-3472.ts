@@ -49,7 +49,7 @@ async function testFitWidth(useDde: boolean, windowPos: string): Promise<void> {
         throw new Error(`issue-3472: document didn't load (scroll page ${page}, max ${max})`);
       }
       if (overflow > 8) {
-        throw new Error(`issue-3472: Fit Width page overflows the window by ${overflow}px (canvas ${dx}x${dy})`);
+        throw new Error(`issue-3472: Fit Width page overflows the window by ${overflow}px (canvas ${dx}x${dy})\n${raw}`);
       }
       console.log(`issue-3472: canvas ${dx}x${dy}, Fit Width page overflow ${overflow}px`);
       return;

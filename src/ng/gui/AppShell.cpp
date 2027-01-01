@@ -1285,6 +1285,14 @@ bool AppShellPlaceWindow(MainWindow* win, Rect r, bool maximize) {
         win->isMaximized = true;
         gw->maximized = true;
     }
+    // A native window can be smaller than the requested frame, for example
+    // when AppKit constrains it to the visible screen. Use the actual client
+    // bounds after placement, not the estimate made before it, for ebook
+    // pagination before the first paint.
+    Rect content = FromGpui(gp::WindowContentBounds(gw));
+    if (!content.IsEmpty()) {
+        win->frameRc = Rect{0, 0, content.dx, content.dy};
+    }
     return true;
 }
 
