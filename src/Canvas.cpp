@@ -1455,7 +1455,7 @@ static void OnMouseMove(MainWindow* win, int x, int y, WPARAM key) {
                 CommentHoverArmTimer(win);
             }
             if (editPdf) {
-                UpdateAnnotationHoverOverlay(win);
+                UpdateAnnotationHoverOverlay(win, &pos);
             } else {
                 HideAnnotationHoverOverlay(win);
             }
@@ -3247,9 +3247,9 @@ static bool DrawDocument(MainWindow* win, HDC hdc, Rect rcArea) {
         colPlaceholder = ThemeMainWindowBackgroundColor();
     }
 
-    // at startup there is no earlier page to keep on screen while the first
-    // tiles render: paint the placeholder instead of leaving the bits unpainted
-    bool shouldPaint = gIsStartup && curTab && !curTab->everPaintedPage;
+    // At startup and during the final fullscreen redraw there is no valid
+    // previous frame to keep while tiles render. Flush the placeholders too.
+    bool shouldPaint = win->suppressFrameRedraw || (gIsStartup && curTab && !curTab->everPaintedPage);
     auto* gcols = gSettings->fixedPageUI.gradientColors;
     auto nGCols = len(*gcols);
     auto paintBgOrCheckerboard = [&](Color col, Rect rc) {

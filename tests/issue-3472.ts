@@ -13,16 +13,17 @@ import { ControlCommand } from "./control.ts";
 import { IS_MAC, IS_WIN } from "./host.ts";
 import { findCanvas, launchControlled, killAndWait } from "./win-automation.ts";
 import { getClientRect, getScrollInfo, sendCopyDataW, setForegroundWindow, SB_VERT } from "./winapi.ts";
-import { ROOT, runStandalone, USE_NG } from "./util.ts";
+import { ROOT, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 
 const EPUB = "tests/issue-5846.epub";
 const kCopyDataDdeW = 0x44646557;
 const kFitWidthZoom = -2;
 
-async function testFitWidth(useDde: boolean): Promise<void> {
+async function testFitWidth(useDde: boolean, windowPos: string): Promise<void> {
   const view = useDde ? "continuous" : "single page";
   const zoom = useDde ? "fit page" : "fit width";
-  const { proc, client, frame } = await launchControlled(["-view", view, "-zoom", zoom, EPUB]);
+  const appdata = writeAppdata("issue-3472-" + windowPos, "UiLanguage = en\nOfflineMode = true\nCheckForUpdates = false\nRestoreSession = false\n");
+  const { proc, client, frame } = await launchControlled(["-appdata", appdata, "-window-pos", windowPos, "-view", view, "-zoom", zoom, EPUB]);
   try {
     await client.waitForRenderIdle();
     if (useDde) {
@@ -80,8 +81,10 @@ async function testFitWidth(useDde: boolean): Promise<void> {
 }
 
 export async function testit(): Promise<void> {
-  await testFitWidth(false);
-  if (USE_NG && IS_WIN) await testFitWidth(true);
+  for (const pos of ["900x550@40x40", "600x700@40x40"]) {
+    await testFitWidth(false, pos);
+  }
+  if (USE_NG && IS_WIN) await testFitWidth(true, "900x550@40x40");
 }
 
 if (import.meta.main) {

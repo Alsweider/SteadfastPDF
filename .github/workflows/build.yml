@@ -263,6 +263,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6355.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-3472.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/annot-note-splitter.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/reload-keeps-fullscreen-layout.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/comment-hover.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/quit-during-thumbnail-batch.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annot-revision-cloud.ts -ng --no-build
@@ -628,6 +636,22 @@ jobs:
           bun tests/issue-6804.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6355.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-3472.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/annot-note-splitter.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/reload-keeps-fullscreen-layout.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/fullscreen-display-change.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6748.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/annotation-hover-anchor.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6593.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/comment-hover.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6537.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

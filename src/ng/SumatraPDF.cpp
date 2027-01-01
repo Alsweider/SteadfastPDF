@@ -2677,6 +2677,8 @@ void PlaceMainWindow(MainWindow* win, SessionData* data, PlaceWindowWhen when) {
             pos.x += nShift * 15;
         }
     }
+    // the frame moves later: ebook layout before that needs its client size
+    AppShellExpectFrame(win, pos);
 #endif
     bool maximize = windowState == WIN_STATE_MAXIMIZED;
     if (when == PlaceWindowWhen::Later) {
