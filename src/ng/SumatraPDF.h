@@ -285,7 +285,6 @@ void ToggleFullScreen(MainWindow* win, bool presentation = false);
 void AdvanceFocus(MainWindow* win, bool isShift);
 bool FrameOnKeydown(MainWindow* win, int key, bool isCtrl, bool isShift, bool isAlt);
 bool FrameOnChar(MainWindow* win, u32 key, bool isShift);
-bool FrameOnSysChar(MainWindow* win, int key);
 void EnterFullScreenFromFlags(const Flags& flags, MainWindow* win);
 void SwitchToFullScreen(MainWindow* win, bool presentation);
 

@@ -4,7 +4,7 @@
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
 import { IS_MAC } from "./host.ts";
-import { ROOT, runStandalone } from "./util.ts";
+import { ROOT, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import { FRAME_CLASS, killAndWait, launchControlled } from "./win-automation.ts";
 import { enumWindows, getClassName, getWindowPid, isWindowVisible, sleep } from "./winapi.ts";
 
@@ -61,7 +61,9 @@ async function macWindowCount(
 }
 
 async function countFramesForFlags(flags: string[]): Promise<number> {
-  const { proc, client } = await launchControlled([...flags, PDF_A, PDF_B]);
+  const explicit = flags.includes("-appdata");
+  const dir = explicit ? [] : ["-appdata", writeAppdata("issue-6054-default", "OfflineMode = true\nCheckForUpdates = false\nRestoreSession = false\nReuseInstance = false\n")];
+  const { proc, client } = await launchControlled([...dir, ...flags, PDF_A, PDF_B]);
   try {
     await client.waitForRenderIdle();
     if (IS_MAC) {
@@ -83,7 +85,18 @@ export async function testit(): Promise<void> {
   if (tabs !== 1) {
     throw new Error(`issue-6054: -new-window-tabs should open 1 window, got ${tabs}`);
   }
-  console.log("issue-6054: -new-window → 2 windows, -new-window-tabs → 1 window");
+  const dir = writeAppdata("issue-6054-no-tabs", "UseTabs = false\nOfflineMode = true\nCheckForUpdates = false\nReuseInstance = false\nRestoreSession = false\n");
+  const noTabs = await countFramesForFlags(["-appdata", dir]);
+  if (noTabs !== 2) {
+    throw new Error(`issue-6054: UseTabs = false should open 2 windows, got ${noTabs}`);
+  }
+  if (USE_NG) {
+    const grouped = await countFramesForFlags(["-appdata", dir, "-new-window-tabs"]);
+    if (grouped !== 1) {
+      throw new Error(`issue-6054: explicit -new-window-tabs should override UseTabs = false, got ${grouped} windows`);
+    }
+  }
+  console.log("issue-6054: window counts OK");
 }
 
 if (import.meta.main) {

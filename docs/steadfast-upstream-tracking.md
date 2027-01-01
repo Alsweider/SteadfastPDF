@@ -2,10 +2,10 @@
 
 Maintainer reference; not a user-facing feature comparison. This register records the disposition of upstream commits, not a measure of product quality or proof of a missing feature.
 
-- Upstream: [`182f1798`](https://github.com/sumatrapdfreader/sumatrapdf/commit/182f1798e75a62c69843055b42377c91dd7d3812) (2027-01-01).
+- Upstream: [`fea9838b`](https://github.com/sumatrapdfreader/sumatrapdf/commit/fea9838b828a2415d3852846a1a20f1ad4ed116e) (2027-01-01).
 - Fork baseline: [`3e39ab07`](https://github.com/Alsweider/SteadfastPDF/commit/3e39ab0768954393905ffcedb74edf165ce4a520).
 - Common ancestor: `16952a485fb79864325066862e96df4a52642034`.
-- Input: 355 recorded upstream commit identities (202 originally recorded, 153 appended through `182f1798`); cherry-picks and equivalent fixes may already exist under different identities.
+- Input: 362 recorded upstream commit identities (202 originally recorded, 160 appended through `fea9838b`); cherry-picks and equivalent fixes may already exist under different identities.
 
 ## Workflow
 
@@ -247,14 +247,14 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`d3459c9e`](https://github.com/sumatrapdfreader/sumatrapdf/commit/d3459c9e1aba953074c2594b7fc10abee13bbf75) | Keep image drag previews under the pointer (fixed #6798) | review |  |
 | [`c495a8c7`](https://github.com/sumatrapdfreader/sumatrapdf/commit/c495a8c7b9752f95171a3373dad3fda2b63fc59d) | Stop running AI chat tasks and open local file links | review | Review AI task termination and local link policy without changing AI opt-in or online consent. |
 | [`3a6a1589`](https://github.com/sumatrapdfreader/sumatrapdf/commit/3a6a1589b408ca33ecc29bd8b0805a2836db5438) | Link libdl explicitly on Linux (#6799) | review |  |
-| [`07a470b5`](https://github.com/sumatrapdfreader/sumatrapdf/commit/07a470b507f9c8d5c5759f2b7305f60e952fe3aa) | Open NG file arguments in separate windows when tabs are disabled | review |  |
-| [`48114f37`](https://github.com/sumatrapdfreader/sumatrapdf/commit/48114f376f20a277c264baa56c3710f7800cd92f) | Skip session restore when opening files without tabs (fixed #6800) | review |  |
+| [`07a470b5`](https://github.com/sumatrapdfreader/sumatrapdf/commit/07a470b507f9c8d5c5759f2b7305f60e952fe3aa) | Open NG file arguments in separate windows when tabs are disabled | ported | [#146](https://github.com/Alsweider/SteadfastPDF/pull/146) — NG file arguments honour separate windows when tabs are disabled; explicit grouped launch remains available. |
+| [`48114f37`](https://github.com/sumatrapdfreader/sumatrapdf/commit/48114f376f20a277c264baa56c3710f7800cd92f) | Skip session restore when opening files without tabs (fixed #6800) | review | Changes session restoration when a file is opened with tabs disabled. Assess whether the preceding saved session can be lost when new session data is written; preserve the fork's session-recovery guarantee. |
 | [`04430e85`](https://github.com/sumatrapdfreader/sumatrapdf/commit/04430e85b60eb02b2ef64ce12d67b1ef9dc85c25) | Keep Find placement and docking per tab (fixed #6801) | review |  |
 | [`16ec4701`](https://github.com/sumatrapdfreader/sumatrapdf/commit/16ec470115c839663588608a46fd65e4fd5694cb) | Fix RTL file picker text and page range hints (fixed #6785) | review |  |
 | [`6509a2d9`](https://github.com/sumatrapdfreader/sumatrapdf/commit/6509a2d9b027a04ac17151813e08c461a6afd496) | Add TypePageNumber to jump by typing a number (#6802) | review |  |
 | [`5f00ecc7`](https://github.com/sumatrapdfreader/sumatrapdf/commit/5f00ecc79b93a3da8c1a71f55f3b00dbf1a51d03) | Show the close button on hover for wide tabs (fixed #6803) | review |  |
 | [`ea5cd70f`](https://github.com/sumatrapdfreader/sumatrapdf/commit/ea5cd70fafc713f502cfad208233264958038045) | Open Markdown files when there is no local app data folder | review |  |
-| [`5ef9f779`](https://github.com/sumatrapdfreader/sumatrapdf/commit/5ef9f779a0084718f8dd7cda5d5eee6ba37d42d3) | Use top-row keys for Alt+digit tab shortcuts (fixed #6804) | review |  |
+| [`5ef9f779`](https://github.com/sumatrapdfreader/sumatrapdf/commit/5ef9f779a0084718f8dd7cda5d5eee6ba37d42d3) | Use top-row keys for Alt+digit tab shortcuts (fixed #6804) | ported | [#146](https://github.com/Alsweider/SteadfastPDF/pull/146) — Use top-row keys for Alt+digit tab shortcuts; preserve user-defined shortcuts and AltGr. |
 | [`e0b8da4b`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e0b8da4bdb40942cfa0474404fbdc1a09fafe81e) | Preserve Russian text when copying from FineReader PDFs | ported | [#139](https://github.com/Alsweider/SteadfastPDF/pull/139) — Restrict CP1251 repair to matching Type1 mappings; test legitimate Cyrillic/Latin mappings and preserve original regression fixture. |
 | [`605f1d07`](https://github.com/sumatrapdfreader/sumatrapdf/commit/605f1d07e2f06ba31d414662adcc529e61f83af1) | Bind deferred Find in Files navigation to the target tab | review |  |
 | [`dfbfde51`](https://github.com/sumatrapdfreader/sumatrapdf/commit/dfbfde5136dc7b1a6e17ddf6351c950604edd853) | Avoid reading the first visible page before layout (fixed #6644) | ported | Avoid first-visible-page access before initial layout in this batch. |
@@ -302,7 +302,7 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`ae068c70`](https://github.com/sumatrapdfreader/sumatrapdf/commit/ae068c70f0e16f8ad20cb0626af591af3b4302d0) | Recognize PAdES level 1 timestamp extensions (fixed #6810) | ported | #138: accept only permitted direct PAdES extension declarations, preserve changes warning and positive revocation-evidence rules; expanded signed revision tests.  |
 | [`009a6a9f`](https://github.com/sumatrapdfreader/sumatrapdf/commit/009a6a9f6c101377c95debf4c88fdc11ef2d7a36) | Localize the Errors dialog and related UI labels (fixed #6811) | review |  |
 | [`e4282ac9`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e4282ac9ba8dc1c8fb588f798cfd4ae30d840abf) | Keep ink tools active after undo and redo (fixed #6813) | review |  |
-| [`8e526737`](https://github.com/sumatrapdfreader/sumatrapdf/commit/8e5267375e9b996a876286fe98a2c254a0924aea) | Preserve colored groups in saved tab groups (fixed #6814) | review |  |
+| [`8e526737`](https://github.com/sumatrapdfreader/sumatrapdf/commit/8e5267375e9b996a876286fe98a2c254a0924aea) | Preserve colored groups in saved tab groups (fixed #6814) | ported | [#146](https://github.com/Alsweider/SteadfastPDF/pull/146) — Saved tab groups retain names, colours and collapsed state, including AutoSync; path-only settings remain supported. |
 | [`765dad8c`](https://github.com/sumatrapdfreader/sumatrapdf/commit/765dad8cebacb9cbe1afff3f5f0c50c113c511a2) | Report an unreadable convert -U stylesheet instead of aborting | review |  |
 | [`efcb08b6`](https://github.com/sumatrapdfreader/sumatrapdf/commit/efcb08b6d6a1b6a863c4ce04162f49e62edac654) | Clear the Find result count when switching tabs (fixed #6815) | review |  |
 | [`0c51bab1`](https://github.com/sumatrapdfreader/sumatrapdf/commit/0c51bab1647b58edb72fdbd6680bee4aba228108) | Localize the render queue and cache windows (fixed #6811) | review |  |
@@ -357,7 +357,7 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`bfa047b5`](https://github.com/sumatrapdfreader/sumatrapdf/commit/bfa047b59e99d3b0bece55bd39091dca1cfccd25) | Show verification badges on visible signatures | review |  |
 | [`08af2e57`](https://github.com/sumatrapdfreader/sumatrapdf/commit/08af2e57d09f90fd7a51e431695f8499bc7319c3) | Update libarchive to the RAR fork at 9a5a380f | review |  |
 | [`2e2621cd`](https://github.com/sumatrapdfreader/sumatrapdf/commit/2e2621cd0caee666ebb28f44158249409dea2a9d) | Keep theorem hover previews wide enough for the text (fixed #6820) | review |  |
-| [`2d8a5b76`](https://github.com/sumatrapdfreader/sumatrapdf/commit/2d8a5b76c76d2f417cf507d9d8a50caf63b3d81d) | Restore tabs and toolbar when showing the caption (fixed #6821) | review |  |
+| [`2d8a5b76`](https://github.com/sumatrapdfreader/sumatrapdf/commit/2d8a5b76c76d2f417cf507d9d8a50caf63b3d81d) | Restore tabs and toolbar when showing the caption (fixed #6821) | ported | [#146](https://github.com/Alsweider/SteadfastPDF/pull/146) — Restore toolbar after pinning the caption; current horizontal strip has no upstream vertical-tabs collapse path, so that part is not needed. |
 | [`6958565d`](https://github.com/sumatrapdfreader/sumatrapdf/commit/6958565d6604927232f3ff8fd124fb905fd782aa) | Wrap Edit PDF tools in narrow windows (fixed #6822) | ported | [#140](https://github.com/Alsweider/SteadfastPDF/pull/140) — Wrap both toolbar sections, preserve frame resizing checks; test all visible annotation buttons. |
 | [`da9fab32`](https://github.com/sumatrapdfreader/sumatrapdf/commit/da9fab32e9c091b812ed113de7e395a0c5fd311f) | Keep Find page ranges intact across language switches (fixed #6785) | review |  |
 | [`39779d36`](https://github.com/sumatrapdfreader/sumatrapdf/commit/39779d360ee08382a98b839f92f9008b42bb441c) | Fit menu titles and center floating toolbar rows (fixed #6823) | ported | [#142](https://github.com/Alsweider/SteadfastPDF/pull/142) — Menu overflow and floating toolbar alignment adapted to the existing Classic and NG layouts. |
@@ -373,3 +373,10 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`6c716a27`](https://github.com/sumatrapdfreader/sumatrapdf/commit/6c716a273b92d1f009fdaae70357c17c72017d60) | Add translated and bilingual views to PDF Read Mode | review |  |
 | [`0350c0a1`](https://github.com/sumatrapdfreader/sumatrapdf/commit/0350c0a1a361edf34d0d7001a38d6f0530e7a586) | Add clickable page citations to AI Chat | review |  |
 | [`182f1798`](https://github.com/sumatrapdfreader/sumatrapdf/commit/182f1798e75a62c69843055b42377c91dd7d3812) | Open unpacked EPUB folders in the viewer and CLI | review |  |
+| [`e646fca4`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e646fca4c312e32af928d08eed4c7643e94e87a0) | Don't ask for the file size of a Read Mode tab | review |  |
+| [`1a9c1919`](https://github.com/sumatrapdfreader/sumatrapdf/commit/1a9c191924d10a182f54c417f65d76b9c65a4f8c) | Don't keep window handles in callbacks that take an argument | review |  |
+| [`78f6a279`](https://github.com/sumatrapdfreader/sumatrapdf/commit/78f6a27987cbc77eefe181edc1f85495ccd5300a) | Make hovered tabs clearer and align NG tooltips with the tab edge | review |  |
+| [`816cf19c`](https://github.com/sumatrapdfreader/sumatrapdf/commit/816cf19cf2c34e34c79647028bf47b9ecc33a540) | Keep selected bookmarks highlighted on hover (fixed #6831) | review |  |
+| [`625b749a`](https://github.com/sumatrapdfreader/sumatrapdf/commit/625b749a13f137b54cd675df761ccf1f82fb8d00) | Update and track reading positions in Favorites (fixed #6830) | review |  |
+| [`4f5db090`](https://github.com/sumatrapdfreader/sumatrapdf/commit/4f5db0905b56590cf046f2b6202286115a73bc97) | Pin saved tab groups to Home as book covers (fixed #6833) | review |  |
+| [`fea9838b`](https://github.com/sumatrapdfreader/sumatrapdf/commit/fea9838b828a2415d3852846a1a20f1ad4ed116e) | Preserve window order on toolbar hover (fixed #6834) | review |  |
