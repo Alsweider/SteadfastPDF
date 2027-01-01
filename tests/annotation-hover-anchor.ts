@@ -33,12 +33,21 @@ export async function testit(): Promise<void> {
     const away = { x: qx!, y: qy! - 30 };
     const physical = clientToScreen(canvas, away.x, away.y);
     setCursorPos(physical.x, physical.y);
-    const state = async () => String((await client.request(C.TestAnnotEditorLayout, [0, 0]))[1] ?? "");
+    // TestMarkupAnnots reports AnnotationHoverOverlayStateTemp; the separate
+    // TestAnnotEditorLayout command reports selected-annotation controls only.
+    const state = async () => {
+      const r = await client.request(C.TestMarkupAnnots, []);
+      const result = String(r[1] ?? "");
+      if (r[0] !== 0 || !/editToolbar=1/.test(result) || !/overlay visible=[01]/.test(result)) {
+        throw new Error("Missing active annotation-overlay state: " + result);
+      }
+      return result;
+    };
     const overlay = (s: string) => /overlay visible=1[^\n]*?rect=(-?\d+),(-?\d+),(\d+),(\d+)/.exec(s);
     const positions: number[] = [];
     for (const fraction of [0.25, 0.75]) {
       sendMessage(canvas, WM_MOUSEMOVE, 0, packCoords(away.x, away.y));
-      await pollUntil(state, (s) => /overlay visible=0/.test(s), { error: "Annotation card did not hide" });
+      await pollUntil(state, (s) => /overlay visible=0/.test(s), { error: (s) => "Annotation card did not hide: " + s });
       const x = qx! + Math.floor(qw! * fraction);
       // Do not move the physical cursor to this point.
       sendMessage(canvas, WM_MOUSEMOVE, 0, packCoords(x, y));
