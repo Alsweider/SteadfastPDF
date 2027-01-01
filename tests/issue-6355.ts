@@ -14,6 +14,7 @@ import {
   raiseProcessWindows,
   setCursorPos,
   sleep,
+  windowFingerprint,
   windowFromPoint,
 } from "./winapi.ts";
 
@@ -82,7 +83,7 @@ export async function testit(): Promise<void> {
   const settingsPath = join(dir, "SumatraPDF-settings.txt");
   writeFileSync(
     settingsPath,
-    "UiLanguage = en\nCheckForUpdates = false\nRestoreSession = true\nReuseInstance = false\n" +
+    "UiLanguage = en\nOfflineMode = true\nCheckForUpdates = false\nRestoreSession = true\nReuseInstance = false\n" +
       "ShowStartPage = false\nNoHomeTab = true\nUseTabs = true\nShowCaption = false\nShowMenubarWithTabs = true\n",
   );
   // the overlay polls the real cursor, so posted mouse messages can't stand in
@@ -249,7 +250,7 @@ async function toggleCaptionTwice(dir: string, docs: string[]): Promise<void> {
   if (USE_NG) return;
   writeFileSync(
     join(dir, "SumatraPDF-settings.txt"),
-    "UseTabs = true\nShowCaption = true\nRestoreSession = false\nNoHomeTab = true\n",
+    "OfflineMode = true\nCheckForUpdates = false\nReuseInstance = false\nUseTabs = true\nShowCaption = true\nShowMenubar = false\nRestoreSession = false\nNoHomeTab = true\n",
   );
   setCursorPos(0, 0);
   const app = await launchControlled(["-appdata", dir, ...docs]);
@@ -262,8 +263,9 @@ async function toggleCaptionTwice(dir: string, docs: string[]): Promise<void> {
     await invoke(app.client, "CmdToggleCaption");
     await barLayout(app.client, true);
     const deadline = Date.now() + 2_000 * SLOW_BUILD_FACTOR;
-    while (!isWindowVisible(tabs)) {
-      if (Date.now() > deadline) throw new Error("issue-6355: tabs stayed hidden after showing the caption again");
+    // The HWND can be visible while the virtual tab control paints only its background (#6821).
+    while (!isWindowVisible(tabs) || !windowFingerprint(tabs)) {
+      if (Date.now() > deadline) throw new Error("issue-6355: tabs stayed hidden or blank after restoring the caption");
       await sleep(40);
     }
   } finally {
