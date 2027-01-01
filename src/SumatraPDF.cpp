@@ -1477,9 +1477,8 @@ void ControllerCallbackHandler::UpdateScrollbars(DisplayModel* dm, Size canvas) 
         si.fMask = SIF_ALL;
     }
 
-    bool isSinglePageMode = gSettings->scrollbarInSinglePage && (dm->GetDisplayMode() == DisplayMode::SinglePage);
     bool showVScroll = true;
-    if (isSinglePageMode) {
+    if (dm->UsesPageScrollbar()) {
         int pageCount = dm->PageCount();
         int currentPage = dm->CurrentPageNo();
         si.nPos = currentPage - 1; // 0-based position
@@ -2133,6 +2132,9 @@ static void ReplaceDocumentInCurrentTab(LoadArgs* args, DocController* ctrl, Fil
     VecReset(tab->autoOcrAttempted);
     tab->ctrl = ctrl;
     win->ctrl = tab->ctrl;
+    // the toolbar shows the new document's initial page before its scroll position
+    // is restored: the old document's page must not make that look like no change
+    win->currPageNo = 0;
     PdfScriptEventsDocShown(win);
     // a Discard answered for the previous document doesn't cover this one
     tab->askedToSaveAnnotations = false;
