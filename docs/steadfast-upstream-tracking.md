@@ -2,10 +2,10 @@
 
 Maintainer reference; not a user-facing feature comparison. This register records the disposition of upstream commits, not a measure of product quality or proof of a missing feature.
 
-- Upstream: [`2e2621cd`](https://github.com/sumatrapdfreader/sumatrapdf/commit/2e2621cd0caee666ebb28f44158249409dea2a9d) (2026-12-30).
+- Upstream: [`7f15e641`](https://github.com/sumatrapdfreader/sumatrapdf/commit/7f15e641db7cbef329ad0c811b23a34f79b3ac5a) (2026-12-31).
 - Fork baseline: [`3e39ab07`](https://github.com/Alsweider/SteadfastPDF/commit/3e39ab0768954393905ffcedb74edf165ce4a520).
 - Common ancestor: `16952a485fb79864325066862e96df4a52642034`.
-- Input: 339 recorded upstream commit identities (202 originally recorded, 137 appended through `2e2621cd`); cherry-picks and equivalent fixes may already exist under different identities.
+- Input: 348 recorded upstream commit identities (202 originally recorded, 146 appended through `7f15e641`); cherry-picks and equivalent fixes may already exist under different identities.
 
 ## Workflow
 
@@ -357,3 +357,12 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`bfa047b5`](https://github.com/sumatrapdfreader/sumatrapdf/commit/bfa047b59e99d3b0bece55bd39091dca1cfccd25) | Show verification badges on visible signatures | review |  |
 | [`08af2e57`](https://github.com/sumatrapdfreader/sumatrapdf/commit/08af2e57d09f90fd7a51e431695f8499bc7319c3) | Update libarchive to the RAR fork at 9a5a380f | review |  |
 | [`2e2621cd`](https://github.com/sumatrapdfreader/sumatrapdf/commit/2e2621cd0caee666ebb28f44158249409dea2a9d) | Keep theorem hover previews wide enough for the text (fixed #6820) | review |  |
+| [`2d8a5b76`](https://github.com/sumatrapdfreader/sumatrapdf/commit/2d8a5b76c76d2f417cf507d9d8a50caf63b3d81d) | Restore tabs and toolbar when showing the caption (fixed #6821) | review |  |
+| [`6958565d`](https://github.com/sumatrapdfreader/sumatrapdf/commit/6958565d6604927232f3ff8fd124fb905fd782aa) | Wrap Edit PDF tools in narrow windows (fixed #6822) | ported | [#140](https://github.com/Alsweider/SteadfastPDF/pull/140) — Wrap both toolbar sections, preserve frame resizing checks; test all visible annotation buttons. |
+| [`da9fab32`](https://github.com/sumatrapdfreader/sumatrapdf/commit/da9fab32e9c091b812ed113de7e395a0c5fd311f) | Keep Find page ranges intact across language switches (fixed #6785) | review |  |
+| [`39779d36`](https://github.com/sumatrapdfreader/sumatrapdf/commit/39779d360ee08382a98b839f92f9008b42bb441c) | Fit menu titles and center floating toolbar rows (fixed #6823) | review |  |
+| [`e5f3c810`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e5f3c810a05cd3317f64719904e2424525a24d7c) | Keep menu arrows working after clicks and in RTL (fixed #6824) | review |  |
+| [`092799c6`](https://github.com/sumatrapdfreader/sumatrapdf/commit/092799c6c82ace69cf3dc056d2d93c0c7fe2d623) | Keep Find controls consistent across layouts (fixed #6825) | review |  |
+| [`9f035ebf`](https://github.com/sumatrapdfreader/sumatrapdf/commit/9f035ebfe2e0a05266ab509d48bc372b904c9207) | Update open titles and support custom tab names (fixed #6826) | review |  |
+| [`8b2502a4`](https://github.com/sumatrapdfreader/sumatrapdf/commit/8b2502a4c4fad3808f3943bdad992002c8b2b3b5) | Separate adjacent inactive tabs in horizontal strips (fixed #6828) | review |  |
+| [`7f15e641`](https://github.com/sumatrapdfreader/sumatrapdf/commit/7f15e641db7cbef329ad0c811b23a34f79b3ac5a) | Keep tab tooltips outside the tab strip (fixed #6827) | review |  |

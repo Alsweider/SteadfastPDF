@@ -168,6 +168,7 @@ jobs:
           bun tests/theme-editor-ng.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/toolbar-mode-settings.ts -ng --no-build
+          bun tests/toolbar-wrap.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-3560.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -501,6 +502,7 @@ jobs:
           bun tests/change-theme-closed-window.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/toolbar-mode-settings.ts --no-build
+          bun tests/toolbar-wrap.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-3560.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
