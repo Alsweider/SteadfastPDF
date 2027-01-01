@@ -31,6 +31,7 @@ import {
 import { setTestWindowLayout } from "./winapi.ts";
 import { beginSharedControlledSession, endSharedControlledSession } from "./win-automation.ts";
 import { testit as aiOptIn } from "./ai-opt-in.ts";
+import { testit as verticalPunctuation } from "./vertical-punctuation.ts";
 import { testit as offlineMode } from "./offline-mode.ts";
 import { testit as advancedPrivacySettings } from "./advanced-privacy-settings.ts";
 import { testit as customAIUI } from "./custom-ai-ui.ts";
@@ -1354,6 +1355,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6575", issue6575],
   parallelTest("issue-6500"),
   parallelTest("font-download"),
+  ["vertical-punctuation", verticalPunctuation],
   parallelTest("font-system-substitutes"),
   ["print-dialog-multi-file", printDialogMultiFile],
   ["issue-6745", issue6745],
