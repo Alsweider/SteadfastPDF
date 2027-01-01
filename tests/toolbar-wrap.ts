@@ -81,6 +81,11 @@ async function checkLanguage(lang: string) {
     assert.equal(buttons[0]!.left > buttons[1]!.left, lang === "ar", label);
     const rows = new Set(buttons.map((b) => b.top)).size;
     assert.equal(rows > 1, width < wideDx, `${label}: ${rows} edit rows`);
+    if (overlay && width === wideDx && mainButtons.length > 0) {
+      const left = Math.min(...mainButtons.map((b) => b.left));
+      const right = Math.max(...mainButtons.map((b) => b.right));
+      assert(Math.abs(left - (dx - right)) <= 2, `${label}: main toolbar margins ${left}, ${dx - right}`);
+    }
     console.log(`  ${label}: buttons=${buttons.length} editRows=${rows} toolbar=${dx}x${dy}`);
     return bar;
   }
