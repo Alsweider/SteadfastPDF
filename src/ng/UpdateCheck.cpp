@@ -530,7 +530,7 @@ static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, con
 #if OS_LINUX
     if (tar) {
         tar->installerPath = LinuxStageTar(body, tar->latestVer);
-        if (!tar->installerPath) {
+        if (len(tar->installerPath) == 0) {
             UpdateErrorSet(Tr("The update could not be started."));
             return false;
         }

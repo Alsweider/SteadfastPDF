@@ -814,7 +814,8 @@ int RunPortableCopyUpdate(Str target, Str digest) {
     TempStr src = GetSelfExePathTemp();
     TempStr dir = path::GetDirTemp(target);
     TempStr name = path::GetBaseNameTemp(target);
-    if (!IsUpdateTempFileName(path::GetBaseNameTemp(src)) || !path::IsSame(GetSelfExeDirTemp(), GetTempDirTemp()) ||
+    TempStr helper = path::GetBaseNameTemp(src);
+    if (!IsUpdateTempFileName(helper) || !path::IsSame(src, path::JoinTemp(GetTempDirTemp(), helper)) ||
         path::IsSame(dir, GetSelfExeDirTemp()) || !CanReplacePortable(target)) {
         return 1;
     }
