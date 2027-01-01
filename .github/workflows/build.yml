@@ -236,6 +236,7 @@ jobs:
           bun tests/settings-backup-recovery.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annotation-recovery.ts -ng --no-build
+          bun tests/free-text-rotated-view.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/quit-during-thumbnail-batch.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -575,6 +576,7 @@ jobs:
           bun tests/settings-backup-recovery.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annotation-recovery.ts --no-build
+          bun tests/free-text-rotated-view.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/quit-during-thumbnail-batch.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
