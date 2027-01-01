@@ -8,8 +8,8 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "no
 import { join } from "node:path";
 import { ControlClient, ControlCommand } from "./control.ts";
 import { IS_WIN } from "./host.ts";
-import { pollUntil, ROOT, runStandalone, tmpPath } from "./util.ts";
-import { killAndWait, launchControlled } from "./win-automation.ts";
+import { pollUntil, ROOT, runStandalone, tmpPath, USE_NG } from "./util.ts";
+import { killAndWait, launchControlled, waitForExit } from "./win-automation.ts";
 import {
   enumWindows,
   getWindowPid,
@@ -176,9 +176,36 @@ async function tabGroupDialog(client: ControlClient, pid: number, save: boolean)
   };
   await invoke(client, save ? "CmdTabGroupSave" : "CmdTabGroupRestore");
   const dlg = await pollUntil(find, Boolean, { error: `${title} did not open` });
-  for (const key of save ? [VK_RETURN] : [VK_DOWN, VK_RETURN]) {
-    postMessage(dlg, WM_KEYDOWN, key, 1);
-    postMessage(dlg, WM_KEYUP, key, 1);
+  if (USE_NG) {
+    // Wait for the real GPUI tool window to lay out its controls. Posting Enter
+    // as soon as the HWND exists can race its initial focus/layout.
+    const tool = save ? "tabgroupsave" : "tabgrouprestore";
+    const label = save ? "Save" : "Restore";
+    const requestTool = async (action: string, ...args: (string | number)[]) => {
+      const r = await client.request(ControlCommand.TestToolWindow, [action, tool, ...args]);
+      return String(r[1] ?? "");
+    };
+    const button = (raw: string) => raw.split("\n").find(
+      (line) => line.startsWith("node ") && line.includes(`label='${label}'`) && !line.includes("disabled=1"),
+    );
+    const layout = await pollUntil(() => requestTool("layout"), (raw) => !!button(raw), {
+      error: (raw) => `${title}: no enabled ${label} button\n${raw}`,
+    });
+    if (!(await requestTool("activate")).startsWith("OK")) throw new Error(`${title}: activation failed`);
+    if (!save) {
+      const selected = await requestTool("input", "key", VK_DOWN, 0, 0, 0);
+      if (!selected.includes("eaten=1")) throw new Error(`${title}: selection failed: ${selected}`);
+      await requestTool("input", "keyup", VK_DOWN, 0, 0, 0);
+    }
+    const rect = /rect=(-?\d+),(-?\d+),(\d+),(\d+)/.exec(button(layout)!);
+    if (!rect || +rect[3]! <= 0 || +rect[4]! <= 0) throw new Error(`${title}: invalid button geometry`);
+    const clicked = await requestTool("input", "click", +rect[1]! + Math.floor(+rect[3]! / 2), +rect[2]! + Math.floor(+rect[4]! / 2), 0, 0);
+    if (!clicked.startsWith("OK")) throw new Error(`${title}: click failed: ${clicked}`);
+  } else {
+    for (const key of save ? [VK_RETURN] : [VK_DOWN, VK_RETURN]) {
+      postMessage(dlg, WM_KEYDOWN, key, 1);
+      postMessage(dlg, WM_KEYUP, key, 1);
+    }
   }
   await pollUntil(find, (h) => !h, { error: `${title} did not close` });
 }
@@ -210,7 +237,7 @@ async function testSavedGroup(dir: string, saved: string) {
         await waitFor(client, "Home [a.pdf:1] b.pdf:1 c.pdf (d.pdf:2)", "expand first group");
       }
       await client.quit();
-      await proc.exited;
+      if (!(await waitForExit(proc, 35000)) || await proc.exited !== 0) throw new Error("saved group quit failed");
     } finally {
       client.close();
       await killAndWait(proc);
@@ -247,9 +274,16 @@ async function testSession(): Promise<void> {
     if (!g || g.name !== "Work" || g.color !== RED || !g.collapsed) {
       throw new Error(`issue-6560: restored group: ${JSON.stringify(g)}`);
     }
-    if (IS_WIN) await tabGroupDialog(client, proc.pid, true);
+    if (IS_WIN) {
+      await tabGroupDialog(client, proc.pid!, true);
+      // A closed dialog alone is not proof of a save. Verify the actual saved
+      // record before requesting shutdown, then verify it again after exit.
+      await pollUntil(() => /^TabGroups \[[\s\S]*?^\]/m.exec(readFileSync(settingsPath, "utf8"))?.[0] ?? "",
+        (group) => group.includes("GroupName = Work") && group.includes("GroupCollapsed = true"),
+        { timeoutMs: 35000, error: "issue-6814: saved group was not persisted" });
+    }
     await client.quit();
-    await proc.exited;
+    if (!(await waitForExit(proc, 35000)) || await proc.exited !== 0) throw new Error("session quit failed");
   } finally {
     client.close();
     await killAndWait(proc);
@@ -273,7 +307,7 @@ async function testSession(): Promise<void> {
       const st = await waitFor(client, "Home a.pdf b.pdf c.pdf [d.pdf]", "legacy path-only group");
       if (st.groups.length !== 0) throw new Error("legacy group unexpectedly gained strip groups");
       await client.quit();
-      if (await proc.exited !== 0) throw new Error("legacy group quit failed");
+      if (!(await waitForExit(proc, 35000)) || await proc.exited !== 0) throw new Error("legacy group quit failed");
     } finally {
       client.close();
       await killAndWait(proc);
