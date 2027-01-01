@@ -203,6 +203,7 @@ jobs:
           bun tests/font-download.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/font-system-substitutes.ts -ng --no-build
+          bun tests/vertical-punctuation.ts -ng --no-build
           bun tests/issue-5873.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/optional-han-font.ts -ng --no-build
@@ -539,6 +540,7 @@ jobs:
           bun tests/font-download.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/font-system-substitutes.ts --no-build
+          bun tests/vertical-punctuation.ts --no-build
           bun tests/issue-5873.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/optional-han-font.ts --no-build
