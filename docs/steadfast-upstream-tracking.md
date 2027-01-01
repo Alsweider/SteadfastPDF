@@ -286,7 +286,7 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`2c2915c1`](https://github.com/sumatrapdfreader/sumatrapdf/commit/2c2915c1b0897dcbbded602c397a512d2da94790) | Classify and lowercase characters the same way on all platforms | review |  |
 | [`6e4aca72`](https://github.com/sumatrapdfreader/sumatrapdf/commit/6e4aca72dabe09b192eef05bbc1e349200331e11) | Drag an image that is a file on disk as that file | review |  |
 | [`a252bf0a`](https://github.com/sumatrapdfreader/sumatrapdf/commit/a252bf0acd80be236fbe591d4c1484e108e36f9e) | Preserve freehand ink highlights (fixed #6700) | review |  |
-| [`8ff61170`](https://github.com/sumatrapdfreader/sumatrapdf/commit/8ff61170bd716e02cac81b655a06fcfc605d8b3d) | Keep free text upright in rotated views (fixed #5191) | review |  |
+| [`8ff61170`](https://github.com/sumatrapdfreader/sumatrapdf/commit/8ff61170bd716e02cac81b655a06fcfc605d8b3d) | Keep free text upright in rotated views (fixed #5191) | ported | [#144](https://github.com/Alsweider/SteadfastPDF/pull/144) — Adapt the upstream correction for placement, growth and clipboard rotation; check both viewers and annotation recovery. |
 | [`93d5e7aa`](https://github.com/sumatrapdfreader/sumatrapdf/commit/93d5e7aa714fa0f13e465593608afaf5fbade768) | Dock Find beside the document (fixed #6514) | review |  |
 | [`f1bee18f`](https://github.com/sumatrapdfreader/sumatrapdf/commit/f1bee18f9717eb9e193da8f04581c9d16a640103) | Add PDF headers and footers (fixed #6051) | review |  |
 | [`5ec6eb86`](https://github.com/sumatrapdfreader/sumatrapdf/commit/5ec6eb863fe674a131fc546d3facaeb7ce0d90cf) | Print PDF posters across multiple sheets (fixed #6177) | review |  |

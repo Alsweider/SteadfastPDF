@@ -62,6 +62,7 @@ void PaintAnnotationPlacement(MainWindow*, HDC, DisplayModel*);
 void PaintAnnotationPlacement(MainWindow*, gpui::PaintCtx*, DisplayModel*);
 bool AnnotationPlacementFillCreate(MainWindow*, AnnotationType, Point&, int&, PointF&, PointF&, AnnotCreateArgs&);
 SizeF FreeTextPlacementPageSize(const AnnotCreateArgs&);
+void SetFreeTextBox(AnnotCreateArgs& args, DisplayModel* dm, int pageNo, PointF ptOnPage, SizeF size);
 
 void DeleteAnnotationPlacementCursors();
 TempStr AnnotationPlacementStateTemp(MainWindow*);
