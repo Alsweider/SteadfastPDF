@@ -879,11 +879,12 @@ static bool DrawDocument(MainWindow* win, gp::PaintCtx* ctx, Rect rcArea) {
     // placeholder painted where a page's bitmap isn't rendered yet
     Color colPlaceholder;
     ThemeDocumentColors(colPlaceholder);
+    // the theme's color until the first page is painted. Only for the page, so the
+    // canvas around it doesn't change color when the page appears
     bool firstDocPaint = curTab && !curTab->everPaintedPage && !isImage;
     if (firstDocPaint) {
-        colDocBg = ThemeMainWindowBackgroundColor();
         colDocTxt = ThemeWindowTextColor();
-        colPlaceholder = colDocBg;
+        colPlaceholder = ThemeMainWindowBackgroundColor();
     }
 
     bool paintOnBlackWithoutShadow = win->InPresentation() || isImage;
@@ -1048,9 +1049,8 @@ void CanvasUpdateScrollbars(MainWindow* win, DisplayModel* dm, Size canvas) {
     win->scrollH = si;
 
     si = CanvasScrollInfo();
-    bool isSinglePageMode = gSettings->scrollbarInSinglePage && (dm->GetDisplayMode() == DisplayMode::SinglePage);
     bool showVScroll = true;
-    if (isSinglePageMode) {
+    if (dm->UsesPageScrollbar()) {
         si.nPos = dm->CurrentPageNo() - 1; // 0-based position
         si.nMin = 0;
         si.nMax = dm->PageCount() - 1;
@@ -1136,11 +1136,6 @@ static void ScrollVertical(MainWindow* win, ScrollMsg msg, int nTrackPos, int li
     }
     CanvasScrollInfo si = win->scrollV;
     auto* ctrl = win->ctrl;
-    bool dmIsSinglePage = (ctrl->GetDisplayMode() == DisplayMode::SinglePage);
-    // if true, the scrollbar position is the page number, so the user can page
-    // through the document with it even in single page mode
-    bool singlePageWithScrollbar = gSettings->scrollbarInSinglePage && dmIsSinglePage;
-
     int lineHeight = DpiScale(ScrollLineAmount(gSettings->scrollLineAmount));
     bool isFitPage = (kZoomFitPage == ctrl->GetZoomVirtual());
     if (!IsContinuous(ctrl->GetDisplayMode()) && isFitPage) {
@@ -1162,7 +1157,7 @@ static void ScrollVertical(MainWindow* win, ScrollMsg msg, int nTrackPos, int li
         si.nPos = win->scrollTargetY;
     }
 
-    if (singlePageWithScrollbar) {
+    if (dm->UsesPageScrollbar()) {
         int targetPage = ctrl->CurrentPageNo();
         switch (msg) {
             case ScrollMsg::Top:
@@ -1559,17 +1554,16 @@ static void CanvasOnMouseWheel(MainWindow* win, int delta, bool isCtrl, bool isS
         return;
     }
 
-    bool isSinglePageMode =
-        gSettings->scrollbarInSinglePage && (win->ctrl->GetDisplayMode() == DisplayMode::SinglePage);
+    bool pageScrollbar = dm && dm->UsesPageScrollbar();
 
     // in SinglePage mode a document that fits the viewport pages instead
-    if (isSinglePageMode && vScroll && (!dm || !dm->NeedVScroll())) {
+    if (pageScrollbar && vScroll && !dm->NeedVScroll()) {
         WheelTurnPage(win, WheelPageTurnDir(win, delta, WheelPageTurnDelta(win, delta)));
         return;
     }
 
     // page-by-page navigation for the other non-continuous modes
-    if (vScroll && !isCont && !isSinglePageMode) {
+    if (vScroll && !isCont && !pageScrollbar) {
         // in fit content we may show a vertical scrollbar but still want to
         // flip the whole page on the wheel
         bool flipPage = FitContentWheelFlipsPage(dm);
@@ -1588,7 +1582,7 @@ static void CanvasOnMouseWheel(MainWindow* win, int delta, bool isCtrl, bool isS
     }
 
     // For SinglePage mode with zoomed content, use continuous scrolling with page transitions
-    if (isSinglePageMode && vScroll && dm) {
+    if (pageScrollbar && vScroll) {
         if (dm->NeedVScroll()) {
             // Use continuous scrolling that handles page transitions at boundaries
             const CanvasScrollInfo& si = hScroll ? win->scrollH : win->scrollV;

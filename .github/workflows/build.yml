@@ -237,6 +237,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annotation-recovery.ts -ng --no-build
           bun tests/free-text-rotated-view.ts -ng --no-build
+          bun tests/background-tab-reload.ts -ng --no-build
+          bun tests/discussion-6543.ts -ng --no-build
+          bun tests/issue-5969.ts -ng --no-build
+          bun tests/issue-6795.ts -ng --no-build
+          bun tests/notif-over-page-info-bar.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/quit-during-thumbnail-batch.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -577,6 +582,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/annotation-recovery.ts --no-build
           bun tests/free-text-rotated-view.ts --no-build
+          bun tests/background-tab-reload.ts --no-build
+          bun tests/discussion-6543.ts --no-build
+          bun tests/issue-5969.ts --no-build
+          bun tests/issue-6795.ts --no-build
+          bun tests/notif-over-page-info-bar.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/quit-during-thumbnail-batch.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

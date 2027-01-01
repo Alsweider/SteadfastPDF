@@ -200,6 +200,8 @@ struct DisplayModel : DocController {
     Rect GetViewPort() const;
     bool NeedHScroll() const;
     bool NeedVScroll() const;
+    // The vertical scrollbar tracks page numbers instead of a pixel offset.
+    bool UsesPageScrollbar() const;
     bool CanScrollRight() const;
     bool CanScrollLeft() const;
     bool CanScrollDown() const;
@@ -324,7 +326,13 @@ struct DisplayModel : DocController {
     void AddNavPoint(bool rememberZoom = false);
     RectF GetContentBox(int pageNo, float pad = 0) const;
     void CalcZoomReal(float zoomVirtual);
-    void GoToPage(int pageNo, int scrollY, bool addNavPt = false, int scrollX = -1, bool toBottom = false);
+    // Defer: the caller calls PageNoChanged() once the view is where it should be
+    enum class PageNotify {
+        Now,
+        Defer
+    };
+    void GoToPage(int pageNo, int scrollY, bool addNavPt = false, int scrollX = -1, bool toBottom = false,
+                  PageNotify notify = PageNotify::Now);
     bool GoToNextPage(bool keepViewOffset);
     int GetPageNextToPoint(Point pt) const;
 
