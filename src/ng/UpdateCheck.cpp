@@ -1,8 +1,7 @@
 /* Copyright 2022 the SumatraPDF project authors (see AUTHORS file).
    License: GPLv3 */
 
-// NG reads GitHub release metadata. Registered Windows installations and
-// supported macOS builds can update from their matching release ZIPs.
+// Select only packages that this exact reader can replace safely.
 
 #include "gui/GpuiBridge.h"
 
@@ -298,10 +297,25 @@ static bool InstallPackageUpdateAsync(UpdateInfo* updateInfo) {
 
 // installs the downloaded update: exits for an installer / relauncher, or
 // (Linux packages) installs it in the background. False when it couldn't
+#if OS_WIN || OS_LINUX || OS_DARWIN
+bool RequestReaderUpdateExit(UpdateInfo* info);
+#endif
+
 static bool InstallDownloadedUpdate(UpdateInfo* updateInfo) {
 #if OS_WIN
+    if (updateInfo->portableCopy) {
+        return RequestReaderUpdateExit(updateInfo);
+    }
+#elif OS_LINUX
+    if (updateInfo->linuxPkgKind == LinuxPkgKind::Tar) {
+        return RequestReaderUpdateExit(updateInfo);
+    }
+#elif OS_DARWIN
+    return RequestReaderUpdateExit(updateInfo);
+#endif
+#if OS_WIN
     if (len(updateInfo->installerSha256) > 0) {
-        if (StartWindowsInstalledUpdate(updateInfo)) {
+        if (StartWindowsReaderUpdate(updateInfo)) {
             // Use the ordinary asynchronous Exit path. It honours unsaved
             // changes and settings recovery prompts, unlike ExitProcess.
             OnMenuExit();
@@ -465,7 +479,8 @@ static bool OnUpdateBody(void* ctx, const uint8_t* data, int n) {
 
 // Streams url to path with gpui's client, which gives up on a transfer that
 // stalls, not on one that is slow. sha256 (hex), when given, must match.
-static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, const Func1<HttpProgress*>& cb) {
+static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, const Func1<HttpProgress*>& cb,
+                                 UpdateInfo* tar = nullptr) {
     FILE* f = fopen(CStrTemp(path), "wb");
     if (!f) {
         UpdateErrorSet(fmt("Couldn't create '%s': %s.", path, Str(strerror(errno))));
@@ -491,7 +506,7 @@ static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, con
     gp::HttpRspFree(&gr);
     ok = fclose(f) == 0 && ok && d.nDownloaded > 0;
     if (!ok || len(sha256) == 0) {
-        return ok;
+        return false;
     }
     Str expectedDigest;
     if (!ParseSha256Digest(sha256, &expectedDigest)) {
@@ -506,12 +521,23 @@ static bool DownloadUpdateToFile(Str url, Str path, i64 maxSize, Str sha256, con
     }
     u8 digest[32];
     CalcSHA2Digest(body, digest);
-    str::Free(body);
+    defer { str::Free(body); };
     TempStr got = str::MemToHexTemp(Str((char*)digest, 32));
     if (!str::EqI(got, expectedDigest)) {
         UpdateErrorSet(fmt("The download is damaged: its SHA-256 is %s, expected %s.", got, expectedDigest));
         return false;
     }
+#if OS_LINUX
+    if (tar) {
+        tar->installerPath = LinuxStageTar(body, tar->latestVer);
+        if (!tar->installerPath) {
+            UpdateErrorSet(Tr("The update could not be started."));
+            return false;
+        }
+    }
+#else
+    (void)tar;
+#endif
     return true;
 }
 #endif
@@ -522,7 +548,7 @@ static void DownloadUpdateAsync(DownloadUpdateAsyncData* data) {
     UpdateProgressData pd;
     pd.win = data->win;
     auto cb = MkFunc1<UpdateProgressData, HttpProgress*>(UpdateProgressCb, &pd);
-    if (!DownloadWindowsInstalledUpdate(updateInfo, cb)) {
+    if (!DownloadWindowsReaderUpdate(updateInfo, cb)) {
         UpdateErrorSet(Tr("The update could not be started."));
     }
 #elif OS_DARWIN
@@ -541,18 +567,19 @@ static void DownloadUpdateAsync(DownloadUpdateAsyncData* data) {
         file::Delete(zipPath);
     }
 #elif OS_LINUX
-    // what gets installed is checked against the sha256 the update info gave
-    // (PickSelfPackage only sets dlURL with one); there's no signature yet
+    // Stage only after hashing the complete download.
     UpdateInfo* updateInfo = data->updateInfo;
     TempStr dlPath = LinuxUpdateDownloadPathTemp(updateInfo->linuxPkgKind, updateInfo->dlURL);
     UpdateProgressData pd;
     pd.win = data->win;
     auto cb = MkFunc1<UpdateProgressData, HttpProgress*>(UpdateProgressCb, &pd);
     constexpr i64 kMaxUpdateDownloadSize = 512LL * 1024 * 1024;
+    bool tar = updateInfo->linuxPkgKind == LinuxPkgKind::Tar;
     bool ok = len(dlPath) > 0 && len(updateInfo->dlSha256) > 0 &&
-              DownloadUpdateToFile(updateInfo->dlURL, dlPath, kMaxUpdateDownloadSize, updateInfo->dlSha256, cb);
+              DownloadUpdateToFile(updateInfo->dlURL, dlPath, kMaxUpdateDownloadSize, updateInfo->dlSha256, cb,
+                                   tar ? updateInfo : nullptr);
     logf("DownloadUpdateAsync: ok=%d, downloaded '%s' to '%s'\n", (int)ok, updateInfo->dlURL, dlPath);
-    if (ok) {
+    if (ok && !tar) {
         updateInfo->installerPath = str::Dup(dlPath);
     } else {
         LinuxDeleteUpdateDownload(dlPath);
@@ -617,9 +644,12 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
         delete updateInfo;
         return;
     }
+    if (!HasPermission(Perm::InternetAccess) || !HasPermission(Perm::SavePreferences) || !CanAccessDisk()) {
+        delete updateInfo;
+        return;
+    }
 #if OS_WIN
-    if (!HasPermission(Perm::InternetAccess) || !HasPermission(Perm::SavePreferences) ||
-        len(GetInstalledUpdateDirTemp()) == 0) {
+    if (updateInfo->portableCopy ? !CanUpdatePortableCopy() : len(GetInstalledUpdateDirTemp()) == 0) {
         delete updateInfo;
         return;
     }
@@ -710,8 +740,14 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
 
     Str expectedAssetName{};
 #if OS_WIN
-    if (!gIsPreReleaseBuild && len(currentVersionKey) > 0 && len(GetInstalledUpdateDirTemp()) > 0) {
+    const bool portable = !gIsPreReleaseBuild && CanUpdatePortableCopy();
+    if (!gIsPreReleaseBuild && len(currentVersionKey) > 0 && (portable || len(GetInstalledUpdateDirTemp()) > 0)) {
         expectedAssetName = StrL("SteadfastPDF-NG-64.zip");
+    }
+#elif OS_LINUX
+    if (!gIsPreReleaseBuild && len(currentVersionKey) && !gForTesting && CanAccessDisk() &&
+        HasPermission(Perm::SavePreferences) && LinuxCanUpdateTar()) {
+        expectedAssetName = StrL("SteadfastPDF-NG-Linux-x64.tar.xz");
     }
 #elif OS_DARWIN
     expectedAssetName = IsArmBuild() ? StrL("SteadfastPDF-NG-macOS-arm64.zip")
@@ -739,16 +775,29 @@ static DWORD MaybeStartUpdateDownload(MainWindow* win, HttpRsp* rsp, UpdateCheck
     }
 
 #if OS_WIN
+    updateInfo->portableCopy = portable;
     Str digestHex;
     if (len(updateInfo->dlURL) > 0 &&
         (!ParseSha256Digest(updateInfo->dlSha256, &digestHex) ||
          !str::StartsWith(updateInfo->dlSha256, StrL("sha256:")))) {
         str::FreePtr(&updateInfo->dlURL);
     }
+#elif OS_LINUX
+    if (len(updateInfo->dlURL)) {
+        TempStr expectedUrl = fmt("https://github.com/Alsweider/SteadfastPDF/releases/download/%s/%s",
+                                  updateInfo->latestVer, expectedAssetName);
+        if (str::Eq(updateInfo->dlURL, expectedUrl) && str::StartsWith(updateInfo->dlSha256, StrL("sha256:"))) {
+            updateInfo->linuxPkgKind = LinuxPkgKind::Tar;
+        } else {
+            str::FreePtr(&updateInfo->dlURL);
+        }
+    }
 #elif OS_DARWIN
-    // e.g. run from the disk image: the browser gets the .dmg instead
+    // An ad-hoc bundle is an expected manual-download case. Don't report a
+    // failed installation when the user explicitly chose the download page.
     if (!MacCanUpdateSelf()) {
         str::FreePtr(&updateInfo->dlURL);
+        UpdateErrorClear();
     }
 #endif
 

@@ -291,7 +291,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config git unzip curl ca-certificates xz-utils binutils file \
             libx11-dev libxi-dev libxrandr-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libglib2.0-dev \
-            libfontconfig1-dev libssl-dev libcurl4-openssl-dev \
+            libfontconfig1-dev libssl-dev libcurl4-openssl-dev libarchive-dev \
             libsecret-1-0 gnome-keyring dbus-daemon libglib2.0-bin
       - name: Install command dependencies
         working-directory: cmd
@@ -359,6 +359,12 @@ jobs:
         run: |
           cp "out/linux/rel/steadfastpdf-${STEADFASTPDF_VERSION}-linux-x86_64.tar.xz" out/SteadfastPDF-NG-Linux-x64.tar.xz
           bash cmd/verify-linux-package.sh out/SteadfastPDF-NG-Linux-x64.tar.xz "$STEADFASTPDF_VERSION"
+      - name: Check portable tar update extraction against the packaged executable
+        env:
+          STEADFASTPDF_VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          g++ -std=c++20 -Wall -Wextra -Werror -I. tests/portable-tar.cpp -larchive -o out/portable-tar
+          python3 tests/portable-tar.py out/portable-tar out/SteadfastPDF-NG-Linux-x64.tar.xz "$STEADFASTPDF_VERSION"
       - name: Smoke-test packaged Linux application
         run: |
           sudo apt-get install -y --no-install-recommends xvfb xauth

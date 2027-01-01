@@ -363,7 +363,72 @@ bool IsMatchingWindowsUpdateExe(Str exe, Str releaseTag) {
     return str::Eq(tag, releaseTag) || str::Eq(Str(tag.s + 1, len(tag) - 1), releaseTag);
 }
 
-static bool InstalledReaderIsRunning(Str dir);
+static bool InstalledReaderIsRunning(Str dir, Str name = Str(kExeName));
+
+static bool PortableFile(Str path) {
+    AutoCloseHandle fileHandle = CreateFileW(CWStrTemp(path), FILE_READ_ATTRIBUTES, FILE_SHARE_READ | FILE_SHARE_WRITE |
+                                             FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+    BY_HANDLE_FILE_INFORMATION info{};
+    return fileHandle != INVALID_HANDLE_VALUE && GetFileInformationByHandle(fileHandle, &info) &&
+           info.nNumberOfLinks == 1 && !(info.dwFileAttributes & (FILE_ATTRIBUTE_REPARSE_POINT |
+                                       FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_READONLY));
+}
+
+static bool PortableLayout(Str target) {
+    if (gForTesting || gIsStoreBuild || gPluginMode || IsProcessRunningElevated() || IsArmBuild() ||
+        !IsProcess64() || !CanAccessDisk() || !HasPermission(Perm::RegistryAccess) ||
+        !HasPermission(Perm::SavePreferences) || !path::IsAbsolute(target) || !str::EndsWithI(target, StrL(".exe")) ||
+        len(target) >= MAX_PATH || !PortableFile(target) || !IsUnsignedX64UpdateImage(target)) {
+        return false;
+    }
+    TempStr dir = path::GetDirTemp(target);
+    if (IsPathUnderProgramFiles(dir) || !dir::HasWriteAccess(dir)) {
+        return false;
+    }
+    TempStr key = GetRegPathUninstTemp(StrL(kAppName));
+    for (HKEY root : {HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER}) {
+        TempStr installed = ReadRegStrTemp(root, key, StrL("InstallLocation"));
+        if (str::EndsWithI(installed, StrL(".exe"))) {
+            installed = path::GetDirTemp(installed);
+        }
+        if (len(installed) > 0 && path::IsSame(installed, dir)) {
+            return false;
+        }
+    }
+    // A renamed executable is fine, but never mix two readers in a single distribution.
+    TempStr standard = path::JoinTemp(dir, Str(kExeName));
+    if (file::Exists(standard) && !path::IsSame(target, standard)) {
+        return false;
+    }
+#ifndef SUMATRA_NG
+    const Str extras[] = {StrL("libsumatrapdf.dll"), StrL("PdfFilter.dll"), StrL("PdfPreview.dll"),
+                          StrL("sumatrapdf-tool.exe")};
+    for (Str name : extras) {
+        TempStr other = path::JoinTemp(dir, name);
+        if (!PortableFile(other) || path::IsSame(target, other) || !IsUnsignedX64UpdateImage(other)) {
+            return false;
+        }
+    }
+#endif
+    return true;
+}
+
+bool CanUpdatePortableCopy() {
+    InstallIdentity running;
+    return IsRunningInPortableMode() && path::IsSame(GetAppDataDirTemp(), GetSelfExeDirTemp()) &&
+           ReadInstallIdentity(GetModuleHandleW(nullptr), running) && running.edition == RunningUpdateEdition() &&
+           running.version[3] == 65535 && PortableLayout(GetSelfExePathTemp());
+}
+
+static bool CanReplacePortable(Str target) {
+    InstallIdentity candidate;
+    if (!PortableLayout(target) || !ReadInstallIdentity(GetModuleHandleW(nullptr), candidate) ||
+        candidate.edition != RunningUpdateEdition() || candidate.version[3] != 65535) {
+        return false;
+    }
+    InstallIdentity old = ReadInstalledIdentity(target);
+    return old.version[3] == 65535 && IsNewerMatchingInstall(candidate, old);
+}
 
 static TempStr CreateUpgradeTempFile(Str dir) {
     WCHAR path[MAX_PATH] = {};
@@ -419,7 +484,8 @@ static UpgradeReplaceResult CommitUpgradeFiles(UpgradeReplacement* files, int co
     return UpgradeReplaceResult::Complete;
 }
 
-static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic, UpgradeFailure& failure) {
+static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic, UpgradeFailure& failure,
+                                                        Str portableTarget = {}) {
     const Str classicFiles[] = {
         StrL("libsumatrapdf.dll"), StrL("PdfFilter.dll"), StrL("PdfPreview.dll"), StrL("sumatrapdf-tool.exe"),
         Str(kExeName),
@@ -441,7 +507,7 @@ static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic, U
 
     for (int i = 0; i < count; i++) {
         auto& f = files[i];
-        f.target = path::JoinTemp(dir, names[i]);
+        f.target = i == count - 1 && len(portableTarget) > 0 ? portableTarget : path::JoinTemp(dir, names[i]);
         DWORD attrs = GetFileAttributesW(CWStrTemp(f.target));
         if (attrs == INVALID_FILE_ATTRIBUTES) {
             failure = {StrL("GetFileAttributesW"), names[i], GetLastError()};
@@ -489,6 +555,13 @@ static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic, U
         }
     }
 
+    if (len(portableTarget) > 0) {
+        if (!CanReplacePortable(portableTarget) || InstalledReaderIsRunning(dir, path::GetBaseNameTemp(portableTarget))) {
+            failure = {StrL("RevalidatePortable"), path::GetBaseNameTemp(portableTarget), 0};
+            return UpgradeReplaceResult::Failed;
+        }
+        return CommitUpgradeFiles(files, count, failure);
+    }
     // Revalidate the registration and target edition after staging but before replacing files.
     TempStr target = GetPortableUpgradeDirTemp();
     if (len(target) == 0 || !path::IsSame(target, dir)) {
@@ -503,8 +576,8 @@ static UpgradeReplaceResult ReplacePortableUpgradeFiles(Str dir, bool classic, U
 }
 
 
-static bool InstalledReaderIsRunning(Str dir) {
-    TempStr exe = path::JoinTemp(dir, Str(kExeName));
+static bool InstalledReaderIsRunning(Str dir, Str name) {
+    TempStr exe = path::JoinTemp(dir, name);
     AutoCloseHandle snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
     if (snapshot == INVALID_HANDLE_VALUE) {
         return true;
@@ -515,7 +588,7 @@ static bool InstalledReaderIsRunning(Str dir) {
         return true;
     }
     do {
-        if (entry.th32ProcessID == GetCurrentProcessId() || _wcsicmp(entry.szExeFile, CWStrTemp(Str(kExeName))) != 0) {
+        if (entry.th32ProcessID == GetCurrentProcessId() || _wcsicmp(entry.szExeFile, CWStrTemp(name)) != 0) {
             continue;
         }
         AutoCloseHandle proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, entry.th32ProcessID);
@@ -732,6 +805,68 @@ static TempStr FormatUpgradeFailure(Str message, const UpgradeFailure& failure) 
     str::TrimWSInPlace(description, str::TrimOpt::Both);
     return fmt("%s\n\n%s: %s\n0x%x (%u)\n%s", message, failure.operation, failure.file, (u32)error, (u32)error,
                description);
+}
+
+// Distinct from updating a registered installation from a portable reader.
+// Never elevate, register, remove the directory, or touch settings or documents.
+int RunPortableCopyUpdate(Str target, Str digest) {
+    trans::SetCurrentLangByCode(trans::DetectUserLang());
+    TempStr src = GetSelfExePathTemp();
+    TempStr dir = path::GetDirTemp(target);
+    TempStr name = path::GetBaseNameTemp(target);
+    if (!IsUpdateTempFileName(path::GetBaseNameTemp(src)) || !path::IsSame(GetSelfExeDirTemp(), GetTempDirTemp()) ||
+        path::IsSame(dir, GetSelfExeDirTemp()) || !CanReplacePortable(target)) {
+        return 1;
+    }
+    AutoCloseHandle guard = CreateFileW(CWStrTemp(src), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+                                        FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+    if (guard == INVALID_HANDLE_VALUE || !PortableFile(src) || file::GetSize(src) > 128 * 1024 * 1024) {
+        return 1;
+    }
+    Str bytes = file::ReadFile(src);
+    defer { str::Free(bytes); };
+    if (len(bytes) == 0) {
+        return 1;
+    }
+    u8 hash[32]{};
+    CalcSHA2Digest(bytes, hash);
+    TempStr actual = str::JoinTemp(StrL("sha256:"), str::MemToHexTemp(Str((char*)hash, sizeof(hash))));
+    if (!str::EqI(digest, actual)) {
+        return 1;
+    }
+    for (int i = 0; i < 480 && InstalledReaderIsRunning(dir, name); i++) {
+        SleepInMs(250);
+    }
+    if (InstalledReaderIsRunning(dir, name) || !CanReplacePortable(target)) {
+        return 1;
+    }
+    TempStr args = fmt("-sleep-ms 500 -delete-file %s", QuoteCmdLineArgTemp(src));
+    TempStr prompt = fmt("%s\n\n%s", Tr("Install and relaunch"), target);
+    if (MessageBoxW(nullptr, CWStrTemp(prompt), CWStrTemp(Tr("SteadfastPDF Update")),
+                    MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONQUESTION) != IDOK) {
+        if (CanReplacePortable(target) && !InstalledReaderIsRunning(dir, name)) {
+            CreateProcessHelper(target, args);
+        }
+        return 1;
+    }
+    TempStr lockPath = path::JoinTemp(dir, StrL("SteadfastPDF-upgrade.lock"));
+    AutoCloseHandle lock = CreateFileW(CWStrTemp(lockPath), GENERIC_WRITE | DELETE, 0, nullptr, CREATE_NEW,
+                                       FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, nullptr);
+    if (lock == INVALID_HANDLE_VALUE || !CanReplacePortable(target) || InstalledReaderIsRunning(dir, name)) {
+        ShowPortableUpgradeMsg(nullptr, Tr("The installation folder is not writable or another update is running."),
+                               MB_OK | MB_ICONWARNING);
+        return 1;
+    }
+    UpgradeFailure failure;
+    auto result = ReplacePortableUpgradeFiles(dir, RunningUpdateEdition() == 1, failure, target);
+    if (result != UpgradeReplaceResult::Complete) {
+        Str detail = result == UpgradeReplaceResult::RollbackFailed
+            ? Tr("The update could not be rolled back completely. Backups were kept in the installation folder.")
+            : Tr("Error");
+        ShowPortableUpgradeMsg(nullptr, FormatUpgradeFailure(detail, failure), MB_OK | MB_ICONWARNING);
+        return 1;
+    }
+    return CreateProcessHelper(target, args) ? 0 : 1;
 }
 
 void LaunchPortableUpgrade(HWND hwnd) {

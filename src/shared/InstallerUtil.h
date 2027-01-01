@@ -19,6 +19,8 @@ TempStr GetPortableUpgradeDirTemp(bool* machineScope = nullptr);
 void LaunchPortableUpgrade(HWND hwnd);
 int RunPortableUpgrade(Str expectedDir, Str verifiedReaderDigest = {});
 TempStr GetInstalledUpdateDirTemp();
+bool CanUpdatePortableCopy();
+int RunPortableCopyUpdate(Str target, Str digest);
 bool IsMatchingWindowsUpdateExe(Str exe, Str releaseTag);
 void CreateAppShortcuts(bool forAllUsers, bool withDesktop, Str installedExePath);
 void AddInstallDirToPath(bool allUsers, Str installDir);

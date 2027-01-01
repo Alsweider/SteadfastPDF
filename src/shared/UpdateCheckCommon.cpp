@@ -134,9 +134,12 @@ static bool WriteNewUpdateExe(Str path, Str data) {
 
 // Keep the verified executable open without sharing writes or deletion until
 // Windows has created the helper process. The helper revalidates the target.
-bool StartWindowsInstalledUpdate(UpdateInfo* info) {
+bool StartWindowsReaderUpdate(UpdateInfo* info) {
+    if (!info || !HasPermission(Perm::InternetAccess) || !file::Exists(info->installerPath)) {
+        return false;
+    }
     TempStr dir = GetInstalledUpdateDirTemp();
-    if (len(dir) == 0 || !info || !file::Exists(info->installerPath)) {
+    if (info->portableCopy ? !CanUpdatePortableCopy() : len(dir) == 0) {
         return false;
     }
     AutoCloseHandle guard = CreateFileW(CWStrTemp(info->installerPath), GENERIC_READ, FILE_SHARE_READ,
@@ -156,12 +159,17 @@ bool StartWindowsInstalledUpdate(UpdateInfo* info) {
         !IsMatchingWindowsUpdateExe(info->installerPath, info->latestVer)) {
         return false;
     }
+    if (info->portableCopy) {
+        TempStr args = fmt("-upgrade-portable-copy %s -upgrade-installed-from-reader %s",
+                           QuoteCmdLineArgTemp(GetSelfExePathTemp()), QuoteCmdLineArgTemp(info->installerSha256));
+        return CreateProcessHelper(info->installerPath, args);
+    }
     TempStr cmd = fmt("-upgrade-installed -upgrade-installed-from-reader %s -install-dir %s",
                        QuoteCmdLineArgTemp(info->installerSha256), QuoteCmdLineArgTemp(dir));
     return CreateProcessHelper(info->installerPath, cmd);
 }
 
-bool DownloadWindowsInstalledUpdate(UpdateInfo* updateInfo, const Func1<HttpProgress*>& cb) {
+bool DownloadWindowsReaderUpdate(UpdateInfo* updateInfo, const Func1<HttpProgress*>& cb) {
     if (!updateInfo || !HasPermission(Perm::InternetAccess) || !IsTrustedUpdateDlUrl(updateInfo->dlURL)) {
         return false;
     }
@@ -209,7 +217,7 @@ bool DownloadWindowsInstalledUpdate(UpdateInfo* updateInfo, const Func1<HttpProg
         file::Delete(stub);
     }
     if (len(updateInfo->installerPath) == 0) {
-        logf("DownloadWindowsInstalledUpdate: package verification or extraction failed\n");
+        logf("DownloadWindowsReaderUpdate: package verification or extraction failed\n");
         return false;
     }
     return true;
