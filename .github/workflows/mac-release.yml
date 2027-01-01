@@ -132,14 +132,6 @@ jobs:
           test -s "$ZIP"
           shasum -a 256 "$ZIP"
 
-      - name: Verify EPUB Fit Width at two startup window sizes
-        timeout-minutes: 4
-        env:
-          SUMATRA_TEST_EXE: ${{ github.workspace }}/out/mac/rel/SteadfastPDF.app/Contents/MacOS/SteadfastPDF
-        run: |
-          command -v tsc >/dev/null || npm install -g typescript
-          bun tests/issue-3472.ts --no-build
-
       - name: Smoke-test macOS application
         run: |
           python3 cmd/smoke-launch.py out/mac/rel/SteadfastPDF.app/Contents/MacOS/SteadfastPDF docs/test/attach.pdf

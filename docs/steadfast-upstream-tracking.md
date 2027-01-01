@@ -2,10 +2,10 @@
 
 Maintainer reference; not a user-facing feature comparison. This register records the disposition of upstream commits, not a measure of product quality or proof of a missing feature.
 
-- Upstream: [`3ee43fba`](https://github.com/sumatrapdfreader/sumatrapdf/commit/3ee43fba0faaff94ef3723ab0a66bbd0742e5413) (2027-01-01).
+- Upstream: [`d4b824ee`](https://github.com/sumatrapdfreader/sumatrapdf/commit/d4b824ee90b1eaf72d912f57743f790d230bf60f) (2027-01-01).
 - Fork baseline: [`3e39ab07`](https://github.com/Alsweider/SteadfastPDF/commit/3e39ab0768954393905ffcedb74edf165ce4a520).
 - Common ancestor: `16952a485fb79864325066862e96df4a52642034`.
-- Input: 367 recorded upstream commit identities (202 originally recorded, 165 appended through `3ee43fba`); cherry-picks and equivalent fixes may already exist under different identities.
+- Input: 369 recorded upstream commit identities (202 originally recorded, 167 appended through `d4b824ee`); cherry-picks and equivalent fixes may already exist under different identities.
 
 ## Workflow
 
@@ -271,7 +271,7 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`c2a99a84`](https://github.com/sumatrapdfreader/sumatrapdf/commit/c2a99a84d676fcb7faf62aa6c2075fc19a33a445) | Paint the toolbar before measuring page label spacing (fixed #6785) | review |  |
 | [`a5bd5d3a`](https://github.com/sumatrapdfreader/sumatrapdf/commit/a5bd5d3ac81d60383f393b8d79dad3f32f62b04c) | Check Fit Width popup stability during a steady hover (fixed #6785) | review |  |
 | [`f7a3e9a1`](https://github.com/sumatrapdfreader/sumatrapdf/commit/f7a3e9a143d5541c07c0d225ea25a24e35c549b5) | Add an optional email to the bug report and feature request dialogs | review | Check the local-only diagnostic workflow; do not restore automatic external report submission. |
-| [`03a02160`](https://github.com/sumatrapdfreader/sumatrapdf/commit/03a021602d6af2cac127410091cb5c26146dd51b) | Lay out ebook pages for the placed frame on macOS (fixed #3472) | ported | [#147](https://github.com/Alsweider/SteadfastPDF/pull/147): use the expected placed client size before ebook layout on macOS and Linux; Fit Width regression on two frame sizes. |
+| [`03a02160`](https://github.com/sumatrapdfreader/sumatrapdf/commit/03a021602d6af2cac127410091cb5c26146dd51b) | Lay out ebook pages for the placed frame on macOS (fixed #3472) | review | [Separate investigation](https://github.com/Alsweider/SteadfastPDF/tree/sync/macos-ebook-fit-width-followup): expected and actual frame sizes alone are insufficient when the NG toolbar wraps after initial pagination. Intel macOS narrow window still overflows by 32 px; retained the exact failing regression and its workflow for a dedicated fix. Not adopted in #147. |
 | [`05a3f9fe`](https://github.com/sumatrapdfreader/sumatrapdf/commit/05a3f9fe9f9d2c17359843b0348553edc952c6cc) | Allow the standard macOS Edit menu in the Edit menu test | review |  |
 | [`be1473f4`](https://github.com/sumatrapdfreader/sumatrapdf/commit/be1473f4f673346a8d984b217fcf788023a2c99d) | Enlarge EPUB illustrations on click in both viewers | review |  |
 | [`e5e6a4c7`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e5e6a4c7171c4108531687942a23e7c1a02f58ff) | Add optional wildcard search to the Find bar and window | review |  |
@@ -385,3 +385,5 @@ Maintainer reference; not a user-facing feature comparison. This register record
 | [`e30f93d9`](https://github.com/sumatrapdfreader/sumatrapdf/commit/e30f93d989880123495de1589a7797198f75c73d) | Insert PDF bookmarks after the clicked row (fixed #6837) | review |  |
 | [`8fa97711`](https://github.com/sumatrapdfreader/sumatrapdf/commit/8fa97711970ac56aded6b91f3f70e2ff52a411f2) | Add case buttons to PDF bookmark dialogs (fixed #6832) | review |  |
 | [`3ee43fba`](https://github.com/sumatrapdfreader/sumatrapdf/commit/3ee43fba0faaff94ef3723ab0a66bbd0742e5413) | Make the active tab indicator optional and remove the outline | review | Review together with the earlier active-outline proposal; upstream now replaces the outline with an optional indicator. |
+| [`cf32c6b9`](https://github.com/sumatrapdfreader/sumatrapdf/commit/cf32c6b932e55ba4e78ef76020224f836eb8ecb1) | Update GPUI to gpui-kit-cpp 0a225aa4 | review | Review with GPUI updates; preserve fork-specific behaviour. |
+| [`d4b824ee`](https://github.com/sumatrapdfreader/sumatrapdf/commit/d4b824ee90b1eaf72d912f57743f790d230bf60f) | Fix the Debian 12 build of the ZXing rMQR detector | review | Review with the ZXing rMQR detector change and Debian 12 build. |
