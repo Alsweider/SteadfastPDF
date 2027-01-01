@@ -10,10 +10,11 @@ import * as w from "./winapi.ts";
 const first = 50000;
 const more = 50020;
 
-async function check(lang: string) {
+async function check(lang: string, compact = false) {
   const dir = writeAppdata(
-    "issue-6823-" + lang,
-    `UiLanguage = ${lang}\nUseTabs = true\nShowMenubarWithTabs = true\nShowMenubar = true\nCheckForUpdates = false\nOfflineMode = true\nRestoreSession = false\n`,
+    "issue-6823-" + lang + (compact ? "-compact" : ""),
+    `UiLanguage = ${lang}\nUseTabs = true\nShowMenubarWithTabs = true\nShowMenubar = true\nCheckForUpdates = false\nOfflineMode = true\nRestoreSession = false\n` +
+      (compact ? "UIFontSize = 10\n" : ""),
   );
   const pdf = join(ROOT, "ext", "a-zlib", "zlib.3.pdf");
   const work = w.getWorkArea();
@@ -48,15 +49,34 @@ async function check(lang: string) {
       if (start >= 0) assert(!shown.slice(start).some(Boolean));
       return start;
     }
+    let wideStart: number | undefined;
+    let narrowStart: number | undefined;
     for (const width of [wide, 420, wide, 420]) {
       assert(w.moveWindow(frame, left, top, width, height));
       await client.waitForRenderIdle();
       await w.sleep(200);
       const rect = w.getWindowRect(frame);
       assert(Math.abs(rect.right - rect.left - width) <= 24, `${lang}: incorrect frame width`);
-      await pollUntil(overflow, (n) => (width === 420 ? n > 0 : n === -1), {
-        error: (n) => `${lang} ${width}px: overflow at ${n}`,
+      const titles = USE_NG ? await state("menuTitles") : count;
+      assert(titles > 1);
+      const n = await pollUntil(overflow, (n) => {
+        if (width === 420) return n > 0 && (wideStart === -1 || n < wideStart!);
+        // The 1024px hosted desktop cannot always fit every long title at
+        // normal font size. Require full restoration whenever the test has
+        // the original 1400px width, and also in the compact-font scenario.
+        if (!USE_NG || wide >= 1400 || compact || lang === "en") return n === -1;
+        return n === -1 || (n > 0 && n < titles);
+      }, {
+        error: (n) => `${lang} compact=${compact} ${width}px: overflow at ${n}`,
       });
+      if (width === wide) {
+        wideStart ??= n;
+        assert.equal(n, wideStart, `${lang}: wide titles changed after resize`);
+      } else {
+        narrowStart ??= n;
+        assert.equal(n, narrowStart, `${lang}: narrow titles changed after resize`);
+      }
+      console.log(`  ${lang} compact=${compact} ${width}px: ${n === -1 ? titles : n}/${titles} titles shown`);
     }
     const start = await overflow();
     if (USE_NG) {
@@ -76,7 +96,7 @@ async function check(lang: string) {
         () => state("menu"),
         (n) => n >= start && n < titles,
       );
-      console.log(`PASS: ${lang} NG overflow click, resize and hidden Help accelerator`);
+      console.log(`PASS: ${lang} compact=${compact} NG overflow click, resize and hidden Help accelerator`);
       return;
     }
     w.postMessage(frame, w.WM_COMMAND, more, 0);
@@ -106,7 +126,11 @@ async function check(lang: string) {
 
 export async function testit(): Promise<void> {
   if (!IS_WIN) return;
-  for (const lang of ["uk", "he"]) await check(lang);
+  for (const lang of ["uk", "he"]) {
+    await check(lang);
+    if (USE_NG) await check(lang, true);
+  }
+  if (USE_NG) await check("en");
 }
 
 if (import.meta.main) await runStandalone(testit);

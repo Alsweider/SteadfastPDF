@@ -46,11 +46,14 @@ async function check(lang: string, click: boolean) {
     const r = w.getWindowRect(toolbar);
     const x = rtl ? r.right - 12 : r.left + 12;
     if (click) {
-      assert(w.setCursorPos(x, r.top + 10));
+      assert(w.setCursorPos(x, r.top + 10), `${label}: cannot position pointer`);
       const pt = w.packCoords(12, 10);
+      // The Classic Win32 toolbar sends WM_COMMAND on mouse release.
+      // Complete the click before waiting for its popup.
       w.postMessage(toolbar, w.WM_LBUTTONDOWN, w.MK_LBUTTON, pt);
-      assert(await waitForContextMenu(3000, proc.pid));
       w.postMessage(toolbar, w.WM_LBUTTONUP, 0, pt);
+      popup = await waitForContextMenu(3000, proc.pid);
+      assert(popup, `${label}: clicking File opened no popup`);
     } else {
       w.postMessage(frame, 0x0112, 0xf100, 0); // WM_SYSCOMMAND, SC_KEYMENU
     }
