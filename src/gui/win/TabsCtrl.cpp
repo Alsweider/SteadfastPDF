@@ -129,24 +129,8 @@ bool TabCtrl::IsUnderMouse() {
 }
 
 Color TabCtrl::BgColor() {
-    Color selected = GetColor(kColTabBg);
-    Color inactive = GetColor(kColTabInactiveBg);
-    bool isSelected = IsSelected();
-    bool isUnderMouse = IsUnderMouse();
-    if (ti->multiSelected && !isSelected) {
-        return AccentColor(selected, 20);
-    }
-    // a tab with a color of its own keeps it, shaded when it isn't selected
-    if (!IsSpecialColor(ti->tabColor)) {
-        if (isSelected) {
-            return ti->tabColor;
-        }
-        return AccentColor(ti->tabColor, isUnderMouse ? 35 : 25);
-    }
-    if (isSelected) {
-        return selected;
-    }
-    return isUnderMouse ? AccentColor(inactive, 10) : inactive;
+    return TabBackgroundColor(GetColor(kColTabBg), GetColor(kColTabInactiveBg), ti->tabColor, IsSelected(),
+                              IsUnderMouse(), ti->multiSelected);
 }
 
 Size TabCtrl::GetIdealSize() {
@@ -767,10 +751,13 @@ void TabsCtrl::LayoutTabs() {
         return;
     }
 
+    bool isRtl = IsTabsRtl(hwnd);
     if (rowDy) {
+        vroot->tooltipPlacement = isRtl ? TooltipPlacement::Left : TooltipPlacement::Right;
         LayoutColumn(rect);
         return;
     }
+    vroot->tooltipPlacement = isRtl ? TooltipPlacement::BelowRtl : TooltipPlacement::Below;
     column = {};
     plusBtn->visibility = Visibility::Visible;
     // a chip shows when its group has a tab in the strip
@@ -868,7 +855,6 @@ void TabsCtrl::LayoutTabs() {
     }
 
     // pack tabs left-to-right (LTR) or right-aligned with reversed order (RTL)
-    bool isRtl = IsTabsRtl(hwnd);
     int x = 0;
     if (isRtl && totalW + plusDx < rect.dx) {
         x = rect.dx - totalW - plusDx;

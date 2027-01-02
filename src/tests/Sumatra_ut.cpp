@@ -26,6 +26,7 @@
 #include "gui/PlatformFont.h"
 #include "gui/Gfx.h"
 #include "gui/GuiColors.h"
+#include "gui/TabColors.h"
 #include "gui/VirtCtrl.h"
 
 #include "AppTools.h"
@@ -179,6 +180,7 @@ bool DisplayMode_UnitTestZoom();
 bool ExternalViewers_UnitTestPDFXChangePaths();
 bool ExternalViewers_UnitTestExtInList();
 bool Canvas_UnitTestScrollLineAmount();
+bool Canvas_UnitTestMiddleClickScrollSpeed();
 void SmoothScrollMotion(double& pos, double& velocity, double target, double dtMs);
 bool EngineMupdf_UnitTestEbookLineSpacingCss();
 bool EngineMupdf_UnitTestFormatUnixTime();
@@ -264,6 +266,19 @@ static void SidebarViewSettingTest() {
 }
 
 // a color setting's row gets a swatch of its value, or of the value being typed
+static void TabHoverColorTest() {
+    for (Color inactive : {MkRgb(230, 230, 230), MkRgb(50, 50, 50)}) {
+        for (Color custom : {kColorUnset, MkRgb(255, 215, 120), MkRgb(0, 0, 255), MkRgb(130, 130, 130)}) {
+            auto bg = [&](bool selected, bool hovered) {
+                return TabBackgroundColor(kColWhite, inactive, custom, selected, hovered, false);
+            };
+            utassert(bg(true, true) == bg(true, false));
+            utassert(bg(false, false) == (custom == kColorUnset ? inactive : AccentColor(custom, 25)));
+            utassert(ContrastRatio(bg(false, false), bg(false, true)) >= 1.3f);
+        }
+    }
+}
+
 static void PaletteRowColorTest() {
     Settings* prevSettings = gSettings;
     if (!gSettings) {
@@ -1848,6 +1863,7 @@ static void SumatraPDF_UnitTests() {
     utassert(TouchpadGesture_UnitTest());
     CachedObjects_UnitTests();
     CommandPaletteModel_UnitTests();
+    TabHoverColorTest();
     PaletteRowColorTest();
     SidebarViewSettingTest();
     FileUriTest();
@@ -2403,6 +2419,7 @@ int RunAppUnitTests(bool forAi) {
     utassert(ExternalViewers_UnitTestPDFXChangePaths());
     utassert(ExternalViewers_UnitTestExtInList());
     utassert(Canvas_UnitTestScrollLineAmount());
+    utassert(Canvas_UnitTestMiddleClickScrollSpeed());
     SmoothScrollMotionTest();
     utassert(EngineMupdf_UnitTestEbookLineSpacingCss());
     utassert(EngineMupdf_UnitTestFormatUnixTime());

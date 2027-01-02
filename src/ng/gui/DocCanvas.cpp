@@ -1793,10 +1793,6 @@ static void CanvasWheelPanX(MainWindow* win, int delta) {
 
 // --- mouse ------------------------------------------------------------------
 
-// how much slower the document moves than the cursor during middle-button
-// auto-scroll (orig's kSelectSmoothScrollSlowDownFactor)
-constexpr float kAutoScrollSlowDown = 10.f;
-
 static bool SetLaserPointerCursor(MainWindow* win);
 
 static void StartMouseDrag(MainWindow* win, int x, int y, bool right = false) {
@@ -3749,8 +3745,7 @@ static void OnMouseMove(MainWindow* win, int x, int y) {
         }
         case MouseAction::Scrolling:
             HideAnnotationHoverOverlay(win);
-            win->yScrollSpeed = (float)(y - win->dragStart.y) / kAutoScrollSlowDown;
-            win->xScrollSpeed = (float)(x - win->dragStart.x) / kAutoScrollSlowDown;
+            UpdateMiddleClickScrollSpeed(win, Point{x, y});
             break;
         case MouseAction::SelectingText:
         case MouseAction::Selecting: {

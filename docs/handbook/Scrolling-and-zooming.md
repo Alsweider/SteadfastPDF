@@ -1,6 +1,6 @@
 # Navigation and zoom
 
-Use `N` and `P` for the next and previous pages. `Home` and `End` go to the ends of the document. Enter a page in `Ctrl + G`. After following a link, try `Alt + Left` to go back and `Alt + Right` to go forward.
+Use `N` and `P` for the next and previous pages. `Home` and `End` go to the ends of the document. Enter a page in `Ctrl + G`. After following a link, try `Alt + Left` to go back and `Alt + Right` to go forward. Set `TypePageNumber = true` in [advanced settings](Settings.md) to start typing a page number directly, then press Enter. Press Esc to cancel. Custom shortcuts on digits still take precedence. The option is off by default.
 
 ## Fit the page content
 
@@ -23,7 +23,7 @@ Press `Ctrl + Shift + Right` or `Ctrl + Shift + Left` to open a neighbouring fil
 
 ## Scroll automatically
 
-Press `Ctrl + Shift + H` to toggle automatic scrolling. For smoother manual motion look up `SmoothScroll` in advanced settings.
+Press `Ctrl + Shift + H` to toggle automatic scrolling. For smoother manual motion look up `SmoothScroll` in advanced settings. Middle-button autoscrolling uses the existing speed when `MiddleClickScrollAcceleration = 0` (the default). Increase it for faster movement farther from the starting point; try `2.5` for a moderate effect or `8` for a stronger effect.
 
 ## Keep your place with a reading bar
 

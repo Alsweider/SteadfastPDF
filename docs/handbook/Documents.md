@@ -24,7 +24,7 @@ To work with several tabs together, hold `Ctrl` (`Command` on macOS) and click a
 
 To place document tabs in a scrollable column beside the document, choose **Vertical Tabs** from the tab context menu. Drag the divider to resize it, or use the mouse wheel to scroll the column. Choose the same command again to return to horizontal tabs. The layout and column width are saved in `VerticalTabs` and `VerticalTabsWidth`; the default remains horizontal. Hover over a wide inactive tab to close it without switching documents. Narrow inactive tabs hide their close button to avoid accidental closes; `TabAlwaysShowCloseOnHover = true` enables it at any width. Set `TabActiveIndicator = true` in advanced settings for an optional thin line on the active tab.
 
-Use `Ctrl + N` for a separate window. In advanced settings, `UseTabs` controls the layout inside a window. `ReuseInstance` controls whether an existing reader process handles a new request to open a file.
+Hover over a document tab to see its full path. The path tooltip stays outside the tab strip. Use `Ctrl + N` for a separate window. In advanced settings, `UseTabs` controls the layout inside a window. `ReuseInstance` controls whether an existing reader process handles a new request to open a file.
 
 ## Inspect a document
 

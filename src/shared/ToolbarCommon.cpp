@@ -493,6 +493,9 @@ constexpr int kButtonsCount = dimof(gToolbarButtons);
 static ToolbarButtonInfo gOptionalToolbarButtons[] = {
     {gIconChapterPrev, CmdGoToPrevChapter, TrN("Previous Chapter")},
     {gIconChapterNext, CmdGoToNextChapter, TrN("Next Chapter")},
+    {gIconTabPrev, CmdPrevTab, TrN("Previous Tab")},
+    {gIconTabList, CmdNavigateTabs, TrN("Navigate Tabs")},
+    {gIconTabNext, CmdNextTab, TrN("Next Tab")},
     {gIconSidebar, CmdToggleSidebar, TrN("Toggle Sidebar")},
     {gIconAIChat, CmdToggleAIChat, TrN("AI Chat")},
 };
@@ -918,6 +921,10 @@ bool ToolbarHasSplitMenu(int cmdId) {
 // we remove toolbar buttons for un-availalbe commands
 bool IsCmdAvailable(MainWindow* win, int cmdId, AppCommandCtx* ctx) {
     switch (cmdId) {
+        case CmdNextTab:
+        case CmdPrevTab:
+            // Keep the buttons in place when only one tab is open.
+            return SettingsUseTabs();
         case CmdZoomFitWidthAndContinuous:
         case CmdZoomFitPageAndSinglePage:
         case CmdRotateLeft:
@@ -953,6 +960,7 @@ bool IsCmdEnabled(MainWindow* win, int cmdId, AppCommandCtx* ctx) {
     switch (cmdId) {
         case CmdNextTab:
         case CmdPrevTab:
+            return SettingsUseTabs() && win->TabCount() > 1;
         case CmdNextTabSmart:
         case CmdPrevTabSmart:
             return SettingsUseTabs();

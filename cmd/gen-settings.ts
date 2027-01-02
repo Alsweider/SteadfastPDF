@@ -2135,6 +2135,12 @@ const globalPrefs: Field[] = [
     "if true, smooth mouse-wheel and arrow-key scrolling (exponential chase of the target; continuous input stays fluid)",
   ).ver("3.6"),
   field(
+    "MiddleClickScrollAcceleration",
+    Float,
+    0,
+    "middle-click auto-scroll acceleration from 0 to 10. Use 0 for linear scrolling, 2.5 for moderate acceleration or 8 for fast scrolling. The speed multiplier doubles this many times per canvas width or height, up to 16x.",
+  ).ver("3.7"),
+  field(
     "ScrollLineAmount",
     Int,
     16,
@@ -2270,6 +2276,14 @@ const globalPrefs: Field[] = [
     true,
     "if true, prevents the screen from turning off when in fullscreen or presentation mode",
   ),
+  field(
+    "TypePageNumber",
+    Bool,
+    false,
+    "If true, type a page number and press Enter to go to that page without pressing G first. " +
+      "The first digit goes into the toolbar's page box or the Go To Page dialog. " +
+      "With ShowChaptersInEbooks enabled, type the chapter number first.",
+  ).ver("3.7"),
   field("TabWidth", Int, 300, "maximum width of a single tab, in pixels at 100% display scaling (at least 60)"),
   field(
     "TabsEqualWidth",
@@ -2836,6 +2850,7 @@ const globalPrefsLayout = [
   "FixedPageUI",
   "Annotations",
   "SidebarDx",
+  "MiddleClickScrollAcceleration",
   "ScrollLineAmount",
   "SaveMemory",
   "CitationHoverDelay",

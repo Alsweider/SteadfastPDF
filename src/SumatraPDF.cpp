@@ -8798,15 +8798,20 @@ static void ChangeZoomLevel(MainWindow* win, float newZoom, bool pagesContinuous
     }
 }
 
-static void FocusPageNoEdit(HWND hwndPageEdit) {
+static void FocusPageNoEdit(HWND hwndPageEdit, WCHAR typed) {
     if (HwndIsFocused(hwndPageEdit)) {
         SendMessageW(hwndPageEdit, WM_SETFOCUS, 0, 0);
     } else {
         HwndSetFocus(hwndPageEdit);
     }
+    if (typed) {
+        // after the select all that focusing the edit posted
+        PostMessageW(hwndPageEdit, WM_CHAR, typed, 0);
+    }
 }
 
-static void OnMenuGoToPage(MainWindow* win) {
+// typed: the digit that started it (TypePageNumber), 0 for the command
+static void OnMenuGoToPage(MainWindow* win, WCHAR typed = 0) {
     if (!win->IsDocLoaded()) {
         return;
     }
@@ -8820,16 +8825,16 @@ static void OnMenuGoToPage(MainWindow* win) {
     if (target && !win->InPresentation()) {
         if (win->isToolbarOverlay) {
             RevealOverlayToolbar(win);
-            FocusPageNoEdit(target->hwnd);
+            FocusPageNoEdit(target->hwnd, typed);
             return;
         }
         if (win->isToolbarVisible) {
-            FocusPageNoEdit(target->hwnd);
+            FocusPageNoEdit(target->hwnd, typed);
             return;
         }
     }
 
-    ShowGoToPageDialog(win);
+    ShowGoToPageDialog(win, typed);
 }
 
 void EnterFullScreen(MainWindow* win, bool presentation) {
@@ -9460,6 +9465,11 @@ static void FrameOnChar(MainWindow* win, WPARAM key, LPARAM info = 0) {
 
     // while the selection caret is up, 'v' toggles visual mode and 'y' copies
     if (!isCtrl && !isAlt && SelectTextWithKeyboardOnChar(win, (int)key)) {
+        return;
+    }
+
+    if (gSettings->typePageNumber && !isCtrl && !isAlt && key >= '0' && key <= '9') {
+        OnMenuGoToPage(win, (WCHAR)key);
         return;
     }
 
@@ -15331,10 +15341,7 @@ static LRESULT CALLBACK WndProcSumatraFrame(HWND hwnd, UINT msg, WPARAM wp, LPAR
                 // canvas's WM_SETCURSOR hides, so it would stay on top (#6687)
                 win->DeleteToolTip();
             }
-            // the toolbar / tab tip under the mouse would stay on top of the other app
-            if (!wp) {
-                HideAllVirtTooltips();
-            }
+            VirtTooltipsOnActivateApp(wp != 0);
             break;
 
         case WM_APPCOMMAND: {

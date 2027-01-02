@@ -7471,15 +7471,21 @@ static bool ApplyPdfBookmarkEdit(fz_context* ctx, EngineMupdf* e, fz_outline_ite
             return fz_outline_iterator_delete(ctx, iter) >= 0;
         }
         int state = 0;
-        if (edit == PdfBookmarkEdit::AddChild) {
-            state = fz_outline_iterator_down(ctx, iter);
+        if (edit == PdfBookmarkEdit::Add && len(path)) {
+            // MuPDF inserts before the iterator. Advance one sibling, or
+            // just past the last one, to insert after the clicked row (#6837).
+            state = fz_outline_iterator_next(ctx, iter);
+        } else {
+            // Append to the root or to the selected bookmark's children.
+            if (edit == PdfBookmarkEdit::AddChild) {
+                state = fz_outline_iterator_down(ctx, iter);
+            }
+            while (state == 0 && fz_outline_iterator_item(ctx, iter)) {
+                state = fz_outline_iterator_next(ctx, iter);
+            }
         }
         if (state < 0) {
             return false;
-        }
-        if (state == 0) {
-            while (fz_outline_iterator_item(ctx, iter) && fz_outline_iterator_next(ctx, iter) == 0) {
-            }
         }
         fz_outline_item item{};
         item.title = CStrTemp(title);
@@ -7525,7 +7531,9 @@ bool EngineEditPdfBookmark(EngineBase* engine, int id, PdfBookmarkEdit edit, Str
     ScopedRecursiveMutex scope(&e->docLock);
     int ordinal = 0;
     Vec<int> path;
-    if (edit != PdfBookmarkEdit::Add && (id <= 0 || !FindPdfBookmarkPath(e->outline, id, ordinal, path, 0))) {
+    // Add also works without a target, e.g. from the command palette.
+    bool found = id > 0 && FindPdfBookmarkPath(e->outline, id, ordinal, path, 0);
+    if (!found && edit != PdfBookmarkEdit::Add) {
         return false;
     }
     Vec<int> targetPath;

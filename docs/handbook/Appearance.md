@@ -28,7 +28,7 @@ Existing profiles retain their previous reading colours when upgraded. In advanc
 
 ## Adjust the toolbar
 
-Press `F8` to change toolbar visibility. Choose **Customize Toolbar** to adjust the available controls. If the menu bar is hidden, try `F9` or use the command palette with `Ctrl + K`. For reflowable books, also check **Change eBook Settings**.
+Press `F8` to change toolbar visibility. Choose **Customize Toolbar** to adjust the available controls. Add **Previous Tab**, **Navigate Tabs** or **Next Tab** if you prefer buttons for switching between documents. If the menu bar is hidden, try `F9` or use the command palette with `Ctrl + K`. For reflowable books, also check **Change eBook Settings**.
 
 ## External viewers
 
