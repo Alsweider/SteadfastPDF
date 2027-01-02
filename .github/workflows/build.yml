@@ -696,8 +696,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6748.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $hoverFailed = $false
           bun tests/annotation-hover-anchor.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $hoverFailed = $true; Write-Host "annotation-hover-anchor failed: $LASTEXITCODE" }
           bun tests/issue-6593.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/comment-hover.ts --no-build
@@ -725,7 +726,7 @@ jobs:
           bun tests/issue-6828.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # Run every independent new regression probe before failing the batch.
-          $batchFailed = $false
+          $batchFailed = $hoverFailed
           bun tests/issue-6827.ts --no-build
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6827 failed: $LASTEXITCODE" }
           bun tests/type-page-number.ts --no-build
