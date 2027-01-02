@@ -1478,6 +1478,7 @@ export const tests: NamedTest[] = orderForReuse([
   parallelTest("tool-poster"),
   parallelTest("tool-merge"),
   parallelTest("tool-grep"),
+  parallelTest("tool-convert"),
   ["insert-image-reload", insertImageReload],
   ["appdata-invalid-dir", appdataInvalidDir],
   ["merge-close-paint", mergeClosePaint],
