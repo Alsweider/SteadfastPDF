@@ -232,6 +232,7 @@ void RunPdfBookmarkCommand(MainWindow* win, TocItem* item, int cmd) {
 }
 
 struct TocFavoriteDest : IPageDestination {
+    int favoriteId = 0;
     Str storedPage;
     PointF scrollPos;
 
@@ -300,7 +301,9 @@ static TocItem* MakeFavoritesGroup(FileState* fs) {
         int page = ParseStoredPagePos(fav->pageNo).pageNo;
         TocItem* item = AllocTocItem(nullptr, FavReadableNameTemp(fav), page);
         item->parent = group;
-        item->dest = NewTocFavoriteDest(fav->pageNo, fav->scrollPos, page);
+        auto* dest = new TocFavoriteDest(fav->pageNo, fav->scrollPos, page);
+        dest->favoriteId = FavoriteId(fav);
+        item->dest = dest;
         *next = item;
         next = &item->next;
     }
@@ -347,7 +350,14 @@ bool FollowTocFavorite(MainWindow* win, IPageDestination* dest) {
         return false;
     }
     auto* fav = (TocFavoriteDest*)dest;
-    ApplyFavoriteView(win, fav->storedPage, fav->scrollPos, true);
+    if (fav->favoriteId) {
+        Favorite* live = FindFavoriteById(TocFavoriteState(win->CurrentTab()), fav->favoriteId);
+        if (live) {
+            JumpToFavorite(win, live);
+        }
+    } else {
+        ApplyFavoriteView(win, fav->storedPage, fav->scrollPos, true);
+    }
     return true;
 }
 
@@ -361,7 +371,9 @@ IPageDestination* SnapshotDestForDeferredNav(IPageDestination* dest, int tocPage
     Kind k = dest->GetKind();
     if (k == kindTocFavorite) {
         auto* fav = (TocFavoriteDest*)dest;
-        return new TocFavoriteDest(fav->storedPage, fav->scrollPos, tocPageNo);
+        auto* copy = new TocFavoriteDest(fav->storedPage, fav->scrollPos, tocPageNo);
+        copy->favoriteId = fav->favoriteId;
+        return copy;
     }
     if (k == kindDestinationLaunchURL) {
         Str url = ((PageDestinationURL*)dest)->url;

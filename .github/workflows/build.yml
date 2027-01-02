@@ -148,8 +148,18 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6722.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $favoriteBatchFailed = $false
           bun tests/favorites-menu.ts -ng --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "favorites-menu failed: $LASTEXITCODE" }
+          bun tests/edit-favorites.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "edit-favorites failed: $LASTEXITCODE" }
+          bun tests/floating-favorites.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "floating-favorites failed: $LASTEXITCODE" }
+          bun tests/home-pin.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "home-pin failed: $LASTEXITCODE" }
+          bun tests/favorites-tab-after-document-close.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "favorites-tab-after-document-close failed: $LASTEXITCODE" }
+          if ($favoriteBatchFailed) { exit 1 }
           if (!(Test-Path "C:\Windows\Fonts\georgiaz.ttf")) { throw "Georgia Bold Italic font missing; issue-6198 cannot be verified" }
           bun tests/issue-6198.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -563,8 +573,18 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6722.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $favoriteBatchFailed = $false
           bun tests/favorites-menu.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "favorites-menu failed: $LASTEXITCODE" }
+          bun tests/edit-favorites.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "edit-favorites failed: $LASTEXITCODE" }
+          bun tests/floating-favorites.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "floating-favorites failed: $LASTEXITCODE" }
+          bun tests/home-pin.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "home-pin failed: $LASTEXITCODE" }
+          bun tests/favorites-tab-after-document-close.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "favorites-tab-after-document-close failed: $LASTEXITCODE" }
+          if ($favoriteBatchFailed) { exit 1 }
           if (!(Test-Path "C:\Windows\Fonts\georgiaz.ttf")) { throw "Georgia Bold Italic font missing; issue-6198 cannot be verified" }
           bun tests/issue-6198.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
