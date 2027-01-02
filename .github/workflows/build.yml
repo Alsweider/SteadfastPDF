@@ -35,7 +35,7 @@ jobs:
           bun cmd/check-clean.ts -gen
 
       - name: Test release versions, translation keys and suite resumption
-        run: bun test cmd/helper/steadfast-version.test.ts cmd/helper/translation-literals.test.ts cmd/helper/steadfast-catalog.test.ts tests/suite-resume.test.ts
+        run: bun test cmd/helper/build-commit.test.ts cmd/helper/steadfast-version.test.ts cmd/helper/translation-literals.test.ts cmd/helper/steadfast-catalog.test.ts tests/suite-resume.test.ts
       - name: Build
         run: bun .\cmd\build.ts -ci
       - name: Verify CAJ converter consent and offline local conversion

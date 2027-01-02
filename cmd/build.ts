@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 import { $ } from "bun";
 import { clearDirPreserveSettings } from "./clean";
 import { ensureNinja, ninjaDir, ninjaToRoot } from "./ninja";
-import { detectVisualStudio, getGitSha1, msbuildDefinesArg, runLogged, steadfastVersionDefines } from "./util";
+import { detectVisualStudio, msbuildDefinesArg, runLogged, steadfastVersionDefines } from "./util";
 
 type BuildMode = "windows" | "all" | "smoke" | "ci" | "daily" | "codeql" | "build-no";
 type Config = "debug" | "release" | "profile";
@@ -212,9 +212,7 @@ async function buildWindows(config: Config, win32: boolean, clean: boolean, ninj
     await buildNinja([join(ninjaToRoot, outDir, "SumatraPDF.exe")]);
   } else {
     const { msbuildPath } = detectVisualStudio();
-    const definesArg = versionDefines
-      ? msbuildDefinesArg({ ...versionDefines, GIT_COMMIT_ID: await getGitSha1() })
-      : undefined;
+    const definesArg = versionDefines ? msbuildDefinesArg(versionDefines) : undefined;
     await buildApp(msbuildPath, configName, platform, "SumatraPDF", definesArg);
   }
   stageSteadfastExe(outDir);
