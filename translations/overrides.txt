@@ -40123,3 +40123,9 @@ de:PDF-Änderungen als eigene Kopie wiederherstellen
 de:Die PDF-Sicherung ist fehlgeschlagen. Bitte die Änderungen von Hand speichern.
 :Could not recover PDF edits. Check the original file and recovery data.
 de:Die PDF-Änderungen konnten nicht wiederhergestellt werden. Bitte Originaldatei und Sicherung prüfen.
+:Floating
+de:Mitlaufend
+pt:Seguir a leitura
+:Update Position
+de:Position aktualisieren
+pt:Actualizar posição

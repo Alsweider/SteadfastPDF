@@ -619,6 +619,10 @@ MenuModel* BuildTabContextMenu(MainWindow* win, WindowTab* tabUnderMouse) {
     if (!tabUnderMouse->ctrl) {
         MenuSetEnabled(menu, CmdSetTabColor, false);
     }
+    if (len(tabUnderMouse->filePath) == 0) {
+        MenuSetEnabled(menu, CmdDuplicateInNewWindow, false);
+        MenuSetEnabled(menu, CmdDuplicateInNewTab, false);
+    }
 
     // the save/discard items only make sense when the document has unsaved
     // changes; otherwise remove them, then clean up the separator they leave

@@ -3,8 +3,11 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
-import { assemblePdf, cmdId, runStandalone, tmpPath } from "./util.ts";
-import { killAndWait, launchControlled, sendCommandSync } from "./win-automation.ts";
+import { assemblePdf, cmdId, runStandalone, tmpPath, USE_NG } from "./util.ts";
+import { FRAME_CLASS, findChildByClass, killAndWait, launchControlled, openContextMenu, sendCommandSync, waitForContextMenu } from "./win-automation.ts";
+
+import { enumWindows, getClassName, getWindowPid, getClientRect, clientToScreen, getPopupMenuHandle, readMenuTree, postMessage, VK_ESCAPE, WM_KEYDOWN, sleep } from "./winapi.ts";
+import assert from "node:assert/strict";
 
 function makePdf(): string {
   const objects = [
@@ -31,7 +34,7 @@ export async function testit(): Promise<void> {
   writeFileSync(pdf, makePdf(), "latin1");
   writeFileSync(
     join(appdata, "SumatraPDF-settings.txt"),
-    "CheckForUpdates = false\nRestoreSession = false\nShowStartPage = false\nShowFavorites = false\nUseTabs = true\n",
+    "UiLanguage = en\nCheckForUpdates = false\nOfflineMode = true\nRestoreSession = false\nShowStartPage = false\nShowFavorites = false\nUseTabs = true\n",
   );
 
   const { proc, client, frame } = await launchControlled(["-appdata", appdata, pdf]);
@@ -52,6 +55,48 @@ export async function testit(): Promise<void> {
     layout = await client.layout();
     requireVisible("Favorites content after closing the document", layout.items.favoritesTab?.visible);
     requireVisible("lone Favorites tab after closing the document", layout.items.tabs?.visible);
+
+    // A non-document tab cannot be duplicated. Check both direct commands
+    // and, in Classic, the actual two disabled native submenu entries.
+    const tabsBefore = await client.selectTab();
+    const countFrames = () => {
+      let n = 0;
+      enumWindows(h => {
+        if (getWindowPid(h) === proc.pid && getClassName(h) === FRAME_CLASS) n++;
+        return true;
+      });
+      return n;
+    };
+    const framesBefore = countFrames();
+    for (const cmd of ["CmdDuplicateInNewTab", "CmdDuplicateInNewWindow"]) {
+      await client.request(ControlCommand.TestInvokeCommand, [cmd]);
+      await sleep(200);
+      assert.deepEqual(await client.selectTab(), tabsBefore, cmd + " changed the tab list");
+      assert.equal(countFrames(), framesBefore, cmd + " created a window");
+      requireVisible("Favorites content", (await client.layout()).items.favoritesTab?.visible);
+    }
+    if (!USE_NG) {
+      const bar = findChildByClass(frame, "SumatraTabsCtrlClass");
+      assert.ok(bar, "no tab bar");
+      const rect = getClientRect(bar);
+      const widths = String((await client.request(ControlCommand.TestTabWidths, []))[1] ?? "");
+      const row = [...widths.matchAll(/^dx=(\d+) text=(.*)$/gm)].find(m => m[2] === "Favorites");
+      assert.ok(row, widths);
+      let menu = 0;
+      // Home has no tab menu; the only other tab is Favorites.
+      for (let x = 20; x < rect.right && !menu; x += 30) {
+        const pt = clientToScreen(bar, x, Math.floor(rect.bottom / 2));
+        openContextMenu(bar, pt.x, pt.y);
+        menu = await waitForContextMenu(500);
+      }
+      assert.ok(menu, "Favorites tab menu did not open");
+      const items = readMenuTree(getPopupMenuHandle(menu));
+      const duplicate = items.find(i => i.text.replace("&", "") === "Duplicate")?.items ?? [];
+      assert.equal(duplicate.length, 2, JSON.stringify(items));
+      assert.ok(duplicate.every(i => i.disabled), JSON.stringify(duplicate));
+      postMessage(menu, WM_KEYDOWN, VK_ESCAPE, 0);
+    }
+    console.log("PASS: no-file Favorites tab cannot be duplicated");
   } finally {
     client.close();
     await killAndWait(proc);

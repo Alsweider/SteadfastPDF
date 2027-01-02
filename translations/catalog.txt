@@ -64482,6 +64482,9 @@ tw:翻轉
 uk:Віддзеркалити
 uz:Aylantirish
 vn:Lật
+:Floating
+de:Mitlaufend
+pt:Seguir a leitura
 :Focal Length (35mm):
 af:Brandpuntlengte (35mm):
 am:Կիզակետային հեռավորություն (35 մմ)՝
@@ -141981,6 +141984,9 @@ tw:更新現有安裝...
 uk:Оновити наявну інсталяцію...
 uz:O‘rnatilgan nusxani yangilash...
 vn:Cập nhật bản đã cài đặt...
+:Update Position
+de:Position aktualisieren
+pt:Actualizar posição
 :Update the existing SteadfastPDF installation in:\n%s\n\nSave your work and close the installed copy before continuing.
 af:Wil jy die bestaande installasie van SteadfastPDF in hierdie gids bywerk?\n%s\n\nStoor jou werk en sluit die geïnstalleerde weergawe voordat jy voortgaan.
 am:Թարմացնե՞լ այստեղ տեղադրված SteadfastPDF-ը։\n%s\n\nՇարունակելուց առաջ պահպանեք աշխատանքը և փակեք տեղադրված տարբերակը։
