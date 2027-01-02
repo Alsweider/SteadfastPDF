@@ -7768,14 +7768,17 @@ static bool RelayoutFrame(MainWindow* win, bool updateToolbars, int sidebarDx) {
     if (win->tabsCtrl) {
         auto* tabs = win->tabsCtrl;
         int rowDy = vertical ? tabHeight + DpiScale(4) : 0;
-        if (tabs->rowDy != rowDy) {
+        bool orientationChanged = tabs->rowDy != rowDy;
+        if (orientationChanged) {
             tabs->rowDy = rowDy;
             tabs->column = {};
             tabs->tabWidthFrozen = false;
             tabs->LayoutTabs();
         }
-        if (vertical || !gSettings->showCaption) {
-            bool visible = showColumn || showTabsBar || (!vertical && win->captionOverlayShown && win->tabsVisible);
+        // In horizontal mode the caption overlay manages the HWND's visibility.
+        // Keep the virtual tab tree visible so revealing or pinning paints its contents.
+        if (vertical || orientationChanged) {
+            bool visible = vertical ? showColumn : win->tabsVisible && !win->IsFullScreenOrPresentation();
             if (tabs->IsVisible() != visible) tabs->SetIsVisible(visible);
         }
     }
