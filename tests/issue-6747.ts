@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { ControlCommand, type LayoutInfo } from "./control.ts";
 import { makePdf, pollUntil, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import { killAndWait, launchControlled } from "./win-automation.ts";
-import { raiseProcessWindows, setCursorPos, setProcessDpiAware } from "./winapi.ts";
+import { moveWindow, raiseProcessWindows, setCursorPos, setProcessDpiAware } from "./winapi.ts";
 import { captureTabs } from "./tab-pixels.ts";
 
 const active = 0xffe6b0;
@@ -39,13 +39,20 @@ function checkPixels(
 }
 
 function checkCapture(cap: NonNullable<ReturnType<typeof captureTabs>>, selected: number, vertical: boolean, {custom,indicator}: Theme): string {
-  const {boxes,rgb,reversed}=cap;
+  const {boxes,rgb,strip: bar,reversed}=cap;
   const last=boxes[2]!;
   const wantBar=custom ? strip : control;
-  const x = vertical ? last.x+Math.floor(last.dx/2)
-                     : reversed ? last.x-Math.max(last.dy+2, Math.floor(last.dx/2))
-                                : last.x+last.dx+Math.max(last.dy+2, Math.floor(last.dx/2));
-  const y = vertical ? last.y+last.dy*2.5 : last.y;
+  const plus=last.dy;
+  // The plus button occupies one row-height. Sample only the actual unused
+  // strip, not the neighbouring frame/control background.
+  const spare=vertical ? bar.y+bar.dy-(last.y+last.dy+plus)
+                       : reversed ? last.x-plus-bar.x
+                                  : bar.x+bar.dx-(last.x+last.dx+plus);
+  if (spare < 4) return "insufficient unused strip; spare="+spare;
+  const x=vertical ? last.x+Math.floor(last.dx/2)
+                   : reversed ? last.x-plus-Math.floor(spare/2)
+                              : last.x+last.dx+plus+Math.floor(spare/2);
+  const y=vertical ? last.y+last.dy+plus+Math.floor(spare/2) : last.y;
   const color=rgb(x,y);
   if (color!==wantBar) return `wrong ${vertical?"vertical ":""}strip color at ${x},${y}: ${color.toString(16)} != ${wantBar.toString(16)}`;
   let hasInactive = false;
@@ -130,8 +137,12 @@ Themes [
   const { proc, client, frame } = await launchControlled(["-appdata", dir, "-window-pos", "1200x650@40x40", ...files]);
   try {
     raiseProcessWindows(proc.pid!);
+    // The test runner may clamp the startup window to its default restored size.
+    // Place it like the vertical-tab regression, then require actual spare strip space.
+    moveWindow(frame, 30, 30, 920, 600);
     setCursorPos(0,0);
     await client.waitForRenderIdle();
+    await Bun.sleep(200);
     for (const vertical of [false, true]) {
       if (vertical) {
         await client.request(ControlCommand.TestInvokeCommand, ["CmdToggleVerticalTabs on"]);
