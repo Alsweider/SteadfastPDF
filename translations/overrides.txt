@@ -39862,21 +39862,51 @@ pt:Cores do documento…
 ru:Цвета документа…
 tw:文件色彩…
 uk:Кольори документа…
-:Document colors override this theme outside the preview.
-br:As cores dos documentos têm prioridade sobre este tema fora da pré-visualização.
-cn:预览之外，文档颜色设置优先于此主题。
-de:Außerhalb der Vorschau hat „Farben im Dokument“ Vorrang.
-es:Fuera de la vista previa, los colores del documento tienen prioridad sobre este tema.
-fr:En dehors de l’aperçu, les couleurs des documents priment sur ce thème.
-it:Al di fuori dell’anteprima, i colori del documento prevalgono su questo tema.
-ja:プレビュー以外では、文書の色設定がこのテーマより優先されます。
-ko:미리 보기 밖에서는 문서 색상 설정이 이 테마보다 우선합니다.
-nl:Buiten het voorbeeld hebben documentkleuren voorrang op dit thema.
-pl:Poza podglądem kolory dokumentu mają pierwszeństwo przed tym motywem.
-pt:Fora da pré-visualização, as cores dos documentos prevalecem sobre este tema.
-ru:Вне предварительного просмотра цвета документа имеют приоритет над этой темой.
-tw:預覽以外，文件色彩設定優先於此佈景主題。
-uk:Поза попереднім переглядом кольори документа мають пріоритет над цією темою.
+:Document colors: Always original colors
+br:Cores do documento: Sempre cores originais
+cn:文档颜色: 始终使用原始颜色
+de:Farben im Dokument: Immer Originalfarben
+es:Colores del documento: Siempre colores originales
+fr:Couleurs du document: Toujours les couleurs d’origine
+it:Colori del documento: Sempre colori originali
+ja:文書の色: 常に元の色を使用
+ko:문서 색상: 항상 원래 색상 사용
+nl:Documentkleuren: Altijd oorspronkelijke kleuren
+pl:Kolory dokumentu: Zawsze oryginalne kolory
+pt:Cores do documento: Sempre cores originais
+ru:Цвета документа: Всегда исходные цвета
+tw:文件色彩: 一律使用原始色彩
+uk:Кольори документа: Завжди початкові кольори
+:Document colors: Always custom page colors
+br:Cores do documento: Sempre cores de página personalizadas
+cn:文档颜色: 始终使用自定义页面颜色
+de:Farben im Dokument: Immer eigene Seitenfarben
+es:Colores del documento: Siempre colores de página personalizados
+fr:Couleurs du document: Toujours les couleurs de page personnalisées
+it:Colori del documento: Sempre colori delle pagine personalizzati
+ja:文書の色: 常にカスタムページ色を使用
+ko:문서 색상: 항상 사용자 지정 페이지 색상 사용
+nl:Documentkleuren: Altijd aangepaste paginakleuren
+pl:Kolory dokumentu: Zawsze własne kolory stron
+pt:Cores do documento: Sempre cores de página personalizadas
+ru:Цвета документа: Всегда свои цвета страниц
+tw:文件色彩: 一律使用自訂頁面色彩
+uk:Кольори документа: Завжди власні кольори сторінок
+:Preview theme page colors
+br:Visualizar as cores de página do tema
+cn:预览主题页面颜色
+de:Dokumentfarben des Designs vorführen
+es:Vista previa de los colores de página del tema
+fr:Aperçu des couleurs de page du thème
+it:Anteprima dei colori di pagina del tema
+ja:テーマのページ色をプレビュー
+ko:테마 페이지 색상 미리 보기
+nl:Paginakleuren van het thema voorvertonen
+pl:Podgląd kolorów strony motywu
+pt:Pré-visualizar as cores de página do tema
+ru:Предпросмотр цветов страницы темы
+tw:預覽佈景主題的頁面色彩
+uk:Попередній перегляд кольорів сторінки теми
 :Interface colors
 br:Cores da interface
 cn:界面颜色

@@ -450,6 +450,17 @@ static gp::El* ChangeThemeColumn(gp::Ctx* cx) {
                    ->Child(DlgGhostButton(cx, GStrL("theme-page-reset"), Tr("Reset"),
                                           listen(ThemeAction::ResetPageColors), !ed.CanResetPageColors())));
     col->Child(ThemeHint(cx, ThemeFollowHint(ed)));
+    if (ed.CanPreviewThemePages()) {
+        col->Child(
+            gp::Div(cx->a)
+                ->FlexRow()
+                ->ItemsCenter()
+                ->W(gp::kFill)
+                ->H(kToolDlgLineDy)
+                ->PadX(kToolDlgPadDx)
+                ->Child(DlgCheck(cx, StrL("theme-preview-pages"), Tr("Preview theme page colors"), ed.previewThemePages,
+                                 listen(ThemeAction::PreviewThemePages), DlgCheckKind::Checkbox, !ed.preview)));
+    }
     if (gChangeTheme.documentColorsFollowThemeOnly) {
         col->Child(gp::Div(cx->a)
                        ->FlexRow()
@@ -557,6 +568,9 @@ static void ChangeThemeOpenToolWindow(MainWindow* win) {
     if (gChangeTheme.documentColorsFollowThemeOnly) {
         clientDy += kToolDlgLineDy;
     } else {
+        if (gChangeTheme.editor.CanPreviewThemePages()) {
+            clientDy += kToolDlgLineDy;
+        }
         clientDy += kThemeHintDy + 3 * kToolDlgLineDy + (float)std::min(n, kThemeListRows) * kDlgListRowDy +
                     2 * kToolDlgFilesPadDy + 1;
     }

@@ -68,6 +68,7 @@ struct ChangeThemeWnd : WindowBase {
     VirtButton* automatic = nullptr;
     Checkbox* controls = nullptr;
     Checkbox* preview = nullptr;
+    Checkbox* previewThemePages = nullptr;
     VirtButton* apply = nullptr;
     void OnApply(VirtMouseEvent*);
     void DrawTheme(VirtListBox::DrawItemEvent*);
@@ -87,6 +88,7 @@ struct ChangeThemeWnd : WindowBase {
     void OnAutomatic(VirtMouseEvent*);
     void OnControls();
     void OnPreview();
+    void OnPreviewThemePages();
     bool Create(MainWindow* win);
     void Recolor();
 
@@ -232,6 +234,10 @@ void ChangeThemeWnd::OnAutomatic(VirtMouseEvent*) {
 void ChangeThemeWnd::OnControls() {
     EditTheme(win, ThemeAction::Controls);
 }
+void ChangeThemeWnd::OnPreviewThemePages() {
+    EditTheme(win, ThemeAction::PreviewThemePages);
+}
+
 void ChangeThemeWnd::OnPreview() {
     EditTheme(win, ThemeAction::Preview);
 }
@@ -307,6 +313,10 @@ void ChangeThemeWnd::RefreshEditor() {
     controls->SetIsEnabled(t != nullptr);
     fields->SetIsEnabled(t != nullptr);
     preview->SetIsChecked(editor.preview);
+    if (previewThemePages) {
+        previewThemePages->SetIsChecked(editor.previewThemePages);
+        previewThemePages->SetIsEnabled(editor.preview);
+    }
     SetVirtButtonStyle(reset, DlgButtonStyle::Ghost);
     SetDlgButtonEnabled(reset, DlgButtonStyle::Ghost, editor.CanReset());
     DoLayout();
@@ -670,6 +680,13 @@ bool ChangeThemeWnd::Create(MainWindow* mainWin) {
         vbox->AddChild(NewDlgSection(pageColors));
         followHint = NewDlgLabel(ThemeFollowHint(editor), fontText, ThemeHintColor(), kToolDlgTextFontPx + 6);
         vbox->AddChild(new Padding(followHint, DpiScaledInsets(0, kToolDlgPadDx)));
+        if (editor.CanPreviewThemePages()) {
+            previewThemePages = NewDlgCheckbox(hwnd, Tr("Preview theme page colors"), fontText, false);
+            previewThemePages->onStateChanged = MkMethod0<ChangeThemeWnd, &ChangeThemeWnd::OnPreviewThemePages>(this);
+            HBox* pages = NewDlgFieldRow();
+            pages->AddChild(previewThemePages);
+            vbox->AddChild(NewDlgSection(pages));
+        }
         if (documentColorsFollowThemeOnly) {
             preserveImages = NewDlgCheckbox(hwnd, Tr("Preserve image colors in dark pages where possible"), fontText,
                                             editor.preserveImages);

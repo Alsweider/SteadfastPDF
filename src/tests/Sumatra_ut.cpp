@@ -650,6 +650,10 @@ static void ThemeDocumentColorChoicesTest() {
             ThemeEditor editor;
             editor.Init(true);
             editor.Preview(false);
+            utassert(ThemePageRenderColors(bg) == expectedText && bg == expectedBg);
+            utassert(editor.CanPreviewThemePages() == (fields != 0));
+            editor.previewThemePages = true;
+            editor.Preview(false);
             Color previewText = str::Eq(mode, StrL("off")) ? kColBlack : ThemeWindowTextColor();
             Color previewBg = str::Eq(mode, StrL("off")) ? kColWhite : ThemeMainWindowBackgroundColor();
             utassert(ThemePageRenderColors(bg) == previewText && bg == previewBg);
@@ -707,11 +711,14 @@ static void ThemeDocumentColorChoicesTest() {
     editor.SetPageColor(true, MkRgb(0xdd, 0xee, 0xff));
     editor.Commit(true);
     utassert(ThemePageRenderColors(bg) == kColBlack && bg == MkRgb(0xdd, 0xee, 0xff));
-    // The global custom palette wins outside the editor but never hides the draft.
+    // The normal preview honours personal colours. Only an explicit preview shows the draft.
     editor.Init(true);
     Str globalBefore = SerializeSettings(gSettings, {}, SerializeOpt::All);
     editor.Preview(false);
     utassert(GlobalDocumentColorChoice() == DocumentColorChoice::Custom);
+    utassert(ThemePageRenderColors(bg) == kColBlack && bg == MkRgb(0xdd, 0xee, 0xff));
+    editor.previewThemePages = true;
+    editor.Preview(false);
     utassert(ThemePageRenderColors(bg) == ink && bg == paper);
     Color draftPaper = MkRgb(0xef, 0xd8, 0xb0);
     editor.SetPageColor(true, draftPaper);
@@ -749,10 +756,15 @@ static void ThemeDocumentColorChoicesTest() {
     utassert(editor.PageChoice() == DocumentColorChoice::Custom && editor.PageColor(true) == paper);
     editor.Preview(false);
     utassert(GlobalDocumentColorChoice() == DocumentColorChoice::Original);
+    utassert(!editor.previewThemePages && editor.CanPreviewThemePages());
+    utassert(ThemePageRenderColors(bg) == kColBlack && bg == kColWhite);
+    editor.previewThemePages = true;
+    editor.Preview(false);
     utassert(ThemePageRenderColors(bg) == ink && bg == paper);
     editor.Commit(false);
     utassert(ThemePageRenderColors(bg) == kColBlack && bg == kColWhite);
     editor.Init(true);
+    utassert(!editor.previewThemePages);
     editor.Duplicate();
     utassert(editor.PageChoice() == DocumentColorChoice::Custom && editor.PageColor(true) == paper);
     editor.SetPageChoice(DocumentColorChoice::Theme);
