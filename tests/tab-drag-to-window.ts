@@ -9,6 +9,7 @@ import { type ControlClient, ControlCommand } from "./control.ts";
 import { makePdf, pollUntil, ROOT, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG } from "./util.ts";
 import {
   clientToScreen,
+  setCursorPos,
   enumWindows,
   getClassName,
   getClientRect,
@@ -243,6 +244,12 @@ export async function testit(): Promise<void> {
     // the release arrives at the window the press started in, in its coordinates
     const origin = clientToScreen(from.hwnd, 0, 0);
     const up = { x: drop.x - origin.x, y: drop.y - origin.y };
+    // Keep the real pointer on the starting tab. A physical mouse-leave with
+    // no actual button held cancels GPUI's injected drag before the drop.
+    if (!setCursorPos(fromScreen.x, fromScreen.y)) {
+      throw new Error("tab-drag-to-window: could not position the drag cursor");
+    }
+    await Bun.sleep(100);
     postMessage(from.hwnd, WM_LBUTTONDOWN, MK_LBUTTON, packCoords(from.x, from.y));
     postMessage(from.hwnd, WM_MOUSEMOVE, MK_LBUTTON, packCoords(from.x, from.y + 40));
     postMessage(from.hwnd, WM_MOUSEMOVE, MK_LBUTTON, packCoords(up.x, up.y));
