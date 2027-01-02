@@ -58,6 +58,8 @@ struct TabsCtrl : VirtCtrl {
         int ctrlID = 0;
         int tabDefaultDx = 300;
         bool equalWidth = true;
+        bool activeIndicator = false;
+        bool alwaysShowCloseOnHover = false;
         bool isRtl = false;
     };
 
@@ -133,6 +135,8 @@ struct TabsCtrl : VirtCtrl {
     int tabDefaultDx = 300;
     // false: a tab is as wide as its name, up to tabDefaultDx
     bool equalWidth = true;
+    bool activeIndicator = false;
+    bool alwaysShowCloseOnHover = false;
 
     Vec<TabInfo*> tabs;
     // VirtRoot over this control on `hwnd`; does not own us
@@ -174,9 +178,6 @@ struct TabsCtrl : VirtCtrl {
     GroupClickHandler onGroupClick;
     // must not change the tabs directly: that deletes the button being clicked
     Func0 onPlusClick;
-
-    // colors: kColTab* (the unselected and hovered shades are derived from
-    // kColTabBg; a tab with a TabInfo::tabColor of its own overrides it)
 
     Size tabSize{-1, -1};
 

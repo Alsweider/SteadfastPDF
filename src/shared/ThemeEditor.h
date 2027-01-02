@@ -30,6 +30,8 @@ static const ThemeField kThemeFields[] = {
     {TrN("Highlighted notification text"), &Theme::notificationHighlightTextColor},
     {TrN("Preview background"), &Theme::hoverPreviewBackgroundColor},
     {TrN("Preview border"), &Theme::hoverPreviewEdgeColor},
+    {TrN("Tab bar background"), &Theme::tabBarBackgroundColor},
+    {TrN("Active tab text"), &Theme::activeTabTextColor},
 };
 
 inline Str ThemeFieldLabel(const ThemeField& f) {

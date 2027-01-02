@@ -160,6 +160,12 @@ struct Theme {
     ParsedColor backgroundColor;
     // background color of toolbar, tabs, sidebars and dialogs
     ParsedColor controlBackgroundColor;
+    // background of the tab bar behind the tabs and new tab button.
+    // Defaults to ControlBackgroundColor
+    ParsedColor tabBarBackgroundColor;
+    // text color of the active tab. Leave empty to adjust TextColor for
+    // contrast against the tab background
+    ParsedColor activeTabTextColor;
     // background color of the active tab; if empty, uses
     // ControlBackgroundColor
     ParsedColor activeTabBackgroundColor;
@@ -1287,6 +1293,13 @@ struct Settings {
     // if true, all tabs are equally wide. If false, a tab is as wide as
     // its file name needs, up to TabWidth
     bool tabsEqualWidth;
+    // Show a thin line along the top of the active tab, or along its
+    // leading edge for vertical tabs.
+    bool tabActiveIndicator;
+    // By default, hovering over an inactive tab shows its close button
+    // only if the tab is wider than 64 pixels at 100% display scaling. Set
+    // this to true to show it on hover even on narrow tabs.
+    bool tabAlwaysShowCloseOnHover;
     // show tabs in a scrollable column beside the document
     bool verticalTabs;
     // width of the vertical tab column in pixels at 100% display scaling

@@ -475,6 +475,7 @@ static Str themesTxt = StrL(R"(Themes [
         TextColor = #e8e5d9
         BackgroundColor = #3c4941
         ControlBackgroundColor = #303b34
+        TabBarBackgroundColor = #526457
         ActiveTabBackgroundColor = #526457
         InactiveTabBackgroundColor = #36433b
         LinkColor = #d2e3c5
@@ -497,6 +498,7 @@ static Str themesTxt = StrL(R"(Themes [
         TextColor = #dec378
         BackgroundColor = #192f34
         ControlBackgroundColor = #14272b
+        TabBarBackgroundColor = #344640
         ActiveTabBackgroundColor = #344640
         InactiveTabBackgroundColor = #20363a
         LinkColor = #f5d477
@@ -1316,6 +1318,17 @@ Color ThemeWindowDarkerTextColor() {
 
 Color ThemeWindowControlBackgroundColor() {
     return ThemeControlBackgroundColor();
+}
+
+Color ThemeTabBarBackgroundColor() {
+    return gUseHighContrast || !HasCurrentTheme()
+               ? SysWindowBgColor()
+               : GetThemeCol(DisplayTheme()->tabBarBackgroundColor, ThemeWindowControlBackgroundColor());
+}
+
+// An unset color lets each tab choose readable text against its actual background.
+Color ThemeActiveTabTextColor() {
+    return gUseHighContrast || !HasCurrentTheme() ? kColorUnset : GetThemeCol(DisplayTheme()->activeTabTextColor, kColorUnset);
 }
 
 Color ThemeActiveTabBackgroundColor() {

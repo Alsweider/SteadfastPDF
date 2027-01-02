@@ -415,7 +415,14 @@ static void ThemeEditorTest() {
     utassert(editor.Rename(StrL("Night reading")));
     editor.field = 4;
     editor.SetColor({});
+    // New optional tab colours belong to the draft and not the saved profile.
+    editor.field = dimof(kThemeFields) - 2;
+    editor.SetColor(StrL("#224466"));
+    editor.field = dimof(kThemeFields) - 1;
+    editor.SetColor(StrL("#00a020"));
     editor.Preview(false);
+    utassert(ThemeTabBarBackgroundColor() == MkRgb(0x22, 0x44, 0x66));
+    utassert(ThemeActiveTabTextColor() == MkRgb(0, 0xa0, 0x20));
     utassert(ThemeWindowTextColor() == MkRgb(0xb1, 0xc2, 0xd3));
     Str during = SerializeSettings(gSettings, {}, SerializeOpt::All);
     utassert(str::Eq(before, during));
@@ -450,6 +457,8 @@ static void ThemeEditorTest() {
         auto* custom = (*loaded->themes)[0];
         utassert(str::EqI(custom->textColor.s, StrL("#b1c2d3")));
         utassert(!len(custom->activeTabBackgroundColor.s));
+        utassert(str::EqI(custom->tabBarBackgroundColor.s, StrL("#224466")));
+        utassert(str::EqI(custom->activeTabTextColor.s, StrL("#00a020")));
     }
     DeleteSettings(loaded);
     str::Free(before);
@@ -807,6 +816,8 @@ static void SteadfastThemeTest(Str name, Str lowerName, Color background, const 
     utassert(GetDocumentColorsFollowTheme() == DocumentColorsFollowTheme::Off);
     utassert(ContrastRatio(ThemeWindowTextColor(), ThemeWindowControlBackgroundColor()) >= 4.5f);
     utassert(ContrastRatio(ThemeWindowTextColor(), ThemeActiveTabBackgroundColor()) >= 4.5f);
+    utassert(ThemeTabBarBackgroundColor() == ThemeActiveTabBackgroundColor());
+    utassert(ThemeActiveTabTextColor() == kColorUnset);
     utassert(ContrastRatio(ThemeWindowTextColor(), ThemeInactiveTabBackgroundColor()) >= 4.5f);
     utassert(ContrastRatio(ThemeWindowLinkColor(), ThemeActiveTabBackgroundColor()) >= 4.5f);
 
@@ -876,7 +887,7 @@ static void TannenwaldThemeTest() {
         StrL("#526457"), StrL("#36433b"), StrL("#89998e"), StrL("#bcc8b9"),
         StrL("#46574b"), StrL("#697a6d"), StrL("#a2b39f"), StrL("#414d44"),
         StrL("#643a37"), StrL("#35433a"), StrL("#655737"), StrL("#ffedc3"),
-        StrL("#303b34"), StrL("#697a6d"),
+        StrL("#303b34"), StrL("#697a6d"), StrL("#526457"), {},
     };
     SteadfastThemeTest(StrL("Tannenwald"), StrL("tannenwald"), MkRgb(0x3c, 0x49, 0x41), expected);
 }
@@ -887,7 +898,7 @@ static void AlerothThemeTest() {
         StrL("#344640"), StrL("#20363a"), StrL("#889496"), StrL("#c7c5b7"),
         StrL("#2d4243"), StrL("#807659"), StrL("#bba46d"), StrL("#374545"),
         StrL("#633c35"), StrL("#203438"), StrL("#624e2b"), StrL("#fff0c2"),
-        StrL("#14272b"), StrL("#807659"),
+        StrL("#14272b"), StrL("#807659"), StrL("#344640"), {},
     };
     SteadfastThemeTest(StrL("Aleroth"), StrL("aleroth"), MkRgb(0x19, 0x2f, 0x34), expected);
 }

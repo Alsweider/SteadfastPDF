@@ -78,6 +78,7 @@ struct TabCtrl : VirtCtrl {
     TabInfo* ti = nullptr;
     VirtCloseButton* closeBtn = nullptr;
     Size idealSize;
+    int prevTabIdx = -1; // adjacent tab, or -1 after a group header
     // the ✕ glyph itself, inside the close button's larger hit area
     Rect rClose;
 
@@ -117,19 +118,14 @@ int TabCtrl::Idx() {
 }
 
 bool TabCtrl::IsSelected() {
-    int idx = Idx();
-    if (idx < 0) {
-        return false;
-    }
     TabsCtrl* tc = tabsCtrl;
-    if (tc->IsValidIdx(tc->tabForceShowSelected)) {
-        return idx == tc->tabForceShowSelected;
-    }
-    return idx == tc->selectedIdx;
+    if (!tc) return false;
+    int idx = tc->IsValidIdx(tc->tabForceShowSelected) ? tc->tabForceShowSelected : tc->selectedIdx;
+    return tc->GetTab(idx) == ti;
 }
 
 bool TabCtrl::IsUnderMouse() {
-    return tabsCtrl && tabsCtrl->tabHighlighted == Idx();
+    return tabsCtrl && tabsCtrl->GetTab(tabsCtrl->tabHighlighted) == ti;
 }
 
 Color TabCtrl::BgColor() {
@@ -218,14 +214,18 @@ void TabCtrl::SetBounds(Rect r) {
     closeBtn->padding.right = hit.Right() - rClose.Right();
     closeBtn->padding.bottom = hit.Bottom() - rClose.Bottom();
     closeBtn->SetBounds(hit);
+    // Resizing can cross the hover threshold without a mouse move.
+    closeBtn->visibility = CloseVisible() ? Visibility::Visible : Visibility::Collapse;
 }
 
-// like Chrome: only the selected tab shows (and hit-tests) its ✕, so a click
-// on a non-selected tab always selects it and can't accidentally close it.
-// The pinned Home tab has no room for one
 bool TabCtrl::CloseVisible() {
-    bool hasRoom = !ti->fitToLabel || !ti->isPinned;
-    return ti->canClose && hasRoom && IsSelected();
+    if (!ti->canClose || (ti->fitToLabel && ti->isPinned)) {
+        return false;
+    }
+    if (IsSelected()) {
+        return true;
+    }
+    return IsUnderMouse() && (tabsCtrl->alwaysShowCloseOnHover || bounds.dx > DpiScale(kTabCloseHoverThreshold));
 }
 
 void TabCtrl::Paint(VirtPaintCtx& ctx) {
@@ -233,7 +233,9 @@ void TabCtrl::Paint(VirtPaintCtx& ctx) {
     HWND hwnd = GetHwnd();
     Rect r = ctx.bounds;
     Color tabBgCol = BgColor();
-    Color textColor = TabTextColorForBackground(GetColor(kColTabText), tabBgCol);
+    bool selected = IsSelected();
+    Color activeText = selected ? GetColor(kColTabActiveText) : kColorUnset;
+    Color textColor = TabTextColorForBackground(GetColor(kColTabText), tabBgCol, activeText);
     if (ti->isError) {
         // a tab whose document failed to load shows its title in red, shaded
         // to stay readable on light and dark tab backgrounds
@@ -261,6 +263,28 @@ void TabCtrl::Paint(VirtPaintCtx& ctx) {
             gfx->FillRect({isRtl ? r.Right() - stripe : r.x, r.y, stripe, r.dy}, group->color);
         } else {
             gfx->FillRect({r.x, r.Bottom() - stripe, r.dx, stripe}, group->color);
+        }
+    }
+
+    if (selected && tabsCtrl->activeIndicator) {
+        int inset = DpiScale(kTabIndicatorInset);
+        int thickness = DpiScale(kTabIndicatorThickness);
+        Color color = ActiveTabIndicatorColor(textColor, tabBgCol);
+        if (tabsCtrl->rowDy && r.dy > 2 * inset) {
+            int offset = group ? DpiScale(kGroupStripeDy) : 0;
+            int x = isRtl ? r.Right() - offset - thickness : r.x + offset;
+            gfx->FillRect({x, r.y + inset, thickness, r.dy - 2 * inset}, color);
+        } else if (!tabsCtrl->rowDy && r.dx > 2 * inset) {
+            int y = r.y + (ti->multiSelected ? DpiScale(2) : 0);
+            gfx->FillRect({r.x + inset, y, r.dx - 2 * inset, thickness}, color);
+        }
+    } else if (!selected && !tabsCtrl->rowDy) {
+        TabCtrl* prev = tabsCtrl->TabCtrlAt(prevTabIdx);
+        int inset = DpiScale(kTabSeparatorInset);
+        if (prev && !prev->IsSelected() && r.dy > 2 * inset) {
+            int dx = std::min(r.dx, DpiScale(1));
+            int x = isRtl ? r.Right() - dx : r.x;
+            gfx->FillRect({x, r.y + inset, dx, r.dy - 2 * inset}, TabSeparatorColor(textColor, tabBgCol));
         }
     }
 
@@ -400,7 +424,7 @@ Size TabsPlusBtn::GetIdealSize() {
 void TabsPlusBtn::Paint(VirtPaintCtx& ctx) {
     Gfx* gfx = ctx.gfx;
     Rect r = ctx.bounds;
-    Color bgCol = GetColor(kColTabBg);
+    Color bgCol = GetColor(kColTabBarBg);
     if (HasFlag(vwfHovered)) {
         bgCol = AccentColor(GetColor(kColTabInactiveBg), 10);
         gfx->FillRect(r, bgCol);
@@ -818,6 +842,7 @@ void TabsCtrl::LayoutTabs() {
     Vec<VirtCtrl*> cells;
     Vec<int> cellDx;
     int totalW = 0;
+    int prevTabIdx = -1;
     for (int i = 0; i < nTabs; i++) {
         int groupId = tabs[i]->groupId;
         bool startsGroup = groupId != 0 && (i == 0 || tabs[i - 1]->groupId != groupId);
@@ -829,11 +854,14 @@ void TabsCtrl::LayoutTabs() {
                 VecAppend(cells, (VirtCtrl*)h);
                 VecAppend(cellDx, hdx);
                 totalW += hdx;
+                prevTabIdx = -1;
             }
         }
         bool hidden = IsTabHidden(i);
         tabCtrls[i]->visibility = hidden ? Visibility::Collapse : Visibility::Visible;
         int tdx = hidden ? 0 : tabCtrls[i]->idealSize.dx;
+        tabCtrls[i]->prevTabIdx = prevTabIdx;
+        if (tdx > 0) prevTabIdx = i;
         VecAppend(cells, (VirtCtrl*)tabCtrls[i]);
         VecAppend(cellDx, tdx);
         totalW += tdx;
@@ -952,8 +980,8 @@ HBITMAP TabsCtrl::RenderForDragging(int idx) {
     sfPage.SetTrimming(Gdiplus::StringTrimmingNone);
 
     // the drag image is the tab as it looks while selected
-    Color bgCol = GetColor(kColTabBg);
-    Color textCol = TabTextColorForBackground(GetColor(kColTabText), bgCol);
+    Color bgCol = IsSpecialColor(ti->tabColor) ? GetColor(kColTabBg) : ti->tabColor;
+    Color textCol = TabTextColorForBackground(GetColor(kColTabText), bgCol, GetColor(kColTabActiveText));
 
     SolidBrush br(GdiRgbFromColor(bgCol));
     Gdiplus::Rect gr(0, 0, r.dx, r.dy);
@@ -1436,12 +1464,12 @@ LRESULT TabsCtrl::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             if (clientRc.IsEmpty()) {
                 return 0;
             }
-            Color bgCol = GetColor(kColTabBg);
+            Color bgCol = GetColor(kColTabBarBg);
             if (vroot) {
                 PaintVirtTree(vroot, hdc, clientRc, bgCol);
                 if (rowDy) {
                     Rect thumb = column.Thumb(clientRc.dx, clientRc.dy, IsTabsRtl(hwnd));
-                    if (!thumb.IsEmpty()) HdcFillRect(hdc, thumb, GetColor(kColTabText));
+                    if (!thumb.IsEmpty()) HdcFillRect(hdc, thumb, TabTextColorForBackground(GetColor(kColTabText), bgCol));
                 }
             } else {
                 // no tabs: nothing but the background
@@ -1467,6 +1495,8 @@ HWND TabsCtrl::Create(TabsCtrl::CreateArgs& args) {
     withToolTips = args.withToolTips;
     tabDefaultDx = args.tabDefaultDx;
     equalWidth = args.equalWidth;
+    activeIndicator = args.activeIndicator;
+    alwaysShowCloseOnHover = args.alwaysShowCloseOnHover;
     font = args.font;
     ctrlID = args.ctrlID;
 
