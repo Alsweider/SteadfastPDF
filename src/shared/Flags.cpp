@@ -49,7 +49,7 @@ enum class Arg {
     ForAi = 84, NewWindowTabs = 85, HtmlBackend = 86, NoDesktopShortcut = 87,
     StartPerfLog = 88, LogPerfFile = 89, ConfigureRestrictedUse = 90, WithThumbnails = 91,
     SendMeAFileUrl = 92, SendMeAFileApiKey = 93, InstallFromPortable = 94, ApplyShellOptions = 95,
-    CrashFiles = 96, UpgradeInstalled = 97, UpgradeInstalledFromReader = 98,
+    CrashFiles = 96, UpgradeInstalled = 97, UpgradeInstalledFromReader = 98, UpgradePortableCopy = 99,
 };
 
 static SeqStrings gArgNames =
@@ -77,7 +77,7 @@ static SeqStrings gArgNames =
     "for-ai\0" "new-window-tabs\0" "html-backend\0" "no-desktop-shortcut\0"
     "start-perf-log\0" "log-perf-file\0" "configure-restricted-use\0" "with-thumbnails\0"
     "sendmeafile-url\0" "sendmeafile-api-key\0" "install-from-portable\0" "apply-shell-options\0"
-    "crash-files\0" "upgrade-installed\0" "upgrade-installed-from-reader\0";
+    "crash-files\0" "upgrade-installed\0" "upgrade-installed-from-reader\0" "upgrade-portable-copy\0";
 // clang-format on
 // @gen-end flags
 
@@ -675,6 +675,10 @@ static void ParseFlagNodes(Arena* a, StrNode* firstArg, Flags& i, Str toolNames)
             continue;
         }
 
+        if (arg == Arg::UpgradePortableCopy) {
+            i.portableUpdateTarget = str::Dup(a, param);
+            continue;
+        }
         if (arg == Arg::UpgradeInstalledFromReader) {
             i.upgradeInstalledFromReader = str::Dup(a, param);
             continue;

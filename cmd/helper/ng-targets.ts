@@ -1379,6 +1379,8 @@ export const targets: Target[] = [
     kind: "console",
     sources: [
       "src/ng/tools/test_util.cpp",
+      "src/ng/tools/test_update_linux.cpp",
+      "src/ng/UpdateSelf_linux.cpp",
       "src/ng/tools/AppStubs.cpp",
       "src/ng/GitHubReleaseParser.cpp",
       "src/ng/gui/BrowserViewNoOp.cpp",

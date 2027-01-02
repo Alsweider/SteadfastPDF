@@ -20,6 +20,7 @@ extern void ByteOrderTests();
 extern void CryptoUtilTest();
 #if OS_LINUX
 extern bool TestLinuxLockedCredentialFixture(bool reopen);
+extern int TestLinuxTarUpdate(Str mode, Str packagePath, Str tag);
 #endif
 extern void CssParser_UnitTests();
 extern void DictTest();
@@ -163,6 +164,11 @@ int main(int argc, char** argv) {
 
     InitDynCalls();
 #if OS_LINUX
+    if (argc == 5 && str::Eq(Str(argv[1]), StrL("-test-linux-tar"))) {
+        int result = TestLinuxTarUpdate(Str(argv[2]), Str(argv[3]), Str(argv[4]));
+        DestroyTempArena();
+        return result;
+    }
     for (int i = 1; i < argc; ++i) {
         bool reopen = str::Eq(Str(argv[i]), StrL("-credential-reopen-fixture"));
         if (reopen || str::Eq(Str(argv[i]), StrL("-credential-lock-fixture"))) {

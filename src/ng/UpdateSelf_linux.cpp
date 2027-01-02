@@ -23,6 +23,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/file.h>
+#include "PortableTar.h"
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -254,4 +256,132 @@ bool LinuxStartRelauncher(Str exePath) {
     }
     logf("LinuxStartRelauncher: will start '%s' after exit\n", exePath);
     return true;
+}
+
+// Only our unprivileged, unpacked x86-64 distribution is eligible. A
+// package-manager install, system prefix or shared writable bin stays manual.
+bool LinuxCanUpdateTar() {
+#if !defined(__x86_64__)
+    return false;
+#else
+    TempStr key;
+    if (getuid() == 0 || geteuid() != getuid() || getgid() != getegid() ||
+        LinuxSelfPackageKind(&key) != LinuxPkgKind::Tar || !str::Eq(key, StrL("tar-x86_64"))) {
+        return false;
+    }
+    TempStr exe = SelfExeRealPathTemp();
+    if (!str::EndsWith(exe, StrL("/usr/bin/steadfastpdf")) || str::StartsWith(exe, StrL("/usr/"))) {
+        return false;
+    }
+    struct stat disk{}, live{};
+    if (lstat(exe.s, &disk) || stat("/proc/self/exe", &live) || !S_ISREG(disk.st_mode) ||
+        disk.st_uid != getuid() || disk.st_nlink != 1 || disk.st_dev != live.st_dev || disk.st_ino != live.st_ino ||
+        (disk.st_mode & (S_ISUID | S_ISGID | 0022)) || access(exe.s, W_OK | X_OK)) {
+        return false;
+    }
+    TempStr dir = path::GetDirTemp(exe);
+    for (int i = 0; i < 3; i++) {
+        struct stat st{};
+        if (lstat(dir.s, &st) || !S_ISDIR(st.st_mode) || st.st_uid != getuid() ||
+            (st.st_mode & 0022) || access(dir.s, W_OK | X_OK)) {
+            return false;
+        }
+        dir = path::GetDirTemp(dir);
+    }
+    return true;
+#endif
+}
+
+// Called by the download worker with the very bytes whose digest matched.
+// No name from the archive ever becomes an output path.
+Str LinuxStageTar(Str data, Str tag) {
+    if (!LinuxCanUpdateTar() || len(tag) < 2 || tag.s[0] != 'v') {
+        return {};
+    }
+    TempStr dir = path::GetDirTemp(SelfExeRealPathTemp());
+    TempStr dest = path::JoinTemp(dir, StrL(".steadfastpdf-new-XXXXXX"));
+    int fd = mkostemp(dest.s, O_CLOEXEC);
+    if (fd < 0) {
+        return {};
+    }
+    FILE* out = fdopen(fd, "wb");
+    bool ok = out && ExtractPortableTar(data.s, len(data), tag.s + 1, out) &&
+              fflush(out) == 0 && fsync(fd) == 0;
+    if (out) {
+        ok = fclose(out) == 0 && ok;
+    } else {
+        close(fd);
+    }
+    if (!ok) {
+        unlink(dest.s);
+        return {};
+    }
+    return str::Dup(dest);
+}
+
+static int updateLock = -1;
+static int stagedFd = -1;
+static Str stagedPath;
+static Str readerPath;
+
+bool LinuxArmTarUpdate(Str stage) {
+    if (updateLock >= 0 || !LinuxCanUpdateTar()) {
+        return false;
+    }
+    TempStr exe = SelfExeRealPathTemp();
+    if (!str::Eq(path::GetDirTemp(stage), path::GetDirTemp(exe)) ||
+        !str::StartsWith(path::GetBaseNameTemp(stage), StrL(".steadfastpdf-new-"))) {
+        return false;
+    }
+    int lock = open(exe.s, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    int fd = open(stage.s, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    struct stat st{}, old{};
+    if (lock < 0 || fd < 0 || flock(lock, LOCK_EX | LOCK_NB) || fstat(lock, &old) || fstat(fd, &st) ||
+        !S_ISREG(st.st_mode) || st.st_uid != getuid() || st.st_nlink != 1 ||
+        (st.st_mode & 0777) != 0600 || fchmod(fd, old.st_mode & 0755) || !LinuxCanUpdateTar()) {
+        if (lock >= 0) close(lock);
+        if (fd >= 0) close(fd);
+        return false;
+    }
+    updateLock = lock;
+    stagedFd = fd;
+    stagedPath = str::Dup(stage);
+    readerPath = str::Dup(exe);
+    return true;
+}
+
+// The instance server and all document windows are already closed. An atomic
+// exchange leaves the previous executable available until spawn succeeds.
+void LinuxFinishTarUpdate() {
+    if (updateLock < 0) {
+        return;
+    }
+    bool keepBackup = false;
+    struct stat a{}, b{}, c{}, d{};
+    if (!fstat(updateLock, &a) && !lstat(readerPath.s, &b) && !fstat(stagedFd, &c) && !lstat(stagedPath.s, &d) &&
+        a.st_dev == b.st_dev && a.st_ino == b.st_ino && c.st_dev == d.st_dev && c.st_ino == d.st_ino &&
+        a.st_nlink == 1 && c.st_nlink == 1 &&
+        renameat2(AT_FDCWD, readerPath.s, AT_FDCWD, stagedPath.s, RENAME_EXCHANGE) == 0) {
+        char* args[] = {readerPath.s, nullptr};
+        pid_t child = 0;
+        posix_spawn_file_actions_t actions;
+        bool started = false;
+        if (!posix_spawn_file_actions_init(&actions)) {
+            started = !posix_spawn_file_actions_addclosefrom_np(&actions, 3) &&
+                      !posix_spawn(&child, readerPath.s, &actions, nullptr, args, environ);
+            posix_spawn_file_actions_destroy(&actions);
+        }
+        if (!started) {
+            keepBackup = renameat2(AT_FDCWD, readerPath.s, AT_FDCWD, stagedPath.s, RENAME_EXCHANGE) != 0;
+        }
+    }
+    if (!keepBackup && !lstat(stagedPath.s, &d) &&
+        ((d.st_dev == c.st_dev && d.st_ino == c.st_ino) || (d.st_dev == a.st_dev && d.st_ino == a.st_ino))) {
+        unlink(stagedPath.s);
+    }
+    close(stagedFd);
+    close(updateLock);
+    updateLock = stagedFd = -1;
+    str::FreePtr(&stagedPath);
+    str::FreePtr(&readerPath);
 }

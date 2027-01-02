@@ -88,7 +88,7 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
         // persist timeOfLastUpdateCheck before a possible ExitProcess
         ScheduleSaveSettings();
         FlushScheduledSaveSettings();
-        if (installerPathAuto && file::Exists(installerPathAuto) && StartWindowsInstalledUpdate(updateInfo)) {
+        if (installerPathAuto && file::Exists(installerPathAuto) && StartWindowsReaderUpdate(updateInfo)) {
             PostAppExit();
             return;
         }
@@ -174,7 +174,7 @@ static void NotifyUserOfUpdate(UpdateInfo* updateInfo) {
         return;
     }
 
-    if (StartWindowsInstalledUpdate(updateInfo)) {
+    if (StartWindowsReaderUpdate(updateInfo)) {
         // The normal Exit path saves the session and asks about unsaved changes.
         // Never force-terminate the reader to make an update succeed.
         PostAppExit();
@@ -241,7 +241,7 @@ static void DownloadUpdateAsync(DownloadUpdateAsyncData* data) {
     UpdateProgressData pd;
     pd.hwndForNotif = data->hwndForNotif;
     auto cb = MkFunc1<UpdateProgressData, HttpProgress*>(UpdateProgressCb, &pd);
-    DownloadWindowsInstalledUpdate(updateInfo, cb);
+    DownloadWindowsReaderUpdate(updateInfo, cb);
 
     // process the rest on ui thread to avoid threading issues
     auto fn = MkFunc0<DownloadUpdateAsyncData>(DownloadUpdateFinish, data);
@@ -286,7 +286,7 @@ void DownloadAndInstallPendingUpdate(MainWindow* win) {
         return;
     }
     if (!HasPermission(Perm::InternetAccess) || !HasPermission(Perm::SavePreferences) ||
-        len(GetInstalledUpdateDirTemp()) == 0) {
+        (gPendingUpdate->portableCopy ? !CanUpdatePortableCopy() : len(GetInstalledUpdateDirTemp()) == 0)) {
         delete gPendingUpdate;
         gPendingUpdate = nullptr;
         RemoveNotificationsForGroup(win->hwndCanvas, kNotifUpdateAvailable);
@@ -480,10 +480,8 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
         return ERROR_WINHTTP_CONNECTION_ERROR;
     }
 
-    // Automatic installation is limited to the exact registered Classic x64
-    // stable edition. Portable, nonstandard and pre-release builds keep the
-    // existing download-page fallback.
-    Str asset = !gIsPreReleaseBuild && len(GetInstalledUpdateDirTemp()) > 0
+    const bool portable = !gIsPreReleaseBuild && CanUpdatePortableCopy();
+    Str asset = !gIsPreReleaseBuild && (portable || len(GetInstalledUpdateDirTemp()) > 0)
                     ? StrL("SteadfastPDF-Classic-64.zip") : Str{};
     UpdateInfo* updateInfo = ParseGitHubReleaseInfo(ToStr(*data), asset, gIsPreReleaseBuild);
     if (!updateInfo) {
@@ -491,6 +489,7 @@ static DWORD MaybeStartUpdateDownload(HWND hwndParent, HttpRsp* rsp, UpdateCheck
              ToStr(*data));
         return ERROR_WINHTTP_INVALID_SERVER_RESPONSE;
     }
+    updateInfo->portableCopy = portable;
     updateInfo->hwndParent = hwndParent;
 
     MainWindow* win = FindMainWindowByHwnd(hwndParent);
