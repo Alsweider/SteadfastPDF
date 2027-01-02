@@ -295,18 +295,21 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6828.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Run every independent new regression probe before failing the batch.
+          $batchFailed = $false
           bun tests/issue-6827.ts -ng --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6827 failed: $LASTEXITCODE" }
           bun tests/type-page-number.ts -ng --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "type-page-number failed: $LASTEXITCODE" }
           bun tests/customize-toolbar.ts -ng --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "customize-toolbar failed: $LASTEXITCODE" }
           bun tests/command-palette-settings.ts -ng --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "command-palette-settings failed: $LASTEXITCODE" }
           bun tests/pdf-bookmark-indent.ts -ng --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "pdf-bookmark-indent failed: $LASTEXITCODE" }
           bun tests/issue-6835.ts -ng --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6835 failed: $LASTEXITCODE" }
+          if ($batchFailed) { exit 1 }
           bun tests/external-change-after-save.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/pdf-empty-cropbox.ts -ng --no-build
@@ -715,22 +718,25 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6828.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Run every independent new regression probe before failing the batch.
+          $batchFailed = $false
           bun tests/issue-6827.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6827 failed: $LASTEXITCODE" }
           bun tests/type-page-number.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "type-page-number failed: $LASTEXITCODE" }
           bun tests/customize-toolbar.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "customize-toolbar failed: $LASTEXITCODE" }
           bun tests/command-palette-settings.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "command-palette-settings failed: $LASTEXITCODE" }
           bun tests/pdf-bookmark-indent.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "pdf-bookmark-indent failed: $LASTEXITCODE" }
           bun tests/issue-6835.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6835 failed: $LASTEXITCODE" }
           bun tests/issue-6836.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6836 failed: $LASTEXITCODE" }
           bun tests/toolbar-tooltip-deactivate.ts --no-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "toolbar-tooltip-deactivate failed: $LASTEXITCODE" }
+          if ($batchFailed) { exit 1 }
           bun tests/external-change-after-save.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/pdf-empty-cropbox.ts --no-build

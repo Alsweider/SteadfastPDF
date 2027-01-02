@@ -192,6 +192,11 @@ async function checkTabButtons(client: ControlClient, frame: number, appdata: st
     else await clickAt(toolbar, button.x, button.y);
   }
   // Two documents plus Home distinguish the directions and exercise wraparound.
+  const home = await client.request(ControlCommand.TestInvokeCommand, ["CmdGoToHomePage"]);
+  if (home[0] !== 0) throw new Error(`customize-toolbar: could not activate Home: ${home[1]}`);
+  await pollUntil(() => client.selectTab(), t => t.count === 3 && t.idx === 0, {
+    error: t => `expected Home and two documents, selected ${t.idx} of ${t.count}`,
+  });
   await client.selectTab(1);
   for (const [name, idx] of [
     ["CmdPrevTab", 0],
@@ -228,10 +233,30 @@ export async function testit(): Promise<void> {
     ]),
     "latin1",
   );
-  const appdata = writeAppdata(
-    "customize-toolbar-appdata",
-    ["EnableAI = true", "UiLanguage = en", "RestoreSession = false", "ShowStartPage = false", "CheckForUpdates = false", "OfflineMode = true", "UseTabs = true", "NoHomeTab = false"].join("\n"),
+  const settings = ["EnableAI = true", "UiLanguage = en", "RestoreSession = false", "ShowStartPage = false",
+    "ShowTips = false", "CheckForUpdates = false", "UseTabs = true", "NoHomeTab = false"].join("\n");
+  // OfflineMode is a process-wide policy applied at startup; changing the
+  // saved value does not change the running policy until the next launch.
+  // Use two fresh, isolated profiles to test both states without invoking AI.
+  const onlineApp = await launchControlled(
+    ["-appdata", writeAppdata("customize-toolbar-online", settings + "\nOfflineMode = false"), pdf],
+    { saveSettings: true },
   );
+  try {
+    await onlineApp.client.waitForRenderIdle();
+    const policy = await onlineApp.client.request(ControlCommand.TestGetPolicies);
+    if (!String(policy[1]).includes("offline=0")) throw new Error(`expected online policy in positive fixture: ${policy[1]}`);
+    const online = await openDialog(onlineApp.client);
+    if (!online.available.includes("CmdToggleAIChat")) {
+      throw new Error(`customize-toolbar: AI Chat not available with explicit opt-in and offline mode disabled: ${online.available.join(" ")}`);
+    }
+    await dlg(onlineApp.client, "cancel");
+    console.log("PASS: optional AI button available with explicit opt-in in a fresh non-offline process");
+  } finally {
+    onlineApp.client.close();
+    await killAndWait(onlineApp.proc);
+  }
+  const appdata = writeAppdata("customize-toolbar-appdata", settings + "\nOfflineMode = true");
 
   const second = tmpPath("customize-toolbar-second.pdf");
   copyFileSync(pdf, second);
@@ -256,21 +281,9 @@ export async function testit(): Promise<void> {
     if (st.available.includes("CmdToggleAIChat") || st.toolbar.includes("CmdToggleAIChat")) {
       throw new Error("customize-toolbar: AI Chat is exposed while OfflineMode is enabled");
     }
-    await dlg(client, "cancel");
-    const online = await client.request(ControlCommand.TestSetSetting, ["OfflineMode", "false"]);
-    if (online[0] !== 0) throw new Error(`customize-toolbar: could not disable offline mode: ${online[1]}`);
-    st = await openDialog(client);
-    if (!st.available.includes("CmdToggleAIChat")) {
-      throw new Error("customize-toolbar: AI Chat is not available after explicit opt-in with offline mode disabled");
-    }
-    await dlg(client, "cancel");
-    const offline = await client.request(ControlCommand.TestSetSetting, ["OfflineMode", "true"]);
-    if (offline[0] !== 0) throw new Error(`customize-toolbar: could not restore offline mode: ${offline[1]}`);
-    st = await openDialog(client);
-    if (st.available.includes("CmdToggleAIChat") || st.toolbar.includes("CmdToggleAIChat")) {
-      throw new Error("customize-toolbar: AI Chat remains exposed after restoring OfflineMode");
-    }
-    console.log("PASS: optional AI button respects both explicit opt-in and OfflineMode");
+    const policy = await client.request(ControlCommand.TestGetPolicies);
+    if (!String(policy[1]).includes("offline=1")) throw new Error(`expected offline policy in negative fixture: ${policy[1]}`);
+    console.log("PASS: optional AI button hidden with OfflineMode despite saved opt-in");
     if (st.available.includes("CmdPrint")) {
       throw new Error("customize-toolbar: Print is available although it is on the toolbar");
     }
