@@ -184,9 +184,14 @@ export async function testit(): Promise<void> {
         // picker is open. The selected setting must survive by name.
         const res = await client.request(ControlCommand.TestSetSetting, ["RestoreSession", "true"]);
         if (res[0] !== 0) throw new Error(`command-palette-settings: reload failed: ${res[1]}`);
-        const refreshed = await paletteState(client);
-        if (!backToSettings(refreshed) || refreshed.selText !== path || refreshed.sel === p.sel)
-          throw new Error(`command-palette-settings: selection did not follow reordered ${path}: ${JSON.stringify(refreshed)}`);
+        // Reload and the next palette paint need not be observed in the same
+        // control response. Require the exact selected setting and a different
+        // row index, rather than accepting a pre-reload snapshot.
+        const refreshed = await waitFor(
+          client, `selection did not follow reordered ${path} from row ${p.sel}`,
+          (state) => backToSettings(state) && state.selText === path && state.sel !== p.sel && state.selValue === "25",
+        );
+        console.log(`PASS: ${path} retained selection and value across reload: row ${p.sel} -> ${refreshed.sel}`);
       }
     }
     await escape(client, frame, "Esc in the settings stage did not close the palette", (p) => !p.open);
