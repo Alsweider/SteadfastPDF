@@ -1705,7 +1705,7 @@ const StructInfo gSettingsInfo = {
     "Set from File / Link SumatraPDF Web. Do not share the settings file.\0an empty value means the public SumatraPDF "
     "Web site. The dialog does not edit it.\0\0Settings below are not recognized by the current version",
     false};
-static_assert(dimof(gSettingsFields) == 233);
+static_assert(dimof(gSettingsFields) == 235);
 static const char* gEnumTheme_1_PageColors[] = {"", "original", "interface", "custom", nullptr};
 static const FieldInfo gTheme_1_Fields[] = {
     {offsetof(Theme, name), SettingType::String, (intptr_t)""},
