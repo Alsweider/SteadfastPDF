@@ -25,6 +25,7 @@
 #include "DisplayModel.h"
 #include "SumatraPDF.h"
 #include "MainWindow.h"
+#include "WindowTab.h"
 #include "Commands.h"
 #include "Accelerators.h"
 #include "SvgIcons.h"
