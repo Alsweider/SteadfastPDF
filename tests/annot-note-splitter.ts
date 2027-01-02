@@ -4,7 +4,7 @@
 
 import { writeFileSync } from "node:fs";
 import { ControlClient, ControlCommand } from "./control";
-import { assemblePdf, cmdId, runStandalone, SLOW_BUILD_FACTOR, tmpPath } from "./util";
+import { assemblePdf, cmdId, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG, writeAppdata } from "./util";
 import {
   clientToScreen,
   getClassName,
@@ -86,7 +86,8 @@ export async function testit(): Promise<void> {
   const pdf = tmpPath("annot-note-splitter.pdf");
   writeFileSync(pdf, makePdf(), "latin1");
 
-  const { proc, client, frame } = await launchControlled([pdf], {});
+  const profile = writeAppdata("annot-note-splitter", "UiLanguage = en\nOfflineMode = true\nCheckForUpdates = false\nRestoreSession = false\n");
+  const { proc, client, frame } = await launchControlled(["-appdata", profile, pdf], {});
   try {
     await client.waitForRenderIdle();
     await client.setNotificationsEnabled(false);
@@ -122,12 +123,12 @@ export async function testit(): Promise<void> {
     const downY = s.splitterY;
     const upY = downY - 3 * perLine;
     const downScreen = clientToScreen(floatWnd, x, downY);
-    setCursorPos(downScreen.x, downScreen.y);
+    // Classic must use the drag coordinates, not the current physical pointer.
+    if (USE_NG) setCursorPos(downScreen.x, downScreen.y);
+    else setCursorPos(downScreen.x, downScreen.y + 35);
     const cur = getCursorPos();
-    if (Math.abs(cur.x - downScreen.x) > 2 || Math.abs(cur.y - downScreen.y) > 2) {
-      console.log("annot-note-splitter: SetCursorPos has no effect on this session, skipping the drag check");
-      console.log("annot-note-splitter: OK (partial)");
-      return;
+    if (USE_NG && (Math.abs(cur.x - downScreen.x) > 2 || Math.abs(cur.y - downScreen.y) > 2)) {
+      throw new Error("annot-note-splitter: real cursor unavailable for NG drag");
     }
     sendMessage(floatWnd, WM_LBUTTONDOWN, 1, packCoords(x, downY));
     // like a hand would, with frames in between: ng starts a drag on a move
@@ -136,7 +137,7 @@ export async function testit(): Promise<void> {
     for (let step = 1; step <= 3; step++) {
       const y = downY + Math.round(((upY - downY) * step) / 3);
       const screen = clientToScreen(floatWnd, x, y);
-      setCursorPos(screen.x, screen.y);
+      if (USE_NG) setCursorPos(screen.x, screen.y);
       sendMessage(floatWnd, WM_MOUSEMOVE, 1, packCoords(x, y));
       await sleep(30);
     }
@@ -175,7 +176,7 @@ export async function testit(): Promise<void> {
     if (notedAgain.expanded || !notedAgain.note) {
       throw new Error(`annot-note-splitter: note did not turn the expanded view off\n${notedAgain.raw}`);
     }
-    console.log("annot-note-splitter: OK");
+    console.log(`PASS: note preview grew from 6 to ${grown.noteLines} lines and retained height on reopening`);
   } finally {
     client.close();
     await killAndWait(proc);

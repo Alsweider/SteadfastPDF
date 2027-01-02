@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { IS_WIN } from "./host";
 import { assemblePdf, pollUntil, runStandalone, USE_NG, writeAppdata } from "./util";
-import { killAndWait, launchControlled } from "./win-automation";
+import { clickAt, killAndWait, launchControlled } from "./win-automation";
 import {
   clientToScreen,
   findVisibleChildWindow,
@@ -18,10 +18,12 @@ import {
   SWP_NOMOVE,
   SWP_NOSIZE,
   treeGetItemHeight,
+  treeGetRoot,
+  treeGetSelection,
 } from "./winapi";
 
 async function checkHover(theme: string) {
-  const dir = writeAppdata("issue-6748", `Theme = ${theme}\nShowTocPageNumbers = true\nSidebarDx = 340\n`);
+  const dir = writeAppdata("issue-6748", `Theme = ${theme}\nUiLanguage = en\nOfflineMode = true\nCheckForUpdates = false\nRestoreSession = false\nShowTocPageNumbers = true\nSidebarDx = 340\n`);
   const pdf = join(dir, "bookmarks.pdf");
   writeFileSync(
     pdf,
@@ -66,6 +68,28 @@ async function checkHover(theme: string) {
       (c) => c === background,
       { error: `${theme}: hover did not clear` },
     );
+
+    // #6831: Explorer must not leave a hot strip in the indent when
+    // SumatraPDF paints the selected title and page number itself.
+    await clickAt(tree, 35, y);
+    const selected = treeGetSelection(tree);
+    if (!selected || selected === treeGetRoot(tree)) throw new Error("Second bookmark was not selected");
+    const first = Math.floor(height / 2);
+    setCursorPos(origin.x + 35, origin.y + first);
+    await pollUntil(
+      () => pixel(6, first),
+      (c) => c !== background,
+      { error: "First bookmark did not highlight" },
+    );
+    setCursorPos(origin.x + 35, origin.y + y);
+    await pollUntil(
+      () => [pixel(6, y), pixel(right, y), pixel(6, first)],
+      ([indent, label, previous]) => previous === background && label !== background && indent === label,
+      {
+        error: ([indent, label]) =>
+          `${theme}: selected hover stub, background=${background} indent=${indent} label=${label}`,
+      },
+    );
   } finally {
     setCursorPos(cursor.x, cursor.y);
     client.close();
@@ -77,6 +101,7 @@ export async function testit(): Promise<void> {
   if (!IS_WIN || USE_NG) return;
   await checkHover("Light");
   await checkHover("Dark");
+  console.log("PASS: selected bookmark retains contiguous highlight in Light and Dark themes");
 }
 
 if (import.meta.main) await runStandalone(testit);

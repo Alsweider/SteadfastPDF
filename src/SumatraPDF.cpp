@@ -8111,7 +8111,6 @@ static void EndFrameRedrawSuppression(MainWindow* win) {
     if (!win->suppressFrameRedraw) {
         return;
     }
-    win->suppressFrameRedraw = false;
     if (win->frameRedrawSuppressSent) {
         SendMessageW(win->hwndFrame, WM_SETREDRAW, TRUE, 0);
         win->frameRedrawSuppressSent = false;
@@ -8122,6 +8121,7 @@ static void EndFrameRedrawSuppression(MainWindow* win) {
     // still defer the result and briefly present the copied pre-transition surface.
     RedrawWindow(win->hwndFrame, nullptr, nullptr,
                  RDW_ERASE | RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_FRAME | RDW_UPDATENOW);
+    win->suppressFrameRedraw = false;
     GdiFlush();
     DwmFlush();
 }
@@ -9453,7 +9453,7 @@ static void OnSidebarSplitterMove(VirtSplitter::MoveEvent* ev) {
         return;
     }
 
-    Point pcur = HwndGetCursorPos(win->hwndFrame);
+    Point pcur = ev->ClientPos();
     Rect rFrame = HwndClientRect(win->hwndFrame);
     int sidebarDx = pcur.x; // without splitter
     if (SidebarOnRightLayout()) {
@@ -9487,7 +9487,7 @@ static void OnPanelsSplitterMove(VirtSplitter::MoveEvent* ev) {
         return;
     }
 
-    Point pcur = HwndGetCursorPos(win->hwndCanvas);
+    Point pcur = HwndMapWindowPoint(win->hwndFrame, win->hwndCanvas, ev->ClientPos());
     int tocDy = pcur.y; // without splitter
 
     // make sure to keep this in sync with the calculations in RelayoutFrame.
@@ -9521,7 +9521,7 @@ static void OnMiddleSplitterMove(VirtSplitter::MoveEvent* ev) {
     Rect rTop = HwndClientRect(win->sidebarTop->hwnd);
     Rect rMiddle = HwndClientRect(win->sidebarMiddle->hwnd);
     Rect rBottom = HwndClientRect(win->sidebarBottom->hwnd);
-    Point pcur = HwndGetCursorPos(win->hwndCanvas);
+    Point pcur = HwndMapWindowPoint(win->hwndFrame, win->hwndCanvas, ev->ClientPos());
     int middleDy = pcur.y - rTop.dy - kSplitterDy;
 
     int minDy = std::min(kTocMinDy, rMiddle.dy);

@@ -469,6 +469,7 @@ import { testit as trimEmptyMarginsRestore } from "./trim-empty-margins-restore.
 import { testit as annotFilterSyntax } from "./annot-filter-syntax.ts";
 import { testit as annotListExpanded } from "./annot-list-expanded.ts";
 import { testit as annotNoteSplitter } from "./annot-note-splitter.ts";
+import { testit as annotationHoverAnchor } from "./annotation-hover-anchor.ts";
 import { testit as annotCutPaste } from "./annot-cut-paste.ts";
 import { testit as ctxMenuReload } from "./ctx-menu-reload.ts";
 import { testit as tabCtxMenuClose } from "./tab-ctx-menu-close.ts";
@@ -1308,6 +1309,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6123", issue6123],
   ["annot-filter-syntax", annotFilterSyntax],
   ["annot-note-splitter", annotNoteSplitter],
+  ["annotation-hover-anchor", annotationHoverAnchor],
   ["annot-filter-close-tab", annotFilterCloseTab],
   ["annot-filter-close-window", annotFilterCloseWindow],
   ["external-change-after-save", externalChangeAfterSave],
