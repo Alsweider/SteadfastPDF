@@ -244,8 +244,6 @@ void CreateThumbnailFromFileFinish(CreateThumbnailFromFileData* d);
 bool ShouldUsePageAspect(Str path);
 void OnTemporaryFileNotifClosed(NotificationClosedEvent* ev);
 
-constexpr const char* kSumatraWindowTitle = "SteadfastPDF";
-
 // Cap how many extension links we put in the bar
 constexpr int kMaxDefaultAppLinks = 8;
 

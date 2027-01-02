@@ -303,6 +303,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "type-page-number failed: $LASTEXITCODE" }
           bun tests/customize-toolbar.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "customize-toolbar failed: $LASTEXITCODE" }
+          bun tests/tab-overview.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "tab-overview failed: $LASTEXITCODE" }
+          bun tests/issue-6826.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6826 failed: $LASTEXITCODE" }
+          bun tests/palette-prefix-keys.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "palette-prefix-keys failed: $LASTEXITCODE" }
           bun tests/command-palette-settings.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "command-palette-settings failed: $LASTEXITCODE" }
           bun tests/pdf-bookmark-indent.ts -ng --no-build
@@ -726,6 +732,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "type-page-number failed: $LASTEXITCODE" }
           bun tests/customize-toolbar.ts --no-build
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "customize-toolbar failed: $LASTEXITCODE" }
+          bun tests/tab-overview.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "tab-overview failed: $LASTEXITCODE" }
+          bun tests/issue-6826.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6826 failed: $LASTEXITCODE" }
+          bun tests/palette-prefix-keys.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "palette-prefix-keys failed: $LASTEXITCODE" }
           bun tests/command-palette-settings.ts --no-build
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "command-palette-settings failed: $LASTEXITCODE" }
           bun tests/pdf-bookmark-indent.ts --no-build

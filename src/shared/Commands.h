@@ -461,8 +461,10 @@ enum {
     CmdShowInstallerLog = 655,
     CmdRecoverAnnotations = 656,
     CmdToggleVerticalTabs = 657,
+    CmdTabOverview = 658,
+    CmdRenameTab = 659,
 
-    CmdLast = 657,
+    CmdLast = 659,
     CmdFirstCustom = CmdLast + 100,
 
     // aliases, at the end to not mess ordering
@@ -624,6 +626,7 @@ void GetCommandsWithOrigId(Vec<CustomCommand*>& commands, int origId);
 constexpr const char* kPalettePrefixCommands = ">";
 constexpr const char* kPalettePrefixFileHistory = "#";
 constexpr const char* kPalettePrefixTabs = "@";
+constexpr const char* kPalettePrefixTabOverview = "@@";
 constexpr const char* kPalettePrefixEverything = ":";
 constexpr const char* kPalettePrefixTOC = "%";
 constexpr const char* kPalettePrefixFavorites = "$";

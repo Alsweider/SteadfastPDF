@@ -426,6 +426,10 @@ MenuDef menuDefView[] = {
         CmdToggleVerticalTabs,
     },
     {
+        TrN("Open Tabs Overview"),
+        CmdTabOverview,
+    },
+    {
         TrN("Page &Display"),
         menuDefPageDisplay,
     },
@@ -1584,6 +1588,10 @@ MenuDef menuDefContextTab[] = {
         menuDefContextTabDuplicate,
     },
     {
+        TrN("Rename Tab..."),
+        CmdRenameTab,
+    },
+    {
         TrN("Change Tab Color..."),
         CmdSetTabColor,
     },
@@ -1625,6 +1633,7 @@ MenuDef menuDefContextTab[] = {
         CmdStripGroupRemoveTab,
     },
     {StrL(kMenuSeparator), 0},
+    {TrN("Open Tabs Overview"), CmdTabOverview},
     {TrN("Vertical Tabs"), CmdToggleVerticalTabs},
     {
         StrL(kMenuSeparator),

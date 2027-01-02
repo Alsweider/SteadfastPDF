@@ -8,7 +8,7 @@
 // Run: bun tests/palette-prefix-keys.ts [--no-build]
 
 import { ControlCommand, withControlledSumatra, type ControlClient } from "./control.ts";
-import { cmdId, EXE, runStandalone, USE_NG } from "./util.ts";
+import { cmdId, EXE, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import {
   findCanvas,
   findPalette,
@@ -67,6 +67,14 @@ export async function testit(): Promise<void> {
           `'${k.key}' did not open the palette with queryLen ${k.queryLen}, thumb ${k.thumb}`,
           (p) => p.open && p.queryLen === k.queryLen && (p.thumb === 1) === k.thumb,
         );
+        if (k.key === "@") {
+          postMessage(findPalette(frame).edit || getFocusedHwnd(frame), WM_CHAR, "@".charCodeAt(0), 0);
+          await waitFor(
+            client,
+            "'@@' did not show the open tab",
+            (p) => p.open && p.queryLen === 2 && p.thumb === 1 && p.rendered === 1,
+          );
+        }
         await closePalette(client, frame);
       }
 
@@ -87,7 +95,7 @@ export async function testit(): Promise<void> {
       }
       console.log("palette-prefix-keys: OK");
     },
-    ["-window-pos", "1000x700@40x40", PDF],
+    ["-appdata", writeAppdata("palette-prefix-keys", "OfflineMode = true\nCheckForUpdates = false\nRestoreSession = false\n"), "-window-pos", "1000x700@40x40", PDF],
   );
 }
 

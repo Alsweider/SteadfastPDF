@@ -495,6 +495,7 @@ static ToolbarButtonInfo gOptionalToolbarButtons[] = {
     {gIconChapterNext, CmdGoToNextChapter, TrN("Next Chapter")},
     {gIconTabPrev, CmdPrevTab, TrN("Previous Tab")},
     {gIconTabList, CmdNavigateTabs, TrN("Navigate Tabs")},
+    {gIconTabOverview, CmdTabOverview, TrN("Open Tabs Overview")},
     {gIconTabNext, CmdNextTab, TrN("Next Tab")},
     {gIconSidebar, CmdToggleSidebar, TrN("Toggle Sidebar")},
     {gIconAIChat, CmdToggleAIChat, TrN("AI Chat")},
@@ -923,6 +924,7 @@ bool IsCmdAvailable(MainWindow* win, int cmdId, AppCommandCtx* ctx) {
     switch (cmdId) {
         case CmdNextTab:
         case CmdPrevTab:
+        case CmdTabOverview:
             // Keep the buttons in place when only one tab is open.
             return SettingsUseTabs();
         case CmdZoomFitWidthAndContinuous:
@@ -961,6 +963,8 @@ bool IsCmdEnabled(MainWindow* win, int cmdId, AppCommandCtx* ctx) {
         case CmdNextTab:
         case CmdPrevTab:
             return SettingsUseTabs() && win->TabCount() > 1;
+        case CmdTabOverview:
+            return SettingsUseTabs() && HasOpenedDocuments(win);
         case CmdNextTabSmart:
         case CmdPrevTabSmart:
             return SettingsUseTabs();

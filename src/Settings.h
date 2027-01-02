@@ -428,6 +428,8 @@ struct FileState {
 struct TabState {
     // path of the document
     Str filePath;
+    // custom name for this tab, set with Rename Tab
+    Str tabName;
     // layout of pages in this tab
     Str displayMode;
     // number of the last read page, or `bm:<bookmark>` for documents with
@@ -1390,8 +1392,11 @@ struct Settings {
     // if true, Esc key closes SumatraPDF. In presentation or fullscreen
     // mode, Esc leaves that mode first
     bool escToExit;
-    // if true, show the full path to the document in the title bar
+    // show the full file path in tabs and the window title
     bool fullPathInTitle;
+    // prefer the document title from metadata in tabs and window titles,
+    // falling back to the file name or path
+    bool useDocumentTitle;
     // if true, restoring a session delays loading each document, and any
     // access to its file, until its tab is selected
     bool lazyLoading;

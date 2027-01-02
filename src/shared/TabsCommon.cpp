@@ -32,12 +32,142 @@
 #include "Translations.h"
 #include "AppTools.h"
 #include "Tabs.h"
+#include "SumatraDialogs.h"
 #include "TabsCommon.h"
 #include "StripGroups.h"
+#include "FilterUtil.h"
+#include "ImageReader.h"
 #if defined(SUMATRA_NG)
 #include "gui/AppShell.h"
 #include "gui/TabsUI.h"
 #endif
+
+struct RenameTabData {
+    WindowTab* tab;
+    u64 lifetimeId;
+};
+
+static void ApplyTabName(RenameTabData* data, Str name) {
+    AutoDelete cleanup(data);
+    WindowTab* tab = data->tab;
+    if (!name.s || !IsWindowTabValid(tab) || tab->lifetimeId != data->lifetimeId || len(tab->filePath) == 0) {
+        return;
+    }
+    TempStr normalized = str::NormalizeWSTemp(name);
+    if (str::Eq(normalized, tab->tabName) || (len(tab->tabName) == 0 && str::Eq(name, tab->GetTabTitle()))) {
+        return;
+    }
+    str::ReplaceWithCopy(&tab->tabName, normalized);
+    RefreshTabTitles(tab->win, tab);
+    ScheduleSaveSettings();
+}
+
+void RenameTab(WindowTab* tab) {
+    if (!tab || len(tab->filePath) == 0) {
+        return;
+    }
+    auto* data = new RenameTabData{tab, tab->lifetimeId};
+    ShowDocumentTextDialog(tab->win, Tr("Rename Tab"), Tr("Tab name (leave blank to reset)"), tab->GetTabTitle(),
+                           MkFunc1(ApplyTabName, data));
+}
+
+TabOverview::TabOverview(MainWindow* win, Str filter) {
+    str::TrimPrefix(filter, Str(kPalettePrefixTabOverview));
+    StrVec words;
+    SplitFilterToWords(filter, words);
+    int number = 0;
+    for (WindowTab* tab : win->Tabs()) {
+        if (tab->IsAboutTab() || tab->IsFavoritesTab()) {
+            continue;
+        }
+        number++;
+        Str title = tab->GetTabTitle();
+        bool exactNumber = len(words) == 1 && str::Eq(words[0], fmt("%d", number));
+        if (len(words) && !exactNumber && !FilterMatches(title, words)) {
+            continue;
+        }
+        TabPreview item;
+        item.tabId = tab->lifetimeId;
+        item.number = number;
+        item.title = str::Dup(title);
+        Str tip = len(tab->filePath) > 0 ? PathForDisplayTemp(tab->filePath) : title;
+        if (auto* dm = tab->AsFixed()) {
+            item.engine = dm->GetEngine();
+            item.engine->AddRef();
+            item.page = dm->CurrentPageNo();
+            item.rotation = dm->GetRotation();
+            tip = fmt("%s  %s", tip, fmt(Tr("Page %d of %d").s, item.page, dm->PageCount()));
+        } else if (tab->filePath && CanAccessDisk()) {
+            // A restored tab can still be unloaded. Don't open it just for a preview.
+            item.cachedPath = str::Dup(GetThumbnailPathTemp(tab->filePath));
+        }
+        item.tooltip = str::Dup(tip);
+        VecAppend(items, item);
+        if (exactNumber || (len(words) == 0 && tab == win->CurrentTab())) {
+            selected = len(items);
+        }
+    }
+}
+
+TabOverview::~TabOverview() {
+    for (auto& item : items) {
+        if (item.engine) {
+            item.engine->Release();
+        }
+        str::Free(item.title);
+        str::Free(item.tooltip);
+        str::Free(item.cachedPath);
+    }
+}
+
+Pixmap* TabPreview::Render(int dx, int dy) const {
+    if (!engine) {
+        if (len(cachedPath) == 0 || !CanAccessDisk() || path::IsOnNetworkDrive(cachedPath) ||
+            path::IsCloudPlaceholder(cachedPath)) {
+            return nullptr;
+        }
+        // Cached thumbnails are small PNGs. Bound the allocation even if a
+        // corrupt or replaced cache entry reports an implausible size.
+        i64 size = file::GetSize(cachedPath);
+        if (size <= 0 || size > 16 * 1024 * 1024) {
+            return nullptr;
+        }
+        AutoFree<u8> data(AllocArray<u8>((int)size + 1));
+        if (!data || file::ReadN(cachedPath, data, (size_t)size) != size) {
+            return nullptr;
+        }
+        Str png((char*)data.Get(), (int)size);
+        Size dims = PngSizeFromData(png);
+        if (dims.IsEmpty() || dims.dx > 4096 || dims.dy > 4096) {
+            return nullptr;
+        }
+        return PixmapFromData(png);
+    }
+    if (page < 1 || page > engine->PageCount()) {
+        return nullptr;
+    }
+    RectF box = engine->Transform(engine->PageMediabox(page), page, 1.f, rotation);
+    if (box.IsEmpty()) {
+        return nullptr;
+    }
+    float zoom = std::min((float)dx / box.dx, (float)dy / box.dy);
+    RenderPageArgs args(page, zoom, rotation, nullptr, RenderTarget::View);
+    return engine->RenderPage(args);
+}
+
+void TabOverview::Activate(MainWindow* win, int item) const {
+    if (item < 1 || item > len(items) || !IsMainWindowValidAndNotClosing(win)) {
+        return;
+    }
+    // The tab order can change while the palette is open. Paths can repeat.
+    u64 id = items[item - 1].tabId;
+    for (int i = 0; i < win->TabCount(); i++) {
+        if (win->GetTab(i)->lifetimeId == id) {
+            TabsSelect(win, i);
+            return;
+        }
+    }
+}
 
 bool UseVerticalTabs() {
     return gSettings && gSettings->verticalTabs && SettingsUseTabs();
