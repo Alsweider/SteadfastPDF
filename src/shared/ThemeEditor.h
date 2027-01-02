@@ -141,6 +141,9 @@ struct ThemeEditor : NonCopyable {
     int field = 0;
     bool dirty = false;
     bool preview = true;
+    bool previewThemePages = false;
+
+    bool CanPreviewThemePages() const { return editThemePages && globalChoice != DocumentColorChoice::Theme; }
     DocumentColorsFollowTheme follow = DocumentColorsFollowTheme::Off;
     Str palette;
     bool paletteChanged = false;
@@ -186,6 +189,7 @@ struct ThemeEditor : NonCopyable {
         dirty = paletteChanged = false;
         pageTextChanged = pageBackgroundChanged = false;
         preview = true;
+        previewThemePages = false;
         field = 0;
     }
 
@@ -507,7 +511,8 @@ struct ThemeEditor : NonCopyable {
             SetDialogDocumentColorsPreview(follow);
             SetThemePageColorsPreview(pageText, pageBackground, pageTextChanged, pageBackgroundChanged);
             SetDocumentColorChoicesPreview(globalChoiceChanged ? (int)globalChoice : -1,
-                                           preserveImagesChanged ? (int)preserveImages : -1, editThemePages);
+                                           preserveImagesChanged ? (int)preserveImages : -1,
+                                           CanPreviewThemePages() && previewThemePages);
         } else {
             ClearDialogDocumentColorsPreview();
             ClearThemePageColorsPreview();

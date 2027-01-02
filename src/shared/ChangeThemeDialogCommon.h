@@ -32,8 +32,10 @@ inline Str ThemeFollowHint(const ThemeEditor& editor) {
         if (!editor.Selected()) {
             return Tr("Select a theme to edit its page colors.");
         }
-        if (editor.globalChoice != DocumentColorChoice::Theme) {
-            return Tr("Document colors override this theme outside the preview.");
+        if (editor.CanPreviewThemePages()) {
+            return editor.globalChoice == DocumentColorChoice::Original
+                       ? Tr("Document colors: Always original colors")
+                       : Tr("Document colors: Always custom page colors");
         }
     }
     if (editor.PageChoice() == DocumentColorChoice::Custom) {
@@ -75,6 +77,7 @@ enum class ThemeAction {
     Automatic,
     Controls,
     Preview,
+    PreviewThemePages,
     Reset,
     PageText,
     PageBackground,
@@ -181,6 +184,9 @@ static void EditTheme(MainWindow* win, ThemeAction action) {
             break;
         case ThemeAction::Controls:
             e->ToggleControls();
+            break;
+        case ThemeAction::PreviewThemePages:
+            e->previewThemePages = !e->previewThemePages;
             break;
         case ThemeAction::Preview:
             e->preview = !e->preview;
