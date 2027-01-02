@@ -12,6 +12,8 @@ import { cmdId, EXE, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import {
   findCanvas,
   findPalette,
+  ngType,
+  waitForPalette,
   sendCommand,
   waitForFrame,
   paletteState,
@@ -68,7 +70,15 @@ export async function testit(): Promise<void> {
           (p) => p.open && p.queryLen === k.queryLen && (p.thumb === 1) === k.thumb,
         );
         if (k.key === "@") {
-          postMessage(findPalette(frame).edit || getFocusedHwnd(frame), WM_CHAR, "@".charCodeAt(0), 0);
+          const handles = await waitForPalette(client, frame);
+          if (!handles.edit) throw new Error("tab palette edit not ready");
+          if (USE_NG) {
+            // Wait for input focus, not just the first reported palette state.
+            await waitFor(client, "tab palette edit did not take focus", (p) => p.open && /editFocus=1/.test(p.raw));
+            await ngType(client, "@");
+          } else {
+            postMessage(handles.edit, WM_CHAR, "@".charCodeAt(0), 0);
+          }
           await waitFor(
             client,
             "'@@' did not show the open tab",

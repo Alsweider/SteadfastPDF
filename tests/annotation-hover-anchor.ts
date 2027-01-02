@@ -4,7 +4,7 @@ import { ControlCommand as C } from "./control.ts";
 import { assemblePdf, cmdId, pollUntil, runStandalone, tmpPath, USE_NG, writeAppdata } from "./util.ts";
 import { IS_WIN } from "./host.ts";
 import { findCanvas, killAndWait, launchControlled, sendCommandSync } from "./win-automation.ts";
-import { clientToScreen, getClientRect, getCursorPos, packCoords, sendMessage, setCursorPos, WM_MOUSEMOVE } from "./winapi.ts";
+import { clientToScreen, getClientRect, getCursorPos, packCoords, sendMessage, setCursorPos, sleep, windowFromPoint, WM_MOUSEMOVE } from "./winapi.ts";
 
 export async function testit(): Promise<void> {
   if (!IS_WIN || USE_NG) return;
@@ -16,7 +16,7 @@ export async function testit(): Promise<void> {
     "<< /Type /Annot /Subtype /Highlight /P 3 0 R /Rect [60 390 552 410] /QuadPoints [60 410 552 410 60 390 552 390] /C [1 1 0] /T (Fixture) /M (D:20260101000000Z) >>",
   ]), "latin1");
   const dir = writeAppdata("annotation-hover-anchor", "UiLanguage = en\nOfflineMode = true\nCheckForUpdates = false\nRestoreSession = false\n");
-  const { proc, client, frame } = await launchControlled(["-appdata", dir, "-view", "single page", "-zoom", "fit page", pdf]);
+  const { proc, client, frame } = await launchControlled(["-appdata", dir, "-window-pos", "1000x700@40x40", "-view", "single page", "-zoom", "fit page", pdf]);
   const cursor = getCursorPos();
   try {
     await client.waitForRenderIdle();
@@ -30,9 +30,13 @@ export async function testit(): Promise<void> {
     const origin = clientToScreen(canvas, 0, 0);
     const bounds = getClientRect(canvas);
     const y = qy! + Math.floor(qh! / 2);
-    const away = { x: qx!, y: qy! - 30 };
+    // Keep the real pointer well clear of both the highlight and the card,
+    // inside the canvas, and allow the resulting native mouse move to settle.
+    const away = { x: 10, y: 10 };
     const physical = clientToScreen(canvas, away.x, away.y);
-    setCursorPos(physical.x, physical.y);
+    if (!setCursorPos(physical.x, physical.y)) throw new Error("Unable to position physical cursor");
+    await sleep(250);
+    if (windowFromPoint(physical.x, physical.y) !== canvas) throw new Error("Physical pointer is not over canvas");
     // TestMarkupAnnots reports AnnotationHoverOverlayStateTemp; the separate
     // TestAnnotEditorLayout command reports selected-annotation controls only.
     const state = async () => {
@@ -52,6 +56,8 @@ export async function testit(): Promise<void> {
       // Do not move the physical cursor to this point.
       sendMessage(canvas, WM_MOUSEMOVE, 0, packCoords(x, y));
       const shown = await pollUntil(state, (s) => !!overlay(s), { error: (s) => "Annotation card not shown: " + s });
+      const actual = getCursorPos();
+      if (actual.x !== physical.x || actual.y !== physical.y) throw new Error("Physical cursor moved during event test");
       const m = overlay(shown)!;
       const left = +m[1]!, width = +m[3]!;
       const want = origin.x + Math.max(0, Math.min(x - Math.floor(width / 2), bounds.right - width));
