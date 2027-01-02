@@ -373,6 +373,8 @@ jobs:
           tar -xJf out/SteadfastPDF-NG-Linux-x64.tar.xz -C "$tmp"
           exe="$(find "$tmp" -type f -path '*/usr/bin/steadfastpdf' -print -quit)"
           test -n "$exe"
+          xvfb-run -a python3 tests/portable-linux.py out/linux/dbg/test_util \
+            out/SteadfastPDF-NG-Linux-x64.tar.xz "${{ steps.version.outputs.value }}"
           xvfb-run -a python3 cmd/smoke-launch.py "$exe" docs/test/attach.pdf
           xvfb-run -a python3 cmd/verify-posix-offline-mode.py "$exe" docs/test/attach.pdf
           xvfb-run -a bun cmd/verify-posix-print-alignment.ts "$exe"
