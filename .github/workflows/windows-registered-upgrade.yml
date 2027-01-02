@@ -6,6 +6,8 @@ on:
       - ".github/workflows/windows-registered-upgrade.yml"
       - "tests/windows-registered-upgrade.ps1"
       - "tests/windows-upgrade-diagnostics.ps1"
+      - "tests/windows-upgrade-ui.ps1"
+      - "tests/windows-portable-update.ps1"
       - "src/shared/InstallerUtil_win.cpp"
 
 permissions:
@@ -36,10 +38,10 @@ jobs:
         env:
           STEADFASTPDF_VERSION: "0.2.1"
         run: bun cmd/ng-build.ts -rel SumatraPDF
-      - name: Test upgrading an actual v0.2.0 installation
+      - name: Test registered and portable v0.2.0 upgrades
         shell: pwsh
         env:
           EDITION: ${{ matrix.edition }}
         run: |
           $path = if ($env:EDITION -eq "Classic") { "./out/rel64/SteadfastPDF.exe" } else { "./out/win/rel/SteadfastPDF.exe" }
-          ./tests/windows-upgrade-diagnostics.ps1 -Edition $env:EDITION -Candidate $path -Baseline "0.2.0" -CandidateVersion "0.2.1"
+          ./tests/windows-upgrade-diagnostics.ps1 -Edition $env:EDITION -Candidate $path -Baseline "0.2.0" -CandidateVersion "0.2.1" -TestPortable
