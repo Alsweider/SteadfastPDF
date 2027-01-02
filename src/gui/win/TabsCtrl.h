@@ -20,6 +20,7 @@ struct TabInfo {
     Str tooltip;
     Str pageText;
     bool isPinned = false;
+    bool multiSelected = false;
     bool canClose = true; // TODO: same as !isPinned?
     bool isDirty = false;
     // document failed to load: the title paints in red
@@ -74,6 +75,8 @@ struct TabsCtrl : VirtCtrl {
     struct SelectionChangingEvent {
         TabsCtrl* tabs = nullptr;
         int tabIdx = -1;
+        bool ctrl = false;
+        bool shift = false;
         // set to true to prevent changing tabs
         bool preventChanging = false;
     };
@@ -156,6 +159,8 @@ struct TabsCtrl : VirtCtrl {
     int frozenTabDx = 0;
 
     ClosedHandler onTabClosed;
+    Func0 onPlainTabClick;
+    bool plainTabPress = false;
     SelectionChangingHandler onSelectionChanging;
     SelectionChangedHandler onSelectionChanged;
     MigrationHandler onTabMigration;

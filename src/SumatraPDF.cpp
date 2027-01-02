@@ -13152,6 +13152,10 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             break;
 
         case CmdClose: {
+            if (win->CurrentTab() && win->CurrentTab()->multiSelected) {
+                CloseTabSelection(win->CurrentTab());
+                break;
+            }
             CloseCurrentTab(win, false /* quitIfLast */);
             break;
         }
