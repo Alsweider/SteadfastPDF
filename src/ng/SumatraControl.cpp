@@ -2075,6 +2075,16 @@ static void ExecuteControlRequest(ControlRequest* req) {
         }
 
         case ControlCmd::TestSetSetting: {
+            // Fixed, non-sensitive diagnostic fields for the settings regression
+            // probes. Never return arbitrary settings or stored credentials.
+            if (str::EqI(StringArg(req, 0), StrL("inspect-test-settings"))) {
+                AppendTestResult(req, gSettings ? 0 : 2,
+                                 gSettings ? fmt("OK RestoreSession=%d ToolbarShowReadAloud=%d ZoomIncrement=%g",
+                                                 gSettings->restoreSession, gSettings->toolbarShowReadAloud,
+                                                 gSettings->zoomIncrement)
+                                           : StrL("NOTREADY no-settings"));
+                break;
+            }
             bool ok = SetSettingsValueFromStr(StringArg(req, 0), StringArg(req, 1));
             AppendTestResult(req, ok ? 0 : 1, ok ? StrL("OK") : StrL("ERROR unknown setting"));
             break;

@@ -7,7 +7,7 @@
 // are how we check that a change actually landed. It needs a build that saves
 // settings: -for-testing skips the save, and applying re-reads the file.
 
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlClient, ControlCommand } from "./control.ts";
 import { cmdId, runStandalone, tmpPath, USE_NG } from "./util.ts";
@@ -129,7 +129,9 @@ export async function testit(): Promise<void> {
 
   // saveSettings: applying a value re-reads the settings file, so the app must
   // be allowed to write it first
-  const { proc, client, frame } = await launchControlled(["-appdata", appdata], { saveSettings: true });
+  const log = join(dir, "settings.log");
+  const { proc, client, frame } = await launchControlled(["-appdata", appdata, "-log-to-file", log], { saveSettings: true });
+  const inspect = async () => String((await client.request(ControlCommand.TestSetSetting, ["inspect-test-settings", ""]))[1]);
   try {
     // a non-bool setting is in the list at all, and Enter on it asks for a
     // value instead of closing
@@ -182,8 +184,15 @@ export async function testit(): Promise<void> {
       if (USE_NG && path === "ZoomIncrement") {
         // A second reload can reorder the non-default rows while the settings
         // picker is open. The selected setting must survive by name.
+        const before = await inspect();
+        console.log(`before reorder: ${before}; ${p.raw}`);
+        if (!before.includes("RestoreSession=0")) throw new Error("expected RestoreSession initially false: " + before);
         const res = await client.request(ControlCommand.TestSetSetting, ["RestoreSession", "true"]);
         if (res[0] !== 0) throw new Error(`command-palette-settings: reload failed: ${res[1]}`);
+        const after = await inspect();
+        const saved = readFileSync(join(appdata, "SumatraPDF-settings.txt"), "utf8");
+        console.log(`after reload: ${after}; ${saved.match(/^RestoreSession\s*=.*$/m)?.[0] ?? "missing RestoreSession"}`);
+        if (!after.includes("RestoreSession=1")) throw new Error("RestoreSession was not retained across reload: " + after);
         // Reload and the next palette paint need not be observed in the same
         // control response. Require the exact selected setting and a different
         // row index, rather than accepting a pre-reload snapshot.
@@ -211,6 +220,15 @@ export async function testit(): Promise<void> {
       }
     }
     console.log("command-palette-settings: OK");
+  } catch (e) {
+    if (USE_NG) {
+      console.log("settings diagnostic:", await inspect().catch(String));
+      try {
+        console.log(readFileSync(log, "utf8").split("\n").filter(l =>
+          /SaveSettings|ReloadSettings|Settings save deferred|Settings backup|settings could not be saved/i.test(l)).slice(-30).join("\n"));
+      } catch {}
+    }
+    throw e;
   } finally {
     client.close();
     await killAndWait(proc);

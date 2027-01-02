@@ -949,6 +949,18 @@ TempStr CommandPaletteStateTemp(int* exitCodeOut) {
     int editFocus = wnd->editQuery && wnd->editQuery->focused ? 1 : 0;
     int helpShown = (!wnd->thumbnailMode && ShowsSettingHelp(wnd)) ? 1 : 0;
     out.Append(fmt("rowsBuilt=%d ", gPaletteRowsBuilt));
+    // Report only setting names, never values, to diagnose a changed-row
+    // ordering assertion in the settings-palette regression.
+    if (qLen == 1 && wnd->editQuery && str::Eq(FromGpui(gp::InputValue(wnd->editQuery)), StrL("="))) {
+        out.Append(StrL("changedRows="));
+        for (int i = 0; i < std::min(n, 12); i++) {
+            const ItemDataCP* row = wnd->items.AtData(i);
+            if (!IsSettingRow(row) || !SettingDiffersFromDefault(row)) break;
+            if (i) out.Append(StrL(","));
+            out.Append(wnd->items[i]);
+        }
+        out.Append(StrL(" "));
+    }
     out.Append(fmt("settingHelp=%d editFocus=%d selValue=%s selText=%s\n", helpShown, editFocus, selValue, selText));
     return finish(0);
 }
