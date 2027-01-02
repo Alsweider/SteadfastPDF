@@ -193,6 +193,9 @@ struct ShellView {
 
     static gp::El* Render(ShellView* self, gp::Ctx* cx);
     static void OnCmd(ShellView* self, gp::Ctx* cx, const gp::ActionEvent* ev);
+    bool resizingColumn = false;
+    static void OnTabColumnResize(ShellView*, gp::Ctx*, const gp::DragMoveEvent*);
+    static void OnTabColumnResized(ShellView*, gp::Ctx*, const gp::MouseUpEvent*);
     static void OnSidebarResize(ShellView* self, gp::Ctx* cx, const gp::DragMoveEvent* ev);
     static void OnSidebarResized(ShellView* self, gp::Ctx* cx, const gp::MouseUpEvent*);
     static void OnSystemMenu(ShellView* self, gp::Ctx* cx, const gp::ClickEvent*);
@@ -425,7 +428,7 @@ int AppShellFrameBorder(MainWindow* win) {
 
 static int CaptionDy(MainWindow* win, bool twoRow, bool tabsVisible) {
     int dy = CaptionWinBtnDy(win, twoRow);
-    if (twoRow && tabsVisible) {
+    if (twoRow && tabsVisible && !UseVerticalTabs()) {
         dy += TabBarDy();
     }
     return dy;
@@ -446,7 +449,7 @@ bool AppShellCaptionRects(MainWindow* win, Rect* menuOut, Rect* tabsOut, int* dy
     }
     bool twoRow = win->isMenuBarVisible && !gp::AppHasMenuBar();
     int winBtn = CaptionWinBtnDy(win, twoRow);
-    bool hasTabs = TabsAreVisible(win);
+    bool hasTabs = TabsAreVisible(win) && !UseVerticalTabs();
     int border = AppShellFrameBorder(win);
     int dx = win->frameRc.dx - 2 * border;
     *dyOut = border + CaptionDy(win, twoRow, TabsAreVisible(win));
@@ -618,7 +621,7 @@ static void BuildCaption(ShellView* self, gp::Ctx* cx, gp::El* root, bool twoRow
                     gp::Div(cx->a)->FlexRow()->ItemsCenter()->H((float)(TabBarDy() + 2))->Shrink0()->Child(menuBtn));
             }
             auto* drag = gp::Div(cx->a)->Flex1()->MinW(0)->H((float)winBtn)->Click(gp::ClickWinCaption);
-            if (!SettingsUseTabs() && gSettings->showCaption) {
+            if ((!SettingsUseTabs() || UseVerticalTabs()) && gSettings->showCaption) {
                 WindowTab* tab = win->CurrentTab();
                 Str title = tab && len(tab->frameTitle) ? tab->frameTitle : StrL("SteadfastPDF");
                 drag->FlexRow()->ItemsCenter()->PadX(6)->Child(gp::TextEl(cx->a, GpuiDup(cx->a, title))
@@ -2583,6 +2586,15 @@ constexpr int kPageInfoBarDy = 22;
 
 static gp::El* BuildPageInfoBar(MainWindow* win, gp::Ctx* cx);
 
+static int TabColumnDx(MainWindow* win, int frameDx, bool visible) {
+    if (!visible || !UseVerticalTabs()) return 0;
+    int room = frameDx - 2 * AppShellFrameBorder(win) - kSplitterDx - kMinDocCanvasDx;
+    if ((win->uiState.tocVisible || win->uiState.favVisible) && !AppShellSidebarFloats(win))
+        room -= win->sidebarDx + kSplitterDx;
+    int maxDx = std::min(frameDx / 2, std::max(kVerticalTabsMinDx, room));
+    return std::min(VerticalTabsWidth(), maxDx) + kSplitterDx;
+}
+
 // the sidebar, the splitter and the canvas; orig's RelayoutFrame puts the same
 // three side by side with a SplitterCtrl between them
 static gp::El* BuildBody(ShellView* self, gp::Ctx* cx, bool overlayUp) {
@@ -2614,11 +2626,31 @@ static gp::El* BuildBody(ShellView* self, gp::Ctx* cx, bool overlayUp) {
     // orig docks the folder picker's window beside the frame; here it is the
     // frame's last column
     gp::El* navFiles = NavFilesUIBuild(win, cx);
-    if (!sidebar && !aiChat && !navFiles) {
+    int columnDx = TabColumnDx(win, win->frameRc.dx, TabsAreVisible(win));
+    if (!sidebar && !aiChat && !navFiles && !columnDx) {
         return canvas;
     }
     const gp::Theme& th = gp::ThemeNow(cx->app);
     gp::El* row = gp::Div(cx->a)->FlexRow()->Flex1()->W(gp::kFill)->MinH(0);
+    auto addColumn = [&] {
+        auto* box = gp::Div(cx->a)->FlexRow()->W((float)columnDx)->H(gp::kFill)->Shrink0();
+        int width = columnDx - kSplitterDx;
+        auto* tabs = TabsUIBuild(win, cx, TabBarDy() + 4, width);
+        box->Child(gp::Div(cx->a)->W((float)width)->H(gp::kFill)->Shrink0()->Child(tabs));
+        box->Child(gp::Div(cx->a)
+                       ->W((float)kSplitterDx)
+                       ->H(gp::kFill)
+                       ->Shrink0()
+                       ->Bg(th.border)
+                       ->Cursor(gp::CursorKind::ColResize)
+                       ->PathClick(GStrL("tab-column-splitter"))
+                       ->OnDrag(GStrL("sumatra-tab-column"))
+                       ->OnDragMove(gp::ListenTo(ShellViewOf(win), &ShellView::OnTabColumnResize))
+                       ->OnMouseUp(gp::ListenTo(ShellViewOf(win), &ShellView::OnTabColumnResized))
+                       ->OnMouseUpOut(gp::ListenTo(ShellViewOf(win), &ShellView::OnTabColumnResized)));
+        row->Child(box);
+    };
+    if (columnDx) addColumn();
     gp::El* sidebarBox = nullptr;
     gp::El* splitter = nullptr;
     if (sidebar && !floats) {
@@ -3068,6 +3100,23 @@ void ShellView::OnCmd(ShellView* self, gp::Ctx* cx, const gp::ActionEvent* ev) {
     gp::Notify(cx);
 }
 
+void ShellView::OnTabColumnResize(ShellView* self, gp::Ctx* cx, const gp::DragMoveEvent* ev) {
+    auto* win = self->win;
+    if (!IsMainWindowValidAndNotClosing(win)) return;
+    self->resizingColumn = true;
+    int x = (int)ev->event.x;
+    gSettings->verticalTabsWidth =
+        limitValue(std::min(x - AppShellFrameBorder(win), win->frameRc.dx / 2), kVerticalTabsMinDx, kVerticalTabsMaxDx);
+    gp::Notify(cx);
+}
+
+void ShellView::OnTabColumnResized(ShellView* self, gp::Ctx*, const gp::MouseUpEvent*) {
+    if (!self->resizingColumn) return;
+    self->resizingColumn = false;
+    for (auto* win : gWindows) AppShellInvalidate(win);
+    ScheduleSaveSettings();
+}
+
 // orig's OnSidebarSplitterMove: the sidebar ends where the cursor is, never
 // narrower than kSidebarMinDx and never leaving less than kMinDocCanvasDx for
 // the document
@@ -3081,12 +3130,14 @@ void ShellView::OnSidebarResize(ShellView* self, gp::Ctx* cx, const gp::DragMove
     gOverlayScrollbarSuppressThick = true;
     int border = AppShellFrameBorder(win);
     int sidebarDx = (gSettings->sidebarOnRight ? win->frameRc.dx - (int)ev->event.x : (int)ev->event.x) - border;
+    int columnDx = TabColumnDx(win, win->frameRc.dx, TabsAreVisible(win));
+    if (!gSettings->sidebarOnRight) sidebarDx -= columnDx;
     // note: without the min/max(..., curDx), the sidebar will be
     //       stuck at its width if it accidentally got too wide or too narrow
     int curDx = win->sidebarDx;
     int minDx = std::min(kSidebarMinDx, curDx);
     // allow wider than half window (long Favorites names)
-    int maxDx = std::max(win->frameRc.dx - kMinDocCanvasDx, curDx);
+    int maxDx = std::max(win->frameRc.dx - columnDx - kMinDocCanvasDx, curDx);
     // orig's splitter refuses the move and shows IDC_NO
     bool refused = sidebarDx < minDx || sidebarDx > maxDx;
     if (refused != self->splitterRefused) {
@@ -4173,7 +4224,7 @@ static Rect CanvasRcForFrame(MainWindow* win, int frameDx, int frameDy, bool men
     if (ShowCaption(win)) {
         chromeDy = gSettings->showCaption ? CaptionDy(win, menuBarShown, tabsVisible) : 0;
     } else {
-        chromeDy = (menuBarShown ? MenuBarDy() : 0) + (tabsVisible ? TabBarDy() : 0);
+        chromeDy = (menuBarShown ? MenuBarDy() : 0) + (tabsVisible && !UseVerticalTabs() ? TabBarDy() : 0);
     }
     int toolbarDy = ToolbarDy(win);
     int border = AppShellFrameBorder(win);
@@ -4193,9 +4244,10 @@ static Rect CanvasRcForFrame(MainWindow* win, int frameDx, int frameDy, bool men
     }
     int aiChatDx = AIChatPanelDx(win);
     int navFilesDx = NavFilesPanelDx(win);
-    int bodyDx = frameDx - 2 * border;
+    int columnDx = TabColumnDx(win, frameDx, tabsVisible);
+    int bodyDx = frameDx - 2 * border - columnDx;
     bool sidebarOnRight = gSettings && gSettings->sidebarOnRight;
-    int canvasX = border + (sidebarOnRight ? 0 : sidebarDx);
+    int canvasX = border + columnDx + (sidebarOnRight ? 0 : sidebarDx);
     return Rect{canvasX, border + chromeDy, bodyDx - sidebarDx - aiChatDx - navFilesDx, bodyDy};
 }
 

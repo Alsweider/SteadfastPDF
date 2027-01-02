@@ -1293,6 +1293,8 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, preventSleepInFullscreen), SettingType::Bool, true},
     {offsetof(Settings, tabWidth), SettingType::Int, 300},
     {offsetof(Settings, tabsEqualWidth), SettingType::Bool, true},
+    {offsetof(Settings, verticalTabs), SettingType::Bool, false},
+    {offsetof(Settings, verticalTabsWidth), SettingType::Int, 220},
     {offsetof(Settings, theme), SettingType::String, (intptr_t)"Light"},
     {offsetof(Settings, helpTheme), SettingType::String, (intptr_t)"app", false, false, gEnumSettingsHelpTheme,
      nullptr},
@@ -1437,7 +1439,7 @@ const StructInfo gSettingsInfo = {
     "\0HighlightLinkDestination\0FlashFindMatch\0CitationHoverDelay\0OfficeUseExternalConverter\0OcrEngine\0OcrLanguage"
     "\0ReadAloudVoiceId\0ReadAloudSpeed\0ReadAloudUseEpubNarration\0ReadAloudSentenceColor\0ReadAloudWordColor\0Reading"
     "AutoScrollSpeed\0ReadingAutoScrollMinutes\0ReadingBar\0FastScrollOverScrollbar\0PreventSleepInFullscreen\0TabWidth"
-    "\0TabsEqualWidth\0Theme\0HelpTheme\0LastLightTheme\0LastDarkTheme\0DocumentColorsFollowTheme\0DocumentColorSource"
+    "\0TabsEqualWidth\0VerticalTabs\0VerticalTabsWidth\0Theme\0HelpTheme\0LastLightTheme\0LastDarkTheme\0DocumentColorsFollowTheme\0DocumentColorSource"
     "\0DocumentImageColors\0TocDy\0SidebarMiddleDy\0ToolbarCustomLayout\0ToolbarShowReadAloud\0ToolbarSize\0TreeFontNam"
     "e\0TreeFontSize\0UIFontSize\0DisableAntiAlias\0EngineeringDrawingEnhance\0ShowLineWeights\0DisableAutoLinks\0UseSy"
     "sColors\0UseTabs\0ShowCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimple\0ZoomLevels\0ZoomI"
@@ -1600,7 +1602,7 @@ const StructInfo gSettingsInfo = {
     "else\0if true, mouse wheel scrolling is faster when mouse is over a scrollbar\0if true, prevents the screen from "
     "turning off when in fullscreen or presentation mode\0maximum width of a single tab, in pixels at 100% display "
     "scaling (at least 60)\0if true, all tabs are equally wide. If false, a tab is as wide as its file name needs, up "
-    "to TabWidth\0valid themes: Light, Dark, Light Warm, Dark from 3.5, Charcoal, Solarized Light, Solarized Dark, "
+    "to TabWidth\0show tabs in a scrollable column beside the document\0width of the vertical tab column in pixels at 100% display scaling (120 to 600)\0valid themes: Light, Dark, Light Warm, Dark from 3.5, Charcoal, Solarized Light, Solarized Dark, "
     "Dracula, Nebula, Greeny, Choco, Purpy, One Dark, Monokai, Nord, GitHub Dark, Catppuccin Mocha, Tokyo Night, "
     "Gruvbox, Night Owl, Ayu, Palenight, System\0color theme of the in-app manual (F1): app (follow the app's theme), "
     "light or dark. The switch in the manual's top-right corner changes it\0the light theme the light/dark toggle and "
@@ -1685,7 +1687,7 @@ const StructInfo gSettingsInfo = {
     "Set from File / Link SumatraPDF Web. Do not share the settings file.\0an empty value means the public SumatraPDF "
     "Web site. The dialog does not edit it.\0\0Settings below are not recognized by the current version",
     false};
-static_assert(dimof(gSettingsFields) == 229);
+static_assert(dimof(gSettingsFields) == 231);
 static const char* gEnumTheme_1_PageColors[] = {"", "original", "interface", "custom", nullptr};
 static const FieldInfo gTheme_1_Fields[] = {
     {offsetof(Theme, name), SettingType::String, (intptr_t)""},

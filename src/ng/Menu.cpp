@@ -52,6 +52,7 @@
 #include "gui/DocCanvas.h"
 #include "gui/Sidebar.h"
 #include "gui/AppShell.h"
+#include "Tabs.h"
 #include "Menu.h"
 #include "MenuCommon.h"
 #include "MenuDefs.h"
@@ -841,6 +842,10 @@ static void SetMenuChecks(MenuModel* menu, MainWindow* win) {
         }
         if (it.cmdId == CmdToggleAutomaticallyScroll) {
             it.checked = ReadingAutoScrollIsOn(win);
+            continue;
+        }
+        if (it.cmdId == CmdToggleVerticalTabs) {
+            it.checked = UseVerticalTabs();
             continue;
         }
         if (it.cmdId == CmdToggleReadingBar) {

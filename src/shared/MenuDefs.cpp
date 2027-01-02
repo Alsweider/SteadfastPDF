@@ -422,6 +422,10 @@ MenuDef menuDefView[] = {
         0,
     },
     {
+        TrN("Vertical Tabs"),
+        CmdToggleVerticalTabs,
+    },
+    {
         TrN("Page &Display"),
         menuDefPageDisplay,
     },
@@ -1620,6 +1624,8 @@ MenuDef menuDefContextTab[] = {
         TrN("Remove Tab from Group"),
         CmdStripGroupRemoveTab,
     },
+    {StrL(kMenuSeparator), 0},
+    {TrN("Vertical Tabs"), CmdToggleVerticalTabs},
     {
         StrL(kMenuSeparator),
         0,

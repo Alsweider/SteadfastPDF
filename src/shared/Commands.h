@@ -460,8 +460,9 @@ enum {
     CmdManageOptionalFonts = 654,
     CmdShowInstallerLog = 655,
     CmdRecoverAnnotations = 656,
+    CmdToggleVerticalTabs = 657,
 
-    CmdLast = 656,
+    CmdLast = 657,
     CmdFirstCustom = CmdLast + 100,
 
     // aliases, at the end to not mess ordering

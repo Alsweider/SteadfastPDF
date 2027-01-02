@@ -18,9 +18,9 @@ import {
   WM_MOUSEMOVE,
 } from "./winapi.ts";
 
-async function check() {
+async function check(vertical: boolean) {
   setProcessDpiAware();
-  const dir = writeAppdata("tab-selection", "UseTabs = true\nOfflineMode = true\nCheckForUpdates = false");
+  const dir = writeAppdata(vertical ? "tab-selection-vertical" : "tab-selection", `UseTabs = true\nVerticalTabs = ${vertical}\nOfflineMode = true\nCheckForUpdates = false`);
   const docs = ["a", "b", "c", "d", "e", "f"].map((n) => join(dir, n + ".pdf"));
   for (const doc of docs.slice(0, 4)) writeFileSync(doc, makePdf(2, 601, 0, 0), "latin1");
   for (const doc of docs.slice(4)) copyFileSync(join(ROOT, "ext", "a-zlib", "zlib.3.pdf"), doc);
@@ -52,7 +52,7 @@ async function check() {
     assert.equal(setCursorPos(start.x, start.y), true, "could not position the drag cursor");
     await Bun.sleep(100);
     postMessage(from.hwnd, WM_LBUTTONDOWN, MK_LBUTTON, packCoords(from.x, from.y));
-    postMessage(from.hwnd, WM_MOUSEMOVE, MK_LBUTTON, packCoords(from.x - 20, from.y));
+    postMessage(from.hwnd, WM_MOUSEMOVE, MK_LBUTTON, packCoords(from.x - (vertical ? 0 : 20), from.y - (vertical ? 20 : 0)));
     postMessage(from.hwnd, WM_MOUSEMOVE, MK_LBUTTON, packCoords(to.x, to.y));
     postMessage(from.hwnd, WM_LBUTTONUP, 0, packCoords(to.x, to.y));
     await waitFor(client, "win0: b.pdf d.pdf a.pdf c.pdf e.pdf f.pdf", "drag nonadjacent tabs");
@@ -86,7 +86,7 @@ async function check() {
     for (let i = 0; i < originals.length; i++) {
       assert.ok(readFileSync(docs[i + 4]!).equals(originals[i]!), "moving the selected tabs changed the original PDF");
     }
-    console.log("PASS: nonadjacent reorder, range close and two unsaved annotations migrated without changing the originals");
+    console.log(`PASS: ${vertical ? "vertical" : "horizontal"} tabs: nonadjacent reorder, range close and two unsaved annotations migrated without changing the originals`);
   } finally {
     client.close();
     await killAndWait(proc);
@@ -94,7 +94,8 @@ async function check() {
 }
 
 export async function testit(): Promise<void> {
-  await check();
+  await check(false);
+  await check(true);
 }
 
 if (import.meta.main) await runStandalone(testit);
