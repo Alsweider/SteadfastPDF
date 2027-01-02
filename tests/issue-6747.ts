@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { ControlCommand, type LayoutInfo } from "./control.ts";
 import { makePdf, pollUntil, runStandalone, USE_NG, writeAppdata } from "./util.ts";
 import { killAndWait, launchControlled } from "./win-automation.ts";
-import { captureWindowPixels, setCursorPos } from "./winapi.ts";
+import { raiseProcessWindows, setCursorPos, setProcessDpiAware } from "./winapi.ts";
+import { captureTabs } from "./tab-pixels.ts";
 
 const active = 0xffe6b0;
 const inactive = 0x332a40;
@@ -22,37 +23,42 @@ function checkPixels(
   vertical: boolean,
   { custom, indicator, rtl }: Theme,
 ): string {
-  const shot = captureWindowPixels(frame);
-  if (!shot) return "no window pixels";
-  const { w, data } = shot;
-  const scale = USE_NG ? w / layout.items.frame.rect.dx : 1;
-  const tabs = layout.items.tabs.rect;
-  const dx = Number(/^dx=(\d+)/.exec(widths)?.[1]);
-  const dy = vertical ? Number(/dy=(\d+)/.exec(widths)?.[1]) : tabs.dy;
-  if (!dx || !dy) return "missing tab dimensions";
-  // PrintWindow mirrors the native RTL client. NG reports screen order.
-  // This fork's NG strip uses the existing left-to-right layout in every language.
-  const fromRight = false;
-  const rgb = (x: number, y: number) => {
-    const col = tabs.x + (fromRight ? tabs.dx - 1 - x : x);
-    const i = (Math.floor((tabs.y + y + 0.5) * scale) * w + Math.floor((col + 0.5) * scale)) * 4;
-    return (data[i + 2]! << 16) | (data[i + 1]! << 8) | data[i]!;
-  };
-  // Sample past the + button, including after switching away from the last tab.
-  if (!vertical && rgb(3.5 * dx, 0) !== (custom ? strip : control)) return "wrong strip color";
-  if (vertical && tabs.dy > 5 * dy && rgb(Math.floor(dx / 2), 4.5 * dy) !== (custom ? strip : control)) {
-    return "wrong vertical strip color";
+  // PrintWindow / GDI may mirror native RTL captures. In RTL only, check
+  // both documented capture coordinate orders; all colour and shape checks
+  // must pass in one order for the same three actual tabs.
+  const orders = rtl && !USE_NG ? [false, true] : [false];
+  const errors: string[] = [];
+  for (const mirrored of orders) {
+    const cap = captureTabs(frame, layout, widths, vertical, !!rtl, mirrored);
+    if (!cap || cap.boxes.length !== 3) { errors.push("missing three tab rectangles: " + widths); continue; }
+    const result = checkCapture(cap, selected, vertical, {custom,indicator,rtl});
+    if (result === "ok") return result;
+    errors.push(result + " " + JSON.stringify(cap.boxes) + " strip=" + JSON.stringify(cap.strip));
   }
+  return errors.join(" | ");
+}
+
+function checkCapture(cap: NonNullable<ReturnType<typeof captureTabs>>, selected: number, vertical: boolean, {custom,indicator}: Theme): string {
+  const {boxes,rgb,reversed}=cap;
+  const last=boxes[2]!;
+  const wantBar=custom ? strip : control;
+  const x = vertical ? last.x+Math.floor(last.dx/2)
+                     : reversed ? last.x-Math.max(last.dy+2, Math.floor(last.dx/2))
+                                : last.x+last.dx+Math.max(last.dy+2, Math.floor(last.dx/2));
+  const y = vertical ? last.y+last.dy*2.5 : last.y;
+  const color=rgb(x,y);
+  if (color!==wantBar) return `wrong ${vertical?"vertical ":""}strip color at ${x},${y}: ${color.toString(16)} != ${wantBar.toString(16)}`;
   let hasInactive = false;
   for (let i = 0; i < 3; i++) {
-    const pixel = (x: number, y: number) => rgb(x + (vertical ? 0 : i * dx), y + (vertical ? i * dy : 0));
+    const {x,y,dx,dy}=boxes[i]!;
+    const pixel = (px: number, py: number) => rgb(x+(reversed?dx-1-px:px),y+py);
     const bg = pixel(0, 0);
-    if ((bg === active) !== (i === selected)) return `wrong background on tab ${i}`;
+    if (bg !== (i === selected ? active : inactive)) return `wrong background on tab ${i}: ${bg.toString(16)}`;
     if (bg === inactive) hasInactive = true;
     const midX = Math.floor(dx / 2);
     const midY = Math.floor(dy / 2);
     const mark = vertical ? pixel(0, midY) : pixel(midX, 0);
-    if ((mark !== bg) !== (!!indicator && i === selected)) return `wrong indicator on tab ${i}`;
+    if ((mark !== bg) !== (!!indicator && i === selected)) return `wrong indicator on tab ${i}: bg=${bg.toString(16)}, mark=${mark.toString(16)}`;
     if (i !== selected) continue;
     if (indicator && (mark === 0 || (custom && mark >> 16 >= ((mark >> 8) & 255)))) {
       return "expected a muted line tinted by the title color";
@@ -86,6 +92,7 @@ function checkPixels(
 
 async function checkTheme(theme: Theme) {
   const { custom, indicator, rtl } = theme;
+  setProcessDpiAware();
   const dir = writeAppdata(
     "issue-6747-" + custom,
     `UiLanguage = ${rtl ? "he" : "en"}
@@ -122,6 +129,8 @@ Themes [
   setCursorPos(0, 0);
   const { proc, client, frame } = await launchControlled(["-appdata", dir, "-window-pos", "1200x650@40x40", ...files]);
   try {
+    raiseProcessWindows(proc.pid!);
+    setCursorPos(0,0);
     await client.waitForRenderIdle();
     for (const vertical of [false, true]) {
       if (vertical) {
@@ -139,6 +148,7 @@ Themes [
           (s) => s === "ok",
           { error: (s) => `issue-6747 (indicator=${indicator} vertical=${vertical} rtl=${rtl} tab=${selected}): ${s}` },
         );
+        console.log(`PASS: tab theme ${JSON.stringify(theme)}, vertical=${vertical}, selected=${selected}`);
       }
     }
   } finally {
