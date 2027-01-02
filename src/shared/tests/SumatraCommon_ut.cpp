@@ -885,6 +885,13 @@ void ParseCommandLineTest() {
 
     {
         Flags i;
+        ParseFlags(GetPermArena(), L"SteadfastPDF.exe -upgrade-portable-copy \"C:\\My books\\Reader.exe\" -upgrade-installed-from-reader sha256:abcd", i);
+        utassert(str::Eq(i.portableUpdateTarget, StrL("C:\\My books\\Reader.exe")));
+        utassert(str::Eq(i.upgradeInstalledFromReader, StrL("sha256:abcd")));
+        utassert(!i.upgradeInstalled && !i.install && !i.installFromPortable && len(i.fileNames) == 0);
+    }
+    {
+        Flags i;
         ParseFlags(GetPermArena(), L"SteadfastPDF.exe -upgrade-installed -install-dir \"C:\\Program Files\\SteadfastPDF\"", i);
         utassert(i.upgradeInstalled && !i.install && !i.installFromPortable && !i.silent);
         utassert(str::Eq(i.installDir, StrL("C:\\Program Files\\SteadfastPDF")));

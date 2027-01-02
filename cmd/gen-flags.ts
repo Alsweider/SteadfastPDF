@@ -102,6 +102,7 @@ const args = [
     "CrashFiles", "crash-files",
     "UpgradeInstalled", "upgrade-installed",
     "UpgradeInstalledFromReader", "upgrade-installed-from-reader",
+    "UpgradePortableCopy", "upgrade-portable-copy",
 ];
 
 function generateCode(): string {

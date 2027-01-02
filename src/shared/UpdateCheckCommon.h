@@ -98,6 +98,10 @@ void UpdateErrorSet(Str msg);
 // ng: UpdateSelf_linux.cpp
 LinuxPkgKind LinuxSelfPackageKind(TempStr* keyOut);
 bool LinuxCanInstallUpdate(LinuxPkgKind kind);
+bool LinuxCanUpdateTar();
+Str LinuxStageTar(Str data, Str tag);
+bool LinuxArmTarUpdate(Str stage);
+void LinuxFinishTarUpdate();
 TempStr LinuxUpdateDownloadPathTemp(LinuxPkgKind kind, Str url);
 bool LinuxReplaceAppImage(Str newPath);
 int LinuxRunPackageInstall(LinuxPkgKind kind, Str pkgPath);
@@ -132,6 +136,7 @@ struct UpdateInfo {
     Str dlURL;
     Str dlSha256; // expected SHA-256 digest of dlURL, when supplied
     Str installerPath;
+    bool portableCopy = false; // never change the selected target after the offer
     Str installerSha256; // SHA-256 of the extracted Windows updater executable
     Str builtOn; // optional "yyyy-mm-dd" from the update-check file
     // optional, where the browser gets this build when we can't install it (ng)
@@ -166,6 +171,6 @@ struct Archive;
 struct HttpProgress;
 bool VerifyUpdateBytesSha256(Str data, Str expectedDigest);
 Str ExtractWindowsUpdateExe(Archive& ar, bool classic);
-bool DownloadWindowsInstalledUpdate(UpdateInfo* updateInfo, const Func1<HttpProgress*>& cb);
-bool StartWindowsInstalledUpdate(UpdateInfo* updateInfo);
+bool DownloadWindowsReaderUpdate(UpdateInfo* updateInfo, const Func1<HttpProgress*>& cb);
+bool StartWindowsReaderUpdate(UpdateInfo* updateInfo);
 #endif

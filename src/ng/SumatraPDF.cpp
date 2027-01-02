@@ -4833,6 +4833,7 @@ void CloseWindow(MainWindow* win, bool quitIfLast) {
 enum class ExitAction : u8 {
     Quit,
     InstallPortable,
+    UpdateReader,
     RestoreSettings,
 };
 
@@ -4841,6 +4842,14 @@ struct PendingExit {
     int tabIdx = 0;
     ExitAction action = ExitAction::Quit;
     FILETIME expectedRecovery{};
+    UpdateInfo* update = nullptr;
+
+    ~PendingExit() {
+        if (update) {
+            file::Delete(update->installerPath);
+            delete update;
+        }
+    }
 };
 
 static void FinishExit(PendingExit* p, bool allowUnsavedSettings = false);
@@ -4886,6 +4895,27 @@ static void FinishExit(PendingExit* p, bool allowUnsavedSettings) {
         return;
     }
 #endif
+    if (p->action == ExitAction::UpdateReader) {
+        bool ok = false;
+        if (p->update && HasPermission(Perm::InternetAccess) && CanAccessDisk() && HasPermission(Perm::SavePreferences)) {
+#if OS_WIN
+            ok = StartWindowsReaderUpdate(p->update);
+#elif OS_LINUX
+            ok = LinuxArmTarUpdate(p->update->installerPath);
+#elif OS_DARWIN
+            ok = MacInstallUpdateZip(p->update->installerPath);
+#endif
+        }
+        if (!ok) {
+            ResetSavePrompts(p->tabs);
+            gExitPending = false;
+            if (len(gWindows) > 0) MessageBoxWarning(gWindows[0], Tr("The update could not be started."));
+            return;
+        }
+        // The helper now owns the staged file.
+        delete p->update;
+        p->update = nullptr;
+    }
     if (p->action == ExitAction::RestoreSettings) {
         SettingsRecoveryResult result = ResolveSettingsRecovery(true, p->expectedRecovery);
         if (result != SettingsRecoveryResult::Ok && result != SettingsRecoveryResult::Unverified) {
@@ -4937,20 +4967,21 @@ static void ContinueExit(PendingExit* p) {
     FinishExit(p);
 }
 
-static void StartAppExit(ExitAction action, FILETIME expectedRecovery = {}) {
+static bool StartAppExit(ExitAction action, FILETIME expectedRecovery = {}, UpdateInfo* update = nullptr) {
     if (gExitPending) {
-        return;
+        return false;
     }
     // a window's close prompt is open: Exit would skip that tab (it is marked
     // as asked) and drop its unsaved annotations unanswered
     for (MainWindow* win : gWindows) {
         if (win->isClosePending) {
-            return;
+            return false;
         }
     }
     gExitPending = true;
     auto* p = new PendingExit();
     p->action = action;
+    p->update = update;
     p->expectedRecovery = expectedRecovery;
     for (MainWindow* win : gWindows) {
         for (WindowTab* tab : win->Tabs()) {
@@ -4958,7 +4989,23 @@ static void StartAppExit(ExitAction action, FILETIME expectedRecovery = {}) {
         }
     }
     ContinueExit(p);
+    return true;
 }
+
+#if OS_WIN || OS_LINUX || OS_DARWIN
+bool RequestReaderUpdateExit(UpdateInfo* info) {
+    auto* update = new UpdateInfo();
+    update->installerPath = str::Dup(info->installerPath);
+    update->installerSha256 = str::Dup(info->installerSha256);
+    update->latestVer = str::Dup(info->latestVer);
+    update->portableCopy = info->portableCopy;
+    if (StartAppExit(ExitAction::UpdateReader, {}, update)) {
+        return true;
+    }
+    delete update;
+    return false;
+}
+#endif
 
 void OnMenuExit() {
     StartAppExit(ExitAction::Quit);
@@ -9036,6 +9083,11 @@ int GpuiMain(int argc, char** argv) {
                ExternalLaunchBlocked(FromGpui(urlOrPath));
     });
 #if OS_WIN
+    if (len(gFlags->portableUpdateTarget) > 0) {
+        int result = RunPortableCopyUpdate(gFlags->portableUpdateTarget, gFlags->upgradeInstalledFromReader);
+        uitask::Destroy();
+        return result;
+    }
     if (gFlags->upgradeInstalled) {
         int result = RunPortableUpgrade(gFlags->installDir, gFlags->upgradeInstalledFromReader);
         uitask::Destroy();
@@ -9389,6 +9441,9 @@ int GpuiMain(int argc, char** argv) {
     }
 #endif
     DestroyPerfLog();
+#if OS_LINUX
+    LinuxFinishTarUpdate();
+#endif
     return res;
 }
 

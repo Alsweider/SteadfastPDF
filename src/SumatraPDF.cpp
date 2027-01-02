@@ -17916,6 +17916,9 @@ int APIENTRY WinMain(_In_ HINSTANCE /*hInstance*/, _In_opt_ HINSTANCE /*hPrevIns
     // allowed to send the report at all
     InitializeOfflineModeFromPrefs();
     InitializePolicies(flags.restrictedUse);
+    if (len(flags.portableUpdateTarget) > 0) {
+        return RunPortableCopyUpdate(flags.portableUpdateTarget, flags.upgradeInstalledFromReader);
+    }
     if (flags.upgradeInstalled) {
         return RunPortableUpgrade(flags.installDir, flags.upgradeInstalledFromReader);
     }
