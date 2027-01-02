@@ -84,6 +84,7 @@
 #include "SessionStateCommon.h"
 #endif
 #include "AppSettings.h"
+#include "ToolbarCommon.h"
 #include "MouseMode.h"
 void ReloadSettingsUpdateWindows();
 #if defined(SUMATRA_NG)
@@ -1979,6 +1980,14 @@ bool LoadSettings() {
             }
         }
         settingsMigrated |= MigrateToolbarSettings(prefsData);
+        if (len(gSettings->toolbarShowReadAloud)) {
+            Str legacy = gSettings->toolbarShowReadAloud;
+            bool show = str::EqI(legacy, StrL("true")) || str::Eq(legacy, StrL("1"));
+            MigrateReadAloudToolbar(show);
+            str::Free(gSettings->toolbarShowReadAloud);
+            gSettings->toolbarShowReadAloud = {};
+            settingsMigrated = true;
+        }
         settingsMigrated |= MigrateLegacyFileTime(&gSettings->timeOfLastUpdateCheck);
         // An in-memory reload after a deferred save must not pretend that
         // those bytes were written to disk. Otherwise the eventual retry

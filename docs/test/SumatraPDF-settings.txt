@@ -2,6 +2,7 @@
 
 DefaultDisplayMode = automatic
 DefaultZoom = fit page
+DefaultFacingStepOne = false
 DisableJavaScript = false
 AllowExternalImages = false
 EnableTeXEnhancements = false
@@ -85,6 +86,8 @@ IgnoreDestinationZoom = false
 HighlightLinkDestination = false
 FlashFindMatch = 1
 CitationHoverDelay = -1
+CitationHoverMaxWidth = 0
+CitationHoverMaxHeight = 0
 OfficeUseExternalConverter = false
 OcrEngine = auto
 OcrLanguage = eng
@@ -113,7 +116,6 @@ HelpTheme = app
 DocumentColorsFollowTheme = off
 TocDy = 0
 SidebarMiddleDy = 0
-ToolbarShowReadAloud = false
 ToolbarSize = 18
 TreeFontName = automatic
 TreeFontSize = 0

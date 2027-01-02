@@ -21,7 +21,7 @@ To add a button for frequent use, open the command palette and choose **Read Alo
 
 For text-to-speech (TTS), choose an installed voice from **Voice** in the Read Aloud menu. Try a slower speed for unfamiliar words. The reader marks the current sentence and word as it speaks.
 
-In [Advanced settings](Settings.md), search for `ReadAloud`. An empty `ReadAloudVoiceId` selects the system default. `ReadAloudSpeed` is a multiplier from 0.5 to 3.5, with 1 for normal speed. `ToolbarShowReadAloud` controls the toolbar button.
+In [Advanced settings](Settings.md), search for `ReadAloud`. An empty `ReadAloudVoiceId` selects the system default. `ReadAloudSpeed` is a multiplier from 0.5 to 3.5, with 1 for normal speed. To add the Read Aloud button, open **Customize toolbar** and move **Read Aloud** from the available buttons into the toolbar. Remove it there to hide it again. Existing toolbar selections are migrated automatically.
 
 ## Recorded EPUB narration
 

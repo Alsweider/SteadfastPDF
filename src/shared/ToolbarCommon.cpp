@@ -471,7 +471,6 @@ static ToolbarButtonInfo gToolbarButtons[] = {
     {gIconNavigateForward, CmdNavigateForward, TrN("Forward")},
     {nullptr, 0, {}}, // separator
     {gIconOcr, CmdToggleAutoOcr, TrN("Auto OCR")},
-    {gIconSpeak, CmdToggleReadAloud, TrN("Read Aloud")},
     {nullptr, 0, {}}, // separator
     {gIconLayoutContinuous, CmdZoomFitWidthAndContinuous, TrN("Fit Width and Show Pages Continuously")},
     {gIconLayoutSinglePage, CmdZoomFitPageAndSinglePage, TrN("Fit a Single Page")},
@@ -491,6 +490,7 @@ constexpr int kButtonsCount = dimof(gToolbarButtons);
 
 // built-in buttons that are only on the toolbar when ToolbarCustomLayout lists them
 static ToolbarButtonInfo gOptionalToolbarButtons[] = {
+    {gIconSpeak, CmdToggleReadAloud, TrN("Read Aloud")},
     {gIconChapterPrev, CmdGoToPrevChapter, TrN("Previous Chapter")},
     {gIconChapterNext, CmdGoToNextChapter, TrN("Next Chapter")},
     {gIconTabPrev, CmdPrevTab, TrN("Previous Tab")},
@@ -510,6 +510,12 @@ ToolbarButtonInfo gLayoutButtons[kMaxLayoutButtons];
 static Str gLayoutParsedFrom;
 
 bool gLayoutParsed = false;
+
+static void SplitToolbarLayout(StrVec* names, Str setting) {
+    TempStr normalized = str::ReplaceTemp(setting, StrL(","), StrL(" "));
+    normalized = str::ReplaceTemp(normalized, StrL(";"), StrL(" "));
+    Split(names, normalized, StrL(" "), true);
+}
 
 // Work out which built-in buttons the toolbar has, and in which order. Empty
 // ToolbarCustomLayout (the default) means the standard layout; otherwise the
@@ -542,11 +548,8 @@ void PopulateToolbarLayout() {
         return;
     }
 
-    // commas and semicolons are a natural way to write a list, so accept them
-    TempStr normalized = str::ReplaceTemp(setting, StrL(","), StrL(" "));
-    normalized = str::ReplaceTemp(normalized, StrL(";"), StrL(" "));
     StrVec names;
-    Split(&names, normalized, StrL(" "), true);
+    SplitToolbarLayout(&names, setting);
     for (Str name : names) {
         Str tok = name;
         str::TrimWSInPlace(tok, str::TrimOpt::Both);
@@ -794,6 +797,61 @@ TempStr CustomizeToolbarLayoutTemp(CustomizeToolbarModel* m) {
     return ToStrTemp(out);
 }
 
+bool ReadAloudToolbarButtonSelected() {
+    PopulateToolbarLayout();
+    for (int i = 0; i < gLayoutButtonsCount; i++) {
+        if (gLayoutButtons[i].cmdId == CmdToggleReadAloud) return true;
+    }
+    return false;
+}
+
+// Modify only the Read Aloud entry: retain all other entries, including
+// explicitly configured but currently unavailable AI buttons and unknown names.
+static void SelectReadAloudToolbarButton(bool show) {
+    Str& layout = gSettings->toolbarCustomLayout;
+    if (str::IsEmptyOrWhiteSpace(layout)) {
+        if (!show) return;
+        CustomizeToolbarModel m;
+        DefaultToolbarItems(m.toolbar);
+        m.toolbarSel = VecFind(m.toolbar, (int)CmdToggleAutoOcr);
+        CustomizeToolbarInsert(&m, CmdToggleReadAloud);
+        str::ReplaceWithCopy(&layout, CustomizeToolbarLayoutTemp(&m));
+        return;
+    }
+    StrVec names;
+    SplitToolbarLayout(&names, layout);
+    bool found = false;
+    for (int i = len(names) - 1; i >= 0; i--) {
+        Str name = names[i];
+        str::TrimWSInPlace(name, str::TrimOpt::Both);
+        if (GetCommandIdByName(name) == CmdToggleReadAloud) {
+            found = true;
+            if (!show) names.RemoveAt(i);
+        }
+    }
+    if (show == found) return;
+    if (show) {
+        if (len(names) >= kMaxLayoutButtons) return;
+        names.Append(StrL("CmdToggleReadAloud"));
+    }
+    str::ReplaceWithCopy(&layout, names.IsEmpty() ? StrL("|") : JoinTemp(&names, StrL(" ")));
+}
+
+// Legacy profiles required both the custom layout and a separate switch.
+// A true switch must not add back an explicitly omitted button.
+void MigrateReadAloudToolbar(bool show) {
+    if (!show || str::IsEmptyOrWhiteSpace(gSettings->toolbarCustomLayout)) {
+        SelectReadAloudToolbarButton(show);
+    }
+}
+
+// Keep the existing command and its boolean argument for custom shortcuts.
+void SetReadAloudToolbarButtonSelected(bool show) {
+    SelectReadAloudToolbarButton(show);
+    ScheduleSaveSettings();
+    RebuildToolbarsForLayout();
+}
+
 void CustomizeToolbarApply(CustomizeToolbarModel* m) {
     TempStr layout = CustomizeToolbarLayoutTemp(m);
     logf("CustomizeToolbarApply: '%s'\n", layout);
@@ -944,8 +1002,7 @@ bool IsCmdAvailable(MainWindow* win, int cmdId, AppCommandCtx* ctx) {
         case CmdFindToggleWildcards:
             return win->AsFixed() && NeedsFindUI(win);
         case CmdToggleReadAloud:
-            // opt-in: the button and its drop-down only show if asked for
-            return TtsIsAvailable() && gSettings->toolbarShowReadAloud;
+            return TtsIsAvailable();
         case PageInfoId:
             return true;
     }

@@ -842,12 +842,16 @@ static gp::El* AdvSettingRow(gp::Ctx* cx, int i, float valDx, Color colBg, Color
                        ->Bg(ToGpui(swatch))
                        ->Border(1, ToGpui(ThemeEdgeColor())));
     }
-    Color valCol = SettingDiffersFromDefault(item) ? colText : colMuted;
-    val->Child(gp::TextEl(cx->a, GpuiDup(cx->a, FormatSettingValueTemp(item)))
-                   ->Font(kAdvTextFontPx)
-                   ->Fg(ToGpui(valCol))
-                   ->Truncate()
-                   ->MinW(0));
+    bool customized = SettingDiffersFromDefault(item);
+    auto* value = gp::TextEl(cx->a, GpuiDup(cx->a, FormatSettingValueTemp(item)))
+                      ->Font(kAdvTextFontPx)
+                      ->Fg(ToGpui(customized ? colText : colMuted))
+                      ->Truncate()
+                      ->MinW(0);
+    if (customized) {
+        value->Bold();
+    }
+    val->Child(value);
     row->Child(val);
     return row;
 }

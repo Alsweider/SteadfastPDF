@@ -122,6 +122,7 @@
 #include "StripGroups.h"
 #include "HexView.h"
 #include "Toolbar.h"
+#include "ToolbarCommon.h"
 #include "SvgIcons.h"
 #include "FindBar.h"
 #include "FindWindow.h"
@@ -2167,6 +2168,7 @@ static void ReplaceDocumentInCurrentTab(LoadArgs* args, DocController* ctrl, Fil
             // WindowMargin / PageSpacing follow the window's dpi, not the
             // (physical-size) CustomScreenDPI used for zoom
             dm->SetUiDpi(win->frameDpi > 0 ? win->frameDpi : DpiGetForHwnd(win->hwndFrame));
+            dm->SetFacingStepOne(fs ? fs->facingStepOne : gSettings->defaultFacingStepOne);
             if (fs) {
                 dm->SetUniformPageWidth(fs->uniformPageWidth);
                 dm->SetTrimEmptyMargins(fs->trimEmptyMargins);
@@ -2174,7 +2176,6 @@ static void ReplaceDocumentInCurrentTab(LoadArgs* args, DocController* ctrl, Fil
                 dm->SetAutoScrollSpeed(fs->readingAutoScrollSpeed);
                 dm->SetReadColumns(fs->readColumns);
                 dm->SetFreePan(fs->freePan);
-                dm->SetFacingStepOne(fs->facingStepOne);
                 dm->SetMirror(fs->mirror);
                 dm->SetPageAdjust(fs->brightness, fs->contrast);
                 EngineMupdfSetLayerStates(dm->GetEngine(), fs->layerStates);
@@ -11878,15 +11879,11 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             break;
 
         case CmdToggleToolbarShowReadAloud: {
-            bool show = !gSettings->toolbarShowReadAloud;
+            bool show = !ReadAloudToolbarButtonSelected();
             if (GetCommandArg(cmd, kCmdArgState)) {
                 show = GetCommandBoolArg(cmd, kCmdArgState, true);
             }
-            gSettings->toolbarShowReadAloud = show;
-            for (MainWindow* w : gWindows) {
-                ToolbarUpdateStateForWindow(w, true);
-            }
-            ScheduleSaveSettings();
+            SetReadAloudToolbarButtonSelected(show);
             break;
         }
 

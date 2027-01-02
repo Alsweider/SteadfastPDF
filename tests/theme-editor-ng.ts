@@ -170,9 +170,9 @@ export async function testit(): Promise<void> {
 
     // An ordinary settings write must not accidentally persist the draft.
     await invoke(client, "CmdToggleToolbarShowReadAloud true");
-    await pollUntil(read, (s) => value(s, "ToolbarShowReadAloud") === "true", {
+    await pollUntil(read, (s) => value(s, "ToolbarCustomLayout").split(/\s+/).includes("CmdToggleReadAloud"), {
       timeoutMs: saveTimeoutMs,
-      error: (s) => `${name}: unrelated settings save did not complete; ToolbarShowReadAloud=${value(s, "ToolbarShowReadAloud")}`,
+      error: (s) => `${name}: unrelated settings save did not complete; ToolbarCustomLayout=${value(s, "ToolbarCustomLayout")}`,
     });
     let text = read();
     assertTheme(text, "Light", "Light (2)", false);
@@ -224,9 +224,9 @@ export async function testit(): Promise<void> {
     await pickPageColor(client, "Custom page background: #ffffff", "#f0dfb8");
     await waitText(client, "label='Custom page background: #f0dfb8'");
     await invoke(client, "CmdToggleToolbarShowReadAloud false");
-    await pollUntil(read, (s) => value(s, "ToolbarShowReadAloud") === "false", {
+    await pollUntil(read, (s) => !value(s, "ToolbarCustomLayout").split(/\s+/).includes("CmdToggleReadAloud"), {
       timeoutMs: saveTimeoutMs,
-      error: (s) => `${name}: ordinary save during paper preview did not complete; ToolbarShowReadAloud=${value(s, "ToolbarShowReadAloud")}`,
+      error: (s) => `${name}: ordinary save during paper preview did not complete; ToolbarCustomLayout=${value(s, "ToolbarCustomLayout")}`,
     });
     assertTheme(read(), "Light", "Light (2)", false);
     assertPageColors(read(), "#000000", "#ffffff");

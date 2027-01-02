@@ -2,11 +2,10 @@
 // Run: bun tests/read-aloud-epub-narration.ts [--no-build] [-exe <exe>]
 
 import { writeFileSync } from "node:fs";
-import { dlopen, FFIType } from "bun:ffi";
 import { ControlClient, ControlCommand, withControlledSumatra } from "./control.ts";
 import { IS_WIN } from "./host.ts";
 import { EXE, makeZip, runStandalone, SLOW_BUILD_FACTOR, tmpPath, writeAppdata } from "./util.ts";
-import { sleep } from "./winapi.ts";
+import { hasAudioOutput, sleep } from "./winapi.ts";
 
 function makeWave(): Buffer {
   const rate = 16000;
@@ -72,15 +71,6 @@ function makeNarratedEpub(): Buffer {
   ]);
 }
 
-function windowsPlaybackDeviceCount(): number {
-  const winmm = dlopen("winmm.dll", { waveOutGetNumDevs: { args: [], returns: FFIType.u32 } });
-  try {
-    return winmm.symbols.waveOutGetNumDevs();
-  } finally {
-    winmm.close();
-  }
-}
-
 async function checkEpubClips(client: ControlClient): Promise<void> {
   const [code, out] = await client.request(ControlCommand.TestReadAloudPlaybackBar, ["epub-clips"]);
   const want = "OK clips=2\nchapter=1 beginMs=2000 endMs=5000\nchapter=2 beginMs=8000 endMs=13000";
@@ -120,7 +110,7 @@ export async function testit(): Promise<void> {
   if (!IS_WIN) {
     return;
   }
-  const playbackDevices = windowsPlaybackDeviceCount();
+  const canPlay = hasAudioOutput();
   const epub = tmpPath("read-aloud-epub-narration.epub");
   writeFileSync(epub, makeNarratedEpub());
   const appdata = writeAppdata(
@@ -132,11 +122,14 @@ export async function testit(): Promise<void> {
     async (client) => {
       await client.waitForRenderIdle();
       await checkEpubClips(client);
-      if (playbackDevices === 0) {
-        console.log("SKIP recorded EPUB playback: Windows reports no audio output devices");
+      await invoke(client, "CmdReadAloudFromTopPage");
+      if (!canPlay) {
+        await waitForState(client, "speech fallback without an audio device", (state) =>
+          /narration=0/.test(state) && /map start=1:1 end=2:1/.test(state),
+        );
+        console.log("SKIP recorded EPUB playback timing: verified local clip metadata and speech fallback without an audio device");
         return;
       }
-      await invoke(client, "CmdReadAloudFromTopPage");
       await waitForState(client, "the first clip to start near two seconds", (state) =>
         /narration=2 clip=0 positionMs=[23]\d{3} chapter=1 rects=[1-9]/.test(state),
       );

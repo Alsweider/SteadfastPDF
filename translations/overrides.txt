@@ -40192,3 +40192,6 @@ pt:Correspondências:
 :PDFs:
 de:PDFs:
 pt:PDFs:
+:Step &One Page
+de:&Einzelseitenweise blättern
+pt:&Avançar uma página de cada vez

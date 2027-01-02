@@ -1556,6 +1556,14 @@ const globalPrefs: Field[] = [
     "default zoom. valid values: fit page, fit width, fit height, fit content or percent like 100%",
   ),
   field(
+    "DefaultFacingStepOne",
+    Bool,
+    false,
+    "if true, documents opened for the first time have Step One Page on: next / previous page moves by one " +
+      "page when two or more pages are shown side by side. Has no effect in single page and continuous layouts, " +
+      "so also set DefaultDisplayMode to e.g. facing. A remembered FileState still wins",
+  ).ver("3.7"),
+  field(
     "DisableJavaScript",
     Bool,
     false,
@@ -2181,6 +2189,18 @@ const globalPrefs: Field[] = [
       "default) disables the popup; set a positive value like 300 to enable it",
   ).ver("3.7"),
   field(
+    "CitationHoverMaxWidth",
+    Int,
+    0,
+    "Maximum width of citation previews in DPI-scaled pixels (64 to 8192), without exceeding automatic sizing. Use 0 for automatic sizing.",
+  ).ver("3.7"),
+  field(
+    "CitationHoverMaxHeight",
+    Int,
+    0,
+    "Maximum height of citation previews in DPI-scaled pixels (64 to 8192), without exceeding automatic sizing. Use 0 for automatic sizing.",
+  ).ver("3.7"),
+  field(
     "OfficeUseExternalConverter",
     Bool,
     false,
@@ -2371,13 +2391,9 @@ const globalPrefs: Field[] = [
       "| is a separator and PageInfo is the page number box. Empty (the default) means " +
       "the standard layout. Buttons you added yourself (see Shortcuts) still come last",
   ).ver("3.7"),
-  field(
-    "ToolbarShowReadAloud",
-    Bool,
-    false,
-    "if true, the toolbar has a Read Aloud button (with a drop-down for voice, speed and " +
-      "what to read). Read Aloud is still reachable from the Read Aloud menu when this is false",
-  ).ver("3.7"),
+  // Retain the old name as a migration-only string. An empty string is not serialized.
+  field("ToolbarShowReadAloud", Str, "", "legacy Read Aloud toolbar visibility; migrated into ToolbarCustomLayout")
+    .internal().omitFromDocs(),
   field(
     "ToolbarSize",
     Int,
@@ -2492,16 +2508,17 @@ const globalPrefs: Field[] = [
     "ZoomIncrement",
     Float,
     10,
-    "how much a single zoom in / zoom out step changes the zoom, as a percentage of the " +
-      "current zoom level. If 0 or negative, zooming steps through ZoomLevels instead",
+    "how much Zoom In and Zoom Out (Ctrl+=, Ctrl+-, toolbar buttons) change the zoom, as a " +
+      "percentage of the current zoom level. If 0 or negative, they step through ZoomLevels " +
+      "instead. For the mouse wheel, see ZoomWheelIncrement",
   ),
   field(
     "ZoomWheelIncrement",
     Float,
     0,
-    "percentage per Ctrl+wheel or right-button+wheel notch, e.g. 5 or 2.5. " +
-      "If 0 or negative, the wheel uses ZoomLevels when ZoomIncrement is 0 or negative, " +
-      "and 10% otherwise",
+    "how much one mouse wheel notch (with Ctrl or the right button held) changes the zoom, " +
+      "as a percentage of the current zoom level, e.g. 5 or 2.5. If 0 or negative, the wheel " +
+      "steps through ZoomLevels, or by 10% if ZoomIncrement is above 0",
   ).ver("3.7"),
   field(
     "FitWidthPercent",
@@ -2828,6 +2845,8 @@ const globalPrefsLayout = [
   "ScrollLineAmount",
   "SaveMemory",
   "CitationHoverDelay",
+  "CitationHoverMaxWidth",
+  "CitationHoverMaxHeight",
   "ReadAloudSpeed",
   "ReadAloudSentenceColor",
   "ReadAloudWordColor",
@@ -2937,7 +2956,6 @@ const globalPrefsLayout = [
   "FlashFindMatch",
   "FastScrollOverScrollbar",
   "PreventSleepInFullscreen",
-  "ToolbarShowReadAloud",
   "DisableAntiAlias",
   "DisableAutoLinks",
   "UseSysColors",

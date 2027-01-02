@@ -126164,6 +126164,9 @@ tw:GitHub 上的 SteadfastPDF
 uk:SteadfastPDF на GitHub
 uz:GitHub saytidagi SteadfastPDF
 vn:SteadfastPDF trên GitHub
+:Step &One Page
+de:&Einzelseitenweise blättern
+pt:&Avançar uma página de cada vez
 :Stop
 af:Stop
 am:Կանգնեցնել

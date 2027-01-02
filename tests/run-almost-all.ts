@@ -385,6 +385,10 @@ import { testit as readAloudCloseDuringSpeak } from "./read-aloud-close-during-s
 import { testit as readAloudRestyleStalePage } from "./read-aloud-restyle-stale-page.ts";
 import { testit as readAloudLazyChapters } from "./read-aloud-lazy-chapters.ts";
 import { testit as readAloudLazyVoices } from "./read-aloud-lazy-voices.ts";
+import { testit as homeFontSize } from "./home-font-size.ts";
+import { testit as citationHoverSize } from "./citation-hover-size.ts";
+import { testit as issue6797 } from "./issue-6797.ts";
+import { testit as discussion3023 } from "./discussion-3023.ts";
 import { testit as readAloudEpubNarration } from "./read-aloud-epub-narration.ts";
 import { testit as lazyTabStateAfterSave } from "./lazy-tab-state-after-save.ts";
 import { testit as sessionRestoreEmptyWindow } from "./session-restore-empty-window.ts";
@@ -983,6 +987,10 @@ export const tests: NamedTest[] = orderForReuse([
   ["annot-text-popup-reload", annotTextPopupReload],
   ["read-aloud-lazy-chapters", readAloudLazyChapters],
   ["read-aloud-epub-narration", readAloudEpubNarration],
+  ["issue-6797", issue6797],
+  ["discussion-3023", discussion3023],
+  ["citation-hover-size", citationHoverSize],
+  ["home-font-size", homeFontSize],
   ["selection-toolbar-move", selectionToolbarMove],
   ["issue-6070", issue6070],
   ["issue-6372", issue6372],

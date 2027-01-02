@@ -999,6 +999,12 @@ struct HtmlUI {
 
 // Preferences are persisted in SumatraPDF-settings.txt
 struct Settings {
+    // if true, documents opened for the first time have Step One Page on:
+    // next / previous page moves by one page when two or more pages are
+    // shown side by side. Has no effect in single page and continuous
+    // layouts, so also set DefaultDisplayMode to e.g. facing. A remembered
+    // FileState still wins
+    bool defaultFacingStepOne;
     // DDE server of an application to tell about text you select and pages
     // you click, with TextSelected and PageClicked DDE commands. Empty:
     // none
@@ -1048,6 +1054,9 @@ struct Settings {
     // page box or the Go To Page dialog. With ShowChaptersInEbooks
     // enabled, type the chapter number first.
     bool typePageNumber;
+    // legacy Read Aloud toolbar visibility; migrated into
+    // ToolbarCustomLayout
+    Str toolbarShowReadAloud;
     // if false, lines in documents are drawn one pixel wide, whatever
     // their width, like Acrobat's Line Weights turned off. Only on screen.
     // Toggle with CmdToggleLineWeights
@@ -1289,6 +1298,14 @@ struct Settings {
     // (citation entry, figure, footnote) appears. -1 (the default)
     // disables the popup; set a positive value like 300 to enable it
     int citationHoverDelay;
+    // Maximum width of citation previews in DPI-scaled pixels (64 to
+    // 8192), without exceeding automatic sizing. Use 0 for automatic
+    // sizing.
+    int citationHoverMaxWidth;
+    // Maximum height of citation previews in DPI-scaled pixels (64 to
+    // 8192), without exceeding automatic sizing. Use 0 for automatic
+    // sizing.
+    int citationHoverMaxHeight;
     // playback speed multiplier for Read Aloud (0.5 to 3.5), 1 is normal
     // speed; can also be changed from the Read Aloud playback bar
     float readAloudSpeed;
@@ -1345,13 +1362,15 @@ struct Settings {
     // default. Drop-down menus and dialogs keep their own size. Not scaled
     // by the display scaling
     int uIFontSize;
-    // how much a single zoom in / zoom out step changes the zoom, as a
-    // percentage of the current zoom level. If 0 or negative, zooming
-    // steps through ZoomLevels instead
+    // how much Zoom In and Zoom Out (Ctrl+=, Ctrl+-, toolbar buttons)
+    // change the zoom, as a percentage of the current zoom level. If 0 or
+    // negative, they step through ZoomLevels instead. For the mouse wheel,
+    // see ZoomWheelIncrement
     float zoomIncrement;
-    // percentage per Ctrl+wheel or right-button+wheel notch, e.g. 5 or
-    // 2.5. If 0 or negative, the wheel uses ZoomLevels when ZoomIncrement
-    // is 0 or negative, and 10% otherwise
+    // how much one mouse wheel notch (with Ctrl or the right button held)
+    // changes the zoom, as a percentage of the current zoom level, e.g. 5
+    // or 2.5. If 0 or negative, the wheel steps through ZoomLevels, or by
+    // 10% if ZoomIncrement is above 0
     float zoomWheelIncrement;
     // Fit Width (and Fit Visible) fit the pages to this percentage of the
     // window's width, centered: e.g. 40 to read in the middle of a wide
@@ -1662,10 +1681,6 @@ struct Settings {
     // if true, prevents the screen from turning off when in fullscreen or
     // presentation mode
     bool preventSleepInFullscreen;
-    // if true, the toolbar has a Read Aloud button (with a drop-down for
-    // voice, speed and what to read). Read Aloud is still reachable from
-    // the Read Aloud menu when this is false
-    bool toolbarShowReadAloud;
     // if true, render MuPDF-based documents (PDF, XPS, DjVu, EPUB etc.)
     // without anti-aliasing, giving sharper but jagged edges
     bool disableAntiAlias;

@@ -20,6 +20,7 @@ constexpr int PageInfoId = (int)CmdLast + 16;
 constexpr int WarningMsgId = (int)CmdLast + 17;
 
 struct ChangeColorsArgs;
+struct AppCommandCtx;
 struct DocController;
 struct ToolbarPageText {
     Str prefix;
@@ -102,6 +103,9 @@ void CustomizeToolbarReset(CustomizeToolbarModel* m);
 TempStr CustomizeToolbarLayoutTemp(CustomizeToolbarModel* m);
 // writes ToolbarCustomLayout, saves the settings, rebuilds the toolbars
 void CustomizeToolbarApply(CustomizeToolbarModel* m);
+bool ReadAloudToolbarButtonSelected();
+void SetReadAloudToolbarButtonSelected(bool show);
+void MigrateReadAloudToolbar(bool show);
 TempStr CustomizeToolbarStateTemp(CustomizeToolbarModel* m);
 // implemented by each app: every window's toolbar after ToolbarCustomLayout changed
 void RebuildToolbarsForLayout();

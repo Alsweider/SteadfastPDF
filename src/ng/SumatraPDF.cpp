@@ -111,6 +111,7 @@
 #include "FindBar.h"
 #include "FindWindow.h"
 #include "Toolbar.h"
+#include "ToolbarCommon.h"
 #include "ReadingBar.h"
 #include "ReadingAutoScroll.h"
 #include "ReadAloud.h"
@@ -2371,6 +2372,7 @@ static MainWindow* LoadDocumentFinish(MainWindow* win, Str fullPath, DocControll
         // ng: gpui lays out in 96-dpi dips and scales the frame itself, so the
         // document model works in dips too
         dm->SetUiDpi(96);
+        dm->SetFacingStepOne(fs ? fs->facingStepOne : gSettings->defaultFacingStepOne);
         if (fs) {
             dm->SetUniformPageWidth(fs->uniformPageWidth);
             dm->SetTrimEmptyMargins(fs->trimEmptyMargins);
@@ -2378,7 +2380,6 @@ static MainWindow* LoadDocumentFinish(MainWindow* win, Str fullPath, DocControll
             dm->SetAutoScrollSpeed(fs->readingAutoScrollSpeed);
             dm->SetReadColumns(fs->readColumns);
             dm->SetFreePan(fs->freePan);
-            dm->SetFacingStepOne(fs->facingStepOne);
             dm->SetMirror(fs->mirror);
             dm->SetPageAdjust(fs->brightness, fs->contrast);
             EngineMupdfSetLayerStates(dm->GetEngine(), fs->layerStates);
@@ -7059,15 +7060,11 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             break;
 
         case CmdToggleToolbarShowReadAloud: {
-            bool show = !gSettings->toolbarShowReadAloud;
+            bool show = !ReadAloudToolbarButtonSelected();
             if (GetCommandArg(cmd, kCmdArgState)) {
                 show = GetCommandBoolArg(cmd, kCmdArgState, true);
             }
-            gSettings->toolbarShowReadAloud = show;
-            for (MainWindow* w : gWindows) {
-                ToolbarUpdateStateForWindow(w, true);
-            }
-            ScheduleSaveSettings();
+            SetReadAloudToolbarButtonSelected(show);
             break;
         }
 

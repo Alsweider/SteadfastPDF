@@ -329,6 +329,20 @@ jobs:
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "type-page-number failed: $LASTEXITCODE" }
           bun tests/customize-toolbar.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "customize-toolbar failed: $LASTEXITCODE" }
+          bun tests/main-menu-parity.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "main-menu-parity failed: $LASTEXITCODE" }
+          bun tests/discussion-3023.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "discussion-3023 failed: $LASTEXITCODE" }
+          bun tests/citation-hover-size.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "citation-hover-size failed: $LASTEXITCODE" }
+          bun tests/home-font-size.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "home-font-size failed: $LASTEXITCODE" }
+          bun tests/issue-6797.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6797 failed: $LASTEXITCODE" }
+          bun tests/read-aloud-epub-narration.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "read-aloud-epub-narration failed: $LASTEXITCODE" }
+          bun tests/adv-settings-external-reload.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "adv-settings-external-reload failed: $LASTEXITCODE" }
           bun tests/tab-overview.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "tab-overview failed: $LASTEXITCODE" }
           bun tests/issue-6826.ts -ng --no-build
@@ -785,6 +799,18 @@ jobs:
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "type-page-number failed: $LASTEXITCODE" }
           bun tests/customize-toolbar.ts --no-build
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "customize-toolbar failed: $LASTEXITCODE" }
+          bun tests/main-menu-parity.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "main-menu-parity failed: $LASTEXITCODE" }
+          bun tests/discussion-3023.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "discussion-3023 failed: $LASTEXITCODE" }
+          bun tests/citation-hover-size.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "citation-hover-size failed: $LASTEXITCODE" }
+          bun tests/issue-6797.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "issue-6797 failed: $LASTEXITCODE" }
+          bun tests/read-aloud-epub-narration.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "read-aloud-epub-narration failed: $LASTEXITCODE" }
+          bun tests/adv-settings-external-reload.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "adv-settings-external-reload failed: $LASTEXITCODE" }
           bun tests/tab-overview.ts --no-build
           if ($LASTEXITCODE -ne 0) { $batchFailed = $true; Write-Host "tab-overview failed: $LASTEXITCODE" }
           bun tests/issue-6826.ts --no-build
