@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, dirname, extname, resolve } from "node:path";
+import { buildCommit } from "./helper/build-commit";
 import { steadfastVersion } from "./helper/steadfast-version";
 
 // user docs live in the sumatra-website repo, checked out next to this one
@@ -238,6 +239,8 @@ export function steadfastVersionDefines(): Record<string, string> | undefined {
     STEADFAST_VERSION_KEY: version.versionKey,
     STEADFAST_VERSION_RESOURCE: version.resourceVersion,
   };
+  const commit = buildCommit();
+  if (commit) defines.GIT_COMMIT_ID = commit;
   if (version.isPrerelease) {
     defines.STEADFAST_VERSION_PRERELEASE = "1";
   }

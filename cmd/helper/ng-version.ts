@@ -1,7 +1,7 @@
 // The version of an ng build is the day it was built: yy.mm.dd, plus .n for
 // the n-th further build of that day (26.10.03, 26.10.03.1, ...).
 // The build passes it to the compiler as defines; see src/ng/Version.h.
-import { join } from "node:path";
+import { buildCommit } from "./build-commit";
 import { steadfastVersion } from "./steadfast-version";
 
 export const maxRev = 9;
@@ -23,14 +23,6 @@ export type NgVersion = {
   versionKey?: string;
 };
 
-const root = join(import.meta.dir, "..", "..");
-
-function gitSha1(): string {
-  const r = Bun.spawnSync(["git", "rev-parse", "HEAD"], { cwd: root, stdout: "pipe", stderr: "pipe" });
-  const s = r.exitCode === 0 ? r.stdout.toString().trim() : "";
-  return /^[0-9a-f]{40}$/.test(s) ? s : "";
-}
-
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 const memo = new Map<number, NgVersion>();
@@ -47,7 +39,7 @@ export function ngVersion(rev = 0): NgVersion {
     res = {
       ver: release.version,
       rc: release.resourceVersion,
-      gitSha1: gitSha1(),
+      gitSha1: buildCommit(),
       versionKey: release.versionKey,
     };
     memo.set(rev, res);
@@ -57,7 +49,7 @@ export function ngVersion(rev = 0): NgVersion {
     const m = verRx.exec(fixed);
     if (!m) throw new Error(`${ngVerEnv}=${fixed}: not yy.mm.dd[.n]`);
     const [yy, mm, dd, r] = m.slice(1).map((s) => Number(s ?? 0)) as [number, number, number, number];
-    res = { ver: fixed, rc: `${yy},${mm},${dd},${r}`, gitSha1: gitSha1() };
+    res = { ver: fixed, rc: `${yy},${mm},${dd},${r}`, gitSha1: buildCommit() };
     memo.set(rev, res);
     return res;
   }
@@ -67,7 +59,7 @@ export function ngVersion(rev = 0): NgVersion {
   res = {
     ver: `${pad2(yy)}.${pad2(mm)}.${pad2(dd)}` + (rev > 0 ? `.${rev}` : ""),
     rc: `${yy},${mm},${dd},${rev}`,
-    gitSha1: gitSha1(),
+    gitSha1: buildCommit(),
   };
   memo.set(rev, res);
   return res;

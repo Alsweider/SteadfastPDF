@@ -1,0 +1,68 @@
+name: Build from a source archive
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/source-archive.yml"
+      - "cmd/build.ts"
+      - "cmd/ng-build.ts"
+      - "cmd/util.ts"
+      - "cmd/gen-docs.ts"
+      - "cmd/helper/build-commit*.ts"
+      - "cmd/helper/ng-version.ts"
+      - "cmd/helper/steadfast-version.ts"
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    name: Source archive without Git (${{ matrix.edition }})
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [Classic, NG]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Export tracked sources outside the checkout
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'source.tar'
+          $src = Join-Path $env:RUNNER_TEMP 'reader source'
+          New-Item -ItemType Directory -Path $src | Out-Null
+          git archive --format=tar --output=$archive HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          tar -xf $archive -C $src
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (Test-Path "$src/.git") { throw 'Unexpected repository metadata' }
+      - name: Generate the manual and build without Git or automatic package installs
+        shell: pwsh
+        env:
+          STEADFASTPDF_VERSION: "1.2.3"
+          EDITION: ${{ matrix.edition }}
+        run: |
+          Set-Location -LiteralPath (Join-Path $env:RUNNER_TEMP 'reader source')
+          $env:PATH = (($env:PATH -split ';' | Where-Object {
+            $_ -and !(Test-Path -LiteralPath (Join-Path $_ 'git.exe'))
+          }) -join ';')
+          bun --no-install -e 'if (Bun.which("git")) throw Error("Git still on PATH")'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          bun --no-install cmd/gen-docs.ts
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($name in 'manual.shell.html', 'manual.txt') {
+            if (!(Get-Item -LiteralPath ".work/handbook/$name").Length) { throw "Empty $name" }
+          }
+          if ($env:EDITION -eq 'Classic') {
+            $exe = 'out/rel64/SteadfastPDF.exe'
+            bun --no-install cmd/build.ts -rel
+          } else {
+            $exe = 'out/win/rel/SteadfastPDF.exe'
+            bun --no-install cmd/ng-build.ts -rel SumatraPDF
+          }
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-Item -LiteralPath $exe).VersionInfo.ProductVersion -ne $env:STEADFASTPDF_VERSION) {
+            throw 'Unexpected product version in archive build'
+          }

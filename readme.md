@@ -70,6 +70,8 @@ Unsigned Windows builds may trigger SmartScreen warnings. Release downloads can 
 
 ### Documentation and Source
 
+[Build the desktop reader and manual from a source archive](docs/build-from-archive.md) without a Git checkout.
+
 Press **F1** for the [SteadfastPDF manual](docs/handbook/SteadfastPDF.md) on desktop. The built-in edition includes offline search and generated command and settings indexes.
 
 - [SteadfastPDF issues and feature requests](https://github.com/Alsweider/SteadfastPDF/issues)
