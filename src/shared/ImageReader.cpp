@@ -1280,10 +1280,10 @@ static Vec<Pixmap*> PixmapsFromIcoData(Str data) {
                 paletteEntries = 1 << bpp;
             }
             int bitfieldBytes = headerSize == 40 && compression == 3 ? 12 : 0;
-            int dibPixelOffset = headerSize + bitfieldBytes + paletteEntries * 4;
-            int pixelOffset = 14 + dibPixelOffset;
+            i64 dibPixelOffset = (i64)headerSize + bitfieldBytes + (i64)paletteEntries * 4;
             if (headerSize >= 40 && headerSize <= imageBytes && width > 0 && height > 1 && bpp > 0 &&
-                pixelOffset <= 14 + imageBytes) {
+                paletteEntries >= 0 && dibPixelOffset <= imageBytes && imageBytes <= INT_MAX - 14) {
+                int pixelOffset = 14 + (int)dibPixelOffset;
                 ByteWriterLE bmp(14 + imageBytes);
                 bmp.Write8x2('B', 'M');
                 bmp.Write32(14 + imageBytes);
@@ -1296,11 +1296,15 @@ static Vec<Pixmap*> PixmapsFromIcoData(Str data) {
                 int iconHeight = height / 2;
                 i64 xorStride = ((i64)width * bpp + 31) / 32 * 4;
                 i64 maskStride = ((i64)width + 31) / 32 * 4;
-                i64 maskOffset = dibPixelOffset + xorStride * iconHeight;
-                bool hasMask = maskOffset >= 0 && maskStride > 0 && maskOffset + maskStride * iconHeight <= imageBytes;
+                // Check against the remaining encoded bytes before multiplying by the height.
+                bool hasXor = xorStride > 0 && xorStride <= (imageBytes - dibPixelOffset) / iconHeight;
+                i64 maskOffset = hasXor ? dibPixelOffset + xorStride * iconHeight : imageBytes;
+                bool hasMask = hasXor && maskStride > 0 && maskStride <= (imageBytes - maskOffset) / iconHeight;
+                // BMP decoders may ignore the fourth byte of uncompressed 32-bit pixels.
+                // Old icons leave it zero throughout and rely on the AND mask instead.
+                bool rawPixels = bpp == 32 && compression == 0 && hasXor;
                 bool usePixelAlpha = false;
-                if (frame && bpp == 32 && compression == 0 && dibPixelOffset >= 0 &&
-                    dibPixelOffset + xorStride * iconHeight <= imageBytes) {
+                if (frame && rawPixels) {
                     for (int y = 0; y < iconHeight && !usePixelAlpha; y++) {
                         const u8* src = (const u8*)imageData.s + dibPixelOffset + y * xorStride;
                         for (int x = 0; x < width; x++) {
@@ -1313,7 +1317,7 @@ static Vec<Pixmap*> PixmapsFromIcoData(Str data) {
                 }
                 bool hasTransparency = false;
                 if (frame && frame->format == PixmapFormat::BGRA8 && frame->width == width &&
-                    frame->height == iconHeight && (hasMask || usePixelAlpha)) {
+                    frame->height == iconHeight && (hasMask || rawPixels)) {
                     for (int y = 0; y < iconHeight; y++) {
                         int srcY = iconHeight - y - 1;
                         const u8* alphaRow = (const u8*)imageData.s + dibPixelOffset + srcY * xorStride;
@@ -1321,18 +1325,19 @@ static Vec<Pixmap*> PixmapsFromIcoData(Str data) {
                         u8* dst = frame->data + y * frame->stride;
                         for (int x = 0; x < width; x++, dst += 4) {
                             bool masked = hasMask && (maskRow[x / 8] & (0x80 >> (x % 8)));
-                            if (frame->hasAlpha) {
-                                // The image decoder has already applied the 32-bit alpha channel.
-                                // The ICO AND mask still needs to be honored.
-                                bool transparentPixelAlpha =
-                                    bpp == 32 && compression == 0 && alphaRow[x * 4 + 3] == 0;
-                                if (masked || transparentPixelAlpha) {
+                            if (!rawPixels && frame->hasAlpha) {
+                                // Preserve decoded alpha for other formats and honour the AND mask.
+                                if (masked) {
                                     dst[0] = dst[1] = dst[2] = dst[3] = 0;
                                 }
                                 hasTransparency |= dst[3] < 255;
                                 continue;
                             }
                             u8 alpha = usePixelAlpha ? alphaRow[x * 4 + 3] : 255;
+                            if (rawPixels) {
+                                memcpy(dst, alphaRow + x * 4, 3);
+                                dst[3] = 255;
+                            }
                             if (masked) {
                                 alpha = 0;
                             }
@@ -1349,6 +1354,10 @@ static Vec<Pixmap*> PixmapsFromIcoData(Str data) {
                 }
                 if (hasTransparency) {
                     frame->hasAlpha = true;
+                    frame->premultiplied = true;
+                } else if (frame && rawPixels && frame->format == PixmapFormat::BGRA8 &&
+                           frame->width == width && frame->height == iconHeight) {
+                    frame->hasAlpha = false;
                     frame->premultiplied = true;
                 }
             }

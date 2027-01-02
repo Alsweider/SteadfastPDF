@@ -130,6 +130,7 @@ relative to `ext/mupdf`, so `-p1` from inside that directory.
 | `0130-pdf-crop-box-without-area` | a `/CropBox` of `[0 0 0 0]` or off the paper is ignored; the page was blank and US Letter size |
 | `0132-pdf-highlight-single-fill` | fill a highlight’s quads together so overlapping lines keep a uniform colour (#4545) |
 | `0133-pdf-snapshot-recovery` | preserve incremental edits and undo history across PDF snapshots |
+| `0134-convert-catch-unreadable-stylesheet` | `convert -U` reports a stylesheet it cannot read instead of aborting |
 | `0136-pdf-vertical-punctuation` | use the font’s OpenType vertical punctuation when a substitute CID font lacks Unicode presentation forms |
 | `backport-ab37474fc-redact-actualtext` | redaction rewrites a tagged element's `/ActualText`, not `/Alt`; the redacted words stayed in the file (mupdf bug 709973) |
 

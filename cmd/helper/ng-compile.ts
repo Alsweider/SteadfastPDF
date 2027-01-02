@@ -953,7 +953,7 @@ function linkCmd(
       }
     } else {
       if (t.systemDeps !== "archive") ld.push(...linuxDeps().libs);
-      ld.push("-lm", "-lpthread");
+      ld.push("-lm", "-lpthread", "-ldl");
       if (f.staticRuntime) ld.push("-static-libstdc++", "-static-libgcc");
     }
     if (f.asan) ld.push("-fsanitize=address");
