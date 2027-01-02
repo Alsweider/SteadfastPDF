@@ -12,8 +12,8 @@
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand, type ControlClient } from "./control.ts";
-import { assemblePdf, cmdId, pollUntil, runStandalone, SLOW_BUILD_FACTOR, tmpPath, writeAppdata } from "./util.ts";
-import { clickAt, findChildByClass, killAndWait, launchControlled, paletteState } from "./win-automation.ts";
+import { assemblePdf, cmdId, pollUntil, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG, writeAppdata } from "./util.ts";
+import { clickAt, findChildByClass, killAndWait, launchControlled, ngInput, paletteState } from "./win-automation.ts";
 import { sleep } from "./winapi.ts";
 
 const kWaitMs = 10_000 * SLOW_BUILD_FACTOR;
@@ -172,13 +172,24 @@ async function checkTabButtons(client: ControlClient, frame: number, appdata: st
   await waitSaved(appdata, want, "after adding tab navigation");
   await waitToolbar(client, "tab navigation out of order", (c) => c.slice(1, 4).join() === tabButtons.join());
 
-  const toolbar = findChildByClass(frame, "SUMATRA_VIRT_TOOLBAR");
+  const toolbar = USE_NG ? frame : findChildByClass(frame, "SUMATRA_VIRT_TOOLBAR");
+  if (!toolbar) throw new Error("customize-toolbar: toolbar window not found");
   async function click(name: string) {
-    const raw = String((await client.request(ControlCommand.TestToolbarButtons, []))[1]);
-    const line = raw.split("\n").find((l) => l.includes(` cmd=${cmdId(name)} hidden=0 `));
-    const m = /rect=(\d+),(\d+),(\d+),(\d+)/.exec(line ?? "");
-    if (!m) throw new Error(`missing ${name}: ${raw}`);
-    await clickAt(toolbar, Math.floor((+m[1]! + +m[3]!) / 2), Math.floor((+m[2]! + +m[4]!) / 2));
+    const button = await pollUntil(
+      async () => {
+        const raw = String((await client.request(ControlCommand.TestToolbarButtons, []))[1]);
+        const line = raw.split("\n").find((l) => l.includes(` cmd=${cmdId(name)} hidden=0 `));
+        const m = /rect=(\d+),(\d+),(\d+),(\d+)/.exec(line ?? "");
+        return m && +m[3]! > +m[1]! && +m[4]! > +m[2]!
+          ? { x: Math.floor((+m[1]! + +m[3]!) / 2), y: Math.floor((+m[2]! + +m[4]!) / 2) }
+          : null;
+      },
+      Boolean,
+      { error: `no visible bounds for ${name}` },
+    );
+    if (!button) throw new Error(`missing ${name}`);
+    if (USE_NG) await ngInput(client, ["click", button.x, button.y, 0, 0]);
+    else await clickAt(toolbar, button.x, button.y);
   }
   // Two documents plus Home distinguish the directions and exercise wraparound.
   await client.selectTab(1);
@@ -236,11 +247,30 @@ export async function testit(): Promise<void> {
     let st = await openDialog(client);
     expectEq(st.toolbar.join(" "), DEFAULT_LAYOUT, "the dialog's toolbar list");
     expectEq(st.layout, "", "the default layout's value");
-    for (const name of ["|", "CmdGoToPrevChapter", "CmdGoToNextChapter", "CmdToggleSidebar", "CmdToggleAIChat"]) {
+    for (const name of ["|", "CmdGoToPrevChapter", "CmdGoToNextChapter", "CmdToggleSidebar", ...tabButtons]) {
       if (!st.available.includes(name)) {
         throw new Error(`customize-toolbar: '${name}' is not among the available buttons: ${st.available.join(" ")}`);
       }
     }
+    // The global offline switch takes precedence over EnableAI in SteadfastPDF.
+    if (st.available.includes("CmdToggleAIChat") || st.toolbar.includes("CmdToggleAIChat")) {
+      throw new Error("customize-toolbar: AI Chat is exposed while OfflineMode is enabled");
+    }
+    await dlg(client, "cancel");
+    const online = await client.request(ControlCommand.TestSetSetting, ["OfflineMode", "false"]);
+    if (online[0] !== 0) throw new Error(`customize-toolbar: could not disable offline mode: ${online[1]}`);
+    st = await openDialog(client);
+    if (!st.available.includes("CmdToggleAIChat")) {
+      throw new Error("customize-toolbar: AI Chat is not available after explicit opt-in with offline mode disabled");
+    }
+    await dlg(client, "cancel");
+    const offline = await client.request(ControlCommand.TestSetSetting, ["OfflineMode", "true"]);
+    if (offline[0] !== 0) throw new Error(`customize-toolbar: could not restore offline mode: ${offline[1]}`);
+    st = await openDialog(client);
+    if (st.available.includes("CmdToggleAIChat") || st.toolbar.includes("CmdToggleAIChat")) {
+      throw new Error("customize-toolbar: AI Chat remains exposed after restoring OfflineMode");
+    }
+    console.log("PASS: optional AI button respects both explicit opt-in and OfflineMode");
     if (st.available.includes("CmdPrint")) {
       throw new Error("customize-toolbar: Print is available although it is on the toolbar");
     }
