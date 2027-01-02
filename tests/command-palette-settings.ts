@@ -10,7 +10,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlClient, ControlCommand } from "./control.ts";
-import { cmdId, runStandalone, tmpPath } from "./util.ts";
+import { cmdId, runStandalone, tmpPath, USE_NG } from "./util.ts";
 import {
   killAndWait,
   launchControlled,
@@ -178,6 +178,15 @@ export async function testit(): Promise<void> {
       const p = await enter(client, frame, `'${q}' did not return to the settings`, backToSettings);
       if (p.selText !== path) {
         throw new Error(`command-palette-settings: after '${q}' row ${p.sel} '${p.selText}' is selected, not ${path}`);
+      }
+      if (USE_NG && path === "ZoomIncrement") {
+        // A second reload can reorder the non-default rows while the settings
+        // picker is open. The selected setting must survive by name.
+        const res = await client.request(ControlCommand.TestSetSetting, ["RestoreSession", "true"]);
+        if (res[0] !== 0) throw new Error(`command-palette-settings: reload failed: ${res[1]}`);
+        const refreshed = await paletteState(client);
+        if (!backToSettings(refreshed) || refreshed.selText !== path || refreshed.sel === p.sel)
+          throw new Error(`command-palette-settings: selection did not follow reordered ${path}: ${JSON.stringify(refreshed)}`);
       }
     }
     await escape(client, frame, "Esc in the settings stage did not close the palette", (p) => !p.open);

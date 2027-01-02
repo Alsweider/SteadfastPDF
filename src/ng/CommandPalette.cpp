@@ -705,7 +705,8 @@ static void ReturnToSettings(Str selPath) {
     if (!wnd || !IsMainWindowValid(wnd->win)) {
         return;
     }
-    TempStr path = str::DupTemp(selPath);
+    Str path = str::Dup(selPath);
+    defer { str::Free(path); };
     CollectStrings(wnd->win);
     SwitchToPrefix(Str(kPalettePrefixBoolSettings));
     SelectSetting(path);
@@ -758,11 +759,13 @@ static void ExecuteCurrentSelection() {
     if (IsSettingRow(data)) {
         // copies: applying the value can reload the document, which rebuilds
         // the rows data and wnd->items[idx] live in
-        TempStr itemText = str::DupTemp(wnd->items[idx]);
+        Str itemText = str::Dup(wnd->items[idx]);
+        defer { str::Free(itemText); };
         if (len(data->settingPath) > 0) {
             // a value picked for a setting: the row text is the value
             logf("CommandPalette: setting '%s' = '%s'\n", data->settingPath, itemText);
-            TempStr selPath = str::DupTemp(data->settingPath);
+            Str selPath = str::Dup(data->settingPath);
+            defer { str::Free(selPath); };
             SetSettingsValueFromStr(selPath, itemText);
             ReturnToSettings(selPath);
             return;
@@ -1321,10 +1324,23 @@ void CommandPaletteOnSettingsReloaded() {
         return;
     }
     int currSel = wnd->sel;
+    // Changed settings are sorted first. A reload can move a row even if
+    // the query remains the same. Keep its path, not just its old index.
+    Str selectedPath;
+    if (currSel >= 0 && currSel < len(wnd->items)) {
+        const ItemDataCP* row = wnd->items.AtData(currSel);
+        if (IsSettingRow(row) && len(row->settingPath) == 0) {
+            selectedPath = str::Dup(wnd->items[currSel]);
+        }
+    }
+    defer { str::Free(selectedPath); };
     CollectStrings(wnd->win);
     FilterPaletteStrings(*wnd, CommandPaletteSkipWS(QueryTemp()), wnd->items);
     int n = len(wnd->items);
     SetCurrentSelection(n == 0 ? -1 : std::min(currSel, n - 1));
+    if (len(selectedPath) > 0) {
+        SelectSetting(selectedPath);
+    }
     AppShellInvalidate(wnd->win);
 }
 
