@@ -382,6 +382,30 @@ static TempStr MarkupAnnotsResultTemp(Str action, int x, int y, int* exitCodeOut
     if (!engine) {
         return finish(StrL("NOTREADY no-engine\n"), 2);
     }
+    if (str::Eq(action, StrL("hover-event"))) {
+        MainWindow* win = gWindows[0];
+        Rect rc = HwndClientRect(win->hwndCanvas);
+        if (!gForTesting || x < 0 || y < 0 || x >= rc.dx || y >= rc.dy || x > 32767 || y > 32767) {
+            return finish(StrL("ERROR invalid test hover point\n"), 1);
+        }
+        // Dispatch the same native message as the real canvas and inspect its
+        // result before Windows can send a new move/leave for the physical
+        // cursor elsewhere. TestRefHover uses the same synchronous pattern.
+        POINT before{}, after{};
+        if (!GetCursorPos(&before)) {
+            return finish(StrL("ERROR cannot read cursor position\n"), 1);
+        }
+        SendMessageW(win->hwndCanvas, WM_MOUSEMOVE, 0, MAKELPARAM(x, y));
+        if (!GetCursorPos(&after)) {
+            return finish(StrL("ERROR cannot read cursor position\n"), 1);
+        }
+        out.Append(fmt("state selected=%d hover=%d editToolbar=%d cursorBefore=%d,%d cursorAfter=%d,%d\n",
+                       tab->selectedAnnotation ? 1 : 0, win->annotationUnderCursor ? 1 : 0,
+                       win->pdfAnnotationsToolbarEnabled ? 1 : 0, (int)before.x, (int)before.y, (int)after.x,
+                       (int)after.y));
+        out.Append(AnnotationHoverOverlayStateTemp(win));
+        return finish({}, 0);
+    }
     if (str::Eq(action, StrL("erase-ink"))) {
         AnnotationPlacementEraseAt(gWindows[0], Point(x, y));
     }
