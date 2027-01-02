@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { ControlCommand as C } from "./control.ts";
 import { favNav, ngDriver, origDriver } from "./edit-favorites.ts";
 import { favoritesMenuIds } from "./favorites-menu.ts";
-import { cmdId, makeBlankPdf, pollUntil, runStandalone, tmpPath, USE_NG, writeAppdata } from "./util.ts";
+import { makeBlankPdf, pollUntil, runStandalone, tmpPath, USE_NG, writeAppdata } from "./util.ts";
 import { canvasBox, findCanvas, killAndWait, launchControlled, ngInput, waitForExit } from "./win-automation.ts";
 import { clientToScreen, packCoords, sendMessage, WM_COMMAND, WM_MOUSEWHEEL } from "./winapi.ts";
 
@@ -21,7 +21,9 @@ export async function testit(): Promise<void> {
       "CheckForUpdates = false",
       "OfflineMode = true",
       "RestoreSession = false",
-      "FavoritesOrder = manual",
+      "FavoritesManualOrder = true",
+      "ShowMenubarWithTabs = true",
+      "UseTabs = true",
       "SmoothScroll = false",
       "ScrollbarInSinglePage = true",
       "FileStates [",
@@ -57,26 +59,43 @@ export async function testit(): Promise<void> {
       return { page: Number(m[1]), y: Number(m[2]) };
     };
     const list = () => favNav(client, "list");
+    const details = () => favNav(client, "details");
+    const assertActive = async (name: string | null) => {
+      const state = await pollUntil(details, (d) => {
+        if (!name) return d.startsWith("active=0\n");
+        const row = d.split("\n").find((r) => r.startsWith(name + "@"));
+        const id = /floating=1 id=(\d+)/.exec(row ?? "")?.[1];
+        return !!id && id !== "0" && d.startsWith("active=" + id + "\n");
+      }, { error: (d) => "expected active " + (name ?? "none") + ": " + d });
+      console.log("floating-favorites: " + state.replaceAll("\n", "; "));
+    };
     const scroll = async (n = 1) => {
-      for (let i = 0; i < n; i++) await client.request(C.TestInvokeCommand, ["CmdScrollDownPage"]);
+      for (let i = 0; i < n; i++) {
+        const [code, detail] = await client.request(C.TestInvokeCommand, ["CmdScrollDownPage"]);
+        assert.equal(code, 0, String(detail));
+      }
       await client.waitForRenderIdle();
       return page();
     };
     await edit(1, "Floating");
     await edit(2, "Floating");
     const initial = await list();
-    assert.match(initial, /Proof@1,Appendix@1,Fixed@8/);
+    assert.equal(initial, "OK manual=1 Proof@1,Appendix@1,Fixed@8");
+    const designated = await details();
+    assert.match(designated, /Proof@1 floating=1/);
+    assert.match(designated, /Appendix@1 floating=1/);
+    assert.match(designated, /Fixed@8 floating=0/);
+    await assertActive(null);
     const first = await scroll(5);
     assert.ok(first.page > 1, JSON.stringify(first));
     assert.equal(await list(), initial, "designating a favorite must not activate it");
     await edit(3, "Update Position");
-    assert.ok((await list()).includes("Fixed@" + first.page), await list());
+    assert.ok((await list()).includes("Fixed@" + first.page), "fixed update expected " + JSON.stringify(first) + ": " + await details());
     await favNav(client, "goto", 7);
     await favNav(client, "goto-fav", first.page);
     assert.deepEqual(await page(), first, "fixed position");
     await scroll(4);
     assert.ok((await list()).includes("Fixed@" + first.page));
-    sendMessage(frame, WM_COMMAND, cmdId("CmdToggleMenuBar"), 0);
     const [proof, appendix, fixedId] = await favoritesMenuIds(frame, ["Proof", "Appendix", "Fixed"], client);
     assert.ok(proof && appendix && proof !== appendix, JSON.stringify({ proof, appendix }));
     const jump = async (id: number, want: number) => {
@@ -84,21 +103,26 @@ export async function testit(): Promise<void> {
       return pollUntil(page, (s) => s.page === want, { error: (s) => "expected " + want + " at " + JSON.stringify(s) });
     };
     await jump(proof, 1);
+    await assertActive("Proof");
     const progress = await scroll(5);
     assert.ok(progress.page > 1 && progress.y > 0, JSON.stringify(progress));
-    assert.ok((await list()).includes("Proof@" + progress.page + ",Appendix@1"), await list());
+    assert.ok((await list()).includes("Proof@" + progress.page + ",Appendix@1"), "Proof did not follow " + JSON.stringify(progress) + ": " + await details());
     await jump(appendix, 1);
+    await assertActive("Appendix");
     const appendixPos = await scroll(8);
     assert.ok((await list()).includes("Proof@" + progress.page + ",Appendix@" + appendixPos.page), await list());
     assert.deepEqual(await jump(proof, progress.page), progress, "restore exact scroll offset");
     const stopped = await list();
     await favNav(client, "goto", 7);
+    await assertActive(null);
     await scroll(4);
     assert.equal(await list(), stopped, "jump deactivates tracking");
     await edit(2, "Update Position");
+    await assertActive("Appendix");
     const moved = await scroll(4);
     assert.ok((await list()).includes("Proof@" + progress.page + ",Appendix@" + moved.page), await list());
     assert.deepEqual(await jump(fixedId, first.page), first);
+    await assertActive(null);
     const fixed = await list();
     await scroll(5);
     assert.equal(await list(), fixed, "ordinary favorite stops tracking");

@@ -794,6 +794,18 @@ TempStr FavoriteNavResultTemp(Str action, int pageNo, int* exitCodeOut) {
         GoToNextFavorite(win, false);
     } else if (str::EqI(action, StrL("page"))) {
         // report only
+    } else if (str::EqI(action, StrL("details"))) {
+        DisplayModel* dm = win->AsFixed();
+        out.Append(fmt("active=%d\n", dm ? dm->floatingFavoriteId : 0));
+        FileState* fs = FileHistoryFindByPath(win->ctrl->GetFilePath());
+        if (fs && fs->favorites) {
+            for (Favorite* f : *fs->favorites) {
+                out.Append(fmt("%s@%d floating=%d id=%d x=%.3f y=%.3f\n", f->name,
+                               ParseStoredPagePos(f->pageNo).pageNo, (int)f->floating, f->runtimeId,
+                               (double)f->scrollPos.x, (double)f->scrollPos.y));
+            }
+        }
+        return finish({}, 0);
     } else if (str::EqI(action, StrL("list"))) {
         // the current file's favorites in order: "OK manual=1 Intro@2,-@1"
         FileState* fs = FileHistoryFindByPath(win->ctrl->GetFilePath());
