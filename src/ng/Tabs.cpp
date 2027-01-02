@@ -413,6 +413,7 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point /*releasePt*
     // not temp: creating the window reuses the temp arena
     Str path = str::Dup(tab->filePath);
     Str displayName = str::Dup(tab->displayName);
+    Str tabName = str::Dup(tab->tabName);
     TabState* state = NewTabStateFromTab(tab);
     RemoveTab(tab);
     // the new tab takes the file: don't let ~WindowTab delete an open-cache copy
@@ -455,13 +456,19 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point /*releasePt*
     logf("MaybeMigrateTab: '%s' -> window 0x%p\n", path, newWin);
     // orig re-opens the document in the new window rather than sliding the
     // WindowTab across; the same comment applies here
+    WindowTab* previous = newWin->CurrentTab();
     if (engine) {
         LoadDocumentWithEngine(newWin, path, engine, LoadPrefs::Save, LoadReuse::NewTab);
     } else {
-        LoadDocument(newWin, path);
+        LoadDocument(newWin, path, LoadPrefs::Save, LoadReuse::NewTab);
     }
     WindowTab* newTab = newWin->CurrentTab();
-    if (newTab && len(displayName) > 0) {
+    // A password prompt can leave the destination's original tab current.
+    if (newTab == previous || (newTab && newTab->IsNonDocumentTab())) {
+        newTab = nullptr;
+    }
+    if (newTab && (displayName || tabName)) {
+        str::ReplaceWithCopy(&newTab->tabName, tabName);
         newTab->SetDisplayName(displayName);
         UpdateWindowTitle(newWin);
     }
@@ -471,6 +478,7 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point /*releasePt*
     }
     str::Free(path);
     str::Free(displayName);
+    str::Free(tabName);
     CloseWindowIfNoDocuments(oldWin);
     return newWin;
 }
@@ -665,6 +673,9 @@ void TabContextMenuCommand(MainWindow* win, WindowTab* tabUnderMouse, int cmdId)
             return;
         case CmdDuplicateInNewTab:
             DuplicateTabInNewTab(tabUnderMouse);
+            return;
+        case CmdRenameTab:
+            RenameTab(tabUnderMouse);
             return;
         case CmdSetTabColor:
             ShowSetTabColorDialog(win, tabUnderMouse);

@@ -416,6 +416,7 @@ import { testit as issue6161 } from "./issue-6161.ts";
 import { testit as issue1438 } from "./issue-1438.ts";
 import { testit as issue1136 } from "./issue-1136.ts";
 import { testit as issue893 } from "./issue-893.ts";
+import { testit as issue6826 } from "./issue-6826.ts";
 import { testit as findHistoryAltDown } from "./find-history-alt-down.ts";
 import { testit as issue1699 } from "./issue-1699.ts";
 import { testit as issue3585 } from "./issue-3585.ts";
@@ -543,6 +544,7 @@ import { testit as commandPaletteShortcutFilter } from "./command-palette-shortc
 import { testit as commandPaletteTyping } from "./command-palette-typing.ts";
 import { testit as commandPaletteAltNames } from "./command-palette-alt-names.ts";
 import { testit as commandPaletteThumbnails } from "./command-palette-thumbnails.ts";
+import { testit as tabOverview } from "./tab-overview.ts";
 import { testit as sidebarThumbnails } from "./sidebar-thumbnails.ts";
 import { testit as sidebarThumbnailsWheel } from "./sidebar-thumbnails-wheel.ts";
 import { testit as issue6070 } from "./issue-6070.ts";
@@ -1372,6 +1374,7 @@ export const tests: NamedTest[] = orderForReuse([
   ["command-palette-typing", commandPaletteTyping],
   ["command-palette-alt-names", commandPaletteAltNames],
   ["command-palette-thumbnails", commandPaletteThumbnails],
+  ["tab-overview", tabOverview],
   ["wheel-while-closing", wheelWhileClosing],
   ["hwheel-home", hwheelHome],
   ["tab-menu-close", tabMenuClose],
@@ -1497,6 +1500,7 @@ export const tests: NamedTest[] = orderForReuse([
   parallelTest("tool-merge"),
   parallelTest("tool-grep"),
   parallelTest("tool-convert"),
+  ["issue-6826", issue6826],
   ["insert-image-reload", insertImageReload],
   ["appdata-invalid-dir", appdataInvalidDir],
   ["merge-close-paint", mergeClosePaint],

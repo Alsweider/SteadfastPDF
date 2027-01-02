@@ -70,6 +70,9 @@ int PaletteHelpKind(Str filter, bool smartTab) {
     if (str::StartsWith(filter, Str(kPalettePrefixEverything))) {
         return kHelpEverything;
     }
+    if (str::StartsWith(filter, Str(kPalettePrefixTabOverview))) {
+        return kHelpTabOverview;
+    }
     if (str::StartsWith(filter, Str(kPalettePrefixTabs))) {
         return kHelpTabs;
     }
@@ -304,7 +307,7 @@ void AppendTab(StrVecCP& tabs, WindowTab* tab, WindowTab* currTab, int& currTabI
     if (tab->IsAboutTab()) {
         tabs.Append(Tr("Home"), data);
     } else {
-        auto name = path::GetBaseNameTemp(tab->filePath);
+        Str name = tab->GetTabTitle();
         if (len(name) == 0) {
             return;
         }
@@ -496,10 +499,13 @@ TempStr PaletteCountTemp(int shown, int total) {
 }
 
 // the switches a palette offers: the modes with rows, in orig's order
-int PaletteSwitches(PaletteSources& src, bool hasPageThumbnails, PaletteSwitch* out) {
+int PaletteSwitches(PaletteSources& src, MainWindow* win, PaletteSwitch* out) {
     int n = 0;
     out[n++] = {Tr("> Commands"), Str(kPalettePrefixCommands)};
     out[n++] = {Tr("@ Tabs"), Str(kPalettePrefixTabs)};
+    if (win && SettingsUseTabs() && HasOpenedDocuments(win)) {
+        out[n++] = {Tr("@@ Open Tabs"), Str(kPalettePrefixTabOverview)};
+    }
     out[n++] = {Tr("# History"), Str(kPalettePrefixFileHistory)};
     if (len(src.favorites) > 0) {
         out[n++] = {Tr("$ Favorites"), Str(kPalettePrefixFavorites)};
@@ -507,7 +513,7 @@ int PaletteSwitches(PaletteSources& src, bool hasPageThumbnails, PaletteSwitch* 
     if (len(src.toc) > 0) {
         out[n++] = {Tr("% TOC"), Str(kPalettePrefixTOC)};
     }
-    if (hasPageThumbnails) {
+    if (win && win->AsFixed()) {
         out[n++] = {Tr("& Thumbnails"), Str(kPalettePrefixThumbnails)};
     }
     if (len(src.annotations) > 0) {
@@ -523,7 +529,10 @@ bool PaletteSwitchIsActive(Str filter, Str prefix) {
     if (len(filter) == 0) {
         return str::Eq(prefix, Str(kPalettePrefixCommands));
     }
-    return len(prefix) > 0 && filter.s[0] == prefix.s[0];
+    if (str::StartsWith(filter, Str(kPalettePrefixTabOverview))) {
+        return str::Eq(prefix, Str(kPalettePrefixTabOverview));
+    }
+    return len(prefix) > 0 && str::StartsWith(filter, prefix);
 }
 
 static Str RestoreDefaultHelp() {
@@ -563,6 +572,11 @@ int PaletteHelpHints(int kind, PaletteHint* out) {
         case kHelpHistory:
             out[n++] = SplitHint(Tr("Enter open file"));
             out[n++] = SplitHint(Tr("Del remove from history"));
+            out[n++] = SplitHint(Tr("Esc close"));
+            break;
+        case kHelpTabOverview:
+            out[n++] = {Str(kPalettePrefixTabOverview), Tr("Type a name or number")};
+            out[n++] = SplitHint(Tr("Enter switch to tab"));
             out[n++] = SplitHint(Tr("Esc close"));
             break;
         case kHelpTabs:

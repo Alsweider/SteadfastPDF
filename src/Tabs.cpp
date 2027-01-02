@@ -215,9 +215,11 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point releasePt) {
     // not temp: creating a window reuses the temp arena
     Str path = str::Dup(tab->filePath);
     Str displayName = str::Dup(tab->displayName);
+    Str tabName = str::Dup(tab->tabName);
     defer {
         str::Free(path);
         str::Free(displayName);
+        str::Free(tabName);
     };
 
     RemoveTab(tab);
@@ -279,6 +281,7 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point releasePt) {
     WindowTab* newTab = new WindowTab(newWin);
     newTab->SetFilePath(path);
     newTab->SetDisplayName(displayName);
+    str::ReplaceWithCopy(&newTab->tabName, tabName);
     newWin->currentTabTemp = AddTabToWindow(newWin, newTab);
     newWin->ctrl = nullptr;
     LoadArgs args(path, newWin);
@@ -526,6 +529,9 @@ static void TabsContextMenu(TabsCtrl* tabsCtrl, VirtMouseEvent* ev) {
             ShowProperties(win->hwndFrame, tabUnderMouse->ctrl);
             return;
         }
+        case CmdRenameTab:
+            RenameTab(tabUnderMouse);
+            return;
         case CmdSetTabColor: {
             // handled in FrameOnCommand; forward the tab under the mouse encoded
             // in lp (the command palette invokes it on the current tab, lp == 0)

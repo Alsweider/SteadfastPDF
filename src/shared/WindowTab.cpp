@@ -12,7 +12,9 @@
 #include "gui/UIModels.h"
 
 #include "Settings.h"
+#include "SumatraConfig.h"
 #include "DocController.h"
+#include "DocProperties.h"
 #include "EngineBase.h"
 #include "EngineAll.h"
 #include "AppSettings.h"
@@ -73,6 +75,8 @@ void WindowTab::SetFilePath(Str path) {
         ClearPendingFolderLoad();
 #endif
         DeleteOpenCacheCopyOf(this, filePath);
+        str::FreePtr(&tabName);
+        str::FreePtr(&documentTitle);
         temporaryFileNotified = false;
         str::FreePtr(&pendingFindText);
     }
@@ -227,6 +231,8 @@ WindowTab::~WindowTab() {
     filePath = {};
     str::Free(displayName);
     displayName = {};
+    str::Free(tabName);
+    str::Free(documentTitle);
     str::Free(frameTitle);
     frameTitle = {};
     str::Free(loadErrorReason);
@@ -283,7 +289,45 @@ EngineBase* WindowTab::GetEngine() const {
     return nullptr;
 }
 
+void WindowTab::UpdateDocumentTitle() {
+    // GetPropertyTemp can return document-owned text. Normalize a copy.
+    TempStr title = ctrl ? str::NormalizeWSTemp(ctrl->GetPropertyTemp(DocProp::Title)) : TempStr{};
+    if (!str::Eq(documentTitle, title)) {
+        str::ReplaceWithCopy(&documentTitle, title);
+    }
+}
+
+TempStr WindowTab::BuildFrameTitleTemp() const {
+    Str label = GetTabTitle();
+#if !defined(SUMATRA_NG)
+    // Classic historically shows only the basename in the frame title
+    // for a supplied display name when FullPathInTitle is disabled.
+    if (displayName && len(tabName) == 0 && !(gSettings->useDocumentTitle && len(documentTitle) > 0) &&
+        !gSettings->fullPathInTitle) {
+        label = path::GetBaseNameTemp(label);
+    }
+#endif
+    if (len(label) == 0) {
+        return str::DupTemp(Str(kSumatraWindowTitle));
+    }
+    TempStr suffix = StrL("");
+    if (len(tabName) == 0 && !gSettings->useDocumentTitle && len(documentTitle) > 0) {
+        suffix = fmt("- [%s] ", documentTitle);
+    }
+    if (IsUIRtl()) {
+        // Reverse the title so filenames aren't garbled.
+        return fmt("%s %s- %s", Str(kSumatraWindowTitle), suffix, label);
+    }
+    return fmt("%s %s- %s", label, suffix, Str(kSumatraWindowTitle));
+}
+
 Str WindowTab::GetTabTitle() const {
+    if (len(tabName) > 0) {
+        return tabName;
+    }
+    if (gSettings->useDocumentTitle && len(documentTitle) > 0) {
+        return documentTitle;
+    }
     if (displayName) {
         return displayName;
     }

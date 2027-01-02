@@ -468,6 +468,8 @@ const commandsRaw = [
     "CmdShowInstallerLog", "Show Installation Log",
     "CmdRecoverAnnotations", "Recover PDF edits as a separate copy",
     "CmdToggleVerticalTabs", "Toggle Vertical Tabs",
+    "CmdTabOverview", "Open Tabs Overview",
+    "CmdRenameTab", "Rename Tab...",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them

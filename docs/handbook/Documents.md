@@ -26,6 +26,14 @@ To place document tabs in a scrollable column beside the document, choose **Vert
 
 Hover over a document tab to see its full path. The path tooltip stays outside the tab strip. Use `Ctrl + N` for a separate window. In advanced settings, `UseTabs` controls the layout inside a window. `ReuseInstance` controls whether an existing reader process handles a new request to open a file.
 
+### Find and name open tabs
+
+Open the command palette with `Ctrl + K` and type `@@` for a thumbnail overview of the current window's document tabs. Filter by tab name or number, then select a preview to switch to that exact tab. You can also add **Open Tabs Overview** through **Customize Toolbar** or use its button on Home while documents are open. Unloaded session tabs are not reopened just to make a preview.
+
+Right-click a document tab and choose **Rename Tab...** to give it a label of your own. Leave the name blank to reset it. Two tabs displaying the same file can have different names; renaming does not change the document or its metadata. The restored session stores each label with its tab when session restoration is enabled. Saved named tab groups still record their file paths, not these individual labels.
+
+Set `UseDocumentTitle = true` in [advanced settings](Settings.md) to use the document's own title if available, unless you have provided a custom name. By default, file names remain the tab labels.
+
 ## Inspect a document
 
 Press `Ctrl + D` for properties. Check the file path before editing two copies with the same name. Use `Ctrl + S` for **Save As**. To save PDF comments, use the dedicated [annotation commands](Editing-annotations.md).

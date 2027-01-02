@@ -468,6 +468,8 @@ const CommandInfo gCommands[] = {
     {CmdShowInstallerLog, "CmdShowInstallerLog\0", StrL("Show Installation Log")},
     {CmdRecoverAnnotations, "CmdRecoverAnnotations\0", StrL("Recover PDF edits as a separate copy")},
     {CmdToggleVerticalTabs, "CmdToggleVerticalTabs\0", StrL("Toggle Vertical Tabs")},
+    {CmdTabOverview, "CmdTabOverview\0", StrL("Open Tabs Overview")},
+    {CmdRenameTab, "CmdRenameTab\0", StrL("Rename Tab...")},
 };
 const int gCommandsCount = dimofi(gCommands);
 
@@ -1223,6 +1225,8 @@ PaletteMode ParsePaletteMode(Str& query) {
     PaletteMode mode = PaletteMode::Commands;
     if (str::TrimPrefix(query, Str(kPalettePrefixEverything))) {
         mode = PaletteMode::Everything;
+    } else if (str::TrimPrefix(query, Str(kPalettePrefixTabOverview))) {
+        mode = PaletteMode::Thumbnails;
     } else if (str::TrimPrefix(query, Str(kPalettePrefixTabs))) {
         mode = PaletteMode::Tabs;
     } else if (str::TrimPrefix(query, Str(kPalettePrefixFileHistory))) {

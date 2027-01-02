@@ -103,9 +103,16 @@ export async function testit(): Promise<void> {
     if ((await currentPath(first.client)) === selected) throw new Error("issue-6355: hidden tabs cannot be switched");
     await barLayout(first.client, false);
     await invoke(first.client, "CmdToggleCaption");
-    const shown = await barLayout(first.client, true);
-    if (shown.items.canvas.rect.dy >= hidden.items.canvas.rect.dy)
-      throw new Error("issue-6355: hidden caption still reserves space");
+    let shown = await barLayout(first.client, true);
+    // NG reports the new tab visibility before the following layout frame.
+    // Wait for that frame, but still require actual reclaimed canvas space.
+    const shownDeadline = Date.now() + 5_000 * SLOW_BUILD_FACTOR;
+    while (shown.items.canvas.rect.dy >= hidden.items.canvas.rect.dy) {
+      if (Date.now() > shownDeadline)
+        throw new Error(`issue-6355: hidden caption still reserves space\nbefore: ${hidden.raw}\nafter: ${shown.raw}`);
+      await sleep(40);
+      shown = await barLayout(first.client, true);
+    }
     await invoke(first.client, "CmdToggleCaption on");
     await barLayout(first.client, true);
     await invoke(first.client, "CmdToggleCaption off");
