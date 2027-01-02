@@ -9,6 +9,7 @@ import { type ControlClient, ControlCommand } from "./control.ts";
 import { makePdf, pollUntil, ROOT, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG } from "./util.ts";
 import {
   clientToScreen,
+  setCursorPos,
   enumWindows,
   getClassName,
   getClientRect,
@@ -35,7 +36,12 @@ const TABS_CLASS = "SumatraTabsCtrlClass";
 type TabRow = { win: number; tab: number; ctrl: boolean; dirty: boolean; path: string };
 
 // tabIdx < 0 only lists every window's tabs
-async function migrate(client: ControlClient, srcWin: number, tabIdx: number, dstWin: number): Promise<TabRow[]> {
+export async function migrate(
+  client: ControlClient,
+  srcWin: number,
+  tabIdx: number,
+  dstWin: number,
+): Promise<TabRow[]> {
   const res = await client.request(ControlCommand.TestMigrateTab, [srcWin, tabIdx, dstWin]);
   const out = String(res[1] ?? "");
   if (res[0] !== 0) {
@@ -62,7 +68,7 @@ function describe(rows: TabRow[]): string {
   return [...wins].map((w, i) => `win${i}: ${(w ?? []).join(" ")}`).join(" | ");
 }
 
-async function waitFor(client: ControlClient, want: string, what: string): Promise<void> {
+export async function waitFor(client: ControlClient, want: string, what: string): Promise<void> {
   await pollUntil(
     async () => describe(await migrate(client, 0, -1, 0)),
     (got) => got === want,
@@ -88,7 +94,7 @@ function otherFrame(pid: number, frame: number): number {
 
 // where to press on the tab named `name`: the window that gets the mouse
 // messages and the point in its client pixels
-async function tabPoint(
+export async function tabPoint(
   client: ControlClient,
   frame: number,
   name: string,
@@ -100,7 +106,7 @@ async function tabPoint(
     for (const m of raw.matchAll(/^dx=(\d+) text=(.*)\n {2}at x=(-?\d+) y=(-?\d+) dy=(\d+)$/gm)) {
       if (m[2]!.trim() === name) {
         const x = +m[3]! + Math.floor(+m[1]! / 3);
-        const y = +m[4]! + Math.floor(+m[5]! / 2);
+        const y = +m[4]! + Math.floor(+m[5]! / 3);
         return { hwnd: frame, x: Math.round(x * scale), y: Math.round(y * scale) };
       }
     }
@@ -133,7 +139,7 @@ function describeDirty(rows: TabRow[]): string {
   return [...wins].map((w, i) => `win${i}: ${(w ?? []).join(" ")}`).join(" | ");
 }
 
-async function waitForDirty(client: ControlClient, want: string, what: string): Promise<TabRow[]> {
+export async function waitForDirty(client: ControlClient, want: string, what: string): Promise<TabRow[]> {
   let rows: TabRow[] = [];
   await pollUntil(
     async () => {
@@ -238,6 +244,12 @@ export async function testit(): Promise<void> {
     // the release arrives at the window the press started in, in its coordinates
     const origin = clientToScreen(from.hwnd, 0, 0);
     const up = { x: drop.x - origin.x, y: drop.y - origin.y };
+    // Keep the real pointer on the starting tab. A physical mouse-leave with
+    // no actual button held cancels GPUI's injected drag before the drop.
+    if (!setCursorPos(fromScreen.x, fromScreen.y)) {
+      throw new Error("tab-drag-to-window: could not position the drag cursor");
+    }
+    await Bun.sleep(100);
     postMessage(from.hwnd, WM_LBUTTONDOWN, MK_LBUTTON, packCoords(from.x, from.y));
     postMessage(from.hwnd, WM_MOUSEMOVE, MK_LBUTTON, packCoords(from.x, from.y + 40));
     postMessage(from.hwnd, WM_MOUSEMOVE, MK_LBUTTON, packCoords(up.x, up.y));

@@ -52,6 +52,7 @@ struct TabsUI {
     gp::Entity<TabsView> view;
     // which tab the pointer is over, -1 for none
     int highlighted = -1;
+    bool plainTabPress = false;
     // Chrome-like close: keep tab widths frozen after closing with the ✕ so
     // the next tab's ✕ lands under the cursor
     bool widthFrozen = false;
@@ -74,6 +75,13 @@ struct TabsUI {
     gpui::Bounds barBounds{};
 };
 
+static TabsUI* Ui(MainWindow* win) {
+    if (!win->tabsUI) {
+        win->tabsUI = new TabsUI();
+    }
+    return win->tabsUI;
+}
+
 struct TabsView {
     MainWindow* win = nullptr;
 
@@ -89,6 +97,12 @@ struct TabsView {
     static void OnTabHover(TabsView* self, gp::Ctx* cx, const gp::HoverEvent* ev, int64_t idx);
     static void OnTabDrop(TabsView* self, gp::Ctx* cx, const gp::DropEvent* ev, int64_t idx);
     static void OnTabDragMove(TabsView* self, gp::Ctx* cx, const gp::DragMoveEvent* ev);
+    static void OnCloseDown(TabsView* self, gp::Ctx* cx, const gp::MouseDownEvent* ev) {
+        if (ev->button == gp::MouseButton::Left) {
+            Ui(self->win)->plainTabPress = false;
+            gp::WindowStopPropagation(cx);
+        }
+    }
     static void OnTabClose(TabsView* self, gp::Ctx* cx, const gp::ClickEvent*, int64_t idx);
     static void OnBarLeave(TabsView* self, gp::Ctx* cx, const gp::HoverEvent* ev);
     static void OnBarUpOut(TabsView* self, gp::Ctx* cx, const gp::MouseUpEvent* ev);
@@ -101,13 +115,6 @@ struct TabsView {
 static uint32_t ActTabMenu() {
     static uint32_t id = gp::ActionOf(GStrL("sumatra::TabMenu"));
     return id;
-}
-
-static TabsUI* Ui(MainWindow* win) {
-    if (!win->tabsUI) {
-        win->tabsUI = new TabsUI();
-    }
-    return win->tabsUI;
 }
 
 void TabsUIDelete(MainWindow* win) {
@@ -318,7 +325,7 @@ void TabsView::OnTabDown(TabsView* self, gp::Ctx* cx, const gp::MouseDownEvent* 
         TabsUI* ui = Ui(win);
         ui->frozenDx = TabWidth(win, win->frameRc.dx);
         ui->widthFrozen = true;
-        CloseTab(tab, false);
+        CloseTabSelection(tab);
         gp::Notify(cx);
         return;
     }
@@ -326,13 +333,22 @@ void TabsView::OnTabDown(TabsView* self, gp::Ctx* cx, const gp::MouseDownEvent* 
         // the context menu opens when the button comes up (OnTabUp)
         return;
     }
-    TabsSelect(win, (int)idx);
+    bool ctrl = OS_DARWIN ? ev->modifiers.platform : ev->modifiers.control;
+    Ui(win)->plainTabPress = tab->multiSelected && !ctrl && !ev->modifiers.shift;
+    if (!TabsHandlePress(win, (int)idx, ctrl, ev->modifiers.shift)) {
+        TabsSelect(win, (int)idx);
+    }
     gp::Notify(cx);
 }
 
 // orig's TabsContextMenu, from the right button going up over a tab; the tab
 // is not selected
 void TabsView::OnTabUp(TabsView* self, gp::Ctx* cx, const gp::MouseUpEvent* ev, int64_t idx) {
+    if (ev->button == gp::MouseButton::Left && Ui(self->win)->plainTabPress && !cx->win->pressedMoved) {
+        Ui(self->win)->plainTabPress = false;
+        TabsClearSelection(self->win);
+        gp::Notify(cx);
+    }
     if (!IsContextClick(ev->button, ev->modifiers)) {
         return;
     }
@@ -492,6 +508,10 @@ static MainWindow* MainWindowAtRelease(gp::Window* from, const gp::MouseUpEvent*
 
 // ng: orig's TabsCtrl::MigrationEvent - a tab released outside the strip
 void TabsView::OnBarUpOut(TabsView* self, gp::Ctx* cx, const gp::MouseUpEvent* ev) {
+    // A canceled press (e.g. lost capture) also reaches OnMouseUpOut.
+    if (ev->canceled || !cx->win->pressedMoved) {
+        return;
+    }
     MainWindow* win = self->win;
     const gp::DragPayload* drag = gp::WindowActiveDrag(cx);
     if (!drag || !str::Eq(FromGpui(drag->kind), StrL("sumatra-tab"))) {
@@ -565,7 +585,7 @@ void TabsView::OnTabClose(TabsView* self, gp::Ctx* cx, const gp::ClickEvent*, in
     TabsUI* ui = Ui(win);
     ui->frozenDx = TabWidth(win, win->frameRc.dx);
     ui->widthFrozen = true;
-    CloseTab(tab, false);
+    CloseTabSelection(tab);
     gp::Notify(cx);
 }
 
@@ -665,6 +685,7 @@ static gp::El* CloseButton(MainWindow* win, gp::Ctx* cx, int idx) {
         ->WithSize(gp::UiSize::XSmall)
         ->OnClick(gp::ListenTo(Ui(win)->view, &TabsView::OnTabClose, (intptr_t)idx))
         ->IntoEl()
+        ->OnMouseDown(gp::ListenTo(Ui(win)->view, &TabsView::OnCloseDown))
         ->W(kTabCloseDx)
         ->Shrink0();
 }
@@ -705,6 +726,9 @@ static gp::El* BuildTab(MainWindow* win, gp::Ctx* cx, int idx, int tabDx) {
     bool isSelected = preview ? (tab == preview) : IsCurrentTab(win, tab);
     bool isUnderMouse = ui->highlighted == idx;
     Color bgCol = TabBgColor(tab, isSelected, isUnderMouse);
+    if (tab->multiSelected && !isSelected) {
+        bgCol = AccentColor(ThemeActiveTabBackgroundColor(), 20);
+    }
     Color textCol = TabTextColorForBackground(ThemeWindowTextColor(), bgCol);
     if (tab->loadState == WindowTab::LoadState::Error) {
         // a tab whose document failed to load shows its title in red, shaded
@@ -740,6 +764,9 @@ static gp::El* BuildTab(MainWindow* win, gp::Ctx* cx, int idx, int tabDx) {
                      ->OnMouseDown(gp::ListenTo(Ui(win)->view, &TabsView::OnTabDown, (intptr_t)idx))
                      ->OnMouseUp(gp::ListenTo(Ui(win)->view, &TabsView::OnTabUp, (intptr_t)idx))
                      ->OnHover(gp::ListenTo(Ui(win)->view, &TabsView::OnTabHover, (intptr_t)idx));
+    if (tab->multiSelected) {
+        el->BorderT(2, ToGpui(MkRgb(0x1a, 0x73, 0xe8)));
+    }
     if (StripGroup* g = StripGroupOf(win, tab)) {
         el->BorderB(3, ToGpui(g->color));
     }

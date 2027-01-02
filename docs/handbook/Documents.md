@@ -20,6 +20,8 @@ Open an OFD document with `Ctrl + O`. Use **Show Signatures** to inspect signatu
 
 Use `Ctrl + Tab` to switch between tabs, or `Ctrl + Page Down` and `Ctrl + Page Up` to move to a neighbouring tab. `Ctrl + W` closes a tab. `Ctrl + Shift + T` reopens a recently closed document when its history is available.
 
+To work with several tabs together, hold `Ctrl` (`Command` on macOS) and click another document tab, or `Shift` and click to select a range from the active tab. Drag a selected tab to reorder or move the selection together. `Ctrl + W` closes the selected documents, with the usual prompts for unsaved work. Click a single tab without dragging or holding a modifier to clear the selection.
+
 Use `Ctrl + N` for a separate window. In advanced settings, `UseTabs` controls the layout inside a window. `ReuseInstance` controls whether an existing reader process handles a new request to open a file.
 
 ## Inspect a document

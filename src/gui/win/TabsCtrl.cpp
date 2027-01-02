@@ -137,6 +137,9 @@ Color TabCtrl::BgColor() {
     Color inactive = GetColor(kColTabInactiveBg);
     bool isSelected = IsSelected();
     bool isUnderMouse = IsUnderMouse();
+    if (ti->multiSelected && !isSelected) {
+        return AccentColor(selected, 20);
+    }
     // a tab with a color of its own keeps it, shaded when it isn't selected
     if (!IsSpecialColor(ti->tabColor)) {
         if (isSelected) {
@@ -238,6 +241,9 @@ void TabCtrl::Paint(VirtPaintCtx& ctx) {
     }
 
     gfx->FillRect(r, tabBgCol);
+    if (ti->multiSelected) {
+        gfx->FillRect({r.x, r.y, r.dx, DpiScale(2)}, MkRgb(0x1a, 0x73, 0xe8));
+    }
 
     bool isRtl = IsTabsRtl(hwnd);
     PlatformFont* font = tabsCtrl->GetFont();
@@ -974,7 +980,7 @@ static void TriggerSelectionChanged(TabsCtrl* tabs) {
     tabs->onSelectionChanged.Call(&ev);
 }
 
-static bool TriggerSelectionChanging(TabsCtrl* tabs, int idx) {
+static bool TriggerSelectionChanging(TabsCtrl* tabs, int idx, const VirtMouseEvent& mouse) {
     if (!tabs->onSelectionChanging.IsValid()) {
         // allow changing
         return false;
@@ -983,6 +989,8 @@ static bool TriggerSelectionChanging(TabsCtrl* tabs, int idx) {
     TabsCtrl::SelectionChangingEvent ev;
     ev.tabs = tabs;
     ev.tabIdx = idx;
+    ev.ctrl = mouse.isCtrl;
+    ev.shift = mouse.isShift;
     tabs->onSelectionChanging.Call(&ev);
     return ev.preventChanging;
 }
@@ -1051,10 +1059,11 @@ static void UpdateAfterDrag(TabsCtrl* tabsCtrl, int tabIdxFrom, int tabIdxTo) {
 void TabsCtrl::OnTabMouseDown(TabCtrl* tab, VirtMouseEvent& ev) {
     int idx = tab->Idx();
     UpdateHover(idx);
+    plainTabPress = tab->ti->multiSelected && !ev.isCtrl && !ev.isShift;
+    if (TriggerSelectionChanging(this, idx, ev)) {
+        return;
+    }
     if (idx != selectedIdx) {
-        if (TriggerSelectionChanging(this, idx)) {
-            return;
-        }
         SetSelected(idx);
         TriggerSelectionChanged(this);
         // LoadModelIntoTab() can pump messages; ensure tabs are fully painted.
@@ -1223,6 +1232,7 @@ LRESULT TabsCtrl::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         }
 
         case WM_LBUTTONDOWN: {
+            plainTabPress = false;
             // a ✕ closes only when both press and release are on it
             tabBeingClosed = overClose ? tabUnderMouse : -1;
             LRESULT res = 0;
@@ -1256,6 +1266,10 @@ LRESULT TabsCtrl::WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             UpdateHover(tabUnderMouse);
 
             if (!droppingTab) {
+                if (plainTabPress && onPlainTabClick.IsValid()) {
+                    plainTabPress = false;
+                    onPlainTabClick.Call();
+                }
                 LRESULT res = 0;
                 if (vroot) {
                     vroot->OnMessage(msg, wp, lp, res);
