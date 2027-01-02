@@ -40129,3 +40129,66 @@ pt:Seguir a leitura
 :Update Position
 de:Position aktualisieren
 pt:Actualizar posição
+:Find in Files
+de:In Dateien suchen
+pt:Pesquisar em ficheiros
+:Find in Files...
+de:In Dateien suchen…
+pt:Pesquisar em ficheiros…
+:Search Folder or Open Tabs...
+de:Ordner oder offene Tabs durchsuchen…
+pt:Pesquisar numa pasta ou nos separadores abertos…
+:Find: Toggle Wildcards
+de:Suche: Platzhalter umschalten
+pt:Pesquisa: alternar caracteres universais
+:Use Wildcards
+de:Platzhalter verwenden
+pt:Usar caracteres universais
+:Dock Find to Sidebar
+de:Suche an Seitenleiste andocken
+pt:Ancorar pesquisa na barra lateral
+:Dock to sidebar
+de:An Seitenleiste andocken
+pt:Ancorar na barra lateral
+:Choose a local folder
+de:Lokalen Ordner auswählen
+pt:Escolher uma pasta local
+:Choose an existing folder
+de:Vorhandenen Ordner auswählen
+pt:Escolher uma pasta existente
+:Could not start search
+de:Suche konnte nicht gestartet werden
+pt:Não foi possível iniciar a pesquisa
+:Enter text to find
+de:Suchtext eingeben
+pt:Introduzir texto a pesquisar
+:Folder:
+de:Ordner:
+pt:Pasta:
+:Include subfolders
+de:Unterordner einbeziehen
+pt:Incluir subpastas
+:Invalid regular expression
+de:Ungültiger regulärer Ausdruck
+pt:Expressão regular inválida
+:Open tabs only
+de:Nur offene Tabs
+pt:Apenas separadores abertos
+:Regular expression
+de:Regulärer Ausdruck
+pt:Expressão regular
+:Result limit reached
+de:Ergebnisgrenze erreicht
+pt:Limite de resultados atingido
+:Search text in PDF files
+de:Text in PDF-Dateien suchen
+pt:Pesquisar texto em ficheiros PDF
+:Skipped:
+de:Übersprungen:
+pt:Ignorados:
+:Matches:
+de:Treffer:
+pt:Correspondências:
+:PDFs:
+de:PDFs:
+pt:PDFs:

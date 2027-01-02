@@ -4,8 +4,7 @@
 // ng: orig's FindBar.cpp is a WS_POPUP window owned by the frame, with a
 // DropDown, a VirtText status slot and six VirtIconButtons. Here the bar is an
 // absolutely positioned gpui card at the top right of the canvas, built every
-// frame from this state. The floating find window (orig FindWindow.cpp, the
-// SearchUIFloating variant with the results list) is not ported.
+// frame from this state. The floating results list lives in FindWindow.cpp.
 
 namespace gpui {
 struct Ctx;
@@ -46,8 +45,12 @@ struct FindBar {
 gpui::El* FindBarBuild(MainWindow* win, gpui::Ctx* cx);
 
 void DeleteFindBar(MainWindow* win);
-void ShowFindBar(MainWindow* win);
-void HideFindBar(MainWindow* win);
+void ShowFindBar(MainWindow* win, bool focus = true);
+void HideFindBar(MainWindow* win, bool switchingTab = false);
+void SaveTabFind(MainWindow* win);
+void ResetTabFind(MainWindow* win);
+void SetTabFindInputs(MainWindow* win, Str text, Str pages);
+StrVec& FindHistory(MainWindow* win);
 bool IsFindBarVisible(MainWindow* win);
 bool IsFindUIVisible(MainWindow* win);
 void FindBarReposition(MainWindow* win);
@@ -55,9 +58,15 @@ void FindBarSetStatus(MainWindow* win, Str s, int totalHits = -1);
 void FocusFindEditSelectAll(MainWindow* win);
 // the find text field, shared by the compact bar and the floating window
 gpui::InputState* EnsureFindEdit(MainWindow* win);
-// switch between the compact bar and the floating window (SearchUIFloating)
+// Switch the current tab and remember the choice for tabs opening Find for the first time.
 void ToggleFloatingFindUI(MainWindow* win);
+bool FindInSidebar(MainWindow* win);
+void SetFindWindowDocked(MainWindow* win, bool docked);
+void SwitchFindUI(MainWindow* win);
+Rect SavedFindWindowPos(MainWindow* win);
+void SaveFindWindowPos(MainWindow* win, Rect pos);
 void RecreateFindBar(MainWindow* win);
+Str FindUiStatus(MainWindow* win);
 TempStr FindUiStateResultTemp(Str action, int* exitCodeOut = nullptr);
 
 // ng: orig talks to the find box through the win32 combo box helpers
@@ -98,8 +107,10 @@ void StartPickedFindTerm(MainWindow* win, Str term);
 #endif
 void FindBarSetMatchCaseChecked(MainWindow* win, bool checked);
 void FindBarSetMatchWholeWordChecked(MainWindow* win, bool checked);
+void FindBarSetWildcardsChecked(MainWindow* win, bool checked);
 void FindBarSyncHistory(MainWindow* win);
 
+constexpr int kFindSidebarDx = 320;
 constexpr int kFindBarPadding = 6;
 
 constexpr int kFindBarGap = 4;

@@ -73,7 +73,9 @@ import { testit as issue6201 } from "./issue-6201.ts";
 import { testit as issue6194 } from "./issue-6194.ts";
 import { testit as inkAnnotationBounds } from "./ink-annotation-bounds.ts";
 import { testit as issue6197 } from "./issue-6197.ts";
+import { testit as findWildcards } from "./find-wildcards.ts";
 import { testit as findMatchSelect } from "./issue-find-match-select.ts";
+import { testit as findInFiles } from "./find-in-files.ts";
 import { testit as findResultsSorted } from "./find-results-sorted.ts";
 import { testit as findScrollbarMarkers } from "./find-scrollbar-markers.ts";
 import { testit as findWindowLayout } from "./find-window-layout.ts";
@@ -706,6 +708,8 @@ import { testit as hexView } from "./hex-view.ts";
 import { testit as codexProvider } from "./codex-provider.ts";
 import { testit as agyProvider } from "./agy-provider.ts";
 import { testit as advSettingsFreshDefaults } from "./adv-settings-fresh-defaults.ts";
+import { testit as issue6789 } from "./issue-6789.ts";
+import { testit as issue6801 } from "./issue-6801.ts";
 import { testit as issue6137AdvSettings } from "./issue-6137-adv-settings.ts";
 import { testit as advSettingsHomeReload } from "./adv-settings-home-reload.ts";
 import { testit as advSettingsExternalReload } from "./adv-settings-external-reload.ts";
@@ -1215,7 +1219,9 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6194", issue6194],
   ["ink-annotation-bounds", inkAnnotationBounds],
   ["issue-6197", issue6197],
+  ["find-wildcards", findWildcards],
   ["issue-find-match-select", findMatchSelect],
+  ["find-in-files", findInFiles],
   ["find-results-sorted", findResultsSorted],
   ["find-scrollbar-markers", findScrollbarMarkers],
   ["find-window-layout", findWindowLayout],
@@ -1485,6 +1491,8 @@ export const tests: NamedTest[] = orderForReuse([
   ["adv-settings-enter", advSettingsEnter],
   ["hex-view", hexView],
   ["adv-settings-fresh-defaults", advSettingsFreshDefaults],
+  ["issue-6789", issue6789],
+  ["issue-6801", issue6801],
   ["issue-6137-adv-settings", issue6137AdvSettings],
   ["adv-settings-home-reload", advSettingsHomeReload],
   ["adv-settings-external-reload", advSettingsExternalReload],

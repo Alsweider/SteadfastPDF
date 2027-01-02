@@ -12,8 +12,7 @@ struct FindWindowUI;
 struct ToolWindow;
 
 // ng: orig's FindWindowWnd is an owned WS_POPUP | WS_THICKFRAME tool window.
-// Here the floating find UI is a card inside the frame, dragged by its header
-// and remembered in gSettings->searchUIWindowPos, so this holds its state.
+// The floating UI uses a tool window or a card dragged by its header.
 struct FindWindowWnd {
     FindWindowUI* ui = nullptr;
     // orig's window, where the platform can have one (gui/ToolWindow.h);
@@ -41,8 +40,8 @@ struct FindWindowWnd {
 };
 
 void DeleteFindWindow(MainWindow* win);
-void ShowFindWindow(MainWindow* win);
-void HideFindWindow(MainWindow* win);
+void ShowFindWindow(MainWindow* win, bool focus = true);
+void HideFindWindow(MainWindow* win, bool switchingTab = false);
 bool IsFindWindowVisible(MainWindow* win);
 void FindWindowSetStatus(MainWindow* win, Str s, int totalHits = -1);
 void FindWindowRefreshResults(MainWindow* win, bool allowNavigation = true);

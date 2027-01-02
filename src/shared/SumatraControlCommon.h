@@ -77,6 +77,7 @@ bool IntArg(ControlRequest* req, size_t idx, i32& valOut);
 void AppendError(ControlRequest* req, Str msg);
 void AppendTestResult(ControlRequest* req, int exitCode, Str result);
 void TestPdfAdjustment(ControlRequest*);
+void TestFindInFiles(ControlRequest*);
 
 struct PacketReader {
     const u8* data = nullptr;
@@ -378,6 +379,8 @@ enum class ControlCmd : u16 {
     TestClassicCursorDiagnostic = 201,
     TestLocalDocumentNetwork = 202,
     TestOptionalHanFont = 203,
+    // [op, query, folder, options] or ["open", row] in Find in Files
+    TestFindInFiles = 204,
 };
 
 enum class ControlFrameAction : u8 {

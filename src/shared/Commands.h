@@ -463,8 +463,11 @@ enum {
     CmdToggleVerticalTabs = 657,
     CmdTabOverview = 658,
     CmdRenameTab = 659,
+    CmdFindInFiles = 660,
+    CmdFindToggleWildcards = 661,
+    CmdFindSidebar = 662,
 
-    CmdLast = 659,
+    CmdLast = 662,
     CmdFirstCustom = CmdLast + 100,
 
     // aliases, at the end to not mess ordering

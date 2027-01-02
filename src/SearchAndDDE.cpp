@@ -42,9 +42,9 @@
 #include "SearchAndDDE.h"
 #include "SearchAndDDECommon.h"
 
-void ApplyFindHistory(DropDown* dd) {
+void ApplyFindHistory(MainWindow* win, DropDown* dd) {
     if (dd) {
-        dd->SetItemsKeepText(gFindHistory);
+        dd->SetItemsKeepText(FindHistory(win));
     }
 }
 
@@ -173,6 +173,7 @@ void FindSetToolbarBusy(MainWindow* win, bool busy) {
     SetToolbarButtonEnableState(win, CmdFindNext, !busy);
     SetToolbarButtonEnableState(win, CmdFindToggleMatchCase, !busy);
     SetToolbarButtonEnableState(win, CmdFindToggleMatchWholeWord, !busy);
+    SetToolbarButtonEnableState(win, CmdFindToggleWildcards, !busy && win->AsFixed());
 }
 
 void FindWindowDocChanged(MainWindow* win) {

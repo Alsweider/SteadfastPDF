@@ -470,6 +470,9 @@ const commandsRaw = [
     "CmdToggleVerticalTabs", "Toggle Vertical Tabs",
     "CmdTabOverview", "Open Tabs Overview",
     "CmdRenameTab", "Rename Tab...",
+    "CmdFindInFiles", "Find in Files...",
+    "CmdFindToggleWildcards", "Find: Toggle Wildcards",
+    "CmdFindSidebar", "Dock Find to Sidebar",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them
@@ -483,6 +486,7 @@ export const commandAltDescs: [string, string][] = [
     ["CmdAdvancedSettings", "Advanced Options..."],
     ["CmdManageOptionalFonts", "Source Han Serif"],
     ["CmdRecognizeTextOnPage", "OCR This Page"],
+    ["CmdFindInFiles", "Search Folder or Open Tabs..."],
 ];
 
 // Commands that switch something on and off. They take an optional bool
@@ -496,7 +500,7 @@ const notToggles = new Set([
 ]);
 // prettier-ignore
 const extraToggles = [
-    "CmdFavoriteToggle", "CmdFindToggleMatchCase", "CmdFindToggleMatchWholeWord",
+    "CmdFavoriteToggle", "CmdFindToggleMatchCase", "CmdFindToggleMatchWholeWord", "CmdFindToggleWildcards",
     "CmdInvertColors", "CmdSelectTextViaKeyboard",
 ];
 export const toggleCommands: string[] = [

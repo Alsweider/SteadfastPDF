@@ -22,6 +22,31 @@ struct ReadAloudHighlightMap;
 
 struct PdfSigResult;
 struct OcrBatchReport;
+struct FindMatch;
+
+// The window owns the controls and workers. A tab moved to another window
+// also needs to recover the active match in a new TextSearch.
+struct TabFindState {
+    Str text;
+    Str pages;
+    bool visible = false;
+    bool matchCase = false;
+    bool wholeWord = false;
+    bool wildcards = false;
+    bool startMarked = false;
+    bool pending = false;
+    int browserPage = 0;
+    int browserHit = 0;
+    bool modified = false;
+    bool capped = false;
+    bool snippets = false;
+    u64 activeMatch = 0;
+    u64 revision = 0;
+    void* engine = nullptr; // identity of a completed count, never dereferenced
+    Vec<u64> positions;
+    Vec<FindMatch> matches;
+    ~TabFindState();
+};
 
 #if defined(SUMATRA_NG)
 enum class SidebarContent {
@@ -95,6 +120,12 @@ constexpr i64 kTabFileSizeUnknown = -2;
 /* (none of these depend on MainWindow, so that a WindowTab could
    be moved between windows once this is supported) */
 struct WindowTab {
+    enum class FindMode {
+        Default,
+        Compact,
+        Floating,
+        Sidebar,
+    };
     enum class LoadState {
         None,
         Loading,
@@ -163,7 +194,19 @@ struct WindowTab {
     // why the load failed, shown under the error message (owned; empty if we
     // couldn't tell). See FileLoadErrorReasonTemp()
     Str loadErrorReason;
+    // Keep the presentation even while Find is closed. New searches in other
+    // tabs may change the defaults before this tab is shown again.
+    FindMode findMode = FindMode::Default;
+    Rect findWindowPos;
+    TabFindState* savedFind = nullptr;
+    StrVec findHistory;
     Str pendingFindText;
+    // A Find in Files result selected while a restored tab is still loading.
+    struct {
+        int page = 0;
+        int start = 0;
+        int end = 0;
+    } pendingFileMatch;
     bool searchScannedPages = false;
     bool autoOcr = false;
     u64 autoOcrRevision = 0;

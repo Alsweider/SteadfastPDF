@@ -106,8 +106,10 @@
 #include "TextSearch.h"
 #include "AppTools.h"
 #include "SearchAndDDE.h"
+#include "FindInFilesCommon.h"
 #include "ReuseInstance.h"
 #include "FindBar.h"
+#include "FindWindow.h"
 #include "Toolbar.h"
 #include "ReadingBar.h"
 #include "ReadingAutoScroll.h"
@@ -399,6 +401,8 @@ void ReloadSettingsUpdateWindows() {
     AddFavoriteOnSettingsReloaded();
     for (MainWindow* win : gWindows) {
         UpdateWindowTitle(win);
+        FindBarSyncHistory(win);
+        FindWindowSyncHistory(win);
         // does nothing if the mode didn't change
         ShowOrHideToolbar(win);
         AppShellSyncCanvasSize(win);
@@ -1919,6 +1923,7 @@ static WindowTab* ShowDocumentlessTab(MainWindow* win, Str fullPath, LoadReuse r
     win->currPageNo = 0;
     ClearTocBox(win);
     InvalidateFindForDocumentChange(win);
+    AnnotFilterTabChanged(win);
     UpdateWindowTitle(win);
     RebuildMenuBar(win);
     TabsUIOnTabsChanged(win);
@@ -2300,6 +2305,7 @@ static MainWindow* LoadDocumentFinish(MainWindow* win, Str fullPath, DocControll
     // win->ctrl points at the new one
     ClearTocBox(win);
     InvalidateFindForDocumentChange(win);
+    AnnotFilterTabChanged(win);
 
     // Never load settings from a preexisting state if the user doesn't wish to
     FileState* fs = nullptr;
@@ -4490,7 +4496,9 @@ void CloseTab(WindowTab* tab, bool quitIfLast) {
     }
     CloseAnnotationUiForTab(tab);
 
-    AbortFinding(win, true);
+    if (IsCurrentTab(win, tab)) {
+        AbortFinding(win, true);
+    }
     if (!TabStillInWindow(win, tab)) {
         return;
     }
@@ -4498,6 +4506,7 @@ void CloseTab(WindowTab* tab, bool quitIfLast) {
     // toolbar, which would otherwise stay on screen after the tab is gone
     if (IsCurrentTab(win, tab)) {
         HideFindBar(win);
+        ResetTabFind(win);
         HideSelectionToolbar(win);
     }
     // Stop eventual TTS reading. The full reset (rather than just
@@ -7564,6 +7573,13 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             ToggleKeyboardLinkFollowing(win);
             break;
 
+        case CmdFindInFiles:
+            ShowFindInFiles(win);
+            break;
+
+        case CmdFindSidebar:
+            SetFindWindowDocked(win, true);
+            break;
         case CmdFindHistory:
         case CmdFindFirst:
             // orig: Ctrl+F on the start page filters the file list instead
@@ -7591,6 +7607,9 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
 
         case CmdFindToggleMatchWholeWord:
             FindToggleMatchWholeWord(win);
+            break;
+        case CmdFindToggleWildcards:
+            FindToggleWildcards(win);
             break;
 
         case CmdFindNextSel:

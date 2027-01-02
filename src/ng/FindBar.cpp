@@ -198,8 +198,7 @@ void DeleteFindBar(MainWindow* win) {
 }
 
 // the compact overlay half of ShowFindBar
-void ShowCompactBar(MainWindow* win) {
-    // one find UI at a time: SearchUIFloating can change while the window is up
+void ShowCompactBar(MainWindow* win, bool focus) {
     if (IsFindWindowVisible(win)) {
         HideFindWindow(win);
     }
@@ -214,12 +213,12 @@ void ShowCompactBar(MainWindow* win) {
         gp::InputSetValue(win->findEdit, ToGpui(term));
     }
     win->findBar->visible = true;
-    win->findBar->wantFocus = true;
-    win->findBar->wantSelectAll = true;
+    win->findBar->wantFocus = focus;
+    win->findBar->wantSelectAll = focus;
     AppShellInvalidate(win);
 }
 
-void HideFindBar(MainWindow* win) {
+void HideFindBar(MainWindow* win, bool switchingTab) {
     win->searchStartMarked = false;
     // drop the cached results: they belong to this search/document and must not
     // be shown or navigated into after the find UI is reopened (e.g. on another
@@ -231,13 +230,13 @@ void HideFindBar(MainWindow* win) {
     }
     // drop the active TextSearch hit so closing find clears the highlight;
     // F3 still works (FindNext re-searches) and paints the new hit (#5802)
-    if (DisplayModel* dm = win->AsFixed()) {
+    if (DisplayModel* dm = win->AsFixed(); dm && !switchingTab) {
         if (dm->textSearch) {
             dm->textSearch->Reset();
         }
     }
     if (IsFindWindowVisible(win)) {
-        HideFindWindow(win);
+        HideFindWindow(win, switchingTab);
         return;
     }
     if (!win->findBar || !win->findBar->visible) {
@@ -256,63 +255,11 @@ bool IsFindBarVisible(MainWindow* win) {
     return win && win->findBar && win->findBar->visible;
 }
 
-// switch the find UI between the compact overlay and the floating window
-// (persists the choice in gSettings->searchUIFloating). orig carries the text,
-// the selection and the page range across for every window that has find open.
 void ToggleFloatingFindUI(MainWindow* win) {
-    struct FindUiSwitchState {
-        MainWindow* win = nullptr;
-        Str text;
-        Str pages;
-        bool hasText = false;
-    };
-    Vec<FindUiSwitchState> states;
-    for (MainWindow* w : gWindows) {
-        if (!IsFindUIVisible(w)) {
-            continue;
-        }
-        FindUiSwitchState state;
-        state.win = w;
-        if (w->findEdit) {
-            state.hasText = true;
-            state.text = str::Dup(FindEditTextTemp(w));
-        }
-        if (w->findPagesEdit) {
-            state.pages = str::Dup(FromGpui(gp::InputValue(w->findPagesEdit)));
-        }
-        VecAppend(states, state);
-    }
-
-    for (FindUiSwitchState& state : states) {
-        HideFindBar(state.win); // dispatches: hides whichever find UI is up
-    }
-
-    gSettings->searchUIFloating = !gSettings->searchUIFloating;
-    ScheduleSaveSettings();
-
-    auto restore = [](FindUiSwitchState& state) {
-        MainWindow* w = state.win;
-        ShowFindBar(w); // shows the now-active UI
-        if (state.hasText && w->findEdit) {
-            FindEditSetText(w, state.text); // restores the text, re-runs the search
-        }
-        if (len(state.pages) > 0 && w->findPagesEdit) {
-            gp::InputSetValue(w->findPagesEdit, ToGpui(state.pages));
-        }
-    };
-    // Restore the initiating window last so switching another window does not
-    // steal focus from it.
-    for (FindUiSwitchState& state : states) {
-        if (state.win != win) {
-            restore(state);
-        }
-    }
-    for (FindUiSwitchState& state : states) {
-        if (state.win == win) {
-            restore(state);
-        }
-        str::Free(state.text);
-        str::Free(state.pages);
+    // Both views use the same input. Rebuild the results cleared on hide.
+    SwitchFindUI(win);
+    if (FindEditTextLen(win) > 0) {
+        OnFindBarTextChanged(win);
     }
 }
 
@@ -328,6 +275,13 @@ void RecreateFindBar(MainWindow* win) {
     if (wasVisible) {
         ShowFindBar(win);
     }
+}
+
+Str FindUiStatus(MainWindow* win) {
+    if (IsFindWindowVisible(win)) {
+        return win->findWindow->status;
+    }
+    return IsFindBarVisible(win) ? win->findBar->status : Str{};
 }
 
 // the current document may not support find (e.g. switched to an image-only
@@ -467,6 +421,12 @@ void FindBarView::OnCmd(FindBarView* self, gp::Ctx* cx, const gp::ClickEvent*, i
         case CmdFindToggleMatchWholeWord:
             FindToggleMatchWholeWord(win);
             break;
+        case CmdFindToggleWildcards:
+            FindToggleWildcards(win);
+            break;
+        case CmdFindSidebar:
+            SetFindWindowDocked(win, true);
+            break;
         case kFindBarPinCmdId:
             ToggleFloatingFindUI(win);
             break;
@@ -526,7 +486,6 @@ static gp::El* BarButton(FindBar* bar, gp::Ctx* cx, Str id, gp::IconName icon, S
                          ->Compact()
                          ->WithSize(gp::UiSize::Small)
                          ->Size((float)rowPx)
-                         ->Selected(selected)
                          ->Tooltip(GpuiDup(cx->a, tooltip))
                          ->OnClick(gp::ListenTo(bar->ui->view, &FindBarView::OnCmd, (intptr_t)cmdId));
     if (svg) {
@@ -537,7 +496,8 @@ static gp::El* BarButton(FindBar* bar, gp::Ctx* cx, Str id, gp::IconName icon, S
         b->Label(GpuiDup(cx->a, label));
     }
     // orig's VirtButton fires for any mouse button
-    return b->IntoEl()->OnMouseUp(gp::ListenTo(bar->ui->view, &FindBarView::OnCmdUp, (intptr_t)cmdId));
+    return FindButtonEl(cx, b, selected)
+        ->OnMouseUp(gp::ListenTo(bar->ui->view, &FindBarView::OnCmdUp, (intptr_t)cmdId));
 }
 
 gp::El* FindBarBuild(MainWindow* win, gp::Ctx* cx) {
@@ -567,7 +527,7 @@ gp::El* FindBarBuild(MainWindow* win, gp::Ctx* cx) {
 
     // orig's ApplyFindHistory
     FindBarUI* ui = bar->ui;
-    const StrVec& history = FindHistory();
+    const StrVec& history = FindHistory(win);
     Str first = len(history) > 0 ? history[0] : Str{};
     if (!ui->ddHistory.app) {
         ui->ddHistory.Init(cx->app);
@@ -607,6 +567,14 @@ gp::El* FindBarBuild(MainWindow* win, gp::Ctx* cx) {
     card->Child(BarButton(bar, cx, StrL("find-word"), gp::IconName::None, {},
                           AppendCmdAccel(Tr("Match Whole Word"), CmdFindToggleMatchWholeWord),
                           CmdFindToggleMatchWholeWord, win->findMatchWholeWord, rowPx, gIconMatchWholeWord));
+    if (win->AsFixed()) {
+        card->Child(BarButton(bar, cx, StrL("find-wildcards"), gp::IconName::None, {},
+                              AppendCmdAccel(Tr("Use Wildcards"), CmdFindToggleWildcards), CmdFindToggleWildcards,
+                              win->findWildcards, rowPx, gIconWildcards));
+    }
+    card->Child(BarButton(bar, cx, StrL("find-sidebar"), gp::IconName::None, {},
+                          AppendCmdAccel(Tr("Dock to sidebar"), CmdFindSidebar), CmdFindSidebar, false, rowPx,
+                          gIconSidebar));
     card->Child(BarButton(bar, cx, StrL("find-pin"), gp::IconName::ExternalLink, {}, Tr("Open in a window"),
                           kFindBarPinCmdId, false, rowPx));
     card->Child(
@@ -651,6 +619,7 @@ gp::El* FindBarBuild(MainWindow* win, gp::Ctx* cx) {
 void FindBarSetMatchCaseChecked(MainWindow*, bool) {}
 
 void FindBarSetMatchWholeWordChecked(MainWindow*, bool) {}
+void FindBarSetWildcardsChecked(MainWindow*, bool) {}
 
 void FindEditShowHistory(MainWindow* win) {
     win->findHistoryWantOpen = true;
@@ -664,4 +633,8 @@ bool IsFindHistoryOpen(MainWindow* win) {
     return FindWindowHistoryOpen(win);
 }
 
-void FindBarSyncHistory(MainWindow*) {}
+void FindBarSyncHistory(MainWindow* win) {
+    if (win->findBar && win->findBar->ui) {
+        win->findBar->ui->historyLen = -1;
+    }
+}

@@ -74,6 +74,7 @@ void FindNext(MainWindow* win);
 void FindFirst(MainWindow* win);
 void FindToggleMatchCase(MainWindow* win);
 void FindToggleMatchWholeWord(MainWindow* win);
+void FindToggleWildcards(MainWindow* win);
 void OnFindBarTextChanged(MainWindow* win);
 bool ParseFindPageRange(Str s, int nPages, Vec<bool>& allowedOut);
 void FindDebounceTimerFired(MainWindow* win);
@@ -95,8 +96,7 @@ void EnsureFindSnippets(MainWindow* win);
 bool HasFindCountFor(MainWindow* win, Str text);
 
 struct DropDown;
-void RememberFindQuery(Str);
-void ApplyFindHistory(DropDown*);
+void ApplyFindHistory(MainWindow*, DropDown*);
 TempStr FindHistoryResultTemp(int* exitCodeOut);
 extern bool gIsStartup;
 extern StrVec gDdeOpenOnStartup;

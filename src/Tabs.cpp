@@ -47,6 +47,7 @@
 #include "TabsCommon.h"
 #include "StripGroups.h"
 #include "AnnotPlacement.h"
+#include "AnnotFilterToolbar.h"
 
 void UpdateTabPageText(WindowTab* tab) {
     if (!tab || !tab->win || !tab->win->tabsCtrl) {
@@ -201,6 +202,9 @@ void RemoveTab(WindowTab* tab) {
 MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point releasePt) {
     MainWindow* oldWin = tab->win;
 
+    if (IsCurrentTab(oldWin, tab)) {
+        FinishAnnotFilterEdit(oldWin);
+    }
     // Migration re-opens the document in the new window. Unsaved annotations
     // live only in the open engine, so hand that engine over instead of reading
     // the file again (#6711, #4740). The old tab must be gone first: its
@@ -222,6 +226,7 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point releasePt) {
         str::Free(tabName);
     };
 
+    MigratingTabFind find(tab, engine);
     RemoveTab(tab);
     if (engine) {
         // with no render in flight ~WindowTab deletes the controller right away
@@ -278,10 +283,14 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point releasePt) {
     // HwndSetFocus(newWin->hwndFrame);
     // newWin->RedrawAll(true);
     // TabsOnChangedDoc(newWin);
+    // AddTabToWindow selects the incoming tab. Save the destination's Find
+    // controls while they still belong to the outgoing tab (#6801).
+    SaveCurrentWindowTab(newWin);
     WindowTab* newTab = new WindowTab(newWin);
     newTab->SetFilePath(path);
     newTab->SetDisplayName(displayName);
     str::ReplaceWithCopy(&newTab->tabName, tabName);
+    find.AttachTo(newTab);
     newWin->currentTabTemp = AddTabToWindow(newWin, newTab);
     newWin->ctrl = nullptr;
     LoadArgs args(path, newWin);
@@ -696,11 +705,9 @@ void SaveCurrentWindowTab(MainWindow* win) {
     if (!win->tabsCtrl) {
         return;
     }
-    // the find UI (compact bar or floating window) belongs to the previous tab's
-    // search; close it when leaving the tab (HideFindBar also drops the cached
-    // results so the next tab can't show or navigate into the old document's
-    // matches)
-    HideFindBar(win);
+    // A pending focus-loss callback would commit the edit against the next tab.
+    FinishAnnotFilterEdit(win);
+    SaveTabFind(win);
     HideSelectionToolbar(win);
     ReadingAutoScrollHideBar(win);
     ReadingBarCancelDrag(win);

@@ -125,6 +125,7 @@
 #include "SvgIcons.h"
 #include "FindBar.h"
 #include "FindWindow.h"
+#include "FindInFilesCommon.h"
 #include "Translations.h"
 #include "uia/Provider.h"
 #include "SumatraConfig.h"
@@ -2119,6 +2120,7 @@ static void ReplaceDocumentInCurrentTab(LoadArgs* args, DocController* ctrl, Fil
     // or replace). Find UI text is kept; count restarts against the new engine
     // if find is still open. Must run after win->ctrl points at the new document.
     InvalidateFindForDocumentChange(win);
+    AnnotFilterTabChanged(win);
 
     EngineBase* engine = tab->GetEngine();
     if (engine) {
@@ -2818,6 +2820,7 @@ static void CreateFrameLayout(MainWindow* win) {
     win->sidebarMiddleSlot = new HwndSlot();
     win->sidebarBottomSlot = new HwndSlot();
     win->favoritesTabSlot = new HwndSlot();
+    win->findSidebarSlot = new HwndSlot();
     win->canvasSlot = new HwndSlot();
     win->aiChatSlot = new HwndSlot();
     win->tabsSlot = new HwndSlot();
@@ -2856,6 +2859,7 @@ static void CreateFrameLayout(MainWindow* win) {
     row->alignCross = CrossAxisAlign::Stretch;
     row->AddChild(sidebar);
     row->AddChild(win->sidebarSplitter);
+    row->AddChild(win->findSidebarSlot);
     row->AddChild(content, 1);
     row->AddChild(win->aiChatSplitter);
     row->AddChild(win->aiChatSlot);
@@ -3364,6 +3368,8 @@ void ReloadSettingsUpdateWindows() {
     AddFavoriteOnSettingsReloaded();
     for (MainWindow* win : gWindows) {
         RefreshTabTitles(win);
+        FindBarSyncHistory(win);
+        FindWindowSyncHistory(win);
         // does nothing if the mode didn't change
         ShowOrHideToolbar(win);
         UpdateFavoritesTree(win);
@@ -4888,6 +4894,8 @@ void LoadModelIntoTab(WindowTab* tab) {
         }
     }
 
+    AnnotFilterTabChanged(win);
+
     // Favorites tab: no document, no viewport — full-area tree via RelayoutFrame
     if (tab->IsFavoritesTab()) {
         InvalidateFindForDocumentChange(win);
@@ -4911,9 +4919,8 @@ void LoadModelIntoTab(WindowTab* tab) {
         return;
     }
 
-    // Find matches / count cache are for the previous tab's document. Drop them
-    // before paint (UpdateWindow below). Keeps find box text (#5308); rebuilds
-    // all-match highlights if find UI is still open.
+    // Drop the previous document's results before paint (UpdateWindow below).
+    // StartPendingSearch restores the incoming tab's Find session once loaded.
     InvalidateFindForDocumentChange(win);
 
     bool isBrowserTab = win->AsBrowser() != nullptr;
@@ -5925,17 +5932,19 @@ void CloseTab(WindowTab* tab, bool quitIfLast) {
     logf("CloseTab: tab: 0x%p win: 0x%p, hwndFrame: 0x%x, quitIfLast: %d, dm: 0x%p\n", tab, win, win->hwndFrame,
          (int)quitIfLast, tab->AsFixed());
 
-    AbortFinding(win, true);
+    if (IsCurrentTab(win, tab)) {
+        AbortFinding(win, true);
+    }
     if (!TabStillInWindow(win, tab)) {
         return;
     }
     // Dismiss find UI when closing the active tab so floating results from that
     // document cannot be clicked after a different tab is shown (issue #5807).
-    // Tab switches already call HideFindBar via SaveCurrentWindowTab.
     // Same for the floating selection/highlight toolbar: it holds a tab*
     // and would otherwise stay on screen after the tab is gone.
     if (IsCurrentTab(win, tab)) {
         HideFindBar(win);
+        ResetTabFind(win);
         HideSelectionToolbar(win);
         HideAnnotationHoverOverlay(win);
         // cancel now, while win->ctrl still matches this tab: RemoveTab nulls
@@ -7829,6 +7838,11 @@ static bool RelayoutFrame(MainWindow* win, bool updateToolbars, int sidebarDx) {
     SetVis(win->pageInfoBarSlot, infoBarRow);
     win->pageInfoBarSlot->dy = infoBarDy;
 
+    HWND findSidebar = FindSidebarHwnd(win);
+    SetVis(win->findSidebarSlot, findSidebar != nullptr);
+    int findDx = findSidebar ? std::min(DpiScale(kFindSidebarDx), bodyDx / 2) : 0;
+    win->findSidebarSlot->dx = findDx;
+    bodyDx -= findDx;
     int sidebarDxApplied = 0;
     if (sidebarVisible) {
         if (sidebarDx > 0) {
@@ -7847,7 +7861,8 @@ static bool RelayoutFrame(MainWindow* win, bool updateToolbars, int sidebarDx) {
         // (was hard-capped at half the frame, which cut long favorite names)
         int maxSidebarDx = std::max(kSidebarMinDx, bodyDx - kMinDocCanvasDx);
         sidebarDxApplied = limitValue(sidebarDxApplied, kSidebarMinDx, maxSidebarDx);
-        if (!showColumn || win->sidebarDx <= sidebarDxApplied) win->sidebarDx = sidebarDxApplied;
+        // A temporary squeeze by the tab column shouldn't change the saved sidebar width.
+        if ((!showColumn && !findSidebar) || win->sidebarDx <= sidebarDxApplied) win->sidebarDx = sidebarDxApplied;
     }
 
     // A live frame or splitter resize must not nudge the sidebar origin. The
@@ -7950,6 +7965,7 @@ static bool RelayoutFrame(MainWindow* win, bool updateToolbars, int sidebarDx) {
     BindSlot(win->sidebarMiddleSlot, middleHwnd, &dh, layMiddle && !isFrameResize && !isSplitterDrag);
     BindSlot(win->sidebarBottomSlot, bottomHwnd, &dh, layBottom && !isFrameResize && !isSplitterDrag);
     BindSlot(win->favoritesTabSlot, win->favoritesTabPanel->hwnd, &dh, favAsTab);
+    BindSlot(win->findSidebarSlot, findSidebar, &dh, findSidebar != nullptr);
     BindSlot(win->canvasSlot, win->hwndCanvas, &dh, !discardCanvasBits);
     BindSlot(win->aiChatSlot, win->hwndAiChatBox, &dh, aiChatVisible);
 
@@ -7981,11 +7997,12 @@ static bool RelayoutFrame(MainWindow* win, bool updateToolbars, int sidebarDx) {
             StretchHwndWidth(dh, bottomHwnd, win->sidebarBottomSlot->lastBounds);
         }
     }
-
-    HwndSlot* chromeSlots[] = {
-        win->tabColumnSlot, win->tabsSlot,         win->menuSlot,    win->toolbarTopSlot, win->toolbarBottomSlot, win->capMenuSlot,
-        win->capTabsRow1,      win->capTabsRow2, win->sidebarTopSlot, win->sidebarMiddleSlot, win->sidebarBottomSlot,
-        win->favoritesTabSlot, win->canvasSlot,  win->aiChatSlot,     win->sigBarSlot,        win->pageInfoBarSlot};
+    HwndSlot* chromeSlots[] = {win->tabColumnSlot,     win->tabsSlot,          win->menuSlot,
+                               win->toolbarTopSlot,    win->toolbarBottomSlot, win->capMenuSlot,
+                               win->capTabsRow1,       win->capTabsRow2,       win->sidebarTopSlot,
+                               win->sidebarMiddleSlot, win->sidebarBottomSlot, win->favoritesTabSlot,
+                               win->findSidebarSlot,   win->canvasSlot,        win->aiChatSlot,
+                               win->sigBarSlot,        win->pageInfoBarSlot};
     for (HwndSlot* s : chromeSlots) {
         ClearSlotDefer(s);
     }
@@ -12359,6 +12376,13 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
             }
             break;
 
+        case CmdFindInFiles:
+            ShowFindInFiles(win);
+            break;
+
+        case CmdFindSidebar:
+            SetFindWindowDocked(win, true);
+            break;
         case CmdFindHistory:
         case CmdFindFirst:
             if (win->IsCurrentTabAbout()) {
@@ -12385,6 +12409,9 @@ static LRESULT FrameOnCommand(MainWindow* win, HWND hwnd, UINT msg, WPARAM wp, L
 
         case CmdFindToggleMatchWholeWord:
             FindToggleMatchWholeWord(win);
+            break;
+        case CmdFindToggleWildcards:
+            FindToggleWildcards(win);
             break;
 
         case CmdFindNextSel:

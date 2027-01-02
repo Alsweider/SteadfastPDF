@@ -67,7 +67,8 @@ struct FindMatch {
     int startGlyph = 0;
     int endPage = 0;
     int endGlyph = 0;
-    Str snippet; // UTF-8, owned (freed when findMatches is rebuilt)
+    Str snippet;     // UTF-8, owned (freed when findMatches is rebuilt)
+    Str wildcardHit; // actual text to highlight in the snippet, owned
 };
 
 // gap in pixels between top of caption and tabs; this area allows dragging the window
@@ -543,6 +544,7 @@ struct MainWindow { // NOLINT(clang-analyzer-optin.performance.Padding)
     // favoritesTabPanel; shown instead of the canvas when the Favorites tab is
     // selected
     HwndSlot* favoritesTabSlot = nullptr;
+    HwndSlot* findSidebarSlot = nullptr;
     HwndSlot* canvasSlot = nullptr;
     HwndSlot* aiChatSlot = nullptr;
     HwndSlot* tabsSlot = nullptr;
@@ -689,6 +691,7 @@ struct MainWindow { // NOLINT(clang-analyzer-optin.performance.Padding)
     AtomicBool findCancelled = 0;
     bool findMatchCase = false;
     bool findMatchWholeWord = false;
+    bool findWildcards = false;
     // find-as-you-type is debounced: a WM_TIMER on hwndFrame fires the actual
     // search a short while after the last keystroke (see SearchAndDDE.cpp).
     // true while that timer is armed and hasn't fired yet.
@@ -707,6 +710,7 @@ struct MainWindow { // NOLINT(clang-analyzer-optin.performance.Padding)
     Str findCountRangeText;
     bool findCountMatchCase = false;
     bool findCountMatchWholeWord = false;
+    bool findCountWildcards = false;
     bool findCountValid = false;
     // the scan stopped at kMaxFindCount matches; the real total is higher
     // (shown as "n / m+")

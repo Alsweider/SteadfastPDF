@@ -34,6 +34,7 @@
 // clang-format off
 
 static const i32 gNoDocWhitelist[] = {
+    CmdFindInFiles,
     CmdOpenFile,
     CmdOpenFileNoHistory,
     CmdOpenFileWithOSFilePicker,
@@ -134,6 +135,7 @@ static const i32 gHiddenOnWasm[] = {
     CmdImportOptionalHanFont,
     CmdManageOptionalFonts,
     CmdProtectSavedCredentials,
+    CmdFindInFiles,
     CmdRunPDFScript,
     CmdLocateFile,
     CmdImagesToPdf,
@@ -292,6 +294,7 @@ static const i32 removeIfNoPrefsPerms[] = {
 };
 
 static const i32 removeIfNoCopyPerms[] = {
+    CmdFindInFiles,
     CmdTranslateSelection,
     CmdTranslateSelectionTooltip,
     CmdShowSelectedText,
@@ -330,6 +333,7 @@ static const i32 removeIfNoDiskAccessPerm[] = {
     CmdDownloadOptionalHanFont,
     CmdImportOptionalHanFont,
     CmdManageOptionalFonts,
+    CmdFindInFiles,
     CmdRunPDFScript,
     CmdLocateFile,
     CmdImagesToPdf,
@@ -824,7 +828,8 @@ CommandVisibility GetCommandVisibility(int cmdId, const AppCommandCtx& ctx, Comm
         return CommandVisibility::Hide;
     }
     // search has nothing to scan; the item stays, greyed, as in the Go To menu
-    if ((cmdId == CmdFindFirst || cmdId == CmdFindHistory) && imageWithoutText && !ctx.ocrSearchEnabled) {
+    if ((cmdId == CmdFindFirst || cmdId == CmdFindSidebar || cmdId == CmdFindHistory) && imageWithoutText &&
+        !ctx.ocrSearchEnabled) {
         return MapForSurface(CommandVisibility::Disable, surface);
     }
 

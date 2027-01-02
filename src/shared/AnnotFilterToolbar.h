@@ -11,10 +11,14 @@ struct WindowTab;
 
 void DeleteAnnotFilterToolbar(MainWindow*);
 void UpdateAnnotFilterToolbar(MainWindow*);
+#if !defined(SUMATRA_NG)
+void FinishAnnotFilterEdit(MainWindow*);
+#endif
 void RefreshAnnotFilterAnnotations(MainWindow*);
 // the page being read changed: AnnotationsWindowFollowPage scrolls the list
 void AnnotFilterPageChanged(MainWindow*);
 void ClearAnnotFilterAnnotations(MainWindow*);
+void AnnotFilterTabChanged(MainWindow*);
 void ToggleFloatingAnnotList(MainWindow*);
 void StartAutoOpenAnnotList(WindowTab*);
 void MaybeAutoOpenAnnotList(WindowTab*);

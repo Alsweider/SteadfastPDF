@@ -131,10 +131,7 @@ void SaveCurrentWindowTab(MainWindow* win) {
     if (!win) {
         return;
     }
-    // the find UI belongs to the previous tab's search; close it when leaving
-    // the tab (HideFindBar also drops the cached results so the next tab can't
-    // show or navigate into the old document's matches)
-    HideFindBar(win);
+    SaveTabFind(win);
     HideSelectionToolbar(win);
     ReadingAutoScrollHideBar(win);
     ReadingBarCancelDrag(win);
@@ -203,9 +200,9 @@ void LoadModelIntoTab(WindowTab* tab) {
     // the bookmarks tree belongs to the tab we are leaving
     ClearTocBox(win);
     win->currPageNo = tab->ctrl ? tab->ctrl->CurrentPageNo() : 0;
-    // find matches / count cache are for the previous tab's document; keeps the
-    // find box text (#5308) and rebuilds the highlights if find is still open
+    // StartPendingSearch restores the incoming tab's Find session once loaded.
     InvalidateFindForDocumentChange(win);
+    AnnotFilterTabChanged(win);
     FindBarReposition(win);
     // orig's LoadModelIntoTab: presentation mode has a sidebar state of its own
     bool showToc = win->InPresentation() ? tab->showTocPresentation : tab->showToc;
@@ -218,6 +215,9 @@ void LoadModelIntoTab(WindowTab* tab) {
     RemoveNotificationsForGroup(win, kNotifZoomOrView);
     // keep / restore the page-info tip after a tab switch (issue #4454)
     ShowPageInfoIfWanted(win);
+    // the next paint would size the incoming document. A Find Next before it
+    // saw no visible page and started over at the first match
+    AppShellSyncCanvasSize(win);
     win->RedrawAll();
     LoadLazyTabIfNeeded(tab);
     LoadPendingTab(tab);
@@ -415,6 +415,7 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point /*releasePt*
     Str displayName = str::Dup(tab->displayName);
     Str tabName = str::Dup(tab->tabName);
     TabState* state = NewTabStateFromTab(tab);
+    MigratingTabFind find(tab, engine);
     RemoveTab(tab);
     // the new tab takes the file: don't let ~WindowTab delete an open-cache copy
     str::FreePtr(&tab->filePath);
@@ -456,7 +457,7 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point /*releasePt*
     logf("MaybeMigrateTab: '%s' -> window 0x%p\n", path, newWin);
     // orig re-opens the document in the new window rather than sliding the
     // WindowTab across; the same comment applies here
-    WindowTab* previous = newWin->CurrentTab();
+    WindowTab* previous = HomeTabToReuse(newWin) ? nullptr : newWin->CurrentTab();
     if (engine) {
         LoadDocumentWithEngine(newWin, path, engine, LoadPrefs::Save, LoadReuse::NewTab);
     } else {
@@ -475,6 +476,11 @@ MainWindow* MigrateOneTab(WindowTab* tab, MainWindow* newWin, Point /*releasePt*
     if (state) {
         SetTabState(newTab, state);
         DeleteTabState(state);
+    }
+    if (newTab) {
+        // LoadDocument creates the tab and has already run StartPendingSearch.
+        find.AttachTo(newTab);
+        StartPendingSearch(newWin);
     }
     str::Free(path);
     str::Free(displayName);

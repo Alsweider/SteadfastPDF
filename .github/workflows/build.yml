@@ -148,6 +148,22 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6722.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $findBatchFailed = $false
+          bun tests/find-in-files.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "find-in-files failed: $LASTEXITCODE" }
+          bun tests/issue-6789.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "issue-6789 failed: $LASTEXITCODE" }
+          bun tests/issue-6801.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "issue-6801 failed: $LASTEXITCODE" }
+          bun tests/find-wildcards.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "find-wildcards failed: $LASTEXITCODE" }
+          bun tests/find-ui-state.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "find-ui-state failed: $LASTEXITCODE" }
+          bun tests/find-window-layout.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "find-window-layout failed: $LASTEXITCODE" }
+          bun tests/issue-6706.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "issue-6706 failed: $LASTEXITCODE" }
+          if ($findBatchFailed) { exit 1 }
           $favoriteBatchFailed = $false
           bun tests/favorites-menu.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "favorites-menu failed: $LASTEXITCODE" }
@@ -573,6 +589,22 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/issue-6722.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $findBatchFailed = $false
+          bun tests/find-in-files.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "find-in-files failed: $LASTEXITCODE" }
+          bun tests/issue-6789.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "issue-6789 failed: $LASTEXITCODE" }
+          bun tests/issue-6801.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "issue-6801 failed: $LASTEXITCODE" }
+          bun tests/find-wildcards.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "find-wildcards failed: $LASTEXITCODE" }
+          bun tests/find-ui-state.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "find-ui-state failed: $LASTEXITCODE" }
+          bun tests/find-window-layout.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "find-window-layout failed: $LASTEXITCODE" }
+          bun tests/issue-6706.ts --no-build
+          if ($LASTEXITCODE -ne 0) { $findBatchFailed = $true; Write-Host "issue-6706 failed: $LASTEXITCODE" }
+          if ($findBatchFailed) { exit 1 }
           $favoriteBatchFailed = $false
           bun tests/favorites-menu.ts --no-build
           if ($LASTEXITCODE -ne 0) { $favoriteBatchFailed = $true; Write-Host "favorites-menu failed: $LASTEXITCODE" }

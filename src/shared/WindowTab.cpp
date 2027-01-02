@@ -41,6 +41,15 @@
 #include "WindowTab.h"
 #include "FileThumbnails.h"
 
+TabFindState::~TabFindState() {
+    str::Free(text);
+    str::Free(pages);
+    for (auto& match : matches) {
+        str::Free(match.snippet);
+        str::Free(match.wildcardHit);
+    }
+}
+
 WindowTab::WindowTab(MainWindow* win) {
     static u64 nextLifetimeId = 0;
     lifetimeId = ++nextLifetimeId;
@@ -78,7 +87,11 @@ void WindowTab::SetFilePath(Str path) {
         str::FreePtr(&tabName);
         str::FreePtr(&documentTitle);
         temporaryFileNotified = false;
+        delete savedFind;
+        savedFind = nullptr;
+        findHistory.Reset();
         str::FreePtr(&pendingFindText);
+        pendingFileMatch = {};
     }
     str::ReplaceWithCopy(&filePath, path);
     tooltipFileSize = kTabFileSizeUnknown;
@@ -237,6 +250,7 @@ WindowTab::~WindowTab() {
     frameTitle = {};
     str::Free(loadErrorReason);
     loadErrorReason = {};
+    delete savedFind;
     str::Free(pendingFindText);
     pendingFindText = {};
     str::Free(readAloudText);
