@@ -289,6 +289,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/vertical-tabs.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6747.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6803.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6828.ts -ng --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/external-change-after-save.ts -ng --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/pdf-empty-cropbox.ts -ng --no-build
@@ -690,6 +696,12 @@ jobs:
           bun tests/tab-selection.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/vertical-tabs.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6747.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6803.ts --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          bun tests/issue-6828.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           bun tests/external-change-after-save.ts --no-build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

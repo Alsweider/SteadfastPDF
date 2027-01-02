@@ -1,6 +1,6 @@
 # Themes and toolbar
 
-Open **Settings → Theme → Edit themes...** to choose a built-in or custom theme. Try a change in the editor preview. Press `Esc` to cancel an unsuitable preview, especially if text and controls become difficult to distinguish.
+Open **Settings → Theme → Edit themes...** to choose a built-in or custom theme. The optional **Tab bar background** and **Active tab text** colours let you distinguish the strip from the selected tab. When automatic, the strip follows the control background and the active title uses a contrasting colour. Tannenwald and Aleroth retain their original strip colours. Try a change in the editor preview. Press `Esc` to cancel an unsuitable preview, especially if text and controls become difficult to distinguish.
 
 ## Create a colour scheme
 

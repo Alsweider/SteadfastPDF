@@ -274,6 +274,18 @@ const theme: Field[] = [
   field("BackgroundColor", Color, "", "background color of the window around the document"),
   field("ControlBackgroundColor", Color, "", "background color of toolbar, tabs, sidebars and dialogs"),
   field(
+    "TabBarBackgroundColor",
+    Color,
+    "",
+    "background of the tab bar behind the tabs and new tab button. Defaults to ControlBackgroundColor",
+  ).ver("3.7"),
+  field(
+    "ActiveTabTextColor",
+    Color,
+    "",
+    "text color of the active tab. Leave empty to adjust TextColor for contrast against the tab background",
+  ).ver("3.7"),
+  field(
     "ActiveTabBackgroundColor",
     Color,
     "",
@@ -2265,6 +2277,19 @@ const globalPrefs: Field[] = [
     true,
     "if true, all tabs are equally wide. If false, a tab is as wide as its file name needs, up to TabWidth",
   ).ver("3.7"),
+  field(
+    "TabActiveIndicator",
+    Bool,
+    false,
+    "Show a thin line along the top of the active tab, or along its leading edge for vertical tabs.",
+  ).ver("3.7"),
+  field(
+    "TabAlwaysShowCloseOnHover",
+    Bool,
+    false,
+    "By default, hovering over an inactive tab shows its close button only if the tab is wider than " +
+      "64 pixels at 100% display scaling. Set this to true to show it on hover even on narrow tabs.",
+  ).ver("3.7"),
   field("VerticalTabs", Bool, false, "show tabs in a scrollable column beside the document").ver("3.7"),
   field(
     "VerticalTabsWidth",
@@ -2822,6 +2847,8 @@ const globalPrefsLayout = [
   "ReadingBar",
   "TabWidth",
   "TabsEqualWidth",
+  "TabActiveIndicator",
+  "TabAlwaysShowCloseOnHover",
   "VerticalTabs",
   "VerticalTabsWidth",
   "TocDy",

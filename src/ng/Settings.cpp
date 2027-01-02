@@ -682,6 +682,8 @@ static const FieldInfo gThemeFields[] = {
     {offsetof(Theme, textColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, backgroundColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, controlBackgroundColor), SettingType::Color, (intptr_t)""},
+    {offsetof(Theme, tabBarBackgroundColor), SettingType::Color, (intptr_t)""},
+    {offsetof(Theme, activeTabTextColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, activeTabBackgroundColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, inactiveTabBackgroundColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, linkColor), SettingType::Color, (intptr_t)""},
@@ -707,28 +709,31 @@ static const StructInfo gThemeInfo = {
     sizeof(Theme),
     (u16)dimof(gThemeFields),
     gThemeFields,
-    "Name\0TextColor\0BackgroundColor\0ControlBackgroundColor\0ActiveTabBackgroundColor\0InactiveTabBackgroundColor\0Li"
-    "nkColor\0DisabledTextColor\0DarkerTextColor\0HotBackgroundColor\0EdgeColor\0HotEdgeColor\0DisabledEdgeColor\0Error"
-    "BackgroundColor\0NotificationBackgroundColor\0NotificationHighlightColor\0NotificationHighlightTextColor\0HoverPre"
-    "viewBackgroundColor\0HoverPreviewEdgeColor\0ColorizeControls\0PageColors\0PageTextColor\0PageBackgroundColor",
+    "Name\0TextColor\0BackgroundColor\0ControlBackgroundColor\0TabBarBackgroundColor\0ActiveTabTextColor\0ActiveTabBack"
+    "groundColor\0InactiveTabBackgroundColor\0LinkColor\0DisabledTextColor\0DarkerTextColor\0HotBackgroundColor\0EdgeCo"
+    "lor\0HotEdgeColor\0DisabledEdgeColor\0ErrorBackgroundColor\0NotificationBackgroundColor\0NotificationHighlightColo"
+    "r\0NotificationHighlightTextColor\0HoverPreviewBackgroundColor\0HoverPreviewEdgeColor\0ColorizeControls\0PageColor"
+    "s\0PageTextColor\0PageBackgroundColor",
     "name of the theme, as shown in the Settings / Theme menu\0color of text in menus, toolbar, tabs and "
     "sidebars\0background color of the window around the document\0background color of toolbar, tabs, sidebars and "
-    "dialogs\0background color of the active tab; if empty, uses ControlBackgroundColor\0background color of inactive "
-    "tabs; if empty, derived from ControlBackgroundColor\0color of clickable links in the UI\0color of disabled "
-    "(grayed out) text; if empty, derived from the colors above\0color of secondary / muted text like the page label; "
-    "if empty, derived from the colors above\0background color of a control the mouse is over; if empty, derived from "
-    "the colors above\0color of control borders and separators; if empty, derived from the colors above\0border color "
-    "of a control the mouse is over; if empty, derived from the colors above\0border color of a disabled control; if "
-    "empty, derived from the colors above\0background color of error messages; if empty, derived from the colors "
-    "above\0background color of notification tips; if empty, derived from the colors above\0background color of a "
-    "highlighted notification tip; if empty, derived from the colors above\0text color of a highlighted notification "
-    "tip; if empty, derived from the colors above\0background of the citation hover preview's frame; if empty, pale "
-    "yellow in light themes, HotBackgroundColor in dark ones\0border color of the citation hover preview; if empty, "
-    "uses HotEdgeColor\0if true, apply the theme colors to Windows controls and window areas too\0document colours in "
-    "this theme: original, interface or custom\0text on the document page when PageColors is custom; empty means "
-    "black\0document page background when PageColors is custom; empty means white",
+    "dialogs\0background of the tab bar behind the tabs and new tab button. Defaults to ControlBackgroundColor\0text "
+    "color of the active tab. Leave empty to adjust TextColor for contrast against the tab background\0background "
+    "color of the active tab; if empty, uses ControlBackgroundColor\0background color of inactive tabs; if empty, "
+    "derived from ControlBackgroundColor\0color of clickable links in the UI\0color of disabled (grayed out) text; if "
+    "empty, derived from the colors above\0color of secondary / muted text like the page label; if empty, derived from "
+    "the colors above\0background color of a control the mouse is over; if empty, derived from the colors above\0color "
+    "of control borders and separators; if empty, derived from the colors above\0border color of a control the mouse "
+    "is over; if empty, derived from the colors above\0border color of a disabled control; if empty, derived from the "
+    "colors above\0background color of error messages; if empty, derived from the colors above\0background color of "
+    "notification tips; if empty, derived from the colors above\0background color of a highlighted notification tip; "
+    "if empty, derived from the colors above\0text color of a highlighted notification tip; if empty, derived from the "
+    "colors above\0background of the citation hover preview's frame; if empty, pale yellow in light themes, "
+    "HotBackgroundColor in dark ones\0border color of the citation hover preview; if empty, uses HotEdgeColor\0if "
+    "true, apply the theme colors to Windows controls and window areas too\0document colours in this theme: original, "
+    "interface or custom\0text on the document page when PageColors is custom; empty means black\0document page "
+    "background when PageColors is custom; empty means white",
     false};
-static_assert(dimof(gThemeFields) == 23);
+static_assert(dimof(gThemeFields) == 25);
 
 static const FieldInfo gTabFileFields[] = {
     {offsetof(TabFile, path), SettingType::String, (intptr_t)""},
@@ -1292,6 +1297,8 @@ static const FieldInfo gSettingsFields[] = {
     {offsetof(Settings, preventSleepInFullscreen), SettingType::Bool, true},
     {offsetof(Settings, tabWidth), SettingType::Int, 300},
     {offsetof(Settings, tabsEqualWidth), SettingType::Bool, false},
+    {offsetof(Settings, tabActiveIndicator), SettingType::Bool, false},
+    {offsetof(Settings, tabAlwaysShowCloseOnHover), SettingType::Bool, false},
     {offsetof(Settings, verticalTabs), SettingType::Bool, false},
     {offsetof(Settings, verticalTabsWidth), SettingType::Int, 220},
     {offsetof(Settings, theme), SettingType::String, (intptr_t)"Light"},
@@ -1438,19 +1445,19 @@ const StructInfo gSettingsInfo = {
     "\0HighlightLinkDestination\0FlashFindMatch\0CitationHoverDelay\0OfficeUseExternalConverter\0OcrEngine\0OcrLanguage"
     "\0ReadAloudVoiceId\0ReadAloudSpeed\0ReadAloudUseEpubNarration\0ReadAloudSentenceColor\0ReadAloudWordColor\0Reading"
     "AutoScrollSpeed\0ReadingAutoScrollMinutes\0ReadingBar\0FastScrollOverScrollbar\0PreventSleepInFullscreen\0TabWidth"
-    "\0TabsEqualWidth\0VerticalTabs\0VerticalTabsWidth\0Theme\0HelpTheme\0LastLightTheme\0LastDarkTheme\0DocumentColors"
-    "FollowTheme\0DocumentColorSource\0DocumentImageColors\0TocDy\0SidebarMiddleDy\0ToolbarCustomLayout\0ToolbarShowRea"
-    "dAloud\0ToolbarSize\0TreeFontName\0TreeFontSize\0UIFontSize\0DisableAntiAlias\0EngineeringDrawingEnhance\0ShowLine"
-    "Weights\0DisableAutoLinks\0UseSysColors\0UseTabs\0ShowCaption\0SelectionToolbar\0SelectionToolbarLayout\0TabsMru\0"
-    "CtrlTabSimple\0ZoomLevels\0ZoomIncrement\0ZoomWheelIncrement\0FitWidthPercent\0\0FixedPageUI\0\0EBookUI\0\0ComicBo"
-    "okUI\0\0ImageUI\0\0ChmUI\0\0MarkdownUI\0\0HtmlUI\0\0ClaudeCode\0\0GrokBuild\0\0CodexBuild\0\0AntiGravity\0\0Custom"
-    "AI\0\0AIChat\0\0AIChatSidebarDx\0\0TranslateToLang\0TranslateFromLang\0TranslateEngine\0TranslateClaudeModel\0\0An"
-    "notations\0\0ExternalViewers\0\0ForwardSearch\0\0PrinterDefaults\0\0Fullscreen\0\0SelectionHandlers\0\0TextSnippet"
-    "s\0\0Stamps\0\0Shortcuts\0\0Themes\0\0TabGroups\0\0CustomScreenDPI\0\0DebugDetectBlockedUI\0\0\0DefaultPasswords\0"
-    "UiLanguage\0VersionToSkip\0WindowState\0WindowPos\0SearchUIWindowPos\0AnnotationsWindowShowNote\0AnnotationsWindow"
-    "Expanded\0AnnotationsWindowFollowPage\0AnnotationsWindowNoteLines\0HelpWindowPos\0AnnotationsWindowPos\0FileStates"
-    "\0SessionData\0ReopenOnce\0TimeOfLastUpdateCheck\0OpenCountWeek\0PropWinPos\0CheckForUpdates\0OnlineApiKey\0Online"
-    "Server\0\0",
+    "\0TabsEqualWidth\0TabActiveIndicator\0TabAlwaysShowCloseOnHover\0VerticalTabs\0VerticalTabsWidth\0Theme\0HelpTheme"
+    "\0LastLightTheme\0LastDarkTheme\0DocumentColorsFollowTheme\0DocumentColorSource\0DocumentImageColors\0TocDy\0Sideb"
+    "arMiddleDy\0ToolbarCustomLayout\0ToolbarShowReadAloud\0ToolbarSize\0TreeFontName\0TreeFontSize\0UIFontSize\0Disabl"
+    "eAntiAlias\0EngineeringDrawingEnhance\0ShowLineWeights\0DisableAutoLinks\0UseSysColors\0UseTabs\0ShowCaption\0Sele"
+    "ctionToolbar\0SelectionToolbarLayout\0TabsMru\0CtrlTabSimple\0ZoomLevels\0ZoomIncrement\0ZoomWheelIncrement\0FitWi"
+    "dthPercent\0\0FixedPageUI\0\0EBookUI\0\0ComicBookUI\0\0ImageUI\0\0ChmUI\0\0MarkdownUI\0\0HtmlUI\0\0ClaudeCode\0\0G"
+    "rokBuild\0\0CodexBuild\0\0AntiGravity\0\0CustomAI\0\0AIChat\0\0AIChatSidebarDx\0\0TranslateToLang\0TranslateFromLa"
+    "ng\0TranslateEngine\0TranslateClaudeModel\0\0Annotations\0\0ExternalViewers\0\0ForwardSearch\0\0PrinterDefaults\0"
+    "\0Fullscreen\0\0SelectionHandlers\0\0TextSnippets\0\0Stamps\0\0Shortcuts\0\0Themes\0\0TabGroups\0\0CustomScreenDPI"
+    "\0\0DebugDetectBlockedUI\0\0\0DefaultPasswords\0UiLanguage\0VersionToSkip\0WindowState\0WindowPos\0SearchUIWindowP"
+    "os\0AnnotationsWindowShowNote\0AnnotationsWindowExpanded\0AnnotationsWindowFollowPage\0AnnotationsWindowNoteLines"
+    "\0HelpWindowPos\0AnnotationsWindowPos\0FileStates\0SessionData\0ReopenOnce\0TimeOfLastUpdateCheck\0OpenCountWeek\0"
+    "PropWinPos\0CheckForUpdates\0OnlineApiKey\0OnlineServer\0\0",
     "\0\0default layout of pages. page aspect (3.7+): first open of a PDF, XPS, DjVu, PostScript or DVI file uses page "
     "1 — taller than wide is continuous + fit width, wider than tall is single page + fit page; a remembered FileState "
     "still wins\0default zoom. valid values: fit page, fit width, fit height, fit content or percent like 100%\0if "
@@ -1600,54 +1607,57 @@ const StructInfo gSettingsInfo = {
     "else\0if true, mouse wheel scrolling is faster when mouse is over a scrollbar\0if true, prevents the screen from "
     "turning off when in fullscreen or presentation mode\0maximum width of a single tab, in pixels at 100% display "
     "scaling (at least 60)\0if true, all tabs are equally wide. If false, a tab is as wide as its file name needs, up "
-    "to TabWidth\0show tabs in a scrollable column beside the document\0width of the vertical tab column in pixels at "
-    "100% display scaling (120 to 600)\0valid themes: Light, Dark, Light Warm, Dark from 3.5, Charcoal, Solarized "
-    "Light, Solarized Dark, Dracula, Nebula, Greeny, Choco, Purpy, One Dark, Monokai, Nord, GitHub Dark, Catppuccin "
-    "Mocha, Tokyo Night, Gruvbox, Night Owl, Ayu, Palenight, System\0color theme of the in-app manual (F1): app "
-    "(follow the app's theme), light or dark. The switch in the manual's top-right corner changes it\0the light theme "
-    "the light/dark toggle and the System theme switch to\0the dark theme the light/dark toggle and the System theme "
-    "switch to\0compatibility default for themes without an explicit PageColors choice: off (original), smart "
-    "(interface colours, preserve images where possible on dark pages), legacy (interface colours, also recolour "
-    "images). With DocumentColorSource empty, non-default FixedPageUI colours still take priority. DocumentColorSource "
-    "and DocumentImageColors can override these defaults. Shift+I temporarily swaps the effective page "
-    "colours.\0global document colour choice: theme uses each design's page colours; original keeps document colours; "
-    "custom uses FixedPageUI.TextColor and BackgroundColor\0image recolouring on dark pages: preserve where possible, "
-    "or recolor\0if both the favorites and the bookmarks part of the sidebar are visible, this is the height of the "
-    "bookmarks (table of contents) part, in screen pixels\0if the sidebar's middle panel is visible, this is its "
-    "height, in screen pixels\0the toolbar's built-in buttons, in the order you want them, e.g. CmdOpenFile CmdPrint "
-    "PageInfo | CmdFindFirst. Leave a button out to hide it. | is a separator and PageInfo is the page number box. "
-    "Empty (the default) means the standard layout. Buttons you added yourself (see Shortcuts) still come last\0if "
-    "true, the toolbar has a Read Aloud button (with a drop-down for voice, speed and what to read). Read Aloud is "
-    "still reachable from the Read Aloud menu when this is false\0size of the toolbar icons in pixels at 100% display "
-    "scaling (8-64); the toolbar itself is a few pixels taller\0font name for bookmarks and favorites tree views. "
-    "automatic means Windows default\0font size for bookmarks and favorites tree views, in pixels at 100% display "
-    "scaling; 0 means UIFontSize, else the default\0font size of the menu bar, menus, tabs, toolbar and sidebar, in "
-    "pixels at 100% display scaling; 0 means the default. Dialogs keep their own size\0if true, render MuPDF-based "
-    "documents (PDF, XPS, DjVu, EPUB etc.) without anti-aliasing, giving sharper but jagged edges\0CAD/engineering PDF "
-    "line rendering: off, auto (enhance if a CAD drawing is detected) or on\0if false, lines in documents are drawn "
-    "one pixel wide, whatever their width, like Acrobat's Line Weights turned off. Only on screen. Toggle with "
-    "CmdToggleLineWeights\0if true, disables auto-linking of URLs and email addresses found in PDF text\0if true, use "
-    "the Windows system colors for the document background and text. Overrides other color settings\0if true, "
-    "documents are opened in tabs instead of new windows\0show the caption; when hidden, hover at the top to reveal "
-    "it. Toggle with Shift+F8\0if true, a small floating toolbar with selection actions (copy, read aloud, highlight "
-    "etc.) pops up after selecting text. Set to false to disable it\0which built-in buttons the selection toolbar has "
-    "and in what order, e.g. CmdCopySelection | CmdCreateAnnotHighlight. | or Separator inserts a separator. Leave a "
-    "button out to hide it. Empty (the default) is the standard set. SelectionHandlers with SelectToolbarNameOrSvg "
-    "still come last\0if true, Ctrl+Tab and Ctrl+Shift+Tab show the tab switcher in most recently used order instead "
-    "of tab-strip order\0if true, Ctrl+Tab and Ctrl+Shift+Tab immediately switch to the next / previous tab in "
-    "tab-strip order (the behavior before version 3.6) instead of showing the tab switcher\0sequence of zoom levels "
-    "when zooming in/out; values must lie between 8.33 and 1000000 (the largest one becomes the maximum zoom, which is "
-    "6400 by default)\0how much a single zoom in / zoom out step changes the zoom, as a percentage of the current zoom "
-    "level. If 0 or negative, zooming steps through ZoomLevels instead\0percentage per Ctrl+wheel or "
-    "right-button+wheel notch, e.g. 5 or 2.5. If 0 or negative, the wheel uses ZoomLevels when ZoomIncrement is 0 or "
-    "negative, and 10% otherwise\0Fit Width (and Fit Visible) fit the pages to this percentage of the window's width, "
-    "centered: e.g. 40 to read in the middle of a wide screen. 20 to 100\0\0customization options for PDF, XPS, DjVu "
-    "and PostScript UI\0\0customization options for the ebook UI (EPUB, MOBI, FB2, PDB and plain text). text and page "
-    "colors are FixedPageUI.TextColor and BackgroundColor\0\0customization options for Comic Book UI\0\0customization "
-    "options for image files UI\0\0customization options for CHM UI. UseFixedPageUI switches to the PDF-style view; "
-    "FontName applies to that view\0\0customization options for Markdown UI. If UseFixedPageUI is true, MuPDF is used; "
-    "otherwise WebView2 browser view is used when available\0\0customization options for HTML UI. If UseFixedPageUI is "
-    "true, MuPDF is used; otherwise WebView2 browser view is used when available\0\0settings for the Claude Code chat "
+    "to TabWidth\0Show a thin line along the top of the active tab, or along its leading edge for vertical tabs.\0By "
+    "default, hovering over an inactive tab shows its close button only if the tab is wider than 64 pixels at 100% "
+    "display scaling. Set this to true to show it on hover even on narrow tabs.\0show tabs in a scrollable column "
+    "beside the document\0width of the vertical tab column in pixels at 100% display scaling (120 to 600)\0valid "
+    "themes: Light, Dark, Light Warm, Dark from 3.5, Charcoal, Solarized Light, Solarized Dark, Dracula, Nebula, "
+    "Greeny, Choco, Purpy, One Dark, Monokai, Nord, GitHub Dark, Catppuccin Mocha, Tokyo Night, Gruvbox, Night Owl, "
+    "Ayu, Palenight, System\0color theme of the in-app manual (F1): app (follow the app's theme), light or dark. The "
+    "switch in the manual's top-right corner changes it\0the light theme the light/dark toggle and the System theme "
+    "switch to\0the dark theme the light/dark toggle and the System theme switch to\0compatibility default for themes "
+    "without an explicit PageColors choice: off (original), smart (interface colours, preserve images where possible "
+    "on dark pages), legacy (interface colours, also recolour images). With DocumentColorSource empty, non-default "
+    "FixedPageUI colours still take priority. DocumentColorSource and DocumentImageColors can override these defaults. "
+    "Shift+I temporarily swaps the effective page colours.\0global document colour choice: theme uses each design's "
+    "page colours; original keeps document colours; custom uses FixedPageUI.TextColor and BackgroundColor\0image "
+    "recolouring on dark pages: preserve where possible, or recolor\0if both the favorites and the bookmarks part of "
+    "the sidebar are visible, this is the height of the bookmarks (table of contents) part, in screen pixels\0if the "
+    "sidebar's middle panel is visible, this is its height, in screen pixels\0the toolbar's built-in buttons, in the "
+    "order you want them, e.g. CmdOpenFile CmdPrint PageInfo | CmdFindFirst. Leave a button out to hide it. | is a "
+    "separator and PageInfo is the page number box. Empty (the default) means the standard layout. Buttons you added "
+    "yourself (see Shortcuts) still come last\0if true, the toolbar has a Read Aloud button (with a drop-down for "
+    "voice, speed and what to read). Read Aloud is still reachable from the Read Aloud menu when this is false\0size "
+    "of the toolbar icons in pixels at 100% display scaling (8-64); the toolbar itself is a few pixels taller\0font "
+    "name for bookmarks and favorites tree views. automatic means Windows default\0font size for bookmarks and "
+    "favorites tree views, in pixels at 100% display scaling; 0 means UIFontSize, else the default\0font size of the "
+    "menu bar, menus, tabs, toolbar and sidebar, in pixels at 100% display scaling; 0 means the default. Dialogs keep "
+    "their own size\0if true, render MuPDF-based documents (PDF, XPS, DjVu, EPUB etc.) without anti-aliasing, giving "
+    "sharper but jagged edges\0CAD/engineering PDF line rendering: off, auto (enhance if a CAD drawing is detected) or "
+    "on\0if false, lines in documents are drawn one pixel wide, whatever their width, like Acrobat's Line Weights "
+    "turned off. Only on screen. Toggle with CmdToggleLineWeights\0if true, disables auto-linking of URLs and email "
+    "addresses found in PDF text\0if true, use the Windows system colors for the document background and text. "
+    "Overrides other color settings\0if true, documents are opened in tabs instead of new windows\0show the caption; "
+    "when hidden, hover at the top to reveal it. Toggle with Shift+F8\0if true, a small floating toolbar with "
+    "selection actions (copy, read aloud, highlight etc.) pops up after selecting text. Set to false to disable "
+    "it\0which built-in buttons the selection toolbar has and in what order, e.g. CmdCopySelection | "
+    "CmdCreateAnnotHighlight. | or Separator inserts a separator. Leave a button out to hide it. Empty (the default) "
+    "is the standard set. SelectionHandlers with SelectToolbarNameOrSvg still come last\0if true, Ctrl+Tab and "
+    "Ctrl+Shift+Tab show the tab switcher in most recently used order instead of tab-strip order\0if true, Ctrl+Tab "
+    "and Ctrl+Shift+Tab immediately switch to the next / previous tab in tab-strip order (the behavior before version "
+    "3.6) instead of showing the tab switcher\0sequence of zoom levels when zooming in/out; values must lie between "
+    "8.33 and 1000000 (the largest one becomes the maximum zoom, which is 6400 by default)\0how much a single zoom in "
+    "/ zoom out step changes the zoom, as a percentage of the current zoom level. If 0 or negative, zooming steps "
+    "through ZoomLevels instead\0percentage per Ctrl+wheel or right-button+wheel notch, e.g. 5 or 2.5. If 0 or "
+    "negative, the wheel uses ZoomLevels when ZoomIncrement is 0 or negative, and 10% otherwise\0Fit Width (and Fit "
+    "Visible) fit the pages to this percentage of the window's width, centered: e.g. 40 to read in the middle of a "
+    "wide screen. 20 to 100\0\0customization options for PDF, XPS, DjVu and PostScript UI\0\0customization options for "
+    "the ebook UI (EPUB, MOBI, FB2, PDB and plain text). text and page colors are FixedPageUI.TextColor and "
+    "BackgroundColor\0\0customization options for Comic Book UI\0\0customization options for image files "
+    "UI\0\0customization options for CHM UI. UseFixedPageUI switches to the PDF-style view; FontName applies to that "
+    "view\0\0customization options for Markdown UI. If UseFixedPageUI is true, MuPDF is used; otherwise WebView2 "
+    "browser view is used when available\0\0customization options for HTML UI. If UseFixedPageUI is true, MuPDF is "
+    "used; otherwise WebView2 browser view is used when available\0\0settings for the Claude Code chat "
     "sidebar\0\0settings for the Grok Build chat sidebar\0\0settings for the OpenAI Codex chat sidebar\0\0settings for "
     "the Antigravity chat sidebar\0\0settings for an OpenAI-compatible Chat Completions provider\0\0appearance of the "
     "AI chat sidebar, shared by all backends\0\0width of the AI chat sidebar (0 = use default); shared by Claude Code, "
@@ -1685,13 +1695,15 @@ const StructInfo gSettingsInfo = {
     "empty value means the public SumatraPDF Web site. The dialog does not edit it.\0\0Settings below are not "
     "recognized by the current version",
     false};
-static_assert(dimof(gSettingsFields) == 231);
+static_assert(dimof(gSettingsFields) == 233);
 static const char* gEnumTheme_1_PageColors[] = {"", "original", "interface", "custom", nullptr};
 static const FieldInfo gTheme_1_Fields[] = {
     {offsetof(Theme, name), SettingType::String, (intptr_t)""},
     {offsetof(Theme, textColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, backgroundColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, controlBackgroundColor), SettingType::Color, (intptr_t)""},
+    {offsetof(Theme, tabBarBackgroundColor), SettingType::Color, (intptr_t)""},
+    {offsetof(Theme, activeTabTextColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, activeTabBackgroundColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, inactiveTabBackgroundColor), SettingType::Color, (intptr_t)""},
     {offsetof(Theme, linkColor), SettingType::Color, (intptr_t)""},
@@ -1717,28 +1729,31 @@ static const StructInfo gTheme_1_Info = {
     sizeof(Theme),
     (u16)dimof(gTheme_1_Fields),
     gTheme_1_Fields,
-    "Name\0TextColor\0BackgroundColor\0ControlBackgroundColor\0ActiveTabBackgroundColor\0InactiveTabBackgroundColor\0Li"
-    "nkColor\0DisabledTextColor\0DarkerTextColor\0HotBackgroundColor\0EdgeColor\0HotEdgeColor\0DisabledEdgeColor\0Error"
-    "BackgroundColor\0NotificationBackgroundColor\0NotificationHighlightColor\0NotificationHighlightTextColor\0HoverPre"
-    "viewBackgroundColor\0HoverPreviewEdgeColor\0ColorizeControls\0PageColors\0PageTextColor\0PageBackgroundColor",
+    "Name\0TextColor\0BackgroundColor\0ControlBackgroundColor\0TabBarBackgroundColor\0ActiveTabTextColor\0ActiveTabBack"
+    "groundColor\0InactiveTabBackgroundColor\0LinkColor\0DisabledTextColor\0DarkerTextColor\0HotBackgroundColor\0EdgeCo"
+    "lor\0HotEdgeColor\0DisabledEdgeColor\0ErrorBackgroundColor\0NotificationBackgroundColor\0NotificationHighlightColo"
+    "r\0NotificationHighlightTextColor\0HoverPreviewBackgroundColor\0HoverPreviewEdgeColor\0ColorizeControls\0PageColor"
+    "s\0PageTextColor\0PageBackgroundColor",
     "name of the theme, as shown in the Settings / Theme menu\0color of text in menus, toolbar, tabs and "
     "sidebars\0background color of the window around the document\0background color of toolbar, tabs, sidebars and "
-    "dialogs\0background color of the active tab; if empty, uses ControlBackgroundColor\0background color of inactive "
-    "tabs; if empty, derived from ControlBackgroundColor\0color of clickable links in the UI\0color of disabled "
-    "(grayed out) text; if empty, derived from the colors above\0color of secondary / muted text like the page label; "
-    "if empty, derived from the colors above\0background color of a control the mouse is over; if empty, derived from "
-    "the colors above\0color of control borders and separators; if empty, derived from the colors above\0border color "
-    "of a control the mouse is over; if empty, derived from the colors above\0border color of a disabled control; if "
-    "empty, derived from the colors above\0background color of error messages; if empty, derived from the colors "
-    "above\0background color of notification tips; if empty, derived from the colors above\0background color of a "
-    "highlighted notification tip; if empty, derived from the colors above\0text color of a highlighted notification "
-    "tip; if empty, derived from the colors above\0background of the citation hover preview's frame; if empty, pale "
-    "yellow in light themes, HotBackgroundColor in dark ones\0border color of the citation hover preview; if empty, "
-    "uses HotEdgeColor\0if true, apply the theme colors to Windows controls and window areas too\0document colours in "
-    "this theme: original, interface or custom\0text on the document page when PageColors is custom; empty means "
-    "black\0document page background when PageColors is custom; empty means white",
+    "dialogs\0background of the tab bar behind the tabs and new tab button. Defaults to ControlBackgroundColor\0text "
+    "color of the active tab. Leave empty to adjust TextColor for contrast against the tab background\0background "
+    "color of the active tab; if empty, uses ControlBackgroundColor\0background color of inactive tabs; if empty, "
+    "derived from ControlBackgroundColor\0color of clickable links in the UI\0color of disabled (grayed out) text; if "
+    "empty, derived from the colors above\0color of secondary / muted text like the page label; if empty, derived from "
+    "the colors above\0background color of a control the mouse is over; if empty, derived from the colors above\0color "
+    "of control borders and separators; if empty, derived from the colors above\0border color of a control the mouse "
+    "is over; if empty, derived from the colors above\0border color of a disabled control; if empty, derived from the "
+    "colors above\0background color of error messages; if empty, derived from the colors above\0background color of "
+    "notification tips; if empty, derived from the colors above\0background color of a highlighted notification tip; "
+    "if empty, derived from the colors above\0text color of a highlighted notification tip; if empty, derived from the "
+    "colors above\0background of the citation hover preview's frame; if empty, pale yellow in light themes, "
+    "HotBackgroundColor in dark ones\0border color of the citation hover preview; if empty, uses HotEdgeColor\0if "
+    "true, apply the theme colors to Windows controls and window areas too\0document colours in this theme: original, "
+    "interface or custom\0text on the document page when PageColors is custom; empty means black\0document page "
+    "background when PageColors is custom; empty means white",
     false};
-static_assert(dimof(gTheme_1_Fields) == 23);
+static_assert(dimof(gTheme_1_Fields) == 25);
 
 static const FieldInfo gThemesFields[] = {
     {offsetof(Themes, themes), SettingType::Array, (intptr_t)&gTheme_1_Info},
