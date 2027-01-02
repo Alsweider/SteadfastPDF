@@ -50,7 +50,23 @@ OfflineMode = true`,
       w.sendMessage(bar, WM_SETCURSOR, bar, w.packCoords(1, w.WM_MOUSEMOVE));
     };
     const leave = () => {
-      w.setCursorPos(240, 450);
+      // The fixed point (240,450) can itself be inside a high-DPI bottom
+      // toolbar. Step into the document, just beyond the *actual* bar,
+      // remaining in the overlay reveal band so the next hover is testable.
+      const bounds = w.getWindowRect(bar);
+      const frameBounds = w.getWindowRect(frame);
+      const point = {
+        x: Math.floor((bounds.left + bounds.right) / 2),
+        y: bottom ? bounds.top - 8 : bounds.bottom + 8,
+      };
+      assert.ok(point.y > frameBounds.top && point.y < frameBounds.bottom,
+        `leave point outside the reader: ${JSON.stringify({ point, bounds, frameBounds })}`);
+      assert.ok(w.setCursorPos(point.x, point.y), "point outside toolbar");
+      assert.deepEqual(w.getCursorPos(), point, "cursor left toolbar");
+      const hit = w.windowFromPoint(point.x, point.y);
+      let h = hit;
+      while (h && h !== bar && h !== frame) h = w.getParentWindow(h);
+      assert.notEqual(h, bar, `leave point still hits toolbar: ${JSON.stringify({ point, bounds, hit })}`);
       w.sendMessage(bar, w.WM_MOUSELEAVE, 0, 0);
     };
     leave();
@@ -74,7 +90,7 @@ OfflineMode = true`,
       return bubble;
     };
     assert.deepEqual(await hover(forward.top + 2), await hover(forward.bottom - 2));
-    console.log("PASS issue-6836: Classic", { dpi, bottom, rtl, overlay });
+    console.log("PASS issue-6836: Classic", { dpi, bottom, rtl, overlay, rect });
   } finally {
     client.close();
     await killAndWait(proc);
