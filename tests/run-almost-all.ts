@@ -226,6 +226,10 @@ import { testit as issue6474 } from "./issue-6474.ts";
 import { testit as issue6747 } from "./issue-6747.ts";
 import { testit as issue6803 } from "./issue-6803.ts";
 import { testit as issue6828 } from "./issue-6828.ts";
+import { testit as issue6827 } from "./issue-6827.ts";
+import { testit as issue6836 } from "./issue-6836.ts";
+import { testit as issue6835 } from "./issue-6835.ts";
+import { testit as typePageNumber } from "./type-page-number.ts";
 import { testit as verticalTabs } from "./vertical-tabs.ts";
 import { testit as issue6476 } from "./issue-6476.ts";
 import { testit as issue6462 } from "./issue-6462.ts";
@@ -942,6 +946,10 @@ export const tests: NamedTest[] = orderForReuse([
   ["issue-6747", issue6747],
   ["issue-6803", issue6803],
   ["issue-6828", issue6828],
+  ["issue-6827", issue6827],
+  ["issue-6836", issue6836],
+  ["issue-6835", issue6835],
+  ["type-page-number", typePageNumber],
   ["vertical-tabs", verticalTabs],
   ["issue-6477", issue6477],
   ["password-dialog-reuse-instance", passwordDialogReuseInstance],

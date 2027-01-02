@@ -1216,7 +1216,7 @@ void ShowConfigureRestrictedUseDialog(MainWindow* win) {
 #if OS_WIN
         if (!IsProcessRunningElevated()) {
             MsgBox(win, Tr("Administrator access is required. Restart elevated?"), RestrictedUseTitle(),
-                   MbYesNo | MbIconError, MkFunc1Void(OnRestrictedUseElevate));
+                   MbYesNo | MbNoIsCancel | MbIconError, MkFunc1Void(OnRestrictedUseElevate));
             return;
         }
 #endif

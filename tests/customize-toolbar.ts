@@ -9,14 +9,15 @@
 //
 // Run: bun tests/customize-toolbar.ts [-ng] [--no-build]
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand, type ControlClient } from "./control.ts";
-import { assemblePdf, cmdId, runStandalone, SLOW_BUILD_FACTOR, tmpPath, writeAppdata } from "./util.ts";
-import { killAndWait, launchControlled } from "./win-automation.ts";
+import { assemblePdf, cmdId, pollUntil, runStandalone, SLOW_BUILD_FACTOR, tmpPath, USE_NG, writeAppdata } from "./util.ts";
+import { clickAt, findChildByClass, killAndWait, launchControlled, ngInput, paletteState } from "./win-automation.ts";
 import { sleep } from "./winapi.ts";
 
 const kWaitMs = 10_000 * SLOW_BUILD_FACTOR;
+const tabButtons = ["CmdPrevTab", "CmdNavigateTabs", "CmdNextTab"];
 
 // the standard toolbar as the dialog lists it (tests/issue-5095.ts has the same)
 const DEFAULT_LAYOUT =
@@ -83,7 +84,7 @@ async function openDialog(client: ControlClient): Promise<DlgState> {
 // visible toolbar buttons, in order, by command name
 async function toolbarCmds(client: ControlClient): Promise<string[]> {
   const byId = new Map<number, string>();
-  for (const name of DEFAULT_LAYOUT.split(" ").concat(["CmdToggleSidebar"])) {
+  for (const name of DEFAULT_LAYOUT.split(" ").concat(["CmdToggleSidebar", "CmdToggleReadAloud", ...tabButtons])) {
     if (name.startsWith("Cmd")) {
       byId.set(cmdId(name), name);
     }
@@ -158,6 +159,69 @@ function expectEq(got: string, want: string, what: string): void {
   }
 }
 
+async function checkTabButtons(client: ControlClient, frame: number, appdata: string) {
+  let st = await openDialog(client);
+  st = await mustDlg(client, "seltoolbar", st.toolbar.indexOf("CmdOpenFile"));
+  for (const name of tabButtons) {
+    if (!st.available.includes(name)) throw new Error(`missing optional button ${name}`);
+    await mustDlg(client, "selavail", st.available.indexOf(name));
+    st = await mustDlg(client, "add");
+  }
+  await dlg(client, "ok");
+  const want = DEFAULT_LAYOUT.replace("CmdOpenFile", "CmdOpenFile " + tabButtons.join(" "));
+  await waitSaved(appdata, want, "after adding tab navigation");
+  await waitToolbar(client, "tab navigation out of order", (c) => c.slice(1, 4).join() === tabButtons.join());
+
+  const toolbar = USE_NG ? frame : findChildByClass(frame, "SUMATRA_VIRT_TOOLBAR");
+  if (!toolbar) throw new Error("customize-toolbar: toolbar window not found");
+  async function click(name: string) {
+    const button = await pollUntil(
+      async () => {
+        const raw = String((await client.request(ControlCommand.TestToolbarButtons, []))[1]);
+        const line = raw.split("\n").find((l) => l.includes(` cmd=${cmdId(name)} hidden=0 `));
+        const m = /rect=(\d+),(\d+),(\d+),(\d+)/.exec(line ?? "");
+        return m && +m[3]! > +m[1]! && +m[4]! > +m[2]!
+          ? { x: Math.floor((+m[1]! + +m[3]!) / 2), y: Math.floor((+m[2]! + +m[4]!) / 2) }
+          : null;
+      },
+      Boolean,
+      { error: `no visible bounds for ${name}` },
+    );
+    if (!button) throw new Error(`missing ${name}`);
+    if (USE_NG) await ngInput(client, ["click", button.x, button.y, 0, 0]);
+    else await clickAt(toolbar, button.x, button.y);
+  }
+  // Two documents plus Home distinguish the directions and exercise wraparound.
+  const home = await client.request(ControlCommand.TestInvokeCommand, ["CmdGoToHomePage"]);
+  if (home[0] !== 0) throw new Error(`customize-toolbar: could not activate Home: ${home[1]}`);
+  await pollUntil(() => client.selectTab(), t => t.count === 3 && t.idx === 0, {
+    error: t => `expected Home and two documents, selected ${t.idx} of ${t.count}`,
+  });
+  await client.selectTab(1);
+  for (const [name, idx] of [
+    ["CmdPrevTab", 0],
+    ["CmdPrevTab", 2],
+    ["CmdNextTab", 0],
+  ] as const) {
+    await click(name);
+    await pollUntil(
+      () => client.selectTab(),
+      (t) => t.count === 3 && t.idx === idx,
+      {
+        error: (t) => `${name} expected tab ${idx}, got ${t.idx} of ${t.count}`,
+      },
+    );
+  }
+  await click("CmdNavigateTabs");
+  await pollUntil(
+    () => paletteState(client),
+    (p) => p.open && p.items >= 2 && p.queryLen > 0,
+    {
+      error: (p) => `Navigate Tabs did not open the tab picker on Home: ${p.raw}`,
+    },
+  );
+}
+
 export async function testit(): Promise<void> {
   const pdf = tmpPath("customize-toolbar.pdf");
   writeFileSync(
@@ -169,12 +233,34 @@ export async function testit(): Promise<void> {
     ]),
     "latin1",
   );
-  const appdata = writeAppdata(
-    "customize-toolbar-appdata",
-    ["EnableAI = true", "UiLanguage = en", "RestoreSession = false", "ShowStartPage = false", "CheckForUpdates = false"].join("\n"),
+  const settings = ["EnableAI = true", "UiLanguage = en", "RestoreSession = false", "ShowStartPage = false",
+    "ShowTips = false", "CheckForUpdates = false", "UseTabs = true", "NoHomeTab = false"].join("\n");
+  // OfflineMode is a process-wide policy applied at startup; changing the
+  // saved value does not change the running policy until the next launch.
+  // Use two fresh, isolated profiles to test both states without invoking AI.
+  const onlineApp = await launchControlled(
+    ["-appdata", writeAppdata("customize-toolbar-online", settings + "\nOfflineMode = false"), pdf],
+    { saveSettings: true },
   );
+  try {
+    await onlineApp.client.waitForRenderIdle();
+    const policy = await onlineApp.client.request(ControlCommand.TestGetPolicies);
+    if (!String(policy[1]).includes("offline=0")) throw new Error(`expected online policy in positive fixture: ${policy[1]}`);
+    const online = await openDialog(onlineApp.client);
+    if (!online.available.includes("CmdToggleAIChat")) {
+      throw new Error(`customize-toolbar: AI Chat not available with explicit opt-in and offline mode disabled: ${online.available.join(" ")}`);
+    }
+    await dlg(onlineApp.client, "cancel");
+    console.log("PASS: optional AI button available with explicit opt-in in a fresh non-offline process");
+  } finally {
+    onlineApp.client.close();
+    await killAndWait(onlineApp.proc);
+  }
+  const appdata = writeAppdata("customize-toolbar-appdata", settings + "\nOfflineMode = true");
 
-  const { proc, client } = await launchControlled(["-appdata", appdata, pdf], { saveSettings: true });
+  const second = tmpPath("customize-toolbar-second.pdf");
+  copyFileSync(pdf, second);
+  const { proc, client, frame } = await launchControlled(["-appdata", appdata, pdf, second], { saveSettings: true });
   try {
     await client.waitForRenderIdle();
     const before = await toolbarCmds(client);
@@ -186,11 +272,18 @@ export async function testit(): Promise<void> {
     let st = await openDialog(client);
     expectEq(st.toolbar.join(" "), DEFAULT_LAYOUT, "the dialog's toolbar list");
     expectEq(st.layout, "", "the default layout's value");
-    for (const name of ["|", "CmdGoToPrevChapter", "CmdGoToNextChapter", "CmdToggleSidebar", "CmdToggleAIChat"]) {
+    for (const name of ["|", "CmdGoToPrevChapter", "CmdGoToNextChapter", "CmdToggleSidebar", ...tabButtons]) {
       if (!st.available.includes(name)) {
         throw new Error(`customize-toolbar: '${name}' is not among the available buttons: ${st.available.join(" ")}`);
       }
     }
+    // The global offline switch takes precedence over EnableAI in SteadfastPDF.
+    if (st.available.includes("CmdToggleAIChat") || st.toolbar.includes("CmdToggleAIChat")) {
+      throw new Error("customize-toolbar: AI Chat is exposed while OfflineMode is enabled");
+    }
+    const policy = await client.request(ControlCommand.TestGetPolicies);
+    if (!String(policy[1]).includes("offline=1")) throw new Error(`expected offline policy in negative fixture: ${policy[1]}`);
+    console.log("PASS: optional AI button hidden with OfflineMode despite saved opt-in");
     if (st.available.includes("CmdPrint")) {
       throw new Error("customize-toolbar: Print is available although it is on the toolbar");
     }
@@ -253,6 +346,7 @@ export async function testit(): Promise<void> {
     }
     console.log(`  Remove / Move Up / Add + OK: toolbar and ToolbarCustomLayout updated ✓`);
     console.log(`  Reset to Default writes "" back; Cancel changes nothing ✓`);
+    await checkTabButtons(client, frame, appdata);
   } finally {
     client.close();
     await killAndWait(proc);

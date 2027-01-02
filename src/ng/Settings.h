@@ -1031,6 +1031,11 @@ struct Settings {
     // Set to false to use text-to-speech for the whole book. Reading a
     // selection always uses text-to-speech.
     bool readAloudUseEpubNarration;
+    // If true, type a page number and press Enter to go to that page
+    // without pressing G first. The first digit goes into the toolbar's
+    // page box or the Go To Page dialog. With ShowChaptersInEbooks
+    // enabled, type the chapter number first.
+    bool typePageNumber;
     // if false, lines in documents are drawn one pixel wide, whatever
     // their width, like Acrobat's Line Weights turned off. Only on screen.
     // Toggle with CmdToggleLineWeights
@@ -1256,6 +1261,11 @@ struct Settings {
     // width of the favorites / bookmarks sidebar in screen pixels, as last
     // resized (0 means the default)
     int sidebarDx;
+    // middle-click auto-scroll acceleration from 0 to 10. Use 0 for linear
+    // scrolling, 2.5 for moderate acceleration or 8 for fast scrolling.
+    // The speed multiplier doubles this many times per canvas width or
+    // height, up to 16x.
+    float middleClickScrollAcceleration;
     // distance, in screen pixels at 96 DPI, scrolled by an arrow-key press
     // or one mouse-wheel line; values below 1 use 16
     int scrollLineAmount;

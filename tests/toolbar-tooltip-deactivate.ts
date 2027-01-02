@@ -8,7 +8,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand } from "./control.ts";
-import { cmdId, ROOT, runStandalone, tmpPath, USE_NG } from "./util.ts";
+import { cmdId, pollUntil, ROOT, runStandalone, tmpPath, USE_NG } from "./util.ts";
 import { findChildByClass, killAndWait, launchControlled } from "./win-automation.ts";
 import {
   clientToScreen,
@@ -21,6 +21,7 @@ import {
   sendMessage,
   setProcessDpiAware,
   setWindowPos,
+  sleep,
   WM_MOUSEMOVE,
 } from "./winapi.ts";
 
@@ -48,7 +49,7 @@ export async function testit(): Promise<void> {
   const dir = tmpPath("toolbar-tooltip-deactivate");
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "SumatraPDF-settings.txt"), "UiLanguage = en\nSearchUIFloating = false\n");
+  writeFileSync(join(dir, "SumatraPDF-settings.txt"), "UiLanguage = en\nSearchUIFloating = false\nOfflineMode = true\nCheckForUpdates = false\n");
 
   const pdf = join(ROOT, "tests", "issue-2423.pdf");
   const { proc, client, frame } = await launchControlled(["-appdata", dir, "-window-pos", "1400x900@60x60", pdf]);
@@ -81,10 +82,17 @@ export async function testit(): Promise<void> {
 
     const before = toolCount(proc.pid!);
     sendMessage(bar, WM_SETCURSOR, bar, packCoords(1, WM_MOUSEMOVE));
-    const hovered = toolCount(proc.pid!);
-    if (hovered !== before + 1) {
-      throw new Error(`toolbar-tooltip-deactivate: hovering Find gave ${hovered - before} tips, want 1`);
-    }
+    // Deactivation also cancels a tip that hasn't appeared yet.
+    sendMessage(frame, WM_ACTIVATEAPP, 0, 0);
+    await sleep(250);
+    if (toolCount(proc.pid!) !== before) throw new Error("pending tooltip survived deactivation");
+    sendMessage(frame, WM_ACTIVATEAPP, 1, 0);
+    sendMessage(bar, WM_SETCURSOR, bar, packCoords(1, WM_MOUSEMOVE));
+    await pollUntil(
+      () => toolCount(proc.pid!),
+      (n) => n === before + 1,
+      { error: "missing Find tooltip" },
+    );
     // another app took over: Windows sends WM_ACTIVATEAPP(FALSE), no WM_MOUSELEAVE
     sendMessage(frame, WM_ACTIVATEAPP, 0, 0);
     const after = toolCount(proc.pid!);

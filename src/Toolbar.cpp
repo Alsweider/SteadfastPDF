@@ -3194,6 +3194,16 @@ static bool OnCaptionDrag(MainWindow* win, VirtHostNativeMsg* ev) {
 
 static void OnToolbarNativeMsg(MainWindow* win, VirtHostNativeMsg* ev) {
     switch (ev->msg) {
+        case WM_SETCURSOR:
+            if (VirtRoot* root = ev->host->vroot) {
+                root->tooltipUseWindowHeight = true;
+                if (ToolbarAtBottom()) {
+                    root->tooltipPlacement = IsUIRtl() ? TooltipPlacement::AboveRtl : TooltipPlacement::Above;
+                } else {
+                    root->tooltipPlacement = IsUIRtl() ? TooltipPlacement::BelowRtl : TooltipPlacement::Below;
+                }
+            }
+            return;
         case WM_COMMAND:
         case WM_CTLCOLOREDIT:
         case WM_CTLCOLORSTATIC:

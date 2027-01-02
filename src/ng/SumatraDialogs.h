@@ -52,6 +52,7 @@ constexpr uint MbIconError = 0x10;
 constexpr uint MbIconQuestion = 0x20;
 constexpr uint MbIconWarning = 0x30;
 constexpr uint MbIconInformation = 0x40;
+constexpr uint MbNoIsCancel = 0x100; // let Close and Esc answer No in a native Yes/No prompt
 
 constexpr int MbRetOk = 1;
 constexpr int MbRetCancel = 2;
@@ -123,7 +124,7 @@ void SetTestOpenFileNames(Str paths);
 bool TakeTestOpenFileNames(StrVec& out);
 gpui::El* SavePathDialogBuild(MainWindow* win, gpui::Ctx* cx);
 
-void ShowGoToPageDialog(MainWindow* win);
+void ShowGoToPageDialog(MainWindow* win, Str typed = {});
 void ShowDocumentTextDialog(MainWindow* win, Str title, Str label, Str initial, Func1<Str> onDone);
 void SetTestDocumentText(Str);
 bool TakeTestDocumentText(Str&);

@@ -151,19 +151,8 @@ static bool IsLabelSizedTab(WindowTab* tab) {
 constexpr float kTabCloseDx = 20;
 
 static Color TabBgColor(WindowTab* tab, bool isSelected, bool isUnderMouse) {
-    Color selected = ThemeActiveTabBackgroundColor();
-    Color inactive = ThemeInactiveTabBackgroundColor();
-    // a tab with a color of its own keeps it, shaded when it isn't selected
-    if (!IsSpecialColor(tab->tabColor)) {
-        if (isSelected) {
-            return tab->tabColor;
-        }
-        return AccentColor(tab->tabColor, isUnderMouse ? 35 : 25);
-    }
-    if (isSelected) {
-        return selected;
-    }
-    return isUnderMouse ? AccentColor(inactive, 10) : inactive;
+    return TabBackgroundColor(ThemeActiveTabBackgroundColor(), ThemeInactiveTabBackgroundColor(), tab->tabColor,
+                              isSelected, isUnderMouse, tab->multiSelected);
 }
 
 // the tab label's size, UIFontSize when set; Home's margins are 1rem of it
@@ -406,6 +395,38 @@ void TabsView::OnFillerDrop(TabsView* self, gp::Ctx* cx, const gp::DropEvent* ev
     gp::Notify(cx);
 }
 
+constexpr float kTabTipFontPx = 14;
+
+// GPUI positions the popup inside the window. Wrap long paths so it can
+// stay on the document side of a vertical strip, even in a narrow window.
+static TempStr WrapTabTipTemp(MainWindow* win, TempStr text, float stripDx) {
+    auto* paint = &win->gpuiWin->paint;
+    // Leave room for the tooltip's margins, padding and border.
+    float width = std::max(64.f, win->frameRc.dx - stripDx - 64.f);
+    str::Builder out;
+    while (gp::MeasureText(paint, ToGpui(text), kTabTipFontPx, 0).w > width) {
+        int n = gp::TextIndexAt(paint, ToGpui(text), kTabTipFontPx, 0, false, width, 0);
+        if (n <= 0 || n >= len(text)) {
+            break;
+        }
+        for (int i = n; i > n / 2; i--) {
+            char c = text.s[i - 1];
+            if (c == ' ' || c == '/' || c == '\\') {
+                n = i;
+                break;
+            }
+        }
+        out.Append(Str(text.s, n));
+        out.AppendChar('\n');
+        text = Str(text.s + n, len(text) - n);
+    }
+    if (len(out) == 0) {
+        return text;
+    }
+    out.Append(text);
+    return ToStrTemp(out);
+}
+
 void TabsView::OnTabHover(TabsView* self, gp::Ctx* cx, const gp::HoverEvent* ev, int64_t idx) {
     MainWindow* win = self->win;
     TabsUI* ui = Ui(win);
@@ -421,7 +442,22 @@ void TabsView::OnTabHover(TabsView* self, gp::Ctx* cx, const gp::HoverEvent* ev,
     if (ev->hovered && tab && idx < ui->tabBounds.len) {
         TempStr tip = MakeTabTooltipTemp(tab, TabIsDirty(tab));
         if (len(tip) > 0) {
-            HoverTooltipShow(cx, tip, ui->tabBounds[(int)idx]);
+            gp::Placement side = gp::Placement::Bottom;
+            if (UseVerticalTabs()) {
+                // The fork's vertical tab column is on the left in both UI directions.
+                side = gp::Placement::Right;
+            }
+            gp::Bounds at = ui->tabBounds[(int)idx];
+            tip = WrapTabTipTemp(win, tip, UseVerticalTabs() ? at.w : 0);
+            if (side == gp::Placement::Bottom) {
+                // GPUI centers the bubble on the anchor. Give the anchor the
+                // bubble's width (text, two half-rem pads and two borders)
+                // so their leading edges coincide. GPUI still clamps at edges.
+                float width = gp::MeasureText(&cx->win->paint, ToGpui(tip), kTabTipFontPx, 0).w + gp::Rems(cx, 1) + 2;
+                // The existing NG strip runs left to right, including in RTL languages.
+                at.w = width;
+            }
+            HoverTooltipShow(cx, tip, at, (int)side);
         }
     } else {
         HoverTooltipHide(cx);
@@ -743,9 +779,6 @@ static gp::El* BuildTab(MainWindow* win, gp::Ctx* cx, int idx, int tabDx, bool i
     WindowTab* tab = win->GetTab(idx);
     bool isUnderMouse = ui->highlighted == idx;
     Color bgCol = TabBgColor(tab, isSelected, isUnderMouse);
-    if (tab->multiSelected && !isSelected) {
-        bgCol = AccentColor(ThemeActiveTabBackgroundColor(), 20);
-    }
     Color activeText = isSelected ? ThemeActiveTabTextColor() : kColorUnset;
     Color textCol = TabTextColorForBackground(ThemeWindowTextColor(), bgCol, activeText);
     if (tab->loadState == WindowTab::LoadState::Error) {
