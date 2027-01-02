@@ -834,6 +834,9 @@ gp::El* DialogsBuild(MainWindow* win, gp::Ctx* cx) {
     if (gp::El* e = CustomizeToolbarDialogBuild(win, cx)) {
         return e;
     }
+    if (gp::El* e = FindInFilesBuild(win, cx)) {
+        return e;
+    }
     if (gp::El* e = ManageStampsDialogBuild(win, cx)) {
         return e;
     }
@@ -1029,7 +1032,7 @@ DialogAccels DialogsAccelTable(MainWindow* win) {
     }
     bool any = IsMsgBoxVisible() || IsSimpleBrowserWindowVisible() || IsAIChatNotInstalledDialogVisible() ||
                IsSelectionTranslateDialogVisible() || IsAboutWindowVisible() || IsAddFavoriteDialogVisible() ||
-               IsCustomizeToolbarDialogVisible() || IsManageStampsDialogVisible() || IsOpenFromUrlDialogVisible() ||
+               IsCustomizeToolbarDialogVisible() || IsFindInFilesVisible() || IsManageStampsDialogVisible() || IsOpenFromUrlDialogVisible() ||
                IsSumatraPDFWebDialogVisible() || IsGoToPageDialogVisible() || IsTabGroupsDialogVisible() ||
                IsGetPasswordDialogVisible() || IsCustomZoomDialogVisible() || IsChangeScrollbarDialogVisible() ||
                IsChangeLanguageDialogVisible() || IsChangeThemeDialogVisible() || IsChangeColorDialogVisible() ||
@@ -1429,6 +1432,10 @@ bool DialogsOnEscape(MainWindow* win) {
     }
     if (IsCustomizeToolbarDialogVisible()) {
         CloseCustomizeToolbarDialog();
+        return true;
+    }
+    if (IsFindInFilesVisible()) {
+        CloseFindInFiles();
         return true;
     }
     if (IsManageStampsDialogVisible()) {

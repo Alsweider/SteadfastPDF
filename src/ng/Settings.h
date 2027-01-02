@@ -1007,6 +1007,10 @@ struct Settings {
     // height in points of a thin bar along the bottom of the document that
     // shows how far into it the current page is; 0 or less means no bar
     float readingProgressBarDy;
+    // if true, each tab has its own list of the last 10 searches. By
+    // default all tabs and windows share this list. Search history is
+    // never saved to disk
+    bool findHistoryPerTab;
     // what the sidebar's bottom panel shows: favorites (the default),
     // bookmarks or thumbnails
     Str sidebarBottomView;
@@ -1375,7 +1379,7 @@ struct Settings {
     Point propWinPos;
     // default position (can be on any monitor)
     Rect windowPos;
-    // position/size of the floating find window (see SearchUIFloating)
+    // Default position and size of the floating Find window in a tab.
     Rect searchUIWindowPos;
     // position/size of the in-app Help: Manual window
     Rect helpWindowPos;
@@ -1495,8 +1499,11 @@ struct Settings {
     // legacy bool for toolbar, only read from a settings file without a
     // nonempty Toolbar (internal; use Toolbar instead)
     bool showToolbar;
-    // if true, the find UI is a floating, movable window with a results
-    // list instead of the compact toolbar overlay
+    // Open Find with the results docked to the left of the document. Takes
+    // precedence over SearchUIFloating. Each tab remembers its own choice.
+    bool searchUISidebar;
+    // If true, Find opens in a floating window with a results list by
+    // default. Each tab remembers its own choice.
     bool searchUIFloating;
     // if true, show the sidebar's bottom panel: Favorites, unless
     // SidebarBottomView says otherwise

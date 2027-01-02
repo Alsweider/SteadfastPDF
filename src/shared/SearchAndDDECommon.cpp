@@ -45,15 +45,22 @@
 #include "SearchAndDDE.h"
 #include "SearchAndDDECommon.h"
 
-StrVec gFindHistory;
+StrVec& FindHistory(MainWindow* win) {
+    static StrVec shared;
+    WindowTab* tab = win ? win->CurrentTab() : nullptr;
+    return tab && gSettings->findHistoryPerTab ? tab->findHistory : shared;
+}
+
+static void RememberFindQuery(MainWindow* win, Str q);
 
 TempStr FindHistoryResultTemp(int* exitCodeOut) {
     str::Builder out;
-    for (int i = 0; i < len(gFindHistory); i++) {
+    const auto& history = FindHistory(len(gWindows) ? gWindows[0] : nullptr);
+    for (int i = 0; i < len(history); i++) {
         if (i > 0) {
             out.AppendChar('\n');
         }
-        out.Append(gFindHistory[i]);
+        out.Append(history[i]);
     }
     if (exitCodeOut) {
         *exitCodeOut = 0;
@@ -388,6 +395,7 @@ void ClearFindMatches(MainWindow* win) {
     int n = len(win->findMatches);
     for (int i = 0; i < n; i++) {
         str::Free(win->findMatches[i].snippet);
+        str::Free(win->findMatches[i].wildcardHit);
     }
     VecReset(win->findMatches);
     win->findCountHasSnippets = false;
@@ -401,7 +409,7 @@ void ClearFindMatches(MainWindow* win) {
 }
 
 // build a one-line "...context match context..." snippet (UTF-8) around a match
-static TempStr BuildSnippet(EngineBase* engine, const FindMatch& m) {
+static TempStr BuildSnippet(EngineBase* engine, FindMatch& m, bool wildcards) {
     int textLen = 0;
     Str pageText = engine->GetTextForPage(m.startPage, &textLen);
     if (len(pageText) == 0) {
@@ -410,6 +418,11 @@ static TempStr BuildSnippet(EngineBase* engine, const FindMatch& m) {
     int mStart = limitValue(m.startGlyph, 0, textLen);
     int mEnd = (m.endPage == m.startPage) ? m.endGlyph : textLen;
     mEnd = limitValue(mEnd, mStart, textLen);
+    if (wildcards) {
+        TempStr hit = str::DupTemp(Utf8SliceByCodepoints(pageText, mStart, mEnd - mStart));
+        hit.len -= str::NormalizeWSInPlace(hit);
+        m.wildcardHit = str::Dup(hit);
+    }
     const int kCtx = 40;
     int from = std::max(0, mStart - kCtx);
     int to = std::min(textLen, mEnd + kCtx);
@@ -424,6 +437,7 @@ void FreeMatchSnippets(Vec<FindMatch>* matches) {
     }
     for (int i = 0; i < len(*matches); i++) {
         str::Free((*matches)[i].snippet);
+        str::Free((*matches)[i].wildcardHit);
     }
 }
 
@@ -456,6 +470,7 @@ static Vec<FindMatch>* CloneMatchesRange(Vec<FindMatch>* matches, int from, int 
     for (int i = from; i < to; i++) {
         FindMatch fm = (*matches)[i];
         fm.snippet = str::Dup(fm.snippet);
+        fm.wildcardHit = str::Dup(fm.wildcardHit);
         VecAppend(*res, fm);
     }
     return res;
@@ -474,12 +489,186 @@ void EnsureFindSnippets(MainWindow* win) {
     UpdateMatchCount(win, text);
 }
 
-// Consume a command-line search once its target tab is current and loaded.
+static void OpenPendingFileMatch(WindowTab* tab) {
+    auto* win = tab->win;
+    if (!IsMainWindowValidAndNotClosing(win) || !IsCurrentTab(win, tab) || !win->IsDocLoaded()) {
+        return;
+    }
+    auto hit = tab->pendingFileMatch;
+    tab->pendingFileMatch = {};
+    if (hit.page && win->ctrl->ValidPageNo(hit.page)) {
+        GoToFindMatch(win, hit.page, hit.start, hit.page, hit.end);
+    }
+}
+
+// A tab switch suspends Find. An explicit close (Esc) also clears the
+// active match in TextSearch, which is what F3 uses to resume a search.
+void ResetTabFind(MainWindow* win) {
+    win->searchStartMarked = false;
+    win->browserFindGen++;
+    str::FreePtr(&win->browserFindTerm);
+    str::FreePtr(&win->findPageRangeText);
+    win->findMatchCase = false;
+    win->findMatchWholeWord = false;
+    win->findWildcards = false;
+    SetTabFindInputs(win, {}, {});
+    FindEditSetModified(win, false);
+    // Both controls are hidden and reused across tabs. FindBarSetStatus
+    // only forwards to the docked or floating window while it is visible.
+    FindBarSetStatus(win, {}, 0);
+    FindWindowSetStatus(win, {}, 0);
+}
+
+void SaveTabFind(MainWindow* win) {
+    WindowTab* tab = win->CurrentTab();
+    bool pending = FindDebouncePending(win) || win->findThread;
+    // Stop both workers before transferring their results. Queued updates
+    // are rejected by the thread and epoch checks.
+    AbortFinding(win, true);
+    bool visible = IsFindUIVisible(win);
+    TempStr pages = FindPagesEditTextTemp(win);
+    if (tab && !tab->savedFind && win->ctrl && tab->ctrl == win->ctrl &&
+        (visible || HasFindText(win) || win->findMatchCase || win->findMatchWholeWord || win->findWildcards ||
+         len(pages) > 0)) {
+        auto* state = new TabFindState();
+        tab->savedFind = state;
+        state->visible = visible;
+        state->pending = pending;
+        state->text = str::Dup(FindEditTextTemp(win));
+        state->pages = str::Dup(pages);
+        state->matchCase = win->findMatchCase;
+        state->wholeWord = win->findMatchWholeWord;
+        state->wildcards = win->findWildcards;
+        state->startMarked = win->searchStartMarked;
+        state->modified = FindEditIsModified(win);
+        if (auto* dm = win->AsFixed(); visible && !pending && dm && dm->textSearch && len(dm->textSearch->result)) {
+            state->activeMatch = MatchKey(dm->textSearch->startPage, dm->textSearch->startGlyph);
+        }
+        if (visible && !pending && HasFindCountFor(win, state->text) && str::Eq(state->pages, win->findPageRangeText)) {
+            state->engine = win->findCountEngine;
+            state->revision = tab->GetEngine()->TextCacheRevision();
+            state->capped = win->findCountCapped;
+            state->snippets = win->findCountHasSnippets;
+            VecTransferAppend(state->positions, win->findCountPositions);
+            VecTransferAppend(state->matches, win->findMatches);
+        } else if (visible && BrowserFindCtrl(win) && str::Eq(state->text, win->browserFindTerm)) {
+            state->browserPage = win->ctrl->CurrentPageNo();
+            state->browserHit = win->browserFindPageCurrent;
+        }
+    }
+    HideFindBar(win, true);
+    ResetTabFind(win);
+}
+
+// A moved tab gets a new controller. Resume from the matching row in the
+// destination document, without scrolling or overriding a newer selection.
+static bool RestoreFindMatch(MainWindow* win, u64 key, const Vec<FindMatch>& matches) {
+    auto* dm = win->AsFixed();
+    if (!key || !dm || win->findThread || !dm->textSearch || len(dm->textSearch->result)) {
+        return false;
+    }
+    for (const FindMatch& hit : matches) {
+        if (MatchKey(hit.startPage, hit.startGlyph) != key) {
+            continue;
+        }
+        TextSearch* ts = dm->textSearch;
+        ts->SetMatchCase(win->findMatchCase);
+        ts->SetMatchWholeWord(win->findMatchWholeWord);
+        ts->SetWildcards(win->findWildcards);
+        ts->SetText(win->findCountText);
+        ts->StartAt(hit.startPage, hit.startGlyph);
+        ts->SelectUpTo(hit.endPage, hit.endGlyph);
+        ts->ResumeAfterSelection();
+        return true;
+    }
+    return false;
+}
+
+static void RestoreTabFind(MainWindow* win, WindowTab* tab) {
+    FindBarSyncHistory(win);
+    FindWindowSyncHistory(win);
+    if (!tab->savedFind) {
+        return;
+    }
+    AutoDelete state(std::exchange(tab->savedFind, nullptr));
+    win->findMatchCase = state->matchCase;
+    win->findMatchWholeWord = state->wholeWord;
+    win->findWildcards = state->wildcards;
+    win->searchStartMarked = state->startMarked;
+    if (state->visible && NeedsFindUI(win)) {
+        ShowFindBar(win, false);
+    }
+    SetTabFindInputs(win, state->text, state->pages);
+    FindEditSetModified(win, state->modified);
+    if (!IsFindUIVisible(win)) {
+        return;
+    }
+    FindBarSetStatus(win, {});
+    if (len(state->text) == 0) {
+        return;
+    }
+    if (state->pending) {
+        // The text may have changed just before the user switched tabs.
+        // Finish that search on this document, including its first hit.
+        FindEditSetModified(win, true);
+        StartIncrementalFind(win);
+        return;
+    }
+    if (DisplayModel* dm = win->AsFixed()) {
+        ApplyFindPageRange(win);
+        // A reload or a change of find UI can invalidate the saved positions
+        // or require snippets that weren't built in the compact bar.
+        if (state->engine && state->engine == dm->GetEngine() &&
+            state->revision == dm->GetEngine()->TextCacheRevision() && str::Eq(state->pages, win->findPageRangeText) &&
+            (!IsFindWindowVisible(win) || state->snippets)) {
+            win->findCountValid = true;
+            win->findCountEngine = state->engine;
+            win->findCountCapped = state->capped;
+            win->findCountHasSnippets = state->snippets;
+            win->findCountMatchCase = state->matchCase;
+            win->findCountMatchWholeWord = state->wholeWord;
+            win->findCountWildcards = state->wildcards;
+            str::ReplaceWithCopy(&win->findCountText, state->text);
+            str::ReplaceWithCopy(&win->findCountRangeText, state->pages);
+            VecTransferAppend(win->findCountPositions, state->positions);
+            VecTransferAppend(win->findMatches, state->matches);
+            RestoreFindMatch(win, state->activeMatch, win->findMatches);
+            ShowMatchCount(win);
+            FindWindowRefreshResults(win, false);
+            ScheduleRepaint(win, 0);
+        } else {
+            StartFindCount(win, state->text, state->matchCase, state->wholeWord, state->activeMatch);
+        }
+    } else if (DocController* md = BrowserFindCtrl(win)) {
+        str::ReplaceWithCopy(&win->browserFindTerm, state->text);
+        int gen = ++win->browserFindGen;
+        md->FindStart(state->text, state->matchCase, state->wholeWord, gen);
+        if (state->browserHit > 0 && state->browserPage == md->CurrentPageNo()) {
+            md->FindGoto(state->browserHit - 1);
+        }
+        md->FindAllPages(state->text, state->matchCase, state->wholeWord, gen);
+    }
+}
+
+// Consume a pending search once its target tab is current and loaded.
 void StartPendingSearch(MainWindow* win) {
     if (!IsMainWindowValidAndNotClosing(win) || !win->IsDocLoaded()) {
         return;
     }
     WindowTab* tab = win->CurrentTab();
+    if (tab) {
+        RestoreTabFind(win, tab);
+    }
+    if (tab && tab->pendingFileMatch.page) {
+        // A lazy load still has to restore the saved scroll position after
+        // installing the controller. Navigate once that restore has finished.
+        if (tab->tabState) {
+            PostForTab(tab, OpenPendingFileMatch, "OpenPendingFileMatch");
+        } else {
+            OpenPendingFileMatch(tab);
+        }
+        return;
+    }
     if (!tab || len(tab->pendingFindText) == 0) {
         return;
     }
@@ -930,7 +1119,7 @@ void BrowserFindStartSearch(MainWindow* win, DocController* md) {
     if (len(term) == 0) {
         return;
     }
-    RememberFindQuery(term);
+    RememberFindQuery(win, term);
     MarkSearchStart(win);
     str::ReplaceWithCopy(&win->browserFindTerm, term);
     ClearFindMatches(win); // also resets browserFindPageCurrent / browserFindCurrent / browserFindTotal
@@ -1108,6 +1297,7 @@ void StartSearchFromCommandLine(MainWindow* win, Str text) {
     if (!win->IsDocLoaded()) {
         WindowTab* tab = win->CurrentTab();
         if (tab && tab->type == WindowTab::Type::Document) {
+            tab->pendingFileMatch = {};
             str::ReplaceWithCopy(&tab->pendingFindText, text);
         }
         return;
@@ -1275,11 +1465,12 @@ bool HasFindCountFor(MainWindow* win, Str text) {
     void* engine = dm ? (void*)dm->GetEngine() : nullptr;
     return win->findCountValid && win->findCountText && str::Eq(win->findCountText, text) &&
            win->findCountMatchCase == win->findMatchCase && win->findCountMatchWholeWord == win->findMatchWholeWord &&
-           win->findCountEngine == engine && str::Eq(win->findCountRangeText, win->findPageRangeText);
+           win->findCountWildcards == win->findWildcards && win->findCountEngine == engine &&
+           str::Eq(win->findCountRangeText, win->findPageRangeText);
 }
 
 void UpdateMatchCount(MainWindow* win, Str text) {
-    bool wantSnippets = gSettings->searchUIFloating && IsFindWindowVisible(win);
+    bool wantSnippets = IsFindWindowVisible(win);
     bool wantMatchList = true;
     ApplyFindPageRange(win);
     bool cacheHit = HasFindCountFor(win, text) &&
@@ -1429,7 +1620,8 @@ static Str HandleSyncCmd(Str cmd, bool* ack) {
 // last 10 find queries, newest first. Session-only (issue #893).
 constexpr int kFindHistoryMax = 10;
 
-void RememberFindQuery(Str q) {
+static void RememberFindQuery(MainWindow* win, Str q) {
+    auto& history = FindHistory(win);
     if (len(q) == 0) {
         return;
     }
@@ -1438,20 +1630,22 @@ void RememberFindQuery(Str q) {
     if (len(trimmed) == 0) {
         return;
     }
-    int existing = gFindHistory.Find(trimmed);
+    int existing = history.Find(trimmed);
     if (existing == 0) {
         return; // already the most recent
     }
     if (existing > 0) {
-        gFindHistory.RemoveAt(existing);
+        history.RemoveAt(existing);
     }
-    gFindHistory.InsertAt(0, trimmed);
-    while (len(gFindHistory) > kFindHistoryMax) {
-        gFindHistory.RemoveAt(len(gFindHistory) - 1);
+    history.InsertAt(0, trimmed);
+    while (len(history) > kFindHistoryMax) {
+        history.RemoveAt(len(history) - 1);
     }
     for (MainWindow* w : gWindows) {
-        FindBarSyncHistory(w);
-        FindWindowSyncHistory(w);
+        if (w == win || !gSettings->findHistoryPerTab) {
+            FindBarSyncHistory(w);
+            FindWindowSyncHistory(w);
+        }
     }
 }
 
@@ -1464,11 +1658,6 @@ void FindToggleMatchCase(MainWindow* win) {
         return;
     }
     win->findMatchCase = !win->findMatchCase;
-    if (win->AsFixed()) {
-        // the find thread drives textSearch; it is re-run below anyway
-        JoinFindThread(win, false);
-        win->AsFixed()->textSearch->SetMatchCase(win->findMatchCase);
-    }
     FindBarSetMatchCaseChecked(win, win->findMatchCase);
     FindEditSetModified(win, true);
     // re-run the search with the new match-case setting
@@ -1490,11 +1679,6 @@ void FindToggleMatchWholeWord(MainWindow* win) {
         return;
     }
     win->findMatchWholeWord = !win->findMatchWholeWord;
-    if (win->AsFixed()) {
-        // the find thread drives textSearch; it is re-run below anyway
-        JoinFindThread(win, false);
-        win->AsFixed()->textSearch->SetMatchWholeWord(win->findMatchWholeWord);
-    }
     FindBarSetMatchWholeWordChecked(win, win->findMatchWholeWord);
     FindEditSetModified(win, true);
     // re-run the search with the new whole-word setting
@@ -1504,6 +1688,18 @@ void FindToggleMatchWholeWord(MainWindow* win) {
         } else {
             FindTextOnThread(win, TextSearch::Direction::Forward, true);
         }
+    }
+}
+
+void FindToggleWildcards(MainWindow* win) {
+    if (!win->AsFixed() || !NeedsFindUI(win)) {
+        return;
+    }
+    win->findWildcards = !win->findWildcards;
+    FindBarSetWildcardsChecked(win, win->findWildcards);
+    FindEditSetModified(win, true);
+    if (HasFindText(win)) {
+        FindTextOnThread(win, TextSearch::Direction::Forward, true);
     }
 }
 
@@ -1663,10 +1859,12 @@ void InvalidateFindForDocumentChange(MainWindow* win) {
 
 struct CountThreadData {
     MainWindow* win = nullptr;
+    u64 activeMatch = 0;
     EngineBase* engine = nullptr; // AddRef'd by the caller, released by the thread
     Str text;
     bool matchCase = false;
     bool matchWholeWord = false;
+    bool wildcards = false;
     bool wantMatchList = false; // build findMatches (for all-match painting or the results list)
     bool wantSnippets = false;  // build per-match snippet strings for the results list
     int startPage = 1;          // scan from here (the current page), wrapping around
@@ -1706,6 +1904,7 @@ struct CountThreadData {
         this->text = str::Dup(textIn);
         this->matchCase = matchCaseIn;
         this->matchWholeWord = matchWholeWordIn;
+        this->wildcards = winIn->findWildcards;
         this->wantMatchList = wantMatchListIn;
         this->wantSnippets = wantSnippetsIn;
         this->startPage = startPageIn;
@@ -1770,6 +1969,7 @@ static void CountEndTask(CountEndTaskData* d) {
         ctd->text = {};
         win->findCountMatchCase = ctd->matchCase;
         win->findCountMatchWholeWord = ctd->matchWholeWord;
+        win->findCountWildcards = ctd->wildcards;
         str::ReplaceWithCopy(&win->findCountRangeText, ctd->rangeSpec);
         win->findCountEngine = ctd->engine;
         win->findCountPositions = *d->positions;
@@ -1778,11 +1978,13 @@ static void CountEndTask(CountEndTaskData* d) {
         win->findCountValid = true;
         if (d->matches) {
             // install the snippet list (steal ownership of the snippet strings)
-            FindWindowSaveSelectedMatch(win);
+            if (!RestoreFindMatch(win, ctd->activeMatch, *d->matches)) {
+                FindWindowSaveSelectedMatch(win);
+            }
             ClearFindMatches(win);
             win->findMatches = *d->matches;
             for (int i = 0; i < len(*d->matches); i++) {
-                (*d->matches)[i].snippet = Str(); // transferred to win->findMatches
+                (*d->matches)[i] = {}; // transferred to win->findMatches
             }
             VecSort(win->findMatches, CmpFindMatchByPos);
             win->findCountHasSnippets = ctd->wantSnippets;
@@ -1889,7 +2091,7 @@ static void CountPartialTask(CountPartialTaskData* d) {
         }
         for (int i = 0; i < len(*d->matches); i++) {
             VecAppend(win->findMatches, (*d->matches)[i]);
-            (*d->matches)[i].snippet = Str(); // transferred to win->findMatches
+            (*d->matches)[i] = {}; // transferred to win->findMatches
         }
         VecSort(win->findMatches, CmpFindMatchByPos);
         win->findCountHasSnippets = true;
@@ -1920,6 +2122,7 @@ static bool CountScan(CountThreadData* d) {
         d->ts = new TextSearch(engine);
         d->ts->SetMatchCase(d->matchCase);
         d->ts->SetMatchWholeWord(d->matchWholeWord);
+        d->ts->SetWildcards(d->wildcards);
         Vec<bool> allowed;
         if (!ParseFindPageRange(d->rangeSpec, engine->PageCount(), allowed)) {
             VecReset(allowed);
@@ -1981,7 +2184,7 @@ static bool CountScan(CountThreadData* d) {
             fm.endPage = ts.endPage;
             fm.endGlyph = ts.endGlyph;
             if (d->wantSnippets) {
-                str::ReplaceWithCopy(&fm.snippet, BuildSnippet(engine, fm));
+                str::ReplaceWithCopy(&fm.snippet, BuildSnippet(engine, fm, d->wildcards));
             }
             VecAppend(*matches, fm);
         }
@@ -2091,7 +2294,7 @@ void AbortCount(MainWindow* win) {
 // scan is already running, remember only the latest request and let the running
 // worker start it when it finishes, so rapid typing never piles up scans and
 // the UI thread never blocks waiting on a scan.
-void StartFindCount(MainWindow* win, Str text, bool matchCase, bool matchWholeWord) {
+void StartFindCount(MainWindow* win, Str text, bool matchCase, bool matchWholeWord, u64 activeMatch) {
     DisplayModel* dm = win->AsFixed();
     if (!dm) {
         return;
@@ -2126,12 +2329,13 @@ void StartFindCount(MainWindow* win, Str text, bool matchCase, bool matchWholeWo
     ApplyFindPageRange(win);
     // always build the match list so PaintAllFindMatches can highlight every hit;
     // snippets only when the floating results list is showing
-    bool wantSnippets = gSettings->searchUIFloating && IsFindWindowVisible(win);
+    bool wantSnippets = IsFindWindowVisible(win);
     bool wantMatchList = true;
     int epoch = AtomicIntInc(&win->findCountEpoch);
     int startPage = win->ctrl ? win->ctrl->CurrentPageNo() : 1;
     auto* d = new CountThreadData(win, engine, text, matchCase, matchWholeWord, wantMatchList, wantSnippets, startPage,
                                   win->findPageRangeText, epoch);
+    d->activeMatch = activeMatch;
     if (auto* tab = win->CurrentTab(); tab && tab->searchScannedPages && CanRecognizePages(tab)) {
         d->pageOcr = NewSearchOcr(engine, dm->GetRotation());
     }
@@ -2343,8 +2547,18 @@ void FindTextOnThread(MainWindow* win, TextSearch::Direction direction, Str text
     // FindThread runs on a worker thread and can't touch DisplayModel; do
     // the layout and the resync it needs here, before it starts
     EnsureFullLayout(dm);
-    RememberFindQuery(text);
+    RememberFindQuery(win, text);
     if (ApplyFindPageRange(win)) {
+        wasModified = true;
+    }
+    // Synchronize all options after joining the previous worker. The floating
+    // window may have no compact edit to hold its modified flag.
+    auto* ts = dm->textSearch;
+    if (ts->wildcards != win->findWildcards || ts->matchCase != win->findMatchCase ||
+        ts->matchWholeWord != win->findMatchWholeWord) {
+        ts->SetWildcards(win->findWildcards);
+        ts->SetMatchCase(win->findMatchCase);
+        ts->SetMatchWholeWord(win->findMatchWholeWord);
         wasModified = true;
     }
     // Match SetText()'s normalization: strip one leading space (word-start)
@@ -2985,8 +3199,6 @@ void FindTextOnThread(MainWindow* win, TextSearch::Direction direction, bool sho
     bool wasModified = FindEditIsModified(win);
     if (!wasModified) {
         // check if the find text differs from the current tab's cached search text
-        // this happens when switching tabs: the find edit box shows the current text
-        // but the per-tab textSearch still has the old search text cached
         DisplayModel* dm = win->AsFixed();
         if (dm && dm->textSearch) {
             // compare with lastText, not findText: SetText strips a trailing

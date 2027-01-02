@@ -28209,6 +28209,9 @@ tw:選擇 OCR 語言...
 uk:Виберіть мову OCR...
 uz:OCR tilini tanlang...
 vn:Chọn ngôn ngữ OCR...
+:Choose a local folder
+de:Lokalen Ordner auswählen
+pt:Escolher uma pasta local
 :Choose a valid, unique theme name.
 af:Kies ’n geldige, unieke temanaam.
 am:Ընտրեք թեմայի վավեր և եզակի անուն։
@@ -28279,6 +28282,9 @@ tw:請選擇有效且不重複的主題名稱。
 uk:Виберіть дійсну унікальну назву теми.
 uz:Yaroqli va noyob mavzu nomini tanlang.
 vn:Chọn tên chủ đề hợp lệ và không trùng lặp.
+:Choose an existing folder
+de:Vorhandenen Ordner auswählen
+pt:Escolher uma pasta existente
 :Circle
 af:Sirkel
 am:Շրջան
@@ -37129,6 +37135,9 @@ tw:無法簽署文件。
 uk:Не вдалося підписати документ.
 uz:Hujjatni imzolab bo'lmadi.
 vn:Không thể ký tài liệu.
+:Could not start search
+de:Suche konnte nicht gestartet werden
+pt:Não foi possível iniciar a pesquisa
 :Could not start the upload.
 af:Kon nie die oplaai begin nie.
 am:Չհաջողվեց սկսել վերբեռնումը։
@@ -49999,6 +50008,12 @@ tw:不要再詢問(&N)
 uk:Більше не запитувати (&N)
 uz:&Boshqa so'ralmasin
 vn:&Không hỏi lại
+:Dock Find to Sidebar
+de:Suche an Seitenleiste andocken
+pt:Ancorar pesquisa na barra lateral
+:Dock to sidebar
+de:An Seitenleiste andocken
+pt:Ancorar na barra lateral
 :Dock to toolbar
 af:Dok aan nutsbalk
 am:Ամրացնել գործիքագոտուն
@@ -55224,6 +55239,9 @@ tw:Enter 切換分頁
 uk:Enter перемикає на вкладку
 uz:Enter yorliqqa o'tish
 vn:Enter chuyển sang tab
+:Enter text to find
+de:Suchtext eingeben
+pt:Introduzir texto a pesquisar
 :Enter the command line to invoke when you double-click on the PDF document:
 af:Voer die opdragreël in om uit te voer wanneer jy dubbelkliek op die PDF-dokument:
 am:Մուտքագրեք PDF փաստաթղթի վրա կրկնակի սեղմելիս կատարվող հրամանի տողը՝
@@ -62511,6 +62529,12 @@ tw:尋找上個選取内容
 uk:Знайти попереднє виділення
 uz:Oldingi tanlovni topish
 vn:Tìm Lựa chọn Trước
+:Find in Files
+de:In Dateien suchen
+pt:Pesquisar em ficheiros
+:Find in Files...
+de:In Dateien suchen…
+pt:Pesquisar em ficheiros…
 :Find will recognize text on scanned pages.
 af:Soek sal teks op geskandeerde bladsye herken.
 am:Որոնումը կճանաչի տեքստը սկանավորված էջերում։
@@ -62949,6 +62973,9 @@ tw:尋找：切換全字拼寫須相符
 uk:Пошук: Перемкнути збіг цілого слова
 uz:Qidirish: Butun so'zni moslashtirish
 vn:Tìm: Bật/Tắt Khớp Toàn bộ Từ
+:Find: Toggle Wildcards
+de:Suche: Platzhalter umschalten
+pt:Pesquisa: alternar caracteres universais
 :First Page
 af:Eerste Bladsy
 am:Առաջին էջ
@@ -64777,6 +64804,9 @@ tw:資料夾
 uk:Тека
 uz:Jild
 vn:Thư Mục
+:Folder:
+de:Ordner:
+pt:Pasta:
 :Follow Link With Keyboard
 af:Volg skakel met sleutelbord
 am:Բացել հղումը ստեղնաշարով
@@ -71284,6 +71314,9 @@ tw:非使用中分頁
 uk:Неактивна вкладка
 uz:Faol boʻlmagan varaq
 vn:Thẻ không hoạt động
+:Include subfolders
+de:Unterordner einbeziehen
+pt:Incluir subpastas
 :Indent Bookmark
 af:Spring boekmerk in
 am:Ներքաշել էջանիշը
@@ -74183,6 +74216,9 @@ tw:無效的頁面範圍
 uk:Недійсний діапазон сторінок
 uz:Sahifalar oralig'i noto'g'ri
 vn:Phạm vi trang không hợp lệ
+:Invalid regular expression
+de:Ungültiger regulärer Ausdruck
+pt:Expressão regular inválida
 :Invert Colors
 af:Keer Kleure Om
 am:Գույների շրջում
@@ -79420,6 +79456,9 @@ tw:跟隨系統的淺色或深色模式
 uk:Відповідно до світлого або темного режиму системи
 uz:Tizimning yorugʻ yoki qorongʻi rejimiga moslashish
 vn:Theo chế độ sáng hoặc tối của hệ thống
+:Matches:
+de:Treffer:
+pt:Correspondências:
 :Max Aperture:
 af:Maks. opening:
 am:Դիաֆրագմայի առավելագույն բացվածքը՝
@@ -90824,6 +90863,9 @@ tw:以十六進位檢視開啟
 uk:Відкрити у шістнадцятковому вигляді
 uz:Hex ko'rinishida ochish
 vn:Mở ở chế độ xem hex
+:Open tabs only
+de:Nur offene Tabs
+pt:Apenas separadores abertos
 :Open...
 af:Maak oop...
 am:Բացել,..
@@ -92300,6 +92342,9 @@ uz:PDF hujjatlari
 vn:Tập tin PDF
 :PDF recovery data could not be saved. Save your changes manually.
 de:Die PDF-Sicherung ist fehlgeschlagen. Bitte die Änderungen von Hand speichern.
+:PDFs:
+de:PDFs:
+pt:PDFs:
 :Pa&ge...
 af:B&ladsy...
 am:Է&ջ...
@@ -103134,6 +103179,9 @@ tw:註冊 Windows 搜尋篩選器
 uk:Зареєструвати фільтр пошуку Windows
 uz:Windows qidiruv filtrini ro'yxatdan o'tkazish
 vn:Đăng Ký Bộ Lọc Tìm Kiếm Windows
+:Regular expression
+de:Regulärer Ausdruck
+pt:Expressão regular
 :Release Ctrl select
 af:Laat Ctrl-keuse los
 am:Ազատել Ctrl ընտրությունը
@@ -106852,6 +106900,9 @@ tw:還原設定會關閉 SteadfastPDF。請重新啟動程式以使用還原後�
 uk:Під час відновлення SteadfastPDF буде закрито. Запустіть програму знову, щоб використовувати відновлені налаштування.
 uz:Tiklash SteadfastPDF dasturini yopadi. Tiklangan moslamalardan foydalanish uchun uni qayta ishga tushiring.
 vn:Việc khôi phục sẽ đóng SteadfastPDF. Hãy mở lại chương trình để sử dụng các cài đặt đã khôi phục.
+:Result limit reached
+de:Ergebnisgrenze erreicht
+pt:Limite de resultados atingido
 :Resume
 af:Hervat
 am:Շարունակել
@@ -113396,6 +113447,9 @@ tw:搜尋我的最愛
 uk:Шукати в обраному
 uz:Sevimlilarni qidirish
 vn:Tìm Kiếm Mục Yêu Thích
+:Search Folder or Open Tabs...
+de:Ordner oder offene Tabs durchsuchen…
+pt:Pesquisar numa pasta ou nos separadores abertos…
 :Search Image with Google Lens
 af:Soek prent met Google Lens
 am:Որոնել պատկերը Google Lens-ով
@@ -114092,6 +114146,9 @@ tw:搜尋語法
 uk:Синтаксис пошуку
 uz:Qidiruv sintaksisi
 vn:Cú pháp tìm kiếm
+:Search text in PDF files
+de:Text in PDF-Dateien suchen
+pt:Pesquisar texto em ficheiros PDF
 :Search with &Google Scholar
 am:Որոնել &Google Scholar-ում
 ar:بحث في الباحث العلمي من &غوغل
@@ -122651,6 +122708,9 @@ tw:大小：
 uk:Розмір:
 uz:Hajmi:
 vn:Kích thước:
+:Skipped:
+de:Übersprungen:
+pt:Ignorados:
 :Slant:
 af:Helling:
 am:Թեքություն՝
@@ -143374,6 +143434,9 @@ tw:如需其他語言,請使用 Tesseract。
 uk:Використовуйте Tesseract для додаткових мов.
 uz:Qo'shimcha tillar uchun Tesseract'dan foydalaning.
 vn:Dùng Tesseract để có thêm ngôn ngữ.
+:Use Wildcards
+de:Platzhalter verwenden
+pt:Usar caracteres universais
 :Use theme's page colors
 br:Usar as cores de página do tema
 cn:使用主题的页面颜色

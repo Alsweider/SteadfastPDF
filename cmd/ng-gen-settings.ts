@@ -1861,11 +1861,23 @@ const globalPrefs: Field[] = [
       "current page is; 0 or less means no bar",
   ).ver("3.7"),
   field(
+    "FindHistoryPerTab",
+    Bool,
+    false,
+    "if true, each tab has its own list of the last 10 searches. By default all tabs and windows " +
+      "share this list. Search history is never saved to disk",
+  ).ver("3.7"),
+  field(
+    "SearchUISidebar",
+    Bool,
+    false,
+    "Open Find with the results docked to the left of the document. Takes precedence over SearchUIFloating. Each tab remembers its own choice.",
+  ).ver("3.7"),
+  field(
     "SearchUIFloating",
     Bool,
     false,
-    "if true, the find UI is a floating, movable window with a results list " +
-      "instead of the compact toolbar overlay",
+    "If true, Find opens in a floating window with a results list by default. Each tab remembers its own choice.",
   ).ver("3.7"),
   field(
     "ShowFavorites",
@@ -2665,7 +2677,7 @@ const globalPrefs: Field[] = [
   compactStruct(
     "SearchUIWindowPos",
     windowPos,
-    "position/size of the floating find window (see SearchUIFloating)",
+    "Default position and size of the floating Find window in a tab.",
   ).structName("Rect"),
   field(
     "AnnotationsWindowShowNote",
@@ -2884,6 +2896,7 @@ const globalPrefsLayout = [
   "ShowChaptersInEbooks",
   "ShowTips",
   "ShowToolbar",
+  "SearchUISidebar",
   "SearchUIFloating",
   "ShowFavorites",
   "ShowSidebarMiddle",

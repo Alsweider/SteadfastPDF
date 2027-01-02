@@ -34,6 +34,9 @@
 #include "ImageSaveCropResize.h"
 #include "base/GuessFileType.h"
 #include "FindWindow.h"
+#include "FindInFilesCommon.h"
+#include "ProgressUpdateUI.h"
+#include "TextSearch.h"
 #include "FindBar.h"
 #include "Toolbar.h"
 #include "LinkFollow.h"
@@ -74,6 +77,42 @@ void LayoutProbeNote(MainWindow* win) {
 // Parts of the -dbg-control channel that orig and ng have in common. ng has no
 // listener thread on wasm, so nothing calls them there.
 #if !OS_WASM
+
+void TestFindInFiles(ControlRequest* req) {
+    MainWindow* win = nullptr;
+    auto* search = FileSearchForTest(&win);
+    if (!search) {
+        AppendTestResult(req, 1, StrL("closed"));
+        return;
+    }
+    Str op = StringArg(req, 0);
+    if (str::Eq(op, StrL("start"))) {
+        Str opts = StringArg(req, 3);
+        search->Start(StringArg(req, 1), StringArg(req, 2), str::Contains(opts, StrL("tabs")),
+                      str::Contains(opts, StrL("recursive")), str::Contains(opts, StrL("regex")),
+                      str::Contains(opts, StrL("case")));
+    } else if (str::Eq(op, StrL("stop"))) {
+        search->Stop();
+    } else if (str::Eq(op, StrL("open"))) {
+        i32 index = -1;
+        IntArg(req, 1, index);
+        search->Open(win, index);
+        DisplayModel* dm = win->AsFixed();
+        if (dm) {
+            AppendTestResult(req, 0,
+                             fmt("%s %d %s", win->ctrl->GetFilePath(), dm->textSearch->startPage,
+                                 dm->textSearch->ExtractTextTemp(StrL(" "))));
+            return;
+        }
+    }
+    str::Builder out;
+    out.Append(fmt("running=%d %s\n", search->job ? 1 : 0, search->status));
+    for (auto& row : search->rows) {
+        out.Append(row.page ? row.label : row.path);
+        out.AppendChar('\n');
+    }
+    AppendTestResult(req, 0, ToStrTemp(out));
+}
 
 void TestPdfAdjustment(ControlRequest* req) {
     WindowTab* tab = len(gWindows) ? gWindows[0]->CurrentTab() : nullptr;

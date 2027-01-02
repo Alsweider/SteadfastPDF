@@ -1,5 +1,5 @@
-// Switching the global find-UI mode must migrate every visible find UI, not
-// leave compact and floating variants mixed across multiple windows.
+// Switching Find changes the default for new searches, but another window's
+// open Find bar keeps its own mode (#6801).
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ControlCommand, type ControlClient } from "./control.ts";
@@ -75,7 +75,8 @@ export async function testit(): Promise<void> {
     await waitForTwoDocuments(client);
 
     expectState(await findUiRequest(client, "show-all"), 0, 2, 0);
-    expectState(await findUiRequest(client, "toggle-first"), 1, 0, 2);
+    expectState(await findUiRequest(client, "toggle-first"), 1, 1, 1);
+    expectState(await findUiRequest(client, "show-all"), 1, 1, 1);
 
     let state = await findUiRequest(client, "set-first-text");
     if (state.firstTextLen !== "stale-term".length) {
@@ -87,6 +88,7 @@ export async function testit(): Promise<void> {
       throw new Error(`find-ui-state: failed to clear compact term: ${state.raw.trim()}`);
     }
     state = await findUiRequest(client, "toggle-first");
+    expectState(state, 1, 1, 1);
     if (state.firstTextLen !== 0) {
       throw new Error(`find-ui-state: empty term was replaced after switching: ${state.raw.trim()}`);
     }
@@ -102,6 +104,31 @@ export async function testit(): Promise<void> {
     state = await findUiRequest(client, "theme-recreate-first");
     if (state.firstTextLen !== "stale-term".length) {
       throw new Error(`find-ui-state: hidden term was lost during theme recreation: ${state.raw.trim()}`);
+    }
+    sendCommandSync(frame, cmdId("CmdFindSidebar"));
+    state = await findUiRequest(client, "state");
+    if (!state.raw.includes("sidebar=1") || state.firstTextLen !== "stale-term".length) {
+      throw new Error("find-ui-state: docking lost term or panel " + state.raw);
+    }
+    await findUiRequest(client, "type:zlib");
+    const deadline = Date.now() + 8000;
+    do {
+      await Bun.sleep(50);
+      state = await findUiRequest(client, "state");
+    } while (Date.now() < deadline && !/matches=[1-9]/.test(state.raw));
+    if (!/matches=[1-9]/.test(state.raw)) {
+      throw new Error("find-ui-state: docked search returned no matches " + state.raw);
+    }
+    await findUiRequest(client, "hide-first");
+    state = await findUiRequest(client, "show-all");
+    if (!state.raw.includes("sidebar=1") || state.compact !== 1) {
+      throw new Error("find-ui-state: docking changed another window or was forgotten " + state.raw);
+    }
+    expectState(await findUiRequest(client, "toggle-first"), 0, 2, 0);
+    state = await findUiRequest(client, "toggle-first");
+    expectState(state, 1, 1, 1);
+    if (!state.raw.includes("sidebar=0") || state.firstTextLen !== "zlib".length) {
+      throw new Error("find-ui-state: unable to return to floating Find " + state.raw);
     }
     console.log("find-ui-state: OK");
   } finally {

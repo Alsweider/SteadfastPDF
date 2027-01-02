@@ -6,7 +6,7 @@
 // owned WS_POPUP | WS_CAPTION | WS_THICKFRAME tool window with a DropDown, a
 // pages Edit and a VirtListBox. On wasm it is a gpui card inside the frame,
 // dragged by its header; elsewhere it is that tool window. Position is
-// remembered in gSettings->searchUIWindowPos. Same
+// remembered per tab, with SearchUIWindowPos as the default. Same
 // contents and order: find box, "n / m" status, previous, next, match case,
 // match whole word, dock, close, the "Limit to pages 1-N:" row and the
 // snippet results list with the matched term highlighted and the page label in
@@ -435,11 +435,23 @@ static gp::InputState* EnsurePagesEdit(MainWindow* win) {
     return s;
 }
 
-void ShowFindWindow(MainWindow* win) {
+void SetTabFindInputs(MainWindow* win, Str text, Str pages) {
+    if (win->findEdit || len(text) > 0) {
+        gp::InputSetValue(EnsureFindEdit(win), ToGpui(text));
+    }
+    if (win->findPagesEdit || len(pages) > 0) {
+        gp::InputSetValue(EnsurePagesEdit(win), ToGpui(pages));
+    }
+    win->findHistoryWantOpen = false;
+    if (auto* w = Wnd(win)) {
+        w->savedSelPage = -1;
+    }
+}
+
+void ShowFindWindow(MainWindow* win, bool focus) {
     // hiding the bar aborts a running search or count (e.g. -search); restart below
     bool wasFinding = win->findThread != nullptr;
     bool wasCounting = win->findCountThread != nullptr;
-    // one find UI at a time: SearchUIFloating can change while the bar is up
     if (IsFindBarVisible(win)) {
         HideFindBar(win);
     }
@@ -457,10 +469,19 @@ void ShowFindWindow(MainWindow* win) {
         gp::InputSetValue(win->findEdit, ToGpui(term));
     }
     w->visible = true;
-    w->wantFocus = true;
-    w->wantSelectAll = true;
-    FindWindowOpenToolWindow(win);
+    w->wantFocus = focus;
+    w->wantSelectAll = focus;
+    if (!FindInSidebar(win)) {
+        FindWindowOpenToolWindow(win);
+    }
+    if (!focus && w->tw) {
+        AppShellFocusFrame(win);
+    }
     AppShellInvalidate(win);
+    if (!focus) {
+        // Restoring a tab: its cached rows and selection are installed next.
+        return;
+    }
     // populate the results list: show what's cached, and (re)run the search for
     // the current term so snippets get built now that the window is visible
     FindWindowRefreshResults(win);
@@ -482,7 +503,7 @@ void ShowFindWindow(MainWindow* win) {
     }
 }
 
-void HideFindWindow(MainWindow* win) {
+void HideFindWindow(MainWindow* win, bool) {
     FindWindowWnd* w = Wnd(win);
     if (!w || !w->visible) {
         return;
@@ -499,12 +520,16 @@ void HideFindWindow(MainWindow* win) {
         // orig's SavePos + ShowWindow(SW_HIDE) + HwndSetFocus(frame)
         Rect r = ToolWindowRect(w->tw);
         if (!r.IsEmpty()) {
-            gSettings->searchUIWindowPos = r;
+            SaveFindWindowPos(win, r);
             ScheduleSaveSettings();
         }
         ToolWindowClose(w->tw);
         w->tw = nullptr;
         AppShellFocusFrame(win);
+    } else if (!ToolWindowsAvailable() && !w->pos.IsEmpty()) {
+        SaveFindWindowPos(win, w->pos);
+        w->pos = {};
+        w->dragging = false;
     }
     AppShellInvalidate(win);
 }
@@ -612,14 +637,14 @@ static void FindToolOnMoved(MainWindow* win, Rect outer) {
     if (!w || !w->visible || !w->tw) {
         return;
     }
-    gSettings->searchUIWindowPos = outer;
+    SaveFindWindowPos(win, outer);
     ScheduleSaveSettings();
 }
 
 // orig's FindWindowPlacementRect: the saved position, or a default size near
 // the top-right of the frame
 static Rect FindWindowPlacementRect(MainWindow* win) {
-    Rect r = gSettings->searchUIWindowPos;
+    Rect r = SavedFindWindowPos(win);
     if (r.IsEmpty()) {
         Rect fr = AppShellWindowScreenRect(win);
         int dpi = std::max(AppShellWindowDpi(win), 96);
@@ -721,6 +746,13 @@ void FindWindowView::OnCmd(FindWindowView* self, gp::Ctx* cx, const gp::ClickEve
         case CmdFindToggleMatchWholeWord:
             FindToggleMatchWholeWord(win);
             break;
+        case CmdFindToggleWildcards:
+            FindToggleWildcards(win);
+            break;
+        case CmdFindSidebar:
+        case kFindBarPinCmdId:
+            SetFindWindowDocked(win, cmdId == CmdFindSidebar);
+            break;
         case kFindWinPinCmdId:
             ToggleFloatingFindUI(win);
             break;
@@ -782,7 +814,7 @@ void FindWindowView::OnHeaderUp(FindWindowView* self, gp::Ctx* cx, const gp::Mou
         return;
     }
     w->dragging = false;
-    gSettings->searchUIWindowPos = w->pos;
+    SaveFindWindowPos(self->win, w->pos);
     ScheduleSaveSettings();
     FindNotify(self->win, cx);
 }
@@ -793,7 +825,6 @@ static gp::El* WinButton(FindWindowWnd* w, gp::Ctx* cx, Str id, gp::IconName ico
                          ->Ghost()
                          ->Compact()
                          ->WithSize(gp::UiSize::Small)
-                         ->Selected(selected)
                          ->Tooltip(GpuiDup(cx->a, tooltip))
                          ->OnClick(gp::ListenTo(w->ui->view, &FindWindowView::OnCmd, (intptr_t)cmdId));
     if (svg) {
@@ -803,7 +834,7 @@ static gp::El* WinButton(FindWindowWnd* w, gp::Ctx* cx, Str id, gp::IconName ico
     } else {
         b->Label(GpuiDup(cx->a, label));
     }
-    return b->IntoEl();
+    return FindButtonEl(cx, b, selected);
 }
 
 // the terms the snippets highlight: what the count scan ran for, or what is in
@@ -835,8 +866,12 @@ static gp::El* FindResultRow(void* user, gp::Ctx* cx, int i) {
     }
     const gp::Theme& th = gp::ThemeNow(cx->app);
     StrVec words;
-    ResultHighlightWords(win, words);
     const FindMatch& fm = win->findMatches[i];
+    if (fm.wildcardHit) {
+        words.Append(fm.wildcardHit);
+    } else {
+        ResultHighlightWords(win, words);
+    }
     gp::El* row = gp::Div(cx->a)
                       ->FlexRow()
                       ->W(gp::kFill)
@@ -889,7 +924,7 @@ gp::El* FindWindowBuild(MainWindow* win, gp::Ctx* cx) {
     if (!w || !w->visible || w->tw) {
         return nullptr;
     }
-    return FindWindowContentEl(win, cx, false);
+    return FindWindowContentEl(win, cx, FindInSidebar(win));
 }
 
 // the find window's content: a card floating in the frame, or what fills a
@@ -913,7 +948,7 @@ static gp::El* FindWindowContentEl(MainWindow* win, gp::Ctx* cx, bool ownWindow)
     // first show: orig's PositionFindWindow centers it on the frame unless the
     // settings remember a place for it
     if (!ownWindow && w->pos.dx <= 0) {
-        Rect saved = gSettings->searchUIWindowPos;
+        Rect saved = SavedFindWindowPos(win);
         w->pos.dx = saved.dx > 0 ? saved.dx : DpiScale(kFindWinDefaultDx);
         w->pos.dy = saved.dy > 0 ? saved.dy : DpiScale(kFindWinDefaultDy);
         w->pos.dx = limitValue(w->pos.dx, DpiScale(kFindWinMinDx), std::max(win->frameRc.dx, DpiScale(kFindWinMinDx)));
@@ -952,7 +987,7 @@ static gp::El* FindWindowContentEl(MainWindow* win, gp::Ctx* cx, bool ownWindow)
     }
     // orig's ApplyFindHistory
     FindWindowUI* ui = w->ui;
-    const StrVec& history = FindHistory();
+    const StrVec& history = FindHistory(win);
     Str first = len(history) > 0 ? history[0] : Str{};
     if (!ui->ddHistory.app) {
         ui->ddHistory.Init(cx->app);
@@ -976,7 +1011,16 @@ static gp::El* FindWindowContentEl(MainWindow* win, gp::Ctx* cx, bool ownWindow)
     }
     ui->ddHistory.TakeComboPicked();
     FindWindowApplyDpi(win);
-    header->Child(gp::Div(cx->a)->Flex1()->MinW(0)->Child(
+    bool docked = FindInSidebar(win);
+    auto* inputRow = header;
+    // Keep room for the query even in a narrow floating window.
+    float width = ownWindow ? gp::WindowSize(cx->win).dipW : (float)w->pos.dx;
+    if (docked || width < DpiScale(360)) {
+        header->FlexWrap();
+        inputRow = gp::Div(cx->a)->FlexRowDir(cx->app)->W(gp::kFill)->Shrink0();
+        card->Child(inputRow);
+    }
+    inputRow->Child(gp::Div(cx->a)->Flex1()->MinW(0)->Child(
         ui->ddHistory.BuildCombo(cx, StrL("find-win-edit"), edit, gp::kFill, false, 0, (float)ui->editFontPx)));
     header->Child(gp::Div(cx->a)
                       ->W(FindStatusSlotDx(w->statusTotalHits, w->statusCapped))
@@ -992,9 +1036,20 @@ static gp::El* FindWindowContentEl(MainWindow* win, gp::Ctx* cx, bool ownWindow)
                             CmdFindToggleMatchCase, win->findMatchCase, gIconMatchCase));
     header->Child(WinButton(w, cx, StrL("find-win-word"), gp::IconName::None, {}, Tr("Match Whole Word"),
                             CmdFindToggleMatchWholeWord, win->findMatchWholeWord, gIconMatchWholeWord));
-    header->Child(
-        WinButton(w, cx, StrL("find-win-pin"), gp::IconName::Minimize, {}, Tr("Find"), kFindWinPinCmdId, true));
-    if (!ownWindow) {
+    if (win->AsFixed()) {
+        header->Child(WinButton(w, cx, StrL("find-win-wildcards"), gp::IconName::None, {}, Tr("Use Wildcards"),
+                                CmdFindToggleWildcards, win->findWildcards, gIconWildcards));
+    }
+    if (docked) {
+        header->Child(WinButton(w, cx, StrL("find-win-float"), gp::IconName::ExternalLink, {}, Tr("Open in a window"),
+                                kFindBarPinCmdId, false));
+    } else {
+        header->Child(WinButton(w, cx, StrL("find-win-sidebar"), gp::IconName::None, {}, Tr("Dock to sidebar"),
+                                CmdFindSidebar, false, gIconSidebar));
+    }
+    header->Child(WinButton(w, cx, StrL("find-win-pin"), gp::IconName::Minimize, {}, Tr("Dock to toolbar"),
+                            kFindWinPinCmdId, false));
+    if (!ownWindow || docked) {
         // in a window of its own the caption has the close box
         header->Child(
             WinButton(w, cx, StrL("find-win-close"), gp::IconName::Close, {}, Tr("Close"), kFindWinCloseCmdId, false));
@@ -1151,4 +1206,8 @@ TempStr FindWindowContentsResultTemp(int maxRows, int* exitCodeOut) {
 }
 
 // see FindBarSyncHistory()
-void FindWindowSyncHistory(MainWindow*) {}
+void FindWindowSyncHistory(MainWindow* win) {
+    if (win->findWindow && win->findWindow->ui) {
+        win->findWindow->ui->historyLen = -1;
+    }
+}

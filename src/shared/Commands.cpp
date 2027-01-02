@@ -470,6 +470,9 @@ const CommandInfo gCommands[] = {
     {CmdToggleVerticalTabs, "CmdToggleVerticalTabs\0", StrL("Toggle Vertical Tabs")},
     {CmdTabOverview, "CmdTabOverview\0", StrL("Open Tabs Overview")},
     {CmdRenameTab, "CmdRenameTab\0", StrL("Rename Tab...")},
+    {CmdFindInFiles, "CmdFindInFiles\0", StrL("Find in Files...")},
+    {CmdFindToggleWildcards, "CmdFindToggleWildcards\0", StrL("Find: Toggle Wildcards")},
+    {CmdFindSidebar, "CmdFindSidebar\0", StrL("Dock Find to Sidebar")},
 };
 const int gCommandsCount = dimofi(gCommands);
 
@@ -478,6 +481,7 @@ const CommandInfo gCommandAltDescs[] = {
     {CmdAdvancedSettings, "CmdAdvancedSettings\0", StrL("Advanced Options...")},
     {CmdManageOptionalFonts, "CmdManageOptionalFonts\0", StrL("Source Han Serif")},
     {CmdRecognizeTextOnPage, "CmdRecognizeTextOnPage\0", StrL("OCR This Page")},
+    {CmdFindInFiles, "CmdFindInFiles\0", StrL("Search Folder or Open Tabs...")},
 };
 const int gCommandAltDescsCount = dimofi(gCommandAltDescs);
 // clang-format on
@@ -599,6 +603,7 @@ static const ArgSpec argSpecs[] = {
     {CmdFavoriteToggle, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdFindToggleMatchCase, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdFindToggleMatchWholeWord, kCmdArgState, CommandArg::Type::Bool}, // default
+    {CmdFindToggleWildcards, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdInvertColors, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdSelectTextViaKeyboard, kCmdArgState, CommandArg::Type::Bool}, // default
 // @gen-end cmd-toggle-args

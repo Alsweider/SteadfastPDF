@@ -156,7 +156,9 @@ export async function testit(): Promise<void> {
   const dir = writeAppdata(name, settings);
   const path = join(dir, "SumatraPDF-settings.txt");
   const read = () => readFileSync(path, "utf8");
-  const { proc, client, frame } = await launchControlled(["-appdata", dir], { saveSettings: true });
+  const log = join(dir, "settings.log");
+  const { proc, client, frame } = await launchControlled(["-appdata", dir, "-log-to-file", log], { saveSettings: true });
+  const inspect = async () => String((await client.request(ControlCommand.TestSetSetting, ["inspect-test-settings", ""]))[1]);
   try {
     // Global reading preferences must be discoverable even on the start page.
     const menu = await client.request(ControlCommand.TestMainMenu, []);
@@ -169,7 +171,12 @@ export async function testit(): Promise<void> {
     await assertDraftName(client, "Light (2)");
 
     // An ordinary settings write must not accidentally persist the draft.
+    console.log("before ordinary save:", await inspect());
     await invoke(client, "CmdToggleToolbarShowReadAloud true");
+    console.log("after toolbar command:", await inspect());
+    await pollUntil(inspect, s => s.includes("ToolbarShowReadAloud=1"), {
+      error: s => `toolbar visibility command did not take effect: ${s}`,
+    });
     await pollUntil(read, (s) => value(s, "ToolbarShowReadAloud") === "true", {
       timeoutMs: saveTimeoutMs,
       error: (s) => `${name}: unrelated settings save did not complete; ToolbarShowReadAloud=${value(s, "ToolbarShowReadAloud")}`,
@@ -301,6 +308,13 @@ export async function testit(): Promise<void> {
     console.log("PASS: actual pickers, preview isolation, separate design and global colors, scoped reset");
     postMessage(frame, WM_CLOSE, 0, 0);
     if (!(await waitForExit(proc))) throw new Error(`${name}: application did not exit`);
+  } catch (e) {
+    console.log("settings diagnostic:", await inspect().catch(String));
+    try {
+      console.log(readFileSync(log, "utf8").split("\n").filter(l =>
+        /SaveSettings|ReloadSettings|Settings save deferred|Settings backup|settings could not be saved/i.test(l)).slice(-30).join("\n"));
+    } catch {}
+    throw e;
   } finally {
     client.close();
     await killAndWait(proc);

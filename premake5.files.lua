@@ -383,6 +383,8 @@ function sumatrapdf_files()
     "FindBar.*",
     "FindBarCommon.*",
     "FindWindow.*",
+    "FindInFiles.*",
+    "FindInFilesCommon.*",
     "FormFields.*",
     "FormFieldsCommon.*",
     "ImageReader.h",

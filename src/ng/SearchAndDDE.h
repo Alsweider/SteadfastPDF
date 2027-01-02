@@ -19,6 +19,7 @@ void FindNext(MainWindow* win);
 void FindFirst(MainWindow* win);
 void FindToggleMatchCase(MainWindow* win);
 void FindToggleMatchWholeWord(MainWindow* win);
+void FindToggleWildcards(MainWindow* win);
 void OnFindBarTextChanged(MainWindow* win);
 bool ParseFindPageRange(Str s, int nPages, Vec<bool>& allowedOut);
 // ng: orig arms a WM_TIMER for the find-as-you-type debounce; the shell's tick
@@ -65,10 +66,7 @@ TempStr LinkDestHighlightResultTemp(int* exitCodeOut);
 // from and open it in the configured editor. true if it handled the click.
 bool OnInverseSearch(MainWindow* win, int x, int y);
 
-void RememberFindQuery(Str);
 TempStr FindHistoryResultTemp(int* exitCodeOut);
-// the remembered find terms, newest first
-const StrVec& FindHistory();
 // what the find state is, for the scripted tests
 TempStr FindStateResultTemp(MainWindow* win);
 

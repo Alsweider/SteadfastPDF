@@ -12,12 +12,14 @@ struct TextSearch : public TextSelection {
 
     void SetMatchCase(bool newMatchCase);
     void SetMatchWholeWord(bool wholeWord);
+    void SetWildcards(bool enabled);
     void SetDirection(Direction direction);
     void SetAllowedPages(const Vec<bool>& allowed);
     bool PageAllowed(int pageNo) const;
     int RestrictFirst() const;
     int RestrictLast() const;
     void SetLastResult(TextSelection* sel);
+    void ResumeAfterSelection();
     Vec<TextSel>* FindFirst(int page, Str text);
     Vec<TextSel>* FindFirstOnPage(int pageNo, Str text);
     Vec<TextSel>* FindNext();
@@ -55,6 +57,7 @@ struct TextSearch : public TextSelection {
     // matchWordStart and matchWordEnd on regardless of leading/trailing spaces
     // (issue #4295)
     bool matchWholeWord = false;
+    bool wildcards = false;
     // these two options are implicitly set when the search text begins
     // resp. ends in a single space (many users already search that way),
     // combining them yields a 'Whole words' search
@@ -81,6 +84,11 @@ struct TextSearch : public TextSelection {
     Vec<bool> pageAllowed;
 
   private:
+    Vec<int> wildcardPattern;
+    Vec<int> wildcardEnds;
+    void ParseWildcards();
+    bool MatchWildcards();
+
     int FindAnchor() const;
     int ByteIdxOf(int cp) const;
     void ResetByteIdx() const;

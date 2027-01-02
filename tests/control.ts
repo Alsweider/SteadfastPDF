@@ -228,6 +228,7 @@ export enum ControlCommand {
   TestClassicCursorDiagnostic = 201,
   TestLocalDocumentNetwork = 202,
     TestOptionalHanFont = 203,
+  TestFindInFiles = 204,
 }
 
 export type ControlArg = number | string | Uint8Array | ControlArg[];

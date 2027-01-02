@@ -57,10 +57,6 @@
 
 #include "SumatraLog.h"
 
-const StrVec& FindHistory() {
-    return gFindHistory;
-}
-
 // update the find bar's "n / m" status from the current in-page match and the
 // all-pages sweep
 // ng's results list reads the current match on every frame
@@ -321,7 +317,7 @@ TempStr FindStateResultTemp(MainWindow* win) {
                    win->findBar ? win->findBar->status : Str{}));
     out.Append(fmt("matchCase=%d matchWholeWord=%d matches=%d countValid=%d\n", win->findMatchCase ? 1 : 0,
                    win->findMatchWholeWord ? 1 : 0, len(win->findMatches), win->findCountValid ? 1 : 0));
-    out.Append(fmt("editDx=%d\n", win->findBar ? win->findBar->editDx : 0));
+    out.Append(fmt("editDx=%d focused=%d\n", win->findBar ? win->findBar->editDx : 0, IsFindEditFocused(win) ? 1 : 0));
     if (ts) {
         out.Append(fmt("current=page %d glyph %d rects %d\n", ts->startPage, ts->startGlyph, len(ts->result)));
     }

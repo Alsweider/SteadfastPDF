@@ -31,6 +31,8 @@
 #include "AppTools.h"
 #include "AnnotFilterToolbar.h"
 #include "FindBar.h"
+#include "SearchAndDDE.h"
+#include "SearchAndDDECommon.h"
 #include "FindWindow.h"
 #include "AppHelpersCommon.h"
 
@@ -341,12 +343,76 @@ Color PopupRuleColor() {
 
 // "ShowFindBar" is the entry point used by FindFirst/Ctrl+F; it shows whichever
 // find UI the user has chosen (compact overlay or floating window)
-void ShowFindBar(MainWindow* win) {
-    if (gSettings->searchUIFloating) {
-        ShowFindWindow(win);
+void ShowFindBar(MainWindow* win, bool focus) {
+    using Mode = WindowTab::FindMode;
+    Mode mode = gSettings->searchUISidebar    ? Mode::Sidebar
+                : gSettings->searchUIFloating ? Mode::Floating
+                                              : Mode::Compact;
+    if (WindowTab* tab = win->CurrentTab()) {
+        if (tab->findMode == Mode::Default) {
+            tab->findMode = mode;
+        }
+        mode = tab->findMode;
+    }
+    if (mode == Mode::Floating || mode == Mode::Sidebar) {
+        ShowFindWindow(win, focus);
         return;
     }
-    ShowCompactBar(win);
+    ShowCompactBar(win, focus);
+}
+
+bool FindInSidebar(MainWindow* win) {
+    WindowTab* tab = win->CurrentTab();
+    return tab && tab->findMode == WindowTab::FindMode::Sidebar;
+}
+
+void SetFindWindowDocked(MainWindow* win, bool docked) {
+    WindowTab* tab = win->CurrentTab();
+    if (!tab || !win->ctrl) {
+        return;
+    }
+    Str term = str::Dup(FindEditTextTemp(win));
+    Str pages = str::Dup(FindPagesEditTextTemp(win));
+    defer {
+        str::Free(term);
+        str::Free(pages);
+    };
+    if (IsFindUIVisible(win)) {
+        HideFindBar(win);
+    }
+    tab->findMode = docked ? WindowTab::FindMode::Sidebar : WindowTab::FindMode::Floating;
+    gSettings->searchUISidebar = docked;
+    gSettings->searchUIFloating = !docked;
+    ScheduleSaveSettings();
+    ShowFindBar(win);
+    SetTabFindInputs(win, term, pages);
+    if (len(term) > 0) {
+        OnFindBarTextChanged(win);
+    }
+}
+
+void SwitchFindUI(MainWindow* win) {
+    bool floating = !IsFindWindowVisible(win);
+    HideFindBar(win);
+    if (WindowTab* tab = win->CurrentTab()) {
+        tab->findMode = floating ? WindowTab::FindMode::Floating : WindowTab::FindMode::Compact;
+    }
+    gSettings->searchUISidebar = false;
+    gSettings->searchUIFloating = floating;
+    ScheduleSaveSettings();
+    ShowFindBar(win);
+}
+
+Rect SavedFindWindowPos(MainWindow* win) {
+    WindowTab* tab = win->CurrentTab();
+    return tab && !tab->findWindowPos.IsEmpty() ? tab->findWindowPos : gSettings->searchUIWindowPos;
+}
+
+void SaveFindWindowPos(MainWindow* win, Rect pos) {
+    if (WindowTab* tab = win->CurrentTab()) {
+        tab->findWindowPos = pos;
+    }
+    gSettings->searchUIWindowPos = pos;
 }
 
 // true if either the compact bar or the floating find window is visible
