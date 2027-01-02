@@ -117,6 +117,17 @@ export async function tabPoint(
   if (!tabs) {
     throw new Error("tab-drag-to-window: no tab bar");
   }
+  // Vertical Classic tabs report their actual visible row in frame coordinates.
+  if (/^  at x=/m.test(raw)) {
+    const strip = clientToScreen(tabs, 0, 0);
+    for (const m of raw.matchAll(/^dx=(\d+) text=(.*)\n {2}at x=(-?\d+) y=(-?\d+) dy=(\d+)$/gm)) {
+      if (m[2]!.trim() === name && +m[5]! > 0) {
+        const pos = clientToScreen(frame, +m[3]! + Math.floor(+m[1]! / 3), +m[4]! + Math.floor(+m[5]! / 3));
+        return { hwnd: tabs, x: pos.x - strip.x, y: pos.y - strip.y };
+      }
+    }
+    throw new Error(`tab-drag-to-window: no visible tab '${name}':\n${raw}`);
+  }
   let x = 0;
   for (const m of raw.matchAll(/^dx=(\d+) text=(.*)$/gm)) {
     if (m[2]!.trim() === name) {

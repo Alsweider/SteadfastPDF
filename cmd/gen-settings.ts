@@ -2265,6 +2265,13 @@ const globalPrefs: Field[] = [
     true,
     "if true, all tabs are equally wide. If false, a tab is as wide as its file name needs, up to TabWidth",
   ).ver("3.7"),
+  field("VerticalTabs", Bool, false, "show tabs in a scrollable column beside the document").ver("3.7"),
+  field(
+    "VerticalTabsWidth",
+    Int,
+    220,
+    "width of the vertical tab column in pixels at 100% display scaling (120 to 600)",
+  ).ver("3.7"),
   // Built-in names must stay in sync with themesTxt in src/Theme.cpp (plus System)
   field(
     "Theme",
@@ -2815,6 +2822,8 @@ const globalPrefsLayout = [
   "ReadingBar",
   "TabWidth",
   "TabsEqualWidth",
+  "VerticalTabs",
+  "VerticalTabsWidth",
   "TocDy",
   "SidebarMiddleDy",
   "ToolbarSize",

@@ -99,6 +99,7 @@ static const i32 gNoDocWhitelist[] = {
     CmdEditFavorites,
     CmdGoToHomePage,
     CmdNewTab,
+    CmdToggleVerticalTabs,
     CmdShowLog,
     CmdDebugShowCrashMiniDumps,
     CmdShowInstallerLog,
@@ -739,7 +740,7 @@ CommandVisibility GetCommandVisibility(int cmdId, const AppCommandCtx& ctx, Comm
         }
         return ctx.hasOpenDocuments ? CommandVisibility::Show : CommandVisibility::Disable;
     }
-    if (cmdId == CmdGoToHomePage || cmdId == CmdNewTab) {
+    if (cmdId == CmdGoToHomePage || cmdId == CmdNewTab || cmdId == CmdToggleVerticalTabs) {
         return SettingsUseTabs() ? CommandVisibility::Show : CommandVisibility::Hide;
     }
     if (cmdId == CmdNextTab || cmdId == CmdPrevTab || cmdId == CmdNextTabSmart || cmdId == CmdPrevTabSmart ||

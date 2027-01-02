@@ -22,6 +22,8 @@ Use `Ctrl + Tab` to switch between tabs, or `Ctrl + Page Down` and `Ctrl + Page 
 
 To work with several tabs together, hold `Ctrl` (`Command` on macOS) and click another document tab, or `Shift` and click to select a range from the active tab. Drag a selected tab to reorder or move the selection together. `Ctrl + W` closes the selected documents, with the usual prompts for unsaved work. Click a single tab without dragging or holding a modifier to clear the selection.
 
+To place document tabs in a scrollable column beside the document, choose **Vertical Tabs** from the tab context menu. Drag the divider to resize it, or use the mouse wheel to scroll the column. Choose the same command again to return to horizontal tabs. The layout and column width are saved in `VerticalTabs` and `VerticalTabsWidth`; the default remains horizontal.
+
 Use `Ctrl + N` for a separate window. In advanced settings, `UseTabs` controls the layout inside a window. `ReuseInstance` controls whether an existing reader process handles a new request to open a file.
 
 ## Inspect a document

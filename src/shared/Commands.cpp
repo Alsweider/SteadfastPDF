@@ -467,6 +467,7 @@ const CommandInfo gCommands[] = {
     {CmdManageOptionalFonts, "CmdManageOptionalFonts\0", StrL("Additional fonts...")},
     {CmdShowInstallerLog, "CmdShowInstallerLog\0", StrL("Show Installation Log")},
     {CmdRecoverAnnotations, "CmdRecoverAnnotations\0", StrL("Recover PDF edits as a separate copy")},
+    {CmdToggleVerticalTabs, "CmdToggleVerticalTabs\0", StrL("Toggle Vertical Tabs")},
 };
 const int gCommandsCount = dimofi(gCommands);
 
@@ -592,6 +593,7 @@ static const ArgSpec argSpecs[] = {
     {CmdToggleAutoOcr, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdToggleSidebar, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdToggleAIChat, kCmdArgState, CommandArg::Type::Bool}, // default
+    {CmdToggleVerticalTabs, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdFavoriteToggle, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdFindToggleMatchCase, kCmdArgState, CommandArg::Type::Bool}, // default
     {CmdFindToggleMatchWholeWord, kCmdArgState, CommandArg::Type::Bool}, // default

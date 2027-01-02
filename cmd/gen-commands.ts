@@ -467,6 +467,7 @@ const commandsRaw = [
     "CmdManageOptionalFonts", "Additional fonts...",
     "CmdShowInstallerLog", "Show Installation Log",
     "CmdRecoverAnnotations", "Recover PDF edits as a separate copy",
+    "CmdToggleVerticalTabs", "Toggle Vertical Tabs",
 ];
 
 // removed slots are dropped: nothing outside the generators should see them

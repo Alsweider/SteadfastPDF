@@ -6992,6 +6992,10 @@ void ExecuteCmd(MainWindow* win, int cmdId) {
             ReadingAutoScrollSlower(win);
             break;
 
+        case CmdToggleVerticalTabs:
+            ToggleVerticalTabs();
+            break;
+
         case CmdToggleReadingBar:
             ReadingBarToggle(win);
             break;
